@@ -7,7 +7,7 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:ui/theme/theme_context.dart';
 import 'package:ui/widgets/agent_brand_icon.dart';
 import 'package:ui/widgets/glass_popup.dart';
-import 'package:ui/widgets/omni_menu.dart';
+import 'package:ui/widgets/clawbot_menu.dart';
 
 import 'chat_widgets.dart' show ChatAcpAgentModeOption;
 
@@ -101,7 +101,6 @@ class _NewConversationModeSelectorState
     if (anchor == null) return;
     final revision = _presentationRevision;
     final onVisibilityChanged = widget.onPopupVisibilityChanged;
-    final english = Localizations.localeOf(context).languageCode == 'en';
     final selectedId = widget.selectedId;
     final ids = <String>{};
     final choices = [
@@ -110,7 +109,7 @@ class _NewConversationModeSelectorState
             mode.id != kNewConversationPureChatModeId &&
             ids.add(mode.id))
           (mode.id, mode.name.trim().isEmpty ? mode.id : mode.name),
-      (kNewConversationPureChatModeId, english ? 'Pure chat' : '纯聊天'),
+      (kNewConversationPureChatModeId, 'Pure chat'),
     ];
     final handle = showOverlayGlassPopup<String>(
       context: context,
@@ -118,7 +117,7 @@ class _NewConversationModeSelectorState
       anchor: anchor,
       preferBelow: false,
       builder: (handle) => TextFieldTapRegion(
-        child: OmniMenuSurface(
+        child: ClawBotMenuSurface(
           key: const ValueKey('new-conversation-mode-menu'),
           width: 280,
           child: LayoutBuilder(
@@ -132,7 +131,7 @@ class _NewConversationModeSelectorState
                 shrinkWrap: true,
                 children: [
                   for (final (id, label) in choices)
-                    OmniMenuItem(
+                    ClawBotMenuItem(
                       key: ValueKey('new-conversation-mode-option-$id'),
                       selected: selectedId == id,
                       onTap: () => unawaited(handle.dismiss(id)),
@@ -181,13 +180,12 @@ class _NewConversationModeSelectorState
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.omniPalette;
-    final english = Localizations.localeOf(context).languageCode == 'en';
+    final palette = context.clawbotPalette;
     final selected = widget.agentModes
         .where((mode) => mode.id == widget.selectedId)
         .firstOrNull;
     final label = widget.selectedId == kNewConversationPureChatModeId
-        ? (english ? 'Pure chat' : '纯聊天')
+        ? 'Pure chat'
         : selected?.name.trim().isNotEmpty == true
         ? selected!.name.trim()
         : widget.selectedId;
@@ -197,16 +195,16 @@ class _NewConversationModeSelectorState
         glass: false,
         color: Colors.transparent,
         shape: const RoundedRectangleBorder(
-          borderRadius: OmniMenuStyle.rowRadius,
+          borderRadius: ClawBotMenuStyle.rowRadius,
         ),
         builder: (anchorContext) => Tooltip(
-          message: english ? 'Switch Agent mode' : '切换 Agent 模式',
+          message: 'Switch Agent mode',
           child: Material(
             color: Colors.transparent,
             child: InkWell(
               key: const ValueKey('new-conversation-mode-selector'),
               onTap: widget.enabled ? () => _open(anchorContext) : null,
-              borderRadius: OmniMenuStyle.rowRadius,
+              borderRadius: ClawBotMenuStyle.rowRadius,
               child: SizedBox(
                 height: NewConversationModeSelector.height,
                 child: Padding(

@@ -1,0 +1,1 @@
+{"name":"ClawBot init double tap admits one turn before and after restart","steps":[{"action":"expect","text":"Command","timeoutMs":30000},{"action":"init-double-tap-cancel","timeoutMs":180000},{"action":"restart"},{"action":"expect","text":"Command","timeoutMs":30000},{"action":"init-double-tap-cancel","timeoutMs":180000}]}

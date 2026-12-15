@@ -13,7 +13,7 @@ import com.rk.components.compose.preferences.base.PreferenceTemplate
 /**
  * A Preference that provides a two-state toggleable option.
  *
- * Row layout and the animated switch follow the main OmnibotApp settings style.
+ * Row layout and the animated switch follow the main ClawBotApp settings style.
  *
  * @author Aquiles Trindade (trindadedev).
  */
@@ -55,7 +55,7 @@ fun PreferenceSwitch(
         title = { Text(text = label) },
         description = { description?.let { Text(text = it) } },
         endWidget = {
-            OmniSwitch(
+            ClawBotSwitch(
                 checked = checked,
                 onCheckedChange = onCheckedChange,
                 enabled = enabled,

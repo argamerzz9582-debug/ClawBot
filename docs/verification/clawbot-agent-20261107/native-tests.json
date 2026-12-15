@@ -1,0 +1,119 @@
+{
+  "suites": [
+    {
+      "name": "com.clawbot.ai.agent.runtime.ClawBotSessionCloseCleanupTest",
+      "tests": "4",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.055"
+    },
+    {
+      "name": "com.clawbot.ai.agent.AgentContextToolReferencesTest",
+      "tests": "3",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.449"
+    },
+    {
+      "name": "com.clawbot.ai.agent.runtime.ClawBotAcpPresentationBridgeTest",
+      "tests": "44",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.039"
+    },
+    {
+      "name": "com.clawbot.ai.agent.AgentSystemPromptTest",
+      "tests": "7",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.023"
+    },
+    {
+      "name": "com.clawbot.ai.agent.SubagentCapabilityInheritanceTest",
+      "tests": "5",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.001"
+    },
+    {
+      "name": "com.clawbot.ai.agent.runtime.LocalAcpRuntimeOwnershipTest",
+      "tests": "1",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.068"
+    },
+    {
+      "name": "com.clawbot.ai.agent.SubagentConcurrencyTest",
+      "tests": "3",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.0"
+    },
+    {
+      "name": "com.clawbot.ai.agent.AgentConversationContextCompactorTest",
+      "tests": "21",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.405"
+    },
+    {
+      "name": "com.clawbot.ai.agent.AgentToolDefinitionsSubagentTest",
+      "tests": "2",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.001"
+    },
+    {
+      "name": "com.clawbot.ai.agent.AgentOrchestratorTest",
+      "tests": "73",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "1.935"
+    },
+    {
+      "name": "com.clawbot.ai.agent.runtime.ClawBotSteeringTest",
+      "tests": "3",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.002"
+    },
+    {
+      "name": "com.clawbot.ai.agent.runtime.ClawBotPromptWorkerTest",
+      "tests": "12",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.724"
+    },
+    {
+      "name": "com.clawbot.ai.agent.AgentContextBudgetTest",
+      "tests": "5",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.044"
+    },
+    {
+      "name": "com.clawbot.ai.agent.AgentPromptInboxTest",
+      "tests": "7",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.005"
+    }
+  ],
+  "tests": 190,
+  "failures": 0,
+  "errors": 0
+}

@@ -8,9 +8,9 @@ import 'package:ui/services/agent_runtime_service.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
-  const runtime = MethodChannel('cn.com.omnimind.bot/AgentRuntime');
+  const runtime = MethodChannel('com.clawbot.ai/AgentRuntime');
   const permission = MethodChannel(
-    'cn.com.omnimind.bot/SpecialPermissionEvent',
+    'com.clawbot.ai/SpecialPermissionEvent',
   );
   final calls = <MethodCall>[];
   var enabled = false, permissionGranted = true;
@@ -67,7 +67,7 @@ void main() {
     'opt in requests device delivery only and preserves captured owner',
     (tester) async {
       await pump(tester);
-      expect(find.textContaining('加密保存在本设备'), findsOneWidget);
+      expect(find.textContaining('encrypted and stored on this device'), findsOneWidget);
       await tester.tap(find.byKey(const Key('na-notifications-enabled')));
       await tester.pumpAndSettle();
       expect(enabled, isTrue);
@@ -79,7 +79,7 @@ void main() {
         'enabled': true,
       });
       expect(calls.any((call) => call.method.contains('session/')), isFalse);
-      expect(find.textContaining('后台连接已开启'), findsOneWidget);
+      expect(find.textContaining('Background connection is on'), findsOneWidget);
     },
   );
   testWidgets(
@@ -91,7 +91,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(enabled, isFalse);
       expect(calls.length, 1);
-      expect(find.textContaining('尚未允许发送通知'), findsOneWidget);
+      expect(find.textContaining('Notifications are not allowed yet'), findsOneWidget);
     },
   );
   testWidgets(
@@ -128,7 +128,7 @@ void main() {
           .value,
       isFalse,
     );
-    expect(find.textContaining('未能更改提醒设置'), findsOneWidget);
+    expect(find.textContaining('Could not update reminder settings'), findsOneWidget);
   });
   test(
     'notification writes require an owner before any native invocation',

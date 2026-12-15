@@ -20,19 +20,21 @@ const Set<String> _executionPermissionIds = <String>{
 };
 
 const Map<String, String> _executionPermissionAliases = <String, String>{
-  '无障碍权限': kAccessibilityPermissionId,
-  'Android GUI 无障碍权限': kAccessibilityPermissionId,
+  '\u{65e0}\u{969c}\u{788d}\u{6743}\u{9650}': kAccessibilityPermissionId,
+  'Android GUI \u{65e0}\u{969c}\u{788d}\u{6743}\u{9650}': kAccessibilityPermissionId,
   'Accessibility': kAccessibilityPermissionId,
   'Accessibility Permission': kAccessibilityPermissionId,
-  '悬浮窗权限': kOverlayPermissionId,
+  '\u{60ac}\u{6d6e}\u{7a97}\u{6743}\u{9650}': kOverlayPermissionId,
   'Overlay': kOverlayPermissionId,
-  '应用列表读取权限': kInstalledAppsPermissionId,
+  'Overlay Permission': kOverlayPermissionId,
+  '\u{5e94}\u{7528}\u{5217}\u{8868}\u{8bfb}\u{53d6}\u{6743}\u{9650}': kInstalledAppsPermissionId,
   'Installed Apps Access': kInstalledAppsPermissionId,
-  'Shizuku 权限': kShizukuPermissionId,
+  'Installed Apps Permission': kInstalledAppsPermissionId,
+  'Shizuku \u{6743}\u{9650}': kShizukuPermissionId,
   'Shizuku Permission': kShizukuPermissionId,
-  '内置 workspace': kWorkspaceStoragePermissionId,
+  '\u{5185}\u{7f6e} workspace': kWorkspaceStoragePermissionId,
   'Built-in workspace': kWorkspaceStoragePermissionId,
-  '公共文件访问': kPublicStoragePermissionId,
+  '\u{516c}\u{5171}\u{6587}\u{4ef6}\u{8bbf}\u{95ee}': kPublicStoragePermissionId,
   'Public Storage Access': kPublicStoragePermissionId,
 };
 

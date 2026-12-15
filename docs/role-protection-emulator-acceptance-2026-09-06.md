@@ -1,41 +1,41 @@
-# 安全保护：模拟器 App 验收
+# Security: Simulator App Acceptance
 
-设备 emulator-5556（Android 13 arm64）。保留原 App 数据，新建专用对话；Provider 使用 scripts/role-protection-provider-fixture.mjs，监听主机回环 18766，模拟器连接 10.0.2.2。凭据为无效测试字符串，不访问真实模型服务。
+The device emulator-5556 (Android 13 arm64). Retain the original app data and create a new dedicated conversation; provider uses scripts/role-protection-provider-fixture.mjs, listens to the host loop 18766, and the emulator connects 10.0.2.2. The credentials are invalid test strings and do not access the real model service.
 
-这是代理操作真实 Android App 的端到端故障注入：通过模型选择器选择测试模型、输入消息、点击发送，实际走 ACP、Dispatcher、Orchestrator、工具校验、UI 与持久化。模型输出由本地 fixture 控制，不是模型质量测试，也不是人类用户验收。
+This is the end-to-end failure injection of the real Android app: the test model, the input message, the click sent through the model selector, the actual walk ACP, Dispatcher, Orchestrator, tool verification, UI and persistence. The model output is controlled by the local fixture, not the model quality test, nor the human user acceptance.
 
-## 已观测
+## Observed
 
-- `Reply OOB_ROLE_GUARDS`：父级 58 工具，planner 0，explorer 11。fixture 故意向两个子任务返回 file_write。两者回传 role permissions 错误，父级聚合返回 OOB_ROLE_GUARDS_PASS。共 6 个请求（父 2、两个子任务各 2），不是重放。
-- `Reply OOB_TRUNCATED_GUARD`：fixture 返回合法 file_write JSON，但 finish_reason=length。实际应用拒绝执行，回传长度上限错误，第二次模型调用输出 OOB_TRUNCATED_GUARD_PASS。
-- 工作区中未找到 OOB_FORBIDDEN_ROLE.txt、OOB_FORBIDDEN_TRUNCATED.txt。
-- `Reply OOB_DISCONNECT`：fixture 返回 OOB_VISIBLE_BEFORE_DISCONNECT 后关闭 SSE，不发 finish_reason/[DONE]。实际只有 1 个请求，LocalAcpRuntime 记录官方请求错误 `chat completion stream closed before completion signal`，正文保留。
-- 第一轮断流 UI 验收失败：错误卡片藏在已折叠过程内，标题显示 Processed。已在现有 timeline 展示投影中将运行时终态失败卡片保留在折叠外，并显示 Failed/执行失败；普通工具错误不等同于整轮失败。
-- `Reply OOB_RECOVERY`：下一条用户发送正常返回 OOB_RECOVERY_PASS，只有 1 个新请求。
+- `Reply OOB_ROLE_GUARDS`: Parental 58 tool, planner 0, explorer 11. The fixture intentionally returns file_write to two sub-tasks. Both return the permissions error, and the parent aggregate returns OOB_ROLE_GUARDS_PASS. A total of 6 requests (parent 2, two child tasks each 2), not replay.
+- `Reply OOB_TRUNCATED_GUARD`:fixture Returns the legitimate file_write JSON, but finish_reason=length. The actual application refused execution, the return length upper limit error, and the second model called the output OOB_TRUNCATED_GUARD_PASS.
+- No OOB_FORBIDDEN_ROLE.txt, OOB_FORBIDDEN_TRUNCATED.txt were found in the workspace.
+- `Reply OOB_DISCONNECT`:fixture Returns OOB_VISIBLE_BEFORE_DISCONNECT and closes SSE without finish_reason/[DONE]. In fact, there is only one request, and LocalAcpRuntime records the official request error `chat completion stream closed before completion signal`, and the text is retained.
+- The first round of disconnection UI acceptance failed: the wrong card was hidden in the folded process, and the title showed Processed. The runtime final state failure card has been retained outside the fold in the existing timeline display projection, and the Failed/execution failed is displayed. Common tool errors are not the same as failures throughout the round.
+- `Reply OOB_RECOVERY`: The next user sends a normal return of OOB_RECOVERY_PASS, only 1 new request.
 
-## 持久回归
+## A lasting return.
 
-- 新增真实 ChatMessageList widget 用例：保留部分正文并显示失败卡片，序列化/恢复后仍有效，1 项通过。
-- Timeline + AgentRunHeader 两文件 40 项通过；验证工具错误不会误判为整轮失败。
-- 三个改动的 Dart 文件分析无问题。
-- 同步修正中英文 subagent schema 中“全部角色继承所有能力”的过时说明。
+- Add a real ChatMessageList widget use case: Retain part of the text and display the failed card, serialize/restore it, and 1 pass.
+- Timeline + AgentRunHeader 40 items for both files; verification tool errors do not misjudge the entire round of failure.
+- Three changes to the Dart file analysis are no problem.
+- Simultaneously fix the outdated description of "All roles inherit all abilities" in the Chinese-English subagent schema.
 
-## 验收边界
+## Acceptance boundary
 
-模拟器未安装 Shizuku，当前父级目录未暴露高权限工具；不能把角色拒绝测试当作真实高权限审批弹窗 allow/deny 验收。该审批继承路径此前已有原生 Dispatcher/Orchestrator allow/deny 自动化测试。
+The emulator does not have Shizuku installed, and the current parent directory does not expose the high-permissions tool; the role rejection test cannot be used as a real high permission approval pop-up window allow/deny acceptance. The approval inheritance path has previously been native Dispatcher/Orchestrator allow/deny automated testing.
 
-本次 SSE 测的是连接实际关闭，不代表没有任何错误信号的半开连接。没有增加静默重试或固定运行时长上限。
+This SSE test is the connection is actually closed, does not mean that there is no error signal of the half-open connection. There is no increase in silent retry or fixed run-time long upper limit.
 
-截图位于 docs/verification/role-protections-e2e-20260906/。本地请求日志 /tmp/oob-role-fixture.log，只记录请求序号/工具数量/断言结果。
+The screenshot is located at docs/verification/role-protections-e2e-20260906/. The local request log /tmp/oob-role-fixture.log, only the request serial number/tool number/assertion result is recorded.
 
 
-## 最终修正版复测
+## Final revision retest
 
-- 整合构建及 AgentToolDefinitionsSubagentTest 成功，日志 /tmp/oob-failure-acceptance-final-build.log（BUILD SUCCESSFUL）。首次构建遇到共享工作区并行构建中间产物冲突，保留失败日志 /tmp/oob-failure-acceptance-apk.log；未安装失败构建产物。
-- adb install -r 返回 Success；强制停止并重新启动 App 后，原 OOB_DISCONNECT 历史展示 Failed、失败卡片与原部分正文。
-- 新发送 OOB_DISCONNECT_R2：仅请求 #11，显示 Failed/本轮执行失败，部分正文保留。
-- 再发送 OOB_ROLE_GUARDS_R2：请求 #12–17，两子任务越权 file_write 仍被拒绝，父级返回 OOB_ROLE_GUARDS_PASS。
-- 再次强制停止/重开：R2 失败与成功结果都保留，fixture 请求序号仍停在 #17，没有自动重放。目标工作区没有测试用的禁止写入文件。
-- 原 scene.dispatch.model 已恢复为验收前的 debug-llmthu-glm / GLM-5.1；没有删除原 Provider 或原会话。
+- Integrated build and AgentToolDefinitionsSubagentTest success, log /tmp/oob-failure-acceptance-final-build.log (BUILD SUCCESSFUL). For the first time, the build encounters a shared workspace in parallel to build an intermediates conflict, retaining the failure log /tmp/oob-failure-acceptance-apk.log;The failed build product was not installed.
+- adb install -r Returns Success; after forcing the stop and restarting the app, the original OOB_DISCONNECT history shows Failed, failed cards, and the original body.
+- Newly sent OOB_DISCONNECT_R2: only #11 is requested, showing Failed/This round of execution failed, and part of the text is retained.
+- Send OOB_ROLE_GUARDS_R2: request #12–17, the two sub-tasks are overstepped file_write is still rejected, and the parent returns OOB_ROLE_GUARDS_PASS.
+- Forced stop/reopening again: R2 failure and success result are retained, fixed request serial number still stops at #17, no automatic replay. The target workspace does not have a test-banned writing to the file.
+- The original scene.dispatch.model has been restored to debug-llmthu-glm/GLM-5.1 before acceptance; no original provider or original session was deleted.
 
-收尾：回到验收前会话，通过真实模型选择器选回 GLM-5.1，语义标签确认；关闭本地 fixture 服务。测试对话和截图保留，未清除应用数据。
+End: Back to the pre-acceptance session, select GLM-5.1 through the real model selector, semantic label confirmation; close the local fixture service. Test conversations and screenshots are retained without clearing the app data.

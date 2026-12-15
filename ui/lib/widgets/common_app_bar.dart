@@ -4,60 +4,60 @@ import 'package:ui/core/router/go_router_manager.dart';
 import 'package:ui/l10n/l10n.dart';
 import 'package:ui/theme/theme_context.dart';
 import 'package:ui/widgets/ai_generated_badge.dart';
-import 'package:ui/widgets/omni_circle_button.dart';
-import 'package:ui/widgets/omni_adaptive_layout.dart';
+import 'package:ui/widgets/clawbot_circle_button.dart';
+import 'package:ui/widgets/clawbot_adaptive_layout.dart';
 
-/// 通用 AppBar 组件
+/// Universal AppBar Components
 ///
-/// 统一应用内页面的顶部导航栏样式，支持多种展示模式：
-/// - 简单返回模式：仅显示返回按钮
-/// - 标题模式：显示居中标题 + 返回按钮
-/// - 带 AI 标签模式：标题 + AI 标签 + 返回按钮
-/// - 完整模式：标题 + AI 标签 + 返回按钮 + 右侧操作
+/// Unify the top navigation bar style of the in-app page with support for multiple display modes:
+///- Simple return mode: only the return button is displayed
+///- Title Mode: Displays the centerhead + return button
+///- with AI Tag Mode: Title + AI Tag + Back button
+///- Full mode: Title + AI Tag + Back button + Right Action
 class CommonAppBar extends StatelessWidget implements PreferredSizeWidget {
-  /// 标题文字（可选，不传则不显示标题区域）
+  /// Title text (optional, no transmission does not show the title area)
   final String? title;
 
-  /// 自定义标题区域（优先级高于 title）
+  //Custom title area (priority higher than title)
   final Widget? titleWidget;
 
-  /// 是否显示 AI 生成标签（仅在有标题时生效）
+  /// Whether the AI generates the label is displayed (effective only when there is a title)
   final bool showAiBadge;
 
-  /// 返回按钮点击回调（默认执行 GoRouterManager.pop()）
+  /// Return button click callback (default to GoRouterManager.pop())
   final VoidCallback? onBackPressed;
 
-  /// 右侧操作区域（可选）
+  /// Right operating area (optional)
   final Widget? trailing;
 
-  /// 右侧操作列表（优先级高于 trailing）
+  /// The right side of the operation list (priority higher than trailing)
   final List<Widget>? actions;
 
-  /// 是否显示默认返回按钮
+  /// Whether the default return button appears
   final bool showLeading;
 
-  /// 自定义左侧区域
+  //Customize the left area
   final Widget? leading;
 
-  /// 左侧区域宽度
+  /// Width of the left area
   final double? leadingWidth;
 
-  /// 返回图标颜色
+  /// Back to icon color
   final Color? backIconColor;
 
-  /// 标题文字样式（可选，有默认值）
+  /// Title text style (optional, default value)
   final TextStyle? titleStyle;
 
-  /// AppBar 高度
+  //The AppBar Height
   final double height;
 
-  /// 背景色
+  /// Background color
   final Color? backgroundColor;
 
-  /// 是否作为 Scaffold.appBar 使用
+  /// Whether to use as Scaffold.appBar
   final bool primary;
 
-  /// 标题是否居中
+  //The title is in the middle.
   final bool centerTitle;
 
   const CommonAppBar({
@@ -84,7 +84,7 @@ class CommonAppBar extends StatelessWidget implements PreferredSizeWidget {
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     final resolvedTitleColor = titleStyle?.color ?? palette.textPrimary;
     final resolvedBackIconColor = backIconColor ?? resolvedTitleColor;
     final resolvedBackgroundColor =
@@ -93,7 +93,7 @@ class CommonAppBar extends StatelessWidget implements PreferredSizeWidget {
         leading ??
         (showLeading
             ? Center(
-                child: OmniCircleButton(
+                child: ClawBotCircleButton(
                   icon: LucideIcons.chevronLeft,
                   tooltip: MaterialLocalizations.of(context).backButtonTooltip,
                   onPressed: onBackPressed ?? () => GoRouterManager.pop(),
@@ -105,7 +105,7 @@ class CommonAppBar extends StatelessWidget implements PreferredSizeWidget {
 
     final resolvedActions = actions ?? (trailing == null ? null : [trailing!]);
 
-    return OmniContentWidth(
+    return ClawBotContentWidth(
       child: AppBar(
         // Elastic controls may paint below the toolbar while being pulled.
         clipBehavior: Clip.none,

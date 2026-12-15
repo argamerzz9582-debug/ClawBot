@@ -1,8 +1,8 @@
 part of 'chat_widgets.dart';
 
-/// 消息列表
-/// 供消息锚点导航等外部入口按 timeline entry 平滑跳转消息列表。
-/// 由 [_ChatMessageListState] 在生命周期内挂载/卸载自身。
+/// List of messages
+/// Smooth jump message list by pressing the timeline entry for external entrys such as message anchor navigation.
+/// By [_ChatMessageListState] mounts/uninstalls itself over the lifetime.
 class ChatMessageListNavigator {
   _ChatMessageListState? _state;
 
@@ -18,8 +18,8 @@ class ChatMessageListNavigator {
     }
   }
 
-  /// 平滑滚动到 [AgentRunTimelineEntry.key] 对应的行。
-  /// 返回是否成功定位（列表未挂载或条目不存在时为 false）。
+  /// Smoothly scroll to the line corresponding to [AgentRunTimelineEntry.key].
+  /// Returns whether the location is successful (false when the list is not mounted or the entry does not exist).
   Future<bool> animateToEntry(String entryKey) {
     final state = _state;
     if (state == null) {
@@ -285,9 +285,9 @@ class _ChatMessageListState extends State<ChatMessageList> {
     if (!mounted) {
       return;
     }
-    // 流式追加文本这类 content 级变更由每行的 ValueListenableBuilder 精确
-    // 刷新，这里不再整表 setState（否则每个 chunk 都会重跑时间线分组和
-    // 全部可见行的 itemBuilder）。结构变化仍走完整重建。
+    // Streaming append text such as content level change by each line of ValueListenableBuilder accurate
+    // Refresh, here is no longer the whole table setState (otherwise each chunk will run the time line grouping and
+    // All can be seen line itemBuilder). Structural changes are still being completely rebuilt.
     if (_observableMessages?.lastMutationKind ==
         ChatMessageListMutationKind.content) {
       // Content-only rows rebuild through their item notifier, so
@@ -386,7 +386,7 @@ class _ChatMessageListState extends State<ChatMessageList> {
   }
 
   void _pruneEntryRowKeys(List<AgentRunTimelineEntry> entries) {
-    // 只在 key 数量明显超过当前条目时清理，避免每帧做 set 差集。
+    // Clean up only when the number of keys is significantly greater than the current entry, and avoid set-by-set sets per frame.
     if (_entryRowKeys.length <= entries.length + 32) {
       return;
     }
@@ -397,10 +397,10 @@ class _ChatMessageListState extends State<ChatMessageList> {
   static const Cubic _kJumpSettleCurve = Cubic(0.25, 1, 0.5, 1);
   static const double _kJumpAlignment = 0.04;
 
-  /// 平滑跳转到指定 timeline entry：
-  /// 目标行已布局时直接 ensureVisible；否则按平均行高估算目标偏移，
-  /// 长距离先瞬移到目标一屏之外再平滑落位（保持总动画时长恒定），
-  /// 短距离用短程动画逼近并循环修正，直到目标行被布局。
+  /// Smooth jump to the specified timeline entry:
+  /// The target line is directly ensureVisible when it has been laid out; otherwise, the target deviation is estimated at average row height,
+  /// Long distance first moved to the target screen and then smoothed the drop (maintain a constant total animation time),
+  /// Short-range animations approcate and cycle correction until the target row is laid out.
   Future<bool> _animateToEntryKey(String entryKey) async {
     final scrollController = widget.scrollController;
     if (!scrollController.hasClients) {
@@ -408,7 +408,7 @@ class _ChatMessageListState extends State<ChatMessageList> {
     }
     final jumpSerial = ++_navigatorJumpSerial;
     _navigatorJumpUserInterrupted = false;
-    // 关闭自动吸底，避免流式更新在跳转后把视口拽回底部。
+    // Turn off the automatic bottom absorption to prevent the flow update from twiping the view port back to the bottom after the jump.
     _autoStickToLatest = false;
     _outerScrollWasUserDriven = false;
 
@@ -425,8 +425,8 @@ class _ChatMessageListState extends State<ChatMessageList> {
         duration: const Duration(milliseconds: 340),
         curve: _kJumpSettleCurve,
       );
-      // 落点校验：流式内容撑高行等布局变化可能打断 ensureVisible，
-      // 导致动画停在半路，补一次短修正。
+      // Falling point check: layout changes such as streaming content support high lines may interrupt ensureVisible,
+      // This causes the animation to stop halfway and make up a short correction.
       if (!cancelled()) {
         await WidgetsBinding.instance.endOfFrame;
         final verifyContext = _entryRowKeys[entryKey]?.currentContext;
@@ -439,7 +439,7 @@ class _ChatMessageListState extends State<ChatMessageList> {
           );
         }
       }
-      // 跳到最新消息附近时恢复自动吸底，让后续流式输出继续跟随。
+      // Recover automatic bottom absorption when jumping near the latest news, so that the subsequent streaming output continues to follow.
       if (jumpSerial == _navigatorJumpSerial &&
           !_navigatorJumpUserInterrupted &&
           _isNearLatest(null, _latestEdgeTolerance)) {
@@ -477,7 +477,7 @@ class _ChatMessageListState extends State<ChatMessageList> {
               .toDouble();
       final distance = (estimatedTarget - position.pixels).abs();
       if (distance > position.viewportDimension * 1.4) {
-        // 长距离：瞬移到估算点一屏之外的近端，让最终动画始终只滚一屏左右。
+        // Long distance: Move to the near end of the screen outside the estimation point, so that the final animation is always only about one screen.
         final approachOffset =
             (estimatedTarget +
                     (position.pixels > estimatedTarget
@@ -487,7 +487,7 @@ class _ChatMessageListState extends State<ChatMessageList> {
                 .toDouble();
         position.jumpTo(approachOffset);
       } else {
-        // 近距离但目标行还没建出来：短程动画逼近估算点后重试。
+        // Close to the target line has not yet been built: short-range animation closes to the estimation point and retries.
         await position.animateTo(
           estimatedTarget,
           duration: Duration(
@@ -554,9 +554,9 @@ class _ChatMessageListState extends State<ChatMessageList> {
     return listenables;
   }
 
-  /// 时间线分组按 structureRevision 缓存：content 级流式更新与父层
-  /// （键盘高度、翻页过渡等）触发的重建直接复用上次分组结果，避免每帧
-  /// 对全部消息重跑 O(n·g) 的分组扫描。
+  /// Timeline grouping by structureRevision cache: content level streaming update with parent layer
+  /// (Keyboard height, page-turning transition, etc.) triggered by the reconstruction directly reusing the last grouping result to avoid each frame
+  /// Group scan of all messages to run O(n·g).
   List<AgentRunTimelineEntry> _resolveTimelineEntries(
     List<ChatMessageModel> messageSource,
   ) {
@@ -690,7 +690,7 @@ class _ChatMessageListState extends State<ChatMessageList> {
   Widget build(BuildContext context) {
     final pageBackgroundColor =
         !widget.appearanceConfig.isActive && context.isDarkTheme
-        ? context.omniPalette.pageBackground
+        ? context.clawbotPalette.pageBackground
         : null;
 
     final messageSource = _observableMessages ?? widget.messages;
@@ -704,12 +704,12 @@ class _ChatMessageListState extends State<ChatMessageList> {
               AppBackgroundTextColorMode.custom;
       final greeting = ChatEmptyGreeting(
         primaryTextColor: usePaletteText
-            ? context.omniPalette.textPrimary
+            ? context.clawbotPalette.textPrimary
             : widget.visualProfile.primaryTextColor,
         secondaryTextColor: usePaletteText
-            ? context.omniPalette.textSecondary
+            ? context.clawbotPalette.textSecondary
             : widget.visualProfile.secondaryTextColor,
-        accentColor: context.omniPalette.accentPrimary,
+        accentColor: context.clawbotPalette.accentPrimary,
         quickPrompts: widget.emptyGreetingQuickPrompts,
         pinnedQuickPromptIds: widget.emptyGreetingPinnedQuickPromptIds,
         onQuickPromptSelected: widget.onQuickPromptSelected,

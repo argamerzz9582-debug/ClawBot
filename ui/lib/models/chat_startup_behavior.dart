@@ -17,7 +17,7 @@ enum ChatStartupBehavior {
   }
 
   String get legacyLabel => switch (this) {
-    ChatStartupBehavior.resumeLast => '恢复上次关闭对话',
-    ChatStartupBehavior.newConversation => '新对话',
+    ChatStartupBehavior.resumeLast => 'Resume Last Chat',
+    ChatStartupBehavior.newConversation => 'The New Dialogue',
   };
 }

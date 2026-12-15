@@ -3,7 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:ui/core/router/go_router_manager.dart';
 import 'package:ui/features/home/pages/command_overlay/services/manual_recording_permission_guard.dart';
-import 'package:ui/features/task/run_log/omniflow_tool_client.dart';
+import 'package:ui/features/task/run_log/clawbot_flow_tool_client.dart';
 import 'package:ui/services/screen_dialog_service.dart';
 import 'package:ui/utils/ui.dart';
 
@@ -32,12 +32,12 @@ class ManualRecordingFlowController {
   static bool isCommand(String messageText) {
     final normalized = messageText.trim().toLowerCase();
     return normalized == '/record' ||
-        normalized == '手动录制' ||
-        normalized == '开始手动录制' ||
-        normalized == '人工录制' ||
-        normalized == '录制轨迹' ||
-        normalized == '开始录制轨迹' ||
-        normalized == '轨迹录制' ||
+        normalized == '\u{624b}\u{52a8}\u{5f55}\u{5236}' ||
+        normalized == '\u{5f00}\u{59cb}\u{624b}\u{52a8}\u{5f55}\u{5236}' ||
+        normalized == '\u{4eba}\u{5de5}\u{5f55}\u{5236}' ||
+        normalized == '\u{5f55}\u{5236}\u{8f68}\u{8ff9}' ||
+        normalized == '\u{5f00}\u{59cb}\u{5f55}\u{5236}\u{8f68}\u{8ff9}' ||
+        normalized == '\u{8f68}\u{8ff9}\u{5f55}\u{5236}' ||
         normalized == 'manual recording' ||
         normalized == 'manual record' ||
         normalized == 'record trajectory' ||
@@ -61,7 +61,6 @@ class ManualRecordingFlowController {
     ManualRecordingAuthorizer? ensureAuthorized,
     ManualRecordingNativeStarter? startNativeRecording,
   }) async {
-    final locale = Localizations.localeOf(context);
     final canRecord =
         await (ensureAuthorized ??
                 ManualRecordingPermissionGuard.ensureAuthorized)
@@ -89,13 +88,9 @@ class ManualRecordingFlowController {
         messageIds = addUserMessage(normalizedUserMessage);
         await afterUserMessageAdded?.call(messageIds);
       }
-      final recordingName = _text(locale, '手动录制', 'Manual recording');
+      final recordingName = 'Manual recording';
       showToast(
-        _text(
-          locale,
-          '手动录制已就绪，请在悬浮控件中开始，完成后点击「完成」。',
-          'Manual recording is ready. Start from the floating control and tap Finish when done.',
-        ),
+        'Manual recording is ready. Start from the floating control and tap Finish when done.',
       );
       final hideNativeSurface =
           beforeNativeRecording ?? ScreenDialogService.hideForExternalActivity;
@@ -114,7 +109,7 @@ class ManualRecordingFlowController {
                   : normalizedUserMessage,
               enableDebugScreenshots: recordDebugScreenshots,
             )
-          : await OmniFlowToolClient.startHumanTrajectoryLearning(
+          : await ClawBotFlowToolClient.startHumanTrajectoryLearning(
               name: recordingName,
               description: normalizedUserMessage.isEmpty
                   ? recordingName
@@ -127,7 +122,7 @@ class ManualRecordingFlowController {
       if (resultMessageId != null) {
         insertResultMessage?.call(resultMessageId, result);
       }
-      _showCompletionToast(locale, result);
+      _showCompletionToast(result);
     } catch (error) {
       await restoreNativeSurfaceIfNeeded();
       if (!isMounted()) return true;
@@ -167,23 +162,15 @@ class ManualRecordingFlowController {
     );
   }
 
-  static void _showCompletionToast(Locale locale, Map<String, dynamic> result) {
+  static void _showCompletionToast(Map<String, dynamic> result) {
     final recordingSuccess = _recordingSucceeded(result);
-    final conversionSuccess = hasOmniFlowRegisteredFunction(result);
+    final conversionSuccess = hasClawBotFlowRegisteredFunction(result);
     showToast(
       recordingSuccess
           ? (conversionSuccess
-                ? _text(
-                    locale,
-                    '手动录制完成，复用指令已保存',
-                    'Recording complete. Reusable command saved.',
-                  )
-                : _text(
-                    locale,
-                    '手动录制完成，RunLog 已保存；复用指令生成失败',
-                    'Recording complete and RunLog saved, but reusable command creation failed.',
-                  ))
-          : _text(locale, '手动录制失败', 'Manual recording failed'),
+                ? 'Recording complete. Reusable command saved.'
+                : 'Recording complete and RunLog saved, but reusable command creation failed.')
+          : 'Manual recording failed',
       type: recordingSuccess ? ToastType.success : ToastType.error,
     );
   }
@@ -193,7 +180,7 @@ class ManualRecordingFlowController {
   }
 
   static Future<void> openRunLogList() async {
-    GoRouterManager.push('/task/omniflow?tab=run_logs');
+    GoRouterManager.push('/task/clawbot_flow?tab=run_logs');
   }
 
   static Future<void> openPreviousRunLog(
@@ -202,9 +189,8 @@ class ManualRecordingFlowController {
     bool isBusy = false,
   }) async {
     if (isBusy) return;
-    final locale = Localizations.localeOf(context);
     try {
-      final snapshot = await OmniFlowToolClient.listRunLogs(limit: 1);
+      final snapshot = await ClawBotFlowToolClient.listRunLogs(limit: 1);
       if (!isMounted()) return;
       Map<String, dynamic>? latest;
       final rawRuns = snapshot['runs'];
@@ -222,7 +208,7 @@ class ManualRecordingFlowController {
       }
       if (latest == null) {
         showToast(
-          _text(locale, '暂无可查看的 RunLog', 'No RunLog available'),
+          'No RunLog available',
           type: ToastType.warning,
         );
         return;
@@ -237,6 +223,4 @@ class ManualRecordingFlowController {
     }
   }
 
-  static String _text(Locale locale, String zh, String en) =>
-      locale.languageCode == 'en' ? en : zh;
 }

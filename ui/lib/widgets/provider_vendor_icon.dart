@@ -3,10 +3,10 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:ui/services/model_vendor_catalog.dart';
 import 'package:ui/theme/theme_context.dart';
 
-/// 模型厂商图标。
+/// Model manufacturer icon.
 ///
-/// 彩色品牌图标直接渲染；单色图标按主题文字色着色；[vendor] 为空（未识别厂商）
-/// 时显示通用占位图标。[disabled] 时整体降低透明度。
+/// Color brand icon direct rendering; monochrome icon coloring by the subject text color; [vendor] is empty (unrecognized manufacturer)
+/// Displays a generic place-in-place icon. [disabled] reduces transparency as a whole.
 class ProviderVendorIcon extends StatelessWidget {
   const ProviderVendorIcon({
     super.key,
@@ -21,16 +21,16 @@ class ProviderVendorIcon extends StatelessWidget {
   final double size;
   final bool disabled;
 
-  /// 单色图标与占位图标的着色；默认取主题次级文字色。
+  /// Coloring of monochrome icons and place-in-place icons; default to the subject sub-text color.
   final Color? monochromeColor;
 
-  /// 设为 true 时,即使品牌图标本身是彩色,也强制按 [monochromeColor] 着色。
-  /// 用于需要图标融入主题色的场景（如输入框内的模型选择按钮)。
+  /// When set to true, even if the brand icon itself is colored, it is forced to be colored by [monochromeColor].
+  /// For scenes that require icons to be incorporated into the theme color (such as the Model Selection button in the input box).
   final bool forceMonochrome;
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     final tint = monochromeColor ?? palette.textSecondary;
     final resolved = vendor;
 

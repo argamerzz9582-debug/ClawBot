@@ -13,7 +13,7 @@ import 'package:ui/services/models_dev_catalog_service.dart';
 import 'package:ui/services/storage_service.dart';
 import 'package:ui/theme/app_theme.dart';
 import 'package:ui/widgets/settings_ui.dart';
-import 'package:ui/widgets/omni_menu.dart';
+import 'package:ui/widgets/clawbot_menu.dart';
 import 'package:ui/widgets/provider_vendor_icon.dart';
 
 class _SvgTestAssetBundle extends CachingAssetBundle {
@@ -55,9 +55,9 @@ const _modelsDevCatalogJson = '''
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  const channel = MethodChannel('cn.com.omnimind.bot/AssistCoreEvent');
-  const agentRuntimeChannel = MethodChannel('cn.com.omnimind.bot/AgentRuntime');
-  Widget buildTestApp(Widget child, {Locale locale = const Locale('zh')}) {
+  const channel = MethodChannel('com.clawbot.ai/AssistCoreEvent');
+  const agentRuntimeChannel = MethodChannel('com.clawbot.ai/AgentRuntime');
+  Widget buildTestApp(Widget child, {Locale locale = const Locale('en')}) {
     return MaterialApp(
       theme: AppTheme.lightTheme,
       darkTheme: AppTheme.darkTheme,
@@ -247,11 +247,11 @@ void main() {
                   },
                   if (includeOfficialProvider)
                     <String, dynamic>{
-                      'id': 'omnibot-official-ai',
-                      'name': 'OmniBot 官方 AI',
+                      'id': 'clawbot-official-ai',
+                      'name': 'ClawBot 官方 AI',
                       'baseUrl': 'https://official.example/ai',
                       'configured': true,
-                      'sourceType': 'omnibot_official',
+                      'sourceType': 'clawbot_official',
                       'readOnly': true,
                       'ready': true,
                       'revision': 0,
@@ -273,9 +273,9 @@ void main() {
               }
               final pending = providerFetchCompleter;
               final isOfficialRequest =
-                  arguments['profileId'] == 'omnibot-official-ai' ||
+                  arguments['profileId'] == 'clawbot-official-ai' ||
                   (arguments['profileId'] == 'provider-1' &&
-                      providerSourceType == 'omnibot_official');
+                      providerSourceType == 'clawbot_official');
               if (isOfficialRequest) {
                 final capability = arguments['capability']?.toString() ?? '';
                 final capabilityPending =
@@ -284,7 +284,7 @@ void main() {
                   return capabilityPending.future;
                 }
                 return officialFetchResponsesByCapability[capability] ??
-                    (arguments['profileId'] == 'omnibot-official-ai'
+                    (arguments['profileId'] == 'clawbot-official-ai'
                         ? officialFetchResponse
                         : providerFetchResponse);
               }
@@ -393,12 +393,12 @@ void main() {
       await tester.pumpAndSettle();
       final toggle = find.byKey(const Key('scene-title-enabled-switch'));
       expect(toggle, findsOneWidget);
-      expect(tester.widget<OmniSettingsSwitch>(toggle).value, isTrue);
+      expect(tester.widget<ClawBotSettingsSwitch>(toggle).value, isTrue);
       await tester.ensureVisible(toggle);
       await tester.tap(toggle);
       await tester.pumpAndSettle();
       expect(titleEnabled, isFalse);
-      expect(tester.widget<OmniSettingsSwitch>(toggle).value, isFalse);
+      expect(tester.widget<ClawBotSettingsSwitch>(toggle).value, isFalse);
     },
   );
 
@@ -546,7 +546,7 @@ void main() {
 
   testWidgets('official catalog refreshes automatically', (tester) async {
     providerBaseUrl = 'https://official.example/ai';
-    providerSourceType = 'omnibot_official';
+    providerSourceType = 'clawbot_official';
     providerReadOnly = true;
     providerFetchResponse = <Map<String, dynamic>>[
       <String, dynamic>{'id': 'official-model'},
@@ -589,7 +589,7 @@ void main() {
     );
     await tester.pumpAndSettle();
     expect(find.text('Provider One'), findsOneWidget);
-    expect(find.text('OmniBot 官方 AI'), findsOneWidget);
+    expect(find.text('ClawBot 官方 AI'), findsOneWidget);
     expect(find.text('byok-model'), findsOneWidget);
 
     expect(find.text('official-model'), findsOneWidget);
@@ -624,7 +624,7 @@ void main() {
       expect(
         providerFetchArguments.any(
           (arguments) =>
-              arguments['profileId'] == 'omnibot-official-ai' &&
+              arguments['profileId'] == 'clawbot-official-ai' &&
               arguments['capability'] == 'embedding',
         ),
         isTrue,
@@ -673,7 +673,7 @@ void main() {
     await tester.pump(const Duration(milliseconds: 300));
 
     expect(find.byType(CircularProgressIndicator), findsNothing);
-    expect(find.text('OmniBot 官方 AI'), findsOneWidget);
+    expect(find.text('ClawBot 官方 AI'), findsOneWidget);
     expect(find.text('official-text-model'), findsOneWidget);
 
     embeddingPending.complete(<Map<String, dynamic>>[
@@ -713,14 +713,14 @@ void main() {
     );
     await tester.pump();
     expect(find.byType(CircularProgressIndicator), findsOneWidget);
-    expect(find.text('OmniBot 官方 AI'), findsNothing);
+    expect(find.text('ClawBot 官方 AI'), findsNothing);
 
     embeddingPending.complete(<Map<String, dynamic>>[
       <String, dynamic>{'id': 'official-embedding-model'},
     ]);
     await tester.pumpAndSettle();
 
-    expect(find.text('OmniBot 官方 AI'), findsOneWidget);
+    expect(find.text('ClawBot 官方 AI'), findsOneWidget);
     expect(find.text('official-embedding-model'), findsOneWidget);
     expect(find.text('official-text-model'), findsNothing);
   });
@@ -760,7 +760,7 @@ void main() {
       sceneBindings = <Map<String, dynamic>>[
         {
           'sceneId': 'scene.vlm.operation.primary',
-          'providerProfileId': 'omnibot-official-ai',
+          'providerProfileId': 'clawbot-official-ai',
           'modelId': 'official-gui-model',
         },
       ];
@@ -807,19 +807,19 @@ void main() {
       );
       await tester.tap(selector);
       await tester.pumpAndSettle();
-      final dropdown = tester.widget<OmniSettingsDropdown>(
+      final dropdown = tester.widget<ClawBotSettingsDropdown>(
         find.ancestor(
           of: selector,
           matching: find.byWidgetPredicate(
-            (widget) => widget is OmniSettingsDropdown,
+            (widget) => widget is ClawBotSettingsDropdown,
           ),
         ),
       );
       expect(dropdown.maxWidth, 164);
       expect(dropdown.menuMinWidth, 188);
-      expect(find.byType(OmniSettingsSearchField), findsOneWidget);
+      expect(find.byType(ClawBotSettingsSearchField), findsOneWidget);
       expect(find.text('gpt-5.4'), findsNWidgets(2));
-      expect(find.textContaining('恢复默认'), findsNothing);
+      expect(find.textContaining('Restore default'), findsNothing);
       expect(
         tester
             .widgetList<ProviderVendorIcon>(find.byType(ProviderVendorIcon))
@@ -836,20 +836,20 @@ void main() {
       expect(sceneBindings.single, containsPair('modelId', 'gpt-5.4'));
       expect(
         sceneBindings.single,
-        containsPair('providerProfileId', 'omnibot-official-ai'),
+        containsPair('providerProfileId', 'clawbot-official-ai'),
       );
       expect(providerFetchCount, fetchCountBeforeOpen);
 
       await tester.tap(selector);
       await tester.pumpAndSettle();
-      final selectedRow = tester.widget<OmniMenuItem>(
+      final selectedRow = tester.widget<ClawBotMenuItem>(
         find.ancestor(
-          of: find.text('OmniBot 官方 AI'),
-          matching: find.byType(OmniMenuItem),
+          of: find.text('ClawBot 官方 AI'),
+          matching: find.byType(ClawBotMenuItem),
         ),
       );
       expect(selectedRow.selected, isTrue);
-      expect(find.textContaining('恢复默认'), findsNothing);
+      expect(find.textContaining('Restore default'), findsNothing);
       // Channel text also remains searchable and determines the saved binding.
       await tester.enterText(find.byType(TextField), 'Provider One');
       await tester.pumpAndSettle();
@@ -860,7 +860,7 @@ void main() {
         sceneBindings.single,
         containsPair('providerProfileId', 'provider-1'),
       );
-      expect(find.byType(OmniSettingsSearchField), findsNothing);
+      expect(find.byType(ClawBotSettingsSearchField), findsNothing);
       expect(tester.takeException(), isNull);
     },
   );
@@ -890,14 +890,14 @@ void main() {
       addTearDown(tester.view.resetViewInsets);
       await tester.pumpAndSettle();
       expect(find.text('custom-model'), findsOneWidget);
-      final bounds = tester.getRect(find.byType(OmniMenuSurface));
+      final bounds = tester.getRect(find.byType(ClawBotMenuSurface));
       expect(bounds.left, greaterThanOrEqualTo(0));
       expect(bounds.right, lessThanOrEqualTo(360));
       expect(bounds.bottom, lessThanOrEqualTo(500));
       expect(tester.takeException(), isNull);
       await tester.tapAt(const Offset(2, 2));
       await tester.pumpAndSettle();
-      expect(find.byType(OmniSettingsSearchField), findsNothing);
+      expect(find.byType(ClawBotSettingsSearchField), findsNothing);
       expect(sceneBindings, isEmpty);
     },
   );
@@ -913,12 +913,12 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    expect(find.text('没有匹配的选项'), findsOneWidget);
-    expect(find.byType(OmniMenuItem), findsNothing);
-    expect(find.textContaining('恢复默认'), findsNothing);
+    expect(find.text('No matching options'), findsOneWidget);
+    expect(find.byType(ClawBotMenuItem), findsNothing);
+    expect(find.textContaining('Restore default'), findsNothing);
     await tester.tapAt(const Offset(2, 2));
     await tester.pumpAndSettle();
-    expect(find.byType(OmniMenuSurface), findsNothing);
+    expect(find.byType(ClawBotMenuSurface), findsNothing);
     expect(sceneBindings, isEmpty);
     expect(tester.takeException(), isNull);
   });
@@ -935,7 +935,7 @@ void main() {
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 50));
 
-    expect(find.text('远程 PC Bridge'), findsWidgets);
+    expect(find.text('Remote PC Bridge'), findsWidgets);
     expect(find.textContaining('本地终端环境 Codex'), findsNothing);
     expect(find.textContaining('自定义 API'), findsNothing);
 
@@ -957,7 +957,7 @@ void main() {
       'remoteBridgeToken': 'test-token',
       'remoteCwd': '/Users/new/project',
     });
-    expect(find.text('已自动保存。'), findsOneWidget);
+    expect(find.text('Autosaved.'), findsOneWidget);
   });
 }
 

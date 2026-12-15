@@ -536,7 +536,7 @@ List<ChatMessageModel> _remoteCodexMessagesFromThreadResponse(
         seq += 1;
         final cardId = '$itemId-agent-thinking';
         // Reasoning items only collapse once the entire turn ends. While the
-        // turn is active, all reasoning cards stay in "正在思考" + expanded —
+        // Turn is active, all reasoning cards stay in "Thinking" + Expand —
         // even if a per-item status flips to "completed" mid-turn.
         final isLoading = isActiveTurn;
         final stage = isLoading

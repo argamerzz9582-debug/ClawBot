@@ -5,7 +5,6 @@ import 'package:ui/theme/theme_context.dart';
 import 'package:ui/widgets/provider_vendor_icon.dart';
 
 import '../onboarding_definitions.dart';
-import '../onboarding_l10n.dart';
 import '../onboarding_provider_controller.dart';
 import '../widgets/onboarding_common.dart';
 import '../widgets/onboarding_option_row.dart';
@@ -28,21 +27,13 @@ class OnboardingProviderSelectionPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return OnboardingPageScaffold(
       icon: LucideIcons.brainCircuit,
-      title: onbTr(context, '选择模型服务商', 'Choose a model provider'),
-      description: onbTr(
-        context,
-        '选择你要使用的模型服务商，下一步填写 API 地址和密钥。',
-        'Choose your model provider, then enter its API endpoint and key.',
-      ),
+      title: 'Choose a model provider',
+      description: 'Choose your model provider, then enter its API endpoint and key.',
       scrollController: scrollController,
       children: [
         if (controller.loading)
           OnboardingLoadingRow(
-            label: onbTr(
-              context,
-              '正在读取已有模型配置…',
-              'Loading existing model settings…',
-            ),
+            label: 'Loading existing model settings…',
           )
         else ...[
           for (var i = 0; i < providerOptions.length; i++) ...[
@@ -72,10 +63,10 @@ class _ProviderRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     final selected = option.id == controller.selectedProviderId;
     final displayLabel = option.id == 'custom'
-        ? onbTr(context, '兼容 API', 'Compatible API')
+        ? 'Compatible API'
         : option.label;
     final vendor = ModelVendorCatalog.byKey(option.vendorKey);
     final iconSurface = switch (option.vendorKey) {

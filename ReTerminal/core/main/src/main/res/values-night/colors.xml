@@ -1,5 +1,5 @@
 <resources>
-    <!-- OmnibotApp dark palette (mirrors ui/theme/Color.kt) -->
+    <!-- ClawBotApp dark palette (mirrors ui/theme/Color.kt) -->
     <color name="md_theme_primary">#98AD90</color>
     <color name="md_theme_onPrimary">#151617</color>
     <color name="md_theme_primaryContainer">#3E473C</color>

@@ -121,16 +121,16 @@ class MyPageState extends State<MyPage> {
                         const EdgeInsets.fromLTRB(24, 0, 24, 40),
                       ),
                       children: [
-                        // 第一组： 震动
+                        // The first group: vibrating.
                         SettingSection(
                           children: [
                             SettingTile(
-                              title: '账号与 AI 服务',
+                              title: 'Account & AI service',
                               onTap: () => GoRouterManager.push('/my/account'),
                             ),
                             SettingTile(
-                              title: '震动反馈',
-                              trailing: OmniSettingsSwitch(
+                              title: 'Vibration feedback',
+                              trailing: ClawBotSettingsSwitch(
                                 value: vibrationEnabled,
                                 onToggle: (val) async {
                                   await CacheUtil.cacheBool("app_vibrate", val);
@@ -143,7 +143,7 @@ class MyPageState extends State<MyPage> {
                               onTap: () {},
                             ),
                             SettingTile(
-                              title: 'MCP 工具',
+                              title: 'MCP Tools',
                               onTap: () =>
                                   GoRouterManager.push('/home/mcp_tools'),
                             ),
@@ -151,15 +151,15 @@ class MyPageState extends State<MyPage> {
                         ),
                         const SizedBox(height: 8),
 
-                        // 第二组：反馈 / 关于
+                        // Group 2: Feedback / About
                         SettingSection(
                           children: [
                             SettingTile(
-                              title: '意见反馈',
+                              title: 'Feedback',
                               onTap: () => GoRouterManager.push('/my/feedback'),
                             ),
                             SettingTile(
-                              title: '关于小万',
+                              title: 'from ClawBot',
                               onTap: () {
                                 GoRouterManager.push('/my/about');
                               },
@@ -173,19 +173,19 @@ class MyPageState extends State<MyPage> {
                 ],
               ),
             ),
-            // 头像组件 - 位于背景和内容区域交界处
+            // Avatar Components - Located at the background and content area junction
             Positioned(
               top: 70,
               left: 0,
               right: 0,
               child: Center(
                 child: ProfileSection(
-                  username: displayName.isEmpty ? '用户名' : displayName,
+                  username: displayName.isEmpty ? 'Username' : displayName,
                   avatarUrl: presetAvatars[avatarIndex],
                   onTap: () {
                     Navigator.push(
                       context,
-                      OmniPageRoute(
+                      ClawBotPageRoute(
                         builder: (context) => EditProfilePage(
                           initialAvatarIndex: avatarIndex,
                           initialNickname: displayName,

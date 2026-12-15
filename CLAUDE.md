@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-OmnibotApp is an AI-powered intelligent robot assistant application for Android. It's a hybrid app combining native Android Kotlin code with Flutter UI, implementing a modular architecture with clear separation of concerns.
+ClawBotApp is an AI-powered intelligent robot assistant application for Android. It's a hybrid app combining native Android Kotlin code with Flutter UI, implementing a modular architecture with clear separation of concerns.
 
 **Key characteristics:**
 - Android app with embedded Flutter UI module
@@ -21,10 +21,10 @@ OmnibotApp is an AI-powered intelligent robot assistant application for Android.
 ./gradlew build
 
 # Build debug APK (develop flavor)
-./gradlew assembleDevelopDebug
+./gradlew assembleDevelopStandardDebug
 
 # Build release APK (production flavor)
-./gradlew assembleProductionRelease
+./gradlew assembleProductionStandardRelease
 
 # Run tests
 ./gradlew test
@@ -36,7 +36,7 @@ OmnibotApp is an AI-powered intelligent robot assistant application for Android.
 ./gradlew lint
 
 # Install debug APK to connected device
-./gradlew installDevelopDebug
+./gradlew installDevelopStandardDebug
 ```
 
 ### Flutter Commands (for ui/ module)
@@ -64,7 +64,7 @@ flutter analyze
 
 ### Module Structure
 ```
-OmnibotApp/
+ClawBotApp/
 ├── app/                 # Main application module (entry point, activities)
 ├── ui/                  # Flutter UI module (cross-platform UI with Riverpod)
 ├── baselib/             # Core libraries (database, networking, auth, storage)
@@ -109,7 +109,7 @@ Directory structure:
 **Database Layer** (`baselib/`)
 - Room database with DAOs for conversations and messages
 - MMKV for lightweight key-value storage
-- Located in `baselib/src/main/java/cn/com/omnimind/baselib/database/`
+- Located in `baselib/src/main/java/com/clawbot/ai/baselib/database/`
 
 **Flutter UI** (`ui/`)
 - Riverpod for state management
@@ -122,12 +122,12 @@ Directory structure:
 The project uses product flavors for different environments:
 
 **develop**: Development environment
-- Optional backend via `OMNIBOT_BASE_URL` (empty by default in open-source mode)
+- Optional backend via `CLAWBOT_BASE_URL` (empty by default in open-source mode)
 - Includes testbot module
 - Debug signing config (Android default debug keystore)
 
 **production**: Production environment
-- Optional backend via `OMNIBOT_BASE_URL` (empty by default in open-source mode)
+- Optional backend via `CLAWBOT_BASE_URL` (empty by default in open-source mode)
 - Excludes testbot module
 - Release signing config with V2/V3 signatures
 
@@ -137,13 +137,13 @@ Optional/required properties in `gradle.properties` or `~/.gradle/gradle.propert
 
 ```properties
 # Optional backend endpoint for self-hosted deployments
-OMNIBOT_BASE_URL=
+CLAWBOT_BASE_URL=
 
 # Required only for release signing
-OMNI_RELEASE_STORE_FILE=/abs/path/release.jks
-OMNI_RELEASE_STORE_PWD=***
-OMNI_RELEASE_KEY_ALIAS=***
-OMNI_RELEASE_KEY_PWD=***
+CLAWBOT_RELEASE_STORE_FILE=/abs/path/release.jks
+CLAWBOT_RELEASE_STORE_PWD=***
+CLAWBOT_RELEASE_KEY_ALIAS=***
+CLAWBOT_RELEASE_KEY_PWD=***
 ```
 
 ## Development Notes
@@ -173,14 +173,14 @@ OMNI_RELEASE_KEY_PWD=***
 - Standard Android permissions as needed
 
 ### Key Files to Understand
-- `app/src/main/java/cn/com/omnimind/bot/App.kt`: Application entry point with MCP integration
-- `assists/src/main/java/cn/com/omnimind/assists/StateMachine.kt`: Task state machine
-- `assists/src/main/java/cn/com/omnimind/assists/AssistsCore.kt`: Task SDK interface
-- `baselib/src/main/java/cn/com/omnimind/baselib/database/`: Database layer
+- `app/src/main/java/com/clawbot/ai/App.kt`: Application entry point with MCP integration
+- `assists/src/main/java/com/clawbot/ai/assists/StateMachine.kt`: Task state machine
+- `assists/src/main/java/com/clawbot/ai/assists/AssistsCore.kt`: Task SDK interface
+- `baselib/src/main/java/com/clawbot/ai/baselib/database/`: Database layer
 
 ### Na Personal Page UI
-- `NaPersonalPage` (`ui/lib/features/home/pages/agent/na_personal_page.dart`) and its child widgets (`na_composio_settings.dart`, `na_connector_grants.dart`, `na_notification_settings.dart`) use the app's shared liquid-glass components: `OmniSegmentedSlider` for the tab row, `OmniGlassCard` (`LiquidGlassStyle.regular`) for cards, `OmniSettingsSearchField` for search, and `OmniCircleButton` for header actions. Do not add page-local card, chip, or search styles to these pages.
-- Na page copy stays short and user-facing: no internal identifiers (Composio/toolkit slugs, account ids, tool versions, revisions, IANA) in the primary UI — collapse them under a 详情/advanced affordance. Prefer one short empty-state line over explanatory paragraphs.
+- `NaPersonalPage` (`ui/lib/features/home/pages/agent/na_personal_page.dart`) and its child widgets (`na_composio_settings.dart`, `na_connector_grants.dart`, `na_notification_settings.dart`) use the app's shared liquid-glass components: `ClawBotSegmentedSlider` for the tab row, `ClawBotGlassCard` (`LiquidGlassStyle.regular`) for cards, `ClawBotSettingsSearchField` for search, and `ClawBotCircleButton` for header actions. Do not add page-local card, chip, or search styles to these pages.
+- Na page copy stays short and user-facing: no internal identifiers (Composio/toolkit slugs, account ids, tool versions, revisions, IANA) in the primary UI — Collapse them under a Details/advanced affordance. Prefer one short empty-state line over explanatory paragraphs.
 
 ## Version Management
 

@@ -1,6 +1,6 @@
 #!/bin/sh
 # ============================================================
-# THIS is the ONLY supported way to install skills for Omnibot.
+# THIS is the ONLY supported way to install skills for ClawBot.
 # NEVER use `npx skills add` — always use this script instead.
 # ============================================================
 set -eu
@@ -81,9 +81,9 @@ REPO_URL="${REPO_URL%.git}"
 # --- Set up directories ---
 
 WORKSPACE_ROOT="${WORKSPACE_ROOT:-/workspace}"
-OMNIBOT_ROOT="${OMNIBOT_ROOT:-$WORKSPACE_ROOT/.omnibot}"
-TARGET_ROOT="${OMNIBOT_SKILLS_ROOT:-$OMNIBOT_ROOT/skills}"
-TMP_BASE="${TMPDIR:-/tmp}/omnibot-skills-clone.$$"
+CLAWBOT_ROOT="${CLAWBOT_ROOT:-$WORKSPACE_ROOT/.clawbot}"
+TARGET_ROOT="${CLAWBOT_SKILLS_ROOT:-$CLAWBOT_ROOT/skills}"
+TMP_BASE="${TMPDIR:-/tmp}/clawbot-skills-clone.$$"
 CLONE_DIR="$TMP_BASE/repo"
 
 cleanup() {
@@ -152,7 +152,7 @@ if [ "$found_count" -eq 0 ]; then
   exit 5
 fi
 
-# --- Copy discovered skills to Omnibot ---
+# --- Copy discovered skills to ClawBot ---
 
 copied_count=0
 
@@ -173,4 +173,4 @@ if [ "$copied_count" -ne "$found_count" ]; then
   exit 6
 fi
 
-echo "Done. Re-run skills_list in Omnibot to verify the new skill entries."
+echo "Done. Re-run skills_list in ClawBot to verify the new skill entries."

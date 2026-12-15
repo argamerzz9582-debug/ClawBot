@@ -45,7 +45,7 @@ void main() {
         expect(find.text('80'), withUsage ? findsOneWidget : findsNothing);
         expect(find.text('40'), withUsage ? findsOneWidget : findsNothing);
         expect(find.text('0'), withUsage ? findsOneWidget : findsNothing);
-        expect(find.textContaining('用时'), findsNothing);
+        expect(find.textContaining('Elapsed'), findsNothing);
         expect(find.textContaining('结束于'), findsNothing);
         expect(tester.takeException(), isNull);
       },
@@ -84,7 +84,7 @@ void main() {
   testWidgets(
     'assistant voice control renders icon-only inline with turn usage metrics',
     (tester) async {
-      const voiceChannel = MethodChannel('cn.com.omnimind.bot/VoicePlayback');
+      const voiceChannel = MethodChannel('com.clawbot.ai/VoicePlayback');
       final voiceCalls = <MethodCall>[];
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
           .setMockMethodCallHandler(voiceChannel, (call) async {
@@ -122,7 +122,7 @@ void main() {
       await tester.pumpWidget(
         MaterialApp(
           theme: AppTheme.lightTheme,
-          locale: const Locale('zh'),
+          locale: const Locale('en'),
           home: Scaffold(
             body: Padding(
               padding: const EdgeInsets.all(16),
@@ -144,8 +144,8 @@ void main() {
       );
       expect(voiceButton, findsOneWidget);
       expect(stopButton, findsOneWidget);
-      expect(find.text('已暂停'), findsNothing);
-      expect(find.text('朗读'), findsNothing);
+      expect(find.text('Paused'), findsNothing);
+      expect(find.text('Read aloud'), findsNothing);
       final voiceRect = tester.getRect(voiceButton);
       expect(voiceRect.top, greaterThanOrEqualTo(proseRect.bottom));
       expect(voiceRect.left, greaterThan(endedRect.right));

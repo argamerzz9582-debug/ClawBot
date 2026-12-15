@@ -1,8 +1,8 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
-import 'package:ui/widgets/omni_glass.dart';
-import 'package:ui/widgets/omni_segmented_slider.dart';
+import 'package:ui/widgets/clawbot_glass.dart';
+import 'package:ui/widgets/clawbot_segmented_slider.dart';
 import 'package:ui/l10n/legacy_text_localizer.dart';
 import 'package:ui/l10n/l10n.dart';
 import 'package:ui/core/mixins/page_lifecycle_mixin.dart';
@@ -27,13 +27,13 @@ import 'package:ui/theme/app_text_styles.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:ui/services/storage_service.dart';
 import 'package:ui/widgets/common_app_bar.dart';
-import 'package:ui/widgets/omni_adaptive_layout.dart';
+import 'package:ui/widgets/clawbot_adaptive_layout.dart';
 
-/// 记忆建议的前三条记录ID存储key
+//The first three records of memory recommendations ID store key
 const String kMemorySuggestionTopThreeIdsKey =
     'memory_suggestion_top_three_ids';
 
-/// 记忆建议的存储key
+//Memory Suggestions for Storage Keys
 const String kMemorySuggestionKey = 'memory_suggestion';
 
 class MemoryCenterPage extends StatefulWidget {
@@ -48,40 +48,40 @@ class MemoryCenterPageState extends State<MemoryCenterPage>
         SingleTickerProviderStateMixin,
         WidgetsBindingObserver,
         PageLifecycleMixin<MemoryCenterPage> {
-  Set<String> selectedTagIds = {}; // 支持多选（all/type/app）
+  Set<String> selectedTagIds = {}; // Support for multiple choices (all/type/app)
 
   List<AppTag> localMemoryTags = [
     // AppTag(
     //   id: 'picture',
-    //   label: '识图',
+    //   label: 'graphic',
     //   count: 2,
     //   svgPath: 'assets/memory/memory_context_icon_dark.svg',
     //   iconBgColor: const Color(0xFFE6F0FE),
     // ),
     // AppTag(
     //   id: 'note',
-    //   label: '笔记',
+    //   label: 'notes',
     //   count: 0,
     //   icon: Icons.dashboard,
     //   iconBgColor: const Color(0xFFFFF3E0),
     // ),
     // AppTag(
     //   id: 'chat',
-    //   label: '聊天',
+    //   label: 'Talk',
     //   count: 0,
     //   icon: Icons.dashboard,
     //   iconBgColor: const Color(0xFFE6F7FF),
     // ),
     // AppTag(
     //   id: 'document',
-    //   label: '文档',
+    //   label: 'Document',
     //   count: 0,
     //   icon: Icons.dashboard,
     //   iconBgColor: const Color(0xFFE6F7ED),
     // ),
     // AppTag(
     //   id: 'video',
-    //   label: '视频',
+    //   label: 'video',
     //   count: 0,
     //   icon: Icons.dashboard,
     //   iconBgColor: const Color(0xFFEFF8E6),
@@ -91,17 +91,17 @@ class MemoryCenterPageState extends State<MemoryCenterPage>
   List<MemoryCardModel> localMemoryCards = [
     // MemoryCardModel(
     //   id: 2,
-    //   title: '购物优惠券学习',
+    //   title: 'Shopping Coupon Learning',
     //   description:
-    //   '书页间满是陕北的风沙气息，满是普通人在时代浪潮中挣扎、奋斗的喘息声。这部横跨十年的长篇小说，没有惊天动地的英雄史诗，没有跌宕起伏的奇幻剧情，却用孙少安、孙少平兄弟的人生轨迹，写尽了平凡人最动人的生命力 —— 那是在苦难里扎根，在挫折中抬头，在日复一日的奔波里，始终对生活抱有热望的力量。书页间满是陕北的风沙气息，满是普通人在时代浪潮中挣扎、奋斗的喘息声。这部横跨十年的长篇小说，没有惊天动地的英雄史诗，没有跌宕起伏的奇幻剧情，却用孙少安、孙少平兄弟的人生轨迹，写尽了平凡人最动人的生命力 —— 那是在苦难里扎根，在挫折中抬头，在日复一日的奔波里，始终对生活抱有热望的力量。\n书页间满是陕北的风沙气息，满是普通人在时代浪潮中挣扎、奋斗的喘息声。这部横跨十年的长篇小说，没有惊天动地的英雄史诗，没有跌宕起伏的奇幻剧情，却用孙少安、孙少平兄弟的人生轨迹，写尽了平凡人最动人的生命力 —— 那是在苦难里扎根，在挫折中抬头，在日复一日的奔波里，始终对生活抱有热望的力量。\n书页间满是陕北的风沙气息，满是普通人在时代浪潮中挣扎、奋斗的喘息声。这部横跨十年的长篇小说，没有惊天动地的英雄史诗，没有跌宕起伏的奇幻剧情，却用孙少安、孙少平兄弟的人生轨迹，写尽了平凡人最动人的生命力 —— 那是在苦难里扎根，在挫折中抬头，在日复一日的奔波里，始终对生活抱有热望的力量。\n书页间满是陕北的风沙气息，满是普通人在时代浪潮中挣扎、奋斗的喘息声。这部横跨十年的长篇小说，没有惊天动地的英雄史诗，没有跌宕起伏的奇幻剧情，却用孙少安、孙少平兄弟的人生轨迹，写尽了平凡人最动人的生命力 —— 那是在苦难里扎根，在挫折中抬头，在日复一日的奔波里，始终对生活抱有热望的力量。',
-    //   // 时间戳表示时间
+    //   The pages are full of the wind and sand of northern Shaanxi, full of the gasps of ordinary people struggling and struggling in the wave of the times. This long novel, spanning ten years, no earth-shattering heroic epic, no ups and downs fantasy plot, but with the life trajectory of Sun Shao'an, Sun Shaoping brothers, wrote the most moving human life of ordinary people - that is, rooted in suffering, in setbacks, in the day-to-day rush, always have the power of life. The page is full of the wind and sand of northern Shaanxi, full of the respite of ordinary people's struggle and struggle in the wave of the times. This long novel, spanning ten years, no earth-shattering heroic epic, no ups and downs fantasy plot, but with the life trajectory of Sun Shao'an, Sun Shaoping brothers, wrote the most moving human life of ordinary people - that is, rooted in suffering, in setbacks, in the day-to-day rush, always have the power of life. \nThe page is full of the wind and sand of northern Shaanxi, full of the respite of ordinary people's struggle and struggle in the wave of the times. This long novel, spanning ten years, no earth-shattering heroic epic, no ups and downs fantasy plot, but with the life trajectory of Sun Shao'an, Sun Shaoping brothers, wrote the most moving human life of ordinary people - that is, rooted in suffering, in setbacks, in the day-to-day rush, always have the power of life. \nThe page is full of the wind and sand of northern Shaanxi, full of the respite of ordinary people's struggle and struggle in the wave of the times. This long novel, spanning ten years, no earth-shattering heroic epic, no ups and downs fantasy plot, but with the life trajectory of Sun Shao'an, Sun Shaoping brothers, wrote the most moving human life of ordinary people - that is, rooted in suffering, in setbacks, in the day-to-day rush, always have the power of life. \nThe page is full of the wind and sand of northern Shaanxi, full of the respite of ordinary people's struggle and struggle in the wave of the times. This long novel, spanning ten years, no earth-shattering heroic epic, no ups and downs fantasy plot, but with the life trajectory of Sun Shao'an, Sun Shaoping brothers, wrote the most moving human life of ordinary people - that is, rooted in suffering, in setbacks, in the day-to-day rush, always have the power of life. ',
+    //   // Timestamp indicates time.
     //   createdAt: 1694857200000,
     //   updatedAt: 1694943600000,
     //   imagePath: 'assets/images/scene1.png',
     //   tags: [
     //     AppTag(
     //       id: 'picture',
-    //       label: '识图',
+    //       label: 'graphic',
     //       count: 5,
     //       svgPath: 'assets/memory/memory_context_icon.svg',
     //       iconBgColor: const Color(0xFFE6F0FE),
@@ -117,7 +117,7 @@ class MemoryCenterPageState extends State<MemoryCenterPage>
   Rect? _longPressedCardRect;
   String? _longPressedCardTime;
 
-  // 选择模式状态
+  // Selecting the Mode State
   bool _isSelectionMode = false;
   Set<int> _selectedCardIds = {};
   final Map<int, workspace_memory.WorkspaceShortMemoryItem> _shortMemoryItems =
@@ -126,11 +126,11 @@ class MemoryCenterPageState extends State<MemoryCenterPage>
   int _shortMemoryLoadGeneration = 0;
   bool _isShortMemoryDeleting = false;
 
-  // LLM 生成的记忆建议
+  // LLMMemory recommendations generated
   String? _memorySuggestion;
   bool _isSuggestionLoading = false;
   late AnimationController _shimmerController;
-  // 用于跟踪上次生成建议时的前三条记录ID
+  // Used to track the first three records when the last recommendation was generated ID
   List<String> _lastTopThreeIds = [];
   Mem0MemorySnapshot _mem0Snapshot = Mem0MemorySnapshot.unconfigured();
   bool _isMem0Loading = false;
@@ -167,7 +167,7 @@ class MemoryCenterPageState extends State<MemoryCenterPage>
   void initState() {
     super.initState();
 
-    // 初始化shimmer动画控制器
+    // Initialization of the Shimmer Animation Controller
     _shimmerController = AnimationController(
       vsync: this,
       duration: const Duration(milliseconds: 1500),
@@ -187,7 +187,7 @@ class MemoryCenterPageState extends State<MemoryCenterPage>
   @override
   void onPageResumed() {
     if (_hasLoadedOnce) {
-      // 应用从后台返回前台，静默刷新
+      // The app returns to the front desk from the background, silently refreshes
       print('MemoryCenterPage resumed - reloading data silently');
       _loadData(silent: true);
     }
@@ -198,8 +198,8 @@ class MemoryCenterPageState extends State<MemoryCenterPage>
     await _loadData(forceMem0Refresh: true);
   }
 
-  // 从数据库加载数据
-  /// [silent] 是否静默刷新（不显示loading）
+  // Loading data from the database
+  /// [silent] Whether to refresh silently (no loading is displayed)
   Future<void> _loadData({
     bool silent = false,
     bool forceMem0Refresh = false,
@@ -278,27 +278,27 @@ class MemoryCenterPageState extends State<MemoryCenterPage>
       _lastTopThreeIds = <String>[];
     });
     return;
-    // 先加载持久化的建议
+    // First, load the recommendation for persistence.
     String? savedSuggestion;
     try {
       savedSuggestion = StorageService.getString(kMemorySuggestionKey);
-      print('加载持久化的记忆建议: $savedSuggestion');
+      print('Loading persistent memory recommendations: $savedSuggestion');
     } catch (e) {
-      print('加载记忆建议失败: $e');
+      print('Loading memory suggestions fail: $e');
     }
 
-    // 检查本地+云端的前三条是否变化，只在变化时生成建议
+    // Check if the first three local+cloud changes and generate recommendations only when changes
     final suggestionContext = _buildMemorySuggestionContext();
     final currentTopThreeIds = suggestionContext.ids;
 
-    // 加载持久化的前三条记录ID
+    // Loading the first three records of persistence ID
     await _loadLastTopThreeIds();
 
     final hasChanged = _hasTopThreeChanged(currentTopThreeIds);
 
     if (hasChanged) {
       _lastTopThreeIds = currentTopThreeIds;
-      // 保存到持久化存储
+      // Save to persistent storage
       await _saveLastTopThreeIds(currentTopThreeIds);
       if (suggestionContext.records.isEmpty) {
         await StorageService.remove(kMemorySuggestionKey);
@@ -308,13 +308,13 @@ class MemoryCenterPageState extends State<MemoryCenterPage>
         });
         return;
       }
-      // 异步生成记忆建议（不阻塞主界面）
+      // Asynchronously Generating Memory Advice (Do Not Block the Main Interface)
       unawaited(_generateMemorySuggestion(suggestionContext.records));
     } else {
       _safeSetState(() {
         _memorySuggestion = _sanitizeMemorySuggestion(savedSuggestion);
         _isSuggestionLoading = false;
-        print('记忆建议未变化，使用持久化数据: $_memorySuggestion');
+        print('Memory recommendations are not changed, using persistence data: $_memorySuggestion');
       });
     }
   }
@@ -485,7 +485,7 @@ class MemoryCenterPageState extends State<MemoryCenterPage>
     return '${text.substring(0, maxLength)}...';
   }
 
-  /// 从持久化存储加载上次的前三条记录ID
+  /// Load the first three records from the persistent storage ID
   Future<void> _loadLastTopThreeIds() async {
     try {
       final savedIds = StorageService.getJson<List<dynamic>>(
@@ -496,47 +496,47 @@ class MemoryCenterPageState extends State<MemoryCenterPage>
             .map((id) => id.toString().trim())
             .where((id) => id.isNotEmpty)
             .toList();
-        print('加载持久化的前三条ID: $_lastTopThreeIds');
+        print('Load the first three ID: $_lastTopThreeIds');
       }
     } catch (e) {
-      print('加载前三条记录ID失败: $e');
+      print('The first three records ID failed: $e');
     }
   }
 
-  /// 保存前三条记录ID到持久化存储
+  //Save the first three records ID to persistent storage
   Future<void> _saveLastTopThreeIds(List<String> ids) async {
     try {
       await StorageService.setJson(kMemorySuggestionTopThreeIdsKey, ids);
-      print('保存前三条ID到持久化存储: $ids');
+      print('Save the first three ID to persistent storage: $ids');
     } catch (e) {
-      print('保存前三条记录ID失败: $e');
+      print('Save the first three records ID Failure: $e');
     }
   }
 
-  /// 检查前三条记录是否变化
+  //Check if the first three records change
   bool _hasTopThreeChanged(List<String> currentTopThreeIds) {
-    // 如果是第一次加载（_lastTopThreeIds为空），返回true
+    // If it is the first load (_lastTopThreeIds is empty), return true
     if (_lastTopThreeIds.isEmpty) {
       return true;
     }
 
-    // 如果数量不同，说明有变化
+    // If the number is different, it means that there is a change.
     if (currentTopThreeIds.length != _lastTopThreeIds.length) {
       return true;
     }
 
-    // 逐个比较ID，如果有任何不同则返回true
+    // Compare ID one by one, return true if there is any difference
     for (int i = 0; i < currentTopThreeIds.length; i++) {
       if (currentTopThreeIds[i] != _lastTopThreeIds[i]) {
         return true;
       }
     }
 
-    // 完全相同，无需更新
+    // It is exactly the same and does not need to be updated.
     return false;
   }
 
-  /// 使用 LLM 生成记忆建议
+  /// Generate memory recommendations with LLM
   Future<void> _generateMemorySuggestion(
     List<Map<String, String>> topRecords,
   ) async {
@@ -573,7 +573,7 @@ class MemoryCenterPageState extends State<MemoryCenterPage>
         });
       }
     } catch (e) {
-      print('生成记忆建议失败: $e');
+      print('Generating memory suggestions fail: $e');
       _safeSetState(() {
         _isSuggestionLoading = false;
       });
@@ -617,7 +617,7 @@ class MemoryCenterPageState extends State<MemoryCenterPage>
         localMemoryTags = [
           AppTag(
             id: 'all',
-            label: context.trLegacy('全部'),
+            label: context.trLegacy('All'),
             count: 0,
             svgPath: 'assets/common/all_icon.svg',
             iconBgColor: Colors.black,
@@ -631,28 +631,17 @@ class MemoryCenterPageState extends State<MemoryCenterPage>
     }
   }
 
-  String _normalizeShortMemoryText(String raw) {
-    final text = raw.trim();
-    if (LegacyTextLocalizer.isEnglish) {
-      return text;
-    }
-    final quickLogPrefix = RegExp(r'^Quick log[:：]?\s*');
-    if (quickLogPrefix.hasMatch(text)) {
-      final content = text.replaceFirst(quickLogPrefix, '');
-      return content.isEmpty ? '日志速记' : '日志速记：$content';
-    }
-    return text;
-  }
+  String _normalizeShortMemoryText(String raw) => raw.trim();
 
   void _enterSelectionMode(MemoryCardModel vm) async {
-    // 进入选择模式，选中当前卡片
+    // Go to Select Mode and select the current card
     _safeSetState(() {
       _isSelectionMode = true;
       _selectedCardIds.add(vm.id);
     });
   }
 
-  // 切换卡片选中状态
+  // Switch card to select status
   void _toggleCardSelection(int cardId) {
     _safeSetState(() {
       if (_selectedCardIds.contains(cardId)) {
@@ -663,7 +652,7 @@ class MemoryCenterPageState extends State<MemoryCenterPage>
     });
   }
 
-  // 退出选择模式
+  // Exit the selection mode
   void _exitSelectionMode() {
     _safeSetState(() {
       _isSelectionMode = false;
@@ -671,14 +660,14 @@ class MemoryCenterPageState extends State<MemoryCenterPage>
     });
   }
 
-  // 全选/全不选
+  // All/no choice.
   void _toggleSelectAll(List<MemoryCardModel> cards) {
     _safeSetState(() {
       if (_selectedCardIds.length == cards.length) {
-        // 已全选，取消全选
+        // All choices have been made, all cancellations have been made.
         _selectedCardIds.clear();
       } else {
-        // 未全选，全选
+        // Not all, all chosen.
         _selectedCardIds = cards.map((c) => c.id).toSet();
       }
     });
@@ -693,9 +682,9 @@ class MemoryCenterPageState extends State<MemoryCenterPage>
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.omniPalette;
-    // 若selectedId对应tag为空，则显示全部
-    // 清理不存在的 tag 选择
+    final palette = context.clawbotPalette;
+    // If selectedId corresponds to an empty tag, then all shows
+    // Clean up the non-existent tag selection
     selectedTagIds = selectedTagIds
         .where((id) => localMemoryTags.any((t) => t.id == id))
         .toSet();
@@ -710,7 +699,7 @@ class MemoryCenterPageState extends State<MemoryCenterPage>
           : CommonAppBar(title: context.l10n.memoryCenterTitle, primary: true),
       body: Stack(
         children: [
-          // 主内容区域
+          // Main content area
           Positioned.fill(
             child: Opacity(
               opacity: _isBlurred ? 0.4 : 1,
@@ -731,11 +720,11 @@ class MemoryCenterPageState extends State<MemoryCenterPage>
                   // ),
                   SafeArea(
                     top: false,
-                    child: OmniContentWidth(
+                    child: ClawBotContentWidth(
                       key: const ValueKey('memory-content-column'),
                       child: Column(
                         children: [
-                          // 主内容
+                          // The main content
                           Expanded(
                             child: _isLoading
                                 ? _buildLoadingIndicator()
@@ -743,7 +732,7 @@ class MemoryCenterPageState extends State<MemoryCenterPage>
                                 ? _buildEmptyState()
                                 : _buildContent(filteredCards),
                           ),
-                          // 选择模式下的底部删除按钮栏
+                          // Select the bottom delete button bar in mode
                           SelectionBottomBar(
                             isActive: _isSelectionMode,
                             onDeletePressed: _selectedCardIds.isNotEmpty
@@ -758,18 +747,18 @@ class MemoryCenterPageState extends State<MemoryCenterPage>
               ),
             ),
           ),
-          // 模糊时的半透明遮罩层
+          // Translucent Masks in Fuzzy
           if (_isBlurred)
             Positioned.fill(
               child: GestureDetector(
                 onTap: () {
-                  // 点击遮罩层取消模糊
+                  // Click on the mask to cancel the blur
                   Navigator.of(context).pop();
                 },
                 child: Container(color: palette.overlayScrim),
               ),
             ),
-          // 被长按的卡片（不模糊，显示在遮罩层上方）
+          // The card that is long pressed (not blurred, displayed above the mask)
           if (_isBlurred &&
               _longPressedCard != null &&
               _longPressedCardRect != null)
@@ -792,13 +781,13 @@ class MemoryCenterPageState extends State<MemoryCenterPage>
     );
   }
 
-  /// 构建Shimmer加载占位符
+  /// Build Shimmer Loading Potholders
   Widget _buildShimmerPlaceholder({
     required double width,
     required double height,
     BorderRadius? borderRadius,
   }) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     return AnimatedBuilder(
       animation: _shimmerController,
       builder: (context, child) {
@@ -819,10 +808,10 @@ class MemoryCenterPageState extends State<MemoryCenterPage>
   }
 
   Widget _buildMemorySuggestion() {
-    final palette = context.omniPalette;
-    // 默认文案
+    final palette = context.clawbotPalette;
+    // Default copy
     final defaultText = context.l10n.memoryGreeting;
-    // 使用 LLM 生成的建议或默认文案
+    // Suggestions or default copys generated with LLM
     final suggestionText = defaultText;
 
     return Padding(
@@ -833,7 +822,7 @@ class MemoryCenterPageState extends State<MemoryCenterPage>
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             if (_isSuggestionLoading)
-              // 背景骨架屏
+              // Background skeleton screen
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -868,11 +857,11 @@ class MemoryCenterPageState extends State<MemoryCenterPage>
     );
   }
 
-  // 选择模式下的 AppBar
+  // Select the AppBar in mode
   PreferredSizeWidget _buildSelectionAppBar(
     List<MemoryCardModel> filteredCards,
   ) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     final isAllSelected =
         _selectedCardIds.length == filteredCards.length &&
         filteredCards.isNotEmpty;
@@ -889,7 +878,7 @@ class MemoryCenterPageState extends State<MemoryCenterPage>
       leading: TextButton(
         onPressed: _exitSelectionMode,
         child: Text(
-          context.trLegacy('取消'),
+          context.trLegacy('Cancel'),
           style: TextStyle(
             color: palette.accentPrimary,
             fontSize: 14,
@@ -905,7 +894,7 @@ class MemoryCenterPageState extends State<MemoryCenterPage>
             child: Text(
               isAllSelected
                   ? context.l10n.memoryDeselectAll
-                  : context.trLegacy('全选'),
+                  : context.trLegacy('Select all'),
               style: TextStyle(
                 color: palette.accentPrimary,
                 fontSize: 14,
@@ -934,17 +923,17 @@ class MemoryCenterPageState extends State<MemoryCenterPage>
 
   Widget _buildMemoryTabSwitcher() => Padding(
     padding: const EdgeInsets.symmetric(horizontal: 16),
-    child: OmniSegmentedSlider<int>(
+    child: ClawBotSegmentedSlider<int>(
       value: _currentMemoryTab,
       keyPrefix: 'memory-view',
       options: [
-        OmniSegmentedOption(
+        ClawBotSegmentedOption(
           value: _localMemoryTab,
-          label: LegacyTextLocalizer.localize('短期记忆'),
+          label: LegacyTextLocalizer.localize('Short-term Memory'),
         ),
-        OmniSegmentedOption(
+        ClawBotSegmentedOption(
           value: _cloudMemoryTab,
-          label: LegacyTextLocalizer.localize('长期记忆'),
+          label: LegacyTextLocalizer.localize('Long-term Memory'),
         ),
       ],
       onChanged: _isSelectionMode ? null : _switchMemoryTab,
@@ -964,7 +953,7 @@ class MemoryCenterPageState extends State<MemoryCenterPage>
             padding: const EdgeInsets.fromLTRB(18, 0, 18, 12),
             child: Text(
               context.l10n.memoryShortRetention,
-              style: TextStyle(color: context.omniPalette.textSecondary),
+              style: TextStyle(color: context.clawbotPalette.textSecondary),
             ),
           ),
           if (hasLocalMemories)
@@ -973,9 +962,9 @@ class MemoryCenterPageState extends State<MemoryCenterPage>
               child: Row(
                 children: [
                   Text(
-                    LegacyTextLocalizer.localize('短期记忆'),
+                    LegacyTextLocalizer.localize('Short-term Memory'),
                     style: TextStyle(
-                      color: context.omniPalette.textPrimary,
+                      color: context.clawbotPalette.textPrimary,
                       fontSize: 15,
                       fontWeight: AppTextStyles.fontWeightSemiBold,
                       height: AppTextStyles.lineHeightH2,
@@ -985,7 +974,7 @@ class MemoryCenterPageState extends State<MemoryCenterPage>
                   Text(
                     '${filteredCards.length}',
                     style: TextStyle(
-                      color: context.omniPalette.textSecondary,
+                      color: context.clawbotPalette.textSecondary,
                       fontSize: AppTextStyles.fontSizeSmall,
                       height: AppTextStyles.lineHeightH2,
                     ),
@@ -1052,7 +1041,7 @@ class MemoryCenterPageState extends State<MemoryCenterPage>
           opacity: _isSelectionMode ? 0.4 : 1,
           child: Container(
             width: double.infinity,
-            color: context.omniPalette.pageBackground,
+            color: context.clawbotPalette.pageBackground,
             child: Column(
               children: [
                 const SizedBox(height: 12),
@@ -1088,7 +1077,7 @@ class MemoryCenterPageState extends State<MemoryCenterPage>
   }
 
   Widget _buildCloudMemoryPlaceholder() {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(18),
@@ -1132,7 +1121,7 @@ class MemoryCenterPageState extends State<MemoryCenterPage>
   }
 
   Widget _buildLocalMemoryPlaceholder() {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(18),
@@ -1177,7 +1166,7 @@ class MemoryCenterPageState extends State<MemoryCenterPage>
 
   // ignore: unused_element
   Widget _buildLocalFilterEmptyState() {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(18),
@@ -1221,12 +1210,12 @@ class MemoryCenterPageState extends State<MemoryCenterPage>
   }
 
   void _showMem0MemoryDetail(Mem0MemoryItem item) {
-    showOmniGlassBottomSheet(
+    showClawBotGlassBottomSheet(
       context: context,
       isScrollControlled: true,
       backgroundColor: Colors.transparent,
       builder: (context) {
-        final palette = context.omniPalette;
+        final palette = context.clawbotPalette;
         final metadataEntries = item.metadata.entries
             .where((entry) => entry.key != 'categories')
             .where((entry) => entry.value != null)
@@ -1236,7 +1225,7 @@ class MemoryCenterPageState extends State<MemoryCenterPage>
           constraints: BoxConstraints(
             maxHeight: MediaQuery.of(context).size.height * 0.78,
           ),
-          child: OmniGlassSheet(
+          child: ClawBotGlassSheet(
             child: SafeArea(
               top: false,
               child: Column(
@@ -1257,7 +1246,7 @@ class MemoryCenterPageState extends State<MemoryCenterPage>
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            LegacyTextLocalizer.localize('长期记忆'),
+                            LegacyTextLocalizer.localize('Long-term Memory'),
                             style: TextStyle(
                               color: palette.accentPrimary,
                               fontSize: AppTextStyles.fontSizeSmall,
@@ -1324,7 +1313,7 @@ class MemoryCenterPageState extends State<MemoryCenterPage>
                                   Icons.delete_outline,
                                   size: 16,
                                 ),
-                                label: Text(context.trLegacy('删除')),
+                                label: Text(context.trLegacy('Delete')),
                               ),
                             ],
                           ),
@@ -1388,7 +1377,7 @@ class MemoryCenterPageState extends State<MemoryCenterPage>
   }
 
   Widget _buildMem0DetailPill(String label) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
       decoration: BoxDecoration(
@@ -1411,7 +1400,7 @@ class MemoryCenterPageState extends State<MemoryCenterPage>
   Future<Mem0MemoryEditorResult?> _showMem0MemoryEditor({
     Mem0MemoryItem? initialItem,
   }) async {
-    return showOmniGlassBottomSheet<Mem0MemoryEditorResult>(
+    return showClawBotGlassBottomSheet<Mem0MemoryEditorResult>(
       context: context,
       isScrollControlled: true,
       backgroundColor: Colors.transparent,
@@ -1478,7 +1467,7 @@ class MemoryCenterPageState extends State<MemoryCenterPage>
       title: context.l10n.memoryDeleteLongTermConfirm,
       content:
           '${context.l10n.memoryDeleteWarning}:\n${_clipMem0Memory(item.memory)}',
-      confirmText: context.trLegacy('删除'),
+      confirmText: context.trLegacy('Delete'),
       confirmButtonColor: AppColors.alertRed,
     );
     if (confirmed != true) {
@@ -1537,7 +1526,7 @@ class MemoryCenterPageState extends State<MemoryCenterPage>
         title: context.l10n.memoryShortDeleteConfirm,
         content:
             '${context.l10n.memoryShortDeleteScope}\n\n${items.length == 1 ? _clipMem0Memory(items.single!.content, maxLength: 120) : context.l10n.memorySelectedCount(items.length)}',
-        confirmText: context.trLegacy('删除'),
+        confirmText: context.trLegacy('Delete'),
         confirmButtonColor: AppColors.alertRed,
       );
       if (confirmed != true || !mounted) return false;
@@ -1570,7 +1559,7 @@ class MemoryCenterPageState extends State<MemoryCenterPage>
   }
 
   Widget _buildMem0DetailRow(String label, String value) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     return Padding(
       padding: const EdgeInsets.only(bottom: 10),
       child: Row(
@@ -1622,7 +1611,7 @@ class MemoryCenterPageState extends State<MemoryCenterPage>
             style: TextStyle(
               fontSize: AppTextStyles.fontSizeH3,
               fontWeight: AppTextStyles.fontWeightMedium,
-              color: context.omniPalette.textPrimary,
+              color: context.clawbotPalette.textPrimary,
               height: AppTextStyles.lineHeightH1,
               letterSpacing: AppTextStyles.letterSpacingWide,
             ),
@@ -1633,7 +1622,7 @@ class MemoryCenterPageState extends State<MemoryCenterPage>
             style: TextStyle(
               fontSize: 15,
               fontWeight: AppTextStyles.fontWeightRegular,
-              color: context.omniPalette.textSecondary,
+              color: context.clawbotPalette.textSecondary,
               height: AppTextStyles.lineHeightH3,
               letterSpacing: AppTextStyles.letterSpacingWide,
             ),

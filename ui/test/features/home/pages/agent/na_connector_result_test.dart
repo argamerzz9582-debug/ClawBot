@@ -34,14 +34,14 @@ void main() {
           ),
         ),
       );
-      await tester.tap(find.text('查看完整结果'));
+      await tester.tap(find.text('View the full results'));
       await tester.pumpAndSettle();
       expect(find.text('<script>资料😀</script>'), findsOneWidget);
-      expect(find.text('结果超过保留上限，仅能查看已保留的部分。'), findsOneWidget);
-      await tester.tap(find.text('下一页'));
+      expect(find.text('The result exceeds the reserve limit and can only be viewed as the reserved portion.'), findsOneWidget);
+      await tester.tap(find.text('The next page'));
       await tester.pumpAndSettle();
       expect(find.text('最后一页'), findsOneWidget);
-      await tester.tap(find.text('上一页'));
+      await tester.tap(find.text('Previous Page'));
       await tester.pumpAndSettle();
       expect(offsets, [0, 8000, 0]);
       expect(tester.takeException(), isNull);

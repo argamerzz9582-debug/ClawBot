@@ -10,7 +10,7 @@ import 'package:ui/services/model_provider_config_service.dart';
 import 'package:ui/services/models_dev_catalog_service.dart';
 import 'package:ui/services/storage_service.dart';
 import 'package:ui/theme/app_theme.dart';
-import 'package:ui/widgets/omni_glass.dart';
+import 'package:ui/widgets/clawbot_glass.dart';
 
 final _discoveryModels = <String, List<ProviderModelOption>>{};
 
@@ -56,7 +56,7 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   const assistCoreChannel = MethodChannel(
-    'cn.com.omnimind.bot/AssistCoreEvent',
+    'com.clawbot.ai/AssistCoreEvent',
   );
 
   Map<String, dynamic> profilePayload({
@@ -566,13 +566,13 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(addModel);
     await tester.pumpAndSettle();
-    final pane = find.byType(OmniGlassPanel);
+    final pane = find.byType(ClawBotGlassPanel);
     await tester.dragFrom(
       tester.getTopLeft(pane) + const Offset(100, 24),
       const Offset(0, 500),
     );
     await tester.pumpAndSettle();
-    expect(find.byType(OmniGlassAlertDialog), findsNothing);
+    expect(find.byType(ClawBotGlassAlertDialog), findsNothing);
     expect(find.byType(ModelProviderDetailPage), findsOneWidget);
 
     await tester.ensureVisible(addModel);
@@ -582,20 +582,20 @@ void main() {
     tester.view.viewInsets = const FakeViewPadding(bottom: 300);
     await tester.pumpAndSettle();
     final input = find.descendant(
-      of: find.byType(OmniGlassAlertDialog),
+      of: find.byType(ClawBotGlassAlertDialog),
       matching: find.byType(TextField),
     );
     await tester.enterText(input, 'local-test-model');
     final submit = find
         .descendant(
-          of: find.byType(OmniGlassAlertDialog),
+          of: find.byType(ClawBotGlassAlertDialog),
           matching: find.byType(TextButton),
         )
         .last;
     expect(tester.getRect(submit).bottom, lessThan(420));
     await tester.tap(submit);
     await tester.pumpAndSettle();
-    expect(find.byType(OmniGlassAlertDialog), findsNothing);
+    expect(find.byType(ClawBotGlassAlertDialog), findsNothing);
     expect(find.byType(ModelProviderDetailPage), findsOneWidget);
     expect(
       await ModelProviderConfigService.getManualModelIds(
@@ -928,7 +928,7 @@ void main() {
     expect(saveCalls, 0);
   });
 
-  testWidgets('provider page filters the runtime OmniBot official channel', (
+  testWidgets('provider page filters the runtime ClawBot official channel', (
     tester,
   ) async {
     final messenger =
@@ -938,10 +938,10 @@ void main() {
         final payload = profilePayload();
         (payload['profiles'] as List<Map<String, dynamic>>).add(
           <String, dynamic>{
-            'id': 'omnibot-official-ai',
-            'name': 'OmniBot 官方 AI',
+            'id': 'clawbot-official-ai',
+            'name': 'ClawBot 官方 AI',
             'baseUrl': 'https://official.example/ai',
-            'sourceType': 'omnibot_official',
+            'sourceType': 'clawbot_official',
             'readOnly': true,
             'ready': true,
             'configured': true,
@@ -964,7 +964,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Provider 1'), findsOneWidget);
-    expect(find.text('OmniBot 官方 AI'), findsNothing);
+    expect(find.text('ClawBot 官方 AI'), findsNothing);
   });
 
   for (final reasoning in <bool?>[true, false, null]) {
@@ -1498,7 +1498,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text('Verified: Model responded normally'), findsOneWidget);
-      Navigator.of(tester.element(find.byType(OmniGlassAlertDialog))).pop();
+      Navigator.of(tester.element(find.byType(ClawBotGlassAlertDialog))).pop();
       await tester.pumpAndSettle();
 
       expect(
@@ -1694,7 +1694,7 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(
         find.descendant(
-          of: find.byType(OmniGlassAlertDialog),
+          of: find.byType(ClawBotGlassAlertDialog),
           matching: find.byType(TextButton),
         ).last,
       );

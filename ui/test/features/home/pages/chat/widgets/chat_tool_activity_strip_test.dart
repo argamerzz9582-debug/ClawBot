@@ -12,7 +12,7 @@ import 'package:ui/models/chat_message_model.dart';
 
 void main() {
   setUp(() {
-    LegacyTextLocalizer.setResolvedLocale(const Locale('zh'));
+    LegacyTextLocalizer.setResolvedLocale(const Locale('en'));
   });
 
   tearDown(() {
@@ -557,10 +557,10 @@ void main() {
       final historyRowHeight = tester
           .getSize(find.byType(ToolActivityRow).last)
           .height;
-      final terminalTypeRight = tester.getTopRight(find.text('终端')).dx;
-      final workspaceTypeRight = tester.getTopRight(find.text('工作区')).dx;
-      final runningTagRight = tester.getTopRight(find.text('运行中')).dx;
-      final successTagRight = tester.getTopRight(find.text('成功')).dx;
+      final terminalTypeRight = tester.getTopRight(find.text('Terminal')).dx;
+      final workspaceTypeRight = tester.getTopRight(find.text('Workspace')).dx;
+      final runningTagRight = tester.getTopRight(find.text('Running')).dx;
+      final successTagRight = tester.getTopRight(find.text('Success')).dx;
 
       expect(rowHeight, closeTo(32, 0.1));
       expect(historyRowHeight, closeTo(rowHeight, 0.1));
@@ -778,11 +778,11 @@ void main() {
     );
     expect(find.byIcon(Icons.close_rounded), findsNothing);
     expect(
-      find.descendant(of: sheet, matching: find.text('终端')),
+      find.descendant(of: sheet, matching: find.text('Terminal')),
       findsOneWidget,
     );
     expect(
-      find.descendant(of: sheet, matching: find.text('成功')),
+      find.descendant(of: sheet, matching: find.text('Success')),
       findsOneWidget,
     );
     expect(
@@ -1066,7 +1066,7 @@ void main() {
         }),
         'resultPreviewJson': jsonEncode({
           'currentUrl': 'https://omnimind.ai/docs',
-          'title': 'Omnimind Docs',
+          'title': 'ClawBot Docs',
         }),
       }),
     ];
@@ -1113,7 +1113,7 @@ void main() {
       find.descendant(
         of: sheet,
         matching: find.textContaining(
-          'title: Omnimind Docs',
+          'title: ClawBot Docs',
           findRichText: true,
         ),
       ),
@@ -1127,11 +1127,11 @@ void main() {
       findsNothing,
     );
     expect(
-      find.descendant(of: sheet, matching: find.text('浏览器')),
+      find.descendant(of: sheet, matching: find.text('Browser')),
       findsOneWidget,
     );
     expect(
-      find.descendant(of: sheet, matching: find.text('成功')),
+      find.descendant(of: sheet, matching: find.text('Success')),
       findsOneWidget,
     );
   });
@@ -1176,7 +1176,7 @@ void main() {
     final sheet = find.byKey(kAgentToolDetailSheetKey);
 
     expect(
-      find.descendant(of: sheet, matching: find.text('超时')),
+      find.descendant(of: sheet, matching: find.text('Timeout')),
       findsOneWidget,
     );
     expect(
@@ -1315,7 +1315,7 @@ void main() {
         ),
         findsNothing,
       );
-      expect(find.text('运行中'), findsOneWidget);
+      expect(find.text('Running'), findsOneWidget);
       expect(find.text('1/2'), findsNothing);
     },
   );

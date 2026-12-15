@@ -4,15 +4,16 @@ import 'dart:async';
 
 import 'package:ui/core/router/go_router_manager.dart';
 import 'package:ui/l10n/legacy_text_localizer.dart';
-import 'package:ui/theme/omni_theme_palette.dart';
+import 'package:ui/theme/clawbot_theme_palette.dart';
 import 'package:ui/theme/theme_context.dart';
-import 'package:ui/widgets/omni_glass.dart';
+import 'package:ui/widgets/clawbot_glass.dart';
+import 'package:ui/theme/app_text_styles.dart';
 
-/// 把 #RRGGBB / #AARRGGBB 转换成 [Color]
+//Convert #RRGGBB / #AARRGGBB to [Color]
 Color hexToColor(String hex) {
   hex = hex.replaceFirst('#', '');
   if (hex.length == 6) {
-    hex = 'FF$hex'; // 默认加上不透明度
+    hex = 'FF$hex'; // Default plus opacity
   }
   return Color(int.parse(hex, radix: 16));
 }
@@ -37,7 +38,7 @@ class Loading {
     _overlayEntry = OverlayEntry(
       builder: (_) => Center(
         child: _CustomLoadingWidget(
-          message: LegacyTextLocalizer.localize(message ?? '加载中'),
+          message: LegacyTextLocalizer.localize(message ?? 'Loading'),
         ),
       ),
     );
@@ -66,26 +67,26 @@ class Loading {
   }
 }
 
-/// 全局 Toast 工具（Overlay 实现）
+//The global Toast tool (Overlay implementation)
 ///
-/// 设计还原要点（参考 Figma Toast 组件）：
-/// - 背景白色 + 圆角 12
-/// - 内边距：L16 R24 T12 B12，左右图标间距 8
-/// - 阴影：黑色 15% 不透明度，y 偏移 3，模糊半径 20
-/// - 文案字号 16、居中，颜色接近 #1A1C1E
-/// - 支持不同类型：info/success/warning/error，对应不同图标与主色
+/// Design Restore Points (see Figma Toast Components):
+///- Background white + rounded corner 12
+///- Inside pitch: L16 R24 T12 B12, left and right icon spacing 8
+///- Shadow: Black 15% Opacity, y Shift 3, Fuzzy Radius 20
+///- Copywriting number 16, in the middle, the color is close to #1A1C1E
+///- Supports different types: info/success/warning/error, corresponding to different icons and main colors
 class AppToast {
   static OverlayEntry? _entry;
   static Timer? _timer;
   static int _nextToken = 0;
   static int? _activeToken;
 
-  /// 展示一个 Toast。
+  //Show a toast.
   ///
-  /// [message] 文案内容
-  /// [type] 样式类型（影响图标与主色）
-  /// [duration] 展示时长
-  /// [position] 位置（顶部/中部/底部）
+  /// [message] Contents
+  /// [type] Style type (influences icon and primary color)
+  /// [duration] Duration of presentation
+  /// [position] Position (top/central/bottom)
   static AppToastHandle show(
     String message, {
     ToastType type = ToastType.info,
@@ -104,7 +105,7 @@ class AppToast {
     Duration? duration,
     required ToastPosition position,
   }) {
-    // 若已有展示中的 toast，先移除
+    // If you already have a toast on display, remove it first.
     _dismissActive();
     final token = ++_nextToken;
 
@@ -154,7 +155,7 @@ class AppToast {
     _activeToken = null;
   }
 
-  /// 便捷方法
+  /// Convenient methods
   static AppToastHandle success(
     String message, {
     Duration duration = const Duration(seconds: 2),
@@ -269,7 +270,7 @@ class _ToastContainerState extends State<_ToastContainer>
       duration: const Duration(milliseconds: 180),
     );
     _opacity = CurvedAnimation(parent: _controller, curve: Curves.easeOut);
-    // 由轻微位移过渡到 0，实现“浮现”效果
+    // Transition from a slight displacement to 0 to achieve an "emergence" effect
     final begin = widget.alignment == Alignment.bottomCenter
         ? const Offset(0, 0.06)
         : const Offset(0, -0.06);
@@ -278,7 +279,7 @@ class _ToastContainerState extends State<_ToastContainer>
       end: Offset.zero,
     ).animate(CurvedAnimation(parent: _controller, curve: Curves.easeOut));
 
-    // 延迟一帧启动动画，避免 Overlay 初始闪烁
+    // Delay a frame to start the animation to avoid Overlay Initial blinking
     WidgetsBinding.instance.addPostFrameCallback((_) => _controller.forward());
   }
 
@@ -290,7 +291,7 @@ class _ToastContainerState extends State<_ToastContainer>
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     final isDark = context.isDarkTheme;
     final colors = _ToastColors.of(widget.type, palette);
     final surfaceColors = _ToastSurfaceColors.resolve(
@@ -375,7 +376,8 @@ class _ToastContainerState extends State<_ToastContainer>
                             style: TextStyle(
                               color: surfaceColors.textColor,
                               fontSize: fontSize,
-                              fontFamily: 'PingFang SC',
+                              fontFamily: AppTextStyles.fontFamily,
+                              fontFamilyFallback: AppTextStyles.fontFamilyFallback,
                               fontWeight: FontWeight.w400,
                               height: lineHeight,
                               letterSpacing: fontSize <= 12 ? 0.2 : 0.4,
@@ -420,7 +422,7 @@ class _ToastSurfaceColors {
   });
 
   static _ToastSurfaceColors resolve({
-    required OmniThemePalette palette,
+    required ClawBotThemePalette palette,
     required bool isDark,
   }) {
     return _ToastSurfaceColors(
@@ -443,7 +445,7 @@ class _ToastColors {
   final IconData icon;
   const _ToastColors(this.color, this.icon);
 
-  static _ToastColors of(ToastType type, OmniThemePalette palette) {
+  static _ToastColors of(ToastType type, ClawBotThemePalette palette) {
     switch (type) {
       case ToastType.success:
         return _ToastColors(
@@ -453,7 +455,7 @@ class _ToastColors {
       case ToastType.warning:
         return _ToastColors(const Color(0xFFFFAA2C), Icons.warning_rounded);
       case ToastType.error:
-        // 参考设计中的警示红
+        // Reference warning red in design
         return _ToastColors(const Color(0xFFF64C30), Icons.error_rounded);
       case ToastType.info:
         return _ToastColors(palette.textSecondary, Icons.info_rounded);
@@ -463,7 +465,7 @@ class _ToastColors {
   }
 }
 
-/// 顶层便捷函数：全局弹出 Toast
+/// Top-level convenience function: global pop up Toast
 void showToast(
   String message, {
   ToastType type = ToastType.info,
@@ -473,21 +475,21 @@ void showToast(
   AppToast.show(message, type: type, duration: duration, position: position);
 }
 
-/// Dialog组件工具类
+/// Dialog Component Tools
 class AppDialog {
-  /// 确认对话框 - 返回bool表示用户选择
+  /// Confirmation dialog - Returns bool to indicate user selection
   static Future<bool?> confirm(
     BuildContext context, {
     required String title,
     dynamic content,
-    String cancelText = '取消',
-    String confirmText = '确认',
+    String cancelText = 'Cancel',
+    String confirmText = 'Confirm',
     bool barrierDismissible = true,
     bool fitsContent = true,
     double? buttonTextSize,
     Color? confirmButtonColor,
   }) {
-    return showOmniGlassCardSheet<bool>(
+    return showClawBotGlassCardSheet<bool>(
       context: context,
       barrierDismissible: barrierDismissible,
       fitsContent: fitsContent,
@@ -503,15 +505,15 @@ class AppDialog {
     );
   }
 
-  /// 警告对话框 - 只有确认按钮
+  /// Warning dialog - only confirmation button
   static Future<void> alert(
     BuildContext context, {
     required String title,
     dynamic content,
-    String confirmText = '确定',
+    String confirmText = 'OK',
     bool barrierDismissible = true,
   }) {
-    return showOmniGlassCardSheet<void>(
+    return showClawBotGlassCardSheet<void>(
       context: context,
       barrierDismissible: barrierDismissible,
       builder: (context) => _AppDialogWidget(
@@ -523,20 +525,20 @@ class AppDialog {
     );
   }
 
-  /// 输入对话框 - 返回用户输入的文本
+  /// Input dialog box - Returns the text entered by the user
   static Future<String?> input(
     BuildContext context, {
     required String title,
     dynamic content,
     String? hintText,
     String? initialValue,
-    String cancelText = '取消',
-    String confirmText = '确认',
+    String cancelText = 'Cancel',
+    String confirmText = 'Confirm',
     bool barrierDismissible = true,
     int maxLines = 1,
     TextInputType keyboardType = TextInputType.text,
   }) {
-    return showOmniGlassCardSheet<String>(
+    return showClawBotGlassCardSheet<String>(
       context: context,
       barrierDismissible: barrierDismissible,
       builder: (context) => _AppDialogWidget(
@@ -553,7 +555,7 @@ class AppDialog {
     );
   }
 
-  /// 选择对话框 - 返回选中的选项索引
+  /// Select dialog - Returns the selected index of options
   static Future<int?> select(
     BuildContext context, {
     required String title,
@@ -562,7 +564,7 @@ class AppDialog {
     int? selectedIndex,
     bool barrierDismissible = true,
   }) {
-    return showOmniGlassCardSheet<int>(
+    return showClawBotGlassCardSheet<int>(
       context: context,
       barrierDismissible: barrierDismissible,
       builder: (context) => _AppDialogWidget(
@@ -575,15 +577,15 @@ class AppDialog {
     );
   }
 
-  /// 加载对话框 - 显示loading状态
+  /// Load dialog - Displays the status of the loading
   static void loading(
     BuildContext context, {
     String title =
-        '加载中', // Will be localized via LegacyTextLocalizer.localize in widget
+        'Loading', // Will be localized via LegacyTextLocalizer.localize in widget
     dynamic content,
     bool barrierDismissible = false,
   }) {
-    showOmniGlassCardSheet<void>(
+    showClawBotGlassCardSheet<void>(
       context: context,
       barrierDismissible: barrierDismissible,
       builder: (context) => _AppDialogWidget(
@@ -594,19 +596,19 @@ class AppDialog {
     );
   }
 
-  /// 关闭loading对话框
+  /// Close the loading dialog
   static void dismissLoading(BuildContext context) {
     Navigator.of(context).pop();
   }
 }
 
-/// 便捷函数保持向后兼容
+//Convenient functions remain backward compatible
 Future<bool?> showCustomConfirmDialog(
   BuildContext context, {
   required String title,
   required dynamic content,
-  String cancelText = '取消',
-  String confirmText = '确认',
+  String cancelText = 'Cancel',
+  String confirmText = 'Confirm',
 }) {
   return AppDialog.confirm(
     context,
@@ -671,7 +673,7 @@ class _AppDialogWidgetState extends State<_AppDialogWidget> {
 
   @override
   Widget build(BuildContext context) {
-    return OmniGlassCardBody(
+    return ClawBotGlassCardBody(
       padding: const EdgeInsets.fromLTRB(24, 8, 24, 24),
       child: Column(
         mainAxisSize: MainAxisSize.min,
@@ -706,14 +708,15 @@ class _AppDialogWidgetState extends State<_AppDialogWidget> {
   }
 
   Widget _buildTitle() {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     return Text(
       widget.title,
       textAlign: TextAlign.center,
       style: TextStyle(
         color: palette.textPrimary,
         fontSize: 16,
-        fontFamily: 'PingFang SC',
+        fontFamily: AppTextStyles.fontFamily,
+        fontFamilyFallback: AppTextStyles.fontFamilyFallback,
         fontWeight: FontWeight.w500,
         height: 1.56,
         letterSpacing: 0.39,
@@ -722,7 +725,7 @@ class _AppDialogWidgetState extends State<_AppDialogWidget> {
   }
 
   Widget _buildContent() {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     if (widget.content is Widget) {
       return widget.content as Widget;
     } else if (widget.content is String) {
@@ -732,7 +735,8 @@ class _AppDialogWidgetState extends State<_AppDialogWidget> {
         style: TextStyle(
           color: palette.textSecondary,
           fontSize: 14,
-          fontFamily: 'PingFang SC',
+          fontFamily: AppTextStyles.fontFamily,
+          fontFamilyFallback: AppTextStyles.fontFamilyFallback,
           fontWeight: FontWeight.w400,
           height: 1.50,
           letterSpacing: 0.39,
@@ -744,7 +748,7 @@ class _AppDialogWidgetState extends State<_AppDialogWidget> {
   }
 
   Widget _buildBody() {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     final isDark = context.isDarkTheme;
     switch (widget.type) {
       case DialogType.input:
@@ -755,14 +759,16 @@ class _AppDialogWidgetState extends State<_AppDialogWidget> {
           style: TextStyle(
             color: palette.textPrimary,
             fontSize: 14,
-            fontFamily: 'PingFang SC',
+            fontFamily: AppTextStyles.fontFamily,
+            fontFamilyFallback: AppTextStyles.fontFamilyFallback,
           ),
           decoration: InputDecoration(
             hintText: widget.hintText,
             hintStyle: TextStyle(
               color: palette.textTertiary,
               fontSize: 14,
-              fontFamily: 'PingFang SC',
+              fontFamily: AppTextStyles.fontFamily,
+              fontFamilyFallback: AppTextStyles.fontFamilyFallback,
             ),
             filled: true,
             fillColor: palette.surfaceSecondary,
@@ -821,7 +827,8 @@ class _AppDialogWidgetState extends State<_AppDialogWidget> {
                             ? palette.accentPrimary
                             : palette.textPrimary,
                         fontSize: 14,
-                        fontFamily: 'PingFang SC',
+                        fontFamily: AppTextStyles.fontFamily,
+                        fontFamilyFallback: AppTextStyles.fontFamilyFallback,
                       ),
                     ),
                   ),
@@ -848,11 +855,12 @@ class _AppDialogWidgetState extends State<_AppDialogWidget> {
               ),
               SizedBox(width: 12),
               Text(
-                LegacyTextLocalizer.localize('请稍候...'),
+                LegacyTextLocalizer.localize('Please wait...'),
                 style: TextStyle(
                   color: palette.textSecondary,
                   fontSize: 14,
-                  fontFamily: 'PingFang SC',
+                  fontFamily: AppTextStyles.fontFamily,
+                  fontFamilyFallback: AppTextStyles.fontFamilyFallback,
                 ),
               ),
             ],
@@ -864,7 +872,7 @@ class _AppDialogWidgetState extends State<_AppDialogWidget> {
   }
 
   Widget _buildButtons() {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     final confirmColor = widget.confirmButtonColor ?? palette.accentPrimary;
     final onConfirm =
         ThemeData.estimateBrightnessForColor(confirmColor) == Brightness.light
@@ -897,7 +905,7 @@ class _AppDialogWidgetState extends State<_AppDialogWidget> {
             Navigator.of(context).pop();
         }
       },
-      child: Text(LegacyTextLocalizer.localize(widget.confirmText ?? '确认')),
+      child: Text(LegacyTextLocalizer.localize(widget.confirmText ?? 'Confirm')),
     );
     if (widget.type == DialogType.alert) {
       return Center(
@@ -921,7 +929,7 @@ class _AppDialogWidgetState extends State<_AppDialogWidget> {
             ),
             onPressed: () => Navigator.of(context).pop(null),
             child: Text(
-              LegacyTextLocalizer.localize(widget.cancelText ?? '取消'),
+              LegacyTextLocalizer.localize(widget.cancelText ?? 'Cancel'),
             ),
           ),
         ),
@@ -944,8 +952,8 @@ class _CustomLoadingWidget extends StatefulWidget {
 class _CustomLoadingWidgetState extends State<_CustomLoadingWidget> {
   @override
   Widget build(BuildContext context) {
-    final palette = context.omniPalette;
-    return OmniGlassPanel(
+    final palette = context.clawbotPalette;
+    return ClawBotGlassPanel(
       width: 165,
       padding: const EdgeInsets.all(24),
       child: Column(

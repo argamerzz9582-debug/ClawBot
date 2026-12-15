@@ -1,12 +1,12 @@
 import 'package:flutter/services.dart';
 import 'package:ui/services/storage_service.dart';
 
-/// 后台隐藏服务
-/// 用于调用原生Android代码来设置应用是否从最近任务中隐藏
+/// Backstage hidden services
+/// Use to call native Android code to set whether the app is hidden from a recent task
 class HideFromRecentsService {
   static const MethodChannel _channel = MethodChannel('hide_from_recents');
 
-  /// 设置应用是否从最近任务中隐藏
+  //Sets if the app is hidden from a recent task
   static Future<bool> setExcludeFromRecents(bool exclude) async {
     try {
       final result = await _channel.invokeMethod<bool>(
@@ -15,13 +15,13 @@ class HideFromRecentsService {
       );
 
       if (result == true) {
-        // 成功后同时保存到全局设置
+        // Save to global settings at the same time after success
         await StorageService.setBool('hide_from_recents', exclude);
       }
 
       return result ?? false;
     } catch (e) {
-      print('设置后台隐藏失败: $e');
+      print('Set the background to hide failure: $e');
       return false;
     }
   }

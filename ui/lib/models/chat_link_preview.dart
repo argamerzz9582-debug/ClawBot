@@ -1,4 +1,4 @@
-/// 聊天消息下方展示的链接预览数据。
+/// The link displayed below the chat message previews the data.
 class ChatLinkPreview {
   static const String statusLoading = 'loading';
   static const String statusReady = 'ready';

@@ -4,7 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:ui/services/agent_tool_call_parser.dart';
 import 'package:ui/services/agent_message_kinds.dart';
 
-// 卡片推送
+// Card push
 typedef CardPushCallback<T> = void Function(Map<String, dynamic> cardData);
 typedef ScheduledTaskCancelledCallBack = void Function(String taskId);
 typedef ScheduledTaskExecuteNowCallBack = void Function(String taskId);
@@ -25,7 +25,7 @@ class ModelAvailabilityCheckResult {
       return const ModelAvailabilityCheckResult(
         available: false,
         code: null,
-        message: '检测失败：返回为空',
+        message: 'Failure to detect: Return to empty',
       );
     }
 
@@ -203,10 +203,10 @@ class AssistsMessageService {
   static bool hasNaHistoryOwnerSnapshot = false;
   static String? visibleNaOwnerPrefix;
   static const MethodChannel assistCore = MethodChannel(
-    'cn.com.omnimind.bot/AssistCoreEvent',
+    'com.clawbot.ai/AssistCoreEvent',
   );
 
-  // 回调函数
+  // Retroup function
   static CardPushCallback? _onCardPushCallback;
 
   static ScheduledTaskCancelledCallBack? _onScheduledTaskCancelledCallBack;
@@ -220,9 +220,9 @@ class AssistsMessageService {
   static final StreamController<Map<String, dynamic>>
   _browserSessionSnapshotChangedController =
       StreamController<Map<String, dynamic>>.broadcast();
-  // IM/WeChat/Telegram 等外部入口直推的用户消息：
-  // 原生侧在写库后立刻 invokeMethod 发过来，runtime 直接插入气泡，
-  // 不依赖 messagesChanged + DB reload 的事件链。
+  // User messages such as IM/WeChat/Telegram and external entry push directly:
+  // The native side is sent immediately after the write library invokeMethod, runtime directly insert the bubble,
+  // The event chain does not rely on messagesChanged + DB reload.
   static final List<void Function(Map<String, dynamic>)>
   _onExternalUserMessageAppendedCallbacks = [];
 
@@ -298,15 +298,15 @@ class AssistsMessageService {
           _onScheduledTaskExecuteNowCallBack?.call(data['taskId'] ?? '');
           break;
         default:
-          print('未处理的方法: ${call.method}');
+          print('Unhandled method: ${call.method}');
       }
     } catch (e) {
-      print('处理方法调用时出错: $e');
+      print('Error in handling method call: $e');
       rethrow;
     }
   }
 
-  // 设置回调函数
+  // Set the callback function
   static void setOnCardPushCallback(CardPushCallback callback) {
     _onCardPushCallback = callback;
   }
@@ -337,12 +337,12 @@ class AssistsMessageService {
     _onExternalUserMessageAppendedCallbacks.remove(callback);
   }
 
-  // 发送按钮点击事件到Android端
+  // Send button click event to Android
   static Future<bool> clickButton(
     String taskID,
     String btnId,
-    String value, //需要保留.因为有多选数据比如选择app列表,具体协议再定义
-    bool isNeedPermission, //是否需要检查权限
+    String value, //Need to keep, because there are multiple selected data, such as choosing an app list, and the specific protocol is redefined
+    bool isNeedPermission, //Need to check permissions
   ) async {
     try {
       var result = await assistCore.invokeMethod('clickButton', {
@@ -353,7 +353,7 @@ class AssistsMessageService {
       });
       return result == "SUCCESS";
     } on PlatformException catch (e) {
-      print('发送按钮点击事件失败: ${e.message}');
+      print('Send button click event failure: ${e.message}');
       return false;
     }
   }
@@ -365,7 +365,7 @@ class AssistsMessageService {
       });
       return result == "SUCCESS";
     } on PlatformException catch (e) {
-      print('复制到剪贴板失败: ${e.message}');
+      print('Copy to clipboard failure: ${e.message}');
       return false;
     }
   }
@@ -375,12 +375,12 @@ class AssistsMessageService {
       final result = await assistCore.invokeMethod<String>('getClipboardText');
       return result;
     } on PlatformException catch (e) {
-      print('读取剪贴板失败: ${e.message}');
+      print('Failed reading clipboard: ${e.message}');
       return null;
     }
   }
 
-  /// 获取已安装应用（包含中文应用名和包名）
+  /// Get the installed application (including Chinese application name and package name)
   static Future<List<Map<String, dynamic>>> getInstalledApplications() async {
     try {
       final result = await assistCore.invokeMethod<List<dynamic>>(
@@ -391,12 +391,12 @@ class AssistsMessageService {
       }
       return [];
     } on PlatformException catch (e) {
-      print('获取已安装应用失败: ${e.message}');
+      print('Fet installed application failed: ${e.message}');
       return [];
     }
   }
 
-  /// 获取已安装应用（附带图标更新）
+  /// Get the installed app (with icon update)
   static Future<List<Map<String, dynamic>>>
   getInstalledApplicationsWithIconUpdate() async {
     try {
@@ -408,17 +408,17 @@ class AssistsMessageService {
       }
       return [];
     } on PlatformException catch (e) {
-      print('获取已安装应用(附带图标更新)失败: ${e.message}');
+      print('Fetted installed app (with icon update) failed: ${e.message}');
       return [];
     }
   }
 
-  /// 开源版不提供 suggestions
+  //The open source version does not provide suggestions
   static Future<List<Map<String, dynamic>>> getSuggestions() async {
     return [];
   }
 
-  /// 查询统一 Agent 创建的应用内闹钟（exact_alarm）
+  /// Query Unified Agent Created in-App Alarm Clock (exact_alarm)
   static Future<List<Map<String, dynamic>>> listAgentExactAlarms() async {
     try {
       final result = await assistCore.invokeMethod<List<dynamic>>(
@@ -432,12 +432,12 @@ class AssistsMessageService {
         return <String, dynamic>{};
       }).toList();
     } on PlatformException catch (e) {
-      print('查询应用内闹钟失败: ${e.message}');
+      print('Enquiry in the application alarm failure: ${e.message}');
       return [];
     }
   }
 
-  /// 删除统一 Agent 创建的应用内闹钟（exact_alarm）
+  //Delete an in-app alarm clock created by a unified agent (exact_alarm)
   static Future<bool> deleteAgentExactAlarm(String alarmId) async {
     try {
       final result = await assistCore.invokeMethod<Map<dynamic, dynamic>>(
@@ -446,7 +446,7 @@ class AssistsMessageService {
       );
       return result?['success'] == true;
     } on PlatformException catch (e) {
-      print('删除应用内闹钟失败: ${e.message}');
+      print('Delete in-app alarm failure: ${e.message}');
       return false;
     }
   }
@@ -458,7 +458,7 @@ class AssistsMessageService {
       );
       return Map<String, dynamic>.from(result ?? const {});
     } on PlatformException catch (e) {
-      print('读取闹钟设置失败: ${e.message}');
+      print('Read alarm clock settings failed: ${e.message}');
       return {};
     }
   }
@@ -475,24 +475,24 @@ class AssistsMessageService {
       );
       return Map<String, dynamic>.from(result ?? const {});
     } on PlatformException catch (e) {
-      print('保存闹钟设置失败: ${e.message}');
-      return {'success': false, 'message': e.message ?? '保存失败'};
+      print('Save alarm set failure: ${e.message}');
+      return {'success': false, 'message': e.message ?? 'Save failed'};
     }
   }
 
-  /// 获取当前 nanoTime（毫秒级，System.nanoTime() / 1_000_000）
+  /// Get the current nanoTime(millisecond, System.nanoTime() / 1_000_000)
   static Future<int?> getNanoTime() async {
     try {
       final result = await assistCore.invokeMethod<int>('getNanoTime');
       return result;
     } on PlatformException catch (e) {
-      print('获取nanoTime失败: ${e.message}');
+      print('Get nanoTime Failure: ${e.message}');
       return null;
     }
   }
 
-  /// 调用LLM chat接口（非流式）
-  /// 用于修复JSON格式等场景
+  /// Call the LLM chat interface (non-streaming)
+  /// Used to repair scenes such as the JSON format
   static Future<String?> postLLMChat({
     required String text,
     String model = 'scene.dispatch.model',
@@ -504,12 +504,12 @@ class AssistsMessageService {
       });
       return result;
     } on PlatformException catch (e) {
-      print('调用LLM chat失败: ${e.message}');
+      print('Called LLM chat failed: ${e.message}');
       return null;
     }
   }
 
-  /// 生成记忆中心问候语（原生端优先使用标准 tool_calls）
+  /// Generate memory center greetings (prior to native use standard tool_calls)
   static Future<String?> generateMemoryGreeting({
     required List<Map<String, String>> records,
     String model = 'scene.compactor.context.chat',
@@ -530,7 +530,7 @@ class AssistsMessageService {
       );
       return result;
     } on PlatformException catch (e) {
-      print('生成记忆中心问候语失败: ${e.message}');
+      print('Generating memory center greeting failure: ${e.message}');
       return null;
     }
   }
@@ -552,11 +552,11 @@ class AssistsMessageService {
           });
       return Map<String, dynamic>.from(result ?? const {});
     } on PlatformException catch (e) {
-      print('手动压缩上下文失败: ${e.message}');
+      print('Manual compression context failure: ${e.message}');
       return {
         'compacted': false,
         'reason': 'failed',
-        'message': e.message ?? '手动压缩上下文失败',
+        'message': e.message ?? 'Manual compression of context failure',
       };
     }
   }
@@ -572,7 +572,7 @@ class AssistsMessageService {
       if (result == null) return null;
       return result.map((k, v) => MapEntry(k.toString(), v));
     } on PlatformException catch (e) {
-      print('更新原生定时任务失败: ${e.message}');
+      print('Update native timed task failure: ${e.message}');
       return null;
     }
   }
@@ -586,7 +586,7 @@ class AssistsMessageService {
       if (result == null) return false;
       return result['deleted'] == true;
     } on PlatformException catch (e) {
-      print('删除原生定时任务失败: ${e.message}');
+      print('Delete native timed task failure: ${e.message}');
       return false;
     }
   }
@@ -605,7 +605,7 @@ class AssistsMessageService {
       if (count is String) return int.tryParse(count) ?? 0;
       return 0;
     } on PlatformException catch (e) {
-      print('同步原生定时任务失败: ${e.message}');
+      print('Synchronized native timed task failure: ${e.message}');
       return 0;
     }
   }
@@ -620,7 +620,7 @@ class AssistsMessageService {
           .map((item) => item.map((k, v) => MapEntry(k.toString(), v)))
           .toList();
     } on PlatformException catch (e) {
-      print('读取 Agent skills 失败: ${e.message}');
+      print('Read Agent skills Failed: ${e.message}');
       return const [];
     }
   }
@@ -636,7 +636,7 @@ class AssistsMessageService {
       if (result == null) return null;
       return result.map((k, v) => MapEntry(k.toString(), v));
     } on PlatformException catch (e) {
-      print('安装 Agent skill 失败: ${e.message}');
+      print('Installation Agent skill Failed: ${e.message}');
       return null;
     }
   }
@@ -653,7 +653,7 @@ class AssistsMessageService {
       if (result == null) return null;
       return result.map((k, v) => MapEntry(k.toString(), v));
     } on PlatformException catch (e) {
-      print('切换 Agent skill 启用状态失败: ${e.message}');
+      print('Switch Agent skill Enable status failure: ${e.message}');
       return null;
     }
   }
@@ -667,7 +667,7 @@ class AssistsMessageService {
       if (result == null) return false;
       return result['deleted'] == true;
     } on PlatformException catch (e) {
-      print('删除 Agent skill 失败: ${e.message}');
+      print('Delete Agent skill Failure: ${e.message}');
       return false;
     }
   }
@@ -683,7 +683,7 @@ class AssistsMessageService {
       if (result == null) return null;
       return result.map((k, v) => MapEntry(k.toString(), v));
     } on PlatformException catch (e) {
-      print('安装内置 Agent skill 失败: ${e.message}');
+      print('Installed with a built-in Agent skill Failure: ${e.message}');
       return null;
     }
   }
@@ -696,12 +696,12 @@ class AssistsMessageService {
       if (result == null) return null;
       return result.map((k, v) => MapEntry(k.toString(), v));
     } on PlatformException catch (e) {
-      print('同步官方 Agent skills 失败: ${e.message}');
+      print('Failed to sync official Agent skills: ${e.message}');
       return null;
     }
   }
 
-  /// 打开应用市场
+  //Open the application market
   static Future<String?> openAPPMarket(String packageName) async {
     try {
       final result = await assistCore.invokeMethod<String>('openAPPMarket', {
@@ -709,12 +709,12 @@ class AssistsMessageService {
       });
       return result;
     } on PlatformException catch (e) {
-      print('调用openAPPMarket失败: ${e.message}');
+      print('Call openAPPMarket Failed: ${e.message}');
       return null;
     }
   }
 
-  /// 获取桌面包名
+  /// Get the desktop package name
   static Future<List<String>?> getDeskTopPackageName() async {
     try {
       final result = await assistCore.invokeMethod<List<dynamic>>(
@@ -725,7 +725,7 @@ class AssistsMessageService {
       }
       return null;
     } on PlatformException catch (e) {
-      print('获取桌面包名失败: ${e.message}');
+      print('Failed to get a desktop package name: ${e.message}');
       return null;
     }
   }
@@ -800,7 +800,7 @@ class AssistsMessageService {
     }
   }
 
-  /// 跳转到主引擎路由
+  /// Jump to main engine routing
   static Future<bool> navigateToMainEngineRoute(String route) async {
     try {
       final result = await assistCore.invokeMethod(
@@ -809,12 +809,12 @@ class AssistsMessageService {
       );
       return result == 'SUCCESS';
     } on PlatformException catch (e) {
-      print('跳转到主引擎路由失败: ${e.message}');
+      print('Jump to main engine routing failure: ${e.message}');
       return false;
     }
   }
 
-  /// 显示定时任务倒计时提醒（原生浮层）
+  /// Display the timing task countdown reminder (native floating layer)
   static Future<bool> showScheduledTaskReminder({
     required String taskId,
     required String taskName,
@@ -831,29 +831,29 @@ class AssistsMessageService {
       );
       return result == 'SUCCESS';
     } on PlatformException catch (e) {
-      print('显示定时任务提醒失败: ${e.message}');
+      print('Shows timed task reminder failure: ${e.message}');
       return false;
     }
   }
 
-  /// 隐藏定时任务倒计时提醒
+  /// Hide the timing task countdown reminder
   static Future<bool> hideScheduledTaskReminder() async {
     try {
       final result = await assistCore.invokeMethod('hideScheduledTaskReminder');
       return result == 'SUCCESS';
     } on PlatformException catch (e) {
-      print('隐藏定时任务提醒失败: ${e.message}');
+      print('Hide timed task reminder failure: ${e.message}');
       return false;
     }
   }
 
-  /// 授权完成后重新打开ChatBot
+  //Re-open ChatBot after authorization
   static Future<bool> reopenChatBotAfterAuth() async {
     try {
       final result = await assistCore.invokeMethod('reopenChatBotAfterAuth');
       return result == 'SUCCESS';
     } on PlatformException catch (e) {
-      print('重新打开ChatBot失败: ${e.message}');
+      print('Re-open ChatBot failed: ${e.message}');
       return false;
     }
   }

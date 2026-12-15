@@ -3,7 +3,6 @@ import 'dart:async';
 import 'package:file_picker/file_picker.dart';
 import 'package:ui/utils/picked_attachment_metadata.dart';
 import 'package:flutter/material.dart';
-import 'package:ui/l10n/legacy_text_localizer.dart';
 import 'package:ui/models/chat_link_preview.dart';
 import 'package:ui/models/chat_message_model.dart';
 import 'package:ui/models/conversation_model.dart';
@@ -14,7 +13,7 @@ import 'widgets/chat_input_area.dart';
 import 'package:ui/services/agent_runtime_service.dart';
 import 'package:ui/features/home/pages/command_overlay/services/manual_recording_flow_controller.dart';
 import 'package:ui/features/home/pages/command_overlay/services/manual_recording_result_card.dart';
-import 'package:ui/features/task/run_log/omniflow_tool_client.dart';
+import 'package:ui/features/task/run_log/clawbot_flow_tool_client.dart';
 import 'package:ui/features/home/pages/chat/utils/agent_run_timeline.dart';
 import 'package:ui/features/home/pages/chat/utils/deep_thinking_persistence.dart';
 import 'package:ui/features/home/pages/chat/utils/keyboard_inset_motion_tracker.dart';
@@ -32,23 +31,23 @@ import 'package:ui/constants/openclaw/openclaw_keys.dart';
 import 'package:ui/utils/ui.dart';
 import 'package:ui/features/home/pages/chat/services/chat_conversation_runtime_coordinator.dart';
 import 'package:ui/theme/theme_context.dart';
-import 'package:ui/widgets/omni_glass.dart';
+import 'package:ui/widgets/clawbot_glass.dart';
 import 'package:ui/widgets/flclash/liquid_glass.dart';
-import 'package:ui/widgets/omni_sheet_motion.dart';
+import 'package:ui/widgets/clawbot_sheet_motion.dart';
 
-/// 聊天上下文存储的key
+/// Chat context stored key
 const String kChatContextStorageKey = 'chat_context_for_summary';
 const String kChatResumeAfterAuthKey = 'chat_resume_after_auth';
 
-/// 启动场景类型
+/// Start scene type
 enum ChatBotLaunchScene {
-  /// 普通场景
+  //The Ordinary Scene
   normal,
 
-  /// 总结场景
+  //Summary of Scenes
   summary,
 
-  /// 授权后恢复场景
+  /// Recover the scene after authorization
   resumeAfterAuth,
 }
 
@@ -57,14 +56,14 @@ class ChatBotSheet extends StatefulWidget {
   final String agentId;
   final List<Map<String, dynamic>> initialAttachments;
 
-  /// 启动场景，用于控制是否加载之前保存的上下文
+  /// Launch the scene to control the context saved before loading
   final ChatBotLaunchScene launchScene;
   final bool? openClawEnabled;
 
   const ChatBotSheet({
     super.key,
     this.initialMessage,
-    this.agentId = 'xiaowan-acp',
+    this.agentId = 'clawbot-acp',
     this.initialAttachments = const [],
     this.launchScene = ChatBotLaunchScene.normal,
     this.openClawEnabled,
@@ -80,7 +79,7 @@ class _ChatBotSheetState extends State<ChatBotSheet>
   final ScrollController _messageScrollController = ScrollController();
   final DraggableScrollableController _sheetController =
       DraggableScrollableController();
-  late final _sheetElastic = OmniSheetElasticController(this);
+  late final _sheetElastic = ClawBotSheetElasticController(this);
   final List<ChatMessageModel> _messages = [];
   final FocusNode _inputFocusNode = FocusNode();
   final GlobalKey<ChatInputAreaState> _chatInputAreaKey =
@@ -90,7 +89,7 @@ class _ChatBotSheetState extends State<ChatBotSheet>
   final List<ChatInputAttachment> _pendingAttachments = <ChatInputAttachment>[];
 
   bool _isAiResponding = false;
-  bool _isCheckingExecutableTask = false; // 是否正在判断可执行任务
+  bool _isCheckingExecutableTask = false; // Whether the task is being judged
   bool _isPopupVisible = false;
 
   final Map<String, String> _currentAiMessages = {};
@@ -111,7 +110,7 @@ class _ChatBotSheetState extends State<ChatBotSheet>
       ChatConversationRuntimeCoordinator.instance;
   static const String _runtimeMode = 'command_overlay';
 
-  // OpenClaw 配置与开关
+  // OpenClaw Configuration and switch
   bool _openClawEnabled = false;
   String _openClawBaseUrl = '';
   String _openClawToken = '';
@@ -128,11 +127,11 @@ class _ChatBotSheetState extends State<ChatBotSheet>
   final GlobalKey _inputAreaKey = GlobalKey();
   double _inputAreaHeight = 0;
 
-  // 控制输入框显示/隐藏
+  // Control input box display/hide
   bool _isInputAreaVisible = true;
-  bool _isExecutingTask = false; // 是否正在执行任务
+  bool _isExecutingTask = false; // Whether the mandate is being carried out
 
-  // 对话持久化相关
+  // Dialogue is relevant
   int? _currentConversationId;
   ConversationModel? _currentConversation;
 
@@ -150,7 +149,7 @@ class _ChatBotSheetState extends State<ChatBotSheet>
     _openClawEnabled = widget.openClawEnabled ?? _openClawEnabled;
     _loadOpenClawConfig();
 
-    // 根据启动场景处理上下文
+    // Processing context based on startup scenario
     if (widget.launchScene == ChatBotLaunchScene.summary) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         _loadSavedContextAndNotifyNative();
@@ -160,11 +159,11 @@ class _ChatBotSheetState extends State<ChatBotSheet>
         _loadResumeDataAndResend();
       });
     } else {
-      // 普通场景：清空保存的上下文和恢复数据
+      // Normal Scene: Empty the Saved Context and Restore Data
       _clearSavedContext();
       StorageService.remove(kChatResumeAfterAuthKey);
 
-      // 如果有初始文本或附件，立即发送
+      // If there is an initial text or attachment, send it immediately.
       final hasInitialPayload =
           (widget.initialMessage?.trim().isNotEmpty ?? false) ||
           widget.initialAttachments.isNotEmpty;
@@ -178,7 +177,7 @@ class _ChatBotSheetState extends State<ChatBotSheet>
       }
     }
 
-    // 页面关闭回调
+    // Page off callback
     ScreenDialogService.setOnBeforeCloseChatBotDialog(_onDialogClose);
 
     _runtimeCoordinator.ensureInitialized();
@@ -213,7 +212,7 @@ class _ChatBotSheetState extends State<ChatBotSheet>
       });
       await _ensureOpenClawUserId();
     } catch (e) {
-      debugPrint('加载OpenClaw配置失败: $e');
+      debugPrint('Loading OpenClaw Configuration Failed: $e');
     }
   }
 
@@ -235,9 +234,7 @@ class _ChatBotSheetState extends State<ChatBotSheet>
   Future<void> _setOpenClawEnabled(bool enabled) async {
     if (enabled && _openClawBaseUrl.trim().isEmpty) {
       AppToast.show(
-        LegacyTextLocalizer.isEnglish
-            ? 'Please configure OpenClaw first using /openclaw'
-            : '请先使用 /openclaw 配置 OpenClaw',
+        'Please configure OpenClaw first using /openclaw',
       );
       _showOpenClawCommandPanel(expand: true);
       return;
@@ -363,9 +360,7 @@ class _ChatBotSheetState extends State<ChatBotSheet>
 
     if (!trimmed.startsWith('/openclaw')) {
       _showSnackBar(
-        LegacyTextLocalizer.isEnglish
-            ? 'Unknown command, please use /openclaw'
-            : '未知指令，请使用 /openclaw',
+        'Unknown command, please use /openclaw',
       );
       return true;
     }
@@ -373,9 +368,7 @@ class _ChatBotSheetState extends State<ChatBotSheet>
     final parts = trimmed.split(RegExp(r'\\s+'));
     if (parts.length < 2) {
       _showSnackBar(
-        LegacyTextLocalizer.isEnglish
-            ? 'Format: /openclaw <baseurl> --token <token> <userid>'
-            : '格式: /openclaw <baseurl> --token <token> <userid>',
+        'Format: /openclaw <baseurl> --token <token> <userid>',
       );
       return true;
     }
@@ -384,9 +377,7 @@ class _ChatBotSheetState extends State<ChatBotSheet>
     final tokenIndex = parts.indexOf('--token');
     if (tokenIndex == -1) {
       _showSnackBar(
-        LegacyTextLocalizer.isEnglish
-            ? 'Please include --token explicitly in the command'
-            : '请在命令中显式包含 --token',
+        'Please include --token explicitly in the command',
       );
       return true;
     }
@@ -404,9 +395,7 @@ class _ChatBotSheetState extends State<ChatBotSheet>
 
     if (baseUrl.trim().isEmpty) {
       _showSnackBar(
-        LegacyTextLocalizer.isEnglish
-            ? 'OpenClaw baseurl cannot be empty'
-            : 'OpenClaw baseurl 不能为空',
+        'OpenClaw baseurl cannot be empty',
       );
       return true;
     }
@@ -421,14 +410,12 @@ class _ChatBotSheetState extends State<ChatBotSheet>
     _inputFocusNode.unfocus();
     _hideSlashCommandPanel();
     _showSnackBar(
-      LegacyTextLocalizer.isEnglish
-          ? 'OpenClaw configured and enabled'
-          : 'OpenClaw 已配置并启用',
+      'OpenClaw configured and enabled',
     );
     return true;
   }
 
-  /// 保存当前聊天上下文到本地存储
+  /// Save the current chat context to local storage
   Future<void> _saveChatContext() async {
     try {
       final List<Map<String, dynamic>> contextList = _messages
@@ -437,7 +424,7 @@ class _ChatBotSheetState extends State<ChatBotSheet>
           .toList();
       await StorageService.setJson(kChatContextStorageKey, contextList);
     } catch (e) {
-      debugPrint('保存聊天上下文失败: $e');
+      debugPrint('Save Chat Context Failure: $e');
     }
   }
 
@@ -446,7 +433,7 @@ class _ChatBotSheetState extends State<ChatBotSheet>
     await _saveConversationToDb();
   }
 
-  /// 保存对话到数据库，用于持久化对话历史
+  /// Save dialogue to database for persistent conversation history
   Future<void> _saveConversationToDb({bool markComplete = false}) async {
     if (_messages.isEmpty) return;
 
@@ -458,12 +445,12 @@ class _ChatBotSheetState extends State<ChatBotSheet>
       final firstUserMessage = _messages.firstWhere(
         (m) => m.user == 1,
         orElse: () => ChatMessageModel.userMessage(
-          LegacyTextLocalizer.isEnglish ? "New conversation" : "新对话",
+          "New conversation",
         ),
       );
       final userText =
           firstUserMessage.text ??
-          (LegacyTextLocalizer.isEnglish ? 'New conversation' : '新对话');
+          ('New conversation');
       final title = userText.length > 20
           ? '${userText.substring(0, 20)}...'
           : userText;
@@ -491,10 +478,10 @@ class _ChatBotSheetState extends State<ChatBotSheet>
             createdAt: now,
             updatedAt: now,
           );
-          // 同步对话ID到Kotlin层，用于任务完成后导航
+          // Synchronize the conversation ID to the Kotlin layer for navigation after the task is completed
           await ConversationService.setCurrentConversationId(newId);
           await ConversationHistoryService.saveCurrentConversationId(newId);
-          debugPrint('[ChatBotSheet] 创建对话成功，ID: $newId');
+          debugPrint('[ChatBotSheet] Conversation created, ID: $newId');
         }
       }
 
@@ -555,11 +542,11 @@ class _ChatBotSheetState extends State<ChatBotSheet>
         }
       }
     } catch (e) {
-      debugPrint('[ChatBotSheet] 保存对话到数据库失败: $e');
+      debugPrint('[ChatBotSheet] Failed to save conversation to the database: $e');
     }
   }
 
-  /// 加载保存的聊天上下文并通知原生层
+  /// Load the saved chat context and notify the native layer
   Future<void> _loadSavedContextAndNotifyNative() async {
     try {
       // final savedContext = StorageService.getJson<List<dynamic>>(kChatContextStorageKey);
@@ -573,19 +560,19 @@ class _ChatBotSheetState extends State<ChatBotSheet>
       //   });
       // }
 
-      // 添加loading消息
+      // Add a loading message
       _addLoadingMessage();
     } catch (e) {
-      debugPrint('加载聊天上下文失败: $e');
+      debugPrint('Loading Chat Context Failed: $e');
     }
   }
 
-  /// 清空保存的聊天上下文
+  /// Empty the saved chat context
   Future<void> _clearSavedContext() async {
     try {
       await StorageService.remove(kChatContextStorageKey);
     } catch (e) {
-      debugPrint('清空聊天上下文失败: $e');
+      debugPrint('Empty chat context failure: $e');
     }
   }
 
@@ -625,7 +612,7 @@ class _ChatBotSheetState extends State<ChatBotSheet>
         await _sendMessage(text: prompt, appendUserBubble: false);
       }
     } catch (e) {
-      debugPrint('加载授权恢复数据失败: $e');
+      debugPrint('Failed loading authorization recovery data: $e');
     } finally {
       await StorageService.remove(kChatResumeAfterAuthKey);
     }
@@ -662,7 +649,7 @@ class _ChatBotSheetState extends State<ChatBotSheet>
   }
 
   void _applyHomeQuickPrompt(HomeQuickPrompt prompt) {
-    final text = prompt.resolvePrompt(context).trim();
+    final text = prompt.resolvePrompt().trim();
     if (text.isEmpty) {
       return;
     }
@@ -731,7 +718,7 @@ class _ChatBotSheetState extends State<ChatBotSheet>
         );
       } catch (error) {
         _acpCloseStarted = false;
-        debugPrint('关闭 ACP 会话失败: $error');
+        debugPrint('Close ACP Session failure: $error');
         if (mounted && !_closeRequested) {
           showToast(
             formatAgentRuntimeErrorForUser(error),
@@ -823,7 +810,7 @@ class _ChatBotSheetState extends State<ChatBotSheet>
     });
   }
 
-  /// 添加loading消息
+  /// Add a loading message
   void _addLoadingMessage() {
     final loadingId = '${DateTime.now().millisecondsSinceEpoch}-loading';
     setState(() {
@@ -832,7 +819,7 @@ class _ChatBotSheetState extends State<ChatBotSheet>
         ChatMessageModel(
           id: loadingId,
           type: 1,
-          user: 2, // AI消息
+          user: 2, // AI news
           content: {'text': '', 'id': loadingId},
           isLoading: true,
         ),
@@ -923,7 +910,7 @@ class _ChatBotSheetState extends State<ChatBotSheet>
     }
   }
 
-  // 悬浮聊天页也复用同一套 linkPreviews 字段，保证两种聊天入口表现一致。
+  // The suspended chat page also reuses the same set of linkPreviews fields to ensure that the two chat entrances perform the same.
   Future<void> _syncMessageLinkPreviews(String taskId) async {
     final conversationId = _currentConversationId;
     final mode = _runtimeMode;
@@ -989,7 +976,7 @@ class _ChatBotSheetState extends State<ChatBotSheet>
       }
     }
 
-    // 先渲染占位卡片，网络请求成功后再替换为 ready/failed 数据。
+    // Render the place-in-the-bit card first, and replace it with ready/failed data after the network request is successful.
     for (final previewMap in nextPreviews) {
       final preview = ChatLinkPreview.fromJson(previewMap);
       if (preview.status != ChatLinkPreview.statusLoading ||
@@ -1011,7 +998,7 @@ class _ChatBotSheetState extends State<ChatBotSheet>
       return;
     }
 
-    // 只更新当前消息里的同一个 loading URL，避免异步结果串到别的消息。
+    // Only update the same loading URL in the current message to avoid stringing asynchronous results to other messages.
     var didUpdate = false;
     setState(() {
       final index = _messages.indexWhere((msg) => msg.id == taskId);
@@ -1096,7 +1083,7 @@ class _ChatBotSheetState extends State<ChatBotSheet>
         left['status'] == right['status'];
   }
 
-  /// 重置dispatch状态
+  //Reset the dispatch status
   void _resetDispatchState() {
     final conversationId = _currentConversationId;
     if (conversationId != null) {
@@ -1110,7 +1097,7 @@ class _ChatBotSheetState extends State<ChatBotSheet>
     _currentAiMessages.clear();
   }
 
-  /// 发送消息（支持输入框发送、初始消息和恢复场景重发）
+  /// Send messages (supports input box sending, initial messaging, and recovery scenario retransmitting)
   Future<void> _sendMessage({
     String? text,
     bool appendUserBubble = true,
@@ -1165,9 +1152,7 @@ class _ChatBotSheetState extends State<ChatBotSheet>
         _currentDispatchTurnId == messageIds.aiMessageId) {
       _showAcpStartError(
         messageIds.aiMessageId,
-        LegacyTextLocalizer.isEnglish
-            ? 'Failed to start unified Agent. Please check model provider and scene model config.'
-            : '统一 Agent 启动失败，请检查模型提供商与场景模型配置。',
+        'Failed to start unified Agent. Please check model provider and scene model config.',
       );
     }
   }
@@ -1226,12 +1211,12 @@ class _ChatBotSheetState extends State<ChatBotSheet>
 
   String _manualRecordingResultText(Map<String, dynamic> result) {
     if (result['success'] == true) {
-      return hasOmniFlowRegisteredFunction(result)
-          ? '手动录制完成，复用指令已保存'
-          : '手动录制完成，RunLog 已保存；复用指令生成失败';
+      return hasClawBotFlowRegisteredFunction(result)
+          ? 'Manual recording is complete, multiple instruction is saved'
+          : 'Manual recording is complete, RunLog is saved; reuse instruction generation failure';
     }
     final error = result['error_message']?.toString().trim() ?? '';
-    return error.isEmpty ? '手动录制失败' : '手动录制失败：$error';
+    return error.isEmpty ? 'Failed manual recording' : 'Manual recording failure: $error';
   }
 
   ({String userMessageId, String aiMessageId}) _addUserMessage(
@@ -1271,7 +1256,7 @@ class _ChatBotSheetState extends State<ChatBotSheet>
     }
   }
 
-  // 新增：Agent 流程
+  // Added: Agent process
   Future<bool> _tryAgentFlow(String aiMessageId, String userMessageId) async {
     final conversationId = _currentConversationId;
     try {
@@ -1530,7 +1515,7 @@ class _ChatBotSheetState extends State<ChatBotSheet>
         .map((name) => name.trim())
         .toList();
     if (names.isEmpty) return text;
-    final attachmentHint = '已附加附件：${names.join('、')}';
+    final attachmentHint = 'Added attachment: ${names.join(', ')}';
     if (text.trim().isEmpty) return attachmentHint;
     return '$text\n$attachmentHint';
   }
@@ -1556,7 +1541,7 @@ class _ChatBotSheetState extends State<ChatBotSheet>
         .where((line) => line.isNotEmpty)
         .toList();
     if (lines.isEmpty) return '';
-    return '已添加到 workspace，可通过以下路径读取：\n${lines.join('\n')}';
+    return 'Added to workspace, it can be read via the following path: \n${lines.join('\n')}';
   }
 
   String _resolveAttachmentName(Map<String, dynamic> attachment) {
@@ -1610,7 +1595,7 @@ class _ChatBotSheetState extends State<ChatBotSheet>
         }
       });
     } catch (e) {
-      _showSnackBar('添加附件失败：$e');
+      _showSnackBar('Add attachment failure: $e');
     } finally {
       if (hiddenForPicker) {
         await Future<void>.delayed(const Duration(milliseconds: 120));
@@ -1719,9 +1704,7 @@ class _ChatBotSheetState extends State<ChatBotSheet>
             _currentDispatchTurnId == aiMessageId) {
           _showAcpStartError(
             aiMessageId,
-            LegacyTextLocalizer.isEnglish
-                ? 'Failed to start the ACP session.'
-                : 'ACP 会话启动失败，请稍后重试。',
+            'Failed to start the ACP session.',
           );
         }
       }),
@@ -1800,7 +1783,7 @@ class _ChatBotSheetState extends State<ChatBotSheet>
   Widget build(BuildContext context) {
     final bottomInset = MediaQuery.of(context).viewInsets.bottom;
     final inputAreaHeight = _inputAreaHeight > 0 ? _inputAreaHeight : 72.0;
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     final isDark = context.isDarkTheme;
     final liftEmptyGreeting = _emptyGreetingKeyboardLiftTracker.resolveForBuild(
       bottomInset,
@@ -1815,14 +1798,14 @@ class _ChatBotSheetState extends State<ChatBotSheet>
       minChildSize: 0.3,
       maxChildSize: 0.85,
       expand: false,
-      snap: true, // 启用吸附效果，防止中间状态
-      snapSizes: const [0.4, 0.75, 0.8], // 吸附点
-      shouldCloseOnMinExtent: false, // 防止拖到最低时关闭 sheet
+      snap: true, // Enable the adsorption effect to prevent intermediate states
+      snapSizes: const [0.4, 0.75, 0.8], // Adsorption point
+      shouldCloseOnMinExtent: false, // Prevents dragging to the lowest time to close the sheet
       builder: (context, scrollController) {
         return Stack(
           children: [
-            // 隐藏的 SingleChildScrollView 用于附加 scrollController
-            // 使用 NeverScrollableScrollPhysics 防止它响应滚动手势
+            // Hidden SingleChildScrollView for appending scrollController
+            // Prevent it from responding to scrolling gestures with NeverScrollableScrollPhysics
             Positioned.fill(
               child: SingleChildScrollView(
                 controller: scrollController,
@@ -1830,14 +1813,14 @@ class _ChatBotSheetState extends State<ChatBotSheet>
                 child: const SizedBox(height: 1),
               ),
             ),
-            // 实际内容
+            // Actual content
             Listener(
               behavior: HitTestBehavior.translucent,
               onPointerDown: (event) => _handleOutsideTap(event.position),
-              child: OmniSheetElasticSurface(
+              child: ClawBotSheetElasticSurface(
                 controller: _sheetElastic,
                 keyboardInset: bottomInset,
-                child: OmniGlassSheet(
+                child: ClawBotGlassSheet(
                   backgroundColor: isDark
                       ? palette.pageBackground
                       : const Color(0xFFF9FCFF),
@@ -1848,7 +1831,7 @@ class _ChatBotSheetState extends State<ChatBotSheet>
                     children: [
                       Column(
                         children: [
-                          // 拖动指示条 - 仅用于拖动整个 sheet 高度
+                          // Drag Instructions - Only for Draging the entire sheet height
                           GestureDetector(
                             behavior: HitTestBehavior.opaque,
                             onVerticalDragUpdate: _resizeSheet,
@@ -1874,7 +1857,7 @@ class _ChatBotSheetState extends State<ChatBotSheet>
                               ),
                             ),
                           ),
-                          // AI 生成标识
+                          // AI to generate the logo
                           const Padding(
                             padding: EdgeInsets.only(top: 4),
                             child: Align(
@@ -1882,17 +1865,17 @@ class _ChatBotSheetState extends State<ChatBotSheet>
                               child: AiGeneratedBadge(),
                             ),
                           ),
-                          // 消息列表 - 使用 NotificationListener 阻止滚动事件影响 sheet
+                          // Message List - Use NotificationListener to prevent scrolling events from affecting sheet
                           Expanded(
                             child: NotificationListener<ScrollNotification>(
                               onNotification: (notification) {
                                 _handleMessageScrollNotification(notification);
-                                return true; // 阻止滚动事件冒泡到 sheet
+                                return true; // Prevent scrolling events from bubbling to the sheet
                               },
                               child: _buildMessageList(),
                             ),
                           ),
-                          // 输入框 - 根据 _isInputAreaVisible 控制显示
+                          // Input box - according to _isInputAreaVisible control display
                           if (_isInputAreaVisible) _buildInputArea(),
                           SizedBox(height: bottomInset),
                         ],
@@ -1936,7 +1919,7 @@ class _ChatBotSheetState extends State<ChatBotSheet>
               bottom: bottomInset + inputAreaHeight,
               child: _buildSlashCommandPanel(),
             ),
-            // Popup menu 放在 Stack 层级，确保可以响应点击
+            // The Popup menu is placed at the Stack level to ensure that clicks can be responded to
             if (_isPopupVisible)
               Positioned(
                 right: 24,
@@ -1953,7 +1936,7 @@ class _ChatBotSheetState extends State<ChatBotSheet>
 
   Widget _buildMessageList() {
     if (_messages.isEmpty) {
-      // 使用 GestureDetector 阻止手势穿透到原生层
+      // Use GestureDetector to prevent gestures from penetrating the native layer
       return GestureDetector(
         onVerticalDragUpdate: (_) {},
         behavior: HitTestBehavior.opaque,
@@ -1984,19 +1967,19 @@ class _ChatBotSheetState extends State<ChatBotSheet>
         controller: _messageScrollController,
         reverse: true,
         shrinkWrap: true,
-        // 使用 ClampingScrollPhysics 阻止边界弹性效果，防止手势穿透到原生层
-        // 这在悬浮窗模式下尤为重要，可以防止向下拖动时整个页面跟着移动
+        // Use ClampingScrollPhysics to block boundary elasticity and prevent gestures from penetrating the native layer
+        // This is especially important in suspension window mode to prevent the entire page from moving as it drags down.
         physics: const ClampingScrollPhysics(),
         padding: const EdgeInsets.fromLTRB(16, 0, 16, 0),
         itemCount: timelineEntries.length,
         itemBuilder: (context, index) {
           final entry = timelineEntries[index];
-          final isLastMessage = index == 0; // 最后一条消息（最新的）
+          final isLastMessage = index == 0; // The Last News (latest)
           final isOldestMessage =
-              index == timelineEntries.length - 1; // 最旧的一条消息
-          // 只有当消息数量大于1时，最后一条消息才添加底部padding
+              index == timelineEntries.length - 1; // The oldest message.
+          // The last message adds a bottom padding only if the number of messages is greater than 1.
           final needBottomPadding = isLastMessage && timelineEntries.length > 1;
-          // 如果最旧的一条消息不是用户发送的，给顶部添加24的padding
+          // If the oldest message is not sent by the user, add 24 padding to the top
           final needTopPadding = isOldestMessage && !entry.isUserMessage;
           final padding = EdgeInsets.only(
             top: needTopPadding ? 24.0 : 0.0,
@@ -2039,7 +2022,7 @@ class _ChatBotSheetState extends State<ChatBotSheet>
 
   Widget _buildSlashCommandPanel() {
     final visible = _showSlashCommandPanel || _openClawPanelExpanded;
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     final isDark = context.isDarkTheme;
     final panelTextColor = isDark
         ? palette.textPrimary
@@ -2087,7 +2070,7 @@ class _ChatBotSheetState extends State<ChatBotSheet>
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          'OpenClaw 配置',
+                          'OpenClaw configuration',
                           style: TextStyle(
                             fontSize: 13,
                             fontWeight: FontWeight.w600,
@@ -2107,12 +2090,8 @@ class _ChatBotSheetState extends State<ChatBotSheet>
                         TextField(
                           controller: _openClawTokenController,
                           decoration: InputDecoration(
-                            labelText: LegacyTextLocalizer.isEnglish
-                                ? 'Token (optional)'
-                                : 'Token（可选）',
-                            hintText: LegacyTextLocalizer.isEnglish
-                                ? 'Leave empty if no token required'
-                                : '为空表示无需 token',
+                            labelText: 'Token (optional)',
+                            hintText: 'Leave empty if no token required',
                             isDense: true,
                           ),
                         ),
@@ -2120,7 +2099,7 @@ class _ChatBotSheetState extends State<ChatBotSheet>
                         TextField(
                           controller: _openClawUserIdController,
                           decoration: const InputDecoration(
-                            labelText: 'User ID（可选）',
+                            labelText: 'User ID (optional)',
                             isDense: true,
                           ),
                         ),
@@ -2155,9 +2134,7 @@ class _ChatBotSheetState extends State<ChatBotSheet>
                                   ),
                                 ),
                                 Text(
-                                  LegacyTextLocalizer.isEnglish
-                                      ? 'Manual recording'
-                                      : '手动录制',
+                                  'Manual recording',
                                   style: TextStyle(
                                     fontSize: 12,
                                     color: panelSecondaryTextColor,
@@ -2192,7 +2169,7 @@ class _ChatBotSheetState extends State<ChatBotSheet>
                                 ),
                               ),
                               Text(
-                                LegacyTextLocalizer.isEnglish ? 'Config' : '配置',
+                                'Config',
                                 style: TextStyle(
                                   fontSize: 12,
                                   color: panelSecondaryTextColor,

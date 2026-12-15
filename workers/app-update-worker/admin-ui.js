@@ -4,12 +4,12 @@
 // NOTE: the page script below must not contain backticks or "${" sequences,
 // because the whole document lives inside this template literal.
 const ADMIN_HTML = `<!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>OpenOmniBot · 更新管理后台</title>
+<title>ClawBot · Update Administration</title>
 <style>
 :root {
   --surface-1: #fcfcfb;
@@ -322,28 +322,28 @@ code { background: var(--accent-soft); border-radius: 5px; padding: 1px 6px; fon
 <!-- Login -->
 <div id="view-login" class="login-wrap">
   <div class="login-card">
-    <div class="brand"><span class="brand-dot"></span><span class="brand-name">OpenOmniBot 更新管理</span></div>
-    <p class="login-sub">应用版本发布 · 更新日志 · 使用统计</p>
-    <label class="field-label" for="token-input">管理令牌(ADMIN_TOKEN)</label>
-    <input id="token-input" class="text-input" type="password" autocomplete="current-password" placeholder="粘贴访问令牌">
+    <div class="brand"><span class="brand-dot"></span><span class="brand-name">ClawBot Update Administration</span></div>
+    <p class="login-sub">App releases · Release notes · Usage analytics</p>
+    <label class="field-label" for="token-input">Admin token (ADMIN_TOKEN)</label>
+    <input id="token-input" class="text-input" type="password" autocomplete="current-password" placeholder="Paste access token">
     <div id="login-error" class="login-error"></div>
-    <button id="login-btn" class="btn btn-primary btn-block">登录</button>
+    <button id="login-btn" class="btn btn-primary btn-block">Sign in</button>
   </div>
 </div>
 
 <!-- App -->
 <div id="view-app" class="hidden">
   <header class="topbar">
-    <div class="brand"><span class="brand-dot"></span><span class="brand-name">OpenOmniBot 更新管理</span></div>
+    <div class="brand"><span class="brand-dot"></span><span class="brand-name">ClawBot Update Administration</span></div>
     <nav class="nav">
-      <button id="nav-analytics" class="active">数据统计</button>
-      <button id="nav-releases">版本管理</button>
-      <button id="nav-cloud-policy">云服务门禁</button>
-      <button id="nav-community-qr">社群二维码</button>
+      <button id="nav-analytics" class="active">Analytics</button>
+      <button id="nav-releases">Releases</button>
+      <button id="nav-cloud-policy">Cloud service policy</button>
+      <button id="nav-community-qr">Community QR codes</button>
     </nav>
     <div class="topbar-right">
       <span id="worker-host"></span>
-      <button id="logout-btn" class="btn btn-sm">退出</button>
+      <button id="logout-btn" class="btn btn-sm">Sign out</button>
     </div>
   </header>
 
@@ -351,17 +351,17 @@ code { background: var(--accent-soft); border-radius: 5px; padding: 1px 6px; fon
     <!-- Analytics -->
     <section id="page-analytics">
       <div id="analytics-config-hint" class="config-hint hidden">
-        尚未配置统计查询:请为 Worker 设置 <code>CF_ACCOUNT_ID</code> 变量与 <code>CF_ANALYTICS_API_TOKEN</code> 密钥,并绑定 Analytics Engine 数据集 <code>UPDATE_ANALYTICS</code>。数据上报(写入)只需绑定数据集即可生效。
+        Analytics queries are not configured. Set the <code>CF_ACCOUNT_ID</code> variable and <code>CF_ANALYTICS_API_TOKEN</code> secret on the Worker, and bind the <code>UPDATE_ANALYTICS</code> Analytics Engine dataset. Event ingestion only requires the dataset binding.
       </div>
       <div class="filter-row">
-        <div class="segmented" id="days-seg" role="group" aria-label="时间范围">
-          <button data-days="7">近 7 天</button>
-          <button data-days="14">近 14 天</button>
-          <button data-days="30" class="active">近 30 天</button>
-          <button data-days="90">近 90 天</button>
+        <div class="segmented" id="days-seg" role="group" aria-label="Time range">
+          <button data-days="7">Last 7 days</button>
+          <button data-days="14">Last 14 days</button>
+          <button data-days="30" class="active">Last 30 days</button>
+          <button data-days="90">Last 90 days</button>
         </div>
-        <span class="filter-note">按 UTC 日期聚合 · Analytics Engine 数据保留约 90 天</span>
-        <button id="analytics-refresh" class="btn btn-sm" style="margin-left:auto">刷新</button>
+        <span class="filter-note">Aggregated by UTC date · Analytics Engine retains data for about 90 days</span>
+        <button id="analytics-refresh" class="btn btn-sm" style="margin-left:auto">Refresh</button>
       </div>
 
       <div class="tile-row" id="tile-row"></div>
@@ -369,10 +369,10 @@ code { background: var(--accent-soft); border-radius: 5px; padding: 1px 6px; fon
       <div class="card" id="daily-card">
         <div class="card-head">
           <div>
-            <div class="card-title">每日请求趋势</div>
-            <div class="card-caption">更新检查与 APK 下载的每日次数</div>
+            <div class="card-title">Daily request trend</div>
+            <div class="card-caption">Daily update checks and APK downloads</div>
           </div>
-          <div class="card-tools"><button class="btn btn-sm" data-tableswitch="daily">表格</button></div>
+          <div class="card-tools"><button class="btn btn-sm" data-tableswitch="daily">Table</button></div>
         </div>
         <div class="legend" id="daily-legend"></div>
         <div class="card-body" id="daily-body"></div>
@@ -381,28 +381,28 @@ code { background: var(--accent-soft); border-radius: 5px; padding: 1px 6px; fon
       <div class="chart-grid">
         <div class="card">
           <div class="card-head">
-            <div><div class="card-title">设备型号 Top 10</div><div class="card-caption">按独立设备数排序</div></div>
-            <div class="card-tools"><button class="btn btn-sm" data-tableswitch="devices">表格</button></div>
+            <div><div class="card-title">Top 10 device models</div><div class="card-caption">Ranked by unique devices</div></div>
+            <div class="card-tools"><button class="btn btn-sm" data-tableswitch="devices">Table</button></div>
           </div>
           <div class="card-body" id="devices-body"></div>
         </div>
         <div class="card">
           <div class="card-head">
-            <div><div class="card-title">应用版本分布</div><div class="card-caption">检查更新时上报的当前版本</div></div>
-            <div class="card-tools"><button class="btn btn-sm" data-tableswitch="versions">表格</button></div>
+            <div><div class="card-title">App version distribution</div><div class="card-caption">Current versions reported during update checks</div></div>
+            <div class="card-tools"><button class="btn btn-sm" data-tableswitch="versions">Table</button></div>
           </div>
           <div class="card-body" id="versions-body"></div>
         </div>
         <div class="card">
           <div class="card-head">
-            <div><div class="card-title">Android 版本分布</div><div class="card-caption">按独立设备数排序</div></div>
-            <div class="card-tools"><button class="btn btn-sm" data-tableswitch="os">表格</button></div>
+            <div><div class="card-title">Android version distribution</div><div class="card-caption">Ranked by unique devices</div></div>
+            <div class="card-tools"><button class="btn btn-sm" data-tableswitch="os">Table</button></div>
           </div>
           <div class="card-body" id="os-body"></div>
         </div>
         <div class="card">
           <div class="card-head">
-            <div><div class="card-title">下载明细</div><div class="card-caption">按版本与安装包统计</div></div>
+            <div><div class="card-title">Download details</div><div class="card-caption">Grouped by release and APK</div></div>
           </div>
           <div class="card-body" id="downloads-body"></div>
         </div>
@@ -412,8 +412,8 @@ code { background: var(--accent-soft); border-radius: 5px; padding: 1px 6px; fon
     <!-- Releases -->
     <section id="page-releases" class="hidden">
       <div class="rel-toolbar">
-        <button id="new-release-btn" class="btn btn-primary">新建版本</button>
-        <button id="releases-refresh" class="btn">刷新</button>
+        <button id="new-release-btn" class="btn btn-primary">New release</button>
+        <button id="releases-refresh" class="btn">Refresh</button>
         <span class="filter-note" id="releases-count"></span>
       </div>
       <div class="card"><div id="releases-list"></div></div>
@@ -424,20 +424,20 @@ code { background: var(--accent-soft); border-radius: 5px; padding: 1px 6px; fon
       <div class="card">
         <div class="card-head">
           <div>
-            <div class="card-title">账号与官方云服务最低版本</div>
-            <div class="card-caption">低于最低版本的客户端不能注册、登录或使用官方云 AI;未登录 BYOK 不受影响</div>
+            <div class="card-title">Minimum version for accounts and official cloud services</div>
+            <div class="card-caption">Clients below the minimum version cannot register, sign in, or use official cloud AI. Signed-out BYOK use is unaffected.</div>
           </div>
         </div>
         <div class="card-body policy-form">
-          <label class="field-label" for="cloud-minimum-version">最低允许版本</label>
-          <input id="cloud-minimum-version" class="text-input" inputmode="numeric" placeholder="例如 0.5.7;留空表示关闭门禁">
-          <label class="field-label" for="cloud-policy-message">拦截提示(可选)</label>
-          <textarea id="cloud-policy-message" class="text-input" maxlength="500" placeholder="请升级到最新版后继续使用账号与官方 AI 服务"></textarea>
-          <div id="cloud-policy-status" class="config-hint">正在读取当前策略…</div>
+          <label class="field-label" for="cloud-minimum-version">Minimum allowed version</label>
+          <input id="cloud-minimum-version" class="text-input" inputmode="numeric" placeholder="For example, 0.5.7; leave blank to disable the policy">
+          <label class="field-label" for="cloud-policy-message">Block message (optional)</label>
+          <textarea id="cloud-policy-message" class="text-input" maxlength="500" placeholder="Upgrade to the latest version to continue using your account and official AI services"></textarea>
+          <div id="cloud-policy-status" class="config-hint">Loading current policy…</div>
           <div class="policy-actions">
-            <button id="cloud-policy-save" class="btn btn-primary">保存并应用</button>
-            <button id="cloud-policy-refresh" class="btn">重新读取</button>
-            <span class="filter-note">最低版本按数字分段比较,且包含该版本</span>
+            <button id="cloud-policy-save" class="btn btn-primary">Save and apply</button>
+            <button id="cloud-policy-refresh" class="btn">Reload</button>
+            <span class="filter-note">Versions are compared numerically by segment; the minimum version itself is allowed</span>
           </div>
         </div>
       </div>
@@ -448,40 +448,40 @@ code { background: var(--accent-soft); border-radius: 5px; padding: 1px 6px; fon
       <div class="card">
         <div class="card-head">
           <div>
-            <div class="card-title">微信群二维码 1</div>
-            <div class="card-caption">README 始终引用同一个公开地址;上传新图片即可原位替换</div>
+            <div class="card-title">WeChat group QR code 1</div>
+            <div class="card-caption">The README always uses the same public URL; uploading a new image replaces it in place</div>
           </div>
         </div>
         <div class="card-body qr-form">
-          <div id="community-qr-status" class="config-hint">正在读取当前图片…</div>
-          <img id="community-qr-preview" class="qr-preview hidden" alt="微信群二维码 1 预览">
-          <label class="field-label" for="community-qr-input">选择新二维码图片</label>
+          <div id="community-qr-status" class="config-hint">Loading current image…</div>
+          <img id="community-qr-preview" class="qr-preview hidden" alt="WeChat group QR code 1 preview">
+          <label class="field-label" for="community-qr-input">Choose a new QR image</label>
           <input id="community-qr-input" class="text-input" type="file" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp">
           <div class="qr-actions">
-            <button id="community-qr-upload" class="btn btn-primary">上传并替换</button>
-            <button id="community-qr-refresh" class="btn">重新读取</button>
-            <button id="community-qr-copy" class="btn">复制公开链接</button>
-            <span class="filter-note">支持 JPEG、PNG、WebP,最大 5 MB</span>
+            <button id="community-qr-upload" class="btn btn-primary">Upload and replace</button>
+            <button id="community-qr-refresh" class="btn">Reload</button>
+            <button id="community-qr-copy" class="btn">Copy public link</button>
+            <span class="filter-note">JPEG, PNG, or WebP; maximum 5 MB</span>
           </div>
         </div>
       </div>
       <div class="card">
         <div class="card-head">
           <div>
-            <div class="card-title">微信群二维码 2</div>
-            <div class="card-caption">使用第二个独立公开地址;上传和替换仅影响这张二维码</div>
+            <div class="card-title">WeChat group QR code 2</div>
+            <div class="card-caption">Uses a second independent public URL; uploads and replacements affect only this QR code</div>
           </div>
         </div>
         <div class="card-body qr-form">
-          <div id="community-qr-2-status" class="config-hint">正在读取当前图片…</div>
-          <img id="community-qr-2-preview" class="qr-preview hidden" alt="微信群二维码 2 预览">
-          <label class="field-label" for="community-qr-2-input">选择新二维码图片</label>
+          <div id="community-qr-2-status" class="config-hint">Loading current image…</div>
+          <img id="community-qr-2-preview" class="qr-preview hidden" alt="WeChat group QR code 2 preview">
+          <label class="field-label" for="community-qr-2-input">Choose a new QR image</label>
           <input id="community-qr-2-input" class="text-input" type="file" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp">
           <div class="qr-actions">
-            <button id="community-qr-2-upload" class="btn btn-primary">上传并替换</button>
-            <button id="community-qr-2-refresh" class="btn">重新读取</button>
-            <button id="community-qr-2-copy" class="btn">复制公开链接</button>
-            <span class="filter-note">支持 JPEG、PNG、WebP,最大 5 MB</span>
+            <button id="community-qr-2-upload" class="btn btn-primary">Upload and replace</button>
+            <button id="community-qr-2-refresh" class="btn">Reload</button>
+            <button id="community-qr-2-copy" class="btn">Copy public link</button>
+            <span class="filter-note">JPEG, PNG, or WebP; maximum 5 MB</span>
           </div>
         </div>
       </div>
@@ -492,43 +492,43 @@ code { background: var(--accent-soft); border-radius: 5px; padding: 1px 6px; fon
 <!-- Release editor -->
 <div id="editor-mask" class="modal-mask hidden">
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="editor-title">
-    <div class="modal-head"><div class="modal-title" id="editor-title">编辑版本</div></div>
+    <div class="modal-head"><div class="modal-title" id="editor-title">Edit release</div></div>
     <div class="modal-body">
       <div class="form-grid">
         <div>
-          <label class="field-label" for="f-tag">标签(tag)</label>
+          <label class="field-label" for="f-tag">Tag</label>
           <input id="f-tag" class="text-input" placeholder="v1.6.2">
         </div>
         <div>
-          <label class="field-label" for="f-version">版本号</label>
-          <input id="f-version" class="text-input" placeholder="1.6.2(留空则取自标签)">
+          <label class="field-label" for="f-version">Version</label>
+          <input id="f-version" class="text-input" placeholder="1.6.2 (defaults to the tag)">
         </div>
         <div>
-          <label class="field-label" for="f-track">发布轨道</label>
+          <label class="field-label" for="f-track">Release track</label>
           <select id="f-track" class="text-input">
-            <option value="stable">stable(正式版,x.y.z)</option>
-            <option value="beta">beta(测试版,x.y.z.n)</option>
+            <option value="stable">stable (release, x.y.z)</option>
+            <option value="beta">beta (pre-release, x.y.z.n)</option>
           </select>
         </div>
         <div>
-          <label class="field-label" for="f-published">发布时间</label>
+          <label class="field-label" for="f-published">Published at</label>
           <input id="f-published" class="text-input" type="datetime-local">
         </div>
       </div>
       <div class="check-row">
-        <label><input id="f-draft" type="checkbox"> 草稿(客户端不可见)</label>
-        <label><input id="f-prerelease" type="checkbox"> 预发布</label>
+        <label><input id="f-draft" type="checkbox"> Draft (hidden from clients)</label>
+        <label><input id="f-prerelease" type="checkbox"> Pre-release</label>
       </div>
-      <label class="field-label" for="f-url">发布页链接(可选)</label>
+      <label class="field-label" for="f-url">Release page URL (optional)</label>
       <input id="f-url" class="text-input" placeholder="https://github.com/.../releases/tag/v1.6.2">
-      <label class="field-label" for="f-notes">更新日志(展示在 App 更新弹窗中)</label>
-      <textarea id="f-notes" class="text-input" placeholder="- 新增 …&#10;- 修复 …&#10;- 优化 …"></textarea>
+      <label class="field-label" for="f-notes">Release notes (shown in the app update dialog)</label>
+      <textarea id="f-notes" class="text-input" placeholder="- Added …&#10;- Fixed …&#10;- Improved …"></textarea>
 
-      <label class="field-label">安装包(APK)</label>
+      <label class="field-label">Packages (APK)</label>
       <div class="assets-box" id="assets-box"></div>
       <div class="upload-zone" id="upload-zone">
-        <div>拖拽 APK 到此处,或 <a href="javascript:void(0)" id="upload-pick">选择文件</a> 上传</div>
-        <div style="font-size:12px;margin-top:4px">大文件自动分片上传;完成后自动计算并记录 SHA-256</div>
+        <div>Drop APK files here, or <a href="javascript:void(0)" id="upload-pick">choose files</a> to upload</div>
+        <div style="font-size:12px;margin-top:4px">Large files upload in parts; SHA-256 is calculated and recorded automatically</div>
         <input id="upload-input" type="file" accept=".apk,.sha256" class="hidden" multiple>
         <div class="upload-progress hidden" id="upload-progress">
           <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
@@ -537,10 +537,10 @@ code { background: var(--accent-soft); border-radius: 5px; padding: 1px 6px; fon
       </div>
     </div>
     <div class="modal-foot">
-      <button id="editor-delete" class="btn btn-danger">删除版本</button>
+      <button id="editor-delete" class="btn btn-danger">Delete release</button>
       <span class="spacer"></span>
-      <button id="editor-cancel" class="btn">取消</button>
-      <button id="editor-save" class="btn btn-primary">保存</button>
+      <button id="editor-cancel" class="btn">Cancel</button>
+      <button id="editor-save" class="btn btn-primary">Save</button>
     </div>
   </div>
 </div>
@@ -551,7 +551,7 @@ code { background: var(--accent-soft); border-radius: 5px; padding: 1px 6px; fon
 (function () {
   'use strict';
 
-  var TOKEN_KEY = 'omnibot_admin_token';
+  var TOKEN_KEY = 'clawbot_admin_token';
   var state = {
     token: null,
     days: 30,
@@ -587,7 +587,7 @@ code { background: var(--accent-soft); border-radius: 5px; padding: 1px 6px; fon
 
   function fmtNum(value) {
     var num = Number(value) || 0;
-    return num.toLocaleString('zh-CN');
+    return num.toLocaleString('en-US');
   }
 
   function fmtBytes(size) {
@@ -626,7 +626,7 @@ code { background: var(--accent-soft); border-radius: 5px; padding: 1px 6px; fon
     options.headers = headers;
     return fetch(path, options).then(function (response) {
       if (response.status === 401) {
-        logout('令牌无效或已过期,请重新登录');
+        logout('Your token is invalid or expired. Sign in again.');
         throw new Error('unauthorized');
       }
       return response.text().then(function (text) {
@@ -674,12 +674,12 @@ code { background: var(--accent-soft); border-radius: 5px; padding: 1px 6px; fon
 
   $('login-btn').addEventListener('click', function () {
     var token = $('token-input').value.trim();
-    if (!token) { $('login-error').textContent = '请输入令牌'; return; }
+    if (!token) { $('login-error').textContent = 'Enter your token'; return; }
     $('login-error').textContent = '';
     $('login-btn').disabled = true;
     login(token).catch(function (error) {
       if (error.message !== 'unauthorized') {
-        $('login-error').textContent = '登录失败:' + error.message;
+        $('login-error').textContent = 'Sign-in failed: ' + error.message;
       }
     }).then(function () { $('login-btn').disabled = false; });
   });
@@ -712,8 +712,8 @@ code { background: var(--accent-soft); border-radius: 5px; padding: 1px 6px; fon
       renderCloudServicePolicy();
     }).catch(function (error) {
       if (error.message !== 'unauthorized') {
-        $('cloud-policy-status').textContent = '读取失败:' + error.message;
-        toast('读取云服务门禁失败:' + error.message, true);
+        $('cloud-policy-status').textContent = 'Load failed: ' + error.message;
+        toast('Failed to load cloud service policy: ' + error.message, true);
       }
     }).then(function () { $('cloud-policy-refresh').disabled = false; });
   }
@@ -723,10 +723,10 @@ code { background: var(--accent-soft); border-radius: 5px; padding: 1px 6px; fon
     $('cloud-minimum-version').value = policy.minimumVersion || '';
     $('cloud-policy-message').value = policy.message || '';
     if (policy.enabled) {
-      var updated = policy.updatedAt ? ' · 更新于 ' + fmtDate(policy.updatedAt) : '';
-      $('cloud-policy-status').textContent = '门禁已启用 · 最低允许版本 v' + policy.minimumVersion + updated;
+      var updated = policy.updatedAt ? ' · Updated ' + fmtDate(policy.updatedAt) : '';
+      $('cloud-policy-status').textContent = 'Policy enabled · Minimum allowed version v' + policy.minimumVersion + updated;
     } else {
-      $('cloud-policy-status').textContent = '门禁当前已关闭;保存非空最低版本后立即启用';
+      $('cloud-policy-status').textContent = 'Policy is disabled. Save a non-empty minimum version to enable it immediately.';
     }
   }
 
@@ -734,15 +734,15 @@ code { background: var(--accent-soft); border-radius: 5px; padding: 1px 6px; fon
   $('cloud-policy-save').addEventListener('click', function () {
     var minimumVersion = $('cloud-minimum-version').value.trim().replace(/^[vV]/, '');
     if (minimumVersion && !/^\\d+(\\.\\d+)*$/.test(minimumVersion)) {
-      toast('最低版本只能包含以点分隔的数字', true);
+      toast('The minimum version must contain only dot-separated numbers', true);
       return;
     }
 
     var latest = latestStableVersion().replace(/^v/, '');
     if (minimumVersion && (!latest || compareVersions(minimumVersion, latest) > 0)) {
       var warning = latest
-        ? '最低版本 v' + minimumVersion + ' 高于当前最新正式版 v' + latest + ',用户可能无法升级到可用版本。仍然保存?'
-        : '当前没有可用的正式版安装包,启用门禁后用户可能无法升级。仍然保存?';
+        ? 'Minimum version v' + minimumVersion + ' is newer than the latest stable release v' + latest + ', so users may not be able to upgrade to an available version. Save anyway?'
+        : 'No stable APK is currently available, so users may not be able to upgrade when this policy is enabled. Save anyway?';
       if (!confirm(warning)) return;
     }
 
@@ -757,16 +757,16 @@ code { background: var(--accent-soft); border-radius: 5px; padding: 1px 6px; fon
     }).then(function (payload) {
       state.cloudServicePolicy = payload.policy || null;
       renderCloudServicePolicy();
-      toast(minimumVersion ? '已保存,将应用于后续更新检查' : '云服务门禁已关闭');
+      toast(minimumVersion ? 'Saved. Future update checks will use this policy.' : 'Cloud service policy disabled');
     }).catch(function (error) {
-      toast('保存云服务门禁失败:' + error.message, true);
+      toast('Failed to save cloud service policy: ' + error.message, true);
     }).then(function () { $('cloud-policy-save').disabled = false; });
   });
 
   // ---------- community QR codes ----------
   var communityQrSlots = [
-    { id: 'community-qr', label: '微信群二维码 1', adminPath: '/admin/community/wechat-qr', publicPath: '/community/wechat-qr' },
-    { id: 'community-qr-2', label: '微信群二维码 2', adminPath: '/admin/community/wechat-qr-2', publicPath: '/community/wechat-qr-2' }
+    { id: 'community-qr', label: 'WeChat group QR code 1', adminPath: '/admin/community/wechat-qr', publicPath: '/community/wechat-qr' },
+    { id: 'community-qr-2', label: 'WeChat group QR code 2', adminPath: '/admin/community/wechat-qr-2', publicPath: '/community/wechat-qr-2' }
   ];
 
   function setCommunityQrBusy(slot, busy) {
@@ -785,8 +785,8 @@ code { background: var(--accent-soft); border-radius: 5px; padding: 1px 6px; fon
       renderCommunityQr(slot);
     }).catch(function (error) {
       if (error.message !== 'unauthorized') {
-        $(slot.id + '-status').textContent = '读取失败:' + error.message;
-        toast('读取' + slot.label + '失败:' + error.message, true);
+        $(slot.id + '-status').textContent = 'Load failed: ' + error.message;
+        toast('Failed to load ' + slot.label + ': ' + error.message, true);
       }
     }).then(function () { setCommunityQrBusy(slot, false); });
   }
@@ -795,7 +795,7 @@ code { background: var(--accent-soft); border-radius: 5px; padding: 1px 6px; fon
     var image = state.communityQr[slot.id] || {};
     var preview = $(slot.id + '-preview');
     if (!image.configured) {
-      $(slot.id + '-status').textContent = '尚未上传二维码;公开地址将在首次上传后可用: ' + location.origin + slot.publicPath;
+      $(slot.id + '-status').textContent = 'No QR code uploaded. The public URL becomes available after the first upload: ' + location.origin + slot.publicPath;
       preview.classList.add('hidden');
       preview.removeAttribute('src');
       return;
@@ -803,8 +803,8 @@ code { background: var(--accent-soft); border-radius: 5px; padding: 1px 6px; fon
     var details = [];
     if (image.contentType) details.push(image.contentType);
     if (image.size) details.push(fmtBytes(image.size));
-    if (image.uploadedAt) details.push('更新于 ' + fmtDate(image.uploadedAt));
-    $(slot.id + '-status').textContent = '当前公开地址: ' + image.publicUrl + (details.length ? ' · ' + details.join(' · ') : '');
+    if (image.uploadedAt) details.push('Updated ' + fmtDate(image.uploadedAt));
+    $(slot.id + '-status').textContent = 'Current public URL: ' + image.publicUrl + (details.length ? ' · ' + details.join(' · ') : '');
     preview.src = image.publicUrl + '?preview=' + encodeURIComponent(image.etag || String(Date.now()));
     preview.classList.remove('hidden');
   }
@@ -814,15 +814,15 @@ code { background: var(--accent-soft); border-radius: 5px; padding: 1px 6px; fon
     $(slot.id + '-copy').addEventListener('click', function () {
       var image = state.communityQr[slot.id];
       var publicUrl = image && image.publicUrl ? image.publicUrl : location.origin + slot.publicPath;
-      navigator.clipboard.writeText(publicUrl).then(function () { toast(slot.label + '公开链接已复制'); });
+      navigator.clipboard.writeText(publicUrl).then(function () { toast(slot.label + ' public link copied'); });
     });
     $(slot.id + '-upload').addEventListener('click', function () {
       if (slot.busy) return;
       var file = $(slot.id + '-input').files[0];
-      if (!file) { toast('请先选择二维码图片', true); return; }
-      if (file.size > 5 * 1024 * 1024) { toast('图片不能超过 5 MB', true); return; }
+      if (!file) { toast('Choose a QR image first', true); return; }
+      if (file.size > 5 * 1024 * 1024) { toast('The image must not exceed 5 MB', true); return; }
       var allowed = ['image/jpeg', 'image/png', 'image/webp'];
-      if (allowed.indexOf(file.type) < 0) { toast('仅支持 JPEG、PNG 或 WebP 图片', true); return; }
+      if (allowed.indexOf(file.type) < 0) { toast('Only JPEG, PNG, or WebP images are supported', true); return; }
 
       setCommunityQrBusy(slot, true);
       api(slot.adminPath, {
@@ -833,9 +833,9 @@ code { background: var(--accent-soft); border-radius: 5px; padding: 1px 6px; fon
         state.communityQr[slot.id] = payload.image || null;
         $(slot.id + '-input').value = '';
         renderCommunityQr(slot);
-        toast(slot.label + '已替换');
+        toast(slot.label + ' replaced');
       }).catch(function (error) {
-        toast('上传' + slot.label + '失败:' + error.message, true);
+        toast('Failed to upload ' + slot.label + ': ' + error.message, true);
       }).then(function () { setCommunityQrBusy(slot, false); });
     });
   });
@@ -864,7 +864,7 @@ code { background: var(--accent-soft); border-radius: 5px; padding: 1px 6px; fon
       for (var i = 0; i < bodies.length; i += 1) {
         var body = $(bodies[i]);
         body.textContent = '';
-        body.appendChild(el('div', 'empty-note', '统计查询未配置'));
+        body.appendChild(el('div', 'empty-note', 'Analytics queries are not configured'));
       }
       return;
     }
@@ -916,12 +916,12 @@ code { background: var(--accent-soft); border-radius: 5px; padding: 1px 6px; fon
     var check = summaryFor('check');
     var download = summaryFor('download');
     var latest = latestStableVersion();
-    var subtitle = '近 ' + state.days + ' 天';
+    var subtitle = 'Last ' + state.days + ' days';
     var tiles = [
-      { label: '更新检查次数', value: fmtNum(check.total), sub: subtitle },
-      { label: '独立设备数', value: fmtNum(check.uniqueDevices), sub: subtitle + ' · 按匿名安装 ID 去重' },
-      { label: 'APK 下载次数', value: fmtNum(download.total), sub: subtitle },
-      { label: '最新正式版', value: latest || '—', sub: '来自版本管理' }
+      { label: 'Update checks', value: fmtNum(check.total), sub: subtitle },
+      { label: 'Unique devices', value: fmtNum(check.uniqueDevices), sub: subtitle + ' · Deduplicated by anonymous install ID' },
+      { label: 'APK downloads', value: fmtNum(download.total), sub: subtitle },
+      { label: 'Latest stable release', value: latest || '—', sub: 'From release management' }
     ];
     for (var i = 0; i < tiles.length; i += 1) {
       var tile = el('div', 'tile');
@@ -987,23 +987,23 @@ code { background: var(--accent-soft); border-radius: 5px; padding: 1px 6px; fon
     legend.textContent = '';
 
     var rows = metricRows('daily');
-    if (!rows) { body.appendChild(el('div', 'empty-note', '查询失败')); return; }
+    if (!rows) { body.appendChild(el('div', 'empty-note', 'Query failed')); return; }
     var days = dailySeries();
     var hasData = days.some(function (d) { return d.checks > 0 || d.downloads > 0; });
 
     if (state.tableMode['daily']) {
       body.appendChild(buildTable(
-        ['日期', '更新检查', '独立设备', 'APK 下载'],
+        ['Date', 'Update checks', 'Unique devices', 'APK downloads'],
         days.map(function (d) { return [d.day, fmtNum(d.checks), fmtNum(d.uniques), fmtNum(d.downloads)]; }),
         [false, true, true, true]
       ));
       return;
     }
-    if (!hasData) { body.appendChild(el('div', 'empty-note', '暂无数据 — 客户端开始检查更新后这里会出现趋势')); return; }
+    if (!hasData) { body.appendChild(el('div', 'empty-note', 'No data yet — trends appear after clients start checking for updates')); return; }
 
     var series = [
-      { key: 'checks', label: '更新检查', colorVar: 'var(--series-1)' },
-      { key: 'downloads', label: 'APK 下载', colorVar: 'var(--series-2)' }
+      { key: 'checks', label: 'Update checks', colorVar: 'var(--series-1)' },
+      { key: 'downloads', label: 'APK downloads', colorVar: 'var(--series-2)' }
     ];
     for (var s = 0; s < series.length; s += 1) {
       var item = el('span');
@@ -1049,13 +1049,13 @@ code { background: var(--accent-soft); border-radius: 5px; padding: 1px 6px; fon
     function yPos(value) { return pad.top + innerH - (innerH * value) / yMax; }
 
     var svg = svgEl('svg', { width: width, height: height, viewBox: '0 0 ' + width + ' ' + height, role: 'img' });
-    svg.setAttribute('aria-label', '每日请求趋势折线图');
+    svg.setAttribute('aria-label', 'Daily request trend line chart');
 
     ticks.forEach(function (tick) {
       var y = yPos(tick);
       svg.appendChild(svgEl('line', { x1: pad.left, x2: width - pad.right, y1: y, y2: y, stroke: tick === 0 ? 'var(--axis)' : 'var(--grid)', 'stroke-width': 1 }));
       var label = svgEl('text', { x: pad.left - 8, y: y + 4, 'text-anchor': 'end', 'font-size': 11, fill: 'var(--ink-3)' });
-      label.textContent = tick.toLocaleString('zh-CN');
+      label.textContent = tick.toLocaleString('en-US');
       svg.appendChild(label);
     });
 
@@ -1131,7 +1131,7 @@ code { background: var(--accent-soft); border-radius: 5px; padding: 1px 6px; fon
       var extra = el('div', 'tt-row');
       extra.appendChild(el('span', 'tt-key'));
       extra.appendChild(el('span', 'tt-val', fmtNum(day.uniques)));
-      extra.appendChild(el('span', 'tt-label', '独立设备'));
+      extra.appendChild(el('span', 'tt-label', 'Unique devices'));
       tooltip.appendChild(extra);
 
       tooltip.style.display = 'block';
@@ -1150,17 +1150,17 @@ code { background: var(--accent-soft); border-radius: 5px; padding: 1px 6px; fon
     var body = $(bodyId);
     body.textContent = '';
     var rows = metricRows(metric);
-    if (!rows) { body.appendChild(el('div', 'empty-note', '查询失败')); return; }
+    if (!rows) { body.appendChild(el('div', 'empty-note', 'Query failed')); return; }
 
     if (state.tableMode[metric]) {
       body.appendChild(buildTable(
-        ['名称', '独立设备', '请求次数'],
+        ['Name', 'Unique devices', 'Requests'],
         rows.map(function (row) { return [labelOf(row), fmtNum(row.uniqueDevices), fmtNum(row.total)]; }),
         [false, true, true]
       ));
       return;
     }
-    if (!rows.length) { body.appendChild(el('div', 'empty-note', '暂无数据')); return; }
+    if (!rows.length) { body.appendChild(el('div', 'empty-note', 'No data yet')); return; }
 
     var maxValue = 1;
     rows.forEach(function (row) { maxValue = Math.max(maxValue, Number(row.uniqueDevices) || 0); });
@@ -1169,7 +1169,7 @@ code { background: var(--accent-soft); border-radius: 5px; padding: 1px 6px; fon
       var value = Number(row.uniqueDevices) || 0;
       var rowEl = el('div', 'hbar-row');
       var label = el('div', 'hbar-label', labelOf(row));
-      label.title = labelOf(row) + ' · 独立设备 ' + fmtNum(value) + ' · 请求 ' + fmtNum(row.total);
+      label.title = labelOf(row) + ' · ' + fmtNum(value) + ' unique devices · ' + fmtNum(row.total) + ' requests';
       var track = el('div', 'hbar-track');
       var bar = el('div', 'hbar-bar');
       bar.style.width = Math.max(1, (value / maxValue) * 100) + '%';
@@ -1185,10 +1185,10 @@ code { background: var(--accent-soft); border-radius: 5px; padding: 1px 6px; fon
     var body = $('downloads-body');
     body.textContent = '';
     var rows = metricRows('downloads');
-    if (!rows) { body.appendChild(el('div', 'empty-note', '查询失败')); return; }
-    if (!rows.length) { body.appendChild(el('div', 'empty-note', '暂无下载记录')); return; }
+    if (!rows) { body.appendChild(el('div', 'empty-note', 'Query failed')); return; }
+    if (!rows.length) { body.appendChild(el('div', 'empty-note', 'No downloads recorded')); return; }
     body.appendChild(buildTable(
-      ['版本标签', '安装包', '下载次数'],
+      ['Release tag', 'Package', 'Downloads'],
       rows.map(function (row) { return [row.tag, row.asset, fmtNum(row.total)]; }),
       [false, false, true]
     ));
@@ -1221,7 +1221,7 @@ code { background: var(--accent-soft); border-radius: 5px; padding: 1px 6px; fon
     if (!button) return;
     var metric = button.getAttribute('data-tableswitch');
     state.tableMode[metric] = !state.tableMode[metric];
-    button.textContent = state.tableMode[metric] ? '图表' : '表格';
+    button.textContent = state.tableMode[metric] ? 'Chart' : 'Table';
     renderAnalytics();
   });
 
@@ -1239,7 +1239,7 @@ code { background: var(--accent-soft); border-radius: 5px; padding: 1px 6px; fon
       renderReleases();
       renderTiles();
     }).catch(function (error) {
-      if (error.message !== 'unauthorized') toast('加载版本列表失败:' + error.message, true);
+      if (error.message !== 'unauthorized') toast('Failed to load releases: ' + error.message, true);
     });
   }
   $('releases-refresh').addEventListener('click', function () { loadReleases(); });
@@ -1247,9 +1247,9 @@ code { background: var(--accent-soft); border-radius: 5px; padding: 1px 6px; fon
   function renderReleases() {
     var list = $('releases-list');
     list.textContent = '';
-    $('releases-count').textContent = '共 ' + state.releases.length + ' 个版本';
+    $('releases-count').textContent = state.releases.length + ' releases';
     if (!state.releases.length) {
-      list.appendChild(el('div', 'empty-note', '还没有版本 — 点击「新建版本」或由 CI 自动发布'));
+      list.appendChild(el('div', 'empty-note', 'No releases yet — click New release or publish automatically from CI'));
       return;
     }
     state.releases.forEach(function (release) {
@@ -1260,19 +1260,19 @@ code { background: var(--accent-soft); border-radius: 5px; padding: 1px 6px; fon
       var tag = el('span', 'rel-tag', release.tag);
       left.appendChild(tag);
       left.appendChild(el('span', 'chip ' + (release.track === 'stable' ? 'chip-stable' : 'chip-beta'), release.track));
-      if (release.draft) left.appendChild(el('span', 'chip chip-draft', '草稿'));
+      if (release.draft) left.appendChild(el('span', 'chip chip-draft', 'Draft'));
       row.appendChild(left);
 
-      row.appendChild(el('div', 'rel-notes', firstLine(release.releaseNotes) || '(未填写更新日志)'));
+      row.appendChild(el('div', 'rel-notes', firstLine(release.releaseNotes) || '(No release notes)'));
 
       var apkAssets = (release.assets || []).filter(function (asset) {
         return String(asset.name || '').toLowerCase().slice(-4) === '.apk';
       });
       var totalSize = apkAssets.reduce(function (sum, asset) { return sum + (Number(asset.size) || 0); }, 0);
-      row.appendChild(el('div', 'rel-meta', apkAssets.length + ' 个安装包' + (totalSize ? ' · ' + fmtBytes(totalSize) : '')));
+      row.appendChild(el('div', 'rel-meta', apkAssets.length + ' APKs' + (totalSize ? ' · ' + fmtBytes(totalSize) : '')));
       row.appendChild(el('div', 'rel-meta pub', fmtDate(release.publishedAt)));
 
-      var editBtn = el('button', 'btn btn-sm', '编辑');
+      var editBtn = el('button', 'btn btn-sm', 'Edit');
       row.appendChild(editBtn);
       row.addEventListener('click', function () { openEditor(release); });
       list.appendChild(row);
@@ -1299,7 +1299,7 @@ code { background: var(--accent-soft); border-radius: 5px; padding: 1px 6px; fon
       original: release,
       assets: release ? (release.assets || []).map(function (asset) { return Object.assign({}, asset); }) : []
     };
-    $('editor-title').textContent = release ? '编辑版本 ' + release.tag : '新建版本';
+    $('editor-title').textContent = release ? 'Edit release ' + release.tag : 'New release';
     $('f-tag').value = release ? release.tag : '';
     $('f-tag').disabled = Boolean(release);
     $('f-version').value = release ? release.version : '';
@@ -1316,7 +1316,7 @@ code { background: var(--accent-soft); border-radius: 5px; padding: 1px 6px; fon
   }
 
   function closeEditor() {
-    if (state.uploading) { toast('正在上传,请稍候…', true); return; }
+    if (state.uploading) { toast('Upload in progress. Please wait…', true); return; }
     $('editor-mask').classList.add('hidden');
     state.editor = null;
   }
@@ -1334,7 +1334,7 @@ code { background: var(--accent-soft); border-radius: 5px; padding: 1px 6px; fon
     var assets = state.editor ? state.editor.assets : [];
     if (!assets.length) {
       var none = el('div', 'asset-row');
-      none.appendChild(el('span', 'asset-sub', '尚未关联安装包'));
+      none.appendChild(el('span', 'asset-sub', 'No packages attached'));
       box.appendChild(none);
       return;
     }
@@ -1346,20 +1346,20 @@ code { background: var(--accent-soft); border-radius: 5px; padding: 1px 6px; fon
       var subParts = [];
       if (asset.size) subParts.push(fmtBytes(asset.size));
       if (asset.sha256) subParts.push('SHA-256 ' + String(asset.sha256).slice(0, 12) + '…');
-      info.appendChild(el('div', 'asset-sub', subParts.join(' · ') || '无校验信息'));
+      info.appendChild(el('div', 'asset-sub', subParts.join(' · ') || 'No checksum information'));
       row.appendChild(info);
 
       var actions = el('div', 'asset-actions');
-      var copyBtn = el('button', 'btn btn-sm', '复制链接');
+      var copyBtn = el('button', 'btn btn-sm', 'Copy link');
       copyBtn.addEventListener('click', function (event) {
         event.stopPropagation();
         var tag = state.editor.original ? state.editor.original.tag : $('f-tag').value.trim();
         var link = location.origin + '/downloads/' + encodeURIComponent(tag) + '/' + encodeURIComponent(asset.name);
-        navigator.clipboard.writeText(link).then(function () { toast('下载链接已复制'); });
+        navigator.clipboard.writeText(link).then(function () { toast('Download link copied'); });
       });
       actions.appendChild(copyBtn);
 
-      var removeBtn = el('button', 'btn btn-sm btn-danger', '删除');
+      var removeBtn = el('button', 'btn btn-sm btn-danger', 'Delete');
       removeBtn.addEventListener('click', function (event) {
         event.stopPropagation();
         removeAsset(asset, index);
@@ -1371,7 +1371,7 @@ code { background: var(--accent-soft); border-radius: 5px; padding: 1px 6px; fon
   }
 
   function removeAsset(asset, index) {
-    if (!confirm('删除安装包 ' + asset.name + '?该操作会同时删除 R2 中的文件。')) return;
+    if (!confirm('Delete package ' + asset.name + '? This also deletes the file from R2.')) return;
     var editor = state.editor;
     if (editor.isNew) {
       editor.assets.splice(index, 1);
@@ -1383,10 +1383,10 @@ code { background: var(--accent-soft); border-radius: 5px; padding: 1px 6px; fon
       .then(function () {
         editor.assets.splice(index, 1);
         renderAssets();
-        toast('已删除 ' + asset.name);
+        toast('Deleted ' + asset.name);
         loadReleases();
       })
-      .catch(function (error) { toast('删除失败:' + error.message, true); });
+      .catch(function (error) { toast('Delete failed: ' + error.message, true); });
   }
 
   // ---------- upload ----------
@@ -1416,16 +1416,16 @@ code { background: var(--accent-soft); border-radius: 5px; padding: 1px 6px; fon
       var name = file.name.toLowerCase();
       return name.slice(-4) === '.apk' || name.slice(-11) === '.apk.sha256';
     });
-    if (!files.length) { toast('仅支持 .apk 与 .apk.sha256 文件', true); return; }
+    if (!files.length) { toast('Only .apk and .apk.sha256 files are supported', true); return; }
     var tag = state.editor.original ? state.editor.original.tag : $('f-tag').value.trim();
-    if (!tag) { toast('请先填写版本标签(tag)再上传', true); return; }
+    if (!tag) { toast('Enter a release tag before uploading', true); return; }
 
     var chain = Promise.resolve();
     files.forEach(function (file) {
       chain = chain.then(function () { return uploadOne(tag, file); });
     });
     chain.catch(function (error) {
-      toast('上传失败:' + error.message, true);
+      toast('Upload failed: ' + error.message, true);
     }).then(function () {
       state.uploading = false;
       $('upload-progress').classList.add('hidden');
@@ -1449,7 +1449,7 @@ code { background: var(--accent-soft); border-radius: 5px; padding: 1px 6px; fon
 
   function uploadOne(tag, file) {
     state.uploading = true;
-    setProgress('计算 SHA-256:' + file.name, 0);
+    setProgress('Calculating SHA-256: ' + file.name, 0);
     return file.arrayBuffer().then(function (buffer) {
       return sha256Hex(buffer);
     }).then(function (digest) {
@@ -1477,7 +1477,7 @@ code { background: var(--accent-soft); border-radius: 5px; padding: 1px 6px; fon
         }).then(function () { loadReleases(); });
       }
     }).then(function () {
-      toast(file.name + ' 上传完成');
+      toast(file.name + ' uploaded');
     });
   }
 
@@ -1514,7 +1514,7 @@ code { background: var(--accent-soft); border-radius: 5px; padding: 1px 6px; fon
         if (xhr.status >= 200 && xhr.status < 300) { resolve(payload); return; }
         reject(new Error(payload && payload.error ? payload.error : ('HTTP ' + xhr.status)));
       });
-      xhr.addEventListener('error', function () { reject(new Error('网络错误')); });
+      xhr.addEventListener('error', function () { reject(new Error('Network error')); });
       xhr.send(body);
     });
   }
@@ -1524,7 +1524,7 @@ code { background: var(--accent-soft); border-radius: 5px; padding: 1px 6px; fon
       'content-type': file.type || 'application/vnd.android.package-archive',
       'x-content-sha256': digest
     }, function (ratio) {
-      setProgress('上传 ' + file.name, ratio);
+      setProgress('Uploading ' + file.name, ratio);
     }).then(function () { return digest; });
   }
 
@@ -1550,7 +1550,7 @@ code { background: var(--accent-soft); border-radius: 5px; padding: 1px 6px; fon
             return xhrUpload('PUT', assetUrl(tag, file.name, {
               action: 'mpu-uploadpart', uploadId: uploadId, partNumber: String(pn)
             }), chunk, {}, function (ratio) {
-              setProgress('上传 ' + file.name + '(分片 ' + pn + '/' + totalParts + ')', (pn - 1 + ratio) / totalParts);
+              setProgress('Uploading ' + file.name + ' (part ' + pn + '/' + totalParts + ')', (pn - 1 + ratio) / totalParts);
             }).then(function (payload2) {
               parts.push(payload2.part);
             });
@@ -1579,7 +1579,7 @@ code { background: var(--accent-soft); border-radius: 5px; padding: 1px 6px; fon
     var editor = state.editor;
     if (!editor) return;
     var tag = $('f-tag').value.trim();
-    if (!tag) { toast('版本标签(tag)不能为空', true); return; }
+    if (!tag) { toast('Release tag is required', true); return; }
     var publishedLocal = $('f-published').value;
     var publishedAt = publishedLocal ? new Date(publishedLocal).getTime() : Date.now();
     var body = {
@@ -1598,12 +1598,12 @@ code { background: var(--accent-soft); border-radius: 5px; padding: 1px 6px; fon
       ? api('/admin/releases', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) })
       : api('/admin/releases/' + encodeURIComponent(tag), { method: 'PATCH', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
     request.then(function () {
-      toast('已保存 ' + tag);
+      toast('Saved ' + tag);
       $('editor-mask').classList.add('hidden');
       state.editor = null;
       loadReleases();
     }).catch(function (error) {
-      toast('保存失败:' + error.message, true);
+      toast('Save failed: ' + error.message, true);
     }).then(function () { $('editor-save').disabled = false; });
   });
 
@@ -1611,13 +1611,13 @@ code { background: var(--accent-soft); border-radius: 5px; padding: 1px 6px; fon
     var editor = state.editor;
     if (!editor || editor.isNew) return;
     var tag = editor.original.tag;
-    if (!confirm('删除版本 ' + tag + '?客户端将不再收到该版本。R2 中已上传的安装包不会被删除。')) return;
+    if (!confirm('Delete release ' + tag + '? Clients will no longer receive this release. Uploaded packages in R2 are not deleted.')) return;
     api('/admin/releases/' + encodeURIComponent(tag), { method: 'DELETE' }).then(function () {
-      toast('已删除 ' + tag);
+      toast('Deleted ' + tag);
       $('editor-mask').classList.add('hidden');
       state.editor = null;
       loadReleases();
-    }).catch(function (error) { toast('删除失败:' + error.message, true); });
+    }).catch(function (error) { toast('Delete failed: ' + error.message, true); });
   });
 
   // ---------- boot ----------

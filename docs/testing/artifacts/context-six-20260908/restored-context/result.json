@@ -1,5 +1,5 @@
 {
-  "name": "Xiaowan bounded context across twenty file reads and restart",
+  "name": "ClawBot bounded context across twenty file reads and restart",
   "serial": "emulator-5560",
   "runId": "1788869532535",
   "kind": "emulator-user-interface",

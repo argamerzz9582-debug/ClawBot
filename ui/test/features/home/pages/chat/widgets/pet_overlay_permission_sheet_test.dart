@@ -7,7 +7,7 @@ import 'package:ui/features/home/pages/authorize/widgets/permission_prompt_sheet
 import 'package:ui/features/home/pages/authorize/widgets/permission_section.dart';
 import 'package:ui/features/home/pages/chat/widgets/pet_overlay_permission_sheet.dart';
 import 'package:ui/l10n/legacy_text_localizer.dart';
-import 'package:ui/widgets/omni_glass.dart';
+import 'package:ui/widgets/clawbot_glass.dart';
 import 'package:ui/widgets/flclash/liquid_glass.dart';
 
 class _SvgTestAssetBundle extends CachingAssetBundle {
@@ -41,7 +41,7 @@ void main() {
         addTearDown(tester.view.resetPhysicalSize);
         addTearDown(tester.view.resetDevicePixelRatio);
         addTearDown(tester.view.resetViewInsets);
-        LegacyTextLocalizer.setResolvedLocale(const Locale('zh'));
+        LegacyTextLocalizer.setResolvedLocale(const Locale('en'));
         addTearDown(LegacyTextLocalizer.clearResolvedLocale);
 
         var granted = false;
@@ -52,7 +52,7 @@ void main() {
           iconWidth: 32,
           iconHeight: 32,
           name: '悬浮窗权限',
-          description: '桌面悬浮显示，快速唤起小万',
+          description: '桌面悬浮显示，快速唤起ClawBot',
           onAuthorize: () async {
             granted = true;
           },
@@ -94,10 +94,10 @@ void main() {
           const ValueKey('pet-overlay-permission-continue-button'),
         );
         expect(find.byType(PermissionPromptSheet), findsOneWidget);
-        expect(find.byType(OmniGlassPanel), findsOneWidget);
+        expect(find.byType(ClawBotGlassPanel), findsOneWidget);
         expect(find.byType(LiquidGlass), glass ? findsOneWidget : findsNothing);
         expect(tester.takeException(), isNull);
-        expect(find.text('请检查下列权限'), findsOneWidget);
+        expect(find.text('Please check the permission below'), findsOneWidget);
         expect(find.text('悬浮窗权限'), findsOneWidget);
         expect(tester.widget<GestureDetector>(continueButton).onTap, isNull);
 

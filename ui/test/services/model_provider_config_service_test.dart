@@ -54,7 +54,7 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   const assistCoreChannel = MethodChannel(
-    'cn.com.omnimind.bot/AssistCoreEvent',
+    'com.clawbot.ai/AssistCoreEvent',
   );
 
   setUp(() async {

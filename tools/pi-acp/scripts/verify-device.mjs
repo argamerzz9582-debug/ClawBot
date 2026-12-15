@@ -13,7 +13,7 @@ const [serial, distribution] = process.argv.slice(2);
 assert(/^emulator-\d+$/.test(serial || "") && ["alpine", "ubuntu"].includes(distribution));
 const adb = (...args) => execFileSync(process.env.ADB || "adb", ["-s", serial, ...args], { encoding: "utf8", timeout: 30000 });
 const quote = value => `'${value.replaceAll("'", "'\\''")}'`;
-const home = `/tmp/omnibot-pi-acceptance-${randomUUID()}`;
+const home = `/tmp/clawbot-pi-acceptance-${randomUUID()}`;
 const ports = [];
 const processes = new Set();
 const deadline = setTimeout(() => {
@@ -65,7 +65,7 @@ let partial = Promise.withResolvers();
 const shellStarted = Promise.withResolvers();
 async function start() {
   const child = deviceProcess(serial, distribution,
-    `export PI_CODING_AGENT_DIR=${quote(home)} OMNIBOT_PI_MODELS_PATH=${quote(`${home}/models.json`)} OMNIBOT_PI_MODEL=fixture OMNIBOT_PI_API_KEY=test-key OMNIBOT_PI_HEADERS='{}'; exec omnibot-pi-acp`);
+    `export PI_CODING_AGENT_DIR=${quote(home)} CLAWBOT_PI_MODELS_PATH=${quote(`${home}/models.json`)} CLAWBOT_PI_MODEL=fixture CLAWBOT_PI_API_KEY=test-key CLAWBOT_PI_HEADERS='{}'; exec clawbot-pi-acp`);
   processes.add(child);
   let diagnostics = "";
   child.stderr.on("data", data => { diagnostics += data; });
@@ -101,7 +101,7 @@ try {
   }
   const config = configFor(home, provider.url);
   await shell(`mkdir -p ${quote(`${home}/work`)}; cat > ${quote(`${home}/models.json`)}`,
-    JSON.stringify({ providers: { omnibot: config.provider } }));
+    JSON.stringify({ providers: { clawbot: config.provider } }));
   const servers = [{ type: "http", name: "fixture", url: `${mcp.url}/mcp`, headers: [{ name: "Authorization", value: "Bearer device-token" }] }];
   running = await start();
   const session = await running.remote.request(methods.agent.session.new, { cwd: `${home}/work`, mcpServers: servers });

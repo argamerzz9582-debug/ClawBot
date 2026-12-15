@@ -28,8 +28,8 @@ val libtallocDebChecksum = "556591f43bb773ad8777e1a29522640866a55f95dab71914418b
 val alpineMiniRootfsUrl =
     "https://dl-cdn.alpinelinux.org/alpine/v3.21/releases/aarch64/alpine-minirootfs-3.21.0-aarch64.tar.gz"
 val alpineMiniRootfsChecksum = "f31202c4070c4ef7de9e157e1bd01cb4da3a2150035d74ea5372c5e86f1efac1"
-val terminalRuntimeManifestUrl = providers.gradleProperty("OMNIBOT_TERMINAL_RUNTIME_MANIFEST_URL")
-    .orElse(providers.environmentVariable("OMNIBOT_TERMINAL_RUNTIME_MANIFEST_URL"))
+val terminalRuntimeManifestUrl = providers.gradleProperty("CLAWBOT_TERMINAL_RUNTIME_MANIFEST_URL")
+    .orElse(providers.environmentVariable("CLAWBOT_TERMINAL_RUNTIME_MANIFEST_URL"))
     .getOrElse("")
     .trim()
 

@@ -8,7 +8,7 @@ import 'package:ui/services/agent_runtime_service.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
-  const channel = MethodChannel('cn.com.omnimind.bot/AgentRuntime');
+  const channel = MethodChannel('com.clawbot.ai/AgentRuntime');
   final calls = <MethodCall>[];
   setUp(() {
     calls.clear();

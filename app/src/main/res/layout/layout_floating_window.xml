@@ -8,14 +8,14 @@
     android:minHeight="40dp"
     android:orientation="vertical"
     android:padding="10dp">
-    <!--    展开-->
+    <!--    Start-->
 
     <TextView
         android:id="@+id/tv_expand"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:gravity="center"
-        android:text="展开⬆️"
+        android:text="Start with ⬆️"
         android:textColor="#fff"
         android:textSize="16sp" />
 
@@ -37,37 +37,37 @@
                 android:scaleType="centerInside"
                 android:layout_height="600dp"
                 android:visibility="gone"
-                android:contentDescription="图片" />
+                android:contentDescription="Images" />
 
             <EditText
                 android:id="@+id/edt_id"
                 android:layout_width="wrap_content"
                 android:layout_height="match_parent"
-                android:hint="请输入nodeID" />
+                android:hint="Please enter nodeID" />
 
             <EditText
                 android:id="@+id/edt_function"
                 android:layout_width="wrap_content"
                 android:layout_height="match_parent"
-                android:hint="请输入方法名称" />
+                android:hint="Please enter the name of the method" />
 
             <EditText
                 android:id="@+id/edt_x"
                 android:layout_width="wrap_content"
                 android:layout_height="match_parent"
-                android:hint="请输入x坐标" />
+                android:hint="Please enter the x coordinates." />
 
             <EditText
                 android:id="@+id/edt_y"
                 android:layout_width="wrap_content"
                 android:layout_height="match_parent"
-                android:hint="请输入y坐标" />
+                android:hint="Please enter the y coordinate." />
 
             <EditText
                 android:id="@+id/edt_direction"
                 android:layout_width="wrap_content"
                 android:layout_height="match_parent"
-                android:hint="请输入滑动距离" />
+                android:hint="Please enter the sliding distance" />
 
             <EditText
                 android:id="@+id/edt_distance"
@@ -85,10 +85,10 @@
         android:id="@+id/btn_start"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="执行" />
+        android:text="Execute" />
     <Button
         android:id="@+id/btn_close"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="关闭" />
+        android:text="Dismiss" />
 </LinearLayout>

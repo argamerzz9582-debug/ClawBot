@@ -82,10 +82,10 @@ import com.rk.libcommons.child
 import com.rk.libcommons.dpToPx
 import com.rk.libcommons.localDir
 import com.rk.libcommons.pendingCommand
-import com.rk.libcommons.isOmnibotSetupSessionId
+import com.rk.libcommons.isClawBotSetupSessionId
 import com.rk.settings.Settings
 import com.rk.terminal.ui.activities.terminal.MainActivity
-import com.rk.terminal.ui.components.OmniModalSheet
+import com.rk.terminal.ui.components.ClawBotModalSheet
 import com.rk.terminal.ui.routes.MainActivityRoutes
 import com.rk.terminal.ui.screens.settings.SettingsCard
 import com.rk.terminal.ui.screens.settings.WorkingMode
@@ -233,7 +233,7 @@ fun TerminalScreen(
         }
 
         if (showAddDialog){
-            OmniModalSheet(
+            ClawBotModalSheet(
                 onDismissRequest = {
                     showAddDialog = false
                 }
@@ -473,7 +473,7 @@ fun TerminalScreen(
                                             val session = if (launchCommand != null) {
                                                 if (
                                                     launchCommand.terminatePreviousSession &&
-                                                    isOmnibotSetupSessionId(launchCommand.id)
+                                                    isClawBotSetupSessionId(launchCommand.id)
                                                 ) {
                                                     mainActivityActivity.sessionBinder!!.terminateSession(
                                                         launchCommand.id

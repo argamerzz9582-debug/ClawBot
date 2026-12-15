@@ -8,7 +8,7 @@ import 'package:ui/theme/app_colors.dart';
 import 'package:ui/theme/theme_context.dart';
 import 'package:ui/utils/ui.dart';
 import 'package:ui/widgets/flclash/popup.dart';
-import 'package:ui/widgets/omni_circle_button.dart';
+import 'package:ui/widgets/clawbot_circle_button.dart';
 import 'package:ui/widgets/provider_vendor_icon.dart';
 import 'package:ui/widgets/settings_ui.dart';
 
@@ -88,15 +88,10 @@ class ProviderConnectionTab extends StatelessWidget {
   final Future<void> Function(String profileId) onChatGptAccountChanged;
   final bool isBusy;
 
-  bool _isEnglish(BuildContext context) =>
-      Localizations.localeOf(context).languageCode != 'zh';
 
-  String _text(BuildContext context, String zh, String en) =>
-      _isEnglish(context) ? en : zh;
 
   Widget _buildStatusBanner(BuildContext context) {
-    final palette = context.omniPalette;
-    final english = _isEnglish(context);
+    final palette = context.clawbotPalette;
 
     IconData icon;
     Color accent;
@@ -106,48 +101,32 @@ class ProviderConnectionTab extends StatelessWidget {
     if (saveState == ProviderSaveState.saving) {
       icon = LucideIcons.loader;
       accent = palette.accentPrimary;
-      title = _text(context, '正在保存连接配置…', 'Saving connection settings…');
+      title = 'Saving connection settings…';
     } else if (saveState == ProviderSaveState.failed &&
         saveErrorDiagnosis != null) {
       icon = LucideIcons.circleAlert;
       accent = AppColors.alertRed;
       title =
-          '${saveErrorDiagnosis!.categoryLabel}：${saveErrorDiagnosis!.summary}';
+          '${saveErrorDiagnosis!.categoryLabel}: ${saveErrorDiagnosis!.summary}';
       detail = saveErrorDiagnosis!.hint;
     } else if (missingConfigItem != null && missingConfigItem!.isNotEmpty) {
       icon = LucideIcons.info;
       accent = const Color(0xFFD97706);
-      title = _text(
-        context,
-        '配置尚未完成：$missingConfigItem',
-        'Incomplete configuration: $missingConfigItem',
-      );
+      title = 'Incomplete configuration: $missingConfigItem';
     } else if (saveState == ProviderSaveState.dirty) {
       icon = LucideIcons.circleDot;
       accent = palette.accentPrimary;
       title = isNew
-          ? _text(context, '尚未保存，请点击下方按钮保存', 'Not saved. Tap Save below.')
-          : _text(
-              context,
-              '有未保存的修改，失焦后将自动保存或点击下方按钮立即保存',
-              'Unsaved changes. Will auto-save when unfocused, or tap Save below.',
-            );
+          ? 'Not saved. Tap Save below.'
+          : 'Unsaved changes. Will auto-save when unfocused, or tap Save below.';
     } else if (saveState == ProviderSaveState.saved || !isNew) {
       icon = LucideIcons.circleCheck;
       accent = const Color(0xFF2EAF67);
-      title = _text(
-        context,
-        '连接配置已保存',
-        'Connection settings saved',
-      );
+      title = 'Connection settings saved';
     } else {
       icon = LucideIcons.sparkles;
       accent = palette.accentPrimary;
-      title = _text(
-        context,
-        '尚未保存，点击“保存配置”后添加服务商',
-        'Tap Save to add this provider.',
-      );
+      title = 'Tap Save to add this provider.';
     }
 
     return Container(
@@ -216,13 +195,13 @@ class ProviderConnectionTab extends StatelessWidget {
               ],
             ),
           ),
-          if (!english && saveState == ProviderSaveState.dirty)
+          if (saveState == ProviderSaveState.dirty)
             Padding(
               padding: const EdgeInsets.only(left: 8),
               child: GestureDetector(
                 onTap: isBusy ? null : onSave,
                 child: Text(
-                  '立即保存',
+                  'Save now',
                   style: TextStyle(
                     fontSize: 12.5,
                     fontWeight: FontWeight.w600,
@@ -237,13 +216,12 @@ class ProviderConnectionTab extends StatelessWidget {
   }
 
   Widget _buildQuickPresetStrip(BuildContext context) {
-    final palette = context.omniPalette;
-    final english = _isEnglish(context);
+    final palette = context.clawbotPalette;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          _text(context, '快速选择服务商', 'Quick Select Provider'),
+          'Quick Select Provider',
           style: TextStyle(
             fontSize: 12,
             fontWeight: FontWeight.w500,
@@ -260,7 +238,6 @@ class ProviderConnectionTab extends StatelessWidget {
                 _PresetChip(
                   preset: kProviderPresets[i],
                   selected: kProviderPresets[i].value == selectedPreset.value,
-                  english: english,
                   enabled: !readOnly && !isBusy,
                   onTap: () => onSelectPreset(kProviderPresets[i].value),
                 ),
@@ -273,8 +250,7 @@ class ProviderConnectionTab extends StatelessWidget {
   }
 
   Widget _buildPresetSelectorRow(BuildContext context) {
-    final palette = context.omniPalette;
-    final english = _isEnglish(context);
+    final palette = context.clawbotPalette;
     final enabled = !readOnly && !isBusy;
     final vendor = selectedPreset.vendorKey != null
         ? ModelVendorCatalog.byKey(selectedPreset.vendorKey)
@@ -283,7 +259,7 @@ class ProviderConnectionTab extends StatelessWidget {
     return Row(
       children: [
         Text(
-          _text(context, '服务商预设', 'Provider Preset'),
+          'Provider Preset',
           style: TextStyle(
             color: palette.textSecondary,
             fontSize: 13.5,
@@ -329,7 +305,7 @@ class ProviderConnectionTab extends StatelessWidget {
                           const SizedBox(width: 6),
                           Flexible(
                             child: Text(
-                              selectedPreset.displayLabel(english: english),
+                              selectedPreset.displayLabel(),
                               key: const Key('provider-protocol-type-text'),
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
@@ -360,11 +336,11 @@ class ProviderConnectionTab extends StatelessWidget {
   }
 
   Widget _buildWireProtocolField(BuildContext context) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     final enabled = !readOnly && !isBusy;
-    final decoration = omniSettingsInputDecoration(
+    final decoration = clawbotSettingsInputDecoration(
       context,
-      labelText: _text(context, '接口协议', 'API Protocol'),
+      labelText: 'API Protocol',
     ).applyDefaults(Theme.of(context).inputDecorationTheme);
 
     return FlClashPopupSource(
@@ -397,7 +373,7 @@ class ProviderConnectionTab extends StatelessWidget {
                         key: const Key('provider-wire-api-text'),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: context.omniInputTextStyle,
+                        style: context.clawbotInputTextStyle,
                       ),
                     ),
                     const SizedBox(width: 8),
@@ -417,23 +393,15 @@ class ProviderConnectionTab extends StatelessWidget {
   }
 
   Widget _buildAdvancedSection(BuildContext context) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     final headerCount = customHeaderEntries
         .where((e) => e.nameController.text.trim().isNotEmpty)
         .length;
     final summary = headerCount > 0
-        ? _text(
-            context,
-            '已配置 $headerCount 项请求头 · 完整请求地址',
-            '$headerCount custom headers · Request endpoint',
-          )
-        : _text(
-            context,
-            '完整请求地址、自定义请求头',
-            'Full request endpoint & custom headers',
-          );
+        ? '$headerCount custom headers · Request endpoint'
+        : 'Full request endpoint & custom headers';
 
-    return OmniSettingsCard(
+    return ClawBotSettingsCard(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -454,7 +422,7 @@ class ProviderConnectionTab extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            _text(context, '高级设置', 'Advanced Settings'),
+                            'Advanced Settings',
                             key: const Key('provider-custom-headers-toggle'),
                             style: TextStyle(
                               color: palette.textPrimary,
@@ -506,7 +474,7 @@ class ProviderConnectionTab extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      _text(context, '完整请求地址预览', 'Full Request Endpoint'),
+                      'Full Request Endpoint',
                       style: TextStyle(
                         fontSize: 12.5,
                         fontWeight: FontWeight.w600,
@@ -530,11 +498,7 @@ class ProviderConnectionTab extends StatelessWidget {
                       ),
                       child: SelectableText(
                         endpoint ??
-                            _text(
-                              context,
-                              '填写有效 API 地址后在此显示完整请求地址',
-                              'Enter a valid API URL to preview the full endpoint',
-                            ),
+                            'Enter a valid API URL to preview the full endpoint',
                         key: const Key('provider-full-request-url-preview'),
                         style: TextStyle(
                           fontSize: 12,
@@ -547,11 +511,7 @@ class ProviderConnectionTab extends StatelessWidget {
                     ),
                     const SizedBox(height: 6),
                     Text(
-                      _text(
-                        context,
-                        '默认根据接口协议自动补全路径；在 API 地址末尾加 # 可直接使用原地址。',
-                        'Path is appended automatically based on the protocol; append # to the API URL to use it verbatim.',
-                      ),
+                      'Path is appended automatically based on the protocol; append # to the API URL to use it verbatim.',
                       style: TextStyle(
                         fontSize: 11.5,
                         color: palette.textTertiary,
@@ -570,7 +530,7 @@ class ProviderConnectionTab extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        _text(context, '自定义请求头', 'Custom Headers'),
+                        'Custom Headers',
                         style: TextStyle(
                           fontSize: 12.5,
                           fontWeight: FontWeight.w600,
@@ -579,11 +539,7 @@ class ProviderConnectionTab extends StatelessWidget {
                       ),
                       const SizedBox(height: 2),
                       Text(
-                        _text(
-                          context,
-                          '如 HTTP-Referer、X-Title 等额外请求头（禁止覆盖 Host、Content-Length 等系统头）',
-                          'Extra headers such as HTTP-Referer or X-Title (Host, Content-Length, etc. are blocked)',
-                        ),
+                        'Extra headers such as HTTP-Referer or X-Title (Host, Content-Length, etc. are blocked)',
                         style: TextStyle(
                           fontSize: 11.5,
                           color: palette.textTertiary,
@@ -597,7 +553,7 @@ class ProviderConnectionTab extends StatelessWidget {
                     key: const Key('provider-add-custom-header-button'),
                     onPressed: onAddCustomHeader,
                     icon: const Icon(LucideIcons.plus, size: 15),
-                    label: Text(_text(context, '添加请求头', 'Add Header')),
+                    label: Text('Add Header'),
                   ),
               ],
             ),
@@ -618,7 +574,7 @@ class ProviderConnectionTab extends StatelessWidget {
                   ),
                 ),
                 child: Text(
-                  _text(context, '未设置自定义请求头', 'No custom headers configured'),
+                  'No custom headers configured',
                   style: TextStyle(
                     color: palette.textTertiary,
                     fontSize: 12,
@@ -658,7 +614,7 @@ class ProviderConnectionTab extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     return ListView(
       key: const PageStorageKey<String>('provider-connection-tab-scroll'),
       controller: scrollController,
@@ -669,7 +625,7 @@ class ProviderConnectionTab extends StatelessWidget {
       children: [
         _buildStatusBanner(context),
         const SizedBox(height: 12),
-        OmniSettingsCard(
+        ClawBotSettingsCard(
           padding: const EdgeInsets.all(16),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -687,15 +643,11 @@ class ProviderConnectionTab extends StatelessWidget {
                 controller: nameController,
                 focusNode: nameFocusNode,
                 enabled: !readOnly,
-                style: context.omniInputTextStyle,
-                decoration: omniSettingsInputDecoration(
+                style: context.clawbotInputTextStyle,
+                decoration: clawbotSettingsInputDecoration(
                   context,
-                  labelText: _text(context, '名称', 'Name'),
-                  hintText: _text(
-                    context,
-                    '默认使用服务商名称，可自定义区分',
-                    'Defaults to brand name; customize as needed',
-                  ),
+                  labelText: 'Name',
+                  hintText: 'Defaults to brand name; customize as needed',
                 ),
               ),
               if (isChatGptProvider) ...[
@@ -717,15 +669,11 @@ class ProviderConnectionTab extends StatelessWidget {
                   focusNode: baseUrlFocusNode,
                   enabled: !readOnly,
                   keyboardType: TextInputType.url,
-                  style: context.omniInputTextStyle,
-                  decoration: omniSettingsInputDecoration(
+                  style: context.clawbotInputTextStyle,
+                  decoration: clawbotSettingsInputDecoration(
                     context,
-                    labelText: _text(context, 'API 地址', 'API URL'),
-                    hintText: _text(
-                      context,
-                      '例如 https://api.openai.com/v1（末尾加 # 禁用自动补全）',
-                      'e.g. https://api.openai.com/v1 (append # to disable suffix)',
-                    ),
+                    labelText: 'API URL',
+                    hintText: 'e.g. https://api.openai.com/v1 (append # to disable suffix)',
                   ),
                 ),
                 const SizedBox(height: 12),
@@ -734,18 +682,18 @@ class ProviderConnectionTab extends StatelessWidget {
                   controller: apiKeyController,
                   focusNode: apiKeyFocusNode,
                   enabled: !readOnly,
-                  style: context.omniInputTextStyle,
+                  style: context.clawbotInputTextStyle,
                   obscureText: obscureApiKey,
-                  decoration: omniSettingsInputDecoration(
+                  decoration: clawbotSettingsInputDecoration(
                     context,
-                    labelText: _text(context, 'API 密钥', 'API Key'),
+                    labelText: 'API Key',
                     hintText: 'e.g., sk-xxxx',
                     suffixIcon: IconButton(
                       key: const Key('provider-api-key-visibility-button'),
                       splashRadius: 18,
                       tooltip: obscureApiKey
-                          ? _text(context, '显示密钥', 'Show API Key')
-                          : _text(context, '隐藏密钥', 'Hide API Key'),
+                          ? 'Show API Key'
+                          : 'Hide API Key',
                       onPressed: onToggleObscureApiKey,
                       icon: Icon(
                         obscureApiKey ? LucideIcons.eyeOff : LucideIcons.eye,
@@ -759,11 +707,7 @@ class ProviderConnectionTab extends StatelessWidget {
                     selectedPreset.value == 'openai_compatible') ...[
                   const SizedBox(height: 6),
                   Text(
-                    _text(
-                      context,
-                      '本地或免鉴权服务可留空 API 密钥。',
-                      'Leave API Key blank for local or unauthenticated endpoints.',
-                    ),
+                    'Leave API Key blank for local or unauthenticated endpoints.',
                     style: TextStyle(
                       color: palette.textTertiary,
                       fontSize: 11.5,
@@ -800,8 +744,8 @@ class ProviderConnectionTab extends StatelessWidget {
                           Flexible(
                             child: Text(
                               saveState == ProviderSaveState.saving
-                                  ? _text(context, '保存中…', 'Saving…')
-                                  : _text(context, '保存配置', 'Save'),
+                                  ? 'Saving…'
+                                  : 'Save',
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: const TextStyle(
@@ -837,12 +781,8 @@ class ProviderConnectionTab extends StatelessWidget {
                           Flexible(
                             child: Text(
                               isNew
-                                  ? _text(
-                                      context,
-                                      '保存并获取模型',
-                                      'Save & Models',
-                                    )
-                                  : _text(context, '去管理模型', 'Models'),
+                                  ? 'Save & Models'
+                                  : 'Models',
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: const TextStyle(
@@ -873,20 +813,18 @@ class _PresetChip extends StatelessWidget {
   const _PresetChip({
     required this.preset,
     required this.selected,
-    required this.english,
     required this.enabled,
     required this.onTap,
   });
 
   final ProviderPresetOption preset;
   final bool selected;
-  final bool english;
   final bool enabled;
   final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     final vendor = preset.vendorKey != null
         ? ModelVendorCatalog.byKey(preset.vendorKey)
         : null;
@@ -918,7 +856,7 @@ class _PresetChip extends StatelessWidget {
               ProviderVendorIcon(vendor: vendor, size: 14),
               const SizedBox(width: 6),
               Text(
-                preset.displayLabel(english: english),
+                preset.displayLabel(),
                 style: TextStyle(
                   fontSize: 12.5,
                   fontWeight: selected ? FontWeight.w600 : FontWeight.w500,
@@ -946,8 +884,7 @@ class _CustomHeaderEntryRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.omniPalette;
-    final english = Localizations.localeOf(context).languageCode != 'zh';
+    final palette = context.clawbotPalette;
     return Container(
       padding: const EdgeInsets.fromLTRB(12, 12, 8, 10),
       decoration: BoxDecoration(
@@ -965,10 +902,10 @@ class _CustomHeaderEntryRow extends StatelessWidget {
                   controller: entry.nameController,
                   focusNode: entry.nameFocusNode,
                   enabled: !readOnly,
-                  style: context.omniInputTextStyle,
-                  decoration: omniSettingsInputDecoration(
+                  style: context.clawbotInputTextStyle,
+                  decoration: clawbotSettingsInputDecoration(
                     context,
-                    labelText: english ? 'Header Name' : '请求头名称',
+                    labelText: 'Header Name',
                     hintText: 'HTTP-Referer',
                   ),
                 ),
@@ -977,10 +914,10 @@ class _CustomHeaderEntryRow extends StatelessWidget {
                   controller: entry.valueController,
                   focusNode: entry.valueFocusNode,
                   enabled: !readOnly,
-                  style: context.omniInputTextStyle,
-                  decoration: omniSettingsInputDecoration(
+                  style: context.clawbotInputTextStyle,
+                  decoration: clawbotSettingsInputDecoration(
                     context,
-                    labelText: english ? 'Header Value' : '请求头值',
+                    labelText: 'Header Value',
                     hintText: 'https://example.com',
                   ),
                 ),
@@ -988,8 +925,8 @@ class _CustomHeaderEntryRow extends StatelessWidget {
             ),
           ),
           const SizedBox(width: 8),
-          OmniCircleButton(
-            tooltip: english ? 'Remove Header' : '移除请求头',
+          ClawBotCircleButton(
+            tooltip: 'Remove Header',
             onPressed: readOnly ? null : onRemove,
             icon: LucideIcons.trash2,
             size: 34,

@@ -9,9 +9,9 @@ import { readFileSync } from 'node:fs';
 const [serial, mode = 'production'] = process.argv.slice(2);
 assert(serial && !serial.startsWith('-'), 'Explicit device serial required');
 assert(['production', 'proot', 'plain', 'full'].includes(mode), 'Unknown extraction mode');
-const prefix = '/data/user/0/cn.com.omnimind.bot';
+const prefix = '/data/user/0/com.clawbot.ai';
 const apk = execFileSync(process.env.ADB || 'adb', ['-s', serial, 'shell', 'pm',
-  'path', 'cn.com.omnimind.bot'], {encoding: 'utf8', timeout: 15000}).trim();
+  'path', 'com.clawbot.ai'], {encoding: 'utf8', timeout: 15000}).trim();
 assert(/^package:\/[^\n]+\/base\.apk$/.test(apk), 'Expected one installed base APK');
 const nativeDir = apk.slice('package:'.length, -'/base.apk'.length) + '/lib/arm64';
 const source = readFileSync(new URL('../ReTerminal/core/main/src/main/assets/init-host.sh',
@@ -53,7 +53,7 @@ echo "PASS: ${mode} archive hardlink extraction; fixture=$probe"
 const quote = s => `'${s.replaceAll("'", "'\\''")}'`;
 try {
   process.stdout.write(execFileSync(process.env.ADB || 'adb', [
-    '-s', serial, 'shell', 'run-as', 'cn.com.omnimind.bot',
+    '-s', serial, 'shell', 'run-as', 'com.clawbot.ai',
     'sh', '-c', quote(command),
   ], {encoding: 'utf8', timeout: mode === 'full' ? 180000 : 30000, stdio: ['ignore', 'pipe', 'pipe']}));
 } catch (error) {

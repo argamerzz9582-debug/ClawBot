@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ui/widgets/flclash/liquid_glass.dart';
 import 'package:ui/widgets/glass_popup.dart';
-import 'package:ui/widgets/omni_glass.dart';
-import 'package:ui/widgets/omni_menu.dart';
+import 'package:ui/widgets/clawbot_glass.dart';
+import 'package:ui/widgets/clawbot_menu.dart';
 import 'package:ui/widgets/settings_detail_sheet.dart';
 
 void _viewport(WidgetTester tester, Size size) {
@@ -83,7 +83,7 @@ void main() {
       );
       await tester.tap(find.text('Open'));
       await tester.pumpAndSettle();
-      final surface = tester.getRect(find.byType(OmniGlassSheet));
+      final surface = tester.getRect(find.byType(ClawBotGlassSheet));
       expect(surface.width, lessThanOrEqualTo(640));
       expect(surface.center.dx, closeTo(size.width / 2, 1));
       expect(find.text('Save configuration').hitTestable(), findsOneWidget);
@@ -145,7 +145,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(controller.text, 'Keep my draft');
     expect(find.text('Done').hitTestable(), findsOneWidget);
-    expect(tester.getRect(find.byType(OmniGlassSheet)).width, 480);
+    expect(tester.getRect(find.byType(ClawBotGlassSheet)).width, 480);
     expect(tester.getRect(find.text('Done')).bottom, lessThan(240));
     expect(tester.takeException(), isNull);
     await tester.tap(find.text('Done'));
@@ -163,7 +163,7 @@ void main() {
           home: Builder(
             builder: (context) => Scaffold(
               body: TextButton(
-                onPressed: () => showOmniGlassBottomSheet<void>(
+                onPressed: () => showClawBotGlassBottomSheet<void>(
                   context: context,
                   constraints: requestedWidth == null
                       ? null
@@ -240,11 +240,11 @@ void main() {
           builder: (context) => Scaffold(
             body: TextButton(
               onPressed: () async {
-                result = await showOmniMenu<String>(
+                result = await showClawBotMenu<String>(
                   context: context,
                   anchor: const Rect.fromLTWH(800, 80, 48, 48),
                   items: const [
-                    OmniPopupMenuItem(
+                    ClawBotPopupMenuItem(
                       value: 'selected',
                       child: Text('Conversation settings and preferences'),
                     ),
@@ -259,7 +259,7 @@ void main() {
     );
     await tester.tap(find.text('Open'));
     await tester.pumpAndSettle();
-    final rect = tester.getRect(find.byType(OmniMenuSurface));
+    final rect = tester.getRect(find.byType(ClawBotMenuSurface));
     expect(rect.width, greaterThan(280));
     expect(rect.width, lessThanOrEqualTo(420));
     expect(rect.right, lessThanOrEqualTo(1016));

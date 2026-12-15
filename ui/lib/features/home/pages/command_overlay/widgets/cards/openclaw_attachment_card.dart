@@ -18,7 +18,7 @@ class OpenClawAttachmentCard extends StatefulWidget {
 
 class _OpenClawAttachmentCardState extends State<OpenClawAttachmentCard> {
   static const MethodChannel _fileSaveChannel = MethodChannel(
-    'cn.com.omnimind.bot/file_save',
+    'com.clawbot.ai/file_save',
   );
   bool _downloading = false;
   bool _saved = false;
@@ -27,7 +27,7 @@ class _OpenClawAttachmentCardState extends State<OpenClawAttachmentCard> {
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     final isDark = context.isDarkTheme;
     final attachment = widget.attachment;
     final mimeType = attachment['mimeType']?.toString() ?? '';
@@ -38,7 +38,7 @@ class _OpenClawAttachmentCardState extends State<OpenClawAttachmentCard> {
     final isImage = mimeType.startsWith('image/') || type == 'image';
     final sizeBytes = _parseSizeBytes(attachment['size']);
 
-    final name = fileName.isNotEmpty ? fileName : (isImage ? '图片附件' : '文件附件');
+    final name = fileName.isNotEmpty ? fileName : (isImage ? 'Photo accessories' : 'Attachments');
     final size = sizeBytes != null ? _formatBytes(sizeBytes) : '';
     final hasUrl = url.isNotEmpty;
     final metaText = _buildMetaText(mimeType, size, path);
@@ -91,13 +91,13 @@ class _OpenClawAttachmentCardState extends State<OpenClawAttachmentCard> {
           if (_downloading) const SizedBox(height: 8),
           if (_downloading)
             Text(
-              '正在保存到本地…',
+              'It is being saved locally...',
               style: TextStyle(fontSize: 12, color: palette.textSecondary),
             ),
           if (_saved) const SizedBox(height: 8),
           if (_saved)
             const Text(
-              '已保存到本地',
+              'Saved locally.',
               style: TextStyle(fontSize: 12, color: Color(0xFF2F7A4A)),
             ),
           if (_saved && _savedPath.isNotEmpty) const SizedBox(height: 4),
@@ -118,7 +118,7 @@ class _OpenClawAttachmentCardState extends State<OpenClawAttachmentCard> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  '链接：',
+                  'Links:',
                   style: TextStyle(fontSize: 12, color: palette.textTertiary),
                 ),
                 SelectableText(
@@ -146,7 +146,7 @@ class _OpenClawAttachmentCardState extends State<OpenClawAttachmentCard> {
                       size: 16,
                     ),
                     label: Text(
-                      _saved ? '已保存' : (_downloading ? '保存中' : '下载保存'),
+                      _saved ? 'Saved' : (_downloading ? 'Preserved' : 'Download Save'),
                     ),
                   ),
                 ],
@@ -213,7 +213,7 @@ class _OpenClawAttachmentCardState extends State<OpenClawAttachmentCard> {
       final normalized = _normalizeUrl(url);
       if (normalized.isEmpty) {
         setState(() {
-          _downloadError = '链接为空';
+          _downloadError = 'The link is empty.';
         });
         return;
       }
@@ -232,7 +232,7 @@ class _OpenClawAttachmentCardState extends State<OpenClawAttachmentCard> {
       final bytes = downloadRes.data;
       if (bytes == null || bytes.isEmpty) {
         setState(() {
-          _downloadError = '下载失败：文件为空';
+          _downloadError = 'Download failed: the file is empty';
         });
         return;
       }
@@ -252,7 +252,7 @@ class _OpenClawAttachmentCardState extends State<OpenClawAttachmentCard> {
       );
       if (resultPath == null || resultPath.isEmpty) {
         setState(() {
-          _downloadError = '已取消保存';
+          _downloadError = 'Cancellation of preservation';
         });
         return;
       }
@@ -265,12 +265,12 @@ class _OpenClawAttachmentCardState extends State<OpenClawAttachmentCard> {
     } on MissingPluginException catch (e) {
       if (!mounted) return;
       setState(() {
-        _downloadError = '系统保存面板不可用：${e.message ?? e.toString()}';
+        _downloadError = 'System save panel not available: ${e.message ?? e.toString()}';
       });
     } catch (e) {
       if (!mounted) return;
       setState(() {
-        _downloadError = '保存失败：$e';
+        _downloadError = 'Failed to save: $e';
       });
     } finally {
       if (tempPath != null) {

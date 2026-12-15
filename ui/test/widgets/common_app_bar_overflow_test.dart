@@ -5,7 +5,7 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ui/widgets/common_app_bar.dart';
 import 'package:ui/widgets/flclash/liquid_glass.dart';
-import 'package:ui/widgets/omni_circle_button.dart';
+import 'package:ui/widgets/clawbot_circle_button.dart';
 
 Future<Color> _pixelAt(
   WidgetTester tester,
@@ -45,7 +45,7 @@ void main() {
           const glyphKey = ValueKey('elastic-control-paint');
           var activations = 0;
           final buttonSize = height < 56 ? 36.0 : 40.0;
-          final button = OmniCircleButton(
+          final button = ClawBotCircleButton(
             icon: Icons.add,
             tooltip: 'Header action',
             size: buttonSize,

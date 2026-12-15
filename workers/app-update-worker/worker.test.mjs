@@ -187,7 +187,10 @@ test("admin console exposes cloud-service policy controls", async () => {
   assert.match(html, /id="cloud-minimum-version"/);
   assert.match(html, /id="cloud-policy-message"/);
   assert.match(html, /\/admin\/cloud-service-policy/);
+  assert.match(html, /Cloud service policy/);
+  assert.doesNotMatch(html, /[\u3400-\u9fff\uf900-\ufaff]/);
   const script = html.split("<script>")[1]?.split("</script>")[0] || "";
+  assert.doesNotMatch(script, /`|\$\{/);
   assert.doesNotThrow(() => new Function(script));
 });
 
@@ -470,6 +473,34 @@ test("admin UI policy is authenticated, stored in R2, and applied to update chec
   assert.equal(allowed.cloudServicePolicy.message, "");
 });
 
+test("default cloud-service policy block message is English", async () => {
+  const bucket = new MemoryR2Bucket();
+  const env = testEnv(bucket);
+  const saved = await worker.fetch(
+    new Request("https://updates.example/admin/cloud-service-policy", {
+      method: "PUT",
+      headers: {
+        authorization: "Bearer test-token",
+        "content-type": "application/json",
+      },
+      body: JSON.stringify({ minimumVersion: "0.5.7", message: "" }),
+    }),
+    env,
+  );
+  assert.equal(saved.status, 200);
+
+  const blockedResponse = await worker.fetch(
+    new Request("https://updates.example/updates?currentVersion=0.5.6.15"),
+    env,
+  );
+  const blocked = await blockedResponse.json();
+  assert.equal(blocked.cloudServicePolicy.accessAllowed, false);
+  assert.equal(
+    blocked.cloudServicePolicy.message,
+    "Your app version is too old. Upgrade to v0.5.7 or later to use accounts and official cloud services.",
+  );
+});
+
 test("admin UI can disable the cloud-service floor and rejects invalid versions", async () => {
   const bucket = new MemoryR2Bucket();
   const env = testEnv(bucket);
@@ -590,7 +621,7 @@ test("update checks retain the legacy official VLM configuration fallback", asyn
   assert.equal(JSON.stringify(payload).includes("legacy-server-key"), false);
 });
 
-test("Luna VLM proxy forwards the debug OmniMind key", async () => {
+test("Luna VLM proxy forwards the debug ClawBot key", async () => {
   const env = {
     ...testEnv(new MemoryR2Bucket()),
     CHATGPT_LUNA_VLM_API_BASE: "https://chatgpt.example/codex",

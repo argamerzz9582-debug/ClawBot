@@ -20,12 +20,12 @@ void main() {
     );
     await tester.pumpAndSettle();
     expect(tester.getSize(find.byType(ListView)).width, 840);
-    await tester.tap(find.widgetWithText(ChoiceChip, '华为'));
+    await tester.tap(find.widgetWithText(ChoiceChip, 'Huawei'));
     await tester.pumpAndSettle();
     tester.view.physicalSize = const Size(600, 900);
     await tester.pumpAndSettle();
     expect(
-      tester.widget<ChoiceChip>(find.widgetWithText(ChoiceChip, '华为')).selected,
+      tester.widget<ChoiceChip>(find.widgetWithText(ChoiceChip, 'Huawei')).selected,
       isTrue,
     );
     expect(tester.getSize(find.byType(ListView)).width, 600);

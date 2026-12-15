@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="clawbot_brand_primary">@color/clawbot_brand_primary_dark</color>
+    <color name="clawbot_brand_surface">@color/clawbot_brand_surface_dark</color>
+</resources>

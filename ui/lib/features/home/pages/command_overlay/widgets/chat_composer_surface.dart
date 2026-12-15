@@ -19,7 +19,7 @@ class ChatComposerSurface extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     final glass = LiquidGlassScope.of(context);
     return TweenAnimationBuilder<double>(
       tween: Tween(end: expanded ? 1 : 0),

@@ -3,9 +3,9 @@ import '../models/paged_messages_result.dart';
 import '../services/cache.dart';
 
 class CacheUtil {
-  /// 缓存字符串值到MMKV
-  /// [key] 键
-  /// [value] 要缓存的字符串值
+  /// Cache string value to MMKV
+  /// [key] key
+  /// [value] The value of the string to cache
   static cacheString(String key, String value) async {
     await cacheEvent.invokeMethod("doMMKVEncodeString", {
       "key": key,
@@ -13,9 +13,9 @@ class CacheUtil {
     });
   }
 
-  /// 缓存布尔值到MMKV
-  /// [key] 键
-  /// [value] 要缓存的布尔值
+  /// Cache Boolean value to MMKV
+  /// [key] key
+  /// [value] The boolean value to be cached
   static cacheBool(String key, bool value) async {
     await cacheEvent.invokeMethod("doMMKVEncodeBool", {
       "key": key,
@@ -23,9 +23,9 @@ class CacheUtil {
     });
   }
 
-  /// 缓存整数值到MMKV
-  /// [key] 键
-  /// [value] 要缓存的整数值
+  /// Cache integer value to MMKV
+  /// [key] key
+  /// [value] The value of the integer to be cached
   static cacheInt(String key, int value) async {
     await cacheEvent.invokeMethod("doMMKVEncodeInt", {
       "key": key,
@@ -33,9 +33,9 @@ class CacheUtil {
     });
   }
 
-  /// 缓存双精度浮点数值到MMKV
-  /// [key] 键
-  /// [value] 要缓存的双精度浮点数值
+  /// Cache double precision floating point values to MMKV
+  /// [key] key
+  /// [value] The double-precision floating-point value to cache
   static cacheDouble(String key, double value) async {
     await cacheEvent.invokeMethod("doMMKVEncodeDouble", {
       "key": key,
@@ -43,10 +43,10 @@ class CacheUtil {
     });
   }
 
-  /// 从MMKV获取字符串值
-  /// [key] 键
-  /// [defaultValue] 默认值，当键不存在时返回
-  /// 返回对应的字符串值或默认值
+  //Get string values from MMKV
+  /// [key] key
+  /// [defaultValue] The default value, returned when the key does not exist
+  //Returns the corresponding string or default value
   static Future<String> getString(
     String key, {
     String defaultValue = "",
@@ -57,10 +57,10 @@ class CacheUtil {
     });
   }
 
-  /// 从MMKV获取布尔值
-  /// [key] 键
-  /// [defaultValue] 默认值，当键不存在时返回
-  /// 返回对应的布尔值或默认值
+  /// Get the Boolean value from MMKV
+  /// [key] key
+  /// [defaultValue] The default value, returned when the key does not exist
+  /// Returns the corresponding boollean or default value
   static Future<bool> getBool(String key, {bool defaultValue = false}) async {
     return await cacheEvent.invokeMethod("doMMKVDecodeBoole", {
       "key": key,
@@ -68,10 +68,10 @@ class CacheUtil {
     });
   }
 
-  /// 从MMKV获取整数值
-  /// [key] 键
-  /// [defaultValue] 默认值，当键不存在时返回
-  /// 返回对应的整数值或默认值
+  //Get integer values from MMKV
+  /// [key] key
+  /// [defaultValue] The default value, returned when the key does not exist
+  /// Returns the corresponding integer or default value
   static Future<int> getInt(String key, {int defaultValue = 0}) async {
     final result = await cacheEvent.invokeMethod("doMMKVDecodeInt", {
       "key": key,
@@ -86,10 +86,10 @@ class CacheUtil {
     return defaultValue;
   }
 
-  /// 从MMKV获取双精度浮点数值
-  /// [key] 键
-  /// [defaultValue] 默认值，当键不存在时返回
-  /// 返回对应的双精度浮点数值或默认值
+  /// Get double precision floating-point values from MMKV
+  /// [key] key
+  /// [defaultValue] The default value, returned when the key does not exist
+  /// Returns the corresponding double precision floating-point value or default value
   static Future<String> getDouble(
     String key, {
     double defaultValue = 0.0,
@@ -100,7 +100,7 @@ class CacheUtil {
     });
   }
 
-  // AppIcons相关方法
+  // AppIcons Related Methods
   static Future<AppIcons?> getAppIconByPackageName(String packageName) async {
     final Map<dynamic, dynamic>? result = await cacheEvent.invokeMethod(
       "getAppIconByPackageName",
@@ -138,7 +138,7 @@ class CacheUtil {
     }
   }
 
-  // Message相关方法
+  // Message Related Methods
   static Future<int> insertMessage({
     required String messageId,
     required int type,

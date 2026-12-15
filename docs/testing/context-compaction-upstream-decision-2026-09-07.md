@@ -1,47 +1,47 @@
-# 压缩上游对照与历史归因
+# Compression of upstream control and historical attribution
 
-后续状态：用户明确授权“先用 Kotlin”。已按这里的上游行为作 Kotlin 移植与现有运行时集成；许可证、差异见 `../third-party/compaction.md`，验证结果见 `context-compaction-fix-2026-09-07.md`。下文的“尚未集成”描述保留为选型阶段记录。
+Follow-up status: The user explicitly authorizes "first use Kotlin". Kotlin is ported to the existing runtime according to the upstream behavior here; for licenses and differences, see `../third-party/compaction.md`, and the validation results are shown in `context-compaction-fix-2026-09-07.md`. The "not yet integrated" description below is reserved as a selection stage record.
 
-## 历史结论
+## Historical conclusions
 
-直接检查 `v0.6.0.3`（tag 指向 `8dc72e554`，2026-08-31）而非根据印象推断：
+Directly check `v0.6.0.3`(tag pointing to `8dc72e554`, 2026-08-31) rather than inferring from the impression:
 
-- 该版本的 `AgentConversationHistorySupport.buildRuntimeCompactionWindow` 已只选择最后一条用户消息之前的内容；重建会保留最后用户消息及之后的全部消息。同一长任务无法缩减的限制是已有缺口。
-- 该版本的 `compactIfNeeded` 同样依赖 promptTokens，调用发生在成功响应之后、工具结果加入之前。
-- 旧版本有 `compactForOverflow` 与最多一次强制压缩续请求。`49b7b5205`（2026-09-05 15:54:59 +08:00）删除了这条恢复路径；这是保护能力变化，不是同一任务压缩缺口的首次引入。
-- 将用户这次错误文字 `Input length 1119534 exceeds the maximum length 1048566` 与旧版 21 条 CONTEXT_OVERFLOW_PATTERNS 对照，匹配数为 0。旧版可能还读取响应体中的其他字段，但仅凭本次错误文字无法触发其识别。因此不能承诺回滚到 0.6.0.3 就能解决这次错误。
+- This version of `AgentConversationHistorySupport.buildRuntimeCompactionWindow` has selected only the content before the last user message; the reconstruction will retain the last user message and all the subsequent messages. The limitation that the same long task cannot be reduced is that there is an existing gap.
+- This version of `compactIfNeeded` also relies on promptTokens, and the call occurs after a successful response, before the tool results are added.
+- Older versions have `compactForOverflow` with up to one forced compression renewal request. `49b7b5205`(2026-09-05 15:54:59 +08:00) removes this recovery path; this is a change in protection capacity, not the first introduction of a compression gap for the same task.
+- Compare the user's error text `Input length 1119534 exceeds the maximum length 1048566` with the previous version of 21 CONTEXT_OVERFLOW_PATTERNS with a match of 0. Older versions may also read other fields in the response body, but this error text alone cannot trigger its recognition. Therefore, it is not possible to promise to roll back to 0.6.0.3 to solve this error.
 
-## 上游源码核对
+## Upstream source code reconciliation
 
-### 首选评估：Pi 的压缩模块
+### Preferred evaluation: Pi compression module
 
-固定提交：`badlogic/pi-mono@7d8ab31a477ecc07b36f56ffcae58c79307a68be`。源码许可证 MIT，集成必须保留声明。
+Fixed commit: `badlogic/pi-mono@7d8ab31a477ecc07b36f56ffcae58c79307a68be`. The source code license is MIT, and the integration must be retained with a declaration.
 
-[compaction.ts](https://github.com/badlogic/pi-mono/blob/7d8ab31a477ecc07b36f56ffcae58c79307a68be/packages/coding-agent/src/core/compaction/compaction.ts) 中已存在：
+It already exists in [compaction.ts](https://github.com/badlogic/pi-mono/blob/7d8ab31a477ecc07b36f56ffcae58c79307a68be/packages/coding-agent/src/core/compaction/compaction.ts):
 
-- `estimateContextTokens`：最后一次有效 usage 加后续新增消息估算；没有 usage 时估算当前消息。
-- `findCutPoint`：按最近内容预算确定保留边界；可以在同一任务中切分，不在工具结果处切断调用配对。
-- `prepareCompaction`：分离旧历史与当前任务的较早片段，保存 `firstKeptEntryId`、`isSplitTurn`、`turnPrefixMessages`。
-- `compact` / `generateTurnPrefixSummary`：单独生成长任务前段摘要，保留最近工作以继续任务。
+- `estimateContextTokens`: The last valid usage plus subsequent new message estimation; there is no usage when the current message is estimated.
+- `findCutPoint`: Retaining the boundary according to the most recent content budget; you can slice in the same task and don't cut off the call pairing at the tool result.
+- `prepareCompaction`: Separates older fragments of old history from current tasks, saving `firstKeptEntryId`, `isSplitTurn`, `turnPrefixMessages`.
+- `compact` / `generateTurnPrefixSummary`: Separately grow the growth task in the fore-segment summary, retaining recent work to continue the task.
 
-应复用的是这些已存在的代码和测试，而不只是摘要提示词。其 token 估算依然是启发式，不能对任意服务的未知硬限制承诺精确。
+What should be reused is these existing code and tests, not just summary prompts. Its token estimate remains heuristic and cannot be precise about the promise of unknown hard limits for arbitrary services.
 
-[上游测试](https://github.com/badlogic/pi-mono/blob/7d8ab31a477ecc07b36f56ffcae58c79307a68be/packages/coding-agent/test/compaction.test.ts) 以及 `agent-session-compaction.test.ts`、`compaction-serialization.test.ts` 可作为行为对照。尚未在本项目运行或集成这些测试。
+[Upstream testing](https://github.com/badlogic/pi-mono/blob/7d8ab31a477ecc07b36f56ffcae58c79307a68be/packages/coding-agent/test/compaction.test.ts) and `agent-session-compaction.test.ts` and `compaction-serialization.test.ts` can be used as behavioral comparisons. These tests have not yet been run or integrated in this project.
 
-### 对照：Gemini CLI 对过大工具结果的处理
+### Comparison: Gemini CLI Processing of over-the-top tool results
 
-固定提交：`google-gemini/gemini-cli@85aca163f6c73ac6ce380b5447359146b8adcae4`。
+Fixed commit: `google-gemini/gemini-cli@85aca163f6c73ac6ce380b5447359146b8adcae4`.
 
-[chatCompressionService.ts](https://github.com/google-gemini/gemini-cli/blob/85aca163f6c73ac6ce380b5447359146b8adcae4/packages/core/src/context/chatCompressionService.ts) 实际包含：旧工具结果预算、将大结果保存到临时文件并以可读取引用替代、为摘要选择能容纳的历史表示，以及压缩后重新计数并拒绝比原历史更大的摘要结果。这里是兼容能力的对照，不决定再拼装第二套压缩引擎。
+[chatCompressionService.ts](https://github.com/google-gemini/gemini-cli/blob/85aca163f6c73ac6ce380b5447359146b8adcae4/packages/core/src/context/chatCompressionService.ts) actually contains: the budget of the results of the old tool, the large result saved to a temporary file and replaced it with a readable reference, the choice of a historical representation that can be accommodated for the summary, and the compression recounting and the rejection of the summary result larger than the original history. Here is a comparison of compatibility capabilities, and it is not decided to put together a second compression engine.
 
-## 对小万的集成方向与明确障碍
+## Integration Direction and Clear Barriers to ClawBot
 
-以 Pi 作为首选复用对象，先用原模块验证“只有一条用户任务、很多工具结果”的场景和原上游用例，再确定 Android 集成方式。业务所有权保持现有 `AgentOrchestrator`、ACP prompt、Conversation 原始历史与检查点。
+With Pi as the preferred reuse object, the original module is used to verify the scenario and the original upstream use case of "only one user task, many tool results", and then determine the Android integration method. Business ownership maintains existing `AgentOrchestrator`, ACP prompt, Conversation original history and checkpoints.
 
-具体接入位置是每次模型请求前的上下文维护入口，以及现有摘要检查点的保存/恢复入口。用上游保留边界替换“只在最后用户消息前截断”的限制；当前任务的已完成片段可摘要，最近片段与工具配对保留。恢复后不能重新执行已完成工具。
+The specific access location is the contextual maintenance entry before each model request, and the save/recovery entry for the existing summary checkpoint. Replace the "trest truncated only before the last user message" with the upstream reserved boundary; the completed fragment of the current task can be summarized, and the most recent fragment is paired with the tool. The completed tools cannot be re-executed after recovery.
 
-直接依赖尚有真实障碍：Pi 代码是 TypeScript，并依赖 Pi 消息类型、SessionEntry/session-manager 和 pi-ai；小万当前 loop 是 Android/Kotlin。尚未证明可以不增加运行时负担地直接调用，不能说成只换一个 SDK 就完成。
+There is a real barrier to direct dependence: Pi code is TypeScript and relies on Pi message types, SessionEntry/session-manager, and pi-ai; the current loop of ClawBot is Android/Kotlin. It has not been shown that you can call directly without increasing the cost of running, and can not be said to be done by changing only one SDK.
 
-下一实现步骤应先验证原模块的独立运行与所需边界。如果只能做 Kotlin 移植，必须明确标为上游移植，保留版本、许可证、原测试输入及差分验证方案，并说明无法直接复用的原因；不能借“参考 Pi”重新设计算法。不会为了调用压缩模块启动 Pi 的另一套 Agent loop，也不会照搬与项目 ACP 终态/重试规则冲突的恢复流程。
+The next implementation step should first verify the independent operation of the original module with the required boundary. If only Kotlin can be transplanted, it must be clearly marked as upstream porting, the version, license, original test input and differential verification scheme must be retained, and the reasons for the direct reuse cannot be explained; the algorithm cannot be redesigned with the "reference Pi". No additional Agent loop to start Pi in order to invoke the compression module, nor will it copy the recovery process that conflicts with the project ACP end state/retry rule.
 
-状态：上游代码与历史核对完成；生产集成未完成，超限仍未修复，待真机验证。
+Status: Upstream code and history check completed; the production integration is not completed, the excess limit has not been repaired, and the real machine is waiting for verification.

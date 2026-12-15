@@ -59,7 +59,7 @@ for (const filename of cases) {
   await new Promise(r => server.listen(0, '127.0.0.1', r));
   const base = `http://127.0.0.1:${server.address().port}/v1`;
   const rewrite = value => String(value).replaceAll('https://fixture.invalid', base.slice(0, -3)).replaceAll('/root', home);
-  const env = Object.fromEntries(Object.entries(process.env).filter(([key]) => !/^(OPENAI|ANTHROPIC|CLAUDE|CODEX|KIMI|DEEPSEEK|OPENCODE|OMNIBOT_.*KEY)/.test(key)));
+  const env = Object.fromEntries(Object.entries(process.env).filter(([key]) => !/^(OPENAI|ANTHROPIC|CLAUDE|CODEX|KIMI|DEEPSEEK|OPENCODE|CLAWBOT_.*KEY)/.test(key)));
   Object.assign(env, {HOME: home, XDG_CONFIG_HOME: join(home, '.config'), PATH: `${bin}:${env.PATH}`,
     CLAUDE_CONFIG_DIR: join(home, '.claude'), OPENCODE_DISABLE_MODELS_FETCH: 'true',
     ...Object.fromEntries(Object.entries(config.environment).map(([k, v]) => [k, rewrite(v)]))});

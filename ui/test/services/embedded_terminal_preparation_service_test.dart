@@ -19,7 +19,7 @@ void main() {
     'default retry asks native owner to repeat the failed request',
     () async {
       const channel = MethodChannel(
-        'cn.com.omnimind.bot/SpecialPermissionEvent',
+        'com.clawbot.ai/SpecialPermissionEvent',
       );
       final calls = <String>[];
       final messenger =

@@ -3,7 +3,6 @@ import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
 import 'package:ui/features/home/pages/chat/chat_page_models.dart';
-import 'package:ui/l10n/legacy_text_localizer.dart';
 import 'package:ui/models/chat_message_model.dart';
 import 'package:ui/models/conversation_model.dart';
 import 'package:ui/services/assists_core_service.dart';
@@ -93,7 +92,6 @@ class ChatConversationRuntimeCoordinator extends ChangeNotifier {
   ChatAgentEventProjection? get latestAgentEventProjection =>
       _latestAgentEventProjection;
 
-  bool get _isEnglish => LegacyTextLocalizer.isEnglish;
 
   Object? _speechVisibilityOwner;
   bool Function(ChatConversationRuntimeState)? _providerSpeechVisible;
@@ -766,10 +764,10 @@ class ChatConversationRuntimeCoordinator extends ChangeNotifier {
         schedulePersistRuntimeConversation(
           conversationId: conversationId,
           // ACP execution can be hosted by the normal chat runtime (for
-          // example Xiaowan) as well as the dedicated Agent page. Persist
+          // example ClawBot) as well as the dedicated Agent page. Persist
           // into the runtime that admitted the event; using the Agent mode
           // here strands normal-chat history in a different storage bucket,
-          // so the next Xiaowan prompt cannot reconstruct its context.
+          // so the next ClawBot prompt cannot reconstruct its context.
           mode: mode,
           persistMessages: true,
           // Exact usage can legally trail turn/completed. Persist it now so
@@ -844,7 +842,7 @@ class ChatConversationRuntimeCoordinator extends ChangeNotifier {
   }
 
   /// Keeps ACP assistant text on the same shared voice path that the former
-  /// Xiaowan stream handler used. Voice is a presentation side effect, not an
+  /// ClawBot stream handler used. Voice is a presentation side effect, not an
   /// ACP event, so it belongs at the coordinator boundary rather than in a
   /// Harness adapter or a second reducer.
   void _notifyAcpVoicePlayback(
@@ -1079,7 +1077,7 @@ class ChatConversationRuntimeCoordinator extends ChangeNotifier {
 
   /// Removes the optimistic thinking surface when a turn fails before the
   /// first official ACP update. Without this, a Provider/connect error leaves
-  /// the chat showing an infinite "正在思考" card even though the turn ended.
+  /// the chat showing an infinite "Thinking." card even though the turn ended.
   void clearTaskThinkingPresentation({
     required String taskId,
     required int conversationId,

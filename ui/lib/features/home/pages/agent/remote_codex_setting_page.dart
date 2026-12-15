@@ -1,5 +1,5 @@
 import 'package:ui/widgets/navigation/page_route.dart';
-import 'package:ui/widgets/omni_adaptive_layout.dart';
+import 'package:ui/widgets/clawbot_adaptive_layout.dart';
 
 import 'dart:async';
 
@@ -39,10 +39,6 @@ class _RemoteCodexSettingPageState extends State<RemoteCodexSettingPage> {
   String? _status;
   String? _lastSavedSignature;
 
-  bool get _english =>
-      Localizations.localeOf(context).languageCode.toLowerCase() == 'en';
-
-  String _text(String zh, String en) => _english ? en : zh;
 
   bool get _complete =>
       !_enabled ||
@@ -120,10 +116,7 @@ class _RemoteCodexSettingPageState extends State<RemoteCodexSettingPage> {
       if (!mounted) return;
       setState(() {
         _loading = false;
-        _error = _text(
-          '远程 PC Bridge 配置读取失败：$error',
-          'Failed to read Remote PC Bridge settings: $error',
-        );
+        _error = 'Failed to read Remote PC Bridge settings: $error';
       });
     }
   }
@@ -134,13 +127,10 @@ class _RemoteCodexSettingPageState extends State<RemoteCodexSettingPage> {
     setState(() {
       _error = null;
       _status = !_complete
-          ? _text(
-              '启用远程模式需要填写 Bridge URL 和远程工作目录。',
-              'Bridge URL and remote cwd are required when Remote mode is enabled.',
-            )
+          ? 'Bridge URL and remote cwd are required when Remote mode is enabled.'
           : _signature == _lastSavedSignature
-          ? _text('已自动保存。', 'Autosaved.')
-          : _text('即将自动保存…', 'Autosave pending…');
+          ? 'Autosaved.'
+          : 'Autosave pending…';
     });
     if (_complete && _signature != _lastSavedSignature) {
       _saveDebounce = Timer(_autoSaveDelay, () => unawaited(_save()));
@@ -160,7 +150,7 @@ class _RemoteCodexSettingPageState extends State<RemoteCodexSettingPage> {
     setState(() {
       _saving = true;
       _error = null;
-      _status = _text('正在自动保存…', 'Autosaving…');
+      _status = 'Autosaving…';
     });
     try {
       final saved = await AgentRuntimeService.writeRemoteBridgeConfig(
@@ -181,17 +171,14 @@ class _RemoteCodexSettingPageState extends State<RemoteCodexSettingPage> {
           saved.remoteCwd,
         ].join('\n');
         _status = _signature == _lastSavedSignature
-            ? _text('已自动保存。', 'Autosaved.')
-            : _text('即将自动保存…', 'Autosave pending…');
+            ? 'Autosaved.'
+            : 'Autosave pending…';
       });
       return true;
     } catch (error) {
       if (!mounted) return false;
       setState(() {
-        _error = _text(
-          '远程 PC Bridge 配置保存失败：$error',
-          'Failed to save Remote PC Bridge settings: $error',
-        );
+        _error = 'Failed to save Remote PC Bridge settings: $error';
         _status = null;
       });
       return false;
@@ -206,10 +193,7 @@ class _RemoteCodexSettingPageState extends State<RemoteCodexSettingPage> {
     final cwd = _bridgeCwdController.text.trim();
     if (url.isEmpty || cwd.isEmpty) {
       showToast(
-        _text(
-          '请先填写 Bridge URL 和远程工作目录。',
-          'Enter the Bridge URL and remote cwd first.',
-        ),
+        'Enter the Bridge URL and remote cwd first.',
         type: ToastType.warning,
       );
       return;
@@ -225,17 +209,14 @@ class _RemoteCodexSettingPageState extends State<RemoteCodexSettingPage> {
       final ok = result['ok'] == true || result['ready'] == true;
       showToast(
         ok
-            ? _text('远程 PC Bridge 可用。', 'Remote PC Bridge is ready.')
-            : _text(
-                '连接失败：${result['error'] ?? 'unknown'}',
-                'Connection failed: ${result['error'] ?? 'unknown'}',
-              ),
+            ? 'Remote PC Bridge is ready.'
+            : 'Connection failed: ${result['error'] ?? 'unknown'}',
         type: ok ? ToastType.success : ToastType.error,
       );
     } catch (error) {
       if (!mounted) return;
       showToast(
-        _text('连接失败：$error', 'Connection failed: $error'),
+        'Connection failed: $error',
         type: ToastType.error,
       );
     } finally {
@@ -247,7 +228,7 @@ class _RemoteCodexSettingPageState extends State<RemoteCodexSettingPage> {
     final url = _bridgeUrlController.text.trim();
     if (url.isEmpty) {
       showToast(
-        _text('请先填写 Bridge URL。', 'Enter the Bridge URL first.'),
+        'Enter the Bridge URL first.',
         type: ToastType.warning,
       );
       return;
@@ -265,7 +246,7 @@ class _RemoteCodexSettingPageState extends State<RemoteCodexSettingPage> {
 
   Future<void> _scanQr() async {
     final result = await Navigator.of(context).push<CodexBridgeQrScanResult>(
-      OmniPageRoute(
+      ClawBotPageRoute(
         builder: (_) => const CodexBridgeQrScannerPage(),
         fullscreenDialog: true,
       ),
@@ -292,7 +273,7 @@ class _RemoteCodexSettingPageState extends State<RemoteCodexSettingPage> {
     TextInputType keyboardType = TextInputType.text,
     Widget? suffix,
   }) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     return TextField(
       key: key,
       controller: controller,
@@ -300,7 +281,7 @@ class _RemoteCodexSettingPageState extends State<RemoteCodexSettingPage> {
       keyboardType: keyboardType,
       textInputAction: TextInputAction.next,
       style: TextStyle(color: palette.textPrimary, fontSize: 13.5),
-      decoration: omniSettingsInputDecoration(
+      decoration: clawbotSettingsInputDecoration(
         context,
         labelText: label,
         hintText: hint,
@@ -311,14 +292,14 @@ class _RemoteCodexSettingPageState extends State<RemoteCodexSettingPage> {
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     return Scaffold(
       backgroundColor: palette.pageBackground,
       appBar: CommonAppBar(
-        title: _text('远程 PC Bridge', 'Remote PC Bridge'),
+        title: 'Remote PC Bridge',
         primary: true,
       ),
-      body: OmniContentWidth(
+      body: ClawBotContentWidth(
         child: SafeArea(
           top: false,
           bottom: false,
@@ -331,13 +312,10 @@ class _RemoteCodexSettingPageState extends State<RemoteCodexSettingPage> {
                   ),
                   children: [
                     SettingsSectionTitle(
-                      label: _text('Codex 远程运行', 'Remote Codex runtime'),
-                      subtitle: _text(
-                        '这里只保留远程 PC Bridge。本地 Agent 的 API、账号与默认模型请在“Agent 模式”中分别配置。',
-                        'This page only manages Remote PC Bridge. Configure each local Agent API, account, and default model in Agent mode.',
-                      ),
+                      label: 'Remote Codex runtime',
+                      subtitle: 'This page only manages Remote PC Bridge. Configure each local Agent API, account, and default model in Agent mode.',
                     ),
-                    OmniSettingsCard(
+                    ClawBotSettingsCard(
                       key: const Key('remote-pc-bridge-settings-card'),
                       padding: const EdgeInsets.all(16),
                       child: Column(
@@ -347,10 +325,7 @@ class _RemoteCodexSettingPageState extends State<RemoteCodexSettingPage> {
                             children: [
                               Expanded(
                                 child: Text(
-                                  _text(
-                                    '启用远程 PC Bridge',
-                                    'Enable Remote PC Bridge',
-                                  ),
+                                  'Enable Remote PC Bridge',
                                   style: TextStyle(
                                     color: palette.textPrimary,
                                     fontSize: 15,
@@ -358,7 +333,7 @@ class _RemoteCodexSettingPageState extends State<RemoteCodexSettingPage> {
                                   ),
                                 ),
                               ),
-                              OmniSettingsSwitch(
+                              ClawBotSettingsSwitch(
                                 value: _enabled,
                                 enabled: !_saving,
                                 onToggle: _setEnabled,
@@ -367,14 +342,8 @@ class _RemoteCodexSettingPageState extends State<RemoteCodexSettingPage> {
                           ),
                           Text(
                             _enabled
-                                ? _text(
-                                    'Agent 聊天将使用远程 ACP。',
-                                    'Agent chat will use the remote ACP runtime.',
-                                  )
-                                : _text(
-                                    '远程连接已关闭，本地聊天使用所选 ACP Agent。',
-                                    'Remote is off; local chat uses the selected ACP Agent.',
-                                  ),
+                                ? 'Agent chat will use the remote ACP runtime.'
+                                : 'Remote is off; local chat uses the selected ACP Agent.',
                             style: TextStyle(
                               color: palette.textSecondary,
                               fontSize: 12,
@@ -394,10 +363,10 @@ class _RemoteCodexSettingPageState extends State<RemoteCodexSettingPage> {
                           _field(
                             key: const Key('codex-config-remote-cwd-field'),
                             controller: _bridgeCwdController,
-                            label: _text('远程工作目录', 'Remote cwd'),
+                            label: 'Remote cwd',
                             hint: '/Users/name/code/project',
                             suffix: IconButton(
-                              tooltip: _text('选择目录', 'Choose directory'),
+                              tooltip: 'Choose directory',
                               onPressed: _chooseDirectory,
                               icon: const Icon(
                                 LucideIcons.folderOpen,
@@ -409,16 +378,13 @@ class _RemoteCodexSettingPageState extends State<RemoteCodexSettingPage> {
                           _field(
                             key: const Key('codex-config-remote-token-field'),
                             controller: _bridgeTokenController,
-                            label: _text(
-                              'Bridge Token（可选）',
-                              'Bridge Token (optional)',
-                            ),
-                            hint: 'OMNIBOT_BRIDGE_TOKEN',
+                            label: 'Bridge Token (optional)',
+                            hint: 'CLAWBOT_BRIDGE_TOKEN',
                             obscure: _obscureToken,
                             suffix: IconButton(
                               tooltip: _obscureToken
-                                  ? _text('显示 Token', 'Show token')
-                                  : _text('隐藏 Token', 'Hide token'),
+                                  ? 'Show token'
+                                  : 'Hide token',
                               onPressed: () => setState(
                                 () => _obscureToken = !_obscureToken,
                               ),
@@ -444,7 +410,7 @@ class _RemoteCodexSettingPageState extends State<RemoteCodexSettingPage> {
                                   LucideIcons.scanQrCode,
                                   size: 17,
                                 ),
-                                label: Text(_text('扫码连接', 'Scan QR')),
+                                label: Text('Scan QR'),
                               ),
                               OutlinedButton.icon(
                                 onPressed: _testing ? null : _testConnection,
@@ -462,8 +428,8 @@ class _RemoteCodexSettingPageState extends State<RemoteCodexSettingPage> {
                                       ),
                                 label: Text(
                                   _testing
-                                      ? _text('测试中…', 'Testing…')
-                                      : _text('测试连接', 'Test connection'),
+                                      ? 'Testing…'
+                                      : 'Test connection',
                                 ),
                               ),
                             ],

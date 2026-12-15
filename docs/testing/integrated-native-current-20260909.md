@@ -1,25 +1,25 @@
-# 生命周期修复后的原生整组回归
+# Native group regression after life cycle repair
 
-2026-09-09，在 integration 工作树执行既有入口：
+2026-09-09, perform an existing entry in the integration tree:
 
 ```sh
 JAVA_HOME='/Applications/Android Studio.app/Contents/jbr/Contents/Home' PATH='/tmp/oob-flutter-3.47.2/bin:'"$PATH" bash scripts/test-agent-runtime.sh --skip-flutter --skip-webchat --live
 ```
 
-真实 API 凭据由既有环境提供，不写入测试记录。该完整脚本本次连续完成，退出码 0。
+True API credentials are provided by an existing environment and are not written to the test record. The full script is continuous this time, exit code 0.
 
-| 检查 | 结果 |
+| Inspections | Results |
 | --- | --- |
-| Node 协议、Provider、测试脚本契约 | 88 项通过 |
-| Python 终态观察器 | 29 项通过 |
-| Python init 断言、上下文检查点 | 8 + 5 项通过 |
-| Python 子进程身份观察器、host 停止 | 9 + 2 项通过 |
-| App Agent/ACP 原生测试 | 77 个测试类，708 项通过，0 失败/错误/跳过；本次实际运行 |
-| baselib Shizuku 绑定 | 3 项已有通过结果；本轮 Gradle 为 UP-TO-DATE，未重跑 |
-| 配置的真实 GLM-5.1 API | 模型列表与对话 completion 通过 |
+| Node protocol, Provider, Test Scripting Contract | 88 by |
+| Python Final State Observer | 29 to pass. |
+| Python init Assertions, Context Checkpoints | 8 + 5 by |
+| Python Subprocess Identity Observer, Host Stop | 9 + 2 by |
+| App Agent/ACP native testing | 77 test classes, 708 passes, 0 failures/errors/skps; this actual operation |
+| baselib Shizuku Binding | 3 have already been adopted; this round of Gradle is UP-TO-DATE, not run again |
+| The real GLM-5.1 API | Model List and Dialogue Completed |
 
-原生范围由 `scripts/test-agent-runtime.sh` 维护，包含上下文预算/压缩、文件与图片、工具参数、终端、模型拒绝/流式失败、MCP、Session 配置/关闭/删除/取消、历史及绑定。它不是整个仓库所有测试，也不能证明所有可触发 UI 操作已经验收。
+The native range is maintained by `scripts/test-agent-runtime.sh` and contains contextual budget/compression, files and images, tool parameters, endpoints, model rejection/streaming failure, MCP, Session configuration/closure/delete/delete/cancellation, history, and binding. It is not all tests across the entire warehouse, nor can it be proven that all the UI operations that can be triggered have been accepted.
 
-证据：`artifacts/integrated-native-current-20260909/` 中保留每个原生测试用例结果；复制时移除 system-out/system-err，manifest 保存原 XML SHA-256 和测试计数。没有把先前的失败改写成成功。
+Evidence: `artifacts/integrated-native-current-20260909/` preserves the results of each native test case; when copying, remove system-out/system-err, manifest saves the original XML SHA-256 and the test count. The previous failure was not rewritten as success.
 
-本轮未运行 Flutter、WebChat、其他 Harness CLI，也没有重新构建或安装 APK；这些必须引用各自独立结果。真实 API 冒烟不等于完整模型故障场景，已有用户流程证据也不能替代物理设备验收。DSH 沙箱仍失败。**待真机验证，整体目标未完成。**
+This round does not run Flutter, WebChat, other Harness CLI, nor does it rebuild or install APK; these must refer to their own independent results. The real API smoke is not equal to the complete model failure scene, and the evidence of the user process can not replace the acceptance of physical equipment. The DSH sandbox still fails. **To be verified by the real machine, the overall goal is not completed.**

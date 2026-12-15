@@ -56,7 +56,7 @@ Future<void> tapVisible(WidgetTester tester, Key key) async {
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
-  const account = MethodChannel('cn.com.omnimind.bot/account');
+  const account = MethodChannel('com.clawbot.ai/account');
   const device = MethodChannel('device_info');
   late FormService service;
   setUp(() {
@@ -88,7 +88,7 @@ void main() {
       MaterialApp(
         theme: AppTheme.lightTheme,
         locale: Locale(language),
-        supportedLocales: const [Locale('zh'), Locale('en')],
+        supportedLocales: const [Locale('en'), Locale('en')],
         localizationsDelegates: const [
           GlobalMaterialLocalizations.delegate,
           GlobalWidgetsLocalizations.delegate,
@@ -109,7 +109,7 @@ void main() {
     'native form prefills email and preserves it when contact is edited',
     (tester) async {
       await open(tester);
-      expect(find.text('我要反馈'), findsOneWidget);
+      expect(find.text('Send feedback'), findsOneWidget);
       expect(
         tester.widget<TextFormField>(find.byKey(contactKey)).controller!.text,
         'user@example.com',
@@ -119,7 +119,7 @@ void main() {
       await tapVisible(tester, submitKey);
       expect(service.submitted!['accountEmail'], 'user@example.com');
       expect(service.submitted!['contact'], '微信:sample');
-      expect(find.text('反馈已收到'), findsOneWidget);
+      expect(find.text('Feedback received'), findsOneWidget);
       expect(find.text('feedback-reference-123'), findsOneWidget);
       expect(tester.takeException(), isNull);
     },
@@ -131,8 +131,8 @@ void main() {
     await open(tester);
     await tapVisible(tester, submitKey);
     expect(service.calls, 0);
-    expect(find.text('请填写问题标题'), findsOneWidget);
-    expect(find.text('请填写具体描述'), findsOneWidget);
+    expect(find.text('Enter a title'), findsOneWidget);
+    expect(find.text('Enter a description'), findsOneWidget);
   });
 
   testWidgets(
@@ -142,7 +142,7 @@ void main() {
       await open(tester);
       await fill(tester);
       await tapVisible(tester, submitKey);
-      expect(find.textContaining('填写的内容已保留'), findsOneWidget);
+      expect(find.textContaining('Your entries are preserved'), findsOneWidget);
       expect(
         tester.widget<TextFormField>(find.byKey(titleKey)).controller!.text,
         '应用问题',
@@ -150,7 +150,7 @@ void main() {
       service.failure = null;
       await tapVisible(tester, submitKey);
       expect(service.calls, 2);
-      await tester.tap(find.text('再提交一条'));
+      await tester.tap(find.text('Send more feedback'));
       await tester.pumpAndSettle();
       expect(
         tester.widget<TextFormField>(find.byKey(titleKey)).controller!.text,
@@ -177,8 +177,8 @@ void main() {
       await fill(tester);
       await tapVisible(tester, addKey);
       expect(find.text('screenshot.png'), findsOneWidget);
-      await tester.ensureVisible(find.byTooltip('移除附件'));
-      await tester.tap(find.byTooltip('移除附件'));
+      await tester.ensureVisible(find.byTooltip('Remove attachment'));
+      await tester.tap(find.byTooltip('Remove attachment'));
       await tester.pumpAndSettle();
       expect(find.text('screenshot.png'), findsNothing);
       await tapVisible(tester, addKey);
@@ -202,7 +202,7 @@ void main() {
     await open(tester);
     await fill(tester);
     await tapVisible(tester, addKey);
-    expect(find.text('每个附件不能超过 10 MB。'), findsOneWidget);
+    expect(find.text('Each attachment must be 10 MB or smaller.'), findsOneWidget);
     expect(find.text('large.mp4'), findsNothing);
     expect(
       tester.widget<TextFormField>(find.byKey(titleKey)).controller!.text,

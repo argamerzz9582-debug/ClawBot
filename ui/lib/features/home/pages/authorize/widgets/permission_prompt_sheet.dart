@@ -2,10 +2,10 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:ui/features/home/pages/authorize/widgets/permission_section.dart';
-import 'package:ui/l10n/legacy_text_localizer.dart';
 import 'package:ui/services/permission_service.dart';
 import 'package:ui/theme/theme_context.dart';
-import 'package:ui/widgets/omni_glass.dart';
+import 'package:ui/widgets/clawbot_glass.dart';
+import 'package:ui/theme/app_text_styles.dart';
 
 /// Shared permission card used by contextual actions in chat.
 class PermissionPromptSheet extends StatefulWidget {
@@ -29,13 +29,13 @@ class PermissionPromptSheet extends StatefulWidget {
     required Key actionKey,
     String? title,
   }) async {
-    return await showOmniGlassBottomSheet<bool>(
+    return await showClawBotGlassBottomSheet<bool>(
           context: context,
           isScrollControlled: true,
           backgroundColor: Colors.transparent,
           elevation: 0,
           useSafeArea: true,
-          barrierColor: context.omniPalette.overlayScrim,
+          barrierColor: context.clawbotPalette.overlayScrim,
           builder: (context) => PermissionPromptSheet(
             permissions: permissions,
             actionLabel: actionLabel,
@@ -82,7 +82,7 @@ class _PermissionPromptSheetState extends State<PermissionPromptSheet>
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
 
     return SafeArea(
       top: false,
@@ -97,7 +97,7 @@ class _PermissionPromptSheetState extends State<PermissionPromptSheet>
           constraints: BoxConstraints(
             maxHeight: MediaQuery.sizeOf(context).height * 0.75,
           ),
-          child: OmniGlassPanel(
+          child: ClawBotGlassPanel(
             borderRadius: BorderRadius.circular(22),
             padding: const EdgeInsets.symmetric(horizontal: 16),
             child: SingleChildScrollView(
@@ -108,9 +108,7 @@ class _PermissionPromptSheetState extends State<PermissionPromptSheet>
                   const SizedBox(height: 32),
                   Text(
                     widget.title ??
-                        (LegacyTextLocalizer.isEnglish
-                            ? 'Please check the permission below'
-                            : '请检查下列权限'),
+                        ('Please check the permission below'),
                     style: TextStyle(
                       color: palette.textPrimary,
                       fontSize: 17,
@@ -163,7 +161,8 @@ class _PermissionPromptSheetState extends State<PermissionPromptSheet>
                                           .colorScheme
                                           .onPrimary,
                                       fontSize: 15,
-                                      fontFamily: 'PingFang SC',
+                                      fontFamily: AppTextStyles.fontFamily,
+                                      fontFamilyFallback: AppTextStyles.fontFamilyFallback,
                                       fontWeight: FontWeight.w600,
                                       height: 1.5,
                                     ),

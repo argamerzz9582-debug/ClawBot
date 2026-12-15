@@ -7,12 +7,11 @@ import 'dart:typed_data';
 
 import 'package:dotted_border/dotted_border.dart';
 import 'package:flutter/material.dart';
-import 'package:ui/features/home/pages/omnibot_workspace/omnibot_artifact_preview_page.dart';
+import 'package:ui/features/home/pages/clawbot_workspace/clawbot_artifact_preview_page.dart';
 import 'package:ui/features/home/pages/agent/codex_remote_file_preview_page.dart';
 import 'package:ui/l10n/l10n.dart';
-import 'package:ui/l10n/legacy_text_localizer.dart';
 import 'package:ui/models/chat_link_preview.dart';
-import 'package:ui/services/omnibot_resource_service.dart';
+import 'package:ui/services/clawbot_resource_service.dart';
 import 'package:ui/widgets/image_preview_overlay.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
@@ -32,38 +31,38 @@ import 'package:flutter_svg/flutter_svg.dart';
 export 'package:ui/widgets/streaming_text.dart'
     show kThinkingText, kSummarizingText, kSummaryCompleteText;
 
-/// 消息气泡组件
+/// Message bubble components
 ///
-/// 根据消息类型渲染不同样式的气泡
-/// - 用户消息：右侧深色气泡
-/// - AI消息：左侧浅色气泡，使用StreamingText组件渲染流式内容
-/// - 卡片消息（预留）：自定义卡片组件
+/// Rendering different styles of bubbles according to message type
+///- User message: dark bubbles on the right
+///- AI message: Light-colored bubble on the left, rendering streaming content using StreamingText components
+///- Card Messages (Reserved): Custom Card Components
 class MessageBubble extends StatelessWidget {
   final ChatMessageModel message;
 
-  /// 任务执行前的回调，用于保存聊天上下文
+  /// callbacks before task execution for saving chat context
   final OnBeforeTaskExecute? onBeforeTaskExecute;
 
-  /// 取消任务回调，参数为 taskId
+  /// Cancel the task callback, the parameter is taskId
   final void Function(String taskId)? onCancelTask;
 
-  /// 是否允许深度思考卡片折叠
+  //Whether deep thinking card folding is allowed
   final bool enableThinkingCollapse;
 
-  /// 思考卡片完成后是否自动折叠
+  //Think about whether the card is automatically folded after completion
   final bool thinkingAutoCollapseOnComplete;
 
-  /// 是否允许使用 ACP Agent 的行内工具调用样式。
+  /// Whether to use the in-line tool call style of the ACP Agent is allowed.
   final bool useAgentToolPresentation;
 
-  /// 强制覆盖深度思考卡片的头像显示
+  /// Forced coverage of the avatar display of the deep thinking card
   final bool? showThinkingAvatarOverride;
 
   /// Treat persisted text in a completed run as fully rendered even when an
   /// old intermediate snapshot still carries `isFinal:false`.
   final bool forceTextFinal;
 
-  /// 外层消息列表滚动控制器，用于卡片内嵌滚动与父列表联动
+  /// Outer message list scrolling controller for card inline scrolling with parent list
   final ScrollController? parentScrollController;
   final VoidCallback? onParentScrollHandoff;
   final OnRequestAuthorize? onRequestAuthorize;
@@ -108,19 +107,19 @@ class MessageBubble extends StatelessWidget {
 
   Color _resolvedAiPrimaryTextColor(BuildContext context) {
     return _usesThemeDrivenText()
-        ? context.omniPalette.textPrimary
+        ? context.clawbotPalette.textPrimary
         : visualProfile.primaryTextColor;
   }
 
   Color _resolvedAiSecondaryTextColor(BuildContext context) {
     return _usesThemeDrivenText()
-        ? context.omniPalette.textSecondary
+        ? context.clawbotPalette.textSecondary
         : visualProfile.secondaryTextColor;
   }
 
   Color _resolvedUserPrimaryTextColor(BuildContext context) {
     return _usesThemeDrivenText()
-        ? context.omniPalette.textPrimary
+        ? context.clawbotPalette.textPrimary
         : visualProfile.primaryTextColor;
   }
 
@@ -128,7 +127,7 @@ class MessageBubble extends StatelessWidget {
     if (!_usesThemeDrivenText()) {
       return visualProfile.userBubbleColor;
     }
-    return context.omniPalette.surfaceElevated;
+    return context.clawbotPalette.surfaceElevated;
   }
 
   Color _resolvedAttachmentSurfaceColor(BuildContext context) {
@@ -136,7 +135,7 @@ class MessageBubble extends StatelessWidget {
       return visualProfile.attachmentSurfaceColor;
     }
     return context.isDarkTheme
-        ? context.omniPalette.surfaceElevated
+        ? context.clawbotPalette.surfaceElevated
         : visualProfile.attachmentSurfaceColor;
   }
 
@@ -145,7 +144,7 @@ class MessageBubble extends StatelessWidget {
       return visualProfile.attachmentBorderColor;
     }
     return context.isDarkTheme
-        ? context.omniPalette.borderSubtle
+        ? context.clawbotPalette.borderSubtle
         : visualProfile.attachmentBorderColor;
   }
 
@@ -154,7 +153,7 @@ class MessageBubble extends StatelessWidget {
       return visualProfile.attachmentIconColor;
     }
     return context.isDarkTheme
-        ? context.omniPalette.textSecondary
+        ? context.clawbotPalette.textSecondary
         : visualProfile.attachmentIconColor;
   }
 
@@ -163,17 +162,17 @@ class MessageBubble extends StatelessWidget {
       return visualProfile.attachmentTextColor;
     }
     return context.isDarkTheme
-        ? context.omniPalette.textPrimary
+        ? context.clawbotPalette.textPrimary
         : visualProfile.attachmentTextColor;
   }
 
   @override
   Widget build(BuildContext context) {
-    // user: 1=用户, 2=AI, 3=系统
+    // user: 1 = user, 2 = AI, 3 = system
     final isUserMessage = message.user == 1;
-    final isCardMessage = message.type == 2; // 卡片消息
+    final isCardMessage = message.type == 2; // Card message
 
-    // 卡片消息特殊布局：撑满整个聊天框宽度
+    // Card Message Special Layout: Full of the entire chat box width
     if (isCardMessage) {
       return Container(
         margin: const EdgeInsets.only(top: 8, bottom: 0),
@@ -201,15 +200,15 @@ class MessageBubble extends StatelessWidget {
     );
   }
 
-  /// 构建消息内容
+  /// Build the message content
   Widget _buildMessageContent(BuildContext context, bool isUserMessage) {
-    // 根据消息类型渲染不同内容
-    // type: 1=普通消息, 2=卡片消息
+    // Rendering different content depending on message type
+    // type: 1 = regular message, 2 = card message
     switch (message.type) {
-      case 1: // 普通消息
+      case 1: // Ordinary news.
         return _buildTextMessage(context, isUserMessage);
 
-      case 2: // 卡片消息
+      case 2: // Card message
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -223,14 +222,14 @@ class MessageBubble extends StatelessWidget {
     }
   }
 
-  /// 构建文本消息
+  /// Construct text messages
   Widget _buildTextMessage(BuildContext context, bool isUserMessage) {
     final text = message.text ?? '';
     final attachments = _extractAttachments();
     final linkPreviews = message.linkPreviews;
 
     if (isUserMessage) {
-      // 用户消息：整块气泡长按触发快捷操作。
+      // User message: The whole bubble is long pressed to trigger the quick operation.
       return LayoutBuilder(
         builder: (context, constraints) {
           final fallbackMaxWidth = MediaQuery.sizeOf(context).width * 0.75;
@@ -285,11 +284,11 @@ class MessageBubble extends StatelessWidget {
     }
 
     if (attachments.isEmpty && linkPreviews.isEmpty) {
-      // AI消息：简单文本样式，无背景
+      // AI Messages: Simple Text Style, No Background
       return _buildAiTextWithSpeed(context, text, includeTurnUsageFooter: true);
     }
 
-    // AI 消息按“正文 -> 附件 -> 链接预览”顺序分块展示。
+    // AI messages are displayed in block in the order of "body -> attachments -> link preview".
     final hasContentAbove =
         text.isNotEmpty || attachments.isNotEmpty || linkPreviews.isNotEmpty;
     final turnUsageFooter = _buildTurnUsageFooter(
@@ -358,7 +357,7 @@ class MessageBubble extends StatelessWidget {
                 ? null
                 : () {
                     Navigator.of(context).push(
-                      OmniPageRoute<void>(
+                      ClawBotPageRoute<void>(
                         builder: (_) => CodexRemoteFilePreviewPage(
                           agentId: 'na-cloud',
                           sessionId: item['sessionId'] as String?,
@@ -516,9 +515,7 @@ class MessageBubble extends StatelessWidget {
   ) {
     final displayName = _resolveAttachmentDisplayName(item);
     final sizeText = item['deleted'] == true
-        ? (Localizations.localeOf(context).languageCode == 'en'
-              ? 'Deleted'
-              : '已删除')
+        ? 'Deleted'
         : _formatAttachmentSize(item['size']);
 
     return Container(
@@ -559,7 +556,7 @@ class MessageBubble extends StatelessWidget {
     );
   }
 
-  // 链接预览独立成块，便于保持引用式层级和轻量点击反馈。
+  // The link previews the separate blocks for easy reference levels and taps to feedback.
   Widget _buildLinkPreviewList(
     BuildContext context,
     List<ChatLinkPreview> previews, {
@@ -600,8 +597,6 @@ class MessageBubble extends StatelessWidget {
         isUserMessage: isUserMessage,
       );
     }
-    final isEnglish =
-        Localizations.maybeLocaleOf(context)?.languageCode == 'en';
     final title = preview.title.trim();
     final description = preview.description.trim();
     final siteName = preview.displaySiteName.trim();
@@ -615,9 +610,9 @@ class MessageBubble extends StatelessWidget {
         ? _resolvedUserPrimaryTextColor(context).withValues(alpha: 0.82)
         : _resolvedAiSecondaryTextColor(context);
     final statusLabel = switch (preview.status) {
-      ChatLinkPreview.statusLoading => isEnglish ? 'Loading preview' : '加载预览中',
+      ChatLinkPreview.statusLoading => 'Loading preview',
       ChatLinkPreview.statusFailed =>
-        isEnglish ? 'Preview unavailable' : '预览暂不可用',
+        'Preview unavailable',
       _ => '',
     };
 
@@ -732,8 +727,6 @@ class MessageBubble extends StatelessWidget {
     int index, {
     required bool isUserMessage,
   }) {
-    final isEnglish =
-        Localizations.maybeLocaleOf(context)?.languageCode == 'en';
     final title = preview.title.trim();
     final description = preview.description.trim();
     final siteName = preview.displaySiteName.trim();
@@ -750,9 +743,9 @@ class MessageBubble extends StatelessWidget {
     final metaColor = secondaryBaseColor.withValues(alpha: 0.82);
     final secondaryColor = secondaryBaseColor.withValues(alpha: 0.94);
     final statusLabel = switch (preview.status) {
-      ChatLinkPreview.statusLoading => isEnglish ? 'Loading preview' : '加载预览中',
+      ChatLinkPreview.statusLoading => 'Loading preview',
       ChatLinkPreview.statusFailed =>
-        isEnglish ? 'Preview unavailable' : '预览暂不可用',
+        'Preview unavailable',
       _ => '',
     };
 
@@ -881,16 +874,16 @@ class MessageBubble extends StatelessWidget {
   }
 
   Future<void> _handleChatLinkTap(BuildContext context, String url) async {
-    if (url.startsWith('omnibot://')) {
-      await OmnibotResourceService.ensureWorkspacePathsLoaded();
+    if (url.startsWith('clawbot://')) {
+      await ClawBotResourceService.ensureWorkspacePathsLoaded();
       if (!context.mounted) return;
-      final metadata = OmnibotResourceService.resolveUri(url);
+      final metadata = ClawBotResourceService.resolveUri(url);
       if (metadata != null) {
-        await showOmnibotArtifactPreviewSheet(context, metadata);
+        await showClawBotArtifactPreviewSheet(context, metadata);
         return;
       }
     }
-    await OmnibotResourceService.handleLinkTap(url);
+    await ClawBotResourceService.handleLinkTap(url);
   }
 
   Widget _buildLinkPreviewImageFallback(BuildContext context) {
@@ -951,15 +944,15 @@ class MessageBubble extends StatelessWidget {
         return segments.last;
       }
     }
-    return '附件';
+    return 'Attachment';
   }
 
   /// Cache decoded data-URL bytes so that repeated [build] calls reuse
   /// the same [Uint8List] instance.  This prevents [Image.memory] from
   /// treating each rebuild as a brand-new image (cache-miss → flicker).
   ///
-  /// 上限保持小一些：单条图片可能是几百 KB ~ 数 MB，过大的 LRU 会显著
-  /// 抬升内存基线（多次实测后调整为 40 条，覆盖一次对话内的典型用量）。
+  /// Maximum to stay smaller: a single image may be hundreds of KB ~ number MB, too large LRU will be significant
+  //Lifting the memory baseline (adjusted to 40 after multiple measurements, covering the typical usage within a conversation).
   static final Map<int, Uint8List> _dataUrlBytesCache = {};
   static const int _maxCacheEntries = 40;
 
@@ -993,7 +986,7 @@ class MessageBubble extends StatelessWidget {
     return '${(size / (1024 * 1024)).toStringAsFixed(1)}MB';
   }
 
-  /// 构建用户文本（不使用流式效果）
+  //Build user text (without streaming effects)
   Widget _buildUserText(
     BuildContext context,
     String text, {
@@ -1017,7 +1010,7 @@ class MessageBubble extends StatelessWidget {
         .withValues(alpha: 0.52);
     return Semantics(
       button: true,
-      label: context.trLegacy('编辑消息'),
+      label: context.trLegacy('Editorial message'),
       child: GestureDetector(
         key: ValueKey('user-message-edit-trigger-${message.id}'),
         behavior: HitTestBehavior.opaque,
@@ -1039,12 +1032,12 @@ class MessageBubble extends StatelessWidget {
     );
   }
 
-  /// 构建AI文本（使用StreamingText组件）
+  //Build AI text (using StreamingText components)
   Widget _buildAiText(BuildContext context, String text, {Widget? trailing}) {
     final aiPrimaryTextColor = _resolvedAiPrimaryTextColor(context);
     final aiSecondaryTextColor = _resolvedAiSecondaryTextColor(context);
     final enableMarkdown = _shouldRenderMarkdown();
-    // 如果是 loading 状态，显示浮动三个点动画（左对齐，与回复文本位置一致）
+    // If it is a loading state, a floating animation of three points is displayed (left alignment, consistent with the reply text position)
     if (message.isLoading) {
       return Align(
         alignment: Alignment.centerLeft,
@@ -1052,12 +1045,12 @@ class MessageBubble extends StatelessWidget {
       );
     }
 
-    // 如果是总结中状态，显示"总结中"提示
+    // If it is a summary status, the "Summing Up" prompt is displayed
     if (message.isSummarizing) {
       return _buildSummarizingIndicator();
     }
 
-    // 如果有内容且之前是总结状态（通过taskId判断），显示"总结如下"前缀
+    // If there is content and the previous summary state (judged by taskId), the prefix "Summary as follows" is displayed
     final bool isSummaryContent = message.id.startsWith('task-summary-');
 
     if (isSummaryContent && text.isNotEmpty) {
@@ -1073,7 +1066,7 @@ class MessageBubble extends StatelessWidget {
             fullText: text,
             selectable: true,
             onDisplayedTextChanged: onStreamingTextLayoutChanged,
-            onResourceOpen: showOmnibotArtifactPreviewSheet,
+            onResourceOpen: showClawBotArtifactPreviewSheet,
             trailing: trailing,
             style: TextStyle(
               fontSize: _chatTextSize,
@@ -1092,7 +1085,7 @@ class MessageBubble extends StatelessWidget {
       fullText: text,
       selectable: true,
       onDisplayedTextChanged: onStreamingTextLayoutChanged,
-      onResourceOpen: showOmnibotArtifactPreviewSheet,
+      onResourceOpen: showClawBotArtifactPreviewSheet,
       trailing: trailing,
       style: TextStyle(
         fontSize: _chatTextSize,
@@ -1180,8 +1173,7 @@ class MessageBubble extends StatelessWidget {
   /// Icon-only voice playback control placed inline with the turn metadata row.
   Widget _buildVoiceActionIcon(BuildContext context, String text) {
     final coordinator = VoicePlaybackCoordinator.instance;
-    final english = Localizations.maybeLocaleOf(context)?.languageCode == 'en';
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     final colorScheme = Theme.of(context).colorScheme;
     final state = coordinator.stateFor(message.id);
     final isPlaying = state.status == VoicePlaybackStatus.playing;
@@ -1191,16 +1183,16 @@ class MessageBubble extends StatelessWidget {
     final showStop = isPlaying || isPaused;
 
     final tooltip = isBusy
-        ? (english ? 'Preparing speech' : '语音生成中')
+        ? 'Preparing speech'
         : hasError && state.error.isNotEmpty
         ? state.error
         : hasError
-        ? (english ? 'Playback failed · Retry' : '播放失败 · 点击重试')
+        ? 'Playback failed · Retry'
         : isPlaying
-        ? (english ? 'Pause speech' : '暂停朗读')
+        ? 'Pause speech'
         : isPaused
-        ? (english ? 'Resume speech' : '继续朗读')
-        : (english ? 'Read aloud' : '朗读回复');
+        ? 'Resume speech'
+        : 'Read aloud';
 
     final secondaryText = _resolvedAiSecondaryTextColor(context);
     final useCustomSurface = !_usesThemeDrivenText();
@@ -1306,9 +1298,9 @@ class MessageBubble extends StatelessWidget {
               color: foregroundColor.withValues(alpha: 0.22),
             ),
             Tooltip(
-              message: english ? 'Stop' : '停止朗读',
+              message: 'Stop',
               child: Semantics(
-                label: english ? 'Stop' : '停止朗读',
+                label: 'Stop',
                 button: true,
                 child: Material(
                   color: Colors.transparent,
@@ -1415,7 +1407,7 @@ class MessageBubble extends StatelessWidget {
             child: TextButton.icon(
               onPressed: onRetryAgentMessage,
               icon: const Icon(Icons.refresh_rounded, size: 16),
-              label: Text(LegacyTextLocalizer.isEnglish ? 'Retry' : '重试本轮'),
+              label: Text('Retry'),
               style: TextButton.styleFrom(
                 padding: EdgeInsets.zero,
                 visualDensity: VisualDensity.compact,
@@ -1593,7 +1585,7 @@ class MessageBubble extends StatelessWidget {
     return null;
   }
 
-  /// 构建"总结中"指示器
+  /// Build the "Summary" Indicator
   Widget _buildSummarizingIndicator() {
     return Row(
       mainAxisSize: MainAxisSize.min,
@@ -1626,7 +1618,7 @@ class MessageBubble extends StatelessWidget {
     );
   }
 
-  /// 构建"总结如下"标题
+  /// Build the title "Summary as follows"
   Widget _buildSummaryCompleteHeader() {
     return Row(
       mainAxisSize: MainAxisSize.min,
@@ -1653,12 +1645,12 @@ class MessageBubble extends StatelessWidget {
     );
   }
 
-  /// 构建卡片消息
+  /// Build card messages
   Widget _buildCardMessage(BuildContext context) {
     final cardData = Map<String, dynamic>.from(message.cardData ?? {});
     cardData.putIfAbsent('cardId', () => message.contentId ?? message.id);
 
-    // 卡片消息撑满聊天框宽度，减去头像和间距的宽度
+    // Card messages are full of chat box widths, minus the width of the avatar and spacing
     return SizedBox(
       width: double.infinity,
       child: CardWidgetFactory.createCard(

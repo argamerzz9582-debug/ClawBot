@@ -1,60 +1,59 @@
-import 'package:ui/l10n/legacy_text_localizer.dart';
 
-/// 定时任务类型
+/// Timed task type
 enum ScheduledTaskType {
-  /// 固定时间（如每天8:00）
+  /// Fixed time (e.g. 8:00 per day)
   fixedTime,
 
-  /// 倒计时（如30分钟后）
+  //Countdown (if 30 minutes later)
   countdown,
 }
 
-/// 定时任务模型
+//Timed task model
 class ScheduledTask {
-  /// 唯一标识符
+  //The unique identifier
   final String id;
 
-  /// 任务标题
+  /// The mission title
   final String title;
 
-  /// 目标类型：subagent
+  //Type of target: subagent
   final String targetKind;
 
-  /// 旧版 subagent 固定线程 conversationId，升级后仅作兼容回填
+  /// Old subagent fixed thread conversationId, only compatible backfill after upgrade
   final String? subagentConversationId;
 
-  /// subagent 定时任务产生所在的主会话
+  /// subagent The main session where the timed task is generated
   final String? parentConversationId;
 
-  /// 主会话模式
+  /// Main session mode
   final String? parentConversationMode;
 
-  /// subagent 任务提示词
+  /// subagent task prompt
   final String? subagentPrompt;
 
-  /// 执行完成是否通知
+  /// Notification of completion of execution
   final bool notificationEnabled;
 
-  /// 定时任务类型
+  /// Timed task type
   final ScheduledTaskType type;
 
-  /// 固定时间（仅当type为fixedTime时有效）
-  /// 格式: "HH:mm"
+  /// Fixed time (valid only if the type is fixedTime)
+  //Format: "HH:mm"
   final String? fixedTime;
 
-  /// 倒计时分钟数（仅当type为countdown时有效）
+  //Countdown minutes (only if the type is countdown)
   final int? countdownMinutes;
 
-  /// 是否每日重复执行
+  //Whether it is repeated daily
   final bool repeatDaily;
 
-  /// 是否启用
+  /// Whether to activate
   final bool isEnabled;
 
-  /// 创建时间
+  /// Creation time
   final int createdAt;
 
-  /// 下次执行时间（毫秒时间戳）
+  /// Next execution time (millisecond timestamp)
   final int? nextExecutionTime;
 
   ScheduledTask({
@@ -75,7 +74,7 @@ class ScheduledTask {
     this.nextExecutionTime,
   });
 
-  /// 从JSON创建
+  //Created from JSON
   factory ScheduledTask.fromJson(Map<String, dynamic> json) {
     final targetKindFromJson = json['targetKind'] as String? ?? '';
 
@@ -105,7 +104,7 @@ class ScheduledTask {
     );
   }
 
-  /// 转换为JSON
+  //Convert to JSON
   Map<String, dynamic> toJson() {
     return {
       'id': id,
@@ -126,7 +125,7 @@ class ScheduledTask {
     };
   }
 
-  /// 复制并修改
+  //Copy and modify
   ScheduledTask copyWith({
     String? id,
     String? title,
@@ -165,17 +164,17 @@ class ScheduledTask {
     );
   }
 
-  /// 计算下次执行时间
+  //Calculate the next execution time
   int calculateNextExecutionTime() {
     final now = DateTime.now();
 
     if (type == ScheduledTaskType.countdown) {
-      // 倒计时类型：当前时间 + 倒计时分钟数
+      // Countdown Type: Current Time + Countdown Minutes
       return now
           .add(Duration(minutes: countdownMinutes ?? 0))
           .millisecondsSinceEpoch;
     } else {
-      // 固定时间类型
+      // Fixed time type
       if (fixedTime == null) return now.millisecondsSinceEpoch;
 
       final parts = fixedTime!.split(':');
@@ -192,7 +191,7 @@ class ScheduledTask {
         minute,
       );
 
-      // 如果今天的时间已经过了，则设置为明天
+      // If today's time is over, set it to tomorrow.
       if (scheduledDateTime.isBefore(now)) {
         scheduledDateTime = scheduledDateTime.add(const Duration(days: 1));
       }
@@ -201,7 +200,7 @@ class ScheduledTask {
     }
   }
 
-  /// 获取显示的时间文本
+  /// Get the time text displayed
   String getDisplayTimeText() {
     if (type == ScheduledTaskType.countdown) {
       final minutes = countdownMinutes ?? 0;
@@ -209,36 +208,26 @@ class ScheduledTask {
         final hours = minutes ~/ 60;
         final mins = minutes % 60;
         if (mins > 0) {
-          return '$hours小时$mins分钟后';
+          return 'In ${hours}h ${mins}m';
         }
-        return '$hours小时后';
+        return 'In ${hours}h';
       }
-      return '$minutes分钟后';
+      return 'In ${minutes}m';
     } else {
       return fixedTime ?? '--:--';
     }
   }
 
-  /// 获取下次执行时间的显示文本
+  /// Get the display text for the next execution time
   String getNextExecutionTimeText() {
-    final en = LegacyTextLocalizer.isEnglish;
-    if (nextExecutionTime == null) return en ? 'Not set' : '未设置';
-
+    if (nextExecutionTime == null) return 'Not set';
     final nextTime = DateTime.fromMillisecondsSinceEpoch(nextExecutionTime!);
-    final now = DateTime.now();
-    final diff = nextTime.difference(now);
-
-    if (diff.isNegative) return en ? 'Expired' : '已过期';
-
-    if (diff.inDays > 0) {
-      return en ? '${diff.inDays}d later' : '${diff.inDays}天后';
-    } else if (diff.inHours > 0) {
-      return en ? '${diff.inHours}h later' : '${diff.inHours}小时后';
-    } else if (diff.inMinutes > 0) {
-      return en ? '${diff.inMinutes}m later' : '${diff.inMinutes}分钟后';
-    } else {
-      return en ? 'Starting soon' : '即将执行';
-    }
+    final diff = nextTime.difference(DateTime.now());
+    if (diff.isNegative) return 'Expired';
+    if (diff.inDays > 0) return 'In ${diff.inDays}d';
+    if (diff.inHours > 0) return 'In ${diff.inHours}h';
+    if (diff.inMinutes > 0) return 'In ${diff.inMinutes}m';
+    return 'Starting soon';
   }
 
   @override

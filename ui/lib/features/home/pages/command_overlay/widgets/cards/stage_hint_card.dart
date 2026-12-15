@@ -3,13 +3,13 @@ import 'package:flutter/material.dart';
 import 'package:ui/l10n/legacy_text_localizer.dart';
 import './bot_status.dart';
 
-/// 阶段提示卡片组件
-/// 用于展示多阶段调用时的提示文案（如"正在识别你的需求类型…"、"规划任务中…"）
+/// Stage prompt card components
+/// Prompt copy for displaying multi-stage calls (e.g., "Identifying your type of need...", "In Planning Tasks...")
 class StageHintCard extends StatefulWidget {
-  /// 提示文案
+  /// Prompt copy
   final String hint;
 
-  /// 阶段开始时间（用于计算耗时）
+  /// Stage start time (for calculating time-consuming)
   final DateTime? startTime;
 
   const StageHintCard({
@@ -53,11 +53,11 @@ class _StageHintCardState extends State<StageHintCard> {
 
   String _formatTime(int seconds) {
     if (seconds < 60) {
-      return LegacyTextLocalizer.localize('$seconds 秒');
+      return LegacyTextLocalizer.localize('$seconds seconds');
     } else {
       final minutes = seconds ~/ 60;
       final remainingSeconds = seconds % 60;
-      return LegacyTextLocalizer.localize('$minutes 分 $remainingSeconds 秒');
+      return LegacyTextLocalizer.localize('$minutes in $remainingSeconds seconds');
     }
   }
 

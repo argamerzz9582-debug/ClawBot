@@ -7,7 +7,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-DATABASE = ROOT / "baselib/src/main/java/cn/com/omnimind/baselib/database"
+DATABASE = ROOT / "baselib/src/main/java/com/clawbot/ai/baselib/database"
 DAO = (DATABASE / "AgentConversationEntryDao.kt").read_text()
 QUERY = re.search(
     r'@Query\("""(.*?)"""\)\s*suspend fun getLogicalThreadPageSlices',

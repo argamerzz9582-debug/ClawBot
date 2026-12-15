@@ -1,15 +1,15 @@
 import 'package:flutter/material.dart';
 
-/// 思考中浮动三个点动画组件
-/// 用于替代"小万正在思考..."文字，展示更简洁的加载状态
+/// Floating three-point animation components in thinking
+/// Used to replace "ClawBot is thinking..." text, showing a more concise loading state
 class ThinkingDotsIndicator extends StatefulWidget {
-  /// 点的颜色
+  //The color of the point.
   final Color dotColor;
   
-  /// 点的大小
+  //The size of the point.
   final double dotSize;
   
-  /// 点之间的间距
+  //The distance between the points.
   final double spacing;
 
   const ThinkingDotsIndicator({
@@ -52,7 +52,7 @@ class _ThinkingDotsIndicatorState extends State<ThinkingDotsIndicator>
       );
     }).toList();
 
-    // 依次启动动画，形成波浪效果
+    // Start the animation in turn to form a wave effect
     for (int i = 0; i < _controllers.length; i++) {
       Future.delayed(Duration(milliseconds: i * 150), () {
         if (mounted) {

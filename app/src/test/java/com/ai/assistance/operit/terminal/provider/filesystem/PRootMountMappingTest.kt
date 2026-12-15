@@ -9,10 +9,10 @@ class PRootMountMappingTest {
     @Test
     fun mapLinuxPathToHostPath_mapsRootfsAndWorkspacePaths() {
         val rootfsRoot = File("/tmp/alpine-rootfs")
-        val homeDir = "/data/user/0/cn.com.omnimind.bot/files"
-        val workspaceDir = "/data/user/0/cn.com.omnimind.bot/workspace"
-        val appDataDir = "/data/user/0/cn.com.omnimind.bot"
-        val packageName = "cn.com.omnimind.bot"
+        val homeDir = "/data/user/0/com.clawbot.ai/files"
+        val workspaceDir = "/data/user/0/com.clawbot.ai/workspace"
+        val appDataDir = "/data/user/0/com.clawbot.ai"
+        val packageName = "com.clawbot.ai"
 
         assertEquals(
             rootfsRoot.absolutePath,
@@ -52,8 +52,8 @@ class PRootMountMappingTest {
                 rootfsRoot = rootfsRoot,
                 homeDir = "/home/root",
                 workspaceDir = "/workspace-host",
-                appDataDir = "/data/user/0/cn.com.omnimind.bot",
-                packageName = "cn.com.omnimind.bot",
+                appDataDir = "/data/user/0/com.clawbot.ai",
+                packageName = "com.clawbot.ai",
                 chrootEnabled = false
             )
         )
@@ -70,8 +70,8 @@ class PRootMountMappingTest {
                 rootfsRoot = rootfsRoot,
                 homeDir = "/home/root",
                 workspaceDir = "/workspace-host",
-                appDataDir = "/data/user/0/cn.com.omnimind.bot",
-                packageName = "cn.com.omnimind.bot",
+                appDataDir = "/data/user/0/com.clawbot.ai",
+                packageName = "com.clawbot.ai",
                 chrootEnabled = false
             )
         )

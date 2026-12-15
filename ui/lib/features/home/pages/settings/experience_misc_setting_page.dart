@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
-import 'package:ui/widgets/omni_adaptive_layout.dart';
+import 'package:ui/widgets/clawbot_adaptive_layout.dart';
 import 'package:ui/core/router/go_router_manager.dart';
 import 'package:ui/features/home/state/habitual_hand_controller.dart';
 import 'package:ui/l10n/l10n.dart';
@@ -163,7 +163,7 @@ class _ExperienceMiscSettingPageState
         final granted = await ensureNotificationPermission();
         if (!granted) {
           if (!mounted) return;
-          showToast(context.trLegacy('需要开启通知权限'), type: ToastType.error);
+          showToast(context.trLegacy('Notification permission is required'), type: ToastType.error);
           return;
         }
       }
@@ -242,25 +242,24 @@ class _ExperienceMiscSettingPageState
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     final habitualHand = ref.watch(habitualHandProvider);
-    final isEnglish = Localizations.localeOf(context).languageCode == 'en';
     final sections = [
       _SettingSection(
-        label: isEnglish ? 'Chat & Home' : '对话与首页',
+        label: 'Chat & Home',
         items: [
           _SettingItem(
             icon: LucideIcons.house,
-            title: context.trLegacy('首页设置'),
-            subtitle: context.trLegacy('管理聊天首页问候语和快捷指令'),
+            title: context.trLegacy('Home Settings'),
+            subtitle: context.trLegacy('Manage the chat home greeting and quick prompts'),
             onTap: () {
               GoRouterManager.push('/home/home_setting');
             },
           ),
           _SettingItem(
             icon: LucideIcons.power,
-            title: context.trLegacy('启动时'),
-            subtitle: context.trLegacy('选择应用启动后打开的对话'),
+            title: context.trLegacy('On Startup'),
+            subtitle: context.trLegacy('Choose which chat opens when the app starts'),
             trailing: _buildStartupBehaviorDropdown(_chatStartupBehavior),
           ),
           _SettingItem(
@@ -270,7 +269,7 @@ class _ExperienceMiscSettingPageState
             onTap: () => _onRecentConversationsOnlyChanged(
               !_recentConversationsOnlyEnabled,
             ),
-            trailing: OmniSettingsSwitch(
+            trailing: ClawBotSettingsSwitch(
               value: _recentConversationsOnlyEnabled,
               onToggle: _onRecentConversationsOnlyChanged,
             ),
@@ -282,7 +281,7 @@ class _ExperienceMiscSettingPageState
             onTap: () => _onIndependentChatSendButtonChanged(
               !_useIndependentChatSendButton,
             ),
-            trailing: OmniSettingsSwitch(
+            trailing: ClawBotSettingsSwitch(
               value: _useIndependentChatSendButton,
               onToggle: _onIndependentChatSendButtonChanged,
             ),
@@ -290,7 +289,7 @@ class _ExperienceMiscSettingPageState
         ],
       ),
       _SettingSection(
-        label: isEnglish ? 'Tasks & Alerts' : '任务与提醒',
+        label: 'Tasks & Alerts',
         items: [
           _SettingItem(
             icon: LucideIcons.alarmClock,
@@ -302,24 +301,24 @@ class _ExperienceMiscSettingPageState
           ),
           _SettingItem(
             icon: LucideIcons.smartphone,
-            title: context.trLegacy('防止任务运行时屏幕休眠'),
-            subtitle: context.trLegacy('任务运行期间保持屏幕常亮，适用于小万（OmniAi）、Agent 和纯聊天'),
+            title: context.trLegacy('Prevent Screen Sleep During Tasks'),
+            subtitle: context.trLegacy('Keep the screen always bright during task running for ClawBot (ClawBotAi), Agent, and pure chat'),
             onTap: () => _onPreventScreenSleepDuringTasksChanged(
               !_preventScreenSleepDuringTasksEnabled,
             ),
-            trailing: OmniSettingsSwitch(
+            trailing: ClawBotSettingsSwitch(
               value: _preventScreenSleepDuringTasksEnabled,
               onToggle: _onPreventScreenSleepDuringTasksChanged,
             ),
           ),
           _SettingItem(
             icon: LucideIcons.bellRing,
-            title: context.trLegacy('任务完成通知'),
-            subtitle: context.trLegacy('小万（OmniAi）、Agent 和纯聊天完成后推送提醒'),
+            title: context.trLegacy('Task Completion Notifications'),
+            subtitle: context.trLegacy('ClawBot(ClawBotAi), Agent, and pure chat after completion of push reminders'),
             onTap: () => _onTaskCompletionNotificationChanged(
               !_taskCompletionNotificationEnabled,
             ),
-            trailing: OmniSettingsSwitch(
+            trailing: ClawBotSettingsSwitch(
               value: _taskCompletionNotificationEnabled,
               onToggle: _onTaskCompletionNotificationChanged,
             ),
@@ -327,14 +326,14 @@ class _ExperienceMiscSettingPageState
         ],
       ),
       _SettingSection(
-        label: isEnglish ? 'Interaction & System' : '交互与系统',
+        label: 'Interaction & System',
         items: [
           _SettingItem(
             icon: LucideIcons.vibrate,
             title: context.l10n.settingsVibrationTitle,
             subtitle: context.l10n.settingsVibrationSubtitle,
             onTap: () => _onVibrationChanged(!_vibrationEnabled),
-            trailing: OmniSettingsSwitch(
+            trailing: ClawBotSettingsSwitch(
               value: _vibrationEnabled,
               onToggle: _onVibrationChanged,
             ),
@@ -350,23 +349,23 @@ class _ExperienceMiscSettingPageState
             title: context.l10n.settingsHideRecentsTitle,
             subtitle: context.l10n.settingsHideRecentsSubtitle,
             onTap: () => _onHideFromRecentsChanged(!_hideFromRecentsEnabled),
-            trailing: OmniSettingsSwitch(
+            trailing: ClawBotSettingsSwitch(
               value: _hideFromRecentsEnabled,
               onToggle: _onHideFromRecentsChanged,
             ),
           ),
           _SettingItem(
             icon: LucideIcons.folderUp,
-            title: context.trLegacy('使用小万打开'),
-            subtitle: context.trLegacy('分别设置图片和文件的打开方式'),
+            title: context.trLegacy('Open with ClawBot'),
+            subtitle: context.trLegacy('Configure image and file open behavior separately'),
             onTap: () {
-              GoRouterManager.push('/home/open_with_omnibot_setting');
+              GoRouterManager.push('/home/open_with_clawbot_setting');
             },
           ),
           _SettingItem(
             icon: LucideIcons.graduationCap,
-            title: context.trLegacy('快速开始'),
-            subtitle: context.trLegacy('重新查看基础配置与可选插件说明'),
+            title: context.trLegacy('Quickly start.'),
+            subtitle: context.trLegacy('Review basic configuration and optional plugin instructions'),
             onTap: () {
               GoRouterManager.push('/home/first_use_tutorial/setup');
             },
@@ -377,8 +376,8 @@ class _ExperienceMiscSettingPageState
 
     return Scaffold(
       backgroundColor: palette.pageBackground,
-      appBar: CommonAppBar(title: context.trLegacy('杂项'), primary: true),
-      body: OmniContentWidth(
+      appBar: CommonAppBar(title: context.trLegacy('Misc'), primary: true),
+      body: ClawBotContentWidth(
         child: SafeArea(
           top: false,
           bottom: false,
@@ -399,11 +398,11 @@ class _ExperienceMiscSettingPageState
   }
 
   Widget _buildSettingsSection(_SettingSection section) {
-    return OmniSettingsGroup(
+    return ClawBotSettingsGroup(
       title: section.label,
       children: [
         for (final item in section.items)
-          OmniSettingsTile(
+          ClawBotSettingsTile(
             icon: item.icon,
             title: item.title,
             subtitle: item.subtitle,
@@ -415,16 +414,16 @@ class _ExperienceMiscSettingPageState
   }
 
   Widget _buildHabitualHandDropdown(HabitualHand value) {
-    return OmniSettingsDropdown<HabitualHand>(
+    return ClawBotSettingsDropdown<HabitualHand>(
       value: value,
       maxWidth: 112,
       menuMinWidth: 148,
       options: [
-        OmniSettingsOption(
+        ClawBotSettingsOption(
           value: HabitualHand.left,
           label: context.l10n.settingsHabitualHandLeft,
         ),
-        OmniSettingsOption(
+        ClawBotSettingsOption(
           value: HabitualHand.right,
           label: context.l10n.settingsHabitualHandRight,
         ),
@@ -434,13 +433,13 @@ class _ExperienceMiscSettingPageState
   }
 
   Widget _buildStartupBehaviorDropdown(ChatStartupBehavior value) {
-    return OmniSettingsDropdown<ChatStartupBehavior>(
+    return ClawBotSettingsDropdown<ChatStartupBehavior>(
       value: value,
       maxWidth: 164,
       menuMinWidth: 188,
       options: ChatStartupBehavior.values
           .map(
-            (behavior) => OmniSettingsOption(
+            (behavior) => ClawBotSettingsOption(
               value: behavior,
               label: context.trLegacy(behavior.legacyLabel),
             ),

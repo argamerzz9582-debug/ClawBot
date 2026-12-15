@@ -2,7 +2,7 @@ import 'dart:convert';
 
 import 'package:ui/models/chat_message_model.dart';
 import 'package:ui/services/agent_message_kinds.dart';
-import 'package:ui/features/task/run_log/omniflow_tool_client.dart';
+import 'package:ui/features/task/run_log/clawbot_flow_tool_client.dart';
 
 ChatMessageModel buildManualRecordingResultCard({
   required String messageId,
@@ -12,7 +12,7 @@ ChatMessageModel buildManualRecordingResultCard({
   final succeeded = result['success'] == true;
   final runLog = _map(result['run_log']);
   final runId = (runLog['run_id'] ?? '').toString().trim();
-  final function = omniFlowRegisteredFunction(result);
+  final function = clawbotFlowRegisteredFunction(result);
   final functionId = (function['function_id'] ?? '').toString().trim();
   final payload = <String, dynamic>{
     'context_type': 'manual_recording_result',
@@ -31,8 +31,8 @@ ChatMessageModel buildManualRecordingResultCard({
     'uiStyle': kAgentToolUiStyle,
     'cardId': messageId,
     'toolName': 'vlm_task',
-    'toolTitle': '手动录制',
-    'displayName': '手动录制',
+    'toolTitle': 'Manual recording',
+    'displayName': 'Manual recording',
     'toolType': 'builtin',
     'status': succeeded ? 'success' : 'error',
     'summary': summary,

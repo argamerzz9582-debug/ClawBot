@@ -19,7 +19,7 @@ class AgentAvatarService {
 
   static const String storageKey = 'agentAvatarIndex';
   static const String customImagePathKey = 'agentAvatarCustomImagePath';
-  static const String defaultAvatarAsset = 'assets/common/omnibot_launcher.png';
+  static const String defaultAvatarAsset = 'assets/common/clawbot_launcher.png';
 
   static const List<String> presetAvatars = <String>[
     defaultAvatarAsset,

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ui/widgets/streaming_text.dart';
-import 'package:ui/widgets/omnibot_markdown_body.dart';
+import 'package:ui/widgets/clawbot_markdown_body.dart';
 
 void main() {
   Widget page(String text, {bool finalText = false}) => MaterialApp(
@@ -17,7 +17,7 @@ void main() {
     ),
   );
   String displayed(WidgetTester tester) =>
-      tester.widget<OmnibotMarkdownBody>(find.byType(OmnibotMarkdownBody)).data;
+      tester.widget<ClawBotMarkdownBody>(find.byType(ClawBotMarkdownBody)).data;
 
   testWidgets('large Markdown burst reveals progressively and catches up', (
     tester,
@@ -41,12 +41,12 @@ void main() {
     (tester) async {
       const initial = '## 回答\n\n第一段';
       await tester.pumpWidget(page(initial));
-      final body = tester.widget<OmnibotMarkdownBody>(
-        find.byType(OmnibotMarkdownBody),
+      final body = tester.widget<ClawBotMarkdownBody>(
+        find.byType(ClawBotMarkdownBody),
       );
       await tester.pumpWidget(page('$initial第二段'));
       expect(
-        identical(body, tester.widget(find.byType(OmnibotMarkdownBody))),
+        identical(body, tester.widget(find.byType(ClawBotMarkdownBody))),
         isTrue,
       );
       await tester.pump(const Duration(milliseconds: 80));
@@ -130,7 +130,7 @@ void main() {
       final text = '**未闭合的加粗${'正文' * 400}';
       await tester.pumpWidget(page(text));
       await tester.pump(const Duration(milliseconds: 80));
-      expect(find.byType(OmnibotPacedRevealText), findsOneWidget);
+      expect(find.byType(ClawBotPacedRevealText), findsOneWidget);
       await tester.pumpWidget(page(text, finalText: true));
       expect(displayed(tester).length, lessThan(text.length));
       for (var i = 0; i < 20; i++) {
@@ -160,9 +160,9 @@ void main() {
         final text =
             '$header$row$newline$newline'
             '后续正文';
-        expect(omnibotMarkdownRevealBoundary(text, 3), header.length);
+        expect(clawbotMarkdownRevealBoundary(text, 3), header.length);
         expect(
-          omnibotMarkdownRevealBoundary(
+          clawbotMarkdownRevealBoundary(
             text,
             header.length + newline.length + 3,
           ),
@@ -170,7 +170,7 @@ void main() {
         );
         final proseStart = text.indexOf('后续正文');
         expect(
-          omnibotMarkdownRevealBoundary(text, proseStart + 2),
+          clawbotMarkdownRevealBoundary(text, proseStart + 2),
           proseStart + 2,
         );
       }
@@ -180,9 +180,9 @@ void main() {
   test('table-like code and ordinary pipes keep their reveal offset', () {
     const code = '```text\n| A | B |\n| --- | --- |\n| 1 | 2 |\n```';
     final offset = code.indexOf('A') + 1;
-    expect(omnibotMarkdownRevealBoundary(code, offset), offset);
-    expect(omnibotMarkdownRevealBoundary('正文 a | b 后续文字', 8), 8);
-    expect(omnibotMarkdownRevealBoundary('| A | B |', 3), 3);
+    expect(clawbotMarkdownRevealBoundary(code, offset), offset);
+    expect(clawbotMarkdownRevealBoundary('正文 a | b 后续文字', 8), 8);
+    expect(clawbotMarkdownRevealBoundary('| A | B |', 3), 3);
   });
 
   test(
@@ -190,20 +190,20 @@ void main() {
     () {
       for (final fence in ['```', '~~~~']) {
         final code = '$fence text\n| A | B |\n| --- | --- |\n| 1 | 2 |\n$fence';
-        expect(omnibotMarkdownContainsTableCandidate(code), isFalse);
-        expect(omnibotMarkdownTrailingTableBlock(code), isNull);
-        expect(omnibotMarkdownWithoutTrailingTableCandidate(code), code);
+        expect(clawbotMarkdownContainsTableCandidate(code), isFalse);
+        expect(clawbotMarkdownTrailingTableBlock(code), isNull);
+        expect(clawbotMarkdownWithoutTrailingTableCandidate(code), code);
         expect(
-          omnibotMarkdownContainsTableCandidate('$code\n\n| A | B |'),
+          clawbotMarkdownContainsTableCandidate('$code\n\n| A | B |'),
           isTrue,
         );
       }
       expect(
-        omnibotMarkdownContainsTableCandidate('````\n```\n| A | B |\n````'),
+        clawbotMarkdownContainsTableCandidate('````\n```\n| A | B |\n````'),
         isFalse,
       );
       expect(
-        omnibotMarkdownContainsTableCandidate('```\n~~~\n| A | B |'),
+        clawbotMarkdownContainsTableCandidate('```\n~~~\n| A | B |'),
         isFalse,
       );
     },

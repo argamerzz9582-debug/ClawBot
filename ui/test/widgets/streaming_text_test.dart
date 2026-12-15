@@ -2,12 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ui/l10n/legacy_text_localizer.dart';
-import 'package:ui/widgets/omnibot_markdown_body.dart';
+import 'package:ui/widgets/clawbot_markdown_body.dart';
 import 'package:ui/widgets/streaming_text.dart';
 
 void main() {
   setUp(() {
-    LegacyTextLocalizer.setResolvedLocale(const Locale('zh'));
+    LegacyTextLocalizer.setResolvedLocale(const Locale('en'));
   });
 
   tearDown(() {
@@ -16,23 +16,23 @@ void main() {
 
   test('detects prose versus structured Markdown', () {
     expect(
-      omnibotTextRequiresStructuredMarkdown('在呢~ 😊 小万随时待命。\n今天有什么想让我帮忙的吗？'),
+      clawbotTextRequiresStructuredMarkdown('在呢~ 😊 ClawBot随时待命。\n今天有什么想让我帮忙的吗？'),
       isFalse,
     );
-    expect(omnibotTextRequiresStructuredMarkdown('## 标题'), isTrue);
-    expect(omnibotTextRequiresStructuredMarkdown('- 第一项'), isTrue);
-    expect(omnibotTextRequiresStructuredMarkdown('使用 `code`'), isTrue);
-    expect(omnibotTextRequiresStructuredMarkdown('这是 *强调* 内容'), isTrue);
-    expect(omnibotTextRequiresStructuredMarkdown('| 名称 | 状态 |'), isTrue);
+    expect(clawbotTextRequiresStructuredMarkdown('## 标题'), isTrue);
+    expect(clawbotTextRequiresStructuredMarkdown('- 第一项'), isTrue);
+    expect(clawbotTextRequiresStructuredMarkdown('使用 `code`'), isTrue);
+    expect(clawbotTextRequiresStructuredMarkdown('这是 *强调* 内容'), isTrue);
+    expect(clawbotTextRequiresStructuredMarkdown('| 名称 | 状态 |'), isTrue);
   });
 
   test('limits stable bold streaming to real strong-emphasis prose', () {
-    expect(omnibotTextCanUseStableBoldStreaming('这是 **加粗** 内容'), isTrue);
-    expect(omnibotTextCanUseStableBoldStreaming('foo__bar'), isFalse);
-    expect(omnibotTextCanUseStableBoldStreaming(r'\**literal**'), isFalse);
-    expect(omnibotTextCanUseStableBoldStreaming('流式 **加粗'), isTrue);
+    expect(clawbotTextCanUseStableBoldStreaming('这是 **加粗** 内容'), isTrue);
+    expect(clawbotTextCanUseStableBoldStreaming('foo__bar'), isFalse);
+    expect(clawbotTextCanUseStableBoldStreaming(r'\**literal**'), isFalse);
+    expect(clawbotTextCanUseStableBoldStreaming('流式 **加粗'), isTrue);
     expect(
-      omnibotTextCanUseStableBoldStreaming('最终 **未闭合', allowUnclosed: false),
+      clawbotTextCanUseStableBoldStreaming('最终 **未闭合', allowUnclosed: false),
       isFalse,
     );
   });
@@ -71,13 +71,13 @@ void main() {
             prefix.length + 2,
           ]) {
             expect(
-              _boldRuns(omnibotBuildStreamingBoldSpan(prefix, visible, style)),
+              _boldRuns(clawbotBuildStreamingBoldSpan(prefix, visible, style)),
               _referenceBoldRuns(prefix, visible),
               reason: 'source=$source, prefix=$end, visible=$visible',
             );
           }
           expect(
-            _boldRuns(omnibotBuildStreamingBoldSpan(source, end, style)),
+            _boldRuns(clawbotBuildStreamingBoldSpan(source, end, style)),
             _referenceBoldRuns(source, end),
             reason: 'source=$source, visible=$end',
           );
@@ -92,22 +92,22 @@ void main() {
       r'\\**bold**',
       '中文__粗体😀__后缀',
     ]) {
-      expect(omnibotTextCanUseStableBoldStreaming(source), isTrue);
+      expect(clawbotTextCanUseStableBoldStreaming(source), isTrue);
       expect(
-        omnibotTextCanUseStableBoldStreaming(source, allowUnclosed: false),
+        clawbotTextCanUseStableBoldStreaming(source, allowUnclosed: false),
         isTrue,
       );
     }
     for (final source in ['before **未闭合😀', 'before __未闭合𠮷']) {
-      expect(omnibotTextCanUseStableBoldStreaming(source), isTrue);
+      expect(clawbotTextCanUseStableBoldStreaming(source), isTrue);
       expect(
-        omnibotTextCanUseStableBoldStreaming(source, allowUnclosed: false),
+        clawbotTextCanUseStableBoldStreaming(source, allowUnclosed: false),
         isFalse,
       );
     }
-    expect(omnibotTextCanUseStableBoldStreaming('foo__bar__baz'), isFalse);
-    expect(omnibotTextCanUseStableBoldStreaming(r'\**literal**'), isFalse);
-    expect(omnibotTextCanUseStableBoldStreaming('before **'), isFalse);
+    expect(clawbotTextCanUseStableBoldStreaming('foo__bar__baz'), isFalse);
+    expect(clawbotTextCanUseStableBoldStreaming(r'\**literal**'), isFalse);
+    expect(clawbotTextCanUseStableBoldStreaming('before **'), isFalse);
   });
 
   for (final marker in ['**', '__']) {
@@ -116,12 +116,12 @@ void main() {
       final source = List.filled(count, '正文$marker粗体内容$marker继续正文。').join();
       final expected = List.filled(count, '正文粗体内容继续正文。').join();
       expect(expected.length, greaterThan(100000));
-      expect(omnibotTextCanUseStableBoldStreaming(source), isTrue);
+      expect(clawbotTextCanUseStableBoldStreaming(source), isTrue);
       expect(
-        omnibotTextCanUseStableBoldStreaming(source, allowUnclosed: false),
+        clawbotTextCanUseStableBoldStreaming(source, allowUnclosed: false),
         isTrue,
       );
-      final span = omnibotBuildStreamingBoldSpan(
+      final span = clawbotBuildStreamingBoldSpan(
         source,
         source.length,
         const TextStyle(fontSize: 16),
@@ -257,7 +257,7 @@ void main() {
   testWidgets(
     'plain streamed prose keeps one layout across Markdown flush markers',
     (tester) async {
-      const text = '在呢~ 😊 小万随时待命。今天有什么想让我帮忙的吗？比如查点什么、整理文件、设个提醒。';
+      const text = '在呢~ 😊 ClawBot随时待命。今天有什么想让我帮忙的吗？比如查点什么、整理文件、设个提醒。';
 
       Widget build({
         required int? markdownRenderedLength,
@@ -282,28 +282,28 @@ void main() {
       await tester.pumpWidget(build(markdownRenderedLength: 0));
       await tester.pump(const Duration(seconds: 5));
       final initialSize = tester.getSize(find.byType(StreamingText));
-      expect(find.byType(OmnibotMarkdownBody), findsNothing);
+      expect(find.byType(ClawBotMarkdownBody), findsNothing);
       expect(
-        find.byKey(const ValueKey('omnibot-plain-reveal')),
+        find.byKey(const ValueKey('clawbot-plain-reveal')),
         findsOneWidget,
       );
 
       await tester.pumpWidget(build(markdownRenderedLength: null));
       await tester.pump();
       expect(tester.getSize(find.byType(StreamingText)), initialSize);
-      expect(find.byType(OmnibotMarkdownBody), findsNothing);
+      expect(find.byType(ClawBotMarkdownBody), findsNothing);
 
       await tester.pumpWidget(build(markdownRenderedLength: text.length ~/ 2));
       await tester.pump();
       expect(tester.getSize(find.byType(StreamingText)), initialSize);
-      expect(find.byType(OmnibotMarkdownBody), findsNothing);
+      expect(find.byType(ClawBotMarkdownBody), findsNothing);
 
       await tester.pumpWidget(
         build(markdownRenderedLength: null, isFinal: true),
       );
       await tester.pump();
       expect(tester.getSize(find.byType(StreamingText)), initialSize);
-      expect(find.byType(OmnibotMarkdownBody), findsNothing);
+      expect(find.byType(ClawBotMarkdownBody), findsNothing);
     },
   );
 
@@ -386,9 +386,9 @@ void main() {
         await tester.pumpWidget(build(marker));
         await tester.pump();
         heights.add(tester.getSize(find.byType(StreamingText)).height);
-        expect(find.byType(OmnibotMarkdownBody), findsOneWidget);
+        expect(find.byType(ClawBotMarkdownBody), findsOneWidget);
         expect(
-          find.byKey(const ValueKey('omnibot-streaming-tail')),
+          find.byKey(const ValueKey('clawbot-streaming-tail')),
           findsNothing,
         );
       }
@@ -398,11 +398,11 @@ void main() {
   );
 
   test('detects partial markdown table candidates', () {
-    expect(omnibotMarkdownContainsTableCandidate('名称 | 状态'), isTrue);
-    expect(omnibotMarkdownContainsTableCandidate('|:---'), isTrue);
-    expect(omnibotMarkdownContainsTableCandidate('只是普通段落'), isFalse);
+    expect(clawbotMarkdownContainsTableCandidate('名称 | 状态'), isTrue);
+    expect(clawbotMarkdownContainsTableCandidate('|:---'), isTrue);
+    expect(clawbotMarkdownContainsTableCandidate('只是普通段落'), isFalse);
     expect(
-      omnibotMarkdownWithoutTrailingTableCandidate('表格如下：\n\n| 序号 | 姓名 |'),
+      clawbotMarkdownWithoutTrailingTableCandidate('表格如下：\n\n| 序号 | 姓名 |'),
       '表格如下：',
     );
     const renderedTable =
@@ -411,7 +411,7 @@ void main() {
         '| --- | --- |\n'
         '| 1 | 张三 |';
     expect(
-      omnibotMarkdownWithoutTrailingTableCandidate(
+      clawbotMarkdownWithoutTrailingTableCandidate(
         '$renderedTable\n\n'
         '好的，以下是一个示例表格：\n'
         '| 序号 | 姓名 |\n'
@@ -650,12 +650,12 @@ void main() {
     expect(find.byType(Table), findsOneWidget);
     expect(find.text('行-199'), findsNothing);
     final first = tester
-        .widget<OmnibotMarkdownBody>(find.byType(OmnibotMarkdownBody))
+        .widget<ClawBotMarkdownBody>(find.byType(ClawBotMarkdownBody))
         .data;
     expect(first, endsWith('|'));
     await tester.pump(const Duration(milliseconds: 80));
     final next = tester
-        .widget<OmnibotMarkdownBody>(find.byType(OmnibotMarkdownBody))
+        .widget<ClawBotMarkdownBody>(find.byType(ClawBotMarkdownBody))
         .data;
     expect(next.length, greaterThan(first.length));
     expect(next, endsWith('|'));
@@ -828,7 +828,7 @@ void main() {
       expect(tester.takeException(), isNull);
       expect(find.byType(SelectionArea), findsOneWidget);
       expect(
-        find.byKey(const ValueKey('omnibot-streaming-table-tail')),
+        find.byKey(const ValueKey('clawbot-streaming-table-tail')),
         findsNothing,
       );
       expect(find.textContaining('| A |'), findsNothing);
@@ -925,9 +925,9 @@ void main() {
       expect(tester.takeException(), isNull);
       expect(find.byType(Table), findsOneWidget);
       expect(find.text('A'), findsOneWidget);
-      expect(find.text('通过'), findsOneWidget);
+      expect(find.text('Adopted'), findsOneWidget);
       expect(
-        find.byKey(const ValueKey('omnibot-streaming-table-tail')),
+        find.byKey(const ValueKey('clawbot-streaming-table-tail')),
         findsNothing,
       );
     },
@@ -937,7 +937,7 @@ void main() {
     tester,
   ) async {
     const assistCoreChannel = MethodChannel(
-      'cn.com.omnimind.bot/AssistCoreEvent',
+      'com.clawbot.ai/AssistCoreEvent',
     );
     MethodCall? clipboardCall;
     final messenger =
@@ -980,12 +980,12 @@ void main() {
 
     await tester.longPress(find.text('A'));
     await tester.pump();
-    expect(find.text('全选'), findsOneWidget);
-    expect(find.text('复制'), findsOneWidget);
+    expect(find.text('Select all'), findsOneWidget);
+    expect(find.text('Copy'), findsOneWidget);
 
-    await tester.tap(find.text('全选'));
+    await tester.tap(find.text('Select all'));
     await tester.pump();
-    await tester.tap(find.text('复制'));
+    await tester.tap(find.text('Copy'));
     await tester.pump();
 
     expect(clipboardCall?.method, 'copyToClipboard');
@@ -1035,7 +1035,7 @@ void main() {
 Widget _revealTestApp(String text, {int? initialVisibleLength}) => MaterialApp(
   home: Scaffold(
     body: SingleChildScrollView(
-      child: OmnibotPacedRevealText(
+      child: ClawBotPacedRevealText(
         text: text,
         initialVisibleLength: initialVisibleLength,
         style: const TextStyle(fontSize: 14),
@@ -1046,7 +1046,7 @@ Widget _revealTestApp(String text, {int? initialVisibleLength}) => MaterialApp(
 
 String _revealedPlainText(WidgetTester tester) {
   final richText = find.descendant(
-    of: find.byType(OmnibotPacedRevealText),
+    of: find.byType(ClawBotPacedRevealText),
     matching: find.byType(RichText),
   );
   if (richText.evaluate().isEmpty) return '';

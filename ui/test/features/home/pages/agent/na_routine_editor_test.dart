@@ -174,18 +174,18 @@ void main() {
         ...routine(),
         'waitingReview': {'runId': 'run'},
       }),
-      '等待你审核应用操作',
+      'Waiting for you to review app actions',
     );
     expect(
       naRoutineStatus({...routine(), 'heldReason': 'daily_cap'}),
-      '已达每日运行上限',
+      'Daily run limit reached',
     );
     expect(
       naRoutineStatus({...routine(), 'lastCheckFailureCause': 'grant_missing'}),
-      contains('不代表没有新内容'),
+      contains('does not mean there is no new content'),
     );
-    expect(naRoutineStatus({...routine(), 'trigger': 'event'}), '等待应用事件');
-    expect(naRoutineStatus(routine()), '计划已启用');
+    expect(naRoutineStatus({...routine(), 'trigger': 'event'}), 'Waiting for an app event');
+    expect(naRoutineStatus(routine()), 'Schedule enabled');
   });
 
   Future<void> mount(
@@ -229,7 +229,7 @@ void main() {
         result = value;
         closed = true;
       });
-      await tester.tap(find.text('取消'));
+      await tester.tap(find.text('Cancel'));
       await tester.pumpAndSettle();
       expect(closed, true);
       expect(result, null);
@@ -241,12 +241,12 @@ void main() {
     (tester) async {
       Map<String, dynamic>? result;
       await mount(tester, fresh(), forbidden, (value) => result = value);
-      await tester.tap(find.text('只运行一次'));
+      await tester.tap(find.text('Run once'));
       await tester.pumpAndSettle();
-      await tester.tap(find.text('应用事件').last);
+      await tester.tap(find.text('App event').last);
       await tester.pumpAndSettle();
-      expect(find.textContaining('应用事件中绑定此职责'), findsOneWidget);
-      await tester.tap(find.text('保存职责'));
+      expect(find.textContaining('bind this routine under App connections'), findsOneWidget);
+      await tester.tap(find.text('Save routine'));
       await tester.pumpAndSettle();
       expect(result?['trigger'], 'event');
       expect(result?.containsKey('schedule'), false);
@@ -314,8 +314,8 @@ void main() {
       resolve,
       (_) => fail('Invalid wall time must stay editable'),
     );
-    await tester.tap(find.text('保存职责'));
-    await tester.tap(find.text('保存职责'));
+    await tester.tap(find.text('Save routine'));
+    await tester.tap(find.text('Save routine'));
     await tester.pump();
     expect(calls, 1);
     gate.completeError(
@@ -323,6 +323,6 @@ void main() {
     );
     await tester.pumpAndSettle();
     expect(find.text('该时间因夏令时出现两次'), findsOneWidget);
-    expect(find.text('保存职责'), findsOneWidget);
+    expect(find.text('Save routine'), findsOneWidget);
   });
 }

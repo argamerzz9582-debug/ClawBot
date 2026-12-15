@@ -10,15 +10,15 @@ typedef NaLocalTimeResolver = Future<Map<String, dynamic>> Function({
   required String timezone,
 });
 
-const _weekdays = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
+const _weekdays = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 const _modes = {
-  'once': '只运行一次',
-  'interval': '按间隔',
-  'daily': '每天',
-  'weekly': '每周',
-  'monthly': '每月',
-  'event': '应用事件',
-  'cron': 'Cron（高级）',
+  'once': 'Run once',
+  'interval': 'At intervals',
+  'daily': 'Daily',
+  'weekly': 'Weekly',
+  'monthly': 'Monthly',
+  'event': 'App event',
+  'cron': 'Cron (advanced)',
 };
 Map<String, dynamic> _map(dynamic value) =>
     value is Map ? Map<String, dynamic>.from(value) : <String, dynamic>{};
@@ -135,11 +135,11 @@ class NaRoutineDraft {
 
   Future<Map<String, dynamic>> payload(NaLocalTimeResolver resolve) async {
     if (title.trim().isEmpty || prompt.trim().isEmpty) {
-      throw const FormatException('请填写职责名称和检查内容。');
+      throw const FormatException('Enter a routine name and check instructions.');
     }
     final max = int.tryParse(maxRunsPerDay);
     if (max == null || max < 1 || max > 1440) {
-      throw const FormatException('每日上限需为 1 至 1440 次。');
+      throw const FormatException('The daily limit must be between 1 and 1,440 runs.');
     }
     final body = <String, dynamic>{
       'title': title.trim(),
@@ -159,13 +159,13 @@ class NaRoutineDraft {
             ).firstMatch(explicit);
             final parsed = DateTime.tryParse(explicit);
             if (match == null || parsed == null) {
-              throw const FormatException('高级时间需带 Z 或明确时区偏移。');
+              throw const FormatException('Advanced execution time must include Z or an explicit UTC offset.');
             }
             final offset = match.group(7)!;
             if (offset != 'Z' &&
                 (int.parse(offset.substring(1, 3)) > 23 ||
                     int.parse(offset.substring(4)) > 59)) {
-              throw const FormatException('时区偏移无效。');
+              throw const FormatException('Invalid UTC offset.');
             }
             final parts = [
               for (var i = 1; i <= 6; i++) int.parse(match.group(i) ?? '0'),
@@ -184,7 +184,7 @@ class NaRoutineDraft {
                 calendar.hour != parts[3] ||
                 calendar.minute != parts[4] ||
                 calendar.second != parts[5]) {
-              throw const FormatException('日期或时间无效。');
+              throw const FormatException('Invalid date or time.');
             }
             at = parsed.toUtc().toIso8601String();
           } else {
@@ -196,14 +196,14 @@ class NaRoutineDraft {
         } else if (mode == 'interval') {
           final every = num.tryParse(interval);
           if (every == null || !every.isFinite || every < 1 || every > 525600) {
-            throw const FormatException('间隔需为 1 至 525600 分钟。');
+            throw const FormatException('The interval must be between 1 and 525,600 minutes.');
           }
           Map<String, String>? window;
           if (windowStart.isNotEmpty || windowEnd.isNotEmpty) {
             if (!_validTime(windowStart) ||
                 !_validTime(windowEnd) ||
                 windowStart.compareTo(windowEnd) >= 0) {
-              throw const FormatException('执行时段需完整填写，结束时间须晚于开始时间。');
+              throw const FormatException('Enter both start and end times; the end time must be later than the start time.');
             }
             window = {'start': windowStart, 'end': windowEnd};
           }
@@ -216,12 +216,12 @@ class NaRoutineDraft {
           };
         } else {
           if (mode != 'cron' && !_validTime(time)) {
-            throw const FormatException('请选择有效的执行时间。');
+            throw const FormatException('Select a valid execution time.');
           }
           final parts = time.split(':');
           final day = int.tryParse(monthDay);
           if (mode == 'monthly' && (day == null || day < 1 || day > 31)) {
-            throw const FormatException('每月日期需为 1 至 31。');
+            throw const FormatException('Day of month must be between 1 and 31.');
           }
           final expression = mode == 'cron'
               ? cron.trim()
@@ -229,7 +229,7 @@ class NaRoutineDraft {
           if (expression.split(RegExp(r'\s+')).length != 5 ||
               RegExp(r'[@?]').hasMatch(expression) ||
               expression.length > 200) {
-            throw const FormatException('Cron 需为五个字段：分、时、日、月、星期。');
+            throw const FormatException('Cron must have five fields: minute, hour, day, month, and weekday.');
           }
           body['schedule'] = {
             'type': 'cron',
@@ -266,21 +266,21 @@ bool _validTime(String value) =>
     RegExp(r'^([01]\d|2[0-3]):[0-5]\d$').hasMatch(value);
 
 String naRoutineStatus(Map<String, dynamic> routine) {
-  if (routine['enabled'] != true) return '已暂停';
+  if (routine['enabled'] != true) return 'Paused';
   if (routine['waitingReview'] != null || routine['heldReason'] == 'review') {
-    return '等待你审核应用操作';
+    return 'Waiting for you to review app actions';
   }
-  if (routine['heldReason'] == 'daily_cap') return '已达每日运行上限';
-  if (routine['lastCheckFailureCause'] != null) return '应用读取未完成，不代表没有新内容';
-  if (routine['heldReason'] == 'check_unavailable') return '等待可用的检查结果或读取授权';
-  if (routine['heldReason'] == 'boot_hold') return '启动后等待首次检查';
-  if (routine['heldReason'] != null) return '暂缓执行：${routine['heldReason']}';
+  if (routine['heldReason'] == 'daily_cap') return 'Daily run limit reached';
+  if (routine['lastCheckFailureCause'] != null) return 'App read incomplete; this does not mean there is no new content';
+  if (routine['heldReason'] == 'check_unavailable') return 'Waiting for check results or read authorization';
+  if (routine['heldReason'] == 'boot_hold') return 'Waiting for the first check after starting';
+  if (routine['heldReason'] != null) return 'Paused: ${routine['heldReason']}';
   if (routine['nextAllowedAt'] != null ||
       routine['nextCheckAllowedAt'] != null) {
-    return '暂缓，等待下次重试';
+    return 'Paused until the next retry';
   }
-  if (routine['scheduleDone'] == true) return '本次计划已完成';
-  return routine['trigger'] == 'event' ? '等待应用事件' : '计划已启用';
+  if (routine['scheduleDone'] == true) return 'Schedule completed';
+  return routine['trigger'] == 'event' ? 'Waiting for an app event' : 'Schedule enabled';
 }
 
 Future<Map<String, dynamic>?> showNaRoutineEditor(
@@ -349,8 +349,8 @@ class _NaRoutineEditorState extends State<NaRoutineEditor> {
           _error = error is FormatException
               ? error.message
               : error is PlatformException
-              ? (error.message ?? '日期或时区无效。')
-              : '日期或时区无效，请检查后重试。';
+              ? (error.message ?? 'Invalid date or time zone.')
+              : 'Invalid date or time zone. Check them and try again.';
         });
       }
     } finally {
@@ -382,7 +382,7 @@ class _NaRoutineEditorState extends State<NaRoutineEditor> {
       onSaved: (value) => change(value ?? ''),
       validator: required
           ? (value) =>
-                value == null || value.trim().isEmpty ? '请填写$label' : null
+                value == null || value.trim().isEmpty ? 'Enter $label' : null
           : null,
     ),
   );
@@ -431,7 +431,7 @@ class _NaRoutineEditorState extends State<NaRoutineEditor> {
     title: Text(label),
     trailing: TextButton(
       onPressed: _saving ? null : () => _pickTime(current, change),
-      child: Text(current.isEmpty ? '选择时间' : current),
+      child: Text(current.isEmpty ? 'Select time' : current),
     ),
   );
 
@@ -439,7 +439,7 @@ class _NaRoutineEditorState extends State<NaRoutineEditor> {
   Widget build(BuildContext context) {
     final local = DateTime.tryParse(draft.localTime);
     return AlertDialog(
-      title: Text(draft.original == null ? '新增职责' : '编辑职责'),
+      title: Text(draft.original == null ? 'Add routine' : 'Edit routine'),
       content: SizedBox(
         width: 520,
         child: SingleChildScrollView(
@@ -450,20 +450,20 @@ class _NaRoutineEditorState extends State<NaRoutineEditor> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 _text(
-                  '职责名称',
+                  'Routine name',
                   draft.title,
                   (v) => draft.title = v,
                   required: true,
                 ),
                 _text(
-                  '检查内容与提醒条件',
+                  'Check instructions and reminder criteria',
                   draft.prompt,
                   (v) => draft.prompt = v,
                   lines: 3,
                   required: true,
                 ),
                 _select(
-                  '执行方式',
+                  'Run mode',
                   draft.mode,
                   _modes.entries
                       .map(
@@ -478,12 +478,12 @@ class _NaRoutineEditorState extends State<NaRoutineEditor> {
                 if (draft.mode != 'event')
                   Padding(
                     padding: const EdgeInsets.only(bottom: 10),
-                    child: Text('计划时区：${draft.timezone}'),
+                    child: Text('Schedule time zone: ${draft.timezone}'),
                   ),
                 if (draft.mode == 'once') ...[
                   ListTile(
                     contentPadding: EdgeInsets.zero,
-                    title: const Text('执行日期'),
+                    title: const Text('Run date'),
                     trailing: TextButton(
                       onPressed: _saving
                           ? null
@@ -505,7 +505,7 @@ class _NaRoutineEditorState extends State<NaRoutineEditor> {
                     ),
                   ),
                   _timeButton(
-                    '执行时间',
+                    'Run time',
                     draft.localTime.split('T').last,
                     (v) => draft.localTime =
                         '${draft.localTime.split('T').first}T$v',
@@ -513,16 +513,16 @@ class _NaRoutineEditorState extends State<NaRoutineEditor> {
                 ],
                 if (draft.mode == 'interval')
                   _text(
-                    '重复间隔（分钟）',
+                    'Repeat interval (minutes)',
                     draft.interval,
                     (v) => draft.interval = v,
                     keyboard: TextInputType.number,
                   ),
                 if (['daily', 'weekly', 'monthly'].contains(draft.mode))
-                  _timeButton('执行时间', draft.time, (v) => draft.time = v),
+                  _timeButton('Run time', draft.time, (v) => draft.time = v),
                 if (draft.mode == 'weekly')
                   _select(
-                    '星期',
+                    'Weekday',
                     draft.weekday,
                     List.generate(
                       7,
@@ -533,59 +533,59 @@ class _NaRoutineEditorState extends State<NaRoutineEditor> {
                   ),
                 if (draft.mode == 'monthly')
                   _text(
-                    '每月几号',
+                    'Day of month',
                     draft.monthDay,
                     (v) => draft.monthDay = v,
                     keyboard: TextInputType.number,
-                    hint: '所选日期在当月不存在时跳过该月。',
+                    hint: 'Skip months that do not have the selected day.',
                   ),
                 if (draft.mode == 'cron')
                   _text(
-                    'Cron 表达式',
+                    'Cron expression',
                     draft.cron,
                     (v) => draft.cron = v,
-                    hint: '五个字段：分 时 日 月 星期，例如 0 9 * * 1-5。',
+                    hint: 'Five fields: minute hour day month weekday (for example, 0 9 * * 1-5).',
                   ),
                 if (draft.mode == 'event')
-                  const Text('保存后，在“连接应用”的应用事件中绑定此职责；仅收到匹配事件时触发。'),
+                  const Text('After saving, bind this routine under App connections → App events. It runs only when a matching event arrives.'),
                 SwitchListTile(
                   contentPadding: EdgeInsets.zero,
-                  title: const Text('持续跟进'),
-                  subtitle: const Text('检查有新变化时继续处理，没有变化时保持安静。'),
+                  title: const Text('Ongoing follow-up'),
+                  subtitle: const Text('Continue only when checks find changes; stay quiet when nothing changes.'),
                   value: draft.continuity,
                   onChanged: _saving
                       ? null
                       : (v) => setState(() => draft.continuity = v),
                 ),
-                _select('结果送达', draft.deliver, const [
-                  DropdownMenuItem(value: 'chat', child: Text('原会话')),
-                  DropdownMenuItem(value: 'brief', child: Text('每日简报')),
+                _select('Deliver results to', draft.deliver, const [
+                  DropdownMenuItem(value: 'chat', child: Text('Original chat')),
+                  DropdownMenuItem(value: 'brief', child: Text('Daily briefing')),
                 ], (v) => draft.deliver = v),
                 ExpansionTile(
                   tilePadding: EdgeInsets.zero,
-                  title: const Text('高级设置'),
+                  title: const Text('Advanced settings'),
                   children: [
                     _text(
-                      '计划时区',
+                      'Schedule time zone',
                       draft.timezone,
                       (v) => draft.timezone = v,
-                      hint: '默认使用 Na 服务资料中的 IANA 时区。',
+                      hint: 'Defaults to the IANA time zone in your Na profile.',
                     ),
                     _text(
-                      '每日最多运行次数',
+                      'Maximum runs per day',
                       draft.maxRunsPerDay,
                       (v) => draft.maxRunsPerDay = v,
                       keyboard: TextInputType.number,
                     ),
                     if (draft.mode == 'once')
                       _text(
-                        '明确偏移的执行时间（可选）',
+                        'Execution time with explicit UTC offset (optional)',
                         draft.explicitAt,
                         (v) => draft.explicitAt = v,
-                        hint: '夏令时重叠时可填 2026-11-01T01:30:00-05:00；填写后优先使用。',
+                        hint: 'For overlapping daylight-saving times, enter a value such as 2026-11-01T01:30:00-05:00. This value takes precedence when provided.',
                       ),
                     if (draft.mode == 'interval') ...[
-                      const Text('仅在这些星期执行（不选则每天）'),
+                      const Text('Run only on these weekdays (every day if none are selected)'),
                       Wrap(
                         spacing: 6,
                         children: List.generate(
@@ -602,12 +602,12 @@ class _NaRoutineEditorState extends State<NaRoutineEditor> {
                         ),
                       ),
                       _timeButton(
-                        '每日开始时间（可选）',
+                        'Start time (optional)',
                         draft.windowStart,
                         (v) => draft.windowStart = v,
                       ),
                       _timeButton(
-                        '每日结束时间（可选）',
+                        'Daily end time (optional)',
                         draft.windowEnd,
                         (v) => draft.windowEnd = v,
                       ),
@@ -618,17 +618,17 @@ class _NaRoutineEditorState extends State<NaRoutineEditor> {
                             draft.windowStart = '';
                             draft.windowEnd = '';
                           }),
-                          child: const Text('清除执行时段'),
+                          child: const Text('Clear time window'),
                         ),
                     ],
                     const Align(
                       alignment: Alignment.centerLeft,
-                      child: Text('先检查变化，再决定是否需要 AI 跟进'),
+                      child: Text('Check for changes first, then decide whether AI follow-up is needed'),
                     ),
                     for (final check in {
-                      'mail': '邮件',
-                      'calendar': '日历',
-                      'runs': '任务进展',
+                      'mail': 'Mail',
+                      'calendar': 'Calendar',
+                      'runs': 'Task progress',
                     }.entries)
                       CheckboxListTile(
                         contentPadding: EdgeInsets.zero,
@@ -641,14 +641,14 @@ class _NaRoutineEditorState extends State<NaRoutineEditor> {
                         }),
                       ),
                     const Text(
-                      '邮件和日历需先手动运行一次，再为对应读取操作保存重复授权。未获得授权或读取失败会显示等待或失败，不会当作“没有新内容”。',
+                      'Run mail and calendar routines manually once before saving a repeat grant for the corresponding read operation. Missing authorization or a failed read is shown as waiting or failed, never as "no new content".',
                     ),
                   ],
                 ),
                 if (draft.original != null)
                   const Padding(
                     padding: EdgeInsets.only(top: 12),
-                    child: Text('修改职责或计划会使原重复授权失效，需要重新审核后保存授权。'),
+                    child: Text('Editing the routine or schedule invalidates its existing repeat grants. Review and save them again.'),
                   ),
                 if (_error != null)
                   Padding(
@@ -668,11 +668,11 @@ class _NaRoutineEditorState extends State<NaRoutineEditor> {
       actions: [
         TextButton(
           onPressed: _saving ? null : () => Navigator.of(context).pop(),
-          child: const Text('取消'),
+          child: const Text('Cancel'),
         ),
         FilledButton(
           onPressed: _saving ? null : _save,
-          child: Text(_saving ? '正在保存…' : '保存职责'),
+          child: Text(_saving ? 'Saving…' : 'Save routine'),
         ),
       ],
     );

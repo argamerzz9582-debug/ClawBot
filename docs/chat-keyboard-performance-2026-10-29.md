@@ -1,66 +1,66 @@
-# 首页更新入口与聊天键盘性能改进
+# Home Update Portal and Chat Keyboard Performance Improvements
 
-首页可用更新按钮已独立放在搜索入口左侧。聊天页减少了聚焦、输入框展开和键盘高度变化引起的重复构建，保留现有输入法配置、编辑器、历史滚动和 ACP 生命周期。
+The Home Update button has been placed on the left side of the search entry independently. Chat pages reduce the duplication of builds caused by focus, input box expansion, and keyboard height changes, retaining existing input method configurations, editors, historical scrolling, and the ACP lifecycle.
 
-同一台 PJD110 / Android 16 实测：在手机当前使用的 **Flutter JIT 调试模式**下，键盘首次抬升的中位数减少约 23–28 ms，完整展开减少约 21–24 ms；触摸后 800 ms 内累计 UI 帧耗时减少约 21%。Profile AOT 同样减少 UI 工作量，但键盘展开时间基本不变。不能将本次结果解释为系统输入法动画被缩短，或所有设备的卡顿都已消失。
+The same PJD110 / Android 16 measured: under the current use of the phone **Flutter JIT debug mode**, the median of the keyboard's first lift decreased by about 23–28 ms, the complete expansion decreased by about 21–24 ms; the cumulative UI frame time within 800 ms of touch is reduced by approximately 21%. Profile AOT also reduces the workload of UI, but the keyboard expansion time is basically unchanged. This result cannot be interpreted as shortening the system input method animation, or that all device saton has disappeared.
 
-## 定位与修改
+## Positioning and Modification
 
-- `ChatPage` 原来订阅整个 `MediaQuery`，聚焦和输入框逐帧高度回调还会触发整页 `setState`。现在沿用原有键盘几何计算器，只通知位置和留白消费者，标题栏、编辑器、工作区、消息列表主体保留。
-- 消息列表与加载/空态共用 `ChatMessageViewport`，键盘只更新 Padding 和空态对齐。消息内容及 Sliver delegate 不随每个键盘高度样本重建。
-- 纯聊天原先每次构建都执行 `where().toList()`，丢失 Observable 消息源及时间线缓存。现在在现有结构版本缓存失效时过滤工具卡，保留推理、答案和行级流式更新。
-- 气泡和欢迎区改为订阅所需的 MediaQuery 属性，避免无关的键盘变化触发重建。
-- 实际点击回归证明输入框在首帧就请求键盘；展开不产生新的 `TextInput.setClient` 或 `updateConfig`。未对输入框配置或系统动画做猜测性修改。
+- `ChatPage` originally subscribed to the entire `MediaQuery`, and the frame-by-frame height callback of the focus and input frame will trigger the entire page `setState`. Now use the original keyboard geometric calculator, only notify the location and blank consumers, title bar, editor, work area, message list subject retention.
+- The message list is shared with the load/empty state `ChatMessageViewport`, and the keyboard only updates the padding and air alignment. Message content and Sliver delegate are not reconstructed with each keyboard height sample.
+- Pure chat originally executed `where().toList()` each build, losing the Observable message source and timeline cache. Now filter the tool card when the existing structural version cache expires, retaining inference, answers, and row-level streaming updates.
+- The bubble and Welcome zone is changed to the MediaQuery property required to subscribe to, avoiding unrelated keyboard changes that trigger reconstruction.
+- The actual click on the regression proof input box requests the keyboard at the first frame; the expansion does not produce a new `TextInput.setClient` or `updateConfig`. No guessing changes were made to the input box configuration or system animation.
 
-## 同机 JIT 前后结果
+## Results of the same machine JIT
 
-每个版本、每个场景保留 10 次，先丢弃 2 次预热。下表时间单位均为 ms；延迟为每次测量的中位数，帧 P95 为每次测量 P95 的中位数。
+Each version, each scene is retained 10 times, and 2 preheatings are discarded first. The following table is in the ms unit of time; the delay is the median for each measurement, and the frame P95 is the median for each measurement of P95.
 
-| 指标 | 空白新对话：修改前 → 修改后 | 200 条历史：修改前 → 修改后 |
+| Indicators | Blank New Dialogue: Before Modification → After Modification | 200 History: Before the Modification → After the Modification |
 | --- | ---: | ---: |
-| 收到触摸 → 聚焦 | 5.530 → 5.514 | 5.214 → 4.851 |
-| 收到触摸 → 键盘首次非零高度 | 127.802 → 99.511 | 112.325 → 89.582 |
-| 收到触摸 → 首次到达最终高度 | 406.721 → 382.423 | 396.773 → 375.868 |
-| 触摸后 800 ms 内 UI 帧 P95 | 17.451 → 11.395 | 17.793 → 12.253 |
-| 同窗口累计 UI 帧耗时 | 315.266 → 250.259 | 290.061 → 228.842 |
+| Received touch → Focus | 5.530 → 5.514 | 5.214 → 4.851 |
+| Receive touch → Keyboard for the first time non-zero height | 127.802 → 99.511 | 112.325 → 89.582 |
+| Receive touch → Reach the final height for the first time | 406.721 → 382.423 | 396.773 → 375.868 |
+| UI frame P95 within 800 ms after touch | 17.451 → 11.395 | 17.793 → 12.253 |
+| Cumulative UI frame time with the same window | 315.266 → 250.259 | 290.061 → 228.842 |
 
-随后装回同一旧 JIT APK，每场景再测 5 次：UI 帧 P95 分别为 20.197 / 19.969 ms；累计 UI 帧耗时为 329.091 / 302.708 ms；首次键盘抬升为 129.499 / 132.303 ms。旧版复测没有复现新版较低的工作量和延迟，但不据这些小样本声称已排除全部系统调度噪声。
+Then install the same old JIT APK, each scene again 5 times: UI frame P95 is 20.197 / 19.969 ms; accumulated UI The frame time is 329.091 / 302.708 ms;The first keyboard lift is 129.499 / 132.303 ms. The previous version of the retest did not re-escreve the lower workload and delay of the new version, but did not claim that all system scheduling noise had been ruled out according to these small samples.
 
-## 同机 Profile AOT 对照
+## Same machine Profile AOT
 
-样本数、数据和操作相同；同样进行旧版每场景 5 次交叉复测。
+The number of samples, data and operations are the same; the same is true for 5 cross-tests per scene.
 
-| 指标 | 空白新对话：修改前 → 修改后 | 200 条历史：修改前 → 修改后 |
+| Indicators | Blank New Dialogue: Before Modification → After Modification | 200 History: Before the Modification → After the Modification |
 | --- | ---: | ---: |
-| 键盘首次非零高度 | 78.582 → 81.473 | 79.844 → 81.129 |
-| 首次到达最终高度 | 362.089 → 364.544 | 362.394 → 364.189 |
-| 触摸后 800 ms 内 UI 帧 P95 | 3.657 → 2.870 | 5.136 → 3.505 |
-| 同窗口累计 UI 帧耗时 | 148.350 → 110.711 | 157.096 → 110.116 |
+| The first non-zero height of the keyboard | 78.582 → 81.473 | 79.844 → 81.129 |
+| First time at the final height. | 362.089 → 364.544 | 362.394 → 364.189 |
+| UI frame P95 within 800 ms after touch | 3.657 → 2.870 | 5.136 → 3.505 |
+| Cumulative UI frame time with the same window | 148.350 → 110.711 | 157.096 → 110.116 |
 
-累计 UI 帧耗时分别减少 25.37% / 29.91%。旧版复测为 147.771 / 154.099 ms，支持应用侧重复工作的减少。AOT 键盘完整展开仍约 360 ms，没有明显加速证据。
+The cumulative UI frame time is reduced by 25.37% / 29.91% respectively. The old retest is 147.771 / 154.099 ms, which supports a reduction in application-side duplication of work. AOT The keyboard is still about 360 ms in full, and there is no evidence of obvious acceleration.
 
-800 ms 是预先固定的触摸响应观察窗口，包含输入框展开、键盘、欢迎区移动及尾帧，**不是只包含键盘运动的窗口**。优化后便宜尾帧的数量也变化，因此不能把这一窗口的 P95 降幅等同于键盘运动期峰值降幅。作为敏感性检查，仅取首个非零 inset 到最终高度，AOT UI P95 中位数分别是 3.616 → 3.784 ms、5.136 → 4.994 ms，并无稳定的大幅下降。累计帧耗时也不是 CPU 时间、实际 FPS 或用户等待时间；不同帧阶段不能相加当作墙钟时间。
+800 ms is a pre-fixed touch response observation window containing input box expansion, keyboard, welcome zone movement, and tail frame, **Not just a window that contains keyboard movement**.. The number of cheap tail frames after optimization also changes, so the P95 drop in this window cannot be equated with the peak reduction of the keyboard movement period. As a sensitivity check, take only the first non-zero inset to the final height,AOT UI The median of P95 is 3.616 → 3.784 ms,5.136 → 4.994 MS, there is no steady decline. Cumulative frame time is not CPU time, actual FPS or user waiting time; different frame stages cannot be added as wall clock time.
 
-## 环境与复现边界
+## Environment and Resorcing Borders
 
-- 同一设备、百度 OPPO 输入法、深色主题；屏幕覆盖分辨率 1080×2376，480 dpi，显示报告约 120 Hz。没有因此假定每帧实际都达到 120 Hz。
-- 电池温度 30.4–30.8°C，各次读取 Thermal Status 均为 0。没有更改手机输入法、系统动画倍率或刷新率设置。
-- 两种 Flutter 模式分别比较；原生层均为 debug、未 R8。Profile AOT 不能直接当作完整 production release。正式安装包经只读 APK 文件名检查确认含 `kernel_blob.bin`，因此另做 JIT 对照。
-- 原始 Android pointer timestamp 也保存，但未核对其与 Dart 时钟的基准；上述延迟从 Flutter **收到** PointerDown 开始，不能代表硬件触摸到屏幕呈现的全部延迟。
-- 所有测量都是预热后的键盘。新会话准备时会自动聚焦，再收起后测量，不能称作输入法首次冷启动。
-- 使用真实 `main_standard`、`ChatPage`、`ChatInputArea` 和系统 IME。历史通过真实保存及分页服务装载完整 200 条合成消息，未用近似界面替代。
-- baseline 为 `9844da4c9fb27774911fb9b7f776895c8142b897`；after 为本次工作区源码快照。两者探针一致，测量后曾确认快照与当时工作区的 Dart 文件哈希一致；后续并行修改见下文。
-- 全过程使用独立包 `cn.com.omnimind.bot.keyboardperf`，覆盖安装只保留其合成数据；未读取正式聊天数据库、未发送模型消息。测试结束已卸载独立包并删除本次 VM 转发和私有连接文件。
+- The same device, Baidu OPPO input method, dark theme; the screen coverage resolution is 1080×2376,480 dpi, showing a report of about 120 Hz. This is not assumed to be true at 120 Hz for each frame.
+- Battery temperature 30.4-30.8°C, each read Thermal Status is 0. No changes to the phone input method, system animation rate, or refresh rate settings.
+- The two Flutter modes are compared separately; the native layer is debug, not R8. Profile AOT cannot be used directly as a full production release. The official installation package is confirmed by the read-only APK file name check containing `kernel_blob.bin`, so another JIT comparison is done.
+- The original Android pointer timestamp is also saved, but the baseline for its clock with Dart is not cored; the above delay starts at Flutter **Received** PointerDown and does not represent the full delay of the hardware touch to the screen rendering.
+- All measurements are preheated keyboards. When a new session is prepared, it is automatically focused, and then measured after the end, it cannot be called the first cold start of the input method.
+- Use real `main_standard`, `ChatPage`, `ChatInputArea`, and system IME. History loads a complete 200 synthetic messages through real-life preservation and paging services that are not replaced by an approximate interface.
+- The baseline is `9844da4c9fb27774911fb9b7f776895c8142b897`; after a snapshot of the source code for this workspace. The two probes were the same, and the measurement confirmed that the snapshot was the same as the Dart file hash in the working area at that time; subsequent parallel changes are shown below.
+- The whole process uses the independent package `com.clawbot.ai.keyboardperf`, and the overlay installation only retains its synthetic data; no official chat database was read, no model messages were sent. The test ends by uninstalling the standalone package and deleting this VM forwarding and private connection file.
 
-## 验证与证据
+## Verification and evidence
 
-604 项相关 Flutter 测试通过，覆盖新/历史对话点击、键盘逐帧可见性、编辑器及组合输入保留、消息内容/Sliver delegate 稳定、纯聊天过滤和流式更新、键盘几何及首页入口。定向分析无新增 warning/error；正常 `main_standard.dart` 入口的 `assembleDevelopStandardDebug` 构建成功。
+604 related Flutter tests were passed, covering new/historical conversation clicks, keyboard-by-frame visibility, editor and combination input retention, message content/Sliver delegate stability, pure chat filtering and streaming updates, keyboard geometry, and home-page entry. No new warning/error has been added to the orientation analysis; the normal `main_standard.dart` entry of `assembleDevelopStandardDebug` was successfully constructed.
 
-正常 APK 位于 `app/build/outputs/apk/developStandard/debug/app-develop-standard-debug.apk`，application ID 为 `cn.com.omnimind.bot`，不含性能探针。本轮未覆盖手机正式安装，本轮改动未提交或推送。
+Normal APK is located in `app/build/outputs/apk/developStandard/debug/app-develop-standard-debug.apk`, and application ID is `com.clawbot.ai` without performance probe. This round does not cover the official installation of the mobile phone, and the current round of changes is not submitted or pushed.
 
-正常 APK 构建之后，工作区又出现 `account_page.dart`、`startup_account_prompt.dart` 和通用 `omni_glass.dart` 的并行修改。本轮保留这些修改；上述实机数据及 APK 对应此前冻结快照，不将未测的后续修改纳入性能结论。
+After the normal APK is built, the workspace has parallel modifications of `account_page.dart`, `startup_account_prompt.dart`, and general `clawbot_glass.dart`. These modifications are retained in this round; the above real-time data and APK correspond to the previous frozen snapshot, and do not include untaxed subsequent modifications in the performance conclusion.
 
-- [可复现脚本与口径](../scripts/performance/chat-keyboard/README.md)
-- [100 次正式测量的逐轮数据、统计与 APK 哈希](performance/chat-keyboard-2026-10-29.json)
+- [Reproper script and caliber](../scripts/performance/chat-keyboard/README.md)
+- [100 official measurements of round-by-wheel data, statistics and APK hashes](performance/chat-keyboard-2026-10-29.json)
 
-完整原始 FrameTiming、inset 时间序列、六组结果、构建日志、APK 及合成聊天截图保留在 Git 忽略目录 `build/performance/chat-keyboard/run-20261029/`。最早的 AOT baseline 由同目录 `baseline-installed-apk.json` 绑定安装哈希；后续结果内嵌该身份，旧版复测使用同一个 APK。没有将 VM 地址或访问 token 写入报告或数据文件。
+The complete original FrameTiming, inset time series, six sets of results, build logs, APK, and synthetic chat screenshots remain in the Git ignore directory `build/performance/chat-keyboard/run-20261029/`. The earliest AOT baseline is bound by the same directory `baseline-installed-apk.json` to install the hash; subsequent results are embedded with this identity, and the old retest uses the same APK. No VM address or access token is written to the report or data file.

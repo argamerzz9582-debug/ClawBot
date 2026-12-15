@@ -29,7 +29,7 @@ class _SvgTestAssetBundle extends CachingAssetBundle {
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  const channel = MethodChannel('cn.com.omnimind.bot/AssistCoreEvent');
+  const channel = MethodChannel('com.clawbot.ai/AssistCoreEvent');
 
   Widget buildTestApp(Widget child) {
     return MaterialApp(
@@ -106,10 +106,10 @@ void main() {
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 50));
 
-    expect(find.text('Workspace 记忆'), findsOneWidget);
+    expect(find.text('Workspace Memory'), findsOneWidget);
     await tester.drag(find.byType(ListView), const Offset(0, -520));
     await tester.pump();
-    final chatTitleFinder = find.text('纯聊天系统提示词');
+    final chatTitleFinder = find.text('Chat-only system prompt');
     await tester.ensureVisible(chatTitleFinder);
     await tester.pump();
     expect(chatTitleFinder, findsOneWidget);
@@ -124,7 +124,7 @@ void main() {
     );
     final chatSaveButtonFinder = find.descendant(
       of: chatCardFinder.first,
-      matching: find.widgetWithText(ElevatedButton, '保存'),
+      matching: find.widgetWithText(ElevatedButton, 'Save'),
     );
     TextField readChatField() => tester.widget<TextField>(chatFieldFinder);
 
@@ -151,7 +151,7 @@ void main() {
     await tester.pumpWidget(buildTestApp(const WorkspaceMemorySettingPage()));
     await tester.pumpAndSettle();
 
-    expect(find.text('去场景模型配置记忆嵌入模型'), findsOneWidget);
+    expect(find.text('Go to scene model config to set up embedding model'), findsOneWidget);
   });
 
   testWidgets('platform embedding hides the ineffective BYOK config entry', (
@@ -162,6 +162,6 @@ void main() {
     await tester.pumpWidget(buildTestApp(const WorkspaceMemorySettingPage()));
     await tester.pumpAndSettle();
 
-    expect(find.text('去场景模型配置记忆嵌入模型'), findsNothing);
+    expect(find.text('Go to scene model config to set up embedding model'), findsNothing);
   });
 }

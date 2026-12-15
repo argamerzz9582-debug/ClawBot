@@ -1,53 +1,53 @@
-## 变更摘要
+## Summary of changes
 
-<!-- 用 1-3 句话描述本次改动解决了什么问题 -->
+<!-- Describe in 1-3 sentences what this change solved -->
 
-## 变更类型
+## Type of change
 
-- [ ] Bug 修复
-- [ ] 新功能
-- [ ] 重构
-- [ ] 文档更新
-- [ ] 测试相关
-- [ ] CI/CD 或构建相关
+- [ ] Bug Repair
+- [ ] New functions
+- [ ] Restructuring
+- [ ] Updated file
+- [] Test related
+- [ ] CI/CD or build-related
 
-## 关联 Issue
+## Related Issue
 
-<!-- 例如：Closes #123 -->
+<!-- For example, Closes #123 -->
 
-## 主要改动
+## Main changes
 
-<!-- 请列出关键改动点，便于 Review -->
+<!-- Please list key change points for easy review -->
 
 1. 
 2. 
 3. 
 
-## 测试说明
+## Test instructions
 
-<!-- 说明你如何验证改动有效 -->
+<!-- How to verify that the changes are effective -->
 
-- [ ] 已本地编译通过（例如 `./gradlew :app:assembleDevelopDebug`）
-- [ ] 已执行相关测试
-- [ ] 已手动验证关键路径
+- [ ] Locally compiled through (e.g. `./gradlew :app:assembleDevelopStandardDebug`)
+- [ ] Relevant tests have been performed
+- [ ] Manually verified critical path
 
-测试细节：
+Details of the test:
 
 ```text
-请粘贴测试命令、关键日志或验证步骤
+Paste test commands, key logs, or verification steps here
 ```
 
-## UI 变更（如有）
+## UI change (if any)
 
-<!-- 有界面改动请附截图或录屏，无则填“无” -->
+<!-- There are interface changes, please attach a screenshot or record screen, and fill in "no" without -->
 
-## 风险与回滚
+## Risk and rollback
 
-<!-- 简述潜在风险和回滚方案，无则填“无” -->
+<!-- Briefly describe the potential risk and rollback scheme, without the "none" -->
 
-## 自检清单
+## List of self-inspections
 
-- [ ] 代码遵循项目现有风格
-- [ ] 无新增明显警告或错误日志
-- [ ] 已更新必要文档（如 README/注释/配置说明）
-- [ ] 已确认不会影响无关模块
+- [ ] Code follows the existing style of the project
+- No new obvious warning or error logs
+- [ ] Updated the necessary documentation (such as README/References/configuration instructions)
+- [ ] Confirmed not to affect the unrelated module

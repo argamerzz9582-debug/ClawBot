@@ -7,7 +7,7 @@ import 'package:ui/theme/app_theme.dart';
 import 'package:ui/widgets/flclash/liquid_glass.dart';
 import 'package:ui/widgets/flclash/popup.dart';
 import 'package:ui/widgets/glass_popup.dart';
-import 'package:ui/widgets/omni_menu.dart';
+import 'package:ui/widgets/clawbot_menu.dart';
 
 const _panel = ValueKey('menu panel');
 const _content = ValueKey('menu content');
@@ -29,7 +29,7 @@ Widget _app(
   home: Scaffold(body: Center(child: child)),
 );
 
-Widget _menu(List<Widget> children) => OmniMenuSurface(
+Widget _menu(List<Widget> children) => ClawBotMenuSurface(
   key: _panel,
   width: 240,
   child: Column(
@@ -51,7 +51,7 @@ void main() {
       (tester) async {
         await tester.pumpWidget(
           _app(
-            _menu([OmniMenuItem(label: 'Action', onTap: () {})]),
+            _menu([ClawBotMenuItem(label: 'Action', onTap: () {})]),
             theme: dark ? AppTheme.darkTheme : AppTheme.lightTheme,
           ),
         );
@@ -64,7 +64,7 @@ void main() {
             : const Color(0x66BCBCBC);
         expect(
           find.descendant(
-            of: find.byType(OmniMenuItem),
+            of: find.byType(ClawBotMenuItem),
             matching: find.byWidgetPredicate(
               (widget) =>
                   widget is DecoratedBox &&
@@ -89,8 +89,8 @@ void main() {
     await tester.pumpWidget(
       _app(
         _menu([
-          OmniMenuItem(label: 'First', onTap: () => actions++),
-          OmniMenuItem(label: 'Second', onTap: () => actions++),
+          ClawBotMenuItem(label: 'First', onTap: () => actions++),
+          ClawBotMenuItem(label: 'Second', onTap: () => actions++),
         ]),
       ),
     );
@@ -128,7 +128,7 @@ void main() {
                 padding: EdgeInsets.all(12),
                 child: Text('Menu heading'),
               ),
-              OmniMenuItem(label: 'Action', onTap: () => actions++),
+              ClawBotMenuItem(label: 'Action', onTap: () => actions++),
             ]),
           ),
         );
@@ -184,7 +184,7 @@ void main() {
                 ),
               ),
             ),
-            OmniMenuItem(
+            ClawBotMenuItem(
               onTap: () => rowCalls++,
               child: Row(
                 children: [
@@ -229,8 +229,8 @@ void main() {
     await tester.pumpWidget(
       _app(
         _menu([
-          OmniMenuItem(label: 'First', onTap: () => actions.add('first')),
-          OmniMenuItem(
+          ClawBotMenuItem(label: 'First', onTap: () => actions.add('first')),
+          ClawBotMenuItem(
             label: 'Second',
             trailing: const Icon(Icons.check, key: ValueKey('check')),
             onTap: () => actions.add('second'),
@@ -258,7 +258,7 @@ void main() {
     (tester) async {
       var actions = 0;
       await tester.pumpWidget(
-        _app(_menu([OmniMenuItem(label: 'First', onTap: () => actions++)])),
+        _app(_menu([ClawBotMenuItem(label: 'First', onTap: () => actions++)])),
       );
       final gesture = await tester.startGesture(
         tester.getCenter(find.text('First')),
@@ -292,7 +292,7 @@ void main() {
           StatefulBuilder(
             builder: (context, setState) => _menu([
               TextField(controller: field),
-              OmniMenuItem(
+              ClawBotMenuItem(
                 label: 'Switch',
                 onTap: () => rowCalls++,
                 trailing: Switch(
@@ -303,7 +303,7 @@ void main() {
                   }),
                 ),
               ),
-              OmniMenuItem(
+              ClawBotMenuItem(
                 label: 'Slider',
                 onTap: () => rowCalls++,
                 trailing: SizedBox(
@@ -349,7 +349,7 @@ void main() {
     await tester.pumpWidget(
       _app(
         _menu([
-          OmniMenuItem(
+          ClawBotMenuItem(
             onTap: () => rowCalls++,
             child: Row(
               children: [
@@ -383,7 +383,7 @@ void main() {
       _app(
         SizedBox(
           height: 180,
-          child: OmniMenuSurface(
+          child: ClawBotMenuSurface(
             width: 240,
             child: SingleChildScrollView(
               controller: scroll,
@@ -391,7 +391,7 @@ void main() {
                 key: _content,
                 children: [
                   for (var i = 0; i < 20; i++)
-                    OmniMenuItem(label: 'Action $i', onTap: () => actions++),
+                    ClawBotMenuItem(label: 'Action $i', onTap: () => actions++),
                 ],
               ),
             ),
@@ -412,7 +412,7 @@ void main() {
     var actions = 0;
     await tester.pumpWidget(
       _app(
-        _menu([OmniMenuItem(label: 'First', onTap: () => actions++)]),
+        _menu([ClawBotMenuItem(label: 'First', onTap: () => actions++)]),
         reducedMotion: true,
       ),
     );
@@ -450,7 +450,7 @@ void main() {
         final content = Builder(
           builder: (context) {
             panelContext = context;
-            return _menu([OmniMenuItem(label: 'Action', onTap: () {})]);
+            return _menu([ClawBotMenuItem(label: 'Action', onTap: () {})]);
           },
         );
         if (overlay) {

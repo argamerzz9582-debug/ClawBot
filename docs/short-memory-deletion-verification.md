@@ -8,7 +8,7 @@ local incremental compiler cache-version error; retrying with
 Emulator acceptance (2026-09-06, emulator-5556, installed 0.6.1 debug):
 
 - Started with the memory center showing no short-term entries.
-- Selected Xiaowan and sent one normal UI prompt requesting only a test daily
+- Selected ClawBot and sent one normal UI prompt requesting only a test daily
   memory, `OOB_MEMORY_SMOKE_20260906 test-only memory`. The real model invoked
   `memory_write_daily`; the tool and final answer reported success.
 - Opened Memory Center and verified the test entry was visible. Long-pressed it,
@@ -22,14 +22,14 @@ Emulator acceptance (2026-09-06, emulator-5556, installed 0.6.1 debug):
 
 Context-continuation probe in the same isolated conversation:
 
-- Xiaowan acknowledged the conversation-only project code `CEDAR_614` and pending
+- ClawBot acknowledged the conversation-only project code `CEDAR_614` and pending
   task `verify blue export`, then acknowledged a later `NEXT` prompt. No memory
   file write was requested for these markers.
 - Submitted `/compact` once through the normal composer. No context summary was
   committed (test conversation 5: null summary/cutoff, update timestamp 0).
 - Source trace explains the result: `_tryHandleSlashCommand` delegates Agent-mode
   input to `_tryHandleAgentSlashCommand` before the ordinary-chat `/compact`
-  branch. Xiaowan does not advertise that command; the Agent dispatcher rejects
+  branch. ClawBot does not advertise that command; the Agent dispatcher rejects
   it as unsupported. This is a manual-command capability/entry gap, not evidence
   of automatic compaction failing or a provider request hanging.
 - Manual compression continuity and actual long-conversation automatic
@@ -76,7 +76,7 @@ flutter test test/services/workspace_memory_service_test.dart test/services/work
 Native tests and APK:
 
 ```sh
-./gradlew --no-daemon --no-parallel :app:testDevelopStandardDebugUnitTest --tests cn.com.omnimind.bot.agent.ShortMemoryDeletionTest :app:assembleDevelopStandardDebug -Ptarget=lib/main_standard.dart -Pkotlin.incremental=false
+./gradlew --no-daemon --no-parallel :app:testDevelopStandardDebugUnitTest --tests com.clawbot.ai.agent.ShortMemoryDeletionTest :app:assembleDevelopStandardDebug -Ptarget=lib/main_standard.dart -Pkotlin.incremental=false
 ```
 
 Coverage includes single and multi-selection confirmation, cancellation, failed

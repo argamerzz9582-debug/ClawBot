@@ -1,7 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
-import 'package:ui/widgets/omni_menu.dart';
+import 'package:ui/widgets/clawbot_menu.dart';
 import 'package:ui/l10n/legacy_text_localizer.dart';
 import 'package:ui/services/model_provider_config_service.dart';
 import 'package:ui/services/agent_runtime_service.dart';
@@ -163,7 +163,6 @@ class _ConversationModelSelectorContentState
             _failedProviders.add(profile.id);
             _providerErrors[profile.id] = formatAgentRuntimeErrorForUser(
               error,
-              english: Localizations.localeOf(context).languageCode != 'zh',
             );
             _liveModels[profile.id] = manual;
           });
@@ -320,7 +319,7 @@ class _ConversationModelSelectorContentState
   }
 
   Widget _buildSearchRow() {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     return Padding(
       key: const ValueKey('conversation-model-selector-search'),
       padding: const EdgeInsets.fromLTRB(12, 10, 12, 8),
@@ -352,7 +351,7 @@ class _ConversationModelSelectorContentState
                   isDense: true,
                   filled: false,
                   fillColor: Colors.transparent,
-                  hintText: LegacyTextLocalizer.localize('搜索模型 ID'),
+                  hintText: LegacyTextLocalizer.localize('Search model ID'),
                   hintStyle: TextStyle(
                     fontSize: 13,
                     color: palette.textTertiary,
@@ -376,8 +375,8 @@ class _ConversationModelSelectorContentState
     final models = _filteredModels(profile.id);
     final isSelectedProvider =
         widget.currentSelection?.providerProfileId == profile.id;
-    final palette = context.omniPalette;
-    return OmniMenuItem(
+    final palette = context.clawbotPalette;
+    return ClawBotMenuItem(
       onTap: !widget.allowProfileCollapse || _hasSearchQuery
           ? null
           : () {
@@ -443,7 +442,7 @@ class _ConversationModelSelectorContentState
       key: selected ? _selectedModelRowKey : null,
       child: buildConversationModelIdTooltip(
         modelId: model.id,
-        child: OmniMenuItem(
+        child: ClawBotMenuItem(
           key: rowKeyPrefix == null
               ? null
               : ValueKey('$rowKeyPrefix-${model.id}'),
@@ -475,13 +474,13 @@ class _ConversationModelSelectorContentState
                     ownedBy: model.ownedBy,
                     providerId: model.modelsDevProviderId,
                   ),
-                  size: OmniMenuStyle.iconSize,
+                  size: ClawBotMenuStyle.iconSize,
                 )
               : null,
           trailing: selected
               ? Icon(
                   Icons.check_rounded,
-                  color: context.omniPalette.accentPrimary,
+                  color: context.clawbotPalette.accentPrimary,
                 )
               : null,
         ),
@@ -493,15 +492,15 @@ class _ConversationModelSelectorContentState
     return Padding(
       padding: const EdgeInsets.fromLTRB(12, 4, 12, 8),
       child: Text(
-        label ?? LegacyTextLocalizer.localize('该 Provider 暂无可选模型'),
-        style: TextStyle(fontSize: 12, color: context.omniPalette.textTertiary),
+        label ?? LegacyTextLocalizer.localize('No selectable models for this provider'),
+        style: TextStyle(fontSize: 12, color: context.clawbotPalette.textTertiary),
       ),
     );
   }
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     final mediaQuery = MediaQuery.of(context);
     final dynamicMaxHeight =
         (mediaQuery.size.height - mediaQuery.viewInsets.bottom - 96)
@@ -525,7 +524,7 @@ class _ConversationModelSelectorContentState
         .toList();
     return SizedBox(
       width: widget.width,
-      child: OmniMenuSurface(
+      child: ClawBotMenuSurface(
         width: widget.width,
         child: Material(
           color: Colors.transparent,
@@ -538,10 +537,10 @@ class _ConversationModelSelectorContentState
                 if (widget.showSearchField) _buildSearchRow(),
                 if (_loadingProfiles) const LinearProgressIndicator(),
                 if (_profilesFailed)
-                  OmniMenuItem(
+                  ClawBotMenuItem(
                     onTap: _loadProfiles,
                     leading: const Icon(Icons.refresh_rounded),
-                    label: '服务商加载失败，重试',
+                    label: 'Service provider loading failed, re-try',
                   ),
                 if (choices != null)
                   Flexible(
@@ -552,7 +551,7 @@ class _ConversationModelSelectorContentState
                       children: [
                         if (choices.isEmpty)
                           _buildMutedMessage(
-                            widget.emptyMatchesLabel ?? '没有匹配的选项',
+                            widget.emptyMatchesLabel ?? 'No matching options',
                           ),
                         for (final model in choices)
                           _buildModelRow(model: model),
@@ -566,7 +565,7 @@ class _ConversationModelSelectorContentState
                     padding: const EdgeInsets.all(16),
                     child: Text(
                       widget.emptyProvidersLabel ??
-                          LegacyTextLocalizer.localize('请先在模型提供商页配置 Provider'),
+                          LegacyTextLocalizer.localize('Please configure a provider in Model Providers first'),
                       textAlign: TextAlign.center,
                       style: TextStyle(
                         fontSize: 12,
@@ -580,7 +579,7 @@ class _ConversationModelSelectorContentState
                     padding: const EdgeInsets.all(16),
                     child: Text(
                       widget.emptyMatchesLabel ??
-                          LegacyTextLocalizer.localize('没有匹配的模型'),
+                          LegacyTextLocalizer.localize('No matching models'),
                       textAlign: TextAlign.center,
                       style: TextStyle(
                         fontSize: 12,
@@ -609,10 +608,10 @@ class _ConversationModelSelectorContentState
                               if (_loadingProviders.contains(profile.id))
                                 const LinearProgressIndicator(),
                               if (_failedProviders.contains(profile.id))
-                                OmniMenuItem(
+                                ClawBotMenuItem(
                                   onTap: () => _loadProvider(profile),
                                   leading: const Icon(Icons.refresh_rounded),
-                                  label: '模型加载失败，重试',
+                                  label: 'Model loading fails, retry',
                                 ),
                               if (_failedProviders.contains(profile.id))
                                 _buildMutedMessage(_providerErrors[profile.id]),

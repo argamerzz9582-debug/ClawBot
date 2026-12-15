@@ -3,7 +3,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     >
 
-    <!-- 权限声明应该在application标签外面 -->
+    <!-- The permissions declaration should be outside the application tab. -->
     <uses-feature
         android:name="android.hardware.camera"
         android:required="false" />
@@ -18,45 +18,45 @@
     <uses-permission android:name="android.permission.BLUETOOTH_SCAN"
         android:usesPermissionFlags="neverForLocation"/>
 
-    <!--允许访问网络，必选权限-->
+    <!--Allow access to the network, optional permissions-->
 
     <uses-permission android:name="android.permission.CHANGE_WIFI_STATE" />
     <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
 
-    <!--允许写设备缓存，用于问题排查-->
+    <!--Allows writing device cache for problem checking-->
     <uses-permission android:name="android.permission.WRITE_SETTINGS" />
-    <uses-permission android:name="android.permission.INTERNET" /> <!-- 网络访问 -->
+    <uses-permission android:name="android.permission.INTERNET" /> <!-- Internet access -->
     <uses-permission android:name="android.permission.ACCESS_LOCAL_NETWORK" />
-    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" /> <!-- 检查wifi网络状态 -->
-    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" /> <!-- 检查网络状态 -->
-    <uses-permission android:name="android.permission.CHANGE_NETWORK_STATE" /> <!-- 允许修改网络状态 -->
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" /> <!-- Check the status of the wifi network -->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" /> <!-- Check the network status -->
+    <uses-permission android:name="android.permission.CHANGE_NETWORK_STATE" /> <!-- Allows changes to network status -->
 
-    <!-- 添加通知权限，Android 13+ (API 33+) 需要 -->
+    <!-- Add notification permissions, Android 13+ (API 33+) required -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
     <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
     <uses-permission android:name="android.permission.WAKE_LOCK" />
 
     <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES"
-        tools:ignore="QueryAllPackagesPermission" /><!--查询安装包权限-->
-    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" /><!--后台服务权限-->
+        tools:ignore="QueryAllPackagesPermission" /><!--Enquiry for installation package permissions-->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" /><!--Back-office service permissions-->
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_REMOTE_MESSAGING" />
-    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" /><!--后台服务数据更新权限-->
-    <!-- 悬浮窗权限 -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" /><!--Backend Service Data Update Permissions-->
+    <!-- Overlay -->
     <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
-    <!-- Android 10及以上后台启动权限 -->
+    <!-- Android 10 and above background boot permissions -->
     <uses-permission android:name="android.permission.BACKGROUND_ACTIVITY_STARTS" />
 
-    <!-- 读取外部存储权限，用于检测截屏 -->
+    <!-- Read external storage permissions for detection of screenshots -->
     <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
     <uses-permission android:name="android.permission.READ_MEDIA_AUDIO" />
-    <!-- 基本震动权限 -->
+    <!-- Basic vibration authority -->
     <uses-permission android:name="android.permission.VIBRATE" />
 
-    <!-- Android 12+ 触觉反馈权限（如果需要） -->
+    <!-- Android 12+ haptic feedback permissions (if needed) -->
     <uses-permission android:name="android.permission.VIBRATE_ALWAYS" />
 
-    <!-- 下载APK所需权限 -->
+    <!-- Download the permissions required for APK -->
     <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"
         tools:replace="android:maxSdkVersion"
         android:maxSdkVersion="32" />
@@ -81,7 +81,7 @@
     <uses-permission android:name="android.permission.ACCESS_BACKGROUND_LOCATION" />
     <uses-permission android:name="android.permission.READ_MEDIA_VIDEO" />
     <uses-permission android:name="android.permission.READ_MEDIA_VISUAL_USER_SELECTED" />
-    <!-- 前台服务权限 -->
+    <!-- Front Desk service permissions -->
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
 
     <queries>
@@ -94,7 +94,7 @@
             <action android:name="android.intent.action.VIEW" />
             <data android:scheme="https" />
         </intent>
-        <package android:name="com.omni.omnilink" />
+        <package android:name="com.clawbot.clawbot_link" />
     </queries>
 
     <application
@@ -106,13 +106,13 @@
         android:icon="@mipmap/ic_launcher"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:networkSecurityConfig="@xml/network_security_config"
-        android:label="@string/omni_app_name"
+        android:label="@string/clawbot_app_name"
         android:supportsRtl="true"
-        android:theme="@style/Theme.OmnibotApp">
+        android:theme="@style/Theme.ClawBotApp">
         <activity
             android:name=".agent.personal.PersonalContextAccessActivity"
             android:exported="false"
-            android:theme="@style/Theme.OmnibotApp.Permission" />
+            android:theme="@style/Theme.ClawBotApp.Permission" />
         <service
             android:name=".agent.personal.PersonalNotificationListener"
             android:label="@string/personal_context_notification_access"
@@ -122,7 +122,7 @@
                 <action android:name="android.service.notification.NotificationListenerService" />
             </intent-filter>
         </service>
-        <!-- 启动页 Activity（官方默认：方案 C 灵光星芒） -->
+        <!-- Launch page activity (official default: scheme C luminous stars) -->
         <activity
             android:name=".activity.LauncherActivity"
             android:enabled="true"
@@ -130,14 +130,14 @@
             android:icon="@mipmap/ic_launcher"
             android:roundIcon="@mipmap/ic_launcher_round"
             android:resizeableActivity="true"
-            android:theme="@style/Theme.OmnibotApp.Splash">
+            android:theme="@style/Theme.ClawBotApp.Splash">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
 
-        <!-- 可选桌面图标与开屏动画入口 -->
+        <!-- Optional desktop icons and open-screen animation portal -->
         <activity
             android:name=".activity.LauncherDotActivity"
             android:enabled="false"
@@ -145,7 +145,7 @@
             android:icon="@mipmap/ic_launcher_dot"
             android:roundIcon="@mipmap/ic_launcher_dot_round"
             android:resizeableActivity="true"
-            android:theme="@style/Theme.OmnibotApp.Splash.Dot">
+            android:theme="@style/Theme.ClawBotApp.Splash.Dot">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -159,7 +159,7 @@
             android:icon="@mipmap/ic_launcher_cursor"
             android:roundIcon="@mipmap/ic_launcher_cursor_round"
             android:resizeableActivity="true"
-            android:theme="@style/Theme.OmnibotApp.Splash.Cursor">
+            android:theme="@style/Theme.ClawBotApp.Splash.Cursor">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -173,7 +173,7 @@
             android:icon="@mipmap/ic_launcher_wave"
             android:roundIcon="@mipmap/ic_launcher_wave_round"
             android:resizeableActivity="true"
-            android:theme="@style/Theme.OmnibotApp.Splash.Wave">
+            android:theme="@style/Theme.ClawBotApp.Splash.Wave">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -187,7 +187,7 @@
             android:icon="@mipmap/ic_launcher_open"
             android:roundIcon="@mipmap/ic_launcher_open_round"
             android:resizeableActivity="true"
-            android:theme="@style/Theme.OmnibotApp.Splash.Open">
+            android:theme="@style/Theme.ClawBotApp.Splash.Open">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -201,7 +201,7 @@
             android:icon="@mipmap/ic_launcher_classic"
             android:roundIcon="@mipmap/ic_launcher_classic_round"
             android:resizeableActivity="true"
-            android:theme="@style/Theme.OmnibotApp.Splash.Classic">
+            android:theme="@style/Theme.ClawBotApp.Splash.Classic">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -211,11 +211,11 @@
         <activity
             android:name=".activity.MainActivity"
             android:exported="true"
-            android:label="@string/omni_app_name"
+            android:label="@string/clawbot_app_name"
             android:launchMode="singleTask"
             android:resizeableActivity="true"
             android:configChanges="uiMode|orientation|keyboardHidden|keyboard|screenSize|smallestScreenSize|screenLayout|locale|layoutDirection|fontScale|density"
-            android:theme="@style/Theme.OmnibotApp.Splash"
+            android:theme="@style/Theme.ClawBotApp.Splash"
             android:windowSoftInputMode="adjustResize" />
 
         <activity
@@ -223,18 +223,18 @@
             android:exported="true"
             android:excludeFromRecents="true"
             android:taskAffinity=""
-            android:theme="@style/Theme.OmnibotApp.BottomSheet"
+            android:theme="@style/Theme.ClawBotApp.BottomSheet"
             android:windowSoftInputMode="adjustResize" />
         <activity
             android:name=".activity.QuickLogWidgetSettingsActivity"
             android:exported="true"
             android:excludeFromRecents="true"
             android:taskAffinity=""
-            android:theme="@style/Theme.OmnibotApp.BottomSheet" />
+            android:theme="@style/Theme.ClawBotApp.BottomSheet" />
         <activity
             android:name=".activity.QuickLogWidgetBridgeActivity"
             android:exported="true"
-            android:theme="@style/Theme.OmnibotApp.Transparent"
+            android:theme="@style/Theme.ClawBotApp.Transparent"
             android:excludeFromRecents="true"
             android:noHistory="true"
             android:taskAffinity="" />
@@ -243,21 +243,21 @@
             android:name=".activity.HtmlPreviewActivity"
             android:exported="false"
             android:hardwareAccelerated="true"
-            android:theme="@style/Theme.OmnibotApp"
+            android:theme="@style/Theme.ClawBotApp"
             android:windowSoftInputMode="adjustResize" />
 
         <activity
             android:name=".activity.TerminalActivity"
             android:exported="false"
-            android:theme="@style/Theme.OmnibotApp"
+            android:theme="@style/Theme.ClawBotApp"
             android:windowSoftInputMode="adjustResize" />
 
         <receiver
-            android:name="cn.com.omnimind.bot.agent.AgentAlarmReceiver"
+            android:name="com.clawbot.ai.agent.AgentAlarmReceiver"
             android:enabled="true"
             android:exported="false" />
         <receiver
-            android:name="cn.com.omnimind.bot.agent.AgentExactAlarmPermissionReceiver"
+            android:name="com.clawbot.ai.agent.AgentExactAlarmPermissionReceiver"
             android:enabled="true"
             android:exported="true">
             <intent-filter>
@@ -265,15 +265,15 @@
             </intent-filter>
         </receiver>
         <receiver
-            android:name="cn.com.omnimind.bot.agent.WorkspaceMemoryRollupReceiver"
+            android:name="com.clawbot.ai.agent.WorkspaceMemoryRollupReceiver"
             android:enabled="true"
             android:exported="false" />
         <receiver
-            android:name="cn.com.omnimind.bot.agent.WorkspaceScheduledTaskReceiver"
+            android:name="com.clawbot.ai.agent.WorkspaceScheduledTaskReceiver"
             android:enabled="true"
             android:exported="false" />
         <receiver
-            android:name="cn.com.omnimind.bot.agent.WorkspaceScheduleBootReceiver"
+            android:name="com.clawbot.ai.agent.WorkspaceScheduleBootReceiver"
             android:enabled="true"
             android:exported="true">
             <intent-filter>
@@ -304,49 +304,49 @@
             </intent-filter>
         </service>
         <service
-            android:name="cn.com.omnimind.bot.agent.AgentAlarmRingingService"
+            android:name="com.clawbot.ai.agent.AgentAlarmRingingService"
             android:enabled="true"
             android:exported="false"
             android:foregroundServiceType="mediaPlayback" />
         <service
-            android:name="cn.com.omnimind.bot.agent.AgentMusicPlaybackService"
+            android:name="com.clawbot.ai.agent.AgentMusicPlaybackService"
             android:enabled="true"
             android:exported="false"
             android:foregroundServiceType="mediaPlayback" />
         <service
-            android:name="cn.com.omnimind.bot.voice.SceneVoicePlaybackService"
+            android:name="com.clawbot.ai.voice.SceneVoicePlaybackService"
             android:exported="false"
             android:foregroundServiceType="mediaPlayback" />
         <service
-            android:name="cn.com.omnimind.bot.notifications.NaMessageService"
+            android:name="com.clawbot.ai.notifications.NaMessageService"
             android:exported="false"
             android:foregroundServiceType="remoteMessaging" />
         <activity
-            android:name="cn.com.omnimind.bot.notifications.NaNotificationOpenActivity"
+            android:name="com.clawbot.ai.notifications.NaNotificationOpenActivity"
             android:exported="false"
             android:excludeFromRecents="true"
-            android:theme="@style/Theme.OmnibotApp.Transparent" />
+            android:theme="@style/Theme.ClawBotApp.Transparent" />
         <service
-            android:name="cn.com.omnimind.bot.task.runtime.TaskRuntimeService"
+            android:name="com.clawbot.ai.task.runtime.TaskRuntimeService"
             android:enabled="true"
             android:exported="false"
             android:foregroundServiceType="dataSync" />
         <service
-            android:name="cn.com.omnimind.bot.terminal.EmbeddedTerminalInstallService"
+            android:name="com.clawbot.ai.terminal.EmbeddedTerminalInstallService"
             android:exported="false"
             android:foregroundServiceType="dataSync" />
         <activity
-            android:name="cn.com.omnimind.bot.agent.BrowserFileChooserRequestActivity"
+            android:name="com.clawbot.ai.agent.BrowserFileChooserRequestActivity"
             android:exported="false"
-            android:theme="@style/Theme.OmnibotApp.Transparent"
+            android:theme="@style/Theme.ClawBotApp.Transparent"
             android:excludeFromRecents="true"
             android:noHistory="true"
             android:taskAffinity="" />
-        <!-- MCP 文件接收入口，用于“打开方式/分享”接收文件 -->
+        <!-- MCP File receiving entry for "Open Mode/Share" -->
         <activity
             android:name=".activity.McpFileReceiverActivity"
             android:exported="true"
-            android:theme="@style/Theme.OmnibotApp.Transparent"
+            android:theme="@style/Theme.ClawBotApp.Transparent"
             android:launchMode="singleTask"
             android:excludeFromRecents="true"
             android:noHistory="true">
@@ -368,7 +368,7 @@
             </intent-filter>
         </activity>
 
-        <!-- FileProvider用于APK安装 -->
+        <!-- FileProvider for APK installation -->
         <provider
             android:name="androidx.core.content.FileProvider"
             android:authorities="${applicationId}.fileprovider"

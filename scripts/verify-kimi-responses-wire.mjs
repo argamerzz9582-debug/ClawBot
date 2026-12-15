@@ -5,7 +5,7 @@
 import {execFileSync,spawn} from 'node:child_process';
 import {createServer} from 'node:http';
 import assert from 'node:assert/strict';
-const serial=process.argv[2],pkg='cn.com.omnimind.bot';
+const serial=process.argv[2],pkg='com.clawbot.ai';
 assert(/^emulator-\d+$/.test(serial || ''), 'Explicit emulator serial required');
 const q=s=>"'"+s.replaceAll("'","'\\''")+"'";
 const apk=execFileSync('adb',['-s',serial,'shell','pm','path',pkg],{encoding:'utf8'}).trim();
@@ -19,7 +19,7 @@ const server=createServer((req,res)=>{let body='';req.on('data',x=>body+=x);req.
 });});
 await new Promise(r=>server.listen(0,'127.0.0.1',r));
 const port=server.address().port;
-const config=`default_model = "omnibot"\n[providers.omnibot]\ntype = "openai_responses"\nbase_url = "http://10.0.2.2:${port}/v1"\napi_key = "oob-fake-key"\n[models.omnibot]\nprovider = "omnibot"\nmodel = "oob-responses-probe"\nmax_context_size = 262144\ncapabilities = ["thinking", "image_in"]\n`;
+const config=`default_model = "clawbot"\n[providers.clawbot]\ntype = "openai_responses"\nbase_url = "http://10.0.2.2:${port}/v1"\napi_key = "oob-fake-key"\n[models.clawbot]\nprovider = "clawbot"\nmodel = "oob-responses-probe"\nmax_context_size = 262144\ncapabilities = ["thinking", "image_in"]\n`;
 const prefix='/data/user/0/'+pkg;
 const command=`set -eu
 cd ${prefix}
@@ -30,8 +30,8 @@ export KIMI_CODE_HOME=/tmp/\${probe##*/}
 export KIMI_CODE_NO_AUTO_UPDATE=1 KIMI_DISABLE_TELEMETRY=1
 export PREFIX=${prefix} HOME=/root LINKER=/system/bin/linker64
 export LD_LIBRARY_PATH=$PREFIX/local/lib PROOT_LOADER=${native}/libproot-loader.so
-export PROOT_TMP_DIR=$PREFIX/$proot_tmp TMPDIR=$PREFIX/tmp OMNIBOT_TERMINAL_DISTRIBUTION=ubuntu OMNIBOT_HEADLESS=1
-export NODE_OPTIONS='--require /root/.omnibot/acp-fs-compat.cjs'
+export PROOT_TMP_DIR=$PREFIX/$proot_tmp TMPDIR=$PREFIX/tmp CLAWBOT_TERMINAL_DISTRIBUTION=ubuntu CLAWBOT_HEADLESS=1
+export NODE_OPTIONS='--require /root/.clawbot/acp-fs-compat.cjs'
 exec /system/bin/sh "$PREFIX/local/bin/init-host" /bin/sh -lc 'export PATH=/root/.npm-global/bin:$PATH; cd /tmp; exec kimi acp'
 `;
 const child=spawn('adb',['-s',serial,'shell','-T','run-as',pkg,'sh','-c',q(command)],{stdio:['pipe','pipe','pipe']});

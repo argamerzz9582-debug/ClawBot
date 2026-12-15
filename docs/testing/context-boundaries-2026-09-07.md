@@ -1,83 +1,82 @@
-# 小万上下文、历史与展示的数据边界
+# ClawBot Context, History, and the Data Boundaries of Presentation
 
-状态：上一轮定向测试及模拟器回归通过；后续审计发现未覆盖的问题，见 `context-audit-2026-09-08.md`，新增测试当前失败，仍待真机验证。实体手机规则不以模拟器、单测或构建替代。
+Status: The previous round of directional testing and simulator regression passed; the follow-up audit found that the problem was not covered, see `context-audit-2026-09-08.md`, the new test is currently failing, and the verification is still waiting for the real machine. Physical phone rules are not replaced by a simulator, a single test, or a build.
 
-## 本质与范围
+## Essence and scope
 
-本轮不是替换 ACP 或再引入一个 Agent loop。现有 Conversation → ACP Session → Turn → Item 保持不变。
-问题是把用户配置当 usage、把模型请求上下文当完整历史、把 UI 部分投影当可覆盖完整历史的快照。每个写入口必须有明确的所有者。
+This round does not replace ACP or introduce an agent loop. The existing Conversation → ACP Session → Turn → Item remains unchanged. The problem is to configure the user as usage, to use the model request context as a complete history, and to project the UI part as a snapshot that can overwrite the full history. Each write portal must have a clear owner.
 
-- 模型目录只提供能力，不写用户阈值；用户阈值按 conversation 保存，不再改写模型 contextLimit。
-- usage 只写观测数据；数据库列级写入保护阈值，并拒绝比已记录时间更旧的 usage。通用历史快照不能覆盖用户阈值。
-- 每次小万模型请求前执行已有 Pi/Gemini 移植模块的上下文维护；调用方预算不能扩大模型能力，普通请求与摘要请求都有显式输出额度。
-- 摘要必须有正常完成证据，空、截断、提前断开的摘要不能成为检查点。
-- 模型恢复在 SQL 中排除已压缩部分，再读取载荷。旧模式重复身份不能因筛选而复活。
-- UI 分页在 SQL 中先按 canonical/legacy 身份去重，再分页，仅还原本页载荷；完整历史仍可访问。
-- 常规 UI 状态保存按消息身份更新，不删除未出现在页面上的历史，不接受空状态覆盖。明确的用户历史编辑通过 allowHistoryRemoval 传达移除意图，不由“快照为空”推断清空。
-- 复用既有文件流式读取、文本分页、图片附件、工具结果文件化及请求编码。上游版本和许可证见 ../third-party/compaction.md。
+- The model directory only provides the ability and does not write the user threshold; the user threshold is saved by conversation and the model contextLimit is no longer rewritten.
+- usage only writes observational data; the database column-level writes to the protection threshold and rejects usage that is older than the recorded time. Universal history snapshots cannot override user thresholds.
+- Perform contextual maintenance of an existing Pi/Gemini port module before each ClawBot model request; the caller budget cannot expand the model capacity, and ordinary requests and summary requests have explicit output limits.
+- The summary must have normal completion evidence, and the summary that is empty, truncated, and disconnected in advance cannot become a checkpoint.
+- The model recovery excludes the compressed part in SQL and then reads the load. The old pattern of repeated identities cannot be revived by screening.
+- UI paging in SQL first weighs as canonical/legacy, then paginated, and only returns the original page load; the full history is still accessible.
+- The regular UI status is saved by message identity update, does not delete history that does not appear on the page, and does not accept empty state overwriting. A clear user history edit conveys the removal intent via allowHistoryRemoval and is not emptied by "snapshots are empty" inference.
+- Reuse existing file streaming reading, text paging, image attachments, tool result separation, and request encoding. The upstream version and license are available in ../third-party/compaction.md.
 
-## 长期可执行入口
+## Long-term executable entrance
 
-`scripts/test-context-boundaries.sh`：原生预算/压缩/loop/历史/文件/图片/请求编码测试，以及 Flutter 共享 reducer、协调器和架构约束测试。
+`scripts/test-context-boundaries.sh`: Native budget/compression/loop/history/file/image/request encoding test, and Flutter shared reducer, coordinator, and architectural constraint test.
 
-Android 实际 SQLite/CursorWindow 测试：构建 `:baselib:assembleDebugAndroidTest`，安装到隔离设备后运行：
+Android Actual SQLite/CursorWindow test: build `:baselib:assembleDebugAndroidTest`, run after installation to isolation equipment:
 
 ```bash
 adb -s SERIAL shell am instrument -w \
-  -e class cn.com.omnimind.baselib.database.ConversationCheckpointTest,cn.com.omnimind.baselib.database.LargeConversationEntryTest \
-  cn.com.omnimind.baselib.test/androidx.test.runner.AndroidJUnitRunner
+  -e class com.clawbot.ai.baselib.database.ConversationCheckpointTest,com.clawbot.ai.baselib.database.LargeConversationEntryTest \
+  com.clawbot.ai.baselib.test/androidx.test.runner.AndroidJUnitRunner
 ```
 
-UI 入口复用 `scripts/verify-agent-user-journey.mjs`：
-- `scripts/fixtures/agent-user-journeys/xiaowan-context-overflow.en.json`：连续读取、重启、再次读取。
-- 同一 `file-read-provider.mjs` 已支持真实摘要 HTTP 请求的受控响应，并在后续请求中验证摘要保存的已读页数；不另建测试后端。这不代表实际模型摘要质量验收。
+UI Inlet multiples `scripts/verify-agent-user-journey.mjs`:
+- `scripts/fixtures/agent-user-journeys/clawbot-context-overflow.en.json`: Continuously read, restart, read again.
+- The same `file-read-provider.mjs` has supported the controlled response of the real summary HTTP request and verified the number of pages saved by the summary in the subsequent request; no other test backends are built. This does not represent the quality acceptance of the actual model summary.
 
-## 本轮明确失败的证据
+## Evidence of this round of clear failure
 
-- 阈值回归先红：保存 64000，接收容量 32000 的压缩状态，旧逻辑把配置变为 32000。
-- 常规持久化空状态回归先红：实际发出 `replaceConversationMessages(messages: [])`。
-- `artifacts/context-boundaries-2026-09-07/long-context/`：输入浮层吞掉一次发送点击；草稿没有被提交，人工关闭浮层后只发送一次并完成 20 页。
-- `long-context-rerun/`：发送与 20 页读取通过，但重启后历史为空，验收失败。这个失败促使修复普通状态保存的整表覆盖语义；不能把失败报告当通过。
+- The threshold regression is red: save 64000, receive the compressed state of 32000, and the old logic changes the configuration to 32000.
+- The conventional persistent air state returns to the first red: the actual `replaceConversationMessages(messages: [])` is emitted.
+- `artifacts/context-boundaries-2026-09-07/long-context/`: The input float swallows a single send click; the draft was not submitted, and only once was sent and completed 20 pages after manually closing the floating layer.
+- `long-context-rerun/`: Send and 20 pages read through, but the history after the restart is empty, acceptance failed. This failure prompted the repair of the full table overlay semantics saved by the ordinary state; failure reports cannot be passed.
 
-测试辅助脚本现于发送前关闭输入浮层，重新检查草稿和按钮边界，仅点击一次发送，没有自动重发。
+The test-assistance script now closes the input float before sending, re-checks the draft and button boundaries, and clicks only once, without automatic retransmission.
 
-- `history-owner-fixed/`：读取通过，重启后人工核对新结果仍在；runner 保存 PNG 超过 Node 默认 1 MiB 输出限制报 ENOBUFS。现只提高测试进程的截图缓冲区至 32 MiB，重跑保留独立证据。
+- `history-owner-fixed/`: Read through, manually check the new results after restarting; runner Save PNG More than Node default 1 MiB output limit reported to ENOBUFS. Only the screenshot buffer of the test process is increased to 32 MiB, and the rerun retains independent evidence.
 
-- `history-owner-final/`：重启与恢复断言通过，第二轮 20 页最终完成，但超过 180 秒测试上限，整轮仍为失败。随后把常规快照改为只提交变化消息：保存成功后记录 SHA-256 写入摘要，失败不确认，明确清空会失效这些摘要。它只减少重复写入，不参与读取或重建历史。使用依赖图中已有的 crypto 3.0.7，并显式声明直接依赖。
+- `history-owner-final/`: Restart and restore assertions pass, the second round of 20 pages is finally completed, but beyond the 180-second test limit, the whole wheel is still a failure. The regular snapshot is then changed to submit only the change message: save the successful record SHA-256 to the summary, failure is not confirmed, clear emptiness will fail these summaries. It only reduces duplicate writing and does not participate in reading or reconstructing history. Use the crypto 3.0.7 already in the dependency graph and explicitly declare direct dependencies.
 
-新增持久化回归验证：大旧消息不随新回复重复提交、相同快照不重写、失败后同一内容仍会提交、明确清空后可以重新写入、普通快照无删除权限。测试中旧分页样本改用明确不同的消息 ID，避免同一毫秒创建的测试消息错误地共享身份。
+Added persistent regression verification: Big old messages do not repeat the commit with the new reply, the same snapshot is not rewritten, the same content will still be submitted after failure, can be rewritten after explicitly emptied, and ordinary snapshots have no deletion permissions. The old paging sample in the test was changed to a clear different message ID to avoid the test message created in the same millisecond from mistakenly sharing the identity.
 
-- `incremental-final/`：历史恢复通过，后续真实摘要请求被旧测试后端拒绝（Explicit fixture marker required / HTTP 500）。已为既有文件测试后端补充摘要请求和进度检查后重跑；没有为适应夹具修改生产模型请求。
+- `incremental-final/`: Historical recovery passed, follow-up real summary request rejected by the old test backend (Explicit fixture marker required / HTTP 500).Rerun after a request for a supplementary summary and progress check for the back-end test of the existing file; there is no request to modify the production model for the fit fixture.
 
-## 已执行结果（2026-09-08 收尾）
+## Results performed (2026-09-08 finished)
 
-- 原生定向测试：139 项，0 失败（后续恢复预览回归新增 1 项，见最终结果）；Flutter 定向测试 336 项通过，包含历史写入服务、共享 reducer、协调器和架构约束。
-- Android 13 ARM64 隔离模拟器 `emulator-5560` / `OobCleanInstall20260907`：6 项真实 SQLite/CursorWindow instrumentation 测试通过，包括数据库重开、延迟 usage、用户预算保护、去重分页、大记录分块读取和检查点旧模式身份。
-- `complete-flow/result.json` 六步全通过：20 页读取、重启、恢复历史、再次 20 页读取。测试 Provider 共收到 42 次普通模型请求和 2 次实际摘要 HTTP 请求，0 错误；最大序列化 messages 长度 386300 字符。单位是夹具的序列化字符，不是原服务商报错单位的推断。
-- `threshold/result.json` 17 步全通过：实际长按入口，32k → 64k，重新选择 gpt-4o 后仍 64k，重启后仍 64k。最后恢复测试配置 128k。
-- 实时保存失败现在抛出错误并保留当前状态，不转写另一份旧存储。旧存储只用于读取/导入兼容。明确清空和保存复用同一写入队列，避免较早的保存晚于清空完成。
+- Native Orientation Test: 139 items, 0 failure (following recovery preview returns with 1 new item, see final result); Flutter Directional test 336 passes, including historical write services, shared reducer, coordinator, and architecture constraints.
+- Android 13 ARM64 Isolation simulator `emulator-5560` / `OobCleanInstall20260907` 6 is true. SQLite/CursorWindow The instrumentation test passed, including database reopening, delayed usage, user budget protection, de-paged, large-record chunk read, and checkpoint old pattern identities.
+- `complete-flow/result.json` Six steps are read: 20 pages, restart, restore history, read again 20 pages. The test provider received 42 general model requests and 2 actual summary HTTP requests, 0 errors; maximum serialization of messages lengths of 386300 characters. The unit is the serialized character of the fixture, not the inference of the wrong unit of the original service provider.
+- `threshold/result.json` 17 steps through: the actual long press the entrance, 32k → 64k, re-select gpt-4o is still 64k, and the restart is still 64k. The final recovery test configuration is 128k.
+- Real-time save failure now throws an error and retains the current state without transliterating another old storage. Old storage is only used for read/import compatibility. Clearly empty and save multiples the same write queue to avoid earlier saves than emptying.
 
-## 验收边界
+## Acceptance boundary
 
-所有模型响应来自受控本机 Provider。实际摘要的 HTTP、预算、进度延续和历史恢复经过 App 路径，但没有真实外部模型的摘要质量验收。未连接实体手机，全部修复仍**待真机验证**。启发式 token 估计不能等同于任意服务商精确 tokenizer 或未知字节/字符上限。
+All model responses come from a controlled native provider. The actual summary of HTTP, budget, schedule continuation, and historical recovery pass the app path, but there is no summary quality acceptance of the real external model. The physical mobile phone is not connected, and all the fixes are still **Authentication of the standby machine**. Heuristic token estimates cannot be equated with any service provider's precise tokenizer or unknown byte/character cap.
 
-## 最终包复测发现的额外边界
+## Additional boundaries found in final package retest
 
-`final-apk-flow/result.json` 保留失败结果：恢复已经累计 120 余条工具结果的历史后，摘要请求预算检查拒绝执行。原始历史仍在，没有发送超限请求。根因是已经文件化的旧结果仍逐条附带 4,000 字符预览，预览总量没有共享上限。新增 `restoredLongHistoryDoesNotAccumulateOffloadedExcerpts` 回归，先在旧实现复现相同 IllegalStateException，再移除旧结果的重复尾部预览；完整内容保存在原文件中，最近输出继续使用既有共享预算。上游移植差异同步记录于 `docs/third-party/compaction.md`。
+`final-apk-flow/result.json` Retention failure result: After restoring the history of the results of more than 120 tools that have accumulated, the summary requests the budget check to refuse to execute. The original history is still there, without sending an over-limit request. The root cause is that the old result that has been documented still comes with a 4,000-character preview one by one, and the total number of previews has no sharing limit. Adds a `restoredLongHistoryDoesNotAccumulateOffloadedExcerpts` regression, first repeats the same IllegalStateException in the old implementation, and then removes the repeated tail preview of the old result; the full content is saved in the original file, and the most recent output continues to use the existing shared budget. Upstream transplant differences are recorded simultaneously on `docs/third-party/compaction.md`.
 
-`final-apk-threshold/result.json` 的 17 步通过；这一包随后只修改上述原生工具结果引用逻辑。最终包读取复测另存，不覆盖失败证据。
+17 steps of `final-apk-threshold/result.json`; this package then only modifies the reference logic of the results of the native tool described above. The final package reads the retest save and does not cover the failure evidence.
 
-最终统一入口 `scripts/test-context-boundaries.sh` 执行通过：140 项原生测试、336 项 Flutter 测试，0 失败。新增恢复预览测试先失败后通过。最后构建成功，APK SHA-256：`b696b3c2536e23104a5000d0696c7ad56d95badb284a8a565059506b1ebd8407`。包内版本 `0.6.1` / code `11`（本轮调试产物，不能用版本号区分不同构建）。
+The final unified entry `scripts/test-context-boundaries.sh` was performed through: 140 native tests, 336 Flutter tests, and 0 failed. The new recovery preview test failed first and then passed. In the end, the building was successful,APK SHA-256:`b696b3c2536e23104a5000d0696c7ad56d95badb284a8a565059506b1ebd8407`.In-package version `0.6.1` / code `11` (the round of debugging products, can not be used to distinguish different builds with the version number).
 
-`final-history-recovery/` 第一轮 20 页、重启和历史恢复通过，第二轮第 16 页后 Android 192 MiB Java heap 内存不足，整轮失败。保留 `restored-history-oom.log`；栈最后落在 Provider 配置读取是分配失败位置，不能据此认定加密存储是根因。检查到 loop 的 Input 持有原始大历史，压缩替换 memory 后该旧历史仍由 Input 保留；新增 WeakReference 回归验证真正释放旧消息对象。
+`final-history-recovery/` The first round of 20 pages, restarts, and historical restorations passed, and after the second round of page 16 Android 192 MiB Java heap memory was insufficient, and the whole round failed. Reservation of `restored-history-oom.log`; the stack ends with the Provider configuration read as the allocation failure position, and the cryptographic storage cannot be determined to be the root cause. The Input that checks the loop holds the original history, and the old history is still preserved by Input after compressing the replacement memory; adds WeakReference Regression to verify that truly releases old message objects.
 
-内存引用回归 `compactedInitialHistoryIsReleasedWhileInputOwnerRemainsAlive` 在旧实现失败，提示旧历史仍由 Input 保留；改为 Input 只持有既有 AgentChatMemory、由其替换上下文，并把初始历史构建放到交接处，避免执行器局部变量继续持有旧列表。更新后统一入口 141 项原生、336 项 Flutter 测试全部通过。没有新建 loop、重试或历史来源。
+Memory reference regression `compactedInitialHistoryIsReleasedWhileInputOwnerRemainsAlive` failed in the old implementation, suggesting that the old history is still retained by Input; instead of Input, you only hold the existing AgentChatMemory, replace the context, and put the initial history build at the intersection, so that the executor local variable continues to hold the old list. After the update, the unified entrance 141 native and 336 Flutter tests were all passed. There is no new loop, retry, or historical source.
 
-## 最终交付状态
+## Final delivery status
 
-最后安装包 SHA-256：`4313967fd0041317238193aaf07d3d5409ef6b2612ba573aca787d05e15a0110`，与模拟器安装的 base.apk 校验一致。前文其他哈希对应中间失败版本，不能代替此包。
+The final installation package SHA-256:`4313967fd0041317238193aaf07d3d5409ef6b2612ba573aca787d05e15a0110` is consistent with the base.apk checkup installed by the emulator. Other hashes in the previous text correspond to the intermediate failed version and cannot replace this package.
 
-- 最终 `final-memory-recovery/result.json` 六步全部通过，runId `1788800634327`：在原失败历史上继续 20 页，重启并恢复，再读 20 页，无清空历史或更换新会话。此轮 42 次受控模型请求，最大序列化 messages 355472 字符，读取内容和分页位置均由夹具校验。此轮旧工具结果文件化后足以落入预算，未发生摘要 HTTP 请求；摘要 HTTP 路径的模拟器证据仍是前文 `complete-flow` 的 2 次，最终摘要单测继续通过。
-- 最终测试 141 项原生、336 项 Flutter 全通过；6 项 Android SQLite instrumentation 通过。阈值 17 步界面测试通过，之后的原生修改不涉及阈值界面或保存逻辑。
-- 可执行入口、原生测试 XML、测试日志、SQLite 输出、UI 截图和 Provider 请求尺寸记录均保存在本报告相邻 artifacts 中。摘要输出来自受控夹具，不代表真实模型摘要质量通过。
-- 所有修改仍待实体手机执行实际操作、重复读取及重启恢复验收。不得标记为彻底修复或真机验收完成。
+- Final `final-memory-recovery/result.json` All six steps passed,runId `1788800634327` Continue 20 pages in the history of the original failure, restart and restore, read another 20 pages, no emptied history, or replace new sessions. This round of 42 controlled model requests, the maximum serialization of messages 355472 characters, read content and paging position are checked by the fixture. This round of old tool results are documented enough to fall into the budget, and no summary HTTP request occurs; summary HTTP The simulator evidence of the path is still the previous `complete-flow` For 2 times, the final summary single test continues to pass.
+- The final test is 141 native and 336 Flutter all passed. 6 items Android SQLite by instrument. The threshold 17 step interface test passed, after which the native modification does not involve the threshold interface or save logic.
+- Executable entry, native test XML, test log, SQLite output, UI screenshots, and Provider request size records are all saved in the adjacent artifacts report. The summary output comes from a controlled fixture and does not represent the quality of the real model summary.
+- All modifications are still pending physical mobile phones to perform actual operation, repeat reading and restart the acceptance. It must not be marked as a complete repair or real machine acceptance.

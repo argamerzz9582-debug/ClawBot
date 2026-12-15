@@ -1,7 +1,6 @@
 import 'dart:convert';
 
 import 'package:flutter/widgets.dart';
-import 'package:ui/l10n/legacy_text_localizer.dart';
 import 'package:ui/services/storage_service.dart';
 
 const String kHomeGreetingSettingsStorageKey = 'home_greeting_settings';
@@ -35,7 +34,7 @@ class HomeQuickPrompt {
       promptEn: json['promptEn']?.toString(),
       iconKey: (json['iconKey'] ?? 'spark').toString(),
       builtIn: json['builtIn'] == true,
-    );
+    )._canonicalizedBuiltIn();
   }
 
   Map<String, dynamic> toJson() {
@@ -70,28 +69,92 @@ class HomeQuickPrompt {
     );
   }
 
-  String resolveTitle(BuildContext context) {
-    final languageCode = Localizations.localeOf(context).languageCode;
-    if (languageCode == 'en' && titleEn?.trim().isNotEmpty == true) {
-      return titleEn!.trim();
+  HomeQuickPrompt? get _builtInDefault {
+    if (!builtIn) return null;
+    for (final candidate in HomeGreetingSettingsService.defaultQuickPrompts) {
+      if (candidate.id == id) return candidate;
     }
-    return LegacyTextLocalizer.localize(
-      title.trim(),
-      locale: Locale(languageCode),
+    return null;
+  }
+
+  HomeQuickPrompt _canonicalizedBuiltIn() {
+    final defaults = _builtInDefault;
+    final legacy = _legacyBuiltInQuickPromptText[id];
+    if (defaults == null || legacy == null) return this;
+    return copyWith(
+      title: _isDefaultText(title, legacy.title, defaults.title)
+          ? defaults.title
+          : title,
+      prompt: _isDefaultText(prompt, legacy.prompt, defaults.prompt)
+          ? defaults.prompt
+          : prompt,
     );
   }
 
-  String resolvePrompt(BuildContext context) {
-    final languageCode = Localizations.localeOf(context).languageCode;
-    if (languageCode == 'en' && promptEn?.trim().isNotEmpty == true) {
-      return promptEn!.trim();
+  static bool _isDefaultText(String value, String legacy, String canonical) {
+    final normalized = value.trim();
+    return normalized == legacy || normalized == canonical;
+  }
+
+  String resolveTitle() {
+    final defaults = _builtInDefault;
+    final legacy = _legacyBuiltInQuickPromptText[id];
+    if (defaults != null &&
+        legacy != null &&
+        _isDefaultText(title, legacy.title, defaults.title)) {
+      return defaults.title;
     }
-    return LegacyTextLocalizer.localize(
-      prompt.trim(),
-      locale: Locale(languageCode),
-    );
+    return title.trim();
+  }
+
+  String resolvePrompt() {
+    final defaults = _builtInDefault;
+    final legacy = _legacyBuiltInQuickPromptText[id];
+    if (defaults != null &&
+        legacy != null &&
+        _isDefaultText(prompt, legacy.prompt, defaults.prompt)) {
+      return defaults.prompt;
+    }
+    return prompt.trim();
   }
 }
+
+class _LegacyQuickPromptText {
+  final String title;
+  final String prompt;
+
+  const _LegacyQuickPromptText({required this.title, required this.prompt});
+}
+
+// Escaped compatibility data, not app copy. Matching these exact values lets
+// stable built-in IDs migrate without overwriting a user's edited fields.
+const Map<String, _LegacyQuickPromptText> _legacyBuiltInQuickPromptText =
+    <String, _LegacyQuickPromptText>{
+      'builtin_summarize': _LegacyQuickPromptText(
+        title: '\u{603b}\u{7ed3}\u{4e00}\u{4e0b}',
+        prompt:
+            '\u{8bf7}\u{5e2e}\u{6211}\u{603b}\u{7ed3}\u{4e0b}\u{9762}\u{5185}\u{5bb9}\u{ff0c}\u{5e76}\u{5217}\u{51fa}\u{5173}\u{952e}\u{8981}\u{70b9}\u{ff1a}',
+      ),
+      'builtin_search': _LegacyQuickPromptText(
+        title: '\u{5e2e}\u{6211}\u{67e5}\u{4e00}\u{4e0b}',
+        prompt:
+            '\u{8bf7}\u{5e2e}\u{6211}\u{67e5}\u{4e00}\u{4e0b}\u{4e0b}\u{9762}\u{5185}\u{5bb9}\u{ff0c}\u{5e76}\u{7ed9}\u{51fa}\u{53ef}\u{9760}\u{6765}\u{6e90}\u{548c}\u{7b80}\u{660e}\u{7ed3}\u{8bba}\u{ff1a}',
+      ),
+      'builtin_execute': _LegacyQuickPromptText(
+        title: '\u{6267}\u{884c}\u{4efb}\u{52a1}',
+        prompt: '\u{8bf7}\u{5e2e}\u{6211}\u{6267}\u{884c}\u{8fd9}\u{4e2a}\u{4efb}\u{52a1}\u{ff1a}',
+      ),
+      'builtin_explore': _LegacyQuickPromptText(
+        title: '\u{63a2}\u{7d22}\u{60f3}\u{6cd5}',
+        prompt:
+            '\u{6211}\u{60f3}\u{63a2}\u{7d22}\u{4e00}\u{4e2a}\u{60f3}\u{6cd5}\u{ff0c}\u{8bf7}\u{5148}\u{5e2e}\u{6211}\u{68b3}\u{7406}\u{53ef}\u{80fd}\u{65b9}\u{5411}\u{ff1a}',
+      ),
+      'builtin_install_minis_skills': _LegacyQuickPromptText(
+        title: '\u{5b89}\u{88c5}\u{6280}\u{80fd}',
+        prompt:
+            '\u{5e2e}\u{6211}\u{5b89}\u{88c5}\u{8fd9}\u{4e9b}skills\u{ff1a}https://github.com/OpenMinis/MinisSkills',
+      ),
+    };
 
 @immutable
 class HomeGreetingSettings {
@@ -163,49 +226,38 @@ class HomeGreetingSettingsService {
   static const List<HomeQuickPrompt> defaultQuickPrompts = <HomeQuickPrompt>[
     HomeQuickPrompt(
       id: 'builtin_summarize',
-      title: '总结一下',
-      titleEn: 'Summarize',
-      prompt: '请帮我总结下面内容，并列出关键要点：',
-      promptEn:
-          'Please summarize the following content and list the key points:',
+      title: 'Summarize',
+      prompt: 'Please summarize the following content and list the key points:',
       iconKey: 'summarize',
       builtIn: true,
     ),
     HomeQuickPrompt(
       id: 'builtin_search',
-      title: '帮我查一下',
-      titleEn: 'Look Up',
-      prompt: '请帮我查一下下面内容，并给出可靠来源和简明结论：',
-      promptEn:
+      title: 'Look Up',
+      prompt:
           'Please look up the following topic, then provide reliable sources and a concise conclusion:',
       iconKey: 'search',
       builtIn: true,
     ),
     HomeQuickPrompt(
       id: 'builtin_execute',
-      title: '执行任务',
-      titleEn: 'Execute',
-      prompt: '请帮我执行这个任务：',
-      promptEn: 'Please help me execute this task:',
+      title: 'Execute',
+      prompt: 'Please help me execute this task:',
       iconKey: 'execute',
       builtIn: true,
     ),
     HomeQuickPrompt(
       id: 'builtin_explore',
-      title: '探索想法',
-      titleEn: 'Explore',
-      prompt: '我想探索一个想法，请先帮我梳理可能方向：',
-      promptEn:
+      title: 'Explore',
+      prompt:
           'I want to explore an idea. Please help map possible directions first:',
       iconKey: 'explore',
       builtIn: true,
     ),
     HomeQuickPrompt(
       id: 'builtin_install_minis_skills',
-      title: '安装技能',
-      titleEn: 'Install Skills',
-      prompt: '帮我安装这些skills：https://github.com/OpenMinis/MinisSkills',
-      promptEn:
+      title: 'Install Skills',
+      prompt:
           'Help me install these skills: https://github.com/OpenMinis/MinisSkills',
       iconKey: 'install',
       builtIn: true,
@@ -216,6 +268,12 @@ class HomeGreetingSettingsService {
       ValueNotifier<HomeGreetingSettings>(HomeGreetingSettings.defaults);
 
   static bool _loaded = false;
+
+  @visibleForTesting
+  static void resetForTesting() {
+    _loaded = false;
+    notifier.value = HomeGreetingSettings.defaults;
+  }
 
   static Future<void> load() async {
     if (_loaded) {

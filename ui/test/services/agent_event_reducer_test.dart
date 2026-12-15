@@ -35,7 +35,7 @@ void main() {
     'Gemini replay metadata persists on the existing assistant and tool items',
     () {
       const replay = {
-        'modelAssistantMessageJson': '{"role":"assistant","_omnibot_protocol_state":{"gemini":{"steps":[]}}}',
+        'modelAssistantMessageJson': '{"role":"assistant","_clawbot_protocol_state":{"gemini":{"steps":[]}}}',
       };
       void send(Map<String, dynamic> update) {
         reducer.reduce(
@@ -62,7 +62,7 @@ void main() {
         'messageId': 'answer',
         'content': {'type': 'text', 'text': ''},
         '_meta': {
-          'cn.com.omnimind.agent': {'modelReplay': replay},
+          'com.clawbot.ai.agent': {'modelReplay': replay},
         },
       });
       expect(runtime.messages.single.text, 'answer');
@@ -92,7 +92,7 @@ void main() {
         'sessionUpdate': 'tool_call_update',
         'toolCallId': 'call',
         '_meta': {
-          'cn.com.omnimind.agent': {'modelReplay': toolReplay},
+          'com.clawbot.ai.agent': {'modelReplay': toolReplay},
         },
       });
       final card = runtime.messages
@@ -155,7 +155,7 @@ void main() {
   }
 
   test(
-    'compact Xiaowan result keeps file content through replay and history',
+    'compact ClawBot result keeps file content through replay and history',
     () {
       final body = '正文😀' * 16000;
       final event = <String, dynamic>{
@@ -401,8 +401,8 @@ void main() {
   test('quarantines a turn event without identity instead of merging it', () {
     runtime
       ..isAiResponding = true
-      ..currentDispatchTurnId = 'xiaowan-turn-1'
-      ..activeAcpTurnId = 'xiaowan-turn-1';
+      ..currentDispatchTurnId = 'clawbot-turn-1'
+      ..activeAcpTurnId = 'clawbot-turn-1';
 
     final result = reducer.reduce(
       runtime: runtime,
@@ -420,7 +420,7 @@ void main() {
       runtime.acpCompatibilityDiagnostics.single['reason'],
       'turn_id_missing',
     );
-    expect(runtime.currentDispatchTurnId, 'xiaowan-turn-1');
+    expect(runtime.currentDispatchTurnId, 'clawbot-turn-1');
 
     final repeated = reducer.reduce(
       runtime: runtime,
@@ -867,8 +867,8 @@ void main() {
     reducer.reduce(
       runtime: runtime,
       event: {
-        'agentId': 'xiaowan-acp',
-        'agentName': '小万',
+        'agentId': 'clawbot-acp',
+        'agentName': 'ClawBot',
         'message': {
           'id': 'elicitation-owner-1',
           'method': 'elicitation/create',
@@ -889,8 +889,8 @@ void main() {
     );
 
     final card = runtime.messages.single.cardData!;
-    expect(card['agentId'], 'xiaowan-acp');
-    expect(card['agentName'], '小万');
+    expect(card['agentId'], 'clawbot-acp');
+    expect(card['agentName'], 'ClawBot');
     expect(card['sessionId'], 'session-owner-1');
   });
 
@@ -990,13 +990,13 @@ void main() {
     final result = reducer.reduce(
       runtime: runtime,
       event: {
-        'method': '_omnibot/presentation',
+        'method': '_clawbot/presentation',
         'id': 'extension-1',
         'acpExtensionRequest': true,
         'message': {
           'jsonrpc': '2.0',
           'id': 'extension-1',
-          'method': '_omnibot/presentation',
+          'method': '_clawbot/presentation',
           'params': {'card': 'usage'},
         },
       },
@@ -1006,7 +1006,7 @@ void main() {
     expect(result.requestId, 'extension-1');
     expect(
       runtime.acpExtensionUpdates.single['method'],
-      '_omnibot/presentation',
+      '_clawbot/presentation',
     );
     expect(runtime.acpExtensionUpdates.single['request'], isTrue);
     expect(runtime.acpExtensionUpdates.single['params']['card'], 'usage');
@@ -1335,7 +1335,7 @@ void main() {
     // message inside a turn, and the reducer caches text per message id. That
     // cache used to feed `activeAgentTurnIds`, so a five-message turn reported
     // five in-flight "tasks" and the chat list drew five agent avatars with
-    // five "正在处理" rows. Message identity is not turn identity.
+    // 5 "Dealing" rows. Message identity is not turn identity.
     for (final messageId in <String>['msg-a', 'msg-b', 'msg-c', 'msg-d']) {
       reducer.reduce(
         runtime: runtime,
@@ -1769,7 +1769,7 @@ void main() {
             'messageId': 'thought-structured',
             'content': {'type': 'text', 'text': ''},
             '_meta': {
-              'cn.com.omnimind.agent': {
+              'com.clawbot.ai.agent': {
                 'reasoning': {
                   'taskDescription': '检查 ACP 投影是否完整',
                   'subTasks': ['保留工具结果', '渲染统一卡片'],
@@ -1895,7 +1895,7 @@ void main() {
             'messageId': 'thought-start',
             'content': {'type': 'text', 'text': ''},
             '_meta': {
-              'cn.com.omnimind.agent': {
+              'com.clawbot.ai.agent': {
                 'reasoning': {'stage': 'thinking'},
               },
             },
@@ -1918,7 +1918,7 @@ void main() {
           'messageId': 'thought-metadata',
           'content': {'type': 'text', 'text': ''},
           '_meta': {
-            'cn.com.omnimind.agent': {
+            'com.clawbot.ai.agent': {
               'reasoning': {
                 'taskTitle': '检查工作区',
                 'subTasks': ['读取状态'],
@@ -1965,7 +1965,7 @@ void main() {
           'messageId': 'message-usage-before-text',
           'content': {'type': 'text', 'text': ''},
           '_meta': {
-            'cn.com.omnimind.agent': {
+            'com.clawbot.ai.agent': {
               'usage': {
                 'turnUsage': {'ctx': 128, 'in': 100, 'out': 28, 'cache': 12},
               },
@@ -2075,7 +2075,7 @@ void main() {
                 as Map<String, dynamic>),
             'content': {'type': 'text', 'text': ''},
             '_meta': {
-              'cn.com.omnimind.agent': {
+              'com.clawbot.ai.agent': {
                 'usage': {
                   'latestPromptTokens': 100,
                   'promptTokenThreshold': 128000,
@@ -2413,7 +2413,7 @@ void main() {
           'messageId': 'message-retry',
           'content': {'type': 'text', 'text': ''},
           '_meta': {
-            'cn.com.omnimind.agent': {
+            'com.clawbot.ai.agent': {
               'retry': {
                 'count': 1,
                 'maxRetries': 3,
@@ -2475,7 +2475,7 @@ void main() {
             'messageId': 'message-recovery',
             'content': {'type': 'text', 'text': '网络连接中断'},
             '_meta': {
-              'cn.com.omnimind.agent': {
+              'com.clawbot.ai.agent': {
                 'recovery': {
                   'error': '网络连接中断',
                   'retryable': true,
@@ -2508,7 +2508,7 @@ void main() {
             'messageId': 'message-partial-recovery',
             'content': {'type': 'text', 'text': '半截答案'},
             '_meta': {
-              'cn.com.omnimind.agent': {
+              'com.clawbot.ai.agent': {
                 'recovery': {
                   'error': '连接中断',
                   'retryable': true,
@@ -2595,7 +2595,7 @@ void main() {
               'messageId': 'message-clarification',
               'content': {'type': 'text', 'text': '是否继续执行？'},
               '_meta': {
-                'cn.com.omnimind.agent': {
+                'com.clawbot.ai.agent': {
                   'clarification': {
                     'question': '是否继续执行？',
                     'missingFields': ['arguments.confirmed'],
@@ -2628,7 +2628,7 @@ void main() {
           'messageId': 'thought-compaction',
           'content': {'type': 'text', 'text': ''},
           '_meta': {
-            'cn.com.omnimind.agent': {
+            'com.clawbot.ai.agent': {
               'compaction': {
                 'status': 'compressing',
                 'trigger': 'auto',
@@ -2656,7 +2656,7 @@ void main() {
             'messageId': 'thought-compaction',
             'content': {'type': 'text', 'text': ''},
             '_meta': {
-              'cn.com.omnimind.agent': {
+              'com.clawbot.ai.agent': {
                 'compaction': {'status': 'completed'},
               },
             },
@@ -4678,7 +4678,7 @@ void main() {
             'content': {
               'type': 'resource_link',
               'name': 'result.json',
-              'uri': 'omnibot://workspace/result.json',
+              'uri': 'clawbot://workspace/result.json',
               'mimeType': 'application/json',
             },
           },
@@ -4691,7 +4691,7 @@ void main() {
     );
     expect(
       (artifact.cardData?['artifact'] as Map)['uri'],
-      'omnibot://workspace/result.json',
+      'clawbot://workspace/result.json',
     );
   });
 
@@ -6632,7 +6632,7 @@ diff --git a/lib/main.dart b/lib/main.dart
                 'messageId': 'shared-thought',
                 'content': {'type': 'text', 'text': 'before tool'},
                 '_meta': {
-                  'cn.com.omnimind.agent': {
+                  'com.clawbot.ai.agent': {
                     'reasoning': {'segmentIndex': 0},
                   },
                 },
@@ -6672,7 +6672,7 @@ diff --git a/lib/main.dart b/lib/main.dart
                 'messageId': 'shared-thought',
                 'content': {'type': 'text', 'text': 'after tool'},
                 '_meta': {
-                  'cn.com.omnimind.agent': {
+                  'com.clawbot.ai.agent': {
                     'reasoning': {'segmentIndex': 1},
                   },
                 },
@@ -7146,7 +7146,7 @@ diff --git a/lib/main.dart b/lib/main.dart
               'call_id': 'call_5qvsAWrt1UCjXkfPlakIsqXD',
               'arguments': jsonEncode({
                 'cmd': "sed -n '1,260p' app/build.gradle.kts",
-                'workdir': '/Users/ocean/code/OmnibotApp',
+                'workdir': '/Users/ocean/code/ClawBotApp',
                 'max_output_tokens': 16000,
               }),
             },

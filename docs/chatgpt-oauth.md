@@ -1,6 +1,6 @@
 # ChatGPT OAuth Provider
 
-OmniBot supports OpenAI's official open-source **Sign in with ChatGPT** flow.
+ClawBot supports OpenAI's official open-source **Sign in with ChatGPT** flow.
 Eligible accounts can authorize their ChatGPT plan for Responses API requests.
 This integration does not read ChatGPT conversations or import an OpenAI API key.
 
@@ -8,7 +8,7 @@ This integration does not read ChatGPT conversations or import an OpenAI API key
 
 1. Open model provider settings and add/select a provider.
 2. Choose **ChatGPT** and select **Continue with ChatGPT**.
-3. Complete authorization in the system browser, then return to OmniBot.
+3. Complete authorization in the system browser, then return to ClawBot.
 4. Refresh the account's model list and select a model for the desired scene.
 
 Each provider profile holds one account/workspace registration. Add another
@@ -58,7 +58,7 @@ the provider removes its local registration as well.
 
 ## Supported scope
 
-This provider supports Xiaowan conversations, native text/image-understanding
+This provider supports ClawBot conversations, native text/image-understanding
 requests through `HttpController`, and compatible local ACP Agents through the
 native provider relay. These routes include tool calls and context compaction.
 Upstream requests use the public `https://api.openai.com/v1/responses` endpoint with
@@ -73,13 +73,13 @@ a separate Agent allowlist.
 
 | Agent | Shared ChatGPT OAuth Provider |
 | --- | --- |
-| Xiaowan | Supported through the native model client. |
+| ClawBot | Supported through the native model client. |
 | Codex, OpenCode, Kimi | Supported through the native relay and their Responses custom-provider adapters. |
 | Claude Code | Unsupported: its Messages protocol is incompatible with this Responses route. Select a compatible provider or another Agent. |
 | Custom ACP Agent | Requires a shared-provider adapter that supports this Responses route; an arbitrary launch command is insufficient. |
 | Remote PC Bridge | Manages authentication on the remote computer; it cannot use the Android loopback relay. |
 
-An incompatible adapter fails explicitly. OmniBot does not silently switch to
+An incompatible adapter fails explicitly. ClawBot does not silently switch to
 another provider or copy OAuth tokens into static CLI configuration. This flow
 does not provide image generation, speech APIs,
 embeddings, or the unsupported hosted Responses tools. Existing providers remain
@@ -145,7 +145,7 @@ preferences and a local callback, plus inspection of the final release APK:
 
 ```sh
 ./gradlew --no-daemon :baselib:connectedDebugAndroidTest \
-  -Pandroid.testInstrumentationRunnerArguments.class=cn.com.omnimind.baselib.llm.chatgpt.EncryptedChatGptCredentialStoreTest
+  -Pandroid.testInstrumentationRunnerArguments.class=com.clawbot.ai.baselib.llm.chatgpt.EncryptedChatGptCredentialStoreTest
 ./gradlew --no-daemon :app:assembleDevelopStandardRelease -Ptarget=lib/main_standard.dart
 python3 scripts/verify-chatgpt-oauth-release-schema.py \
   --apk app/build/outputs/apk/developStandard/release/app-develop-standard-release.apk \

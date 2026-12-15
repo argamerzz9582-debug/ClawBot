@@ -7,13 +7,13 @@ import 'package:ui/constants/storage_keys.dart';
 import 'package:ui/services/account_service.dart';
 import 'package:ui/services/storage_service.dart';
 import 'package:ui/theme/app_theme.dart';
-import 'package:ui/widgets/omni_glass.dart';
+import 'package:ui/widgets/clawbot_glass.dart';
 import 'package:ui/widgets/startup_account_prompt.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  const accountChannel = MethodChannel('cn.com.omnimind.bot/account');
+  const accountChannel = MethodChannel('com.clawbot.ai/account');
 
   setUp(() async {
     SharedPreferences.setMockInitialValues(<String, Object>{});
@@ -51,8 +51,8 @@ void main() {
         MaterialApp(
           navigatorKey: navigatorKey,
           theme: AppTheme.lightTheme,
-          locale: const Locale('zh'),
-          supportedLocales: const <Locale>[Locale('zh')],
+          locale: const Locale('en'),
+          supportedLocales: const <Locale>[Locale('en')],
           localizationsDelegates: const <LocalizationsDelegate<dynamic>>[
             GlobalMaterialLocalizations.delegate,
             GlobalWidgetsLocalizations.delegate,
@@ -80,7 +80,7 @@ void main() {
         findsOneWidget,
       );
       expect(find.byType(Dialog), findsNothing);
-      final panelRect = tester.getRect(find.byType(OmniGlassPanel));
+      final panelRect = tester.getRect(find.byType(ClawBotGlassPanel));
       expect(panelRect.bottom, closeTo(844, 1));
       final header = tester.widget<Image>(
         find.byKey(const ValueKey('startup-account-header-image')),
@@ -109,8 +109,8 @@ void main() {
         find.byKey(const Key('account-auth-mode-selector')),
         findsOneWidget,
       );
-      expect(find.text('登录小万账号'), findsNothing);
-      expect(find.text('账号用于同步登录状态和平台额度；登录后官方 AI 会作为可选渠道提供。'), findsNothing);
+      expect(find.text('登录ClawBot账号'), findsNothing);
+      expect(find.text('Your account syncs sessions and platform quota; official AI becomes an optional provider after sign-in.'), findsNothing);
       expect(
         tester
             .getSize(find.byKey(const ValueKey('startup-account-card-content')))
@@ -121,7 +121,7 @@ void main() {
         find.byKey(const ValueKey('submit-auth')),
       );
       expect(panelRect.bottom - 24 - submitRect.bottom, closeTo(16, 1));
-      expect(find.text('小万通灵，云启大千'), findsOneWidget);
+      expect(find.text('ClawBot psychic, cloud-enhaired'), findsOneWidget);
       final sloganRect = tester.getRect(
         find.byKey(const ValueKey('startup-account-slogan')),
       );
@@ -132,8 +132,8 @@ void main() {
       );
       expect(sloganAnimation.duration, const Duration(milliseconds: 420));
 
-      expect(find.text('不再提醒'), findsNothing);
-      expect(find.byTooltip('关闭并不再提醒'), findsOneWidget);
+      expect(find.text('Don\'t remind me again'), findsNothing);
+      expect(find.byTooltip('Close and don\'t remind me again'), findsOneWidget);
       await tester.tap(find.byKey(const ValueKey('startup-account-close')));
       await tester.pumpAndSettle();
       expect(find.byKey(const ValueKey('startup-account-card')), findsNothing);
@@ -182,9 +182,9 @@ void main() {
     expect(find.byKey(const ValueKey('account-login-email')), findsNothing);
     final retry = find.widgetWithText(FilledButton, 'Retry');
     expect(retry.hitTestable(), findsOneWidget);
-    expect(tester.getSize(find.byType(OmniGlassPanel)).height, lessThan(400));
+    expect(tester.getSize(find.byType(ClawBotGlassPanel)).height, lessThan(400));
     expect(
-      tester.getRect(find.byType(OmniGlassPanel)).bottom -
+      tester.getRect(find.byType(ClawBotGlassPanel)).bottom -
           tester.getRect(retry).bottom,
       lessThanOrEqualTo(32),
     );
@@ -315,7 +315,7 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      final loginHeight = tester.getSize(find.byType(OmniGlassPanel)).height;
+      final loginHeight = tester.getSize(find.byType(ClawBotGlassPanel)).height;
       final loginEmail = find.byKey(const ValueKey('account-login-email'));
       final loginPassword = find.byKey(
         const ValueKey('account-login-password'),
@@ -328,7 +328,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(
-        tester.getSize(find.byType(OmniGlassPanel)).height,
+        tester.getSize(find.byType(ClawBotGlassPanel)).height,
         greaterThan(loginHeight + 60),
       );
       final registerEmail = find.byKey(
@@ -346,7 +346,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(
-        tester.getSize(find.byType(OmniGlassPanel)).height,
+        tester.getSize(find.byType(ClawBotGlassPanel)).height,
         closeTo(loginHeight, 1),
       );
       expect(
@@ -411,7 +411,7 @@ void main() {
     await tester.ensureVisible(submit);
     await tester.pumpAndSettle();
     expect(submit.hitTestable(), findsOneWidget);
-    final panelRect = tester.getRect(find.byType(OmniGlassPanel));
+    final panelRect = tester.getRect(find.byType(ClawBotGlassPanel));
     final submitRect = tester.getRect(submit);
     expect(submitRect.top, greaterThan(panelRect.top));
     expect(submitRect.bottom, lessThanOrEqualTo(panelRect.bottom));
@@ -441,7 +441,7 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    expect(tester.getRect(find.byType(OmniGlassPanel)).bottom, closeTo(524, 1));
+    expect(tester.getRect(find.byType(ClawBotGlassPanel)).bottom, closeTo(524, 1));
     await tester.tap(find.byKey(const ValueKey('account-auth-mode-register')));
     await tester.pumpAndSettle();
     await tester.ensureVisible(

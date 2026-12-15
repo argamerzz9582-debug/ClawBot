@@ -4,7 +4,7 @@ plugins {
 }
 
 android {
-    namespace = "cn.com.omnimind.assists"
+    namespace = "com.clawbot.ai.assists"
     compileSdk = 37
 
     defaultConfig {

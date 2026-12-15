@@ -4,7 +4,7 @@ import 'package:ui/features/task/pages/execution_history/widgets/function_detail
 import 'package:ui/features/task/pages/execution_history/widgets/run_log_timeline_components.dart';
 import 'package:ui/theme/app_theme.dart';
 import 'package:ui/widgets/flclash/liquid_glass.dart';
-import 'package:ui/widgets/omni_glass.dart';
+import 'package:ui/widgets/clawbot_glass.dart';
 
 void main() {
   for (final function in [true, false]) {
@@ -25,7 +25,7 @@ void main() {
               onReplay: () => replayed++,
             );
 
-            final pane = find.byType(OmniGlassSheet);
+            final pane = find.byType(ClawBotGlassSheet);
             final original = tester.getRect(pane);
             expect(original.bottom, 844);
             _expectSafeContent(tester, bottom: 820);
@@ -84,7 +84,7 @@ void main() {
     ) async {
       _viewport(tester, width: 1024, bottom: 48);
       await _openSheet(tester, function: function, dark: false, glass: true);
-      final rect = tester.getRect(find.byType(OmniGlassSheet));
+      final rect = tester.getRect(find.byType(ClawBotGlassSheet));
       expect(rect.bottom, 844);
       expect(rect.width, 640);
       expect(rect.center.dx, 512);
@@ -98,7 +98,7 @@ void _expectSafeContent(WidgetTester tester, {required double bottom}) {
   final safeArea = tester.widget<SafeArea>(
     find
         .descendant(
-          of: find.byType(OmniGlassSheet),
+          of: find.byType(ClawBotGlassSheet),
           matching: find.byType(SafeArea),
         )
         .first,
@@ -134,7 +134,7 @@ Future<void> _openSheet(
       home: Builder(
         builder: (context) => Scaffold(
           body: TextButton(
-            onPressed: () => showOmniGlassBottomSheet<void>(
+            onPressed: () => showClawBotGlassBottomSheet<void>(
               context: context,
               isScrollControlled: true,
               backgroundColor: Colors.transparent,

@@ -9,7 +9,7 @@ class _ContextUsageRing extends StatelessWidget {
   Widget build(BuildContext context) {
     final normalized = ratio.isFinite ? ratio : 0.0;
     final progress = normalized.clamp(0.0, 1.0).toDouble();
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     final color = context.isDarkTheme
         ? normalized >= 1.0
               ? const Color(0xFFB97862)
@@ -67,11 +67,11 @@ class _ContextUsageRingButton extends StatefulWidget {
 }
 
 class _ContextUsageRingButtonState extends State<_ContextUsageRingButton> {
-  // 走 [showOverlayGlassPopup] 而不是 [showGlassPopup] —— 后者 push Navigator
-  // route,ModalRoute.didPush 会调 setFirstFocus 把焦点从 TextField 抢到 popup
-  // 的 FocusScope,TextField 失焦 → 软键盘塌陷 → 输入栏下沉 → 已经算好的 popup
-  // 锚点还停在"键盘弹起时的高位置",视觉上就是 tooltip 飘在原地、输入栏掉到底。
-  // 详见 glass_popup.dart 里 [OverlayGlassPopupHandle] 的文档。
+  // Go [showOverlayGlassPopup] instead of [showGlassPopup] — push Navigator
+  // route,ModalRoute.didPush Will adjust setFirstFocus Get the focus from Textfield to popup
+  // The FocusScope, TextField out of focus → Soft keyboard collapse → Input chamber sinking → already good popup
+  // The anchor point is also stopped at the "high position when the keyboard is bounced", and the visual is that the tooltip floats in place and the input field falls to the end.
+  // See the documentation for OverlayGlassPopupHandle in glass_popup.dart.
   OverlayGlassPopupHandle<void>? _handle;
   Timer? _autoDismissTimer;
 
@@ -85,7 +85,7 @@ class _ContextUsageRingButtonState extends State<_ContextUsageRingButton> {
 
   void _showTooltip(BuildContext anchorContext, String message) {
     if (_handle != null) {
-      // 二次点击当 toggle 关掉,免得反复点击堆叠多个 entry。
+      // Click twice when toggle turn off, so as not to repeatedly click on the stack of multiple entries.
       final h = _handle;
       _handle = null;
       _autoDismissTimer?.cancel();
@@ -106,8 +106,8 @@ class _ContextUsageRingButtonState extends State<_ContextUsageRingButton> {
       builder: (_) => _ContextUsageGlassTooltipBody(message: message),
     );
     _handle = handle;
-    // future resolve 后(任何一条 dismiss 路径触发,含 toggle / 自动 / tap-outside /
-    // back / 键盘塌陷)清空状态字段。
+    // After future resolve (any section of the path triggered, including toggle / automatic tap-outside /
+    // back / Keyboard collapse) Empty the status field.
     handle.future.whenComplete(() {
       if (!mounted) return;
       if (_handle == handle) {
@@ -125,7 +125,6 @@ class _ContextUsageRingButtonState extends State<_ContextUsageRingButton> {
 
   @override
   Widget build(BuildContext context) {
-    final english = Localizations.localeOf(context).languageCode == 'en';
     final hasUsage = widget.ratio?.isFinite == true;
     final ring = SizedBox(
       width: 22,
@@ -141,9 +140,7 @@ class _ContextUsageRingButtonState extends State<_ContextUsageRingButton> {
         ? '0%' +
               (widget.onLongPress == null
                   ? ''
-                  : english
-                  ? '\nLong press to adjust threshold'
-                  : '\n长按可调整阈值')
+                  : '\nLong press to adjust threshold')
         : '';
     final hasTooltip = tooltip.isEmpty == false;
     if (!hasTooltip && widget.onLongPress == null) {
@@ -152,7 +149,7 @@ class _ContextUsageRingButtonState extends State<_ContextUsageRingButton> {
     return Semantics(
       key: const ValueKey('chat-input-context-usage'),
       button: true,
-      label: english ? 'Context usage' : '上下文用量',
+      label: 'Context usage',
       value: tooltip,
       child: Builder(
         builder: (anchorContext) {
@@ -177,11 +174,11 @@ class _ContextUsageGlassTooltipBody extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     final textColor = palette.textPrimary;
     return ConstrainedBox(
       constraints: const BoxConstraints(maxWidth: 280),
-      child: OmniGlassPanel(
+      child: ClawBotGlassPanel(
         borderRadius: const BorderRadius.all(Radius.circular(14)),
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
         child: Text(

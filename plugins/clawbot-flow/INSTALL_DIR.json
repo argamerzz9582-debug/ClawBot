@@ -1,0 +1,10 @@
+{
+  "schema_version": "oob.component-install-layout.v1",
+  "component_id": "com.clawbot.ai.flow",
+  "android_runtime_skill_root": "<app-data>/workspace/.clawbot/skills/clawbot-flow-gui-runtime",
+  "shell_runtime_skill_root": "/workspace/.clawbot/skills/clawbot-flow-gui-runtime",
+  "android_developer_override_root": "<app-data>/workspace/.clawbot/clawbot-flow-developer/python",
+  "shell_developer_override_root": "/workspace/.clawbot/clawbot-flow-developer/python",
+  "editable_glob": "clawbot_flow/**/*.py",
+  "recovery": "clear_clawbot_flow_python_override"
+}

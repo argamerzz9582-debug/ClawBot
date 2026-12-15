@@ -1,21 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
 <paths xmlns:android="http://schemas.android.com/apk/res/android">
-    <!-- 外部存储下载目录 -->
+    <!-- External storage download directory -->
     <external-path
         name="downloads"
-        path="Download/OmnibotApp/" />
+        path="Download/ClawBotApp/" />
     
-    <!-- 外部存储根目录 -->
+    <!-- External storage root directory -->
     <external-path
         name="external"
         path="." />
     
-    <!-- 应用内部文件目录 -->
+    <!-- Application of internal file directories -->
     <files-path
         name="files"
         path="." />
     
-    <!-- 应用缓存目录 -->
+    <!-- Application cache directory -->
     <cache-path
         name="cache"
         path="." />

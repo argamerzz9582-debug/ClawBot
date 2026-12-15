@@ -17,12 +17,12 @@ test("the packaged stdio entrypoint speaks ACP v1 and exits on stdin close", { t
   const config = configFor(root, provider.url);
   mkdirSync(config.agentDir, { recursive: true });
   const modelsPath = join(config.agentDir, "models.json");
-  writeFileSync(modelsPath, JSON.stringify({ providers: { omnibot: config.provider } }));
+  writeFileSync(modelsPath, JSON.stringify({ providers: { clawbot: config.provider } }));
   const child = spawn(process.execPath, [fileURLToPath(new URL("../dist/index.js", import.meta.url))], {
     stdio: ["pipe", "pipe", "pipe"],
     env: {
-      ...process.env, PI_CODING_AGENT_DIR: config.agentDir, OMNIBOT_PI_MODELS_PATH: modelsPath,
-      OMNIBOT_PI_MODEL: config.modelId, OMNIBOT_PI_API_KEY: config.apiKey, OMNIBOT_PI_HEADERS: "{}",
+      ...process.env, PI_CODING_AGENT_DIR: config.agentDir, CLAWBOT_PI_MODELS_PATH: modelsPath,
+      CLAWBOT_PI_MODEL: config.modelId, CLAWBOT_PI_API_KEY: config.apiKey, CLAWBOT_PI_HEADERS: "{}",
     },
   });
   const exited = once(child, "exit");
@@ -35,7 +35,7 @@ test("the packaged stdio entrypoint speaks ACP v1 and exits on stdin close", { t
     .connect(ndJsonStream(Writable.toWeb(child.stdin), Readable.toWeb(child.stdout)));
   try {
     const initialized = await connection.agent.request(methods.agent.initialize, { protocolVersion: 1, clientCapabilities: {} });
-    assert.equal(initialized.agentInfo?.name, "omnibot-pi-acp");
+    assert.equal(initialized.agentInfo?.name, "clawbot-pi-acp");
     assert.equal(initialized.agentInfo?.version, VERSION);
     const session = await connection.agent.request(methods.agent.session.new, { cwd: root, mcpServers: [] });
     const result = await connection.agent.request(methods.agent.session.prompt, { sessionId: session.sessionId, prompt: [{ type: "text", text: "wire test" }] });

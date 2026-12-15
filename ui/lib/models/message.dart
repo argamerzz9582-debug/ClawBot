@@ -1,4 +1,4 @@
-/// 消息模型
+//The Message Model
 class Message {
   final int id;
   final String messageId;
@@ -18,7 +18,7 @@ class Message {
     required this.updatedAt,
   });
 
-  /// 从Map创建Message实例
+  //Creating a Message Instance from Map
   factory Message.fromMap(Map<dynamic, dynamic> map) {
     return Message(
       id: map['id'] as int? ?? 0,
@@ -31,7 +31,7 @@ class Message {
     );
   }
 
-  /// 将Message转换为Map
+  //Convert Message to Map
   Map<String, dynamic> toMap() {
     return {
       'id': id,

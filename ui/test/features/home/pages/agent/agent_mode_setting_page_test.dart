@@ -18,9 +18,9 @@ import 'package:ui/widgets/settings_ui.dart';
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  const agentRuntimeChannel = MethodChannel('cn.com.omnimind.bot/AgentRuntime');
+  const agentRuntimeChannel = MethodChannel('com.clawbot.ai/AgentRuntime');
   const pluginPlatformChannel = MethodChannel(
-    'cn.com.omnimind.bot/PluginPlatform',
+    'com.clawbot.ai/PluginPlatform',
   );
 
   setUp(() async {
@@ -82,7 +82,7 @@ void main() {
           if (call.method != 'agent/list') return null;
           return {
             'agents': [
-              _agent('xiaowan-acp', '小万', 'xiaowan', 'online'),
+              _agent('clawbot-acp', 'ClawBot', 'clawbot', 'online'),
               _agent('na-cloud', 'Na', 'na-cloud', 'offline'),
               _agent('claude-code-acp', 'Claude Code', 'claude', 'online'),
               _agent('codex-acp', 'Codex', 'codex', 'online'),
@@ -105,7 +105,7 @@ void main() {
         theme: AppTheme.lightTheme,
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
-        locale: const Locale('zh'),
+        locale: const Locale('en'),
         home: const AgentModeSettingPage(embedded: true),
       ),
     );
@@ -122,7 +122,7 @@ void main() {
     }
 
     expectOrder([
-      '小万',
+      'ClawBot',
       'Na',
       'Claude Code',
       'Codex',
@@ -134,7 +134,7 @@ void main() {
     ]);
     await tester.tap(find.text('可用 6'));
     await tester.pumpAndSettle();
-    expectOrder(['小万', 'Claude Code', 'Codex', 'Pi', 'Z Agent', 'A Agent']);
+    expectOrder(['ClawBot', 'Claude Code', 'Codex', 'Pi', 'Z Agent', 'A Agent']);
     expect(find.text('Na'), findsNothing);
     await tester.tap(find.text('不可用 3'));
     await tester.pumpAndSettle();
@@ -192,7 +192,7 @@ void main() {
             theme: AppTheme.lightTheme,
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
-            locale: const Locale('zh'),
+            locale: const Locale('en'),
             home: const AgentModeSettingPage(embedded: true),
           ),
         );
@@ -275,7 +275,7 @@ void main() {
       theme: AppTheme.lightTheme,
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
-      locale: const Locale('zh'),
+      locale: const Locale('en'),
       home: AgentModeSettingPage(embedded: true, active: active),
     );
     await tester.pumpWidget(page(true));
@@ -333,7 +333,7 @@ void main() {
       'no match',
     );
     await tester.pumpAndSettle();
-    expect(find.text('没有匹配的 Agent'), findsOneWidget);
+    expect(find.text('No matching Agents'), findsOneWidget);
     expect(find.text('Codex'), findsNothing);
     await tester.tap(find.byKey(const Key('agent-close-search')));
     await tester.pumpAndSettle();
@@ -383,9 +383,9 @@ void main() {
       final admittedPaths = <String>[];
       Page<dynamic> destination(GoRouterState state) {
         admittedPaths.add(state.uri.path);
-        final source = (state.extra! as Map)[omniContainerExtraKey];
-        expect(source, isA<OmniContainerSource>());
-        return (source as OmniContainerSource).createPage<dynamic>(
+        final source = (state.extra! as Map)[clawbotContainerExtraKey];
+        expect(source, isA<ClawBotContainerSource>());
+        return (source as ClawBotContainerSource).createPage<dynamic>(
           key: state.pageKey,
           child: const Scaffold(
             key: Key('agent-row-destination'),
@@ -416,7 +416,7 @@ void main() {
         MaterialApp.router(
           routerConfig: router,
           theme: AppTheme.lightTheme,
-          locale: const Locale('zh'),
+          locale: const Locale('en'),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
         ),
@@ -446,7 +446,7 @@ void main() {
         final row = find.byKey(Key('agent-config-${scenario.id}'));
         final source = find.ancestor(
           of: row,
-          matching: find.byType(OmniOpenContainer),
+          matching: find.byType(ClawBotOpenContainer),
         );
         final sourceRect = tester.getRect(source);
         final readsBeforeOpen = catalogReads;
@@ -498,7 +498,7 @@ void main() {
                 return [
                   {
                     'id': 'open_opencode_web',
-                    'pluginId': 'com.omnimind.agent-web',
+                    'pluginId': 'com.clawbot.agent-web',
                     'displayName': 'OpenCode Web',
                     'description':
                         'Open the local assistant workspace in your browser',
@@ -531,7 +531,7 @@ void main() {
           await tester.scrollUntilVisible(
             find.byKey(
               const Key(
-                'plugin-action-button-com.omnimind.agent-web/open_opencode_web',
+                'plugin-action-button-com.clawbot.agent-web/open_opencode_web',
               ),
             ),
             180,
@@ -617,7 +617,7 @@ void main() {
             theme: AppTheme.lightTheme,
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
-            locale: const Locale('zh'),
+            locale: const Locale('en'),
             home: const AgentModeSettingPage(),
           ),
         );
@@ -637,7 +637,7 @@ void main() {
         await tester.tap(find.byKey(const Key('agent-check-na-cloud')));
         await tester.pump();
         await tester.pump(const Duration(milliseconds: 400));
-        expect(find.text('助手检查通过'), findsOneWidget);
+        expect(find.text('Assistant is ready'), findsOneWidget);
         expect(
           calls.where((call) => call.method == 'agent/test'),
           hasLength(1),
@@ -685,7 +685,7 @@ void main() {
       MaterialApp(
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
-        locale: const Locale('zh'),
+        locale: const Locale('en'),
         home: const AgentModeSettingPage(),
       ),
     );
@@ -694,8 +694,8 @@ void main() {
     await tester.pumpAndSettle();
     await tester.pump(const Duration(seconds: 10));
     expect(find.byType(SettingsDetailSheet), findsOneWidget);
-    expect(find.text('安装未完成'), findsOneWidget);
-    expect(find.textContaining('网络是否需要登录'), findsOneWidget);
+    expect(find.text('Installation did not finish'), findsOneWidget);
+    expect(find.textContaining('whether your network requires sign-in'), findsOneWidget);
     expect(find.textContaining('SELF_SIGNED_CERT'), findsNothing);
     expect(calls, 1);
   });
@@ -732,7 +732,7 @@ void main() {
             theme: AppTheme.lightTheme,
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
-            locale: const Locale('zh'),
+            locale: const Locale('en'),
             home: const AgentModeSettingPage(),
           ),
         );
@@ -779,23 +779,23 @@ void main() {
           theme: AppTheme.lightTheme,
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
-          locale: const Locale('zh'),
+          locale: const Locale('en'),
           home: const AgentModeSettingPage(),
         ),
       );
       await tester.pumpAndSettle();
       await tester.tap(find.byKey(const Key('agent-check-codex-acp')));
       await tester.pumpAndSettle();
-      expect(find.text('安装已完成，但助手未能启动'), findsOneWidget);
+      expect(find.text('Installed, but the assistant could not start'), findsOneWidget);
       expect(find.textContaining('等待 Dispatch'), findsNothing);
       expect(find.text('ACP process exited unexpectedly'), findsNothing);
-      expect(find.text('助手未能启动，请重试；若仍失败，可重新安装。'), findsOneWidget);
+      expect(find.text('The assistant could not start. Try again, or reinstall if the problem continues.'), findsOneWidget);
       await tester.binding.handlePopRoute();
       await tester.pumpAndSettle();
       await tester.tap(find.byKey(const Key('agent-check-codex-acp')));
       await tester.pumpAndSettle();
       expect(attempts, 2);
-      expect(find.text('助手安装成功'), findsOneWidget);
+      expect(find.text('Assistant installed'), findsOneWidget);
     },
   );
 
@@ -812,7 +812,7 @@ void main() {
         theme: AppTheme.lightTheme,
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
-        locale: const Locale('zh'),
+        locale: const Locale('en'),
         home: const AgentModeSettingPage(),
       ),
     );
@@ -826,28 +826,28 @@ void main() {
     expect(find.text('Kimi Code'), findsOneWidget);
     expect(find.textContaining('Kimi Code ACP Agent'), findsNothing);
     expect(find.textContaining('ACP initialize'), findsNothing);
-    expect(find.text('可用'), findsWidgets);
-    expect(find.text('未安装'), findsOneWidget);
-    expect(find.text('启动失败'), findsOneWidget);
+    expect(find.text('Available'), findsWidgets);
+    expect(find.text('Not installed'), findsOneWidget);
+    expect(find.text('Could not start'), findsOneWidget);
     expect(find.text('全部 4'), findsOneWidget);
-    expect(find.text('预置 Agent'), findsOneWidget);
+    expect(find.text('Built-in Agents'), findsOneWidget);
     expect(find.text('官方 Agent'), findsNothing);
-    expect(find.text('官方'), findsNothing);
+    expect(find.text('Official'), findsNothing);
     expect(find.textContaining('统一 API'), findsNothing);
     expect(find.byType(PopupMenuButton<String>), findsNothing);
     expect(find.text('初始化检测'), findsNothing);
-    expect(find.text('重新检测'), findsOneWidget);
-    expect(find.byTooltip('重新检测'), findsOneWidget);
-    expect(find.text('重新安装'), findsOneWidget);
-    expect(find.text('配置'), findsNothing);
+    expect(find.text('Check again'), findsOneWidget);
+    expect(find.byTooltip('Check again'), findsOneWidget);
+    expect(find.text('Reinstall'), findsOneWidget);
+    expect(find.text('Configure'), findsNothing);
     expect(find.byKey(const Key('agent-navigation-codex-acp')), findsOneWidget);
-    expect(find.text('安装'), findsNothing);
+    expect(find.text('Install'), findsNothing);
     // All assistants retain configuration access, including failed startup.
     // Installation stays on the separate action button.
     expect(find.byIcon(LucideIcons.chevronRight), findsNWidgets(7));
-    expect(find.byType(OmniSettingsGroup), findsNWidgets(3));
+    expect(find.byType(ClawBotSettingsGroup), findsNWidgets(3));
     expect(find.text('4 位 Agent'), findsNothing);
-    expect(find.text('版本未检测'), findsNothing);
+    expect(find.text('Version not checked'), findsNothing);
     expect(
       find.text('Na · 云端个人助手'),
       findsNothing,
@@ -861,9 +861,9 @@ void main() {
         1,
       ),
     );
-    expect(find.text('远程 PC Bridge'), findsOneWidget);
-    expect(find.text('通用配置'), findsOneWidget);
-    expect(find.text('维护'), findsOneWidget);
+    expect(find.text('Remote PC Bridge'), findsOneWidget);
+    expect(find.text('General'), findsOneWidget);
+    expect(find.text('Maintenance'), findsOneWidget);
     expect(find.text('使用'), findsNothing);
     expect(find.text('当前使用'), findsNothing);
     expect(find.text('Use Agent'), findsNothing);
@@ -904,7 +904,7 @@ void main() {
         theme: AppTheme.lightTheme,
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
-        locale: const Locale('zh'),
+        locale: const Locale('en'),
         home: const AgentModeSettingPage(),
       ),
     );
@@ -922,10 +922,10 @@ void main() {
       find.byWidgetPredicate((widget) => widget is AlertDialog),
       findsNothing,
     );
-    expect(find.text('助手检查通过'), findsOneWidget);
+    expect(find.text('Assistant is ready'), findsOneWidget);
     expect(find.textContaining('prompt: true'), findsNothing);
-    expect(find.text('助手已准备好，可以开始对话。'), findsOneWidget);
-    expect(find.text('完成'), findsNothing);
+    expect(find.text('The assistant is ready to chat.'), findsOneWidget);
+    expect(find.text('Done'), findsNothing);
     expect(tester.getSize(resultSheet).width, 640);
 
     await tester.tapAt(const Offset(20, 20));
@@ -946,13 +946,13 @@ void main() {
           theme: AppTheme.lightTheme,
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
-          locale: const Locale('zh'),
+          locale: const Locale('en'),
           home: const AgentModeSettingPage(),
         ),
       );
       await tester.pumpAndSettle();
 
-      final addButton = find.byTooltip('添加自定义 ACP Agent');
+      final addButton = find.byTooltip('Add custom ACP Agent');
       await tester.tap(addButton);
       await tester.pumpAndSettle();
       final dialog = find.byWidgetPredicate((widget) => widget is AlertDialog);
@@ -962,10 +962,10 @@ void main() {
       );
       await tester.tap(dialogFields.first);
       await tester.enterText(dialogFields.first, 'Custom Agent');
-      await tester.tap(find.widgetWithText(TextButton, '取消'));
+      await tester.tap(find.widgetWithText(TextButton, 'Cancel'));
       await tester.pumpAndSettle();
 
-      expect(find.text('添加自定义 ACP Agent'), findsNothing);
+      expect(find.text('Add custom ACP Agent'), findsNothing);
       expect(tester.takeException(), isNull);
 
       await tester.tap(addButton);
@@ -979,7 +979,7 @@ void main() {
       await tester.binding.handlePopRoute();
       await tester.pumpAndSettle();
 
-      expect(find.text('添加自定义 ACP Agent'), findsNothing);
+      expect(find.text('Add custom ACP Agent'), findsNothing);
       expect(tester.takeException(), isNull);
     },
   );
@@ -1032,7 +1032,7 @@ void main() {
         theme: AppTheme.lightTheme,
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
-        locale: const Locale('zh'),
+        locale: const Locale('en'),
         home: const AgentModeSettingPage(),
       );
 
@@ -1044,7 +1044,7 @@ void main() {
       // The page-ready gate publishes the preparation stream after the frame.
       await tester.pump();
 
-      expect(find.text('后台安装 / 升级中'), findsOneWidget);
+      expect(find.text('Installing / updating'), findsOneWidget);
       expect(
         tester
             .widget<IconButton>(
@@ -1053,16 +1053,16 @@ void main() {
             .onPressed,
         isNull,
       );
-      await tester.tap(find.byTooltip('添加自定义 ACP Agent'));
+      await tester.tap(find.byTooltip('Add custom ACP Agent'));
       await tester.pump(const Duration(milliseconds: 400));
-      expect(find.text('添加自定义 ACP Agent'), findsOneWidget);
+      expect(find.text('Add custom ACP Agent'), findsOneWidget);
 
       await tester.pumpWidget(const SizedBox.shrink());
       await tester.pump();
       await tester.pumpWidget(buildPage());
       await tester.pump(const Duration(milliseconds: 500));
       await tester.pump();
-      expect(find.text('后台安装 / 升级中'), findsOneWidget);
+      expect(find.text('Installing / updating'), findsOneWidget);
 
       await tester.tap(find.byKey(const Key('agent-navigation-kimi-code-acp')));
       await tester.pump();
@@ -1073,7 +1073,7 @@ void main() {
         'error': 'expected test completion',
       });
       await tester.pump(const Duration(milliseconds: 500));
-      expect(find.text('后台安装 / 升级中'), findsNothing);
+      expect(find.text('Installing / updating'), findsNothing);
     },
   );
 
@@ -1109,14 +1109,14 @@ void main() {
           theme: AppTheme.lightTheme,
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
-          locale: const Locale('zh'),
+          locale: const Locale('en'),
           home: const AgentModeSettingPage(embedded: true),
         ),
       );
       await tester.pumpAndSettle();
-      expect(find.text('自定义 Agent'), findsOneWidget);
-      expect(find.text('预置 Agent'), findsNothing);
-      expect(find.text('插件：可通过助手创建和安装'), findsNothing);
+      expect(find.text('Custom Agents'), findsOneWidget);
+      expect(find.text('Built-in Agents'), findsNothing);
+      expect(find.text('Plugins: create and install through the assistant'), findsNothing);
       await tester.scrollUntilVisible(
         find.byKey(const Key('agent-version-details')),
         160,
@@ -1124,7 +1124,7 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(find.byKey(const Key('agent-version-details')));
       await tester.pumpAndSettle();
-      expect(find.text('插件：可通过助手创建和安装'), findsOneWidget);
+      expect(find.text('Plugins: create and install through the assistant'), findsOneWidget);
       expect(
         find.descendant(
           of: find.byType(SettingsDetailSheet),
@@ -1147,7 +1147,7 @@ void main() {
             return <Map<String, dynamic>>[
               <String, dynamic>{
                 'id': 'open_opencode_web',
-                'pluginId': 'com.omnimind.agent-web',
+                'pluginId': 'com.clawbot.agent-web',
                 'displayName': 'OpenCode Web',
                 'description': 'Open OpenCode Web',
                 'presentation': <String, dynamic>{
@@ -1186,7 +1186,7 @@ void main() {
         theme: AppTheme.lightTheme,
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
-        locale: const Locale('zh'),
+        locale: const Locale('en'),
         home: const AgentModeSettingPage(),
       ),
     );
@@ -1198,7 +1198,7 @@ void main() {
     await tester.tap(
       find.byKey(
         const Key(
-          'plugin-action-button-com.omnimind.agent-web/open_opencode_web',
+          'plugin-action-button-com.clawbot.agent-web/open_opencode_web',
         ),
       ),
     );
@@ -1206,7 +1206,7 @@ void main() {
 
     final invocation = calls.lastWhere((call) => call.method == 'invokeAction');
     expect(invocation.arguments, <String, Object?>{
-      'pluginId': 'com.omnimind.agent-web',
+      'pluginId': 'com.clawbot.agent-web',
       'actionId': 'open_opencode_web',
       'arguments': <String, dynamic>{},
     });
@@ -1225,7 +1225,7 @@ void main() {
             return <Map<String, dynamic>>[
               <String, dynamic>{
                 'id': 'open_kimi_web',
-                'pluginId': 'com.omnimind.agent-web',
+                'pluginId': 'com.clawbot.agent-web',
                 'displayName': 'Kimi Code Web',
                 'description': 'Open Kimi Code Web',
                 'presentation': <String, dynamic>{
@@ -1279,22 +1279,22 @@ void main() {
         theme: AppTheme.lightTheme,
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
-        locale: const Locale('zh'),
+        locale: const Locale('en'),
         home: const AgentModeSettingPage(),
       ),
     );
     await tester.pumpAndSettle();
 
-    expect(find.text('运行中'), findsOneWidget);
+    expect(find.text('Running'), findsOneWidget);
     expect(
       find.byKey(
-        const Key('plugin-action-stop-com.omnimind.agent-web/open_kimi_web'),
+        const Key('plugin-action-stop-com.clawbot.agent-web/open_kimi_web'),
       ),
       findsOneWidget,
     );
     await tester.tap(
       find.byKey(
-        const Key('plugin-action-stop-com.omnimind.agent-web/open_kimi_web'),
+        const Key('plugin-action-stop-com.clawbot.agent-web/open_kimi_web'),
       ),
     );
     await tester.pump();
@@ -1306,14 +1306,14 @@ void main() {
           (call.arguments as Map)['actionId'] == 'stop_kimi_web',
     );
     expect(stopInvocation.arguments, <String, Object?>{
-      'pluginId': 'com.omnimind.agent-web',
+      'pluginId': 'com.clawbot.agent-web',
       'actionId': 'stop_kimi_web',
       'arguments': <String, dynamic>{},
     });
-    expect(find.text('运行中'), findsNothing);
+    expect(find.text('Running'), findsNothing);
     expect(
       find.byKey(
-        const Key('plugin-action-button-com.omnimind.agent-web/open_kimi_web'),
+        const Key('plugin-action-button-com.clawbot.agent-web/open_kimi_web'),
       ),
       findsOneWidget,
     );

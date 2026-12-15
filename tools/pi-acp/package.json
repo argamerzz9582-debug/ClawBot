@@ -1,15 +1,15 @@
 {
-  "name": "@omnibot/pi-acp",
+  "name": "@clawbot/pi-acp",
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "OmniBot ACP adapter for the official Pi SDK",
+  "description": "ClawBot ACP adapter for the official Pi SDK",
   "license": "SEE LICENSE IN LICENSE",
   "engines": {
     "node": ">=22.19.0"
   },
   "bin": {
-    "omnibot-pi-acp": "dist/index.js"
+    "clawbot-pi-acp": "dist/index.js"
   },
   "scripts": {
     "build": "tsc",

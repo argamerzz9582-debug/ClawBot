@@ -240,7 +240,7 @@ class AgentEventReducer {
                   // after a streamed turn has completed, so it must not be rejected
                   // merely because the notification has no turn id.
                   sessionUpdate != 'usage_update' &&
-                  // Session metadata is not owned by a prompt turn. Xiaowan used
+                  // Session metadata is not owned by a prompt turn. ClawBot used
                   // this information to keep the conversation title in sync, so it
                   // must reach the host even when it arrives between turns.
                   sessionUpdate != 'session_info_update' &&
@@ -304,7 +304,7 @@ class AgentEventReducer {
           handled: true,
           method: method,
           compatibilityWarning: shouldWarnUser
-              ? 'ACP 事件缺少 turnId，已隔离本轮事件。请更新 Harness 后重试。'
+              ? 'The ACP event is missing turnId and this round of events is isolated. Please retry after updating Harness.'
               : null,
         );
       }
@@ -447,13 +447,13 @@ class AgentEventReducer {
       );
       // An item or terminal event without a turn cannot be safely assigned to
       // the active run. Guessing here lets a delayed old Harness event mutate
-      // a newer Xiaowan turn, so quarantine it instead.
+      // a newer ClawBot turn, so quarantine it instead.
       return AgentReduceResult(
         handled: true,
         method: method,
         threadId: threadId,
         compatibilityWarning: shouldWarnUser
-            ? 'ACP 事件缺少 turnId，已隔离本轮事件。请更新 Harness 后重试。'
+            ? 'The ACP event is missing turnId and this round of events is isolated. Please retry after updating Harness.'
             : null,
       );
     }
@@ -1700,12 +1700,12 @@ class AgentEventReducer {
   String _pendingAcpPerformanceKey({
     required String parentTaskId,
     required String entryId,
-  }) => '$parentTaskId\u0000$entryId';
+  }) => '$parentTaskId\u{0000}$entryId';
 
   String _pendingAcpReasoningDataKey({
     required String parentTaskId,
     required String entryId,
-  }) => '$parentTaskId\u0000$entryId';
+  }) => '$parentTaskId\u{0000}$entryId';
 
   bool _hasAgentMessage(ChatConversationRuntimeState runtime, String entryId) {
     return runtime.messages.any(
@@ -1754,7 +1754,7 @@ class AgentEventReducer {
   String _pendingAcpAssistantPresentationKey({
     required String parentTaskId,
     required String entryId,
-  }) => '$parentTaskId\u0000$entryId';
+  }) => '$parentTaskId\u{0000}$entryId';
 
   void _writeAcpPerformanceMetrics(
     ChatConversationRuntimeState runtime, {
@@ -1790,7 +1790,7 @@ class AgentEventReducer {
       'text': (content['text'] ?? '').toString(),
       'id': entryId,
       'agentRetrying': true,
-      'agentRetryStatusText': _extractText(retry['message']) ?? '正在重试…',
+      'agentRetryStatusText': _extractText(retry['message']) ?? 'Try again...',
       if (_asInt(retry['count']) != null)
         'agentRetryCount': _asInt(retry['count']),
       if (_asInt(retry['maxRetries']) != null)
@@ -1991,15 +1991,15 @@ class AgentEventReducer {
           cardId: cardId,
           taskId: parentTaskId,
           toolType: 'audio',
-          title: _string(item['title']) ?? '音频',
+          title: _string(item['title']) ?? 'Audio',
           status: 'success',
-          summary: _string(item['title']) ?? '音频',
+          summary: _string(item['title']) ?? 'Audio',
           progress: '',
           raw: <String, dynamic>{
             'type': 'acp_audio',
             'toolType': 'audio',
             'toolName': 'assistant_media',
-            'title': _string(item['title']) ?? '音频',
+            'title': _string(item['title']) ?? 'Audio',
             if (audioDataUrl != null) 'audioDataUrl': audioDataUrl,
             if (audioUrl != null) 'audioUrl': audioUrl,
             if (item['mimeType'] != null) 'mimeType': item['mimeType'],
@@ -2022,15 +2022,15 @@ class AgentEventReducer {
         cardId: cardId,
         taskId: parentTaskId,
         toolType: 'image',
-        title: _string(item['title']) ?? '图片',
+        title: _string(item['title']) ?? 'Images',
         status: 'success',
-        summary: _string(item['title']) ?? '图片',
+        summary: _string(item['title']) ?? 'Images',
         progress: '',
         raw: <String, dynamic>{
           'type': 'image',
           'toolType': 'image',
           'toolName': 'assistant_media',
-          'title': _string(item['title']) ?? '图片',
+          'title': _string(item['title']) ?? 'Images',
           if (imageDataUrl != null) 'imageDataUrl': imageDataUrl,
           if (imageUrl != null) 'imageUrl': imageUrl,
           if (item['mimeType'] != null) 'mimeType': item['mimeType'],
@@ -2278,7 +2278,7 @@ class AgentEventReducer {
       taskId: taskId,
       toolType: (presentation['toolType'] ?? existing?['toolType'] ?? 'tool')
           .toString(),
-      title: (existing?['toolTitle'] ?? existing?['displayName'] ?? '工具')
+      title: (existing?['toolTitle'] ?? existing?['displayName'] ?? 'Tool')
           .toString(),
       status: existingStatus,
       summary: textDelta,
@@ -3525,7 +3525,7 @@ class AgentEventReducer {
         runtime,
         parentTaskId: ownerTaskId,
         entryId: '$ownerTaskId-cancelled',
-        delta: '任务已取消',
+        delta: 'Task canceled',
         isFinal: true,
         replace: true,
       );
@@ -3669,7 +3669,7 @@ class AgentEventReducer {
       cardId: cardId,
       taskId: taskId,
       toolType: 'status',
-      title: '本轮执行失败',
+      title: 'Failure of this round',
       status: 'error',
       summary: detail,
       progress: detail,
@@ -4887,7 +4887,7 @@ class AgentEventReducer {
         (normalized.contains('agent') &&
             (normalized.contains('input') ||
                 normalized.contains('question'))) ||
-        (normalized.contains('需要') && normalized.contains('输入'));
+        (normalized.contains('\u{9700}\u{8981}') && normalized.contains('\u{8f93}\u{5165}'));
   }
 
   _AgentQuestion _firstQuestion(Map<String, dynamic> params) {
@@ -4975,12 +4975,12 @@ class AgentEventReducer {
       detail:
           [
             if (detail != null) detail,
-            if (choices.isNotEmpty) '可选：${choices.join('、')}',
+            if (choices.isNotEmpty) 'Available from: ${choices.join(', ')}',
           ].join('\n').trim().isEmpty
           ? title ?? 'Agent needs input'
           : [
               if (detail != null) detail,
-              if (choices.isNotEmpty) '可选：${choices.join('、')}',
+              if (choices.isNotEmpty) 'Available from: ${choices.join(', ')}',
             ].join('\n'),
     );
   }
@@ -5470,7 +5470,7 @@ Map<String, dynamic> _projectAcpToolCall(
         ? _decodeAcpJsonValue(update['rawOutput'] as String)
         : update['rawOutput'],
   );
-  // Xiaowan and a few ACP bridges carry progress metadata in rawInput on
+  // ClawBot and a few ACP bridges carry progress metadata in rawInput on
   // `tool_call_update` (the official ACP shape has no dedicated extension
   // field). Promote the shared presentation fields from that envelope too;
   // otherwise subagent progress remains hidden in argsJson and the UI only
@@ -5613,7 +5613,7 @@ List<Map<String, dynamic>> _acpAssistantMedia(Object? value) {
         else
           'imageUrl': normalizedImage,
         'mimeType': _string(block['mimeType']) ?? 'image/png',
-        'title': _string(block['title']) ?? _string(block['name']) ?? '图片',
+        'title': _string(block['title']) ?? _string(block['name']) ?? 'Images',
       });
       return;
     }
@@ -5625,7 +5625,7 @@ List<Map<String, dynamic>> _acpAssistantMedia(Object? value) {
         else
           'audioUrl': normalizedAudio,
         'mimeType': _string(block['mimeType']) ?? 'audio/mpeg',
-        'title': _string(block['title']) ?? _string(block['name']) ?? '音频',
+        'title': _string(block['title']) ?? _string(block['name']) ?? 'Audio',
       });
       return;
     }
@@ -5658,7 +5658,7 @@ List<Map<String, dynamic>> _acpAssistantMedia(Object? value) {
       'title':
           _string(block['title']) ??
           _string(block['name']) ??
-          (isAudio ? '音频' : '图片'),
+          (isAudio ? 'Audio' : 'Images'),
     });
   }
 
@@ -5669,7 +5669,7 @@ List<Map<String, dynamic>> _acpAssistantMedia(Object? value) {
 /// Projects non-image ACP resources into the existing artifact card.
 ///
 /// This is shared by assistant messages and tool content. It is the bridge
-/// from the official ACP content union back to the old Xiaowan artifact route:
+/// from the official ACP content union back to the old ClawBot artifact route:
 /// links keep their URI, while embedded resources retain their text/blob when
 /// a host-resolvable URI is present. Image resources remain on the image-card
 /// route handled by [_acpAssistantMedia].
@@ -6141,7 +6141,7 @@ String _acpReasoningText(
   }
   final memoryItems = _acpStringList(memoryActions);
   if (memoryItems.isNotEmpty) {
-    lines.add('记忆：${memoryItems.join('、')}');
+    lines.add('Memory: ${memoryItems.join(', ')}');
   }
   return lines.isEmpty
       ? (metadataText?.isNotEmpty == true ? metadataText! : fallback)
@@ -6213,7 +6213,7 @@ Map<String, dynamic> _acpStructuredToolOutput(Map<String, dynamic>? output) {
     if (result != null) 'result': result,
   };
 
-  // The old Xiaowan adapter put clarification and permission facts both at
+  // The old ClawBot adapter put clarification and permission facts both at
   // the result envelope and inside `result`. ACP intentionally does not
   // constrain rawOutput, so make that shape available to the shared card
   // parser without requiring each Harness to duplicate this flattening.
@@ -6223,7 +6223,7 @@ Map<String, dynamic> _acpStructuredToolOutput(Map<String, dynamic>? output) {
   if (resultMap != null) {
     // ACP deliberately leaves rawOutput application-defined. Several ACP
     // clients wrap their concrete result in `result` (for example a
-    // ContextResult containing a terminal result), while Xiaowan historically
+    // ContextResult containing a terminal result), while ClawBot historically
     // placed the same fields at the envelope level. Promote the nested facts
     // once here so every Harness reaches the existing card routes equally.
     final nestedToolType = _string(resultMap['toolType']);
@@ -6560,7 +6560,7 @@ class AcpLegacyEventAdapter {
               if (source['retryCount'] != null) 'count': source['retryCount'],
               if (source['maxRetries'] != null)
                 'maxRetries': source['maxRetries'],
-              'message': source['message'] ?? '正在重试…',
+              'message': source['message'] ?? 'Try again...',
               if (source['reason'] != null) 'reason': source['reason'],
             },
           },

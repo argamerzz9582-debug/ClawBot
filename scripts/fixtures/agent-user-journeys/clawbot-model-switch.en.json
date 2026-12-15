@@ -1,0 +1,21 @@
+{
+  "name": "ClawBot user journey: switch Provider and then switch model in the same session",
+  "preconditions": "Chinese chat page, idle ClawBot conversation, empty composer. A configured real Provider must offer GLM-5.1 and GLM-5.2.",
+  "steps": [
+    {"action": "expect", "text": "Model & settings", "timeoutMs": 30000},
+    {"action": "tap", "label": "Model & settings"},
+    {"action": "expect", "text": "Model", "timeoutMs": 60000},
+    {"action": "tap", "label": "Model"},
+    {"action": "search", "hint": "Search model ID", "text": "GLM-5.2"},
+    {"action": "tap", "label": "GLM-5.2"},
+    {"action": "send", "marker": "CLAWBOT_GLM52_UI_OK"},
+    {"action": "reply", "text": "CLAWBOT_GLM52_UI_OK", "timeoutMs": 180000},
+    {"action": "tap", "label": "Model & settings"},
+    {"action": "expect", "text": "GLM-5.2", "timeoutMs": 30000},
+    {"action": "tap", "label": "Model"},
+    {"action": "search", "hint": "Search model ID", "text": "GLM-5.1"},
+    {"action": "tap", "label": "GLM-5.1"},
+    {"action": "send", "marker": "CLAWBOT_GLM51_UI_OK"},
+    {"action": "reply", "text": "CLAWBOT_GLM51_UI_OK", "timeoutMs": 180000}
+  ]
+}

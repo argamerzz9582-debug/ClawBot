@@ -7,7 +7,7 @@ import 'package:ui/theme/app_colors.dart';
 import 'package:ui/theme/app_theme.dart';
 import 'package:ui/theme/app_theme_controller.dart';
 import 'package:ui/theme/app_theme_mode.dart';
-import 'package:ui/theme/omni_theme_palette.dart';
+import 'package:ui/theme/clawbot_theme_palette.dart';
 import 'package:ui/theme/theme_context.dart';
 import 'package:ui/widgets/common_app_bar.dart';
 
@@ -57,8 +57,8 @@ void main() {
 
   test('direct color overrides preserve every light and dark scheme role', () {
     for (final (theme, palette, onAccent) in [
-      (AppTheme.lightTheme, OmniThemePalette.light, Colors.white),
-      (AppTheme.darkTheme, OmniThemePalette.dark, const Color(0xFF161616)),
+      (AppTheme.lightTheme, ClawBotThemePalette.light, Colors.white),
+      (AppTheme.darkTheme, ClawBotThemePalette.dark, const Color(0xFF161616)),
     ]) {
       final isDark = theme.brightness == Brightness.dark;
       // The previous construction generated all roles before overriding them.
@@ -94,14 +94,14 @@ void main() {
             surfaceContainerHigh: palette.surfaceElevated,
             surfaceContainerHighest: palette.surfaceElevated,
             inverseSurface: isDark
-                ? OmniThemePalette.light.surfacePrimary
-                : OmniThemePalette.dark.surfacePrimary,
+                ? ClawBotThemePalette.light.surfacePrimary
+                : ClawBotThemePalette.dark.surfacePrimary,
             onInverseSurface: isDark
-                ? OmniThemePalette.light.textPrimary
-                : OmniThemePalette.dark.textPrimary,
+                ? ClawBotThemePalette.light.textPrimary
+                : ClawBotThemePalette.dark.textPrimary,
             inversePrimary: isDark
-                ? OmniThemePalette.light.accentPrimary
-                : OmniThemePalette.dark.accentPrimary,
+                ? ClawBotThemePalette.light.accentPrimary
+                : ClawBotThemePalette.dark.accentPrimary,
             outline: palette.borderStrong,
             outlineVariant: palette.borderSubtle,
             surfaceTint: Colors.transparent,
@@ -149,11 +149,11 @@ void main() {
               themeMode: ref.watch(appThemeModeProvider).materialThemeMode,
               home: Builder(
                 builder: (context) => Scaffold(
-                  backgroundColor: context.omniPalette.pageBackground,
+                  backgroundColor: context.clawbotPalette.pageBackground,
                   appBar: const CommonAppBar(title: '主题', primary: true),
                   body: Container(
                     key: const ValueKey('surface'),
-                    color: context.omniPalette.surfacePrimary,
+                    color: context.clawbotPalette.surfacePrimary,
                   ),
                 ),
               ),
@@ -168,15 +168,15 @@ void main() {
 
     expect(
       tester.widget<Scaffold>(find.byType(Scaffold)).backgroundColor,
-      OmniThemePalette.dark.pageBackground,
+      ClawBotThemePalette.dark.pageBackground,
     );
     expect(
       tester.widget<AppBar>(find.byType(AppBar)).backgroundColor,
-      OmniThemePalette.dark.pageBackground,
+      ClawBotThemePalette.dark.pageBackground,
     );
     expect(
       tester.widget<Container>(find.byKey(const ValueKey('surface'))).color,
-      OmniThemePalette.dark.surfacePrimary,
+      ClawBotThemePalette.dark.surfacePrimary,
     );
 
     binding.platformDispatcher.platformBrightnessTestValue = Brightness.light;
@@ -185,15 +185,15 @@ void main() {
 
     expect(
       tester.widget<Scaffold>(find.byType(Scaffold)).backgroundColor,
-      OmniThemePalette.light.pageBackground,
+      ClawBotThemePalette.light.pageBackground,
     );
     expect(
       tester.widget<AppBar>(find.byType(AppBar)).backgroundColor,
-      OmniThemePalette.light.pageBackground,
+      ClawBotThemePalette.light.pageBackground,
     );
     expect(
       tester.widget<Container>(find.byKey(const ValueKey('surface'))).color,
-      OmniThemePalette.light.surfacePrimary,
+      ClawBotThemePalette.light.surfacePrimary,
     );
   });
 }

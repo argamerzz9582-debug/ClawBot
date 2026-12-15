@@ -395,7 +395,7 @@ function upstreamRequestInit(etag) {
   const headers = {
     accept: "application/json",
     "cache-control": "no-cache",
-    "user-agent": "OpenOmniBot-model-catalog-sync/1.0",
+    "user-agent": "ClawBot-model-catalog-sync/1.0",
   };
   if (etag) headers["if-none-match"] = etag;
   return {
@@ -635,12 +635,12 @@ function loadConfig(env = process.env) {
     requiredValue(env.AWS_SECRET_ACCESS_KEY, "AWS_SECRET_ACCESS_KEY");
   } else {
     backendUrl = httpsUrl(
-      String(env.OMNIBOT_BACKEND_URL || "https://omnibot.omnimind.com.cn"),
-      "OMNIBOT_BACKEND_URL",
+      String(env.CLAWBOT_BACKEND_URL || "https://omnibot.omnimind.com.cn"),
+      "CLAWBOT_BACKEND_URL",
     ).replace(/\/+$/g, "");
     backendToken = requiredValue(
-      env.OMNIBOT_BACKEND_TOKEN || env.APP_UPDATE_WORKER_TOKEN,
-      "OMNIBOT_BACKEND_TOKEN or APP_UPDATE_WORKER_TOKEN",
+      env.CLAWBOT_BACKEND_TOKEN || env.APP_UPDATE_WORKER_TOKEN,
+      "CLAWBOT_BACKEND_TOKEN or APP_UPDATE_WORKER_TOKEN",
     );
   }
   const upstreamUrl = httpsUrl(

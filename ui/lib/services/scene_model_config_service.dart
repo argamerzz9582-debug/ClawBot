@@ -175,7 +175,7 @@ class SceneVoiceConfig {
   const SceneVoiceConfig({
     this.autoPlay = false,
     this.voiceId = 'default_zh',
-    this.stylePreset = '默认',
+    this.stylePreset = '\u{9ed8}\u{8ba4}',
     this.customStyle = '',
     this.ttsMode = ttsModeBuiltin,
     this.customCurlCommand = '',
@@ -208,7 +208,7 @@ class SceneVoiceConfig {
     return SceneVoiceConfig(
       autoPlay: map?['autoPlay'] == true,
       voiceId: (map?['voiceId'] ?? 'default_zh').toString(),
-      stylePreset: (map?['stylePreset'] ?? '默认').toString(),
+      stylePreset: (map?['stylePreset'] ?? '\u{9ed8}\u{8ba4}').toString(),
       customStyle: (map?['customStyle'] ?? '').toString(),
       ttsMode: (map?['ttsMode'] ?? ttsModeBuiltin).toString(),
       // Native credentials are write-only. Discard any legacy value even if an

@@ -4,9 +4,9 @@ import 'package:ui/models/chat_message_model.dart';
 import 'package:ui/models/conversation_model.dart';
 import 'package:ui/models/conversation_thread_target.dart';
 import 'package:ui/services/assists_core_service.dart';
-import 'package:ui/services/omnibot_resource_service.dart';
+import 'package:ui/services/clawbot_resource_service.dart';
 
-/// 对话历史持久化服务
+/// Dialogue History of Persistence Service
 class ConversationHistoryService {
   // Acknowledged immutable display objects only, weakly held. No JSON hashing of history.
   // A fresh process submits its visible page once. Failed writes are not acknowledged.
@@ -17,7 +17,7 @@ class ConversationHistoryService {
   static void resetWriteAcknowledgements() => _acknowledgedWrites.clear();
 
   static const MethodChannel _assistCore = MethodChannel(
-    'cn.com.omnimind.bot/AssistCoreEvent',
+    'com.clawbot.ai/AssistCoreEvent',
   );
   static final Map<String, Future<void>> _conversationMessageWriteQueues = {};
 
@@ -99,7 +99,7 @@ class ConversationHistoryService {
     if (payload == null ||
         visibility != AssistsMessageService.conversationVisibilityRevision)
       return false;
-    return OmnibotResourceService.shareText(payload);
+    return ClawBotResourceService.shareText(payload);
   }
 
   /// Copies the user-visible dialogue in chronological order.
@@ -127,7 +127,7 @@ class ConversationHistoryService {
     return AssistsMessageService.copyToClipboard(text);
   }
 
-  /// 保存对话消息列表。
+  /// Save a list of conversational messages.
   ///
   /// Runtime snapshots merge by message identity. Only explicit user history
   /// edits may remove listed identities; an absent row may be an unloaded page.
@@ -252,15 +252,15 @@ class ConversationHistoryService {
       });
       return true;
     } on PlatformException catch (e) {
-      debugPrint('保存对话历史失败: ${e.message}');
+      debugPrint('Preservation of the history of dialogue failure: ${e.message}');
       return false;
     } catch (e) {
-      debugPrint('保存对话历史异常: $e');
+      debugPrint('Preserve the dialogue history anomaly: $e');
       return false;
     }
   }
 
-  /// 获取对话消息列表
+  /// Get a list of conversational messages
   static Future<List<ChatMessageModel>> getConversationMessages(
     int conversationId, {
     ConversationMode mode = ConversationMode.agent,
@@ -356,13 +356,13 @@ class ConversationHistoryService {
         'createdAt': createdAtMillis,
       });
     } on PlatformException catch (e) {
-      debugPrint('保存 UI 卡片失败: ${e.message}');
+      debugPrint('Save UI Card failure: ${e.message}');
     } catch (e) {
-      debugPrint('保存 UI 卡片异常: $e');
+      debugPrint('Save UI Card exception: $e');
     }
   }
 
-  /// 清除对话消息
+  /// Clear the conversation message
   static Future<void> clearConversationMessages(
     int conversationId, {
     ConversationMode mode = ConversationMode.agent,
@@ -378,9 +378,9 @@ class ConversationHistoryService {
           'mode': mode.canonicalStorageValue,
         });
       } on PlatformException catch (e) {
-        debugPrint('清理对话历史失败: ${e.message}');
+        debugPrint('Clearing the Conversation History Failure: ${e.message}');
       } catch (e) {
-        debugPrint('清理对话历史异常: $e');
+        debugPrint('Clean up the conversational history anomaly: $e');
       }
     });
   }

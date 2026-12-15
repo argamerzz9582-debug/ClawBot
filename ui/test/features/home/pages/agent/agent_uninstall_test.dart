@@ -12,8 +12,8 @@ import 'package:ui/theme/app_theme.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
-  const channel = MethodChannel('cn.com.omnimind.bot/AgentRuntime');
-  const plugins = MethodChannel('cn.com.omnimind.bot/PluginPlatform');
+  const channel = MethodChannel('com.clawbot.ai/AgentRuntime');
+  const plugins = MethodChannel('com.clawbot.ai/PluginPlatform');
   final messenger =
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
 
@@ -110,7 +110,7 @@ void main() {
         agent('disabled', enabled: false),
         agent('version-only', installed: null, versionKnown: true),
         agent('missing', installed: false),
-        agent('xiaowan-acp', managed: false, uninstallable: false),
+        agent('clawbot-acp', managed: false, uninstallable: false),
         agent('na-cloud', managed: false, uninstallable: false),
         agent('custom', managed: false, builtIn: false, uninstallable: false),
         agent('old-catalog')..remove('uninstallable'),
@@ -127,7 +127,7 @@ void main() {
       }
       for (final id in [
         'missing',
-        'xiaowan-acp',
+        'clawbot-acp',
         'na-cloud',
         'custom',
         'old-catalog',
@@ -164,21 +164,21 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(find.byKey(const Key('agent-uninstall-pi-acp')));
       await tester.pumpAndSettle();
-      expect(find.text('卸载当前终端环境中的程序，保留配置、登录信息和历史记录。'), findsOneWidget);
+      expect(find.text('Uninstall the program from the current terminal environment. Keep configuration, sign-in information, and history.'), findsOneWidget);
       expect(calls.where((call) => call.method == 'agent/uninstall'), isEmpty);
       await tester.tap(find.byKey(const Key('agent-uninstall-cancel-pi-acp')));
       await tester.pumpAndSettle();
       expect(calls.where((call) => call.method == 'agent/uninstall'), isEmpty);
       await confirmUninstall(tester, 'pi-acp');
       await tester.pumpAndSettle();
-      expect(find.text('助手已卸载'), findsOneWidget);
-      expect(find.textContaining('配置、登录信息和历史记录已保留'), findsOneWidget);
+      expect(find.text('Assistant uninstalled'), findsOneWidget);
+      expect(find.textContaining('Configuration, sign-in information, and history were kept'), findsOneWidget);
       await tester.tap(
         find.byKey(const Key('agent-uninstall-result-close-pi-acp')),
       );
       await tester.pumpAndSettle();
-      expect(find.text('未安装'), findsOneWidget);
-      expect(find.text('安装'), findsOneWidget);
+      expect(find.text('Not installed'), findsOneWidget);
+      expect(find.text('Install'), findsOneWidget);
       expect(find.textContaining('1.0.0'), findsNothing);
       expect(find.byKey(const Key('agent-upgrade-all')), findsNothing);
       expect(find.byKey(const Key('agent-uninstall-pi-acp')), findsNothing);
@@ -223,7 +223,7 @@ void main() {
       await tester.pumpWidget(page());
       await tester.pump();
       await confirmUninstall(tester, 'pi-acp');
-      expect(find.text('等待卸载'), findsOneWidget);
+      expect(find.text('Queued for uninstall'), findsOneWidget);
       expect(uninstallCalls, 0);
       expect(find.byKey(const Key('agent-uninstall-pi-acp')), findsNothing);
       expect(find.byKey(const Key('agent-check-pi-acp')), findsNothing);
@@ -239,14 +239,14 @@ void main() {
       installing.complete({'ok': true});
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 400));
-      expect(find.text('卸载中'), findsOneWidget);
+      expect(find.text('Uninstalling'), findsOneWidget);
       expect(uninstallCalls, 1);
       await tester.pumpWidget(const SizedBox.shrink());
       await tester.pumpWidget(page());
       for (var frame = 0; frame < 5; frame++) {
         await tester.pump(const Duration(milliseconds: 100));
       }
-      expect(find.text('卸载中'), findsOneWidget);
+      expect(find.text('Uninstalling'), findsOneWidget);
       expect(uninstallCalls, 1);
       installed = false;
       uninstalling.complete({
@@ -254,7 +254,7 @@ void main() {
         'agent': agent('pi-acp', installed: false),
       });
       await tester.pumpAndSettle();
-      expect(find.text('未安装'), findsOneWidget);
+      expect(find.text('Not installed'), findsOneWidget);
       expect(find.byKey(const Key('agent-check-pi-acp')), findsOneWidget);
       expect(find.byKey(const Key('agent-uninstall-pi-acp')), findsNothing);
       expect(
@@ -304,14 +304,14 @@ void main() {
         await tester.pumpAndSettle();
         await confirmUninstall(tester, 'pi-acp');
         await tester.pumpAndSettle();
-        expect(find.text('卸载未完成'), findsOneWidget);
-        expect(find.text('卸载未完成，请重试。'), findsOneWidget);
+        expect(find.text('Uninstall did not finish'), findsOneWidget);
+        expect(find.text('Uninstall did not finish. Try again.'), findsOneWidget);
         expect(find.textContaining('Permission denied'), findsNothing);
         expect(find.byKey(const Key('agent-uninstall-pi-acp')), findsNothing);
         await tester.tap(find.byKey(const Key('agent-uninstall-retry-pi-acp')));
         await tester.pumpAndSettle();
         expect(attempts, 2);
-        expect(find.text('助手已卸载'), findsOneWidget);
+        expect(find.text('Assistant uninstalled'), findsOneWidget);
         expect(tester.takeException(), isNull);
       },
     );
@@ -333,7 +333,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('agent-uninstall-pi-acp')));
     await tester.pumpAndSettle();
-    expect(find.text('请刷新 Agent 列表后重试。'), findsOneWidget);
+    expect(find.text('Refresh the Agent list and try again.'), findsOneWidget);
     expect(calls, isNot(contains('agent/uninstall')));
     expect(tester.takeException(), isNull);
   });
@@ -363,10 +363,10 @@ void main() {
       await confirmUninstall(tester, 'pi-acp');
       await tester.pumpAndSettle();
       expect(attempts, 1);
-      expect(find.text('卸载未完成'), findsOneWidget);
-      expect(find.text('检测到其他安装或无法安全移除的文件，请在终端中检查该助手的安装位置。'), findsOneWidget);
-      expect(find.text('助手已卸载'), findsNothing);
-      expect(find.textContaining('等待回复超时'), findsNothing);
+      expect(find.text('Uninstall did not finish'), findsOneWidget);
+      expect(find.text('Another installation or files that could not be safely removed remain. Check the assistant\'s installation in the terminal.'), findsOneWidget);
+      expect(find.text('Assistant uninstalled'), findsNothing);
+      expect(find.textContaining('The reply timed out'), findsNothing);
       expect(find.textContaining('/opt/external/pi'), findsNothing);
       expect(
         find.byKey(const Key('agent-uninstall-retry-pi-acp')),

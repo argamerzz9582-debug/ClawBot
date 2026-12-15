@@ -36,7 +36,6 @@ class HomeSearchHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final english = Localizations.localeOf(context).languageCode != 'zh';
     return FlClashSearchHeader(
       title: Row(
         children: [
@@ -50,7 +49,7 @@ class HomeSearchHeader extends StatelessWidget {
       controller: controller,
       focusNode: focusNode,
       hintText: context.l10n.homeDrawerSearchHint,
-      searchTooltip: english ? 'Search conversations' : '搜索对话',
+      searchTooltip: 'Search conversations',
       searchButtonKey: const ValueKey('home-search-button'),
       closeButtonKey: const ValueKey('home-close-search'),
       searchFieldKey: searchFieldKey ?? const ValueKey('home-search-input'),
@@ -61,7 +60,7 @@ class HomeSearchHeader extends StatelessWidget {
               dimension: 16,
               child: CircularProgressIndicator(
                 strokeWidth: 2,
-                color: context.omniPalette.accentPrimary,
+                color: context.clawbotPalette.accentPrimary,
               ),
             )
           : null,

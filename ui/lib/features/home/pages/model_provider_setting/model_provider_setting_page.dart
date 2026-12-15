@@ -9,9 +9,9 @@ import 'package:ui/utils/ui.dart';
 import 'package:ui/widgets/common_app_bar.dart';
 import 'package:ui/widgets/flclash/page_activity.dart';
 import 'package:ui/widgets/navigation/page_route.dart';
-import 'package:ui/widgets/omni_adaptive_layout.dart';
-import 'package:ui/widgets/omni_circle_button.dart';
-import 'package:ui/widgets/omni_menu.dart';
+import 'package:ui/widgets/clawbot_adaptive_layout.dart';
+import 'package:ui/widgets/clawbot_circle_button.dart';
+import 'package:ui/widgets/clawbot_menu.dart';
 import 'package:ui/widgets/provider_vendor_icon.dart';
 import 'package:ui/widgets/settings_ui.dart';
 
@@ -34,7 +34,7 @@ class _ModelProviderSettingPageState extends State<ModelProviderSettingPage>
   static List<ModelProviderProfileSummary> _byokProfiles(
     List<ModelProviderProfileSummary> profiles,
   ) => profiles
-      .where((profile) => profile.sourceType != 'omnibot_official')
+      .where((profile) => profile.sourceType != 'clawbot_official')
       .toList(growable: false);
 
   final TextEditingController _searchController = TextEditingController();
@@ -45,8 +45,6 @@ class _ModelProviderSettingPageState extends State<ModelProviderSettingPage>
   final Map<String, Set<String>> _hiddenModelIdsByProfileId = {};
   final Map<String, List<ProviderModelOption>> _remoteModelsByProfileId = {};
 
-  bool get _isEnglish => Localizations.localeOf(context).languageCode != 'zh';
-  String _text(String zh, String en) => _isEnglish ? en : zh;
 
   @override
   void initState() {
@@ -210,16 +208,13 @@ class _ModelProviderSettingPageState extends State<ModelProviderSettingPage>
         editorProfile.hasCustomHeaders &&
         editorProfile.customHeaders.isEmpty) {
       showToast(
-        _text(
-          '无法读取已保存的请求头，请重试',
-          'Could not load saved headers. Try again.',
-        ),
+        'Could not load saved headers. Try again.',
         type: ToastType.error,
       );
       return;
     }
     await Navigator.of(context).push<void>(
-      OmniPageRoute<void>(
+      ClawBotPageRoute<void>(
         builder: (_) => ModelProviderDetailPage(
           initialProfile: editorProfile,
           isNew: false,
@@ -244,7 +239,7 @@ class _ModelProviderSettingPageState extends State<ModelProviderSettingPage>
 
   Future<void> _openAddProvider({String? presetValue}) async {
     await Navigator.of(context).push<void>(
-      OmniPageRoute<void>(
+      ClawBotPageRoute<void>(
         builder: (_) => ModelProviderDetailPage(
           isNew: true,
           reusePlaceholderProfileId: _reusablePlaceholderId,
@@ -308,11 +303,11 @@ class _ModelProviderSettingPageState extends State<ModelProviderSettingPage>
     if (profile.readOnly) return;
     final nextName = (await AppDialog.input(
       context,
-      title: _text('重命名服务商', 'Rename Provider'),
+      title: 'Rename Provider',
       initialValue: profile.name,
       hintText: context.l10n.modelProviderNameHint,
-      confirmText: _text('保存', 'Save'),
-      cancelText: context.trLegacy('取消'),
+      confirmText: 'Save',
+      cancelText: context.trLegacy('Cancel'),
     ))?.trim();
     if (nextName == null ||
         nextName.isEmpty ||
@@ -331,11 +326,11 @@ class _ModelProviderSettingPageState extends State<ModelProviderSettingPage>
       );
       if (!mounted) return;
       _handleProfileUpserted(saved);
-      showToast(_text('已重命名', 'Renamed'), type: ToastType.success);
+      showToast('Renamed', type: ToastType.success);
     } catch (_) {
       if (!mounted) return;
       showToast(
-        _text('重命名失败', 'Failed to rename provider'),
+        'Failed to rename provider',
         type: ToastType.error,
       );
     }
@@ -370,7 +365,7 @@ class _ModelProviderSettingPageState extends State<ModelProviderSettingPage>
     );
     final anchorRect = Rect.fromPoints(topLeft, bottomRight);
 
-    final action = await showOmniMenu<String>(
+    final action = await showClawBotMenu<String>(
       context: context,
       sourceContext: anchorContext,
       anchor: anchorRect,
@@ -379,25 +374,25 @@ class _ModelProviderSettingPageState extends State<ModelProviderSettingPage>
         buildProviderActionMenuItem(
           value: 'models',
           icon: LucideIcons.boxes,
-          label: _text('管理模型', 'Manage Models'),
+          label: 'Manage Models',
         ),
         buildProviderActionMenuItem(
           value: 'connection',
           icon: LucideIcons.plug,
-          label: _text('连接设置', 'Connection Settings'),
+          label: 'Connection Settings',
         ),
         if (!profile.readOnly)
           buildProviderActionMenuItem(
             value: 'rename',
             icon: LucideIcons.pencil,
-            label: _text('重命名', 'Rename'),
+            label: 'Rename',
           ),
         if (!profile.readOnly)
           buildProviderActionMenuItem(
             value: 'delete',
             destructive: true,
             icon: LucideIcons.trash2,
-            label: _text('删除服务商', 'Delete Provider'),
+            label: 'Delete Provider',
           ),
       ],
     );
@@ -421,8 +416,8 @@ class _ModelProviderSettingPageState extends State<ModelProviderSettingPage>
   }
 
   Widget _buildEmptyState(BuildContext context) {
-    final palette = context.omniPalette;
-    return OmniSettingsCard(
+    final palette = context.clawbotPalette;
+    return ClawBotSettingsCard(
       key: const Key('provider-empty-state'),
       padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 28),
       child: Column(
@@ -443,7 +438,7 @@ class _ModelProviderSettingPageState extends State<ModelProviderSettingPage>
           ),
           const SizedBox(height: 14),
           Text(
-            _text('尚未添加模型服务商', 'No Model Providers Configured'),
+            'No Model Providers Configured',
             style: TextStyle(
               fontSize: 16,
               fontWeight: FontWeight.w600,
@@ -452,10 +447,7 @@ class _ModelProviderSettingPageState extends State<ModelProviderSettingPage>
           ),
           const SizedBox(height: 6),
           Text(
-            _text(
-              '添加服务商并填写连接信息后，即可获取模型并选择哪些出现在聊天模型选择器中。',
-              'Add a provider and fill in its connection details to fetch models and choose which ones appear in chat.',
-            ),
+            'Add a provider and fill in its connection details to fetch models and choose which ones appear in chat.',
             textAlign: TextAlign.center,
             style: TextStyle(
               fontSize: 13,
@@ -477,7 +469,7 @@ class _ModelProviderSettingPageState extends State<ModelProviderSettingPage>
             ),
             icon: const Icon(LucideIcons.plus, size: 17),
             label: Text(
-              _text('添加服务商', 'Add Provider'),
+              'Add Provider',
               style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
             ),
           ),
@@ -487,7 +479,7 @@ class _ModelProviderSettingPageState extends State<ModelProviderSettingPage>
           Align(
             alignment: Alignment.centerLeft,
             child: Text(
-              _text('或直接选择常用服务商快速添加', 'Or start with a popular provider'),
+              'Or start with a popular provider',
               style: TextStyle(
                 fontSize: 12,
                 fontWeight: FontWeight.w500,
@@ -524,7 +516,7 @@ class _ModelProviderSettingPageState extends State<ModelProviderSettingPage>
                         : null,
                     size: 14,
                   ),
-                  label: Text(preset.displayLabel(english: _isEnglish)),
+                  label: Text(preset.displayLabel()),
                   onPressed: () =>
                       unawaited(_openAddProvider(presetValue: preset.value)),
                 ),
@@ -539,7 +531,7 @@ class _ModelProviderSettingPageState extends State<ModelProviderSettingPage>
     BuildContext context,
     ModelProviderProfileSummary profile,
   ) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     final totalModels = _totalModelCountFor(profile.id);
     final visibleModels = _visibleChatModelCountFor(profile.id);
     final vendor = resolveVendorForProfile(profile);
@@ -550,13 +542,11 @@ class _ModelProviderSettingPageState extends State<ModelProviderSettingPage>
       hasCustomHeaders:
           profile.hasCustomHeaders || profile.customHeaders.isNotEmpty,
       chatGptReady: profile.ready,
-      english: _isEnglish,
     );
     final subtitle = buildProviderRowSubtitle(
       profile,
       totalModelCount: totalModels,
       visibleChatModelCount: visibleModels,
-      english: _isEnglish,
     );
 
     return Material(
@@ -645,11 +635,11 @@ class _ModelProviderSettingPageState extends State<ModelProviderSettingPage>
                 ),
               ),
               const SizedBox(width: 6),
-              OmniCircleButton.popup(
+              ClawBotCircleButton.popup(
                 key: Key('provider-list-more-${profile.id}'),
                 icon: LucideIcons.ellipsis,
                 size: 32,
-                tooltip: _text('更多操作', 'More actions'),
+                tooltip: 'More actions',
                 onOpen: (anchorContext) =>
                     unawaited(_openRowMoreMenu(anchorContext, profile)),
               ),
@@ -668,7 +658,7 @@ class _ModelProviderSettingPageState extends State<ModelProviderSettingPage>
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     final displayProfiles = _displayProfiles;
     final filteredProfiles = _filteredProfiles;
 
@@ -681,17 +671,17 @@ class _ModelProviderSettingPageState extends State<ModelProviderSettingPage>
           Padding(
             padding: const EdgeInsets.only(right: 16),
             child: Center(
-              child: OmniCircleButton(
+              child: ClawBotCircleButton(
                 key: const Key('provider-list-add-button'),
                 icon: LucideIcons.plus,
-                tooltip: _text('添加服务商', 'Add Provider'),
+                tooltip: 'Add Provider',
                 onPressed: () => unawaited(_openAddProvider()),
               ),
             ),
           ),
         ],
       ),
-      body: OmniContentWidth(
+      body: ClawBotContentWidth(
         child: SafeArea(
           top: false,
           bottom: false,
@@ -704,28 +694,19 @@ class _ModelProviderSettingPageState extends State<ModelProviderSettingPage>
                   ),
                   children: [
                     if (displayProfiles.length > 2) ...[
-                      OmniSettingsSearchField(
+                      ClawBotSettingsSearchField(
                         key: const Key('provider-list-search-field'),
                         controller: _searchController,
-                        hintText: _text(
-                          '搜索服务商名称、域名或协议',
-                          'Search provider name, domain, or protocol',
-                        ),
+                        hintText: 'Search provider name, domain, or protocol',
                       ),
                       const SizedBox(height: 12),
                     ],
                     if (displayProfiles.isEmpty)
                       _buildEmptyState(context)
                     else ...[
-                      OmniSettingsGroup(
-                        title: _text(
-                          '已配置服务商 (${filteredProfiles.length})',
-                          'Configured Providers (${filteredProfiles.length})',
-                        ),
-                        subtitle: _text(
-                          '点击服务商管理连接与模型；编辑服务商不会改变当前对话正在使用的模型。',
-                          'Tap a provider to manage its connection and models. Editing a provider does not switch the active model in chat.',
-                        ),
+                      ClawBotSettingsGroup(
+                        title: 'Configured Providers (${filteredProfiles.length})',
+                        subtitle: 'Tap a provider to manage its connection and models. Editing a provider does not switch the active model in chat.',
                         translateTitle: false,
                         dividerIndent: 67,
                         children: filteredProfiles.isEmpty
@@ -737,10 +718,7 @@ class _ModelProviderSettingPageState extends State<ModelProviderSettingPage>
                                   ),
                                   child: Center(
                                     child: Text(
-                                      _text(
-                                        '未找到匹配的服务商',
-                                        'No matching providers found',
-                                      ),
+                                      'No matching providers found',
                                       style: TextStyle(
                                         color: palette.textSecondary,
                                         fontSize: 13.5,
@@ -755,18 +733,15 @@ class _ModelProviderSettingPageState extends State<ModelProviderSettingPage>
                               ],
                       ),
                       const SizedBox(height: 16),
-                      OmniSettingsGroup(
+                      ClawBotSettingsGroup(
                         translateTitle: false,
                         children: [
-                          OmniSettingsTile(
+                          ClawBotSettingsTile(
                             tileKey: const Key('provider-add-row-button'),
                             icon: LucideIcons.plus,
                             iconColor: palette.accentPrimary,
-                            title: _text('添加服务商', 'Add Provider'),
-                            subtitle: _text(
-                              '支持 Gemini、DeepSeek、Kimi、ChatGPT 及自定义 OpenAI / Anthropic 接口',
-                              'Supports Gemini, DeepSeek, Kimi, ChatGPT, and custom OpenAI / Anthropic endpoints',
-                            ),
+                            title: 'Add Provider',
+                            subtitle: 'Supports Gemini, DeepSeek, Kimi, ChatGPT, and custom OpenAI / Anthropic endpoints',
                             translateText: false,
                             onTap: () => unawaited(_openAddProvider()),
                           ),

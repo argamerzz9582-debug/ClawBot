@@ -15,7 +15,7 @@ const {createOpenAI} = await load('@ai-sdk/openai');
 const {createOpenAICompatible} = await load('@ai-sdk/openai-compatible');
 const {createAnthropic} = await load('@ai-sdk/anthropic');
 for (const [wire, create, path, bodyKey] of [
-  ['chat_completions', options => createOpenAICompatible({...options, name: 'omnibot'}).chatModel('org/model-a'), '/v1/chat/completions', 'messages'],
+  ['chat_completions', options => createOpenAICompatible({...options, name: 'clawbot'}).chatModel('org/model-a'), '/v1/chat/completions', 'messages'],
   ['responses', options => createOpenAI(options).responses('org/model-a'), '/v1/responses', 'input'],
   ['anthropic', options => createAnthropic(options)('org/model-a'), '/v1/messages', 'messages'],
 ]) {

@@ -45,8 +45,8 @@ class _AgentPermissionGlassMenuContentState
   Widget _buildIcon(_AgentPermissionOptionData option, bool selected) {
     return SvgPicture.asset(
       option.iconAsset,
-      width: OmniMenuStyle.iconSize,
-      height: OmniMenuStyle.iconSize,
+      width: ClawBotMenuStyle.iconSize,
+      height: ClawBotMenuStyle.iconSize,
       colorFilter: ColorFilter.mode(
         selected ? widget.selectedColor : widget.inactiveColor,
         BlendMode.srcIn,
@@ -56,7 +56,7 @@ class _AgentPermissionGlassMenuContentState
 
   Widget _buildRow(_AgentPermissionOptionData option) {
     final isSelected = option.mode == widget.selected;
-    return OmniMenuItem(
+    return ClawBotMenuItem(
       key: ValueKey('chat-input-agent-permission-option-${option.mode.name}'),
       onTap: () => _select(option.mode),
       label: option.label,
@@ -70,7 +70,7 @@ class _AgentPermissionGlassMenuContentState
 
   @override
   Widget build(BuildContext context) {
-    return OmniMenuSurface(
+    return ClawBotMenuSurface(
       width: widget.width,
       child: Column(
         mainAxisSize: MainAxisSize.min,
@@ -185,14 +185,14 @@ class _AgentRunSettingsMenuContentState
     required String value,
     required VoidCallback onTap,
   }) {
-    final palette = context.omniPalette;
-    return OmniMenuItem(
+    final palette = context.clawbotPalette;
+    return ClawBotMenuItem(
       key: key,
       onTap: onTap,
       child: Row(
         children: [
           Icon(icon),
-          const SizedBox(width: OmniMenuStyle.iconGap),
+          const SizedBox(width: ClawBotMenuStyle.iconGap),
           Text(label),
           const SizedBox(width: 12),
           Expanded(
@@ -241,7 +241,7 @@ class _AgentRunSettingsMenuContentState
   }
 
   Widget _buildSubmenuHeader(String title) {
-    return OmniMenuItem(
+    return ClawBotMenuItem(
       key: const ValueKey('chat-input-agent-run-settings-back'),
       onTap: () => _showPage(_AgentRunSettingsMenuPage.overview),
       leading: const Icon(Icons.chevron_left_rounded),
@@ -250,7 +250,7 @@ class _AgentRunSettingsMenuContentState
   }
 
   Widget _buildSearch() {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     return Padding(
       key: const ValueKey('chat-input-agent-run-settings-model-search'),
       padding: const EdgeInsets.fromLTRB(10, 5, 10, 6),
@@ -306,7 +306,7 @@ class _AgentRunSettingsMenuContentState
     required VoidCallback onTap,
     bool showVendorIcon = false,
   }) {
-    final row = OmniMenuItem(
+    final row = ClawBotMenuItem(
       key: ValueKey('chat-input-agent-run-settings-option-$keySuffix'),
       onTap: onTap,
       label: label,
@@ -314,11 +314,11 @@ class _AgentRunSettingsMenuContentState
       leading: showVendorIcon
           ? ProviderVendorIcon(
               vendor: ModelVendorCatalog.resolve(value),
-              size: OmniMenuStyle.iconSize,
+              size: ClawBotMenuStyle.iconSize,
             )
           : null,
       trailing: SizedBox(
-        width: OmniMenuStyle.iconSize,
+        width: ClawBotMenuStyle.iconSize,
         child: selected
             ? Icon(Icons.check_rounded, color: widget.selectedColor)
             : null,
@@ -354,7 +354,7 @@ class _AgentRunSettingsMenuContentState
               style: TextStyle(
                 fontSize: 12,
                 color: context.isDarkTheme
-                    ? context.omniPalette.textTertiary
+                    ? context.clawbotPalette.textTertiary
                     : const Color(0xFF929EB0),
                 fontWeight: FontWeight.w500,
               ),
@@ -369,7 +369,7 @@ class _AgentRunSettingsMenuContentState
               style: TextStyle(
                 fontSize: 12,
                 color: context.isDarkTheme
-                    ? context.omniPalette.textTertiary
+                    ? context.clawbotPalette.textTertiary
                     : const Color(0xFF929EB0),
                 fontWeight: FontWeight.w500,
               ),
@@ -441,7 +441,7 @@ class _AgentRunSettingsMenuContentState
     return SizedBox(
       key: const ValueKey('chat-input-agent-run-settings-menu'),
       width: widget.width,
-      child: OmniMenuSurface(
+      child: ClawBotMenuSurface(
         width: widget.width,
         child: Material(
           color: Colors.transparent,

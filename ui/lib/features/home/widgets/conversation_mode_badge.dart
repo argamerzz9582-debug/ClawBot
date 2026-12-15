@@ -14,7 +14,7 @@ class ConversationModeBadge extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     final backgroundColor = context.isDarkTheme
         ? switch (mode) {
             ConversationMode.openclaw => Color.lerp(

@@ -29,9 +29,9 @@ class _SvgTestAssetBundle extends CachingAssetBundle {
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
-  const assistChannel = MethodChannel('cn.com.omnimind.bot/AssistCoreEvent');
+  const assistChannel = MethodChannel('com.clawbot.ai/AssistCoreEvent');
   const agentEventsChannel = MethodChannel(
-    'cn.com.omnimind.bot/AgentRuntimeEvents',
+    'com.clawbot.ai/AgentRuntimeEvents',
   );
 
   setUp(() async {
@@ -64,7 +64,7 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         child: MaterialApp(
-          locale: const Locale('zh'),
+          locale: const Locale('en'),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           home: DefaultAssetBundle(
@@ -82,11 +82,11 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    expect(find.byTooltip('设置'), findsOneWidget);
-    expect(find.byTooltip('记忆中心'), findsOneWidget);
-    expect(find.byTooltip('插件市场'), findsOneWidget);
+    expect(find.byTooltip('Settings'), findsOneWidget);
+    expect(find.byTooltip('Memory Center'), findsOneWidget);
+    expect(find.byTooltip('Plugin Market'), findsOneWidget);
     expect(find.byTooltip('RunLog'), findsNothing);
-    expect(find.byTooltip('技能仓库'), findsOneWidget);
-    expect(find.byTooltip('定时'), findsOneWidget);
+    expect(find.byTooltip('Skill Store'), findsOneWidget);
+    expect(find.byTooltip('Scheduled'), findsOneWidget);
   });
 }

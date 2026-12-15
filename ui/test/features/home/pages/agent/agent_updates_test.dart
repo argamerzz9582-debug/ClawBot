@@ -11,8 +11,8 @@ import 'package:ui/theme/app_theme.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
-  const channel = MethodChannel('cn.com.omnimind.bot/AgentRuntime');
-  const plugins = MethodChannel('cn.com.omnimind.bot/PluginPlatform');
+  const channel = MethodChannel('com.clawbot.ai/AgentRuntime');
+  const plugins = MethodChannel('com.clawbot.ai/PluginPlatform');
   final messenger =
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
 
@@ -98,14 +98,14 @@ void main() {
         addTearDown(tester.view.resetDevicePixelRatio);
         await tester.pumpWidget(page());
         await tester.pumpAndSettle();
-        expect(find.text('版本未检测'), findsNothing);
+        expect(find.text('Version not checked'), findsNothing);
         await tester.scrollUntilVisible(
           find.byKey(const Key('agent-version-details')),
           160,
         );
         await tester.tap(find.byKey(const Key('agent-version-details')));
         await tester.pumpAndSettle();
-        expect(find.text('版本未检测'), findsOneWidget);
+        expect(find.text('Version not checked'), findsOneWidget);
         await tester.binding.handlePopRoute();
         await tester.pumpAndSettle();
         await tester.ensureVisible(
@@ -113,8 +113,8 @@ void main() {
         );
         await tester.tap(find.byKey(const Key('agent-check-updates')));
         await tester.pumpAndSettle();
-        expect(find.text('1.18.29 · 有新版本 2.0.32'), findsOneWidget);
-        expect(find.textContaining('上次检查'), findsOneWidget);
+        expect(find.text('1.18.29 · Update available 2.0.32'), findsOneWidget);
+        expect(find.textContaining('Last checked'), findsOneWidget);
         expect(calls.where((call) => call == 'agent/prepare'), isEmpty);
         await tester.scrollUntilVisible(
           find.byKey(const Key('agent-check-OpenCode')),
@@ -124,7 +124,7 @@ void main() {
         await tester.tap(find.byKey(const Key('agent-check-OpenCode')));
         await tester.pumpAndSettle();
         expect(
-          find.text(initializationOk ? '助手升级成功' : '版本已升级，助手未能启动'),
+          find.text(initializationOk ? 'Assistant updated' : 'Updated, but the assistant could not start'),
           findsOneWidget,
         );
         if (initializationOk) {

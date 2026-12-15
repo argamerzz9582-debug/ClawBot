@@ -8,7 +8,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:ui/features/home/pages/plugin_market/plugin_detail_page.dart';
 import 'package:ui/features/home/pages/plugin_market/plugin_market_page.dart';
 import 'package:ui/l10n/generated/app_localizations.dart';
-import 'package:ui/models/omni_plugin_item.dart';
+import 'package:ui/models/clawbot_plugin_item.dart';
 import 'package:ui/services/storage_service.dart';
 import 'package:ui/theme/app_theme.dart';
 import 'package:ui/widgets/navigation/page_route.dart';
@@ -46,7 +46,7 @@ Future<void> _sendBackGesture(
   );
 }
 
-Widget _app({Locale locale = const Locale('zh')}) {
+Widget _app({Locale locale = const Locale('en')}) {
   final router = GoRouter(
     initialLocation: '/home/plugin_market',
     routes: [
@@ -58,13 +58,13 @@ Widget _app({Locale locale = const Locale('zh')}) {
             path: ':pluginId',
             builder: (context, state) => PluginDetailPage(
               pluginId: state.pathParameters['pluginId']!,
-              initialPlugin: state.extra as OmniPluginItem?,
+              initialPlugin: state.extra as ClawBotPluginItem?,
             ),
           ),
         ],
       ),
       GoRoute(
-        path: '/task/omniflow',
+        path: '/task/clawbot_flow',
         builder: (context, state) =>
             const Scaffold(body: Center(child: Text('Execution center route'))),
       ),
@@ -87,12 +87,12 @@ Widget _app({Locale locale = const Locale('zh')}) {
 }
 
 Map<String, Object?> _runtimePlugin() => <String, Object?>{
-  'id': 'com.omnimind.omni-vlm-lite',
-  'name': 'OmniFlow',
+  'id': 'com.clawbot.ai.flow',
+  'name': 'ClawBotFlow',
   'version': '1.0.0',
   'interfaceVersion': 1,
   'description': '内置的视觉操作能力',
-  'publisher': 'OmniMind',
+  'publisher': 'ClawBot',
   'kind': 'runtime_bundle',
   'downloadSizeBytes': 0,
   'capabilities': <String>[
@@ -102,13 +102,13 @@ Map<String, Object?> _runtimePlugin() => <String, Object?>{
     'Function recall and parameter binding',
     'Function replay with OmniTransfer',
     'Mobilerun Manager and Executor',
-    'OmniFlow Python runtime',
+    'ClawBotFlow Python runtime',
   ],
   'settingsSchema': <String, Object?>{},
   'presentation': <String, Object?>{
     'description': <String, Object?>{
-      'zh': '小万原生手机操作能力随 APK 提供，无需安装插件即可在线点击、滑动和输入。安装本插件后，还可以录下操作过程、查看每一步，并把成功流程保存下来，在相似任务中自动复用。',
-      'en': "XiaoWan's native phone controls ship with the APK, so online taps, swipes, and text input work without this plugin. Install the plugin to record actions, inspect every step, and save successful flows for automatic reuse in similar tasks.",
+      'zh': 'ClawBot原生手机操作能力随 APK 提供，无需安装插件即可在线点击、滑动和输入。安装本插件后，还可以录下操作过程、查看每一步，并把成功流程保存下来，在相似任务中自动复用。',
+      'en': "ClawBot's native phone controls ship with the APK, so online taps, swipes, and text input work without this plugin. Install the plugin to record actions, inspect every step, and save successful flows for automatic reuse in similar tasks.",
     },
     'readiness': 'vlm_provider',
     'usage': <Object?>[
@@ -119,8 +119,8 @@ Map<String, Object?> _runtimePlugin() => <String, Object?>{
           'en': 'Prepared automatically on first launch',
         },
         'description': <String, Object?>{
-          'zh': '安装后会自动准备 OmniFlow 运行环境，失败时可以重试。',
-          'en': 'The OmniFlow runtime is prepared automatically after installation; retry is available if preparation fails.',
+          'zh': '安装后会自动准备 ClawBotFlow 运行环境，失败时可以重试。',
+          'en': 'The ClawBotFlow runtime is prepared automatically after installation; retry is available if preparation fails.',
         },
       },
       <String, Object?>{
@@ -130,16 +130,16 @@ Map<String, Object?> _runtimePlugin() => <String, Object?>{
           'en': 'Phone controls work out of the box',
         },
         'description': <String, Object?>{
-          'zh': '打开无障碍权限后，即使不安装插件，也可以直接让小万在线操作手机。',
-          'en': "The APK uses XiaoWan's accessibility runtime directly for Kotlin online vlm_task.",
+          'zh': '打开无障碍权限后，即使不安装插件，也可以直接让ClawBot在线操作手机。',
+          'en': "The APK uses ClawBot's accessibility runtime directly for Kotlin online vlm_task.",
         },
       },
     ],
     'ready': <String, Object?>{
-      'key': 'omniflow-ready-guide',
+      'key': 'clawbot-flow-ready-guide',
       'title': <String, Object?>{
-        'zh': 'OmniFlow 自动化增强已启用',
-        'en': 'OmniFlow automation is enabled',
+        'zh': 'ClawBotFlow 自动化增强已启用',
+        'en': 'ClawBotFlow automation is enabled',
       },
       'steps': <Object?>[
         <String, Object?>{
@@ -156,7 +156,7 @@ Map<String, Object?> _runtimePlugin() => <String, Object?>{
           'label': <String, Object?>{'zh': '去聊天试用', 'en': 'Try in chat'},
         },
         <String, Object?>{
-          'route': '/task/omniflow',
+          'route': '/task/clawbot_flow',
           'navigation': 'push',
           'icon': 'route',
           'requiresReadiness': false,
@@ -168,7 +168,7 @@ Map<String, Object?> _runtimePlugin() => <String, Object?>{
       ],
     },
     'installedAction': <String, Object?>{
-      'route': '/task/omniflow',
+      'route': '/task/clawbot_flow',
       'navigation': 'push',
       'icon': 'route',
       'label': <String, Object?>{
@@ -201,7 +201,7 @@ Map<String, Object?> _runtimePlugin() => <String, Object?>{
         'zh': '管理并执行已保存的手机操作',
         'en': 'Manage and run saved phone actions',
       },
-      'OmniFlow Python runtime': <String, Object?>{
+      'ClawBotFlow Python runtime': <String, Object?>{
         'zh': '需要高级能力时自动准备运行环境',
         'en': 'Prepare advanced automation only when needed',
       },
@@ -216,7 +216,7 @@ Map<String, Object?> _runtimePlugin() => <String, Object?>{
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
-  const channel = MethodChannel('cn.com.omnimind.bot/PluginPlatform');
+  const channel = MethodChannel('com.clawbot.ai/PluginPlatform');
   final calls = <MethodCall>[];
   var plugins = <Map<String, Object?>>[];
 
@@ -258,7 +258,7 @@ void main() {
               return <String, Object?>{
                 'debugBuild': true,
                 'providerConfigured': true,
-                'providerName': 'OmniMind GPT Luna (Debug)',
+                'providerName': 'ClawBot GPT Luna (Debug)',
                 'model': 'gpt-5.6-sol',
               };
             case 'uninstall':
@@ -287,9 +287,9 @@ void main() {
     await tester.pumpWidget(_app());
     await tester.pumpAndSettle();
 
-    expect(find.text('插件市场'), findsOneWidget);
-    expect(find.text('暂无可用插件'), findsOneWidget);
-    expect(find.text('官方插件接入后会显示在这里'), findsOneWidget);
+    expect(find.text('Plugin Market'), findsOneWidget);
+    expect(find.text('No plugins available'), findsOneWidget);
+    expect(find.text('Official plugins will appear here once connected'), findsOneWidget);
   });
 
   testWidgets('opens a listed runtime plugin in a separate detail page', (
@@ -300,17 +300,17 @@ void main() {
     await tester.pumpWidget(_app());
     await tester.pumpAndSettle();
 
-    expect(find.text('OmniFlow'), findsOneWidget);
-    expect(find.textContaining('运行时包'), findsOneWidget);
+    expect(find.text('ClawBotFlow'), findsOneWidget);
+    expect(find.textContaining('Runtime bundle'), findsOneWidget);
     expect(find.byType(Card), findsNothing);
-    expect(find.text('安装'), findsNothing);
+    expect(find.text('Install'), findsNothing);
 
-    await tester.tap(find.text('OmniFlow'));
+    await tester.tap(find.text('ClawBotFlow'));
     await tester.pumpAndSettle();
 
-    expect(find.text('插件详情'), findsOneWidget);
-    expect(find.textContaining('小万原生手机操作能力随 APK 提供'), findsOneWidget);
-    expect(find.text('核心功能'), findsOneWidget);
+    expect(find.text('Plugin Details'), findsOneWidget);
+    expect(find.textContaining('ClawBot原生手机操作能力随 APK 提供'), findsOneWidget);
+    expect(find.text('Core capabilities'), findsOneWidget);
     await tester.scrollUntilVisible(
       find.text('录下你的手机操作'),
       120,
@@ -318,28 +318,28 @@ void main() {
     );
     expect(find.text('录下你的手机操作'), findsOneWidget);
     expect(find.text('把成功操作保存下来重复使用'), findsOneWidget);
-    expect(find.text('下载大小'), findsNothing);
+    expect(find.text('Download size'), findsNothing);
     await tester.scrollUntilVisible(
-      find.text('工作方式'),
+      find.text('How it works'),
       240,
       scrollable: find.byType(Scrollable).first,
     );
-    expect(find.text('工作方式'), findsOneWidget);
-    expect(find.textContaining('自动准备 OmniFlow 运行环境'), findsOneWidget);
-    expect(find.textContaining('即使不安装插件，也可以直接让小万在线操作手机'), findsOneWidget);
-    expect(find.text('安装'), findsOneWidget);
+    expect(find.text('How it works'), findsOneWidget);
+    expect(find.textContaining('自动准备 ClawBotFlow 运行环境'), findsOneWidget);
+    expect(find.textContaining('即使不安装插件，也可以直接让ClawBot在线操作手机'), findsOneWidget);
+    expect(find.text('Install'), findsOneWidget);
   });
 
   testWidgets('lists plugins while hiding internal runtimes', (tester) async {
     plugins = <Map<String, Object?>>[
       <String, Object?>{
         ..._runtimePlugin(),
-        'id': 'com.omnimind.vibe-project-builder',
+        'id': 'com.clawbot.ai.vibe-project-builder',
         'name': 'Vibe Builder',
       },
       <String, Object?>{
         ..._runtimePlugin(),
-        'id': 'com.omnimind.internal-runtime',
+        'id': 'com.clawbot.internal-runtime',
         'name': 'Internal Runtime',
         'presentation': <String, Object?>{'visibility': 'hidden'},
       },
@@ -361,7 +361,7 @@ void main() {
     );
     expect(vibeBuilder, findsOneWidget);
     expect(
-      find.descendant(of: vibeBuilder, matching: find.text('未安装')),
+      find.descendant(of: vibeBuilder, matching: find.text('Not installed')),
       findsOneWidget,
     );
     expect(find.text('Internal Runtime'), findsNothing);
@@ -383,7 +383,7 @@ void main() {
       await tester.pumpWidget(
         MaterialApp(
           theme: AppTheme.lightTheme,
-          locale: const Locale('zh'),
+          locale: const Locale('en'),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           builder: (context, child) =>
@@ -392,10 +392,10 @@ void main() {
             body: Builder(
               builder: (context) => TextButton(
                 onPressed: () => Navigator.of(context).push(
-                  OmniPageRoute<bool>(
+                  ClawBotPageRoute<bool>(
                     builder: (_) => PluginDetailPage(
                       pluginId: plugins.single['id']! as String,
-                      initialPlugin: OmniPluginItem.fromMap(plugins.single),
+                      initialPlugin: ClawBotPluginItem.fromMap(plugins.single),
                     ),
                   ),
                 ),
@@ -454,7 +454,7 @@ void main() {
 
     await tester.pumpWidget(_app());
     await tester.pumpAndSettle();
-    await tester.tap(find.text('OmniFlow'));
+    await tester.tap(find.text('ClawBotFlow'));
     await tester.pumpAndSettle();
     final listCallsBeforeBack = calls
         .where((call) => call.method == 'list')
@@ -463,33 +463,33 @@ void main() {
     await tester.binding.handlePopRoute();
     await tester.pumpAndSettle();
 
-    expect(find.text('插件市场'), findsOneWidget);
+    expect(find.text('Plugin Market'), findsOneWidget);
     expect(
       calls.where((call) => call.method == 'list').length,
       greaterThan(listCallsBeforeBack),
     );
   });
 
-  testWidgets('localizes the OmniFlow description in English', (tester) async {
+  testWidgets('localizes the ClawBotFlow description in English', (tester) async {
     plugins = <Map<String, Object?>>[_runtimePlugin()];
 
     await tester.pumpWidget(_app(locale: const Locale('en')));
     await tester.pumpAndSettle();
 
     expect(
-      find.textContaining("XiaoWan's native phone controls ship with the APK"),
+      find.textContaining("ClawBot's native phone controls ship with the APK"),
       findsOneWidget,
     );
-    expect(find.textContaining('小万原生手机操作能力随 APK 提供'), findsNothing);
+    expect(find.textContaining('ClawBot原生手机操作能力随 APK 提供'), findsNothing);
 
-    await tester.tap(find.text('OmniFlow'));
+    await tester.tap(find.text('ClawBotFlow'));
     await tester.pumpAndSettle();
 
     expect(
-      find.textContaining("XiaoWan's native phone controls ship with the APK"),
+      find.textContaining("ClawBot's native phone controls ship with the APK"),
       findsOneWidget,
     );
-    expect(find.textContaining('小万原生手机操作能力随 APK 提供'), findsNothing);
+    expect(find.textContaining('ClawBot原生手机操作能力随 APK 提供'), findsNothing);
   });
 
   testWidgets('renders a second runtime plugin from presentation', (
@@ -498,7 +498,7 @@ void main() {
     plugins = <Map<String, Object?>>[
       <String, Object?>{
         ..._runtimePlugin(),
-        'id': 'com.omnimind.sample-runtime',
+        'id': 'com.clawbot.sample-runtime',
         'name': 'Sample Runtime',
         'installed': true,
         'enabled': true,
@@ -543,24 +543,24 @@ void main() {
 
     await tester.pumpWidget(_app());
     await tester.pumpAndSettle();
-    await tester.tap(find.text('OmniFlow'));
+    await tester.tap(find.text('ClawBotFlow'));
     await tester.pumpAndSettle();
 
-    await tester.tap(find.text('安装'));
+    await tester.tap(find.text('Install'));
     await tester.pumpAndSettle();
 
     await tester.scrollUntilVisible(
-      find.byKey(const Key('omniflow-ready-guide')),
+      find.byKey(const Key('clawbot-flow-ready-guide')),
       240,
       scrollable: find.byType(Scrollable).first,
     );
 
     expect(calls.any((call) => call.method == 'install'), isTrue);
-    expect(find.text('卸载'), findsNothing);
+    expect(find.text('Unloading'), findsNothing);
     expect(find.byType(Switch), findsNothing);
     expect(calls.any((call) => call.method == 'setEnabled'), isFalse);
-    expect(find.text('OmniFlow 自动化增强已启用'), findsOneWidget);
-    expect(find.textContaining('OmniMind GPT Luna (Debug)'), findsOneWidget);
+    expect(find.text('ClawBotFlow 自动化增强已启用'), findsOneWidget);
+    expect(find.textContaining('ClawBot GPT Luna (Debug)'), findsOneWidget);
     expect(find.text('去聊天试用'), findsOneWidget);
     expect(find.text('查看已保存操作'), findsOneWidget);
     expect(find.text('已保存操作与执行记录'), findsOneWidget);
@@ -569,7 +569,7 @@ void main() {
     expect(find.text('Execution center route'), findsOneWidget);
   });
 
-  testWidgets('ready guide opens chat for an enabled OmniFlow plugin', (
+  testWidgets('ready guide opens chat for an enabled ClawBotFlow plugin', (
     tester,
   ) async {
     plugins = <Map<String, Object?>>[
@@ -582,7 +582,7 @@ void main() {
 
     await tester.pumpWidget(_app());
     await tester.pumpAndSettle();
-    await tester.tap(find.text('OmniFlow'));
+    await tester.tap(find.text('ClawBotFlow'));
     await tester.pumpAndSettle();
 
     await tester.scrollUntilVisible(
@@ -608,10 +608,10 @@ void main() {
 
     await tester.pumpWidget(_app());
     await tester.pumpAndSettle();
-    await tester.tap(find.text('OmniFlow'));
+    await tester.tap(find.text('ClawBotFlow'));
     await tester.pumpAndSettle();
 
-    await tester.tap(find.text('更新'));
+    await tester.tap(find.text('Update'));
     await tester.pumpAndSettle();
 
     expect(calls.any((call) => call.method == 'update'), isTrue);

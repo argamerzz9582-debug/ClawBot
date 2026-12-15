@@ -6,31 +6,31 @@
             android:enabled="true"
             android:exported="true">
             <intent-filter>
-                <action android:name="cn.com.omnimind.bot.debug.HUMAN_RECORDING" />
+                <action android:name="com.clawbot.ai.debug.HUMAN_RECORDING" />
             </intent-filter>
         </receiver>
         <receiver
-            android:name=".debug.DebugOmniFlowToolReceiver"
+            android:name=".debug.DebugClawBotFlowToolReceiver"
             android:enabled="true"
             android:exported="true">
             <intent-filter>
-                <action android:name="cn.com.omnimind.bot.debug.CALL_OMNIFLOW_TOOL" />
+                <action android:name="com.clawbot.ai.debug.CALL_CLAWBOT_FLOW_TOOL" />
             </intent-filter>
         </receiver>
         <receiver
-            android:name=".debug.DebugOmniFlowObserveReceiver"
+            android:name=".debug.DebugClawBotFlowObserveReceiver"
             android:enabled="true"
             android:exported="true">
             <intent-filter>
-                <action android:name="cn.com.omnimind.bot.debug.OBSERVE_OMNIFLOW" />
+                <action android:name="com.clawbot.ai.debug.OBSERVE_CLAWBOT_FLOW" />
             </intent-filter>
         </receiver>
         <receiver
-            android:name=".debug.DebugOmniFlowControlReceiver"
+            android:name=".debug.DebugClawBotFlowControlReceiver"
             android:enabled="true"
             android:exported="true">
             <intent-filter>
-                <action android:name="cn.com.omnimind.bot.debug.CONTROL_OMNIFLOW" />
+                <action android:name="com.clawbot.ai.debug.CONTROL_CLAWBOT_FLOW" />
             </intent-filter>
         </receiver>
         <receiver
@@ -38,7 +38,7 @@
             android:enabled="true"
             android:exported="true">
             <intent-filter>
-                <action android:name="cn.com.omnimind.bot.debug.RUN_VLM_TASK" />
+                <action android:name="com.clawbot.ai.debug.RUN_VLM_TASK" />
             </intent-filter>
         </receiver>
         <receiver
@@ -46,7 +46,7 @@
             android:enabled="true"
             android:exported="true">
             <intent-filter>
-                <action android:name="cn.com.omnimind.bot.debug.CONFIGURE_MODEL_PROVIDER" />
+                <action android:name="com.clawbot.ai.debug.CONFIGURE_MODEL_PROVIDER" />
             </intent-filter>
         </receiver>
         <receiver
@@ -54,7 +54,7 @@
             android:enabled="true"
             android:exported="true">
             <intent-filter>
-                <action android:name="cn.com.omnimind.bot.debug.SANDBOX_PROJECT" />
+                <action android:name="com.clawbot.ai.debug.SANDBOX_PROJECT" />
             </intent-filter>
         </receiver>
     </application>

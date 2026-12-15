@@ -1,10 +1,10 @@
 /* ---------------------------------------------------------------------------
- * 设计令牌 —— 与 Flutter 端 OmniThemePalette(light/dark) 完全对齐
+ * Design tokens — fully aligned with Flutter ClawBotThemePalette (light/dark)
  * ------------------------------------------------------------------------- */
 :root {
   color-scheme: light;
 
-  /* 调色板 (OmniThemePalette.light) */
+  /* Palette (ClawBotThemePalette.light) */
   --page: #f4f7fb;
   --surface: #ffffff;
   --surface-secondary: #f0f5fc;
@@ -25,28 +25,28 @@
   --app-chrome: #f2f3f5;
   --chat-background: #f9fafb;
 
-  /* 聊天视觉配置 (AppBackgroundVisualProfile 默认浅色) */
+  /* Chat visual profile (AppBackgroundVisualProfile default light) */
   --user-bubble: rgb(241 248 255 / 90%);
   --appbar-icon: #4a5872;
   --island-border: #d9e6fb;
   --composer-surface: rgb(249 252 255 / 94%);
 
-  /* 附件 (attachmentSurface/Border/Icon/Text) */
+  /* Attachments (attachmentSurface/Border/Icon/Text) */
   --attach-surface: #e4eeff;
   --attach-border: #d0defa;
   --attach-icon: #375eaf;
   --attach-text: #35517a;
 
-  /* 品牌渐变 (浅: #2DA5F0 -> #1930D9) */
+  /* Brand gradient (light: #2DA5F0 -> #1930D9) */
   --grad-brand: linear-gradient(135deg, #2da5f0, #1930d9);
-  /* Composer 流动描边 (浅色彩虹, 水平线性渐变, stops 对齐 Flutter) */
+  /* Composer flowing border (light rainbow, horizontal linear gradient, stops aligned with Flutter) */
   --composer-flow: #ff6a01 0%, #f8c91c 20%, #8a2be2 40%, #00bfff 62%, #ff0055 82%, #ff6a01 100%;
   --composer-inner-border: rgb(255 255 255 / 10%);
   --composer-glow: rgb(47 123 255 / 10%);
   --composer-glow-hover: rgb(47 123 255 / 15%);
   --composer-glow-strong: rgb(47 123 255 / 20%);
 
-  /* 工具状态色 (agent_tool_transcript.dart) */
+  /* Tool status colors (agent_tool_transcript.dart) */
   --tool-success: #2f8f4e;
   --tool-error: #ff6464;
   --tool-timeout: #ff8a3d;
@@ -65,7 +65,7 @@
   --highlight-line: rgb(255 255 255 / 86%);
 
   --pane-shadow: 0 8px 26px var(--shadow-color);
-  --font-main: "PingFang SC", Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --font-main: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --font-serif: "Noto Serif CJK SC", "Source Han Serif SC", "Songti SC", "STSong", Georgia, "Times New Roman", serif;
 
@@ -77,7 +77,7 @@
   :root {
     color-scheme: dark;
 
-    /* 调色板 (OmniThemePalette.dark) */
+    /* Palette (ClawBotThemePalette.dark) */
     --page: #151617;
     --surface: #1c1e1f;
     --surface-secondary: #242728;
@@ -108,9 +108,9 @@
     --attach-icon: #a9bd9f;
     --attach-text: #c9c3b8;
 
-    /* 品牌渐变 (深: #AA9774 -> #8FA38A) */
+    /* Brand gradient (dark: #AA9774 -> #8FA38A) */
     --grad-brand: linear-gradient(135deg, #aa9774, #8fa38a);
-    /* Composer 流动描边 (深色大地色系, 水平线性渐变) */
+    /* Composer flowing border (dark earth tones, horizontal linear gradient) */
     --composer-flow: #8c775d 0%, #b5a27d 20%, #99ad91 40%, #d5c6ab 62%, #889b80 82%, #8c775d 100%;
     --composer-inner-border: rgb(72 76 79 / 42%);
     --composer-glow: rgb(152 173 144 / 8%);
@@ -193,7 +193,7 @@ button:disabled {
   display: none !important;
 }
 
-/* 细滚动条 (WebKit) */
+/* Thin scrollbar (WebKit) */
 *::-webkit-scrollbar {
   width: 6px;
   height: 6px;
@@ -209,7 +209,7 @@ button:disabled {
 }
 
 /* ---------------------------------------------------------------------------
- * 登录页
+ * Sign-in page
  * ------------------------------------------------------------------------- */
 .login-view {
   min-height: 100svh;
@@ -306,7 +306,7 @@ button:disabled {
 }
 
 /* ---------------------------------------------------------------------------
- * 主布局 —— 无卡片外壳的连续三栏布局
+ * Main layout — continuous three columns without card shells
  * ------------------------------------------------------------------------- */
 .app-view {
   width: 100%;
@@ -430,7 +430,7 @@ button:disabled {
 }
 
 /* ---------------------------------------------------------------------------
- * 会话侧栏 (home_drawer)
+ * Conversation sidebar (home_drawer)
  * ------------------------------------------------------------------------- */
 .conversation-pane {
   display: flex;
@@ -850,7 +850,7 @@ button:disabled {
   font-weight: 600;
 }
 
-/* 分组头作为 button: 重置 + 可点击折叠 */
+/* Section header as a button: reset styles and clickable collapse */
 button.conversation-section-header {
   width: 100%;
   border: 0;
@@ -874,7 +874,7 @@ button.conversation-section-header:hover {
   opacity: .82;
 }
 
-/* chevron: 展开朝下, 折叠朝右(-90deg) — 复刻 AnimatedRotation turns:-0.25 */
+/* Chevron: down when expanded, right when collapsed (-90deg), matching AnimatedRotation turns:-0.25 */
 .section-chevron {
   margin-left: auto;
   flex: 0 0 auto;
@@ -885,7 +885,7 @@ button.conversation-section-header:hover {
   transform: rotate(-90deg);
 }
 
-/* 分组体: 折叠动画 (260ms easeInOutCubicEmphasized) */
+/* Section body: collapse animation (260ms easeInOutCubicEmphasized) */
 .section-body {
   overflow: hidden;
   max-height: 5000px;
@@ -1028,7 +1028,7 @@ button.conversation-section-header:hover {
 }
 
 /* ---------------------------------------------------------------------------
- * 聊天头部 (ChatAppBar)
+ * Chat header (ChatAppBar)
  * ------------------------------------------------------------------------- */
 .chat-pane {
   display: flex;
@@ -1094,7 +1094,7 @@ button.conversation-section-header:hover {
 }
 
 /* ---------------------------------------------------------------------------
- * 消息列表 (ChatMessageList + MessageBubble)
+ * Message list (ChatMessageList + MessageBubble)
  * ------------------------------------------------------------------------- */
 .message-list {
   flex: 1 1 0;
@@ -1106,7 +1106,7 @@ button.conversation-section-header:hover {
   scrollbar-color: rgb(113 128 155 / 16%) transparent;
 }
 
-/* 空状态问候 (chat_empty_greeting) */
+/* Empty-state greeting (chat_empty_greeting) */
 .empty-state {
   min-height: 100%;
   display: flex;
@@ -1134,7 +1134,7 @@ button.conversation-section-header:hover {
   color: var(--muted);
 }
 
-/* 老虎机关键词: 衬线体 + 强调色, 1800ms 切换 */
+/* Rotating keyword: serif + accent color, changes every 1800ms */
 .greeting-word {
   position: relative;
   display: inline-block;
@@ -1146,7 +1146,7 @@ button.conversation-section-header:hover {
   white-space: nowrap;
 }
 
-/* 隐藏测量层: 堆叠取最宽词作为容器宽度, 换词不抖动 */
+/* Hidden measurement layer: stack words and reserve the widest width to prevent layout shift */
 .greeting-word .word-sizer {
   visibility: hidden;
   display: block;
@@ -1169,7 +1169,7 @@ button.conversation-section-header:hover {
   animation: slot-word-out 460ms cubic-bezier(.22, 1, .36, 1) both;
 }
 
-/* 消息行: 用户靠右, AI 无气泡纯文本 */
+/* Message row: user right-aligned; AI is plain text without a bubble */
 .message-row {
   display: flex;
   margin-top: 8px;
@@ -1211,7 +1211,7 @@ button.conversation-section-header:hover {
   color: var(--danger);
 }
 
-/* 正文 Markdown 渲染 (OmnibotMarkdownBody) */
+/* Body Markdown rendering (ClawBotMarkdownBody) */
 .message-text {
   overflow-wrap: anywhere;
   color: var(--text);
@@ -1359,7 +1359,7 @@ button.conversation-section-header:hover {
   border-radius: 12px;
 }
 
-/* 三点思考动画 (ThinkingDotsIndicator: 8px 圆点, 600ms 浮动, 150ms 阶梯) */
+/* Three-dot thinking animation (ThinkingDotsIndicator: 8px dots, 600ms float, 150ms stagger) */
 .thinking-dots {
   display: inline-flex;
   align-items: center;
@@ -1384,7 +1384,7 @@ button.conversation-section-header:hover {
   animation-delay: 300ms;
 }
 
-/* 思考过程卡片 (DeepThinkingCard): 30px头像 + shimmer计时标题 + 1px 左竖线内容 */
+/* Reasoning card (DeepThinkingCard): 30px avatar + shimmer timed title + 1px left rule */
 .message-reasoning {
   margin-bottom: 9px;
 }
@@ -1440,7 +1440,7 @@ button.conversation-section-header:hover {
   min-width: 0;
 }
 
-/* chevron: 展开朝下(0°), 折叠朝上(180°) — 复刻 keyboard_arrow_down_rounded 翻转 */
+/* Chevron: down when expanded (0°), up when collapsed (180°), matching keyboard_arrow_down_rounded */
 .reasoning-chevron {
   flex: 0 0 auto;
   color: var(--subtle);
@@ -1451,7 +1451,7 @@ button.conversation-section-header:hover {
   transform: rotate(180deg);
 }
 
-/* shimmer 仅作用于文字标签 (stage 1-3), 不影响头像 */
+/* Shimmer applies only to the text label (stages 1-3), not the avatar */
 .message-reasoning.streaming .reasoning-label {
   background: linear-gradient(90deg, var(--muted) 8%, var(--surface) 50%, var(--muted) 92%);
   background-size: 220% 100%;
@@ -1479,7 +1479,7 @@ button.conversation-section-header:hover {
   font-size: 12px;
 }
 
-/* 附件 (图片 84x84 圆角12 / 文件 chip) */
+/* Attachments (84x84 images with 12px radius / file chips) */
 .message-attachments,
 .attachment-list {
   display: flex;
@@ -1526,8 +1526,8 @@ button.conversation-section-header:hover {
 }
 
 /* ---------------------------------------------------------------------------
- * Agent 运行分组折叠 (agent_run_group_message.dart)
- * [30px头像] 已处理  47s [chevron] — 折叠时隐藏过程消息(思考+工具), 仅显示最终回复
+ * Collapsible Agent run group (agent_run_group_message.dart)
+ * [30px avatar] Processed 47s [chevron] — hide reasoning/tool messages when collapsed; keep the final reply visible
  * ------------------------------------------------------------------------- */
 .agent-run-group {
   margin-top: 8px;
@@ -1609,7 +1609,7 @@ button.conversation-section-header:hover {
 }
 
 /* ---------------------------------------------------------------------------
- * 工具调用卡片 (AgentToolSummaryCard) —— 胶囊式, 状态色 8% 底
+ * Tool call card (AgentToolSummaryCard) — pill style with an 8% status-color background
  * ------------------------------------------------------------------------- */
 .card-message {
   margin: 8px 0 0;
@@ -1682,7 +1682,7 @@ button.conversation-section-header:hover {
   white-space: nowrap;
 }
 
-/* 运行中标题流光 (Shimmer) */
+/* Running-title shimmer */
 .tool-heading strong.shimmer {
   background: linear-gradient(90deg, var(--text) 8%, var(--surface) 50%, var(--text) 92%);
   background-size: 220% 100%;
@@ -1739,7 +1739,7 @@ button.conversation-section-header:hover {
 }
 
 /* ---------------------------------------------------------------------------
- * 输入区 (ChatInputArea composer)
+ * Input area (ChatInputArea composer)
  * ------------------------------------------------------------------------- */
 .composer-region {
   flex: 0 0 auto;
@@ -1770,9 +1770,9 @@ button.conversation-section-header:hover {
 }
 
 /*
- * 1.5px 水平流动渐变描边
- * 复刻 Flutter _ComposerFlowBorderPainter: 水平 LinearGradient 沿圆角矩形路径 stroke,
- * idle 时 opacity 0.3→0.7 呼吸 (8s), hover 锁定 0.82, focus 拉满 1.0 并加速至 5s
+ * 1.5px horizontal flowing gradient border
+ * Mirrors Flutter _ComposerFlowBorderPainter: horizontal LinearGradient stroked along a rounded rectangle,
+ * idle breathes between opacity 0.3 and 0.7 (8s); hover holds 0.82; focus uses 1.0 and accelerates to 5s
  */
 .composer::before {
   content: "";
@@ -1877,7 +1877,7 @@ button.conversation-section-header:hover {
   text-align: right;
 }
 
-/* 发送/停止按钮直接复用 Flutter composer 的 24px/20px 图标结构。 */
+/* Send/stop buttons reuse the Flutter composer 24px/20px icon structure. */
 .send-button {
   width: 28px;
   height: 28px;
@@ -2018,7 +2018,7 @@ button.conversation-section-header:hover {
 }
 
 /* ---------------------------------------------------------------------------
- * 上下文面板 (工作区 / 浏览器)
+ * Context panel (Workspace / Browser)
  * ------------------------------------------------------------------------- */
 .context-pane {
   display: grid;
@@ -2311,7 +2311,7 @@ button.conversation-section-header:hover {
 }
 
 /* ---------------------------------------------------------------------------
- * 移动端适配
+ * Mobile adaptation
  * ------------------------------------------------------------------------- */
 .mobile-nav,
 .conversation-scrim {
@@ -2539,7 +2539,7 @@ button.conversation-section-header:hover {
 }
 
 /* ---------------------------------------------------------------------------
- * 动画 (与 Flutter 曲线对齐: easeOutCubic ≈ cubic-bezier(.22,1,.36,1))
+ * Animation (Flutter-aligned curve: easeOutCubic ≈ cubic-bezier(.22,1,.36,1))
  * ------------------------------------------------------------------------- */
 @keyframes composer-slide {
   from { background-position: 0% 0; }

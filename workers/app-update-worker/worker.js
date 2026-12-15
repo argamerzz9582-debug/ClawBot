@@ -1,10 +1,10 @@
 import ADMIN_HTML from "./admin-ui.js";
 
-const DEFAULT_GITHUB_REPO = "omnimind-ai/OpenOmniBot";
+const DEFAULT_GITHUB_REPO = "argamerzz9582-debug/ClawBot";
 const DEFAULT_EDITIONS = ["standard"];
 const DEFAULT_R2_RELEASES_PREFIX = "releases";
 const DEFAULT_R2_METADATA_PREFIX = "metadata/releases";
-const DEFAULT_ANALYTICS_DATASET = "omnibot_app_updates";
+const DEFAULT_ANALYTICS_DATASET = "clawbot_app_updates";
 const DEFAULT_MODELS_DEV_R2_PREFIX = "metadata/models-dev";
 const MODELS_DEV_PUBLIC_PATH = "/catalog/models-dev/api.json";
 const ADMIN_MODELS_DEV_PATH = "/admin/models-dev";
@@ -60,7 +60,7 @@ const worker = {
       if (request.method === "GET" && pathname === "/") {
         return json({
           ok: true,
-          service: "omnibot-app-update-worker",
+          service: "clawbot-app-update-worker",
           storage: "r2",
           routes: [
             "/updates",
@@ -645,8 +645,8 @@ function buildCloudServicePolicy(currentVersion, config) {
     ? ""
     : customMessage || (
       validMinimum
-        ? `当前版本过旧，请升级至 v${minimumVersion} 或更高版本后使用账号与官方云服务`
-        : "云服务最低版本策略配置错误，请联系管理员"
+        ? `Your app version is too old. Upgrade to v${minimumVersion} or later to use accounts and official cloud services.`
+        : "The cloud service minimum-version policy is misconfigured. Contact the administrator."
     );
 
   return {
@@ -1383,7 +1383,7 @@ function normalizeAsset(asset, tag, env) {
 }
 
 function buildDefaultAsset(tag, edition, env) {
-  const name = `OpenOmniBot-${tag}-${edition}.apk`;
+  const name = `ClawBot-${tag}-${edition}.apk`;
   const githubRepo = env.GITHUB_REPO || DEFAULT_GITHUB_REPO;
   return {
     name,
@@ -1411,7 +1411,7 @@ function selectPreferredApkAsset(assets, edition) {
   const editionAsset = apkAssets.find((asset) => isEditionApkAsset(asset.name, edition));
   if (editionAsset) return editionAsset;
   if (apkAssets.some((asset) => isKnownEditionApkAsset(asset.name))) return null;
-  return apkAssets.find((asset) => /^OpenOmniBot-v/i.test(asset.name)) || apkAssets[0] || null;
+  return apkAssets.find((asset) => /^ClawBot-v/i.test(asset.name)) || apkAssets[0] || null;
 }
 
 function assetDownloadUrl(asset, source, url, tag) {
@@ -1640,7 +1640,7 @@ function isEditionApkAsset(name, edition) {
 }
 
 function isKnownEditionApkAsset(name) {
-  return /^openomnibot-.+-[a-z0-9_]+\.apk$/i.test(name);
+  return /^clawbot-.+-[a-z0-9_]+\.apk$/i.test(name);
 }
 
 function normalizeEdition(raw) {

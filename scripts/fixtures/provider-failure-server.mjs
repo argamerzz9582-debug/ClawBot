@@ -4,7 +4,7 @@ import http from 'node:http';
 import {createHash} from 'node:crypto';
 import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
-import {respondXiaowanFailure} from './xiaowan-failure-scenarios.mjs';
+import {respondClawBotFailure} from './clawbot-failure-scenarios.mjs';
 
 const MAX_BODY_BYTES = 4 * 1024 * 1024;
 
@@ -100,7 +100,7 @@ export function createProviderFailureServer({log = console.log} = {}) {
           message: `${marker} synthetic temporary failure`,
         }}, rate ? {'retry-after': '1'} : {});
       }
-      if (!respondXiaowanFailure(request, response, body, log)) {
+      if (!respondClawBotFailure(request, response, body, log)) {
         sendJson(response, 400, {error: 'Synthetic marker required'});
       }
     } catch {

@@ -14,7 +14,7 @@ void main() {
   final coordinator = ChatConversationRuntimeCoordinator.instance;
   final messenger =
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
-  const agentChannel = MethodChannel('cn.com.omnimind.bot/AgentRuntime');
+  const agentChannel = MethodChannel('com.clawbot.ai/AgentRuntime');
   final calls = <MethodCall>[];
   final replies = <Completer<Map<String, dynamic>>>[];
 
@@ -45,7 +45,7 @@ void main() {
     prompt: ChatQueuedPrompt(
       id: name,
       sessionId: 'session-$id',
-      agentId: 'xiaowan-acp',
+      agentId: 'clawbot-acp',
       text: name,
       conversationMode: 'normal',
     ),
@@ -95,9 +95,9 @@ void main() {
     calls.clear();
     replies.clear();
     for (final name in [
-      'cn.com.omnimind.bot/AgentRuntimeEvents',
-      'cn.com.omnimind.bot/AssistCoreEvent',
-      'cn.com.omnimind.bot/VoicePlayback',
+      'com.clawbot.ai/AgentRuntimeEvents',
+      'com.clawbot.ai/AssistCoreEvent',
+      'com.clawbot.ai/VoicePlayback',
     ]) {
       messenger.setMockMethodCallHandler(
         MethodChannel(name),
@@ -221,7 +221,7 @@ void main() {
       final steering = coordinator.steerActivePrompt(
         conversationId: 6105,
         mode: kChatRuntimeModeNormal,
-        agentId: 'xiaowan-acp',
+        agentId: 'clawbot-acp',
         text: 'New constraint',
         requestId: 'steer-one',
       );
@@ -276,7 +276,7 @@ void main() {
     final first = coordinator.steerActivePrompt(
       conversationId: 6106,
       mode: kChatRuntimeModeNormal,
-      agentId: 'xiaowan-acp',
+      agentId: 'clawbot-acp',
       text: 'Same requirement',
       requestId: 'stable-input',
     );
@@ -289,7 +289,7 @@ void main() {
     final retry = coordinator.steerActivePrompt(
       conversationId: 6106,
       mode: kChatRuntimeModeNormal,
-      agentId: 'xiaowan-acp',
+      agentId: 'clawbot-acp',
       text: 'Same requirement',
       requestId: 'new-ui-attempt',
     );
@@ -315,7 +315,7 @@ void main() {
       final request = coordinator.steerActivePrompt(
         conversationId: 6107,
         mode: kChatRuntimeModeNormal,
-        agentId: 'xiaowan-acp',
+        agentId: 'clawbot-acp',
         text: 'New requirement',
         requestId: 'echo-receipt',
       );
@@ -346,7 +346,7 @@ void main() {
         .steerActivePrompt(
           conversationId: 6108,
           mode: kChatRuntimeModeNormal,
-          agentId: 'xiaowan-acp',
+          agentId: 'clawbot-acp',
           text: 'Keep this exact input',
           requestId: 'durable-input',
         )
@@ -378,7 +378,7 @@ void main() {
     final request = coordinator.steerActivePrompt(
       conversationId: 6109,
       mode: kChatRuntimeModeNormal,
-      agentId: 'xiaowan-acp',
+      agentId: 'clawbot-acp',
       text: 'Unconfirmed requirement',
       requestId: 'uncertain-input',
     );
@@ -405,7 +405,7 @@ void main() {
       final request = coordinator.steerActivePrompt(
         conversationId: 6110,
         mode: kChatRuntimeModeNormal,
-        agentId: 'xiaowan-acp',
+        agentId: 'clawbot-acp',
         text: 'Late input',
         requestId: 'late-input',
       );
@@ -443,7 +443,7 @@ void main() {
         },
       );
       messenger.setMockMethodCallHandler(
-        const MethodChannel('cn.com.omnimind.bot/AssistCoreEvent'),
+        const MethodChannel('com.clawbot.ai/AssistCoreEvent'),
         (call) async => call.method == 'manageConversation',
       );
       expect(await ConversationService.deleteConversation(6111), isTrue);
@@ -489,7 +489,7 @@ void main() {
     final writing = Completer<void>();
     final release = Completer<void>();
     messenger.setMockMethodCallHandler(
-      const MethodChannel('cn.com.omnimind.bot/AssistCoreEvent'),
+      const MethodChannel('com.clawbot.ai/AssistCoreEvent'),
       (call) async {
         if (call.method == 'replaceConversationMessages') {
           if (!writing.isCompleted) writing.complete();
@@ -503,7 +503,7 @@ void main() {
         .steerActivePrompt(
           conversationId: id,
           mode: kChatRuntimeModeNormal,
-          agentId: 'xiaowan-acp',
+          agentId: 'clawbot-acp',
           text: 'Persist before clearing',
           requestId: 'await-commit',
         )
@@ -576,7 +576,7 @@ void main() {
     final writing = Completer<void>();
     final release = Completer<void>();
     messenger.setMockMethodCallHandler(
-      const MethodChannel('cn.com.omnimind.bot/AssistCoreEvent'),
+      const MethodChannel('com.clawbot.ai/AssistCoreEvent'),
       (call) async {
         if (call.method == 'replaceConversationMessages') {
           if (!writing.isCompleted) writing.complete();
@@ -621,7 +621,7 @@ void main() {
       final original = coordinator.steerActivePrompt(
         conversationId: 6115,
         mode: kChatRuntimeModeNormal,
-        agentId: 'xiaowan-acp',
+        agentId: 'clawbot-acp',
         text: 'Original uncertain input',
         requestId: 'original-receipt',
       );
@@ -635,7 +635,7 @@ void main() {
         coordinator.steerActivePrompt(
           conversationId: 6115,
           mode: kChatRuntimeModeNormal,
-          agentId: 'xiaowan-acp',
+          agentId: 'clawbot-acp',
           text: 'Different input',
           requestId: 'replacement',
         ),

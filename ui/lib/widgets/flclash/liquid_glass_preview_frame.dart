@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:ui/widgets/omni_segmented_slider.dart';
-import 'package:ui/theme/omni_theme_palette.dart';
+import 'package:ui/widgets/clawbot_segmented_slider.dart';
+import 'package:ui/theme/clawbot_theme_palette.dart';
 
 import 'common_switch.dart';
 import 'liquid_glass.dart';
@@ -32,8 +32,8 @@ class _LiquidGlassPreviewFrameState extends State<LiquidGlassPreviewFrame> {
   @override
   Widget build(BuildContext context) {
     final palette = widget.dark
-        ? OmniThemePalette.dark
-        : OmniThemePalette.light;
+        ? ClawBotThemePalette.dark
+        : ClawBotThemePalette.light;
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
@@ -56,17 +56,17 @@ class _LiquidGlassPreviewFrameState extends State<LiquidGlassPreviewFrame> {
                     child: Row(
                       children: [
                         Expanded(
-                          child: OmniSegmentedSlider<LiquidGlassQuality>(
+                          child: ClawBotSegmentedSlider<LiquidGlassQuality>(
                             keyPrefix: 'preview-glass-quality',
                             value: _quality,
                             options: const [
-                              OmniSegmentedOption(
+                              ClawBotSegmentedOption(
                                 value: LiquidGlassQuality.standard,
-                                label: '标准',
+                                label: 'Standard',
                               ),
-                              OmniSegmentedOption(
+                              ClawBotSegmentedOption(
                                 value: LiquidGlassQuality.ultra,
-                                label: '极致',
+                                label: 'Extreme',
                               ),
                             ],
                             onChanged: (value) =>

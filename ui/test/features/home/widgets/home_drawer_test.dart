@@ -11,7 +11,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:ui/features/home/state/habitual_hand_controller.dart';
 import 'package:ui/features/home/widgets/home_drawer.dart';
 import 'package:ui/features/home/widgets/conversation_context_menu.dart';
-import 'package:ui/widgets/omni_menu.dart';
+import 'package:ui/widgets/clawbot_menu.dart';
 import 'package:ui/features/home/widgets/home_search_header.dart';
 import 'package:ui/features/home/pages/chat/services/chat_conversation_runtime_coordinator.dart';
 import 'package:ui/l10n/app_language_mode.dart';
@@ -58,7 +58,7 @@ class _SvgTestAssetBundle extends CachingAssetBundle {
     String key,
     FutureOr<T> Function(ByteData data) parser,
   ) {
-    // Image.asset uses the manifest to resolve the default Xiaowan avatar.
+    // Image.asset uses the manifest to resolve the default ClawBot avatar.
     // Keep the test bundle's SVG stub for normal assets, but use Flutter's
     // real manifest so the image provider does not try to decode SVG bytes as
     // AssetManifest.bin.
@@ -71,15 +71,15 @@ class _SvgTestAssetBundle extends CachingAssetBundle {
 
 void main() {
   const assistCoreChannel = MethodChannel(
-    'cn.com.omnimind.bot/AssistCoreEvent',
+    'com.clawbot.ai/AssistCoreEvent',
   );
-  const pluginChannel = MethodChannel('cn.com.omnimind.bot/PluginPlatform');
-  const agentRuntimeChannel = MethodChannel('cn.com.omnimind.bot/AgentRuntime');
+  const pluginChannel = MethodChannel('com.clawbot.ai/PluginPlatform');
+  const agentRuntimeChannel = MethodChannel('com.clawbot.ai/AgentRuntime');
   const agentEventsChannel = MethodChannel(
-    'cn.com.omnimind.bot/AgentRuntimeEvents',
+    'com.clawbot.ai/AgentRuntimeEvents',
   );
-  const appUpdateChannel = MethodChannel('cn.com.omnimind.bot/app_update');
-  const overlayChannel = MethodChannel('cn.com.omnimind.bot/overlay');
+  const appUpdateChannel = MethodChannel('com.clawbot.ai/app_update');
+  const overlayChannel = MethodChannel('com.clawbot.ai/overlay');
   late bool petShowing;
   late bool overlayGranted;
   late List<String> overlayCalls;
@@ -141,8 +141,8 @@ void main() {
     nativeConversations = <Map<String, Object?>>[];
     nativeAgents = [
       {
-        'id': 'xiaowan-acp',
-        'name': '小万',
+        'id': 'clawbot-acp',
+        'name': 'ClawBot',
         'enabled': true,
         'installed': true,
         'status': 'online',
@@ -224,7 +224,7 @@ void main() {
     'publishedAt': 0,
     'releaseUrl': 'https://example.com/release',
     'releaseNotes': 'Home update regression test',
-    'apkName': 'OpenOmniBot-v$version.apk',
+    'apkName': 'ClawBot-v$version.apk',
     'apkDownloadUrl': 'https://example.com/app.apk',
   };
 
@@ -239,7 +239,7 @@ void main() {
     'id': id,
     'title': title,
     'mode': mode,
-    'agentId': mode == 'agent' ? 'xiaowan-acp' : null,
+    'agentId': mode == 'agent' ? 'clawbot-acp' : null,
     'isPinned': pinned,
     'parentConversationId': parentId,
     'parentConversationMode': parentId == null ? null : 'agent',
@@ -270,14 +270,14 @@ void main() {
     String? initialCategory,
     HabitualHand habitualHand = HabitualHand.right,
   }) async {
-    LegacyTextLocalizer.setResolvedLocale(const Locale('zh'));
+    LegacyTextLocalizer.setResolvedLocale(const Locale('en'));
     addTearDown(LegacyTextLocalizer.clearResolvedLocale);
     await tester.pumpWidget(
       _buildProviderScope(
         habitualHand: habitualHand,
         child: MaterialApp(
           theme: AppTheme.lightTheme,
-          locale: const Locale('zh'),
+          locale: const Locale('en'),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           builder: (context, child) => MediaQuery(
@@ -397,7 +397,7 @@ void main() {
       await pumpSelectionHome(tester, initialCategory: 'all');
       expectDistinctAvatarSequence(tester, [1, 2, 9]);
 
-      await selectHomeCategory(tester, 'xiaowan-acp');
+      await selectHomeCategory(tester, 'clawbot-acp');
       expect(conversationAvatar(2), findsNothing);
       expectDistinctAvatarSequence(tester, [1, 9]);
 
@@ -454,7 +454,7 @@ void main() {
       addTearDown(tester.view.resetDevicePixelRatio);
       nativeConversations = [
         {...selectionRow(1, 'Codex侧栏会话'), 'agentId': 'codex-acp'},
-        selectionRow(2, '小万侧栏会话'),
+        selectionRow(2, 'ClawBot侧栏会话'),
       ];
       final opened = <ConversationThreadTarget>[];
       await pumpSelectionHome(
@@ -462,9 +462,9 @@ void main() {
         conversationSidebar: true,
         onOpen: opened.add,
       );
-      expect(find.text('全部'), findsOneWidget);
+      expect(find.text('All'), findsOneWidget);
       expect(find.text('Codex侧栏会话'), findsOneWidget);
-      expect(find.text('小万侧栏会话'), findsOneWidget);
+      expect(find.text('ClawBot侧栏会话'), findsOneWidget);
       expect(find.byKey(const ValueKey('home-agent-switcher')), findsOneWidget);
       expect(
         find.byKey(const ValueKey('home-new-conversation')),
@@ -916,12 +916,12 @@ void main() {
         await tester.longPress(find.text('聚焦目标'));
         await tester.pumpAndSettle();
         final selectAction = tester
-            .widget<OmniMenuItem>(
+            .widget<ClawBotMenuItem>(
               find.byKey(const ValueKey('home-drawer-context-select')),
             )
             .onTap!;
         final secondAction = tester
-            .widget<OmniMenuItem>(
+            .widget<ClawBotMenuItem>(
               find.byKey(const ValueKey('home-drawer-context-delete')),
             )
             .onTap!;
@@ -1027,16 +1027,16 @@ void main() {
         '${now.year.toString().padLeft(4, '0')}-${now.month.toString().padLeft(2, '0')}-${now.day.toString().padLeft(2, '0')}';
     await StorageService.setString(
       'home_drawer_expanded_sections_v1',
-      jsonEncode({'__home_drawer_date__omni_ai__$day': false}),
+      jsonEncode({'__home_drawer_date__clawbot_ai__$day': false}),
     );
     nativeConversations = [selectionRow(1, '今天的会话')];
     await pumpSelectionHome(tester);
     expect(find.text('今天的会话'), findsOneWidget);
     expect(
-      find.ancestor(of: find.text('今天'), matching: find.byType(InkWell)),
+      find.ancestor(of: find.text('Today'), matching: find.byType(InkWell)),
       findsNothing,
     );
-    await tester.tap(find.text('今天'), warnIfMissed: false);
+    await tester.tap(find.text('Today'), warnIfMissed: false);
     await tester.pumpAndSettle();
     expect(find.text('今天的会话'), findsOneWidget);
   });
@@ -1204,10 +1204,10 @@ void main() {
       ),
     ];
     await pumpSelectionHome(tester);
-    expect(find.text('更久以前'), findsOneWidget);
+    expect(find.text('Earlier'), findsOneWidget);
     expect(find.text('上个月的消息'), findsOneWidget);
     expect(find.text('更早的消息'), findsOneWidget);
-    await tester.tap(find.text('更久以前'), warnIfMissed: false);
+    await tester.tap(find.text('Earlier'), warnIfMissed: false);
     await tester.pumpAndSettle();
     expect(find.text('上个月的消息'), findsOneWidget);
     expect(find.text('更早的消息'), findsOneWidget);
@@ -1668,7 +1668,7 @@ void main() {
   );
 
   testWidgets(
-    'home categories bind new chats and retain legacy Xiaowan history',
+    'home categories bind new chats and retain legacy ClawBot history',
     (tester) async {
       final now = DateTime.now().millisecondsSinceEpoch;
       Map<String, Object?> row(
@@ -1687,8 +1687,8 @@ void main() {
         'updatedAt': now,
       };
       nativeConversations = [
-        row(1, '旧版小万对话', 'normal'),
-        row(2, '空绑定小万对话', 'agent', ''),
+        row(1, '旧版ClawBot对话', 'normal'),
+        row(2, '空绑定ClawBot对话', 'agent', ''),
         row(3, 'Na 对话', 'agent', 'na-cloud'),
         row(4, 'Codex 对话', 'agent', 'codex-acp'),
         row(5, '纯聊天记录', 'chat_only'),
@@ -1699,7 +1699,7 @@ void main() {
         _buildProviderScope(
           child: MaterialApp(
             theme: AppTheme.lightTheme,
-            locale: const Locale('zh'),
+            locale: const Locale('en'),
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
             home: HomeDrawer(
@@ -1713,22 +1713,22 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      // The global ACP selection must not override Home's initial Xiaowan.
-      expect(find.text('旧版小万对话'), findsOneWidget);
-      expect(find.text('空绑定小万对话'), findsOneWidget);
+      // The global ACP selection must not override Home's initial ClawBot.
+      expect(find.text('旧版ClawBot对话'), findsOneWidget);
+      expect(find.text('空绑定ClawBot对话'), findsOneWidget);
       expect(find.text('Na 对话'), findsNothing);
       expect(find.text('Codex 对话'), findsNothing);
       expect(find.text('纯聊天记录'), findsNothing);
       await tester.tap(find.byKey(const ValueKey('home-new-conversation')));
-      expect(selected?.agentId, 'xiaowan-acp');
+      expect(selected?.agentId, 'clawbot-acp');
       expect(selected?.mode, ConversationMode.agent);
 
       expect(find.text('OpenClaw 对话'), findsNothing);
-      await tester.tap(find.text('空绑定小万对话'));
+      await tester.tap(find.text('空绑定ClawBot对话'));
       expect(selected?.conversationId, 2);
-      expect(selected?.agentId, 'xiaowan-acp');
+      expect(selected?.agentId, 'clawbot-acp');
       await tester.tap(find.byKey(const ValueKey('home-new-conversation')));
-      expect(selected?.agentId, 'xiaowan-acp');
+      expect(selected?.agentId, 'clawbot-acp');
 
       for (final entry in {
         'na-cloud': 'Na 对话',
@@ -1736,7 +1736,7 @@ void main() {
       }.entries) {
         await selectHomeCategory(tester, entry.key);
         expect(find.text(entry.value), findsOneWidget);
-        expect(find.text('旧版小万对话'), findsNothing);
+        expect(find.text('旧版ClawBot对话'), findsNothing);
         expect(find.text('纯聊天记录'), findsNothing);
         await tester.tap(find.byKey(const ValueKey('home-new-conversation')));
         expect(selected?.agentId, entry.key);
@@ -1752,8 +1752,8 @@ void main() {
       expect(selected?.agentId, isNull);
       await selectHomeCategory(tester, 'all');
       for (final title in [
-        '旧版小万对话',
-        '空绑定小万对话',
+        '旧版ClawBot对话',
+        '空绑定ClawBot对话',
         'Na 对话',
         'Codex 对话',
         '纯聊天记录',
@@ -1762,7 +1762,7 @@ void main() {
         expect(find.text(title), findsOneWidget);
       }
       await tester.tap(find.byKey(const ValueKey('home-new-conversation')));
-      expect(selected?.agentId, 'xiaowan-acp');
+      expect(selected?.agentId, 'clawbot-acp');
       expect(selected?.mode, ConversationMode.agent);
       expect(agentMethods, isNot(contains('agent/select')));
       expect(tester.takeException(), isNull);
@@ -1775,7 +1775,7 @@ void main() {
     {'installed': false, 'status': 'missing'},
   ]) {
     testWidgets(
-      'fresh home keeps Xiaowan while its environment is running: $health',
+      'fresh home keeps ClawBot while its environment is running: $health',
       (tester) async {
         final preparation = EmbeddedTerminalPreparationService.instance;
         preparation.resetForTest();
@@ -1790,12 +1790,12 @@ void main() {
         await preparation.refresh();
         expect(preparation.snapshot?.running, isTrue);
         expect(preparation.ready, isFalse);
-        // A fresh catalog can list Na first while Xiaowan has no probe result.
+        // A fresh catalog can list Na first while ClawBot has no probe result.
         // Catalog order and installation progress must not select the mode.
         nativeAgents = [
           nativeAgents.firstWhere((agent) => agent['id'] == 'na-cloud'),
           {
-            ...nativeAgents.firstWhere((agent) => agent['id'] == 'xiaowan-acp'),
+            ...nativeAgents.firstWhere((agent) => agent['id'] == 'clawbot-acp'),
             ...health,
           },
         ];
@@ -1805,13 +1805,13 @@ void main() {
           tester
               .widget<Text>(find.byKey(const ValueKey('home-agent-name')))
               .data,
-          '小万',
+          'ClawBot',
         );
         await tester.tap(find.byKey(const ValueKey('home-new-conversation')));
-        expect(opened?.agentId, 'xiaowan-acp');
+        expect(opened?.agentId, 'clawbot-acp');
         expect(opened?.mode, ConversationMode.agent);
-        await tester.tap(find.text('开始对话'));
-        expect(opened?.agentId, 'xiaowan-acp');
+        await tester.tap(find.text('Start a conversation'));
+        expect(opened?.agentId, 'clawbot-acp');
         expect(agentMethods, isNot(contains('agent/select')));
         expect(tester.takeException(), isNull);
       },
@@ -1819,9 +1819,9 @@ void main() {
   }
 
   testWidgets(
-    'explicit Na filter survives a refreshed unprepared Xiaowan catalog',
+    'explicit Na filter survives a refreshed unprepared ClawBot catalog',
     (tester) async {
-      nativeAgents.firstWhere((agent) => agent['id'] == 'xiaowan-acp').addAll({
+      nativeAgents.firstWhere((agent) => agent['id'] == 'clawbot-acp').addAll({
         'installed': null,
         'status': 'unchecked',
       });
@@ -1831,13 +1831,13 @@ void main() {
       final context = tester.element(find.byType(HomeDrawer));
       unawaited(
         Navigator.of(context).push<void>(
-          MaterialPageRoute(builder: (_) => const Scaffold(body: Text('配置'))),
+          MaterialPageRoute(builder: (_) => const Scaffold(body: Text('Configure'))),
         ),
       );
       await tester.pumpAndSettle();
       nativeAgents = [
         for (final agent in nativeAgents)
-          if (agent['id'] == 'xiaowan-acp')
+          if (agent['id'] == 'clawbot-acp')
             {...agent, 'installed': false, 'status': 'missing'}
           else
             agent,
@@ -1902,14 +1902,14 @@ void main() {
         of: switcher,
         matching: find.byType(AgentBrandIcon),
       );
-      expect(tester.widget<AgentBrandIcon>(brand).agentId, 'xiaowan-acp');
+      expect(tester.widget<AgentBrandIcon>(brand).agentId, 'clawbot-acp');
       expect(
-        find.descendant(of: switcher, matching: find.text('小万')),
+        find.descendant(of: switcher, matching: find.text('ClawBot')),
         findsOneWidget,
       );
       expect(find.byKey(const ValueKey('home-filter-all')), findsNothing);
       expect(
-        find.byKey(const ValueKey('home-filter-xiaowan-acp')),
+        find.byKey(const ValueKey('home-filter-clawbot-acp')),
         findsNothing,
       );
       await tester.tap(switcher);
@@ -1925,7 +1925,7 @@ void main() {
         );
       }
       for (final available in [
-        'xiaowan-acp',
+        'clawbot-acp',
         'na-cloud',
         'codex-acp',
         'all',
@@ -1936,7 +1936,7 @@ void main() {
           findsOneWidget,
         );
       }
-      expect(find.text('全部'), findsOneWidget);
+      expect(find.text('All'), findsOneWidget);
       final codex = find.byKey(const ValueKey('home-agent-option-codex-acp'));
       expect(
         find.descendant(of: codex, matching: find.byType(AgentBrandIcon)),
@@ -1969,7 +1969,7 @@ void main() {
       _buildProviderScope(
         child: MaterialApp(
           theme: AppTheme.lightTheme,
-          locale: const Locale('zh'),
+          locale: const Locale('en'),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           home: Builder(
@@ -1996,7 +1996,7 @@ void main() {
     unawaited(
       Navigator.of(homeContext).push(
         MaterialPageRoute<void>(
-          builder: (_) => const Scaffold(body: Text('Agent 配置')),
+          builder: (_) => const Scaffold(body: Text('Agent configuration')),
         ),
       ),
     );
@@ -2033,7 +2033,7 @@ void main() {
     unawaited(
       Navigator.of(homeContext).push(
         MaterialPageRoute<void>(
-          builder: (_) => const Scaffold(body: Text('Agent 配置')),
+          builder: (_) => const Scaffold(body: Text('Agent configuration')),
         ),
       ),
     );
@@ -2046,7 +2046,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(
       tester.widget<Text>(find.byKey(const ValueKey('home-agent-name'))).data,
-      '小万',
+      'ClawBot',
     );
     await tester.tap(find.byKey(const ValueKey('home-agent-switcher')));
     await tester.pumpAndSettle();
@@ -2063,7 +2063,7 @@ void main() {
       nativeConversations = [
         {...selectionRow(1, 'Codex对话'), 'agentId': 'codex-acp'},
         {...selectionRow(2, 'Na对话'), 'agentId': 'na-cloud'},
-        selectionRow(3, '小万对话'),
+        selectionRow(3, 'ClawBot对话'),
       ];
       ConversationThreadTarget? created;
       await pumpSelectionHome(tester, onOpen: (target) => created = target);
@@ -2129,11 +2129,11 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(update);
       await tester.pumpAndSettle();
-      expect(find.text('发现新版本'), findsOneWidget);
+      expect(find.text('New version available'), findsOneWidget);
       expect(find.text('v1.0.2'), findsOneWidget);
       expect(find.text('Home update regression test'), findsOneWidget);
-      expect(find.text('立即更新'), findsOneWidget);
-      await tester.tap(find.text('稍后'));
+      expect(find.text('Update now'), findsOneWidget);
+      await tester.tap(find.text('Later'));
       await tester.pumpAndSettle();
       expect(update, findsOneWidget);
       expect(
@@ -2245,7 +2245,7 @@ void main() {
       find.byKey(const ValueKey('home-agent-switcher')),
     );
     expect(header.contains(tester.getCenter(name)), isTrue);
-    expect(find.text('首页'), findsNothing);
+    expect(find.text('The first page'), findsNothing);
     expect(header.height, 72);
     expect(switcher.height, 44);
     expect(
@@ -2285,9 +2285,9 @@ void main() {
     await tester.tap(update);
     await tester.pumpAndSettle();
     expect(tester.takeException(), isNull);
-    expect(find.text('发现新版本'), findsOneWidget);
-    expect(find.text('立即更新'), findsOneWidget);
-    await tester.tap(find.text('稍后'));
+    expect(find.text('New version available'), findsOneWidget);
+    expect(find.text('Update now'), findsOneWidget);
+    await tester.tap(find.text('Later'));
     await tester.pumpAndSettle();
     expect(
       find.byKey(const ValueKey('home-menu-update-badge')),
@@ -2307,7 +2307,7 @@ void main() {
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
-    LegacyTextLocalizer.setResolvedLocale(const Locale('zh'));
+    LegacyTextLocalizer.setResolvedLocale(const Locale('en'));
     final now = DateTime.now().millisecondsSinceEpoch;
     nativeConversations = [
       {
@@ -2335,7 +2335,7 @@ void main() {
       _buildProviderScope(
         child: MaterialApp(
           theme: AppTheme.lightTheme,
-          locale: const Locale('zh'),
+          locale: const Locale('en'),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           home: HomeDrawer(
@@ -2351,7 +2351,7 @@ void main() {
     await selectHomeCategory(tester, 'all');
     expect(find.text('查看当前工作环境'), findsOneWidget);
     expect(find.text('简单问候'), findsOneWidget);
-    await tester.tap(find.text('今天'));
+    await tester.tap(find.text('Today'));
     await tester.pumpAndSettle();
     expect(find.text('查看当前工作环境'), findsOneWidget);
     await tester.tap(find.text('查看当前工作环境'));
@@ -2387,12 +2387,12 @@ void main() {
       tester.view.devicePixelRatio = 1;
       addTearDown(tester.view.resetPhysicalSize);
       addTearDown(tester.view.resetDevicePixelRatio);
-      LegacyTextLocalizer.setResolvedLocale(const Locale('zh'));
+      LegacyTextLocalizer.setResolvedLocale(const Locale('en'));
       await tester.pumpWidget(
         _buildProviderScope(
           child: MaterialApp(
             theme: AppTheme.lightTheme,
-            locale: const Locale('zh'),
+            locale: const Locale('en'),
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
             home: const HomeDrawer(
@@ -2405,7 +2405,7 @@ void main() {
       );
       await tester.pumpAndSettle();
       expect(find.byType(TextField), findsNothing);
-      expect(find.text('设置'), findsNothing);
+      expect(find.text('Settings'), findsNothing);
       expectCircleGeometry('home-search-button');
       expectCircleGeometry('home-menu-button');
       final searchBounds = tester.getRect(
@@ -2419,7 +2419,7 @@ void main() {
       final switcher = find.byKey(const ValueKey('home-agent-switcher'));
       expect(tester.getRect(switcher).height, searchBounds.height);
       expect(tester.getRect(switcher).center.dy, searchBounds.center.dy);
-      expect(find.text('首页'), findsNothing);
+      expect(find.text('The first page'), findsNothing);
       expect(find.byType(FlClashToolbarCapsule), findsOneWidget);
       expect(
         tester
@@ -2467,9 +2467,9 @@ void main() {
         ),
         findsNWidgets(6),
       );
-      expect(find.text('设置'), findsNothing);
-      expect(find.text('轨迹'), findsNothing);
-      expect(find.text('搜索对话'), findsNothing);
+      expect(find.text('Settings'), findsNothing);
+      expect(find.text('Trajectory'), findsNothing);
+      expect(find.text('Search conversations'), findsNothing);
       await tester.tapAt(const Offset(4, 4));
       await tester.pumpAndSettle();
       expect(
@@ -2493,7 +2493,7 @@ void main() {
         find.byKey(const ValueKey('home-agent-switcher')).hitTestable(),
         findsNothing,
       );
-      expect(find.text('取消'), findsNothing);
+      expect(find.text('Cancel'), findsNothing);
       expectCircleGeometry('home-close-search');
       expect(
         tester.getCenter(find.byKey(const ValueKey('home-close-search'))),
@@ -2614,7 +2614,7 @@ void main() {
                 ? <Map<String, Object?>>[
                     {
                       'id': 'open_kimi_web',
-                      'pluginId': 'com.omnimind.agent-web',
+                      'pluginId': 'com.clawbot.agent-web',
                       'displayName': 'Kimi Code Web',
                       'presentation': <String, Object?>{
                         'placements': <String>['home_drawer_quick_launch'],
@@ -2638,7 +2638,7 @@ void main() {
       _buildProviderScope(
         child: MaterialApp(
           theme: AppTheme.lightTheme,
-          locale: const Locale('zh'),
+          locale: const Locale('en'),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           home: const HomeDrawer(
@@ -2694,8 +2694,8 @@ void main() {
     await pumpSelectionHome(tester);
     await tester.tap(find.byKey(const ValueKey('home-menu-button')));
     await tester.pumpAndSettle();
-    expect(find.text('唤起宠物'), findsOneWidget);
-    await tester.tap(find.text('唤起宠物'));
+    expect(find.text('Show Pet'), findsOneWidget);
+    await tester.tap(find.text('Show Pet'));
     await tester.pumpAndSettle();
     expect(petShowing, isTrue);
     expect(
@@ -2705,9 +2705,9 @@ void main() {
 
     await tester.tap(find.byKey(const ValueKey('home-menu-button')));
     await tester.pumpAndSettle();
-    expect(find.text('收起宠物'), findsOneWidget);
-    expect(find.text('唤起宠物'), findsNothing);
-    await tester.tap(find.text('收起宠物'));
+    expect(find.text('Hide Pet'), findsOneWidget);
+    expect(find.text('Show Pet'), findsNothing);
+    await tester.tap(find.text('Hide Pet'));
     await tester.pumpAndSettle();
     expect(petShowing, isFalse);
     expect(
@@ -2724,15 +2724,15 @@ void main() {
     await pumpSelectionHome(tester);
     await tester.tap(find.byKey(const ValueKey('home-menu-button')));
     await tester.pumpAndSettle();
-    expect(find.text('收起宠物'), findsOneWidget);
+    expect(find.text('Hide Pet'), findsOneWidget);
     await tester.tapAt(const Offset(4, 4));
     await tester.pumpAndSettle();
 
     petShowing = false;
     await tester.tap(find.byKey(const ValueKey('home-menu-button')));
     await tester.pumpAndSettle();
-    expect(find.text('唤起宠物'), findsOneWidget);
-    expect(find.text('收起宠物'), findsNothing);
+    expect(find.text('Show Pet'), findsOneWidget);
+    expect(find.text('Hide Pet'), findsNothing);
     expect(overlayCalls, isNot(contains('showPetOverlay')));
     expect(overlayCalls, isNot(contains('hidePetOverlay')));
   });
@@ -2744,7 +2744,7 @@ void main() {
     await pumpSelectionHome(tester);
     await tester.tap(find.byKey(const ValueKey('home-menu-button')));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('唤起宠物'));
+    await tester.tap(find.text('Show Pet'));
     await tester.pumpAndSettle();
     expect(find.byType(PermissionPromptSheet), findsOneWidget);
     expect(overlayCalls, isNot(contains('showPetOverlay')));
@@ -2766,7 +2766,7 @@ void main() {
     overlayGranted = true;
     await tester.tap(find.byKey(const ValueKey('home-menu-button')));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('唤起宠物'));
+    await tester.tap(find.text('Show Pet'));
     await tester.pumpAndSettle();
     expect(petShowing, isTrue);
     expect(
@@ -2800,7 +2800,7 @@ void main() {
       _buildProviderScope(
         child: MaterialApp(
           theme: AppTheme.lightTheme,
-          locale: const Locale('zh'),
+          locale: const Locale('en'),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           builder: (context, child) => MediaQuery(
@@ -2890,7 +2890,7 @@ void main() {
         _buildProviderScope(
           child: MaterialApp(
             theme: AppTheme.lightTheme,
-            locale: const Locale('zh'),
+            locale: const Locale('en'),
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
             home: HomeDrawer(
@@ -2934,7 +2934,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(tester.state(find.byType(HomeDrawer)), same(home));
       expect(find.byType(TextField), findsNothing);
-      expect(find.text('纯聊天'), findsOneWidget);
+      expect(find.text('Purely talking.'), findsOneWidget);
       expect(find.text('聊天记录'), findsOneWidget);
       expect(find.text('Agent记录'), findsNothing);
       await tester.tap(find.byKey(const ValueKey('home-new-conversation')));
@@ -2948,7 +2948,7 @@ void main() {
       );
       await tester.tap(find.byKey(const ValueKey('home-close-search')));
       await tester.pumpAndSettle();
-      expect(find.text('纯聊天'), findsOneWidget);
+      expect(find.text('Purely talking.'), findsOneWidget);
       expect(tester.takeException(), isNull);
     },
   );
@@ -2971,7 +2971,7 @@ void main() {
       _buildProviderScope(
         child: MaterialApp(
           theme: AppTheme.lightTheme,
-          locale: const Locale('zh'),
+          locale: const Locale('en'),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           home: const HomeDrawer(
@@ -3094,7 +3094,7 @@ void main() {
             return <Map<String, Object?>>[
               <String, Object?>{
                 'id': 'open_opencode_web',
-                'pluginId': 'com.omnimind.agent-web',
+                'pluginId': 'com.clawbot.agent-web',
                 'displayName': 'OpenCode Web',
                 'description': 'Open OpenCode Web',
                 'presentation': <String, Object?>{
@@ -3113,7 +3113,7 @@ void main() {
               },
               <String, Object?>{
                 'id': 'open_kimi_web',
-                'pluginId': 'com.omnimind.agent-web',
+                'pluginId': 'com.clawbot.agent-web',
                 'displayName': 'Kimi Code Web',
                 'description': 'Open Kimi Web',
                 'presentation': <String, Object?>{
@@ -3174,7 +3174,7 @@ void main() {
 
     final invocation = calls.lastWhere((call) => call.method == 'invokeAction');
     expect(invocation.arguments, <String, Object?>{
-      'pluginId': 'com.omnimind.agent-web',
+      'pluginId': 'com.clawbot.agent-web',
       'actionId': 'open_opencode_web',
       'arguments': <String, dynamic>{},
     });
@@ -3192,7 +3192,7 @@ void main() {
               return <Map<String, Object?>>[
                 <String, Object?>{
                   'id': 'open_kimi_web',
-                  'pluginId': 'com.omnimind.agent-web',
+                  'pluginId': 'com.clawbot.agent-web',
                   'displayName': 'Kimi Code Web',
                   'description': 'Open Kimi Web',
                   'presentation': <String, Object?>{
@@ -3283,7 +3283,7 @@ void main() {
             (call.arguments as Map)['actionId'] == 'stop_kimi_web',
       );
       expect(stopInvocation.arguments, <String, Object?>{
-        'pluginId': 'com.omnimind.agent-web',
+        'pluginId': 'com.clawbot.agent-web',
         'actionId': 'stop_kimi_web',
         'arguments': <String, dynamic>{},
       });
@@ -3321,21 +3321,21 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    expect(find.text('暂无聊天记录'), findsOneWidget);
+    expect(find.text('No conversations yet'), findsOneWidget);
     expect(
-      find.byKey(const ValueKey('home-drawer-omnibot-guide')),
+      find.byKey(const ValueKey('home-drawer-clawbot-guide')),
       findsNothing,
     );
-    expect(find.text('小万指南'), findsNothing);
+    expect(find.text('ClawBot指南'), findsNothing);
 
-    await tester.tap(find.text('开始对话'));
+    await tester.tap(find.text('Start a conversation'));
     await tester.pumpAndSettle();
 
     expect(selectedMode, ConversationMode.agent);
   });
 
   testWidgets('shows the restored trajectory footer shortcut', (tester) async {
-    LegacyTextLocalizer.setResolvedLocale(const Locale('zh'));
+    LegacyTextLocalizer.setResolvedLocale(const Locale('en'));
     addTearDown(LegacyTextLocalizer.clearResolvedLocale);
 
     await tester.pumpWidget(
@@ -3352,7 +3352,7 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    expect(find.byTooltip('轨迹'), findsOneWidget);
+    expect(find.byTooltip('Trajectory'), findsOneWidget);
   });
 
   testWidgets(
@@ -3385,7 +3385,7 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      await tester.tap(find.text('开始对话'));
+      await tester.tap(find.text('Start a conversation'));
       await tester.pumpAndSettle();
 
       expect(selectedMode, ConversationMode.chatOnly);
@@ -3581,7 +3581,7 @@ void main() {
     expect(find.text('定时任务'), findsOneWidget);
     expect(find.text('主会话'), findsOneWidget);
     expect(find.text('子运行会话'), findsOneWidget);
-    expect(find.text('置顶会话'), findsOneWidget);
+    expect(find.text('Pinned conversations'), findsOneWidget);
     expect(find.text('重点对话'), findsOneWidget);
     expect(find.text('普通会话'), findsOneWidget);
 
@@ -3771,9 +3771,9 @@ void main() {
 
     expect(find.text('Scheduled tasks'), findsOneWidget);
     expect(find.text('Pinned conversations'), findsOneWidget);
-    // The default OmniAI/Xiaowan history has no redundant section header.
-    expect(find.text('OmniAi'), findsNothing);
-    expect(find.text('Omnibot Guide'), findsNothing);
+    // The default ClawBotAI/ClawBot history has no redundant section header.
+    expect(find.text('ClawBotAi'), findsNothing);
+    expect(find.text('ClawBot Guide'), findsNothing);
   });
 
   testWidgets('scrolls promoted sections together with history', (
@@ -3850,17 +3850,17 @@ void main() {
 
     final sectionHeaderLeft = tester.getTopLeft(find.text('定时任务')).dx;
 
-    // 顶层区块标题（定时任务/置顶会话）左对齐；置顶条目与标题共用缩进。
-    expect(tester.getTopLeft(find.text('置顶会话')).dx, sectionHeaderLeft);
+    // The top-level block heading (timed task/top session) is left aligned; the top entry shares indentation with the title.
+    expect(tester.getTopLeft(find.text('Pinned conversations')).dx, sectionHeaderLeft);
     expect(tester.getTopLeft(find.text('重点对话')).dx, sectionHeaderLeft);
 
-    // 定时任务、置顶区块与历史记录在同一个滚动列表内，上滑时随列表一起
-    // 滚出视口（旧实现固定在顶部，会把过长内容顶出屏幕造成溢出）。
+    // Timing tasks, top blocks, and history are in the same scrolling list, with the list when you slide.
+    // Roll out of the viewport (the old implementation is fixed to the top, which will cause overflow of excessive content from the screen).
     await tester.drag(find.text('普通会话 0'), const Offset(0, -320));
     await tester.pumpAndSettle();
 
     expect(find.text('定时任务').hitTestable(), findsNothing);
-    expect(find.text('置顶会话').hitTestable(), findsNothing);
+    expect(find.text('Pinned conversations').hitTestable(), findsNothing);
   });
 
   testWidgets('expanding many scheduled entries does not overflow drawer', (
@@ -3895,7 +3895,7 @@ void main() {
         'createdAt': now - 4000,
         'updatedAt': now - 3000,
       },
-      // 展开后远超一屏高度的定时任务子会话。
+      // After expansion, it is far more than a screen height of the timing task sub-session.
       for (int index = 0; index < 30; index++)
         <String, Object?>{
           'id': 200 + index,
@@ -3936,12 +3936,12 @@ void main() {
         ),
       ),
     );
-    // 布局阶段若出现 RenderFlex 溢出会作为测试异常直接失败。
+    // A RenderFlex overflow in the layout phase fails directly as a test exception.
     await tester.pumpAndSettle();
 
     expect(find.text('定时子会话 0'), findsOneWidget);
 
-    // 列表可以滚动到定时任务区块下方的历史会话。
+    // The list can be scrolled to the historical session below the timed task block.
     await tester.dragUntilVisible(
       find.text('普通会话'),
       find.byType(CustomScrollView),
@@ -4125,7 +4125,7 @@ void main() {
       12,
     ).millisecondsSinceEpoch;
     final dateKey =
-        '__home_drawer_date__omni_ai__'
+        '__home_drawer_date__clawbot_ai__'
         '${currentDay.year.toString().padLeft(4, '0')}-'
         '${currentDay.month.toString().padLeft(2, '0')}-'
         '${currentDay.day.toString().padLeft(2, '0')}';
@@ -4232,7 +4232,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('定时任务'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('置顶会话'));
+    await tester.tap(find.text('Pinned conversations'));
     await tester.pumpAndSettle();
     await tester.tap(find.text(todayLabel));
     await tester.pumpAndSettle();
@@ -4251,7 +4251,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('定时任务'), findsOneWidget);
-    expect(find.text('置顶会话'), findsOneWidget);
+    expect(find.text('Pinned conversations'), findsOneWidget);
     expect(find.text(todayLabel), findsOneWidget);
     expect(find.text('主会话').hitTestable(), findsNothing);
     expect(find.text('子运行会话').hitTestable(), findsNothing);
@@ -4262,8 +4262,8 @@ void main() {
   testWidgets('keeps default history flat and identifies each Agent Harness', (
     tester,
   ) async {
-    // 相对时间标签依赖 LegacyTextLocalizer 的解析语言，固定为中文保证断言稳定。
-    await StorageService.setLanguageMode(AppLanguageMode.zhHans);
+    // Relative time tags rely on the parsed language of LegacyTextLocalizer, which is fixed to Chinese to ensure stability.
+    await StorageService.setLanguageMode(AppLanguageMode.en);
     final now = DateTime.now().millisecondsSinceEpoch;
     const dayMs = 24 * 3600 * 1000;
     nativeConversations = <Map<String, Object?>>[
@@ -4310,7 +4310,7 @@ void main() {
         'id': 14,
         'title': 'Agent 会话',
         'mode': ConversationMode.normal.storageValue,
-        'agentId': 'xiaowan-acp',
+        'agentId': 'clawbot-acp',
         'summary': null,
         'status': 0,
         'lastMessage': null,
@@ -4345,13 +4345,13 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    // Agent/Xiaowan histories share the default history timeline; no
-    // redundant Xiaowan section header is rendered.
+    // Agent/ClawBot histories share the default history timeline; no
+    // redundant ClawBot section header is rendered.
     expect(find.text('Agent'), findsNothing);
-    expect(find.text('小万'), findsNothing);
-    expect(find.text('纯聊天'), findsOneWidget);
+    expect(find.text('ClawBot'), findsNothing);
+    expect(find.text('Purely talking.'), findsOneWidget);
 
-    // 每条 Agent 会话直接显示具体 Harness，不再显示 Workspace 分组。
+    // Each Agent session displays specific Harness directly and no longer shows the Workspace grouping.
     expect(find.text('blog'), findsNothing);
     expect(find.text('CoffeeMux'), findsNothing);
     expect(
@@ -4366,14 +4366,14 @@ void main() {
     expect(find.text('Agent 会话').hitTestable(), findsOneWidget);
     expect(find.text('闲聊会话'), findsOneWidget);
 
-    // 折叠纯聊天区块只影响纯聊天历史。
-    await tester.tap(find.text('纯聊天'));
+    // Folding pure chat blocks only affects the history of pure chat.
+    await tester.tap(find.text('Purely talking.'));
     await tester.pumpAndSettle();
     expect(find.text('闲聊会话').hitTestable(), findsNothing);
     expect(find.text('Agent 会话').hitTestable(), findsOneWidget);
   });
 
-  testWidgets('marks an active Xiaowan conversation with a running dot', (
+  testWidgets('marks an active ClawBot conversation with a running dot', (
     tester,
   ) async {
     final coordinator = ChatConversationRuntimeCoordinator.instance;
@@ -4394,7 +4394,7 @@ void main() {
       },
     ];
     coordinator.beginAcpTurn(
-      taskId: 'running-xiaowan-task',
+      taskId: 'running-clawbot-task',
       conversationId: 60,
       mode: kChatRuntimeModeAgent,
     );
@@ -4420,9 +4420,9 @@ void main() {
   });
 
   testWidgets(
-    'marks a completed Xiaowan conversation with a completion circle',
+    'marks a completed ClawBot conversation with a completion circle',
     (tester) async {
-      LegacyTextLocalizer.setResolvedLocale(const Locale('zh'));
+      LegacyTextLocalizer.setResolvedLocale(const Locale('en'));
       addTearDown(LegacyTextLocalizer.clearResolvedLocale);
       final coordinator = ChatConversationRuntimeCoordinator.instance;
       coordinator.resetForTest();
@@ -4460,7 +4460,7 @@ void main() {
         find.byKey(const ValueKey('home-drawer-completed-agent:61')),
         findsOneWidget,
       );
-      expect(find.byTooltip('小万 · 已完成'), findsOneWidget);
+      expect(find.byTooltip('ClawBot · Completed'), findsOneWidget);
     },
   );
 

@@ -73,7 +73,7 @@ export async function harness(
     configure?: (config: LaunchConfig) => void;
   } = {},
 ) {
-  const root = options.root || mkdtempSync(join(tmpdir(), "omnibot-pi-test-"));
+  const root = options.root || mkdtempSync(join(tmpdir(), "clawbot-pi-test-"));
   const config = configFor(root, baseUrl);
   options.configure?.(config);
   const runtime = createPiAgent(config);

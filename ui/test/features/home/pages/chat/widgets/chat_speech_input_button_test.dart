@@ -7,8 +7,8 @@ import 'package:ui/features/home/pages/chat/widgets/chat_speech_input_button.dar
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
-  const inputChannel = MethodChannel('cn.com.omnimind.bot/SpeechInput');
-  const playbackChannel = MethodChannel('cn.com.omnimind.bot/VoicePlayback');
+  const inputChannel = MethodChannel('com.clawbot.ai/SpeechInput');
+  const playbackChannel = MethodChannel('com.clawbot.ai/VoicePlayback');
   final messenger =
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
   late List<MethodCall> calls;

@@ -4,8 +4,8 @@ import 'dart:io';
 
 import 'package:flutter/foundation.dart' show setEquals, visibleForTesting;
 import 'package:flutter/material.dart';
-import 'package:ui/widgets/omni_glass.dart';
-import 'package:ui/widgets/omni_adaptive_layout.dart';
+import 'package:ui/widgets/clawbot_glass.dart';
+import 'package:ui/widgets/clawbot_adaptive_layout.dart';
 import 'package:flutter/scheduler.dart' show SchedulerBinding;
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -22,7 +22,6 @@ import 'package:ui/features/home/widgets/home_conversation_tile_content.dart';
 import 'package:ui/features/home/widgets/home_conversation_avatar_colors.dart';
 import 'package:ui/features/home/widgets/home_search_header.dart';
 import 'package:ui/l10n/l10n.dart';
-import 'package:ui/l10n/legacy_text_localizer.dart';
 import 'package:ui/models/chat_message_model.dart';
 import 'package:ui/models/conversation_model.dart';
 import 'package:ui/models/conversation_thread_target.dart';
@@ -34,8 +33,8 @@ import 'package:ui/services/app_update_service.dart';
 import 'package:ui/services/assists_core_service.dart';
 import 'package:ui/services/conversation_history_service.dart';
 import 'package:ui/services/conversation_service.dart';
-import 'package:ui/services/omni_plugin_service.dart';
-import 'package:ui/services/omnibot_resource_service.dart';
+import 'package:ui/services/clawbot_plugin_service.dart';
+import 'package:ui/services/clawbot_resource_service.dart';
 import 'package:ui/services/overlay_service.dart';
 import 'package:ui/services/permission_registry.dart';
 import 'package:ui/services/permission_service.dart';
@@ -53,10 +52,11 @@ import 'package:ui/widgets/app_update_dialog.dart';
 import 'package:ui/widgets/flclash/popup.dart';
 import 'package:ui/widgets/flclash/search_header.dart';
 import 'package:ui/widgets/glass_popup.dart';
-import 'package:ui/widgets/omni_menu.dart';
-import 'package:ui/widgets/omni_glass_floating_action_button.dart';
+import 'package:ui/widgets/clawbot_menu.dart';
+import 'package:ui/widgets/clawbot_glass_floating_action_button.dart';
 import 'package:ui/widgets/flclash/page_activity.dart';
 import 'package:ui/widgets/settings_ui.dart';
+import 'package:ui/theme/app_text_styles.dart';
 
 part 'home_drawer_actions.dart';
 part 'home_drawer_conversation_list.dart';
@@ -123,7 +123,7 @@ const String _kDrawerUsageStatisticsIconSvg =
     '<rect x="18.5" y="0" width="5" height="5" rx="1.5" fill="currentColor"/>'
     '</svg>';
 
-/// 首页侧边栏
+/// Home Sidebar
 class HomeDrawer extends ConsumerStatefulWidget {
   const HomeDrawer({
     super.key,
@@ -224,9 +224,9 @@ class HomeDrawerState extends ConsumerState<HomeDrawer>
   final _homeMenuRevision = ValueNotifier<int>(0);
   bool _isPetOverlayOpening = false;
   bool _isPetOverlayShowing = false;
-  List<OmniPluginActionItem> _homeMenuWebQuickActions = const [];
+  List<ClawBotPluginActionItem> _homeMenuWebQuickActions = const [];
   int _webQuickActionsRequest = 0;
-  _HomeConversationFilter _homeFilter = _HomeConversationFilter.xiaowan;
+  _HomeConversationFilter _homeFilter = _HomeConversationFilter.clawbot;
   AcpAgentCatalog? _homeAgentCatalog;
   bool _homeRouteWasCurrent = false;
   AppLifecycleListener? _homeAppLifecycleListener;
@@ -237,9 +237,9 @@ class HomeDrawerState extends ConsumerState<HomeDrawer>
   String? _editingThreadKey;
   String? _activeContextMenuThreadKey;
   List<ScheduledTask> _scheduledTasks = <ScheduledTask>[];
-  // 分组结果缓存：_allConversations/_scheduledTasks 只会被整体替换（不会原地
-  // 修改），因此按列表 identity 判断是否需要重算，避免每次 build 重复
-  // filter+sort（该 getter 一次 build 会被调用多次）。
+  // Packet result cache: _allConversations/_scheduledTasks will only be replaced by the whole (not in situ)
+  // Modify), so you need to recalculus by list identity, and avoid repeating each build
+  // filter+sort (the getter builds will be called multiple times at a time).
   List<_ScheduledConversationGroup>? _scheduledGroupsCache;
   List<ConversationModel>? _scheduledGroupsCacheConversations;
   List<ScheduledTask>? _scheduledGroupsCacheTasks;
@@ -251,7 +251,7 @@ class HomeDrawerState extends ConsumerState<HomeDrawer>
   StreamSubscription<List<ScheduledTask>>? _scheduledTasksChangedSubscription;
   final ChatConversationRuntimeCoordinator _runtimeCoordinator =
       ChatConversationRuntimeCoordinator.instance;
-  List<OmniPluginActionItem> _webQuickActions = const <OmniPluginActionItem>[];
+  List<ClawBotPluginActionItem> _webQuickActions = const <ClawBotPluginActionItem>[];
   String? _busyWebQuickActionKey;
   Map<String, AgentWebStatus> _webQuickActionStatuses =
       const <String, AgentWebStatus>{};
@@ -426,8 +426,8 @@ class HomeDrawerState extends ConsumerState<HomeDrawer>
   Future<void> _loadWebQuickActions() =>
       runPageLoad(#homePluginActions, _readWebQuickActions, revalidate: true);
 
-  Future<List<OmniPluginActionItem>> _queryWebQuickActions() async {
-    final actions = await OmniPluginService.listActions();
+  Future<List<ClawBotPluginActionItem>> _queryWebQuickActions() async {
+    final actions = await ClawBotPluginService.listActions();
     return actions
         .where(
           (action) =>
@@ -450,7 +450,7 @@ class HomeDrawerState extends ConsumerState<HomeDrawer>
   Future<void> _refreshHomeMenuWebQuickActions() async {
     _homeMenuWebQuickActions = _webQuickActions;
     final request = ++_webQuickActionsRequest;
-    List<OmniPluginActionItem> actions;
+    List<ClawBotPluginActionItem> actions;
     try {
       actions = await _queryWebQuickActions();
     } catch (error) {
@@ -481,7 +481,7 @@ class HomeDrawerState extends ConsumerState<HomeDrawer>
           request == _webQuickActionsRequest &&
           pageLoadIsCurrent(#homePluginActions) &&
           _webQuickActions.isNotEmpty) {
-        setState(() => _webQuickActions = const <OmniPluginActionItem>[]);
+        setState(() => _webQuickActions = const <ClawBotPluginActionItem>[]);
       }
     }
   }
@@ -511,14 +511,13 @@ class HomeDrawerState extends ConsumerState<HomeDrawer>
     setState(() => _webQuickActionStatuses = statuses);
   }
 
-  Future<void> _invokeWebQuickAction(OmniPluginActionItem action) async {
+  Future<void> _invokeWebQuickAction(ClawBotPluginActionItem action) async {
     if (_busyWebQuickActionKey != null) return;
     final key = '${action.pluginId}/${action.id}';
-    final english = Localizations.localeOf(context).languageCode != 'zh';
     setState(() => _busyWebQuickActionKey = key);
     _maybeCloseDrawer();
     try {
-      await AgentWebActionPresenter.invoke(action, english: english);
+      await AgentWebActionPresenter.invoke(action);
       await _refreshWebQuickActionStatuses();
     } finally {
       if (mounted && _busyWebQuickActionKey == key) {
@@ -527,13 +526,12 @@ class HomeDrawerState extends ConsumerState<HomeDrawer>
     }
   }
 
-  Future<void> _stopWebQuickAction(OmniPluginActionItem action) async {
+  Future<void> _stopWebQuickAction(ClawBotPluginActionItem action) async {
     if (_busyWebQuickActionKey != null) return;
     final key = '${action.pluginId}/${action.id}';
-    final english = Localizations.localeOf(context).languageCode != 'zh';
     setState(() => _busyWebQuickActionKey = key);
     try {
-      await AgentWebActionPresenter.stop(action, english: english);
+      await AgentWebActionPresenter.stop(action);
       await _refreshWebQuickActionStatuses();
     } finally {
       if (mounted && _busyWebQuickActionKey == key) {
@@ -572,7 +570,7 @@ class HomeDrawerState extends ConsumerState<HomeDrawer>
       return true;
     }());
     if (widget.homePage) {
-      return OmniContentWidth(
+      return ClawBotContentWidth(
         key: const ValueKey('home-content-column'),
         child: _buildHomePage(),
       );

@@ -22,7 +22,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
-import com.rk.components.compose.preferences.base.LocalOmniPaletteExtras
+import com.rk.components.compose.preferences.base.LocalClawBotPaletteExtras
 import com.rk.components.compose.preferences.base.PreferenceGroup
 import com.rk.components.compose.preferences.base.PreferenceLayout
 import com.rk.components.compose.preferences.base.PreferenceTemplate
@@ -343,7 +343,7 @@ fun Settings(modifier: Modifier = Modifier,navController: NavHostController,main
                 Icon(
                     imageVector = ImageVector.vectorResource(drawables.ic_lucide_chevron_right),
                     contentDescription = null,
-                    tint = LocalOmniPaletteExtras.current.textTertiary,
+                    tint = LocalClawBotPaletteExtras.current.textTertiary,
                     modifier = Modifier.size(18.dp)
                 )
             })

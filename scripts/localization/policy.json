@@ -1,0 +1,71 @@
+{
+  "protected_globs": [
+    "artifacts/**",
+    "docs/performance/*.json",
+    "plugins/catalog.v1.json",
+    "plugins/clawbot-flow/runtime-skill/**",
+    "plugins/clawbot-flow/schemas/oob/oob_canonical_actions.v1.json",
+    "scripts/build-prebuilt-clawbot-flow-runtime.py",
+    "scripts/localization/nmt_cache*.json",
+    "scripts/localization/test_localization.py",
+    "scripts/fixtures/**",
+    "scripts/performance/dart-kotlin-boundary/fixtures.py",
+    "scripts/prepare-file-read-fixtures.py",
+    "scripts/test-history-item-removal.py",
+    "skills/**",
+    "ui/lib/l10n/generated/**",
+    "ui/lib/l10n/app_ar.arb",
+    "ui/lib/l10n/app_pt.arb",
+    "**/build/**",
+    "**/.dart_tool/**",
+    "**/node_modules/**",
+    "**/provenance*.json"
+  ],
+  "compatibility_fixture_globs": [
+    "app/src/test/resources/**",
+    "app/src/main/assets/builtin_skills/manifest.json"
+  ],
+  "json_value_keys": [
+    "description",
+    "en",
+    "en_us",
+    "hint",
+    "label",
+    "message",
+    "summary",
+    "text",
+    "title"
+  ],
+  "xml_attributes": [
+    "contentDescription",
+    "description",
+    "hint",
+    "label",
+    "message",
+    "summary",
+    "text",
+    "title"
+  ],
+  "classifier_calls": [
+    "RegExp",
+    "Regex",
+    "_re",
+    "compareTo",
+    "contains",
+    "endsWith",
+    "equals",
+    "hasMatch",
+    "indexOf",
+    "matches",
+    "removePrefix",
+    "removeSuffix",
+    "removeSurrounding",
+    "replace",
+    "replaceAll",
+    "replaceFirst",
+    "replaceFirstMapped",
+    "split",
+    "startsWith",
+    "toRegex"
+  ]
+}

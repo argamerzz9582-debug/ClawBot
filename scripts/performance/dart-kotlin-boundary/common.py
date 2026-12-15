@@ -3,9 +3,9 @@ from pathlib import Path
 import json
 import subprocess
 
-PACKAGE = "cn.com.omnimind.bot.boundaryperf"
-ACTIVITY = f"{PACKAGE}/cn.com.omnimind.bot.activity.MainActivity"
-DATABASE = "omnibot_cache_databaseoss"
+PACKAGE = "com.clawbot.ai.boundaryperf"
+ACTIVITY = f"{PACKAGE}/com.clawbot.ai.activity.MainActivity"
+DATABASE = "clawbot_cache_databaseoss"
 LEGACY_REVISION = "c6aa104947fc2cd75d4fedcc31e162c8256ce8de"
 ROOT = Path(__file__).resolve().parents[3]
 

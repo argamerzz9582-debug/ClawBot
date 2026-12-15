@@ -3,8 +3,6 @@
 part of 'home_drawer.dart';
 
 extension _HomeDrawerSelection on HomeDrawerState {
-  String _selectionText(String zh, String en) =>
-      Localizations.localeOf(context).languageCode != 'zh' ? en : zh;
 
   /// Matches the rows exposed by the current search/filter and expanded groups.
   /// Offscreen rows in those groups remain selectable; folded descendants do not.
@@ -69,7 +67,7 @@ extension _HomeDrawerSelection on HomeDrawerState {
         _busyConversationKeys.contains(conversation.threadKey)) {
       return;
     }
-    performOmniSelectionHaptic();
+    performClawBotSelectionHaptic();
     setState(() {
       if (!_selectedConversationKeys.remove(conversation.threadKey)) {
         _selectedConversationKeys.add(conversation.threadKey);
@@ -91,7 +89,7 @@ extension _HomeDrawerSelection on HomeDrawerState {
     if (_isBatchConversationActionRunning) return;
     final visibleKeys = _selectableVisibleConversations.keys.toSet();
     if (visibleKeys.isEmpty) return;
-    performOmniSelectionHaptic();
+    performClawBotSelectionHaptic();
     setState(() {
       if (_selectedConversationKeys.containsAll(visibleKeys)) {
         _selectedConversationKeys.removeAll(visibleKeys);
@@ -130,17 +128,14 @@ extension _HomeDrawerSelection on HomeDrawerState {
     var submitted = false;
     try {
       if (delete) {
-        final confirmed = await showOmniGlassCardSheet<bool>(
+        final confirmed = await showClawBotGlassCardSheet<bool>(
           context: context,
-          builder: (dialogContext) => OmniGlassAlertDialog(
+          builder: (dialogContext) => ClawBotGlassAlertDialog(
             title: Text(
-              _selectionText('删除所选对话？', 'Delete selected conversations?'),
+              'Delete selected conversations?',
             ),
             content: Text(
-              _selectionText(
-                '将删除 ${targets.length} 个对话，此操作无法撤销。',
-                '${targets.length} conversations will be deleted. This cannot be undone.',
-              ),
+              '${targets.length} conversations will be deleted. This cannot be undone.',
             ),
             actions: [
               TextButton(
@@ -156,7 +151,7 @@ extension _HomeDrawerSelection on HomeDrawerState {
                 style: TextButton.styleFrom(
                   foregroundColor: Theme.of(context).colorScheme.error,
                 ),
-                child: Text(_selectionText('删除', 'Delete')),
+                child: Text('Delete'),
               ),
             ],
           ),
@@ -243,27 +238,17 @@ extension _HomeDrawerSelection on HomeDrawerState {
             _isSelectingConversations = false;
             _selectedConversationKeys.clear();
           } else if (submitted) {
-            _selectionFeedback = _selectionText(
-              '已${delete ? '删除' : '归档'} $succeeded 个，$failed 个失败，请重试',
-              '$succeeded ${delete ? 'deleted' : 'archived'}, $failed failed. Try again.',
-            );
+            _selectionFeedback = '$succeeded ${delete ? 'deleted' : 'archived'}, $failed failed. Try again.';
             if (unavailable > 0) {
-              _selectionFeedback = _selectionText(
-                '已${delete ? '删除' : '归档'} $succeeded 个，$unavailable 个对话已不可用，未操作'
-                    '${failed > 0 ? '；$failed 个失败，请重试' : ''}',
-                '$succeeded ${delete ? 'deleted' : 'archived'}, $unavailable unavailable and skipped.'
-                    '${failed > 0 ? ' $failed failed. Try again.' : ''}',
-              );
+              _selectionFeedback = '$succeeded ${delete ? 'deleted' : 'archived'}, $unavailable unavailable and skipped.'
+                    '${failed > 0 ? ' $failed failed. Try again.' : ''}';
             }
           }
         });
         if (submitted && failed == 0 && unavailable == 0) {
           if (delete) unawaited(_triggerDeleteHaptic());
           showToast(
-            _selectionText(
-              '已${delete ? '删除' : '归档'} $succeeded 个对话',
-              '$succeeded conversations ${delete ? 'deleted' : 'archived'}',
-            ),
+            '$succeeded conversations ${delete ? 'deleted' : 'archived'}',
             type: ToastType.success,
           );
         }
@@ -278,12 +263,9 @@ extension _HomeDrawerSelection on HomeDrawerState {
   }
 
   Widget _buildConversationSelectionHeader() {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     final count = Text(
-      _selectionText(
-        '已选择 ${_selectedConversationKeys.length} 项',
-        '${_selectedConversationKeys.length} selected',
-      ),
+      '${_selectedConversationKeys.length} selected',
       key: const ValueKey('home-selection-count'),
       style: TextStyle(
         fontSize: _homeSearchVisible ? 17 : 13,
@@ -315,7 +297,7 @@ extension _HomeDrawerSelection on HomeDrawerState {
               onPressed: _isBatchConversationActionRunning
                   ? null
                   : _openHomeSearch,
-              tooltip: _selectionText('搜索对话', 'Search conversations'),
+              tooltip: 'Search conversations',
               icon: const Icon(LucideIcons.search, size: 20),
             ),
           TextButton(
@@ -375,8 +357,8 @@ extension _HomeDrawerSelection on HomeDrawerState {
                         : _selectAllVisibleConversations,
                     child: Text(
                       allVisibleSelected
-                          ? _selectionText('取消全选', 'Deselect visible')
-                          : _selectionText('全选可见', 'Select visible'),
+                          ? 'Deselect visible'
+                          : 'Select visible',
                     ),
                   ),
                 ),
@@ -386,7 +368,7 @@ extension _HomeDrawerSelection on HomeDrawerState {
                     onPressed: enabled
                         ? () => _runSelectedConversationAction(delete: false)
                         : null,
-                    child: Text(_selectionText('归档', 'Archive')),
+                    child: Text('Archive'),
                   ),
                 ),
                 Expanded(
@@ -398,7 +380,7 @@ extension _HomeDrawerSelection on HomeDrawerState {
                     style: TextButton.styleFrom(
                       foregroundColor: Theme.of(context).colorScheme.error,
                     ),
-                    child: Text(_selectionText('删除', 'Delete')),
+                    child: Text('Delete'),
                   ),
                 ),
               ],
@@ -418,8 +400,8 @@ extension _HomeDrawerSelection on HomeDrawerState {
         key: ValueKey('home-selection-check-${conversation.threadKey}'),
         size: 22,
         color: selected
-            ? context.omniPalette.textPrimary
-            : context.omniPalette.textTertiary,
+            ? context.clawbotPalette.textPrimary
+            : context.clawbotPalette.textTertiary,
       ),
     );
   }

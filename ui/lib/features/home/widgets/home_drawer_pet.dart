@@ -59,11 +59,11 @@ extension _HomeDrawerPet on HomeDrawerState {
       }
       _setPetOverlayShowing(true);
     } catch (error) {
-      debugPrint('${isHidingPet ? '收起' : '唤起'}宠物失败: $error');
+      debugPrint('${isHidingPet ? 'Received' : 'Aroused'} The animals failed: $error');
       if (mounted) {
         showToast(
           LegacyTextLocalizer.localize(
-            isHidingPet ? '收起宠物失败' : '唤起宠物失败，请确认悬浮窗权限已开启',
+            isHidingPet ? 'Failed to hide pet' : 'Failed to show pet. Please make sure overlay permission is enabled',
           ),
           type: ToastType.error,
         );
@@ -79,7 +79,7 @@ extension _HomeDrawerPet on HomeDrawerState {
       final isShowing = await OverlayService.isPetOverlayShowing();
       _setPetOverlayShowing(isShowing);
     } catch (error) {
-      debugPrint('同步宠物悬浮窗状态失败: $error');
+      debugPrint('Syncing Pet Suspension Window Status Failed: $error');
     }
   }
 

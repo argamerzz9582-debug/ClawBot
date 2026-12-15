@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:ui/widgets/omni_adaptive_layout.dart';
+import 'package:ui/widgets/clawbot_adaptive_layout.dart';
 import 'package:ui/widgets/flclash/page_activity.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
@@ -13,11 +13,12 @@ import 'package:ui/theme/theme_context.dart';
 import 'package:ui/utils/ui.dart';
 import 'package:ui/widgets/agent_avatar.dart';
 import 'package:ui/widgets/common_app_bar.dart';
-import 'package:ui/widgets/omni_menu.dart';
+import 'package:ui/widgets/clawbot_menu.dart';
 import 'package:ui/widgets/provider_vendor_icon.dart';
 import 'package:ui/l10n/l10n.dart';
 import 'package:ui/widgets/settings_section_title.dart';
 import 'package:ui/widgets/settings_ui.dart';
+import 'package:ui/theme/app_text_styles.dart';
 
 typedef _SceneModelChoice = ({String providerProfileId, String modelId});
 
@@ -46,7 +47,7 @@ class _SceneModelSettingPageState extends State<SceneModelSettingPage>
 
   static const Map<String, String> _sceneDisplayNameMap = {
     'scene.dispatch.model': 'Agent',
-    'scene.voice': '语音合成',
+    'scene.voice': 'Speech synthesis',
     'scene.vlm.operation.primary': 'GUI',
     'scene.compactor.context.chat': 'Chat Compactor',
     'scene.memory.embedding': 'Memory Embed',
@@ -54,14 +55,14 @@ class _SceneModelSettingPageState extends State<SceneModelSettingPage>
   };
 
   static const Map<String, String> _sceneTooltipMap = {
-    'scene.dispatch.model': '负责任务理解与分流决策',
-    'scene.voice': '负责助手回复的语音合成与播放',
-    'scene.vlm.operation.primary': '负责 Android GUI 观察与动作决策',
-    'scene.compactor.context.chat': '负责聊天历史压缩总结',
-    'scene.memory.embedding': '负责 workspace 记忆向量检索的嵌入模型',
-    'scene.memory.rollup': '负责夜间记忆整理策略模型',
+    'scene.dispatch.model': 'Responsible for mission understanding and shunt decision making',
+    'scene.voice': 'Responsible for the assistant reply of voice synthesis and playback',
+    'scene.vlm.operation.primary': 'Responsible for Android GUI Observation and action decision',
+    'scene.compactor.context.chat': 'Responsible for chatting history compression summary',
+    'scene.memory.embedding': 'Embedded Models Responsible for Workspace Memory Vector Retrieval',
+    'scene.memory.rollup': 'Responsible for the night memory strategy model',
   };
-  static const String _officialSourceType = 'omnibot_official';
+  static const String _officialSourceType = 'clawbot_official';
   static const String _textCapability = 'text';
   static const String _embeddingCapability = 'embedding';
 
@@ -112,24 +113,20 @@ class _SceneModelSettingPageState extends State<SceneModelSettingPage>
     return {for (final item in _bindings) item.sceneId: item};
   }
 
-  Color get _pageBackground => context.omniPalette.pageBackground;
-  Color get _primaryTextColor => context.omniPalette.textPrimary;
-  Color get _secondaryTextColor => context.omniPalette.textSecondary;
-  Color get _tertiaryTextColor => context.omniPalette.textTertiary;
+  Color get _pageBackground => context.clawbotPalette.pageBackground;
+  Color get _primaryTextColor => context.clawbotPalette.textPrimary;
+  Color get _secondaryTextColor => context.clawbotPalette.textSecondary;
+  Color get _tertiaryTextColor => context.clawbotPalette.textTertiary;
   String _sceneDisplayName(String sceneId) {
     if (sceneId == 'scene.conversation.title') {
-      return Localizations.localeOf(context).languageCode == 'en'
-          ? 'Conversation title'
-          : '对话标题';
+      return 'Conversation title';
     }
     return _sceneDisplayNameMap[sceneId] ?? sceneId;
   }
 
   String _sceneTooltip(SceneCatalogItem item) {
     if (item.sceneId == 'scene.conversation.title') {
-      return Localizations.localeOf(context).languageCode == 'en'
-          ? 'Generate a title after the first successful reply'
-          : '首次成功回答后自动生成标题';
+      return 'Generate a title after the first successful reply';
     }
     final mapped = _sceneTooltipMap[item.sceneId];
     if (mapped != null) {
@@ -265,11 +262,11 @@ class _SceneModelSettingPageState extends State<SceneModelSettingPage>
       setState(() => _voiceConfig = saved);
       await VoicePlaybackCoordinator.instance.refreshConfiguration();
       if (mounted) {
-        showToast(context.trLegacy('语音设置已保存'), type: ToastType.success);
+        showToast(context.trLegacy('Voice settings are saved.'), type: ToastType.success);
       }
     } catch (error) {
       if (mounted) {
-        showToast(context.trLegacy('语音设置保存失败：$error'), type: ToastType.error);
+        showToast(context.trLegacy('Failed voice settings: $error'), type: ToastType.error);
       }
     } finally {
       if (mounted) setState(() => _savingVoice = false);
@@ -565,16 +562,16 @@ class _SceneModelSettingPageState extends State<SceneModelSettingPage>
   }
 
   Widget _buildCard({required Widget child}) {
-    return OmniSettingsCard(child: child);
+    return ClawBotSettingsCard(child: child);
   }
 
   String _selectionLabel(SceneCatalogItem scene) {
     final binding = _bindingMap[scene.sceneId];
     if (binding == null) {
       if (scene.defaultModel.trim().isEmpty) {
-        return context.trLegacy('未绑定');
+        return context.trLegacy('Unbound');
       }
-      return context.trLegacy('默认：${scene.defaultModel}');
+      return context.trLegacy('Default: ${scene.defaultModel}');
     }
     final profile = _profiles.where(
       (item) => item.id == binding.providerProfileId,
@@ -622,7 +619,7 @@ class _SceneModelSettingPageState extends State<SceneModelSettingPage>
     final modelsByProfile = _modelsForScene(scene);
     return Align(
       alignment: Alignment.centerRight,
-      child: OmniSettingsDropdown<_SceneModelChoice>(
+      child: ClawBotSettingsDropdown<_SceneModelChoice>(
         dropdownKey: Key('scene-model-selector-${scene.sceneId}'),
         value: binding == null
             ? _defaultSceneModelChoice
@@ -634,7 +631,7 @@ class _SceneModelSettingPageState extends State<SceneModelSettingPage>
         maxWidth: 164,
         menuMinWidth: 188,
         menuMaxWidth: 360,
-        searchHint: context.trLegacy('搜索模型或服务商'),
+        searchHint: context.trLegacy('Search models or providers'),
         onBeforeOpen: () => _prepareSceneSelector(scene),
         options: [
           for (final profile in _profiles)
@@ -642,7 +639,7 @@ class _SceneModelSettingPageState extends State<SceneModelSettingPage>
               for (final model
                   in modelsByProfile[profile.id] ??
                       const <ProviderModelOption>[])
-                OmniSettingsOption(
+                ClawBotSettingsOption(
                   value: (providerProfileId: profile.id, modelId: model.id),
                   label: model.id,
                   leading: ProviderVendorIcon(
@@ -651,7 +648,7 @@ class _SceneModelSettingPageState extends State<SceneModelSettingPage>
                       ownedBy: model.ownedBy,
                       providerId: model.modelsDevProviderId,
                     ),
-                    size: OmniMenuStyle.iconSize,
+                    size: ClawBotMenuStyle.iconSize,
                     forceMonochrome: true,
                     monochromeColor: _primaryTextColor,
                   ),
@@ -704,7 +701,6 @@ class _SceneModelSettingPageState extends State<SceneModelSettingPage>
     if (scene.sceneId != 'scene.conversation.title') {
       return _buildDefaultSceneRow(scene);
     }
-    final english = Localizations.localeOf(context).languageCode == 'en';
     return Column(
       children: [
         _buildDefaultSceneRow(scene),
@@ -714,14 +710,12 @@ class _SceneModelSettingPageState extends State<SceneModelSettingPage>
             children: [
               Expanded(
                 child: Text(
-                  english
-                      ? 'Automatically name new conversations'
-                      : '自动为新对话生成标题',
+                  'Automatically name new conversations',
                   style: TextStyle(color: _secondaryTextColor, fontSize: 13),
                 ),
               ),
               const SizedBox(width: 12),
-              OmniSettingsSwitch(
+              ClawBotSettingsSwitch(
                 key: const Key('scene-title-enabled-switch'),
                 value: _titleEnabled,
                 enabled: !_savingTitle,
@@ -746,9 +740,7 @@ class _SceneModelSettingPageState extends State<SceneModelSettingPage>
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(
-              Localizations.localeOf(context).languageCode == 'en'
-                  ? 'Could not save setting'
-                  : '设置保存失败',
+              'Could not save setting',
             ),
           ),
         );
@@ -759,7 +751,6 @@ class _SceneModelSettingPageState extends State<SceneModelSettingPage>
   }
 
   Widget _buildVoiceSection() {
-    final english = Localizations.localeOf(context).languageCode == 'en';
     final coordinator = VoicePlaybackCoordinator.instance;
     final providers = _voiceConfig.speechProviders;
     final recognizers = providers
@@ -776,8 +767,8 @@ class _SceneModelSettingPageState extends State<SceneModelSettingPage>
             .where((voice) => voice.id == _voiceConfig.speechSynthesisVoiceId)
             .firstOrNull ??
         voices.firstOrNull;
-    final builtinLabel = english ? 'Scene model' : '场景模型';
-    final customLabel = english ? 'Custom cURL' : '自定义 cURL';
+    final builtinLabel = 'Scene model';
+    final customLabel = 'Custom cURL';
     final synthesisChoice = (
       mode: _voiceConfig.ttsMode,
       id: synthesizer?.id ?? '',
@@ -791,37 +782,31 @@ class _SceneModelSettingPageState extends State<SceneModelSettingPage>
       builder: (context, _) {
         final bound = coordinator.isVoiceSceneBound;
         final status = bound
-            ? (english ? 'Connected' : '已连接')
-            : (english ? 'Not connected' : '未连接');
+            ? 'Connected'
+            : 'Not connected';
         final synthesisNote =
             _voiceConfig.usesSpeechProvider && synthesizer != null
-            ? (english
-                  ? 'Text is sent to ${synthesizer.label} when you play a reply or enable automatic reading.'
-                  : '播放回复或开启自动朗读时，回复文本会发送给 ${synthesizer.label}。')
+            ? 'Text is sent to ${synthesizer.label} when you play a reply or enable automatic reading.'
             : bound
-            ? context.trLegacy('助手回复支持手动播放和自动朗读。')
-            : context.trLegacy('在上方绑定语音合成场景的 Provider 和模型，即可播放。');
+            ? context.trLegacy('Assistant replies support manual playback and automatic reading.')
+            : context.trLegacy('The provider and model of the speech synthesis scene are bound to the top and can be played.');
 
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             if (recognizer != null) ...[
-              OmniSettingsGroup(
+              ClawBotSettingsGroup(
                 dividerIndent: 54,
                 footer: Text(
-                  english
-                      ? 'Your recording is sent to ${recognizer.label} when you finish dictating.'
-                      : '结束听写后，录音会发送给 ${recognizer.label} 转写。',
+                  'Your recording is sent to ${recognizer.label} when you finish dictating.',
                 ),
                 children: [
-                  OmniSettingsTile(
+                  ClawBotSettingsTile(
                     icon: LucideIcons.mic,
-                    title: english ? 'Voice input' : '语音输入',
-                    subtitle: english
-                        ? 'Tap to dictate or hold to talk'
-                        : '点击听写或长按说话',
+                    title: 'Voice input',
+                    subtitle: 'Tap to dictate or hold to talk',
                     translateText: false,
-                    trailing: OmniSettingsSwitch(
+                    trailing: ClawBotSettingsSwitch(
                       key: const Key('scene-voice-recognition-switch'),
                       value: _voiceConfig.recognitionProvider != null,
                       enabled:
@@ -839,18 +824,18 @@ class _SceneModelSettingPageState extends State<SceneModelSettingPage>
                   ),
                   if (recognizers.length > 1 &&
                       _voiceConfig.recognitionProvider != null)
-                    OmniSettingsTile(
+                    ClawBotSettingsTile(
                       icon: LucideIcons.audioLines,
-                      title: english ? 'Recognition provider' : '转写服务',
+                      title: 'Recognition provider',
                       translateText: false,
-                      trailing: OmniSettingsDropdown<String>(
+                      trailing: ClawBotSettingsDropdown<String>(
                         value: recognizer.id,
                         selectedLabel: recognizer.label,
                         options: [
                           for (final provider in recognizers.where(
                             (provider) => provider.ready,
                           ))
-                            OmniSettingsOption(
+                            ClawBotSettingsOption(
                               value: provider.id,
                               label: provider.label,
                             ),
@@ -872,15 +857,15 @@ class _SceneModelSettingPageState extends State<SceneModelSettingPage>
               ),
               const SizedBox(height: 14),
             ],
-            OmniSettingsGroup(
+            ClawBotSettingsGroup(
               dividerIndent: 54,
               footer: Text(synthesisNote),
               children: [
-                OmniSettingsTile(
+                ClawBotSettingsTile(
                   icon: LucideIcons.volume2,
-                  title: english ? 'Speech synthesis' : '语音合成服务',
+                  title: 'Speech synthesis',
                   translateText: false,
-                  trailing: OmniSettingsDropdown<({String mode, String id})>(
+                  trailing: ClawBotSettingsDropdown<({String mode, String id})>(
                     dropdownKey: const Key('scene-voice-synthesis-provider'),
                     value: synthesisChoice,
                     selectedLabel: _voiceConfig.usesSpeechProvider
@@ -889,12 +874,12 @@ class _SceneModelSettingPageState extends State<SceneModelSettingPage>
                         ? customLabel
                         : builtinLabel,
                     options: [
-                      OmniSettingsOption(
+                      ClawBotSettingsOption(
                         value: (mode: SceneVoiceConfig.ttsModeBuiltin, id: ''),
                         label: builtinLabel,
                       ),
                       if (_voiceConfig.hasCustomCurlCommand)
-                        OmniSettingsOption(
+                        ClawBotSettingsOption(
                           value: (
                             mode: SceneVoiceConfig.ttsModeCustomCurl,
                             id: '',
@@ -904,7 +889,7 @@ class _SceneModelSettingPageState extends State<SceneModelSettingPage>
                       for (final provider in providers.where(
                         (provider) => provider.synthesis,
                       ))
-                        OmniSettingsOption(
+                        ClawBotSettingsOption(
                           value: (
                             mode: SceneVoiceConfig.ttsModeProvider,
                             id: provider.id,
@@ -938,19 +923,19 @@ class _SceneModelSettingPageState extends State<SceneModelSettingPage>
                   ),
                 ),
                 if (voice != null)
-                  OmniSettingsTile(
+                  ClawBotSettingsTile(
                     icon: LucideIcons.audioWaveform,
-                    title: english ? 'Voice' : '音色',
+                    title: 'Voice',
                     translateText: false,
-                    trailing: OmniSettingsDropdown<String>(
+                    trailing: ClawBotSettingsDropdown<String>(
                       dropdownKey: const Key('scene-voice-synthesis-voice'),
                       value: voice.id,
-                      selectedLabel: english ? voice.englishLabel : voice.label,
+                      selectedLabel: voice.englishLabel,
                       options: [
                         for (final option in voices)
-                          OmniSettingsOption(
+                          ClawBotSettingsOption(
                             value: option.id,
-                            label: english ? option.englishLabel : option.label,
+                            label: option.englishLabel,
                           ),
                       ],
                       onChanged: _savingVoice
@@ -966,16 +951,14 @@ class _SceneModelSettingPageState extends State<SceneModelSettingPage>
                             },
                     ),
                   ),
-                OmniSettingsTile(
+                ClawBotSettingsTile(
                   icon: LucideIcons.headphones,
-                  title: english ? 'Read replies aloud automatically' : '自动朗读回复',
+                  title: 'Read replies aloud automatically',
                   subtitle: bound
                       ? null
-                      : (english
-                            ? 'Configure a synthesis service first'
-                            : '需先配置可用的语音合成服务'),
+                      : 'Configure a synthesis service first',
                   translateText: false,
-                  trailing: OmniSettingsSwitch(
+                  trailing: ClawBotSettingsSwitch(
                     key: const Key('scene-voice-autoplay-switch'),
                     value: _voiceConfig.autoPlay,
                     enabled: bound && !_savingVoice,
@@ -988,18 +971,14 @@ class _SceneModelSettingPageState extends State<SceneModelSettingPage>
             ),
             if (missingKey) ...[
               const SizedBox(height: 14),
-              OmniSettingsGroup(
+              ClawBotSettingsGroup(
                 dividerIndent: 54,
                 children: [
-                  OmniSettingsTile(
+                  ClawBotSettingsTile(
                     icon: LucideIcons.keyRound,
-                    iconColor: context.omniPalette.brandPrimary,
-                    title: english
-                        ? 'Set up a model provider API key'
-                        : '配置模型提供商 API Key',
-                    subtitle: english
-                        ? 'Speech features reuse your configured provider key'
-                        : '语音能力复用已配置的模型提供商 API Key',
+                    iconColor: context.clawbotPalette.brandPrimary,
+                    title: 'Set up a model provider API key',
+                    subtitle: 'Speech features reuse your configured provider key',
                     translateText: false,
                     showChevron: true,
                     onTap: () async {
@@ -1024,7 +1003,7 @@ class _SceneModelSettingPageState extends State<SceneModelSettingPage>
         title: context.l10n.settingsSceneModelTitle,
         primary: true,
       ),
-      body: OmniContentWidth(
+      body: ClawBotContentWidth(
         child: SafeArea(
           top: false,
           bottom: false,
@@ -1046,13 +1025,14 @@ class _SceneModelSettingPageState extends State<SceneModelSettingPage>
                         children: [
                           Text(
                             context.trLegacy(
-                              '选择各场景使用的已启用模型；模型获取与启停请在“模型提供商”中统一管理。',
+                              'Select the enabled model used for each scene; model acquisition and start-stop are managed in the Model Provider.',
                             ),
                             style: TextStyle(
                               color: _secondaryTextColor,
                               fontSize: 12,
                               height: 1.5,
-                              fontFamily: 'PingFang SC',
+                              fontFamily: AppTextStyles.fontFamily,
+                              fontFamilyFallback: AppTextStyles.fontFamilyFallback,
                             ),
                           ),
                           const SizedBox(height: 12),
@@ -1064,7 +1044,8 @@ class _SceneModelSettingPageState extends State<SceneModelSettingPage>
                                 style: TextStyle(
                                   color: _secondaryTextColor,
                                   fontSize: 12,
-                                  fontFamily: 'PingFang SC',
+                                  fontFamily: AppTextStyles.fontFamily,
+                                  fontFamilyFallback: AppTextStyles.fontFamilyFallback,
                                 ),
                               ),
                             )
@@ -1080,7 +1061,7 @@ class _SceneModelSettingPageState extends State<SceneModelSettingPage>
                               separatorBuilder: (_, _) => Divider(
                                 height: 20,
                                 thickness: 0.6,
-                                color: context.omniPalette.borderSubtle
+                                color: context.clawbotPalette.borderSubtle
                                     .withValues(alpha: 0.9),
                               ),
                             ),
@@ -1088,7 +1069,7 @@ class _SceneModelSettingPageState extends State<SceneModelSettingPage>
                       ),
                     ),
                     const SizedBox(height: 22),
-                    SettingsSectionTitle(label: context.trLegacy('语音能力')),
+                    SettingsSectionTitle(label: context.trLegacy('Voice-ability')),
                     _buildVoiceSection(),
                   ],
                 ),

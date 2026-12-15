@@ -8,7 +8,7 @@ import 'package:ui/theme/app_colors.dart';
 import 'package:ui/theme/theme_context.dart';
 import 'package:ui/utils/ui.dart';
 import 'package:ui/widgets/common_app_bar.dart';
-import 'package:ui/widgets/omni_adaptive_layout.dart';
+import 'package:ui/widgets/clawbot_adaptive_layout.dart';
 
 class PermissionGuidePage extends StatefulWidget {
   final String? initialBrand;
@@ -54,12 +54,12 @@ class _PermissionGuidePageState extends State<PermissionGuidePage> {
     final topics = PermissionGuideRepository.topicsForBrand(_selectedBrand);
 
     return Scaffold(
-      backgroundColor: context.omniPalette.pageBackground,
-      appBar: const CommonAppBar(title: '权限开通指引', primary: true),
+      backgroundColor: context.clawbotPalette.pageBackground,
+      appBar: const CommonAppBar(title: 'Proceeds of authority opening guidelines', primary: true),
       body: SafeArea(
         top: false,
         bottom: false,
-        child: OmniContentWidth(
+        child: ClawBotContentWidth(
           child: ListView(
             padding: edgeToEdgeScrollPadding(
               context,
@@ -71,7 +71,7 @@ class _PermissionGuidePageState extends State<PermissionGuidePage> {
               _buildBrandSelector(),
               const SizedBox(height: 20),
               Text(
-                '根据当前品牌推荐的权限指南',
+                'Permissions guide based on current brand recommendations',
                 style: TextStyle(
                   color: AppColors.text70,
                   fontSize: 12,
@@ -124,7 +124,7 @@ class _PermissionGuidePageState extends State<PermissionGuidePage> {
                     borderRadius: BorderRadius.circular(999),
                   ),
                   child: Text(
-                    _loadingBrand ? '识别机型中...' : '当前机型：${brandInfo.name}',
+                    _loadingBrand ? 'In the identification model...' : 'Current model: ${brandInfo.name}',
                     style: const TextStyle(
                       color: AppColors.buttonPrimary,
                       fontSize: 12,
@@ -134,7 +134,7 @@ class _PermissionGuidePageState extends State<PermissionGuidePage> {
                 ),
                 const SizedBox(height: 12),
                 const Text(
-                  '必要权限开启指南',
+                  'Required permissions to open the guide',
                   style: TextStyle(
                     color: AppColors.text,
                     fontSize: 24,
@@ -144,7 +144,7 @@ class _PermissionGuidePageState extends State<PermissionGuidePage> {
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  '根据不同品牌展示更接近真实系统路径的操作步骤，减少你在系统设置里盲找。',
+                  'Reduce your blind search in system settings based on the action steps that different brands show closer to the real system path.',
                   style: TextStyle(
                     color: AppColors.text70,
                     fontSize: 13,
@@ -153,7 +153,7 @@ class _PermissionGuidePageState extends State<PermissionGuidePage> {
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  '示例系统：${brandInfo.osLabel}',
+                  'Example system: ${brandInfo.osLabel}',
                   style: const TextStyle(color: AppColors.text70, fontSize: 12),
                 ),
               ],

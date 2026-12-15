@@ -2,10 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ui/services/app_update_service.dart';
 import 'package:ui/theme/app_theme.dart';
-import 'package:ui/theme/omni_theme_palette.dart';
+import 'package:ui/theme/clawbot_theme_palette.dart';
 import 'package:ui/widgets/app_update_dialog.dart';
 import 'package:ui/widgets/flclash/liquid_glass.dart';
-import 'package:ui/widgets/omni_glass.dart';
+import 'package:ui/widgets/clawbot_glass.dart';
 
 void main() {
   const status = AppUpdateStatus(
@@ -16,7 +16,7 @@ void main() {
     publishedAt: 1717200000000,
     releaseUrl: 'https://example.com/release',
     releaseNotes: 'Bug fixes and improvements.',
-    apkName: 'OpenOmniBot-v1.0.1.apk',
+    apkName: 'ClawBot-v1.0.1.apk',
     apkDownloadUrl: '',
   );
 
@@ -70,15 +70,15 @@ void main() {
 
     expect(
       _textColor(tester, 'Current version'),
-      OmniThemePalette.dark.textTertiary,
+      ClawBotThemePalette.dark.textTertiary,
     );
     expect(
       _textColor(tester, 'Latest version'),
-      OmniThemePalette.dark.textTertiary,
+      ClawBotThemePalette.dark.textTertiary,
     );
     expect(
       _textColor(tester, 'Published at'),
-      OmniThemePalette.dark.textTertiary,
+      ClawBotThemePalette.dark.textTertiary,
     );
   });
 
@@ -95,7 +95,7 @@ void main() {
             updateStatus: _statusWithNotes(''),
           );
 
-          final pane = tester.getRect(find.byType(OmniGlassPanel));
+          final pane = tester.getRect(find.byType(ClawBotGlassPanel));
           final update = tester.getRect(find.byType(FilledButton));
           expect(pane.bottom, closeTo(844, 1));
           expect(pane.height, lessThan(400));
@@ -109,7 +109,7 @@ void main() {
 
           await tester.tap(find.text('Later'));
           await tester.pumpAndSettle();
-          expect(find.byType(OmniGlassPanel), findsNothing);
+          expect(find.byType(ClawBotGlassPanel), findsNothing);
         },
       );
     }
@@ -152,7 +152,7 @@ void main() {
     expect(tester.takeException(), isNull);
     await tester.tap(find.text('Later'));
     await tester.pumpAndSettle();
-    expect(find.byType(OmniGlassPanel), findsNothing);
+    expect(find.byType(ClawBotGlassPanel), findsNothing);
   });
 
   testWidgets('narrow screen and enlarged text keep actions accessible', (
@@ -166,13 +166,13 @@ void main() {
       updateStatus: _statusWithNotes('A short release note.'),
     );
 
-    expect(tester.getRect(find.byType(OmniGlassPanel)).bottom, closeTo(568, 1));
+    expect(tester.getRect(find.byType(ClawBotGlassPanel)).bottom, closeTo(568, 1));
     expect(find.text('Update now').hitTestable(), findsOneWidget);
     expect(find.text('Later').hitTestable(), findsOneWidget);
     expect(tester.takeException(), isNull);
     await tester.tap(find.text('Later'));
     await tester.pumpAndSettle();
-    expect(find.byType(OmniGlassPanel), findsNothing);
+    expect(find.byType(ClawBotGlassPanel), findsNothing);
   });
 
   testWidgets('tablet update card stays compact and centered', (tester) async {
@@ -184,7 +184,7 @@ void main() {
       updateStatus: _statusWithNotes(''),
     );
 
-    final pane = tester.getRect(find.byType(OmniGlassPanel));
+    final pane = tester.getRect(find.byType(ClawBotGlassPanel));
     expect(pane.width, lessThanOrEqualTo(640));
     expect(pane.center.dx, closeTo(512, 1));
     expect(pane.height, lessThan(400));
@@ -204,7 +204,7 @@ AppUpdateStatus _statusWithNotes(String notes) => AppUpdateStatus(
   publishedAt: 1793232000000,
   releaseUrl: 'https://example.com/release',
   releaseNotes: notes,
-  apkName: 'OpenOmniBot-v0.6.3.8.apk',
+  apkName: 'ClawBot-v0.6.3.8.apk',
   apkDownloadUrl: 'https://example.com/update.apk',
 );
 

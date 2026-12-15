@@ -8,7 +8,7 @@ test('empty initial UI observation is retried before touching an existing draft'
  const root=mkdtempSync(join(tmpdir(),'oob-send-readiness-'));
  try {
   const adb=join(root,'adb'),calls=join(root,'calls');
-  const xml='<node package="cn.com.omnimind.bot" class="android.widget.EditText" text="existing draft" />';
+  const xml='<node package="com.clawbot.ai" class="android.widget.EditText" text="existing draft" />';
   writeFileSync(adb,`#!/usr/bin/env node
 const fs=require('node:fs');const args=process.argv.slice(2);const path=${JSON.stringify(calls)};
 const prior=fs.existsSync(path)?fs.readFileSync(path,'utf8'):'';
@@ -30,7 +30,7 @@ test('empty focus observation is retried without replaying the composer tap',()=
  const root=mkdtempSync(join(tmpdir(),'oob-send-focus-'));
  try {
   const adb=join(root,'adb'),calls=join(root,'calls');
-  const xml='<node package="cn.com.omnimind.bot" class="android.widget.EditText" text="" focused="false" bounds="[0,0][100,100]" />';
+  const xml='<node package="com.clawbot.ai" class="android.widget.EditText" text="" focused="false" bounds="[0,0][100,100]" />';
   writeFileSync(adb,`#!/usr/bin/env node
 const fs=require('node:fs');const args=process.argv.slice(2);const path=${JSON.stringify(calls)};
 const prior=fs.existsSync(path)?fs.readFileSync(path,'utf8').trim().split('\\n').filter(Boolean).map(JSON.parse):[];

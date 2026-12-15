@@ -4,11 +4,11 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:ui/features/home/pages/agent/na_personal_page.dart';
 import 'package:ui/l10n/generated/app_localizations.dart';
 import 'package:ui/theme/app_theme.dart';
-import 'package:ui/widgets/omni_circle_button.dart';
+import 'package:ui/widgets/clawbot_circle_button.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
-  const channel = MethodChannel('cn.com.omnimind.bot/AgentRuntime');
+  const channel = MethodChannel('com.clawbot.ai/AgentRuntime');
   final messenger =
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
   final calls = <Map<String, dynamic>>[];
@@ -203,7 +203,7 @@ void main() {
     await tester.pumpWidget(
       MaterialApp(
         theme: AppTheme.lightTheme,
-        locale: const Locale('zh'),
+        locale: const Locale('en'),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         home: const NaPersonalPage(),
@@ -217,7 +217,7 @@ void main() {
     (tester) async {
       await pump(tester);
       expect(find.text('工作账号'), findsNothing);
-      await tester.tap(find.text('审核并执行'));
+      await tester.tap(find.text('Review and implementation'));
       await tester.pumpAndSettle();
       expect(find.textContaining('Exact reviewed title'), findsOneWidget);
       expect(find.text('ca_exact'), findsOneWidget);
@@ -225,7 +225,7 @@ void main() {
         calls.where((call) => call['operation'] == 'actions.approve'),
         isEmpty,
       );
-      await tester.tap(find.text('确认执行'));
+      await tester.tap(find.text('Confirmation of implementation'));
       await tester.pumpAndSettle();
       final approvals = calls.where(
         (call) => call['operation'] == 'actions.approve',
@@ -233,10 +233,10 @@ void main() {
       expect(approvals, hasLength(1));
       expect(approvals.single['id'], 'review-1');
       expect(approvals.single['owner'], 'owner-1');
-      expect(find.text('已完成'), findsOneWidget);
-      await tester.ensureVisible(find.text('执行结果'));
+      expect(find.text('Completed'), findsOneWidget);
+      await tester.ensureVisible(find.text('Results of implementation'));
       await tester.pumpAndSettle();
-      await tester.tap(find.text('执行结果'));
+      await tester.tap(find.text('Results of implementation'));
       await tester.pumpAndSettle();
       expect(find.textContaining('"number": 42'), findsOneWidget);
       expect(tester.takeException(), isNull);
@@ -247,19 +247,19 @@ void main() {
     'an owner change while review is open cannot approve old content',
     (tester) async {
       await pump(tester);
-      await tester.tap(find.text('审核并执行'));
+      await tester.tap(find.text('Review and implementation'));
       await tester.pumpAndSettle();
       connectionChanged = true;
       tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
       await tester.pumpAndSettle();
-      await tester.tap(find.text('确认执行'));
+      await tester.tap(find.text('Confirmation of implementation'));
       await tester.pumpAndSettle();
       expect(
         calls.where((call) => call['operation'] == 'actions.approve'),
         isEmpty,
       );
-      expect(find.text('Na 连接已更改，请重新载入后审核。'), findsOneWidget);
-      expect(find.text('审核并执行'), findsNothing);
+      expect(find.text('The Na connection has been changed, please reload it and review it.'), findsOneWidget);
+      expect(find.text('Review and implementation'), findsNothing);
     },
   );
 
@@ -277,9 +277,9 @@ void main() {
           .where((call) => call['operation'] == 'memories.search')
           .last;
       expect(search['payload'], {'query': '论文', 'limit': 20});
-      expect(find.text('内容过长已截断，清空关键词查看全文'), findsOneWidget);
+      expect(find.text('The content is too long to be truncated, empty the keyword to view the full text'), findsOneWidget);
       final edit = tester.widget<TextButton>(
-        find.widgetWithText(TextButton, '编辑'),
+        find.widgetWithText(TextButton, 'Edit'),
       );
       expect(edit.onPressed, isNull);
       expect(
@@ -296,7 +296,7 @@ void main() {
       await tester.tap(find.byKey(const Key('na-personal-tab-1')));
       await tester.pumpAndSettle();
       await tester.scrollUntilVisible(
-        find.text('断开此账号'),
+        find.text('Disconnect this account'),
         250,
         scrollable: find
             .descendant(
@@ -305,18 +305,18 @@ void main() {
             )
             .first,
       );
-      expect(find.textContaining('授权已过期'), findsOneWidget);
+      expect(find.textContaining('Authorisation has expired'), findsOneWidget);
       expect(find.text('github'), findsOneWidget);
       expect(find.text('ca_exact'), findsNothing);
-      await tester.ensureVisible(find.text('断开此账号'));
+      await tester.ensureVisible(find.text('Disconnect this account'));
       await tester.pumpAndSettle();
-      await tester.tap(find.text('断开此账号'));
+      await tester.tap(find.text('Disconnect this account'));
       await tester.pumpAndSettle();
       expect(
         calls.where((call) => call['operation'] == 'composio.disconnect'),
         isEmpty,
       );
-      await tester.tap(find.text('确认'));
+      await tester.tap(find.text('Confirm'));
       await tester.pumpAndSettle();
       final disconnections = calls.where(
         (call) => call['operation'] == 'composio.disconnect',
@@ -336,12 +336,12 @@ void main() {
       await pump(tester);
       await tester.tap(find.byKey(const Key('na-personal-tab-3')));
       await tester.pumpAndSettle();
-      await tester.ensureVisible(find.text('编辑'));
+      await tester.ensureVisible(find.text('Edit'));
       await tester.pumpAndSettle();
-      await tester.tap(find.text('编辑'));
+      await tester.tap(find.text('Edit'));
       await tester.pumpAndSettle();
-      expect(find.text('每天'), findsOneWidget);
-      await tester.tap(find.text('保存职责'));
+      expect(find.text('Daily'), findsOneWidget);
+      await tester.tap(find.text('Save routine'));
       await tester.pumpAndSettle();
       final update = calls
           .where((call) => call['operation'] == 'routines.update')
@@ -382,12 +382,12 @@ void main() {
       expect(find.byKey(const Key('na-personal-refresh')), findsOneWidget);
       expect(
         tester.widget(find.byKey(const Key('na-personal-refresh'))),
-        isA<OmniCircleButton>(),
+        isA<ClawBotCircleButton>(),
       );
       final segment = find.byKey(const Key('na-personal-tab-0'));
       expect(tester.widget(segment), isA<InkWell>());
       final label = tester.getRect(
-        find.descendant(of: segment, matching: find.text('收件箱')),
+        find.descendant(of: segment, matching: find.text('Inbox')),
       );
       final bounds = tester.getRect(segment);
       expect((label.center.dx - bounds.center.dx).abs(), lessThan(2));
@@ -408,7 +408,7 @@ void main() {
       await tester.pumpAndSettle();
       final key = find.byKey(const Key('na-composio-api-key'));
       final button = find.byKey(const Key('na-composio-settings-save'));
-      expect(find.text('连接服务'), findsOneWidget);
+      expect(find.text('Connection services'), findsOneWidget);
       expect(tester.widget<TextField>(key).enabled, isTrue);
       expect(key.hitTestable(), findsOneWidget);
       expect(button.hitTestable(), findsOneWidget);
@@ -427,7 +427,7 @@ void main() {
         'authConfigs': {},
         'apiKey': 'fixture-managed-project-key',
       });
-      expect(find.text('设置已保存'), findsOneWidget);
+      expect(find.text('Setup is saved'), findsOneWidget);
       expect(tester.widget<TextField>(key).controller!.text, isEmpty);
       expect(tester.takeException(), isNull);
     },
@@ -440,7 +440,7 @@ void main() {
       await pump(tester);
       await tester.tap(find.byKey(const Key('na-personal-tab-1')));
       await tester.pumpAndSettle();
-      expect(find.textContaining('账号列表暂不可用'), findsOneWidget);
+      expect(find.textContaining('Accounts are temporarily unavailable'), findsOneWidget);
       expect(find.text('授权 Google'), findsNothing);
       final key = find.byKey(const Key('na-composio-api-key'));
       expect(tester.widget<TextField>(key).obscureText, isTrue);
@@ -462,8 +462,8 @@ void main() {
         'authConfigs': {},
         'apiKey': 'write-only-new-fixture-key',
       });
-      expect(find.text('设置已保存'), findsOneWidget);
-      expect(find.textContaining('账号列表暂不可用'), findsOneWidget);
+      expect(find.text('Setup is saved'), findsOneWidget);
+      expect(find.textContaining('Accounts are temporarily unavailable'), findsOneWidget);
       final field = tester.widget<TextField>(
         find.byKey(const Key('na-composio-api-key')),
       );
@@ -480,13 +480,13 @@ void main() {
       expect(find.text('旧版直连操作已停用；请通过 Composio 重新准备并审核。'), findsOneWidget);
       expect(
         tester
-            .widget<FilledButton>(find.widgetWithText(FilledButton, '审核并执行'))
+            .widget<FilledButton>(find.widgetWithText(FilledButton, 'Review and implementation'))
             .onPressed,
         isNull,
       );
       expect(
         tester
-            .widget<TextButton>(find.widgetWithText(TextButton, '拒绝'))
+            .widget<TextButton>(find.widgetWithText(TextButton, 'Deny'))
             .onPressed,
         isNotNull,
       );
@@ -514,7 +514,7 @@ void main() {
     expect(updates, hasLength(1));
     expect(updates.single['owner'], 'owner-1');
     expect(find.text('Na 连接已变化'), findsOneWidget);
-    expect(find.text('设置已保存'), findsNothing);
+    expect(find.text('Setup is saved'), findsNothing);
   });
   testWidgets(
     'managed Na opens the full application catalog without development configuration access',
@@ -525,7 +525,7 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(find.byKey(const Key('na-composio-browse')));
       await tester.pumpAndSettle();
-      expect(find.text('所有应用'), findsOneWidget);
+      expect(find.text('All applications'), findsOneWidget);
       expect(find.text('Slack'), findsOneWidget);
       expect(
         calls

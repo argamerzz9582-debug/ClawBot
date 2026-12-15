@@ -4,7 +4,7 @@ Write a compact acceptance matrix in working context before implementation. Do n
 
 1. **Scenario** — a realistic user request, not a schema-only example.
 2. **Provenance** — classify every input as user-entered, locally derived, fetched from a named URL, or AI-generated at runtime.
-3. **Tool sequence** — list the exact Xiaowan-facing tools in expected order.
+3. **Tool sequence** — list the exact ClawBot-facing tools in expected order.
 4. **Assertions** — state the returned, persisted, and visible outcomes that prove success.
 5. **Failure behavior** — state what users see and what remains unchanged when the dependency fails.
 
@@ -14,8 +14,8 @@ Run every applicable workflow with non-placeholder inputs:
 
 - **Create and read round trip** — create one record from realistic user input, query it through a separate read tool, and assert stable identifiers and matching fields.
 - **Update or idempotent retry** — update the created record, or retry the same operation when duplicates would be harmful; assert no silent duplicate or stale value.
-- **AI event lifecycle** — call a Xiaowan-backed generation tool with current inputs/state, assert non-empty runtime output plus model/latency/usage metadata, review it, save it only when appropriate, then read it back. The generated text must not already exist as a fixed production value in source files.
-- **Capability-source alignment** — trace every dynamic output field to values present in tool arguments or returned by the selected Connector. Reject instructions that ask Xiaowan to pretend it observed runtime status, current time, stored rows, device state, or external facts it never received.
+- **AI event lifecycle** — call a ClawBot-backed generation tool with current inputs/state, assert non-empty runtime output plus model/latency/usage metadata, review it, save it only when appropriate, then read it back. The generated text must not already exist as a fixed production value in source files.
+- **Capability-source alignment** — trace every dynamic output field to values present in tool arguments or returned by the selected Connector. Reject instructions that ask ClawBot to pretend it observed runtime status, current time, stored rows, device state, or external facts it never received.
 - **Public data provenance** — fetch through the declared `http_json` Connector, assert source URL and retrieval time, then exercise unavailable or malformed data. Never replace failure with invented records.
 - **Empty and retry state** — start with no business records, verify a useful empty state, force one dependency failure, and verify explicit retry without data loss.
 - **Tool and Dashboard consistency** — compare a tool result with the dashboard backed by the same record/source. Field names, counts, timestamps, and status must agree; the dashboard must not use a second data array.

@@ -206,7 +206,7 @@ class _AgentRunGroupMessageState extends State<AgentRunGroupMessage>
     final hasFoldableHistory = agentRunDetailMessages(widget.group).isNotEmpty;
     // Resolved across the whole turn, not per fold. The first thinking card
     // only drops its avatar while a separate run header is actually visible.
-    // Xiaowan has no running header, so its thinking card owns the avatar
+    // ClawBot has no running header, so its thinking card owns the avatar
     // until the finished summary replaces it.
     final firstThinkingMessageId = _firstThinkingMessageId(
       widget.group.processMessagesOldestFirst,
@@ -273,8 +273,6 @@ class _AgentRunGroupMessageState extends State<AgentRunGroupMessage>
   }
 
   String? _activeToolLabel(BuildContext context) {
-    final isEnglish =
-        Localizations.maybeLocaleOf(context)?.languageCode == 'en';
     for (final message in widget.group.processMessagesNewestFirst) {
       final cardData = message.cardData;
       if (cardData == null || cardData['type'] != kAgentToolSummaryCardType) {
@@ -282,7 +280,7 @@ class _AgentRunGroupMessageState extends State<AgentRunGroupMessage>
       }
       final status = (cardData['status'] ?? '').toString().trim().toLowerCase();
       if (status == 'running' || status == 'pending') {
-        return resolveAgentToolProgressTitle(cardData, isEnglish: isEnglish);
+        return resolveAgentToolProgressTitle(cardData);
       }
     }
     return null;
@@ -503,9 +501,9 @@ String _toolGroupKey(String taskId, List<ChatMessageModel> messages) {
 }
 
 // NOTE: `_toolCountSummary` was the previous source of the
-// "已运行 X 条命令 · 已读取 Y 个文件 …" header label. The user explicitly
+// "Running X-set command · Y file has been read..." header label. The user explicitly
 // asked for both the collapsed AND expanded agent-run headers (and the
-// inner tool-group capsule) to read the generic "已处理" instead, so this
+// inner tool-group capsule) to read the generic "processed" instead so this
 // helper now has no callers and was deleted. The per-message-type
 // counters live on individually rendered tool cards if anyone needs them
 // later.
@@ -532,7 +530,7 @@ class _AgentToolCallGroup extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     final primaryCard = _primaryCardData(messages);
     final status = (primaryCard['status'] ?? 'running').toString();
     final toolType = (primaryCard['toolType'] ?? '').toString();
@@ -545,11 +543,8 @@ class _AgentToolCallGroup extends StatelessWidget {
     final overlayColor = palette.accentPrimary.withValues(
       alpha: context.isDarkTheme ? 0.10 : 0.06,
     );
-    final isEnglish =
-        Localizations.maybeLocaleOf(context)?.languageCode == 'en';
     final title = _toolGroupTitle(
       messages,
-      isEnglish: isEnglish,
       primaryCard: primaryCard,
     );
 
@@ -660,7 +655,6 @@ class _AgentToolCallGroup extends StatelessWidget {
 
   String _toolGroupTitle(
     List<ChatMessageModel> messages, {
-    required bool isEnglish,
     required Map<String, dynamic> primaryCard,
   }) {
     final status = (primaryCard['status'] ?? '')
@@ -668,11 +662,11 @@ class _AgentToolCallGroup extends StatelessWidget {
         .trim()
         .toLowerCase();
     if (status == 'running' || status == 'pending') {
-      return resolveAgentToolProgressTitle(primaryCard, isEnglish: isEnglish);
+      return resolveAgentToolProgressTitle(primaryCard);
     }
     // Completed tool groups keep the compact historical label. While a tool
     // is live, however, the capsule must identify the action being performed.
-    return isEnglish ? 'Processed' : '已处理';
+    return 'Processed';
   }
 
   String _toolGroupTooltip(List<ChatMessageModel> messages) {
@@ -705,20 +699,18 @@ class _LegacyAgentRunSummaryHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isEnglish =
-        Localizations.maybeLocaleOf(context)?.languageCode == 'en';
-    final palette = context.omniPalette;
-    // Both collapsed AND expanded show the same "已处理 <elapsed>" label.
+    final palette = context.clawbotPalette;
+    // Both collapsed and expanded show the same " <elapsed>" label.
     // The per-tool count summary was deliberately retired — the user wants
     // the header noise-free in both states. The elapsed-time suffix is
     // computed from the message timestamps inside this group (first
     // candidate message → last candidate message). If we can't derive
-    // a duration (single instant), we just show "已处理".
+    // a period (single instant), we just show "processed".
     final baseLabel = group.status == AgentRunStatus.failed
-        ? (isEnglish ? 'Failed' : '执行失败')
+        ? 'Failed'
         : group.status == AgentRunStatus.cancelled
-        ? (isEnglish ? 'Cancelled' : '已取消')
-        : (isEnglish ? 'Processed' : '已处理');
+        ? 'Cancelled'
+        : 'Processed';
     final elapsedLabel = _agentRunElapsedLabel(group);
     final label = elapsedLabel.isEmpty
         ? baseLabel
@@ -814,7 +806,7 @@ String _agentRunElapsedLabel(AgentRunTimelineGroup group) {
       // A persisted tool card can carry an old createdAt when a provider
       // reuses its call id on a later turn. Text and reasoning entries are
       // turn-owned anchors; prefer them as the start boundary so one stale
-      // tool timestamp cannot inflate the visible Xiaowan duration.
+      // tool timestamp cannot inflate the visible ClawBot duration.
       if (_cardTypeForElapsed(message) != 'agent_tool_summary' &&
           (earliestContentMs == null || ms < earliestContentMs!)) {
         earliestContentMs = ms;

@@ -8,7 +8,7 @@ import 'package:ui/theme/app_theme.dart';
 import 'package:ui/utils/ui.dart';
 import 'package:ui/widgets/agent_avatar.dart';
 import 'package:ui/widgets/flclash/liquid_glass.dart';
-import 'package:ui/widgets/omni_glass.dart';
+import 'package:ui/widgets/clawbot_glass.dart';
 
 Future<BuildContext> _pumpHost(WidgetTester tester, Size size) async {
   tester.view.physicalSize = size;
@@ -38,8 +38,8 @@ Future<BuildContext> _pumpHost(WidgetTester tester, Size size) async {
 void _expectBottomPane(WidgetTester tester, double bottom) {
   expect(find.byType(Dialog), findsNothing);
   // The sheet is one surface; its copy/close controls can use glass too.
-  expect(find.byType(OmniGlassPanel), findsOneWidget);
-  final pane = tester.getRect(find.byType(OmniGlassPanel));
+  expect(find.byType(ClawBotGlassPanel), findsOneWidget);
+  final pane = tester.getRect(find.byType(ClawBotGlassPanel));
   expect(tester.getRect(find.byType(LiquidGlass).first), pane);
   expect(pane.bottom, closeTo(bottom, 1));
   expect(pane.height, lessThanOrEqualTo(bottom));
@@ -73,9 +73,9 @@ void main() {
         ),
       ),
     );
-    showOmniGlassCardSheet<void>(
+    showClawBotGlassCardSheet<void>(
       context: host,
-      builder: (context) => OmniGlassAlertDialog(
+      builder: (context) => ClawBotGlassAlertDialog(
         title: const Text('Focus test'),
         actions: [
           TextButton(
@@ -156,12 +156,12 @@ void main() {
 
     _expectBottomPane(tester, 844);
     expect(
-      tester.getSize(find.byType(OmniGlassPanel)).height,
+      tester.getSize(find.byType(ClawBotGlassPanel)).height,
       lessThan(844 * 0.5),
     );
     await tester.tapAt(const Offset(8, 8));
     await tester.dragFrom(
-      tester.getTopLeft(find.byType(OmniGlassPanel)) + const Offset(100, 24),
+      tester.getTopLeft(find.byType(ClawBotGlassPanel)) + const Offset(100, 24),
       const Offset(0, 400),
     );
     await tester.pump(const Duration(seconds: 1));

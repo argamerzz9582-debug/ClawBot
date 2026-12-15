@@ -109,7 +109,7 @@ class SessionService : Service() {
             }
 
             val mergedEnv = linkedMapOf(
-                "OMNIBOT_HEADLESS" to "1",
+                "CLAWBOT_HEADLESS" to "1",
                 "HOME" to "/root",
                 "PAGER" to "cat",
                 "GIT_PAGER" to "cat"

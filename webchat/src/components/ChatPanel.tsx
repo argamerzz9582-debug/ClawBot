@@ -36,15 +36,15 @@ interface ChatPanelProps {
   onAttachmentError: (error: unknown) => void;
 }
 
-const GREETING_WORDS = ["聊天", "执行", "构建", "探索", "规划", "总结", "检索", "记忆"];
+const GREETING_WORDS = ["chat", "execute", "build", "explore", "plan", "summarize", "retrieve", "remember"];
 const WORD_ROTATE_INTERVAL = 1800;
 const WORD_SPIN_DURATION = 460;
 
 function formatThinkTime(seconds: number): string {
-  if (seconds < 60) return `${seconds}秒`;
+  if (seconds < 60) return `${seconds}s`;
   const m = Math.floor(seconds / 60);
   const s = seconds % 60;
-  return `${m}分${s}秒`;
+  return s > 0 ? `${m}m ${s}s` : `${m}m`;
 }
 
 function formatRunTime(seconds: number): string {
@@ -73,7 +73,7 @@ function useElapsedTime(start: number, end: number, active: boolean): number {
   return elapsed;
 }
 
-/** 复刻 Flutter _SlotWordRotator: 随机初始词, 每 1800ms 随机换词, 460ms 上滑+淡入淡出 */
+/** Mirrors Flutter _SlotWordRotator: random initial word, rotate every 1800ms, 460ms rise and fade. */
 function SlotWordRotator({ words }: { words: string[] }) {
   const [current, setCurrent] = useState(() => Math.floor(Math.random() * words.length));
   const [previous, setPrevious] = useState<number | null>(null);
@@ -99,7 +99,7 @@ function SlotWordRotator({ words }: { words: string[] }) {
 
   return (
     <span className="greeting-word">
-      {/* 隐藏测量层: 容器宽度始终取最长词, 避免换词时抖动 */}
+      {/* Hidden measurement layer: reserve the widest word to prevent layout shift. */}
       {words.map((word) => (
         <span className="word-sizer" aria-hidden="true" key={word}>{word}</span>
       ))}
@@ -115,8 +115,8 @@ function EmptyGreeting() {
   return (
     <div className="empty-state">
       <div className="empty-greeting">
-        <p>你好👋，我是小万</p>
-        <p>我可以帮助你 <SlotWordRotator words={GREETING_WORDS} /></p>
+        <p>Hi 👋, I'm ClawBot</p>
+        <p>I can help you <SlotWordRotator words={GREETING_WORDS} /></p>
       </div>
     </div>
   );
@@ -151,13 +151,13 @@ function fileToAttachment(file: File): Promise<Attachment> {
       dataUrl: String(reader.result),
       isImage: file.type.startsWith("image/"),
     });
-    reader.onerror = () => reject(reader.error ?? new Error(`无法读取 ${file.name}`));
+    reader.onerror = () => reject(reader.error ?? new Error(`Unable to read ${file.name}`));
     reader.readAsDataURL(file);
   });
 }
 
 function attachmentName(attachment: Record<string, unknown>): string {
-  return String(attachment.fileName ?? attachment.name ?? "附件");
+  return String(attachment.fileName ?? attachment.name ?? "Attachment");
 }
 
 function attachmentImage(attachment: Record<string, unknown>): string {
@@ -192,7 +192,7 @@ function MessageAttachments({ attachments }: { attachments: Record<string, unkno
   );
 }
 
-/** 深度思考卡 —— 带计时文案 (正在思考/思考完成 + 用时Xs) + shimmer + 可选头像 */
+/** Deep-thinking card with elapsed time, shimmer, and an optional avatar. */
 function DeepThinkingMessage({
   card,
   classes,
@@ -220,8 +220,8 @@ function DeepThinkingMessage({
   const [expanded, setExpanded] = useState(loading);
   const elapsed = useElapsedTime(startTime, loading ? 0 : endTime, loading);
   const timeLabel = elapsed > 0 ? formatThinkTime(elapsed) : "";
-  const title = loading ? "正在思考" : "思考完成";
-  const label = timeLabel ? `${title} (用时${timeLabel})` : title;
+  const title = loading ? "Thinking" : "Thought complete";
+  const label = timeLabel ? `${title} (${timeLabel})` : title;
 
   useEffect(() => {
     if (loading) {
@@ -259,7 +259,7 @@ function DeepThinkingMessage({
             </span>
           </summary>
           {loading && !thinkingText && (
-            <span className="thinking-dots" role="status" aria-label="正在思考">
+            <span className="thinking-dots" role="status" aria-label="Thinking">
               <span /><span /><span />
             </span>
           )}
@@ -276,14 +276,14 @@ function DeepThinkingMessage({
 
 function statusLabel(status: unknown): string {
   return ({
-    running: "运行中",
-    completed: "已完成",
-    success: "已完成",
-    error: "失败",
-    timeout: "超时",
-    interrupted: "已中断",
-    cancelled: "已停止",
-  } as Record<string, string>)[String(status)] ?? String(status || "已完成");
+    running: "Running",
+    completed: "Completed",
+    success: "Completed",
+    error: "Failed",
+    timeout: "Timed out",
+    interrupted: "Interrupted",
+    cancelled: "Stopped",
+  } as Record<string, string>)[String(status)] ?? String(status || "Completed");
 }
 
 function statusClass(status: unknown): string {
@@ -298,14 +298,14 @@ function statusClass(status: unknown): string {
 
 function toolTypeLabel(card: Record<string, unknown>): string {
   const raw = `${String(card.toolType ?? "")} ${String(card.type ?? "")}`.toLowerCase();
-  if (/terminal|shell|command|process/.test(raw)) return "终端";
-  if (/browser|web|navigate/.test(raw)) return "浏览器";
-  if (/search/.test(raw)) return "搜索";
-  if (/file|read|write|edit/.test(raw)) return "文件";
+  if (/terminal|shell|command|process/.test(raw)) return "Terminal";
+  if (/browser|web|navigate/.test(raw)) return "Browser";
+  if (/search/.test(raw)) return "Search";
+  if (/file|read|write|edit/.test(raw)) return "File";
   if (/subagent/.test(raw)) return "SubAgent";
   if (/mcp/.test(raw)) return "MCP";
   if (/codex/.test(raw)) return "Codex";
-  return "工具";
+  return "Tool";
 }
 
 function toolIcon(card: Record<string, unknown>): "terminal" | "browser" | "search" | "file" | "agent" | "workspace" {
@@ -343,7 +343,7 @@ function Message({
   const isCard = Number(message.type) === 2 || rawCard;
   const cardType = String(card.type ?? "");
 
-  // 深度思考卡 → 可折叠思考块 (不要作为工具卡显示)
+  // Deep-thinking card -> collapsible reasoning block (not a tool card)
   if (isCard && cardType === "deep_thinking") {
     return (
       <DeepThinkingMessage
@@ -356,9 +356,9 @@ function Message({
     );
   }
 
-  // 工具调用卡 (agent_tool_summary 及其他卡片类型)
+  // Tool call card (agent_tool_summary and other card types)
   if (isCard) {
-    const title = card.toolTitle ?? card.toolName ?? card.displayName ?? card.title ?? card.toolType ?? "工具运行";
+    const title = card.toolTitle ?? card.toolName ?? card.displayName ?? card.title ?? card.toolType ?? "Tool run";
     const status = card.status ?? (message.isLoading ? "running" : "completed");
     const running = String(status) === "running";
     return (
@@ -393,7 +393,7 @@ function Message({
           <details className={`message-reasoning${reasoningStreaming ? " streaming" : ""}`} open={reasoningStreaming}>
             <summary>
               <span className="reasoning-toggle-label">
-                <span className="reasoning-label">{reasoningStreaming ? "正在思考" : "思考过程"}</span>
+                <span className="reasoning-label">{reasoningStreaming ? "Thinking" : "Reasoning"}</span>
                 <Icon className="reasoning-chevron" name="chevron-down" size={16} />
               </span>
             </summary>
@@ -403,7 +403,7 @@ function Message({
           </details>
         )}
         {message.isLoading && !text ? (
-          <span className="thinking-dots" role="status" aria-label="正在思考">
+          <span className="thinking-dots" role="status" aria-label="Thinking">
             <span /><span /><span />
           </span>
         ) : (
@@ -421,8 +421,8 @@ function Message({
 }
 
 /* ---------------------------------------------------------------------------
- * Agent 运行分组折叠 (复刻 agent_run_timeline.dart / agent_run_group_message.dart)
- * 同一 parentTaskId 的思考、工具和中间文本共享一个折叠头，最终回复常驻显示。
+ * Collapsible Agent run group (mirrors agent_run_timeline.dart / agent_run_group_message.dart)
+ * Reasoning, tools, and intermediate text with the same parentTaskId share a header; the final reply stays visible.
  * ------------------------------------------------------------------------- */
 
 interface RunGroup {
@@ -566,7 +566,7 @@ function isLegacyTextSnapshotFallbackCandidate(message: ChatMessage): boolean {
 
 function isCancelledTextMessage(message: ChatMessage): boolean {
   const text = String(messageContent(message).text ?? "").trim().toLowerCase();
-  return text === "任务已取消" || text === "task canceled" || text === "task cancelled";
+  return text === "\u4efb\u52a1\u5df2\u53d6\u6d88" || text === "task canceled" || text === "task cancelled";
 }
 
 function isCodexRequestMessage(message: ChatMessage): boolean {
@@ -666,7 +666,7 @@ function AgentRunGroup({ group, agentId }: { group: RunGroup; agentId?: string }
   const [expanded, setExpanded] = useState(group.active);
   const elapsed = Math.max(0, Math.round((group.endTime - group.startTime) / 1000));
   const timeLabel = formatRunTime(elapsed);
-  const label = timeLabel ? `已处理  ${timeLabel}` : "已处理";
+  const label = timeLabel ? `Processed  ${timeLabel}` : "Processed";
   const groupMessages = [...group.processMessages, ...group.visibleMessages];
   const groupAgentId = groupMessages.map(messageAgentId).find(Boolean) ?? agentId;
   const activeTailMessage = group.active && groupMessages.length
@@ -813,7 +813,7 @@ export function ChatPanel({
         <button
           className="appbar-icon menu-trigger"
           type="button"
-          aria-label="打开对话列表"
+          aria-label="Open conversation list"
           onClick={onOpenConversations}
         >
           <Icon name="menu" size={20} />
@@ -822,8 +822,8 @@ export function ChatPanel({
           <button
             className="appbar-icon"
             type="button"
-            aria-label={conversation?.isArchived ? "取消归档" : "归档对话"}
-            title={conversation?.isArchived ? "取消归档" : "归档对话"}
+            aria-label={conversation?.isArchived ? "Unarchive" : "Archive conversation"}
+            title={conversation?.isArchived ? "Unarchive" : "Archive conversation"}
             disabled={!canManageConversation}
             onClick={onArchive}
           >
@@ -832,8 +832,8 @@ export function ChatPanel({
           <button
             className="appbar-icon danger"
             type="button"
-            aria-label="删除对话"
-            title="删除对话"
+            aria-label="Delete conversation"
+            title="Delete conversation"
             disabled={!canManageConversation}
             onClick={onDelete}
           >
@@ -871,7 +871,7 @@ export function ChatPanel({
 
       <div className="composer-region">
         {clarifyTaskId && (
-          <div className="clarify-banner">Agent 正在等待你的补充说明，发送下一条消息后继续。</div>
+          <div className="clarify-banner">The Agent needs more details. Send another message to continue.</div>
         )}
         {unavailableMessage ? <p role="status">{unavailableMessage}</p> : (
         <form className="composer" onSubmit={(event) => void submit(event)}>
@@ -892,7 +892,7 @@ export function ChatPanel({
                   )}
                   <button
                     type="button"
-                    aria-label={`移除 ${attachment.fileName}`}
+                    aria-label={`Remove ${attachment.fileName}`}
                     onClick={() => setAttachments((current) => current.filter((_, itemIndex) => itemIndex !== index))}
                   >
                     <Icon name="x" size={12} />
@@ -904,7 +904,7 @@ export function ChatPanel({
           <textarea
             ref={textareaRef}
             rows={1}
-            placeholder="请输入内容"
+            placeholder="Message ClawBot"
             value={draft}
             onChange={(event) => setDraft(event.target.value)}
             onKeyDown={handleKeyDown}
@@ -913,20 +913,20 @@ export function ChatPanel({
             <button
               className="composer-icon-button"
               type="button"
-              aria-label="添加附件"
-              title="添加附件"
+              aria-label="Add attachment"
+              title="Add attachment"
               onClick={() => attachmentInputRef.current?.click()}
             >
               <ComposerAttachmentIcon />
             </button>
             <input ref={attachmentInputRef} type="file" multiple hidden onChange={(event) => void addAttachments(event)} />
-            <span className="composer-hint">Enter 发送 · Shift + Enter 换行</span>
+            <span className="composer-hint">Enter to send · Shift + Enter for a new line</span>
             {activeTaskId && !clarifyTaskId ? (
-              <button className="send-button stop" type="button" aria-label="停止" title="停止" onClick={onCancel}>
+              <button className="send-button stop" type="button" aria-label="Stop" title="Stop" onClick={onCancel}>
                 <ComposerStopIcon />
               </button>
             ) : (
-              <button className={`send-button${sending ? " loading" : ""}`} type="submit" aria-label="发送" disabled={!canSend}>
+              <button className={`send-button${sending ? " loading" : ""}`} type="submit" aria-label="Send" disabled={!canSend}>
                 <ComposerSendIcon />
               </button>
             )}

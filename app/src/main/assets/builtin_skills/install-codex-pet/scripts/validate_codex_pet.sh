@@ -9,7 +9,7 @@ case "$pet_id" in
     ;;
 esac
 
-codex_home="${CODEX_HOME:-/workspace/.omnibot}"
+codex_home="${CODEX_HOME:-/workspace/.clawbot}"
 pet_dir="$codex_home/pets/$pet_id"
 manifest="$pet_dir/pet.json"
 spritesheet="$pet_dir/spritesheet.webp"

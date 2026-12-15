@@ -16,12 +16,12 @@ test("a stale Codex snapshot cannot remove the visible user bubble", () => {
   const user = message({
     id: "run-1-user",
     user: 1,
-    content: { id: "run-1-user", text: "请检查项目" },
+    content: { id: "run-1-user", text: "Inspect the project" },
     createAt: 1000,
   });
   const assistant = message({
     id: "item-1-codex-agent",
-    content: { id: "item-1-codex-agent", text: "好的" },
+    content: { id: "item-1-codex-agent", text: "Sure" },
     createAt: 1001,
   });
 
@@ -34,13 +34,13 @@ test("a stale Codex snapshot cannot remove the visible user bubble", () => {
 test("native and Flutter copies of the same Codex answer collapse to one", () => {
   const bridged = message({
     id: "run-1-codex-assistant",
-    content: { text: "已完成分析" },
+    content: { text: "Analysis complete" },
     createAt: 2000,
     streamMeta: { parentTaskId: "run-1" },
   });
   const canonical = message({
     id: "item-1-codex-agent",
-    content: { text: "已完成分析" },
+    content: { text: "Analysis complete" },
     createAt: 2001,
     streamMeta: { parentTaskId: "turn-1", isFinal: true },
   });
@@ -53,19 +53,19 @@ test("native and Flutter copies of the same Codex answer collapse to one", () =>
 test("duplicate canonical events in one turn collapse without merging later phases", () => {
   const first = message({
     id: "protocol-1-codex-agent",
-    content: { text: "正在处理" },
+    content: { text: "Processing" },
     createAt: 2500,
     streamMeta: { parentTaskId: "turn-1" },
   });
   const duplicate = message({
     id: "item-1-codex-agent",
-    content: { text: "正在处理" },
+    content: { text: "Processing" },
     createAt: 2501,
     streamMeta: { parentTaskId: "turn-1" },
   });
   const laterPhase = message({
     id: "item-2-codex-agent",
-    content: { text: "正在处理" },
+    content: { text: "Processing" },
     createAt: 5001,
     streamMeta: { parentTaskId: "turn-1" },
   });
@@ -78,7 +78,7 @@ test("tool and assistant entries retain monotonic turn order", () => {
   const user = message({
     id: "run-2-user",
     user: 1,
-    content: { text: "运行测试" },
+    content: { text: "Run tests" },
     createAt: 3000,
   });
   const tool: ChatMessage = {
@@ -97,7 +97,7 @@ test("tool and assistant entries retain monotonic turn order", () => {
   };
   const assistant = message({
     id: "item-2-codex-agent",
-    content: { text: "测试通过" },
+    content: { text: "Tests passed" },
     createAt: 3002,
     streamMeta: { parentTaskId: "turn-2", seq: 2 },
   });
@@ -112,30 +112,30 @@ test("a two-turn conversation keeps each user request and reply distinct", () =>
   const firstUser = message({
     id: "run-10-user",
     user: 1,
-    content: { text: "先检查项目" },
+    content: { text: "Inspect the project first" },
     createAt: 10_000,
   });
   const firstReply = message({
     id: "item-10-codex-agent",
-    content: { text: "项目检查完成" },
+    content: { text: "Project inspection complete" },
     createAt: 10_001,
     streamMeta: { parentTaskId: "turn-10", isFinal: true },
   });
   const secondUser = message({
     id: "run-11-user",
     user: 1,
-    content: { text: "再解释一下结果" },
+    content: { text: "Explain the results" },
     createAt: 20_000,
   });
   const secondReplyChunk = message({
     id: "item-11-codex-agent",
-    content: { text: "结果表示" },
+    content: { text: "The results indicate" },
     createAt: 20_001,
     streamMeta: { parentTaskId: "turn-11", seq: 1 },
   });
   const secondReplyFinal = message({
     id: "item-11-codex-agent",
-    content: { text: "结果表示项目状态正常" },
+    content: { text: "The results show a healthy project" },
     createAt: 20_002,
     streamMeta: { parentTaskId: "turn-11", seq: 2, isFinal: true },
   });
@@ -159,6 +159,6 @@ test("a two-turn conversation keeps each user request and reply distinct", () =>
   );
   assert.deepEqual(
     result.map((item) => item.content.text),
-    ["先检查项目", "项目检查完成", "再解释一下结果", "结果表示项目状态正常"],
+    ["Inspect the project first", "Project inspection complete", "Explain the results", "The results show a healthy project"],
   );
 });

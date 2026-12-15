@@ -265,7 +265,7 @@ class EmbeddedRuntimeInstallerTest {
 
     @Test
     fun extractsGzippedUbuntuRootfsWithUsrmergeAndHardlinksAsRelativeSymlinks() = withTemporaryRootfs { rootfs ->
-        val longConfPath = "etc/apt/apt.conf.d/" + "99-omnibot-very-long-configuration-name-".repeat(3) + ".conf"
+        val longConfPath = "etc/apt/apt.conf.d/" + "99-clawbot-very-long-configuration-name-".repeat(3) + ".conf"
         val archiveBytes = buildTarArchive(gzip = true) {
             symlink("bin", "usr/bin")
             directory("usr/bin/")
@@ -327,7 +327,7 @@ class EmbeddedRuntimeInstallerTest {
     }
 
     private fun withTemporaryRootfs(block: (File) -> Unit) {
-        val rootfs = Files.createTempDirectory("omnibot-rootfs-test").toFile()
+        val rootfs = Files.createTempDirectory("clawbot-rootfs-test").toFile()
         try {
             block(rootfs)
         } finally {

@@ -14,7 +14,7 @@ import {providerSmokeConfigFromEnvironment, providerModelsUrl, extractModelIds} 
 const [cliDirectory, fixtures, filter = 'codex,claude-code,kimi-code,open-code'] = process.argv.slice(2);
 assert(cliDirectory && fixtures, 'Usage: verify-live-harness-conversations.mjs CLI_DIRECTORY FIXTURES [HARNESS_IDS]');
 const {apiKey, baseUrl, model, timeoutMs} = providerSmokeConfigFromEnvironment();
-const secondModel = process.env.OMNIBOT_TEST_SECOND_MODEL;
+const secondModel = process.env.CLAWBOT_TEST_SECOND_MODEL;
 assert(apiKey && secondModel && secondModel !== model, 'Configure API key and two distinct test models');
 const upstream = new URL(baseUrl);
 assert(['', '/', '/v1', '/v1/'].includes(upstream.pathname), 'Set a Provider origin or /v1 endpoint');
@@ -169,7 +169,7 @@ for (const harness of filter.split(',')) {
     const choices = option => (option?.options || []).flatMap(o => o.options || [o]);
     await check('model_switch_actual_request', async () => {
       const option = configOptions(session).find(o => o.category === 'model'); assert(option);
-      const target = choices(option).find(o => o.value === secondModel || o.value === `omnibot/${secondModel}` ||
+      const target = choices(option).find(o => o.value === secondModel || o.value === `clawbot/${secondModel}` ||
         (() => {try {return JSON.parse(o.value).at(-1) === secondModel;} catch {return false;}})());
       assert(target, 'Second Provider model absent from official options');
       session = await client.call('session/set_config_option', {sessionId, configId: option.id, value: target.value});

@@ -4,14 +4,14 @@ import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
 import android.util.Log
-import cn.com.omnimind.bot.agent.AgentWorkspaceManager
+import com.clawbot.ai.agent.AgentWorkspaceManager
 import com.ai.assistance.operit.terminal.data.CommandHistoryItem
 import com.ai.assistance.operit.terminal.data.SessionInitState
 import com.ai.assistance.operit.terminal.data.TerminalSessionData
 import com.ai.assistance.operit.terminal.data.TerminalState
 import com.ai.assistance.operit.terminal.provider.type.HiddenExecResult
 import com.ai.assistance.operit.terminal.provider.type.TerminalType
-import com.rk.libcommons.OmnibotTerminalEnvironment
+import com.rk.libcommons.ClawBotTerminalEnvironment
 import com.rk.libcommons.ShellArgv
 import com.rk.libcommons.ShellAssetWriter
 import com.rk.libcommons.localBinDir
@@ -93,7 +93,7 @@ class TerminalManager private constructor(
         private const val DEFAULT_ROWS = 40
         private const val DEFAULT_CELL_WIDTH = 10
         private const val DEFAULT_CELL_HEIGHT = 20
-        private const val SESSION_DONE_PREFIX = "__OMNIBOT_SESSION_DONE__:"
+        private const val SESSION_DONE_PREFIX = "__CLAWBOT_SESSION_DONE__:"
 
         @Volatile
         private var INSTANCE: TerminalManager? = null
@@ -111,7 +111,7 @@ class TerminalManager private constructor(
     ): Boolean {
         // Hidden ACP probes run during Agent switching. Once the requested
         // runtime is already installed, do not queue behind the full runtime
-        // installer (which may be preparing OmniFlow or another terminal
+        // installer (which may be preparing ClawBotFlow or another terminal
         // session concurrently).
         if (EmbeddedRuntimeInstaller.isDistributionReady(context, distribution)) {
             val ready = runCatching {
@@ -470,8 +470,8 @@ class TerminalManager private constructor(
             command = command,
             redirectErrorStream = true,
             extraEnvironment = mapOf(
-                "OMNIBOT_HEADLESS" to "1",
-                "OMNIBOT_TERMINAL_NO_INSTALL" to if (installIfMissing) "0" else "1",
+                "CLAWBOT_HEADLESS" to "1",
+                "CLAWBOT_TERMINAL_NO_INSTALL" to if (installIfMissing) "0" else "1",
             ),
             distribution = distribution
         )
@@ -529,10 +529,10 @@ class TerminalManager private constructor(
             "NATIVE_LIB_DIR" to context.applicationInfo.nativeLibraryDir,
             "PKG" to context.packageName,
             "PKG_PATH" to context.applicationInfo.sourceDir,
-            "OMNIBOT_HOST_WORKSPACE" to hostWorkspaceDir.absolutePath,
-            "OMNIBOT_TERMINAL_DISTRIBUTION" to distribution.id,
-            "OMNIBOT_ALPINE_APK_REPOSITORY_BASE" to AlpineRepositoryManager.selectedBaseUrl(),
-            "OMNIBOT_UBUNTU_APT_REPOSITORY_BASE" to UbuntuRepositoryManager.selectedBaseUrl(),
+            "CLAWBOT_HOST_WORKSPACE" to hostWorkspaceDir.absolutePath,
+            "CLAWBOT_TERMINAL_DISTRIBUTION" to distribution.id,
+            "CLAWBOT_ALPINE_APK_REPOSITORY_BASE" to AlpineRepositoryManager.selectedBaseUrl(),
+            "CLAWBOT_UBUNTU_APT_REPOSITORY_BASE" to UbuntuRepositoryManager.selectedBaseUrl(),
             "PROOT_TMP_DIR" to App.getTempDir().resolve(sessionId).apply { mkdirs() }.absolutePath,
             "TMPDIR" to App.getTempDir().absolutePath
         )
@@ -543,7 +543,7 @@ class TerminalManager private constructor(
         if (File(context.applicationInfo.nativeLibraryDir).resolve("libproot-loader.so").exists()) {
             env["PROOT_LOADER"] = "${context.applicationInfo.nativeLibraryDir}/libproot-loader.so"
         }
-        env.putAll(OmnibotTerminalEnvironment.buildTerminalEnvironment(context))
+        env.putAll(ClawBotTerminalEnvironment.buildTerminalEnvironment(context))
         ProotSeccompCompatibility.applyEnvironment(
             env,
             ProotSeccompCompatibility.isSeccompCompatEnabled(context, distribution)

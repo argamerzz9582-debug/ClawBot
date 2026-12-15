@@ -1,7 +1,7 @@
-import 'package:ui/widgets/omni_adaptive_layout.dart';
+import 'package:ui/widgets/clawbot_adaptive_layout.dart';
 import 'package:ui/widgets/flclash/page_activity.dart';
 import 'package:flutter/material.dart';
-import 'package:ui/widgets/omni_circle_button.dart';
+import 'package:ui/widgets/clawbot_circle_button.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:ui/services/tool_catalog_service.dart';
@@ -28,9 +28,6 @@ class _ToolsPageState extends State<ToolsPage>
   bool _remoteLoading = true;
   bool _localFailed = false;
   bool _remoteFailed = false;
-
-  String _text(String zh, String en) =>
-      Localizations.localeOf(context).languageCode == 'en' ? en : zh;
   String get _query => _search.text.trim().toLowerCase();
   bool get _loading => _localLoading || _remoteLoading;
 
@@ -114,33 +111,33 @@ class _ToolsPageState extends State<ToolsPage>
   }
 
   String _groupName(String group) => switch (group) {
-    'plugin' => _text('插件工具', 'Plugin tools'),
-    'mcp' => _text('远程 MCP', 'Remote MCP'),
-    _ => _text('内置工具', 'Built-in tools'),
+    'plugin' => 'Plugin tools',
+    'mcp' => 'Remote MCP',
+    _ => 'Built-in tools',
   };
 
   String _status(String status) => switch (status) {
-    'discovered' => _text('已发现', 'Discovered'),
-    'disabled' => _text('未启用', 'Disabled'),
-    'unavailable' => _text('连接失败', 'Connection failed'),
-    _ => _text('已注册', 'Registered'),
+    'discovered' => 'Discovered',
+    'disabled' => 'Disabled',
+    'unavailable' => 'Connection failed',
+    _ => 'Registered',
   };
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     final all = [..._local, ..._servers.expand((s) => s.tools)];
     final visible = all.where((tool) => tool.matches(_query)).toList();
     return Scaffold(
       backgroundColor: palette.pageBackground,
       appBar: CommonAppBar(
-        title: _text('工具', 'Tools'),
+        title: 'Tools',
         primary: true,
         actions: [
           Padding(
             padding: const EdgeInsetsDirectional.only(end: 12),
-            child: OmniCircleButton(
-              tooltip: _text('刷新工具', 'Refresh tools'),
+            child: ClawBotCircleButton(
+              tooltip: 'Refresh tools',
               onPressed: _loading ? null : _load,
               icon: LucideIcons.refreshCw,
               size: 40,
@@ -155,7 +152,7 @@ class _ToolsPageState extends State<ToolsPage>
           ),
         ],
       ),
-      body: OmniContentWidth(
+      body: ClawBotContentWidth(
         child: SafeArea(
           top: false,
           bottom: false,
@@ -163,13 +160,10 @@ class _ToolsPageState extends State<ToolsPage>
             children: [
               Padding(
                 padding: const EdgeInsets.fromLTRB(22, 12, 22, 8),
-                child: OmniSettingsSearchField(
+                child: ClawBotSettingsSearchField(
                   controller: _search,
                   focusNode: _focus,
-                  hintText: _text(
-                    '搜索名称、用途或来源',
-                    'Search name, purpose or source',
-                  ),
+                  hintText: 'Search name, purpose or source',
                 ),
               ),
               Expanded(
@@ -189,10 +183,7 @@ class _ToolsPageState extends State<ToolsPage>
                       Padding(
                         padding: const EdgeInsets.symmetric(horizontal: 4),
                         child: Text(
-                          _text(
-                            '查看内置 Agent 与已配置扩展的工具目录。实际调用取决于 Agent、会话配置、权限及运行环境。',
-                            'Explore the built-in agent and configured extensions. Actual access depends on the agent, session, permissions and runtime.',
-                          ),
+                          'Explore the built-in agent and configured extensions. Actual access depends on the agent, session, permissions and runtime.',
                           style: TextStyle(
                             fontSize: 12,
                             height: 1.55,
@@ -218,11 +209,8 @@ class _ToolsPageState extends State<ToolsPage>
                               const SizedBox(width: 10),
                               Text(
                                 _localLoading
-                                    ? _text('读取工具目录…', 'Loading tools…')
-                                    : _text(
-                                        '发现远程工具…',
-                                        'Discovering remote tools…',
-                                      ),
+                                    ? 'Loading tools…'
+                                    : 'Discovering remote tools…',
                                 style: TextStyle(
                                   fontSize: 12,
                                   color: palette.textSecondary,
@@ -232,19 +220,16 @@ class _ToolsPageState extends State<ToolsPage>
                           ),
                         ),
                       if (_localFailed)
-                        _error(_text('本地工具加载失败', 'Could not load local tools')),
+                        _error('Could not load local tools'),
                       if (_remoteFailed)
                         _error(
-                          _text('远程工具加载失败', 'Could not load remote tools'),
+                          'Could not load remote tools',
                         ),
                       if (_query.isNotEmpty && visible.isEmpty && !_loading)
                         Padding(
                           padding: const EdgeInsets.symmetric(vertical: 32),
                           child: Text(
-                            _text(
-                              '没有找到匹配的工具，试试其他关键词。',
-                              'No matching tools. Try another keyword.',
-                            ),
+                            'No matching tools. Try another keyword.',
                             style: TextStyle(
                               color: palette.textSecondary,
                               fontSize: 15,
@@ -282,19 +267,19 @@ class _ToolsPageState extends State<ToolsPage>
           !_localFailed &&
           !_local.any((t) => t.group == group))
         _note(
-          _text('启用插件后，其工具会显示在这里。', 'Enable a plugin to see its tools here.'),
+          'Enable a plugin to see its tools here.',
         ),
       if (group == 'mcp' && !_remoteLoading && !_remoteFailed) ...[
         for (final server in _servers.where((s) => s.tools.isEmpty))
           _note(
-            '${server.name} · ${server.status == 'discovered' ? _text('未提供工具', 'No tools exposed') : _status(server.status)}',
+            '${server.name} · ${server.status == 'discovered' ? 'No tools exposed' : _status(server.status)}',
           ),
         if (_servers.isEmpty)
-          _note(_text('尚未配置远程 MCP 服务。', 'No remote MCP servers configured.')),
+          _note('No remote MCP servers configured.'),
       ],
     ];
     if (rows.isEmpty) return const SizedBox.shrink();
-    return OmniSettingsGroup(dividerIndent: 16, children: rows);
+    return ClawBotSettingsGroup(dividerIndent: 16, children: rows);
   }
 
   Widget _heading(String group, int count) => Padding(
@@ -308,7 +293,7 @@ class _ToolsPageState extends State<ToolsPage>
               fontSize: 12,
               fontWeight: FontWeight.w600,
               letterSpacing: 0.3,
-              color: context.omniPalette.textTertiary,
+              color: context.clawbotPalette.textTertiary,
             ),
           ),
         ),
@@ -323,7 +308,7 @@ class _ToolsPageState extends State<ToolsPage>
               group == 'plugin' ? '/home/plugin_market' : '/home/mcp_tools',
             ),
             child: Text(
-              _text('管理', 'Manage'),
+              'Manage',
               style: const TextStyle(
                 fontSize: 12.5,
                 fontWeight: FontWeight.w500,
@@ -343,7 +328,7 @@ class _ToolsPageState extends State<ToolsPage>
         style: TextStyle(
           fontSize: 12.5,
           height: 1.5,
-          color: context.omniPalette.textSecondary,
+          color: context.clawbotPalette.textSecondary,
         ),
       ),
     ),
@@ -351,7 +336,7 @@ class _ToolsPageState extends State<ToolsPage>
 
   Widget _error(String text) => Padding(
     padding: const EdgeInsets.only(top: 8),
-    child: OmniSettingsCard(
+    child: ClawBotSettingsCard(
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
       child: Row(
         children: [
@@ -360,13 +345,13 @@ class _ToolsPageState extends State<ToolsPage>
               text,
               style: TextStyle(
                 fontSize: 12.5,
-                color: context.omniPalette.textSecondary,
+                color: context.clawbotPalette.textSecondary,
               ),
             ),
           ),
           TextButton(
             onPressed: _loading ? null : _load,
-            child: Text(_text('重试', 'Retry')),
+            child: Text('Retry'),
           ),
         ],
       ),
@@ -374,7 +359,7 @@ class _ToolsPageState extends State<ToolsPage>
   );
 
   Widget _toolRow(CatalogTool tool) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     final hasSource = tool.source.trim().isNotEmpty;
     final hasNonDefaultStatus =
         tool.status != 'registered' && tool.status != 'discovered';
@@ -471,11 +456,11 @@ class _ToolsPageState extends State<ToolsPage>
       context: context,
       isScrollControlled: true,
       builder: (sheetContext) {
-        final palette = sheetContext.omniPalette;
+        final palette = sheetContext.clawbotPalette;
         return SettingsDetailSheet(
           title: tool.displayName,
           subtitle:
-              '${_groupName(tool.group)} · ${tool.source.isEmpty ? _text('内置 Agent', 'Built-in agent') : tool.source} · ${_status(tool.status)}',
+              '${_groupName(tool.group)} · ${tool.source.isEmpty ? 'Built-in agent' : tool.source} · ${_status(tool.status)}',
           body: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -497,7 +482,7 @@ class _ToolsPageState extends State<ToolsPage>
               const SizedBox(height: 14),
               SelectableText(
                 tool.description.isEmpty
-                    ? _text('暂无工具说明', 'No description provided')
+                    ? 'No description provided'
                     : tool.description,
                 style: TextStyle(
                   fontSize: 13.5,
@@ -517,7 +502,7 @@ class _ToolsPageState extends State<ToolsPage>
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      _text('使用条件', 'Requirements'),
+                      'Requirements',
                       style: TextStyle(
                         fontSize: 12.5,
                         fontWeight: FontWeight.w600,
@@ -526,10 +511,7 @@ class _ToolsPageState extends State<ToolsPage>
                     ),
                     const SizedBox(height: 4),
                     Text(
-                      _text(
-                        '工具由 Agent 在对话中调用。已注册或已发现表示目录中存在此工具，不代表权限、模型或运行环境已就绪；具体要求见工具说明。远程结果可能来自最近的发现缓存。',
-                        'Tools are invoked by agents in a conversation. Registered or discovered tools may still require permissions, a model or runtime setup; see the description for requirements. Remote results may use the recent discovery cache.',
-                      ),
+                      'Tools are invoked by agents in a conversation. Registered or discovered tools may still require permissions, a model or runtime setup; see the description for requirements. Remote results may use the recent discovery cache.',
                       style: TextStyle(
                         fontSize: 12,
                         height: 1.55,
@@ -556,10 +538,10 @@ class _ToolsPageState extends State<ToolsPage>
               ),
               child: Text(
                 (tool.name == 'web_search' || tool.name == 'web_fetch')
-                    ? _text('配置服务', 'Configure')
+                    ? 'Configure'
                     : tool.group == 'builtin'
-                    ? _text('权限设置', 'Permissions')
-                    : _text('管理来源', 'Manage source'),
+                    ? 'Permissions'
+                    : 'Manage source',
               ),
             ),
           ],

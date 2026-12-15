@@ -3,7 +3,7 @@ import 'package:ui/features/home/pages/authorize/widgets/permission_section.dart
 import 'package:ui/l10n/legacy_text_localizer.dart';
 import 'package:ui/theme/theme_context.dart';
 import 'package:ui/widgets/common_app_bar.dart';
-import 'package:ui/widgets/omni_adaptive_layout.dart';
+import 'package:ui/widgets/clawbot_adaptive_layout.dart';
 
 import '../../../../services/device_service.dart';
 import '../../../../services/permission_service.dart';
@@ -89,7 +89,7 @@ class _AuthorizePageState extends State<AuthorizePage>
       });
       await _startAutomaticRequiredAuthorization();
     } catch (e) {
-      debugPrint('获取设备品牌失败: $e');
+      debugPrint('Acquisition of equipment brand failure: $e');
       if (!mounted) return;
 
       final specs = PermissionService.loadSpecs(
@@ -228,28 +228,25 @@ class _AuthorizePageState extends State<AuthorizePage>
         .toList(growable: false);
 
     if (labels.isEmpty) return null;
-    if (LegacyTextLocalizer.isEnglish) {
-      return 'Continue requires only: ${labels.join(', ')}';
-    }
-    return LegacyTextLocalizer.localize('继续任务仅要求：${labels.join('、')}');
+    return 'Continue requires only: ${labels.join(', ')}';
   }
 
   @override
   Widget build(BuildContext context) {
     final requiredPermissionHint = _requiredPermissionHint();
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
 
     return Scaffold(
       backgroundColor: palette.pageBackground,
       appBar: CommonAppBar(
-        title: LegacyTextLocalizer.localize('设置权限'),
+        title: LegacyTextLocalizer.localize('Set Permissions'),
         primary: true,
         onBackPressed: () => _finish(false),
       ),
       body: SafeArea(
         top: false,
         bottom: false,
-        child: OmniContentWidth(
+        child: ClawBotContentWidth(
           key: const ValueKey('authorize-content-column'),
           child: Column(
             children: [
@@ -263,7 +260,7 @@ class _AuthorizePageState extends State<AuthorizePage>
                       children: [
                         const SizedBox(height: 12),
                         Text(
-                          LegacyTextLocalizer.localize('请放心，这些权限你随时可以收回'),
+                          LegacyTextLocalizer.localize('Don\'t worry, you can revoke these permissions anytime'),
                           style: TextStyle(
                             color: palette.textSecondary,
                             fontSize: 15,
@@ -337,7 +334,7 @@ class _AuthorizePageState extends State<AuthorizePage>
                                   ),
                                   const SizedBox(width: 8),
                                   Text(
-                                    LegacyTextLocalizer.localize('权限检查中...'),
+                                    LegacyTextLocalizer.localize('Checking permissions...'),
                                     style: TextStyle(
                                       color: Theme.of(context)
                                           .colorScheme
@@ -349,7 +346,7 @@ class _AuthorizePageState extends State<AuthorizePage>
                                   ),
                                 ] else
                                   Text(
-                                    LegacyTextLocalizer.localize('继续任务'),
+                                    LegacyTextLocalizer.localize('Continuing the mission'),
                                     style: TextStyle(
                                       color: Theme.of(context)
                                           .colorScheme

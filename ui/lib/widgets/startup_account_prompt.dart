@@ -1,7 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
-import 'package:ui/widgets/omni_glass.dart';
+import 'package:ui/widgets/clawbot_glass.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:ui/constants/storage_keys.dart';
 import 'package:ui/core/router/go_router_manager.dart';
@@ -107,7 +107,7 @@ class _StartupAccountPromptState extends State<StartupAccountPrompt> {
           GoRouterManager.rootNavigatorKey.currentState;
       final navigatorContext = navigator?.context;
       if (navigatorContext == null || !navigatorContext.mounted) return;
-      final dialogResult = await showOmniGlassCardSheet<bool>(
+      final dialogResult = await showClawBotGlassCardSheet<bool>(
         context: navigatorContext,
         barrierDismissible: true,
         fitsContent: true,
@@ -142,8 +142,8 @@ class _StartupAccountCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.omniPalette;
-    return OmniGlassCardBody(
+    final palette = context.clawbotPalette;
+    return ClawBotGlassCardBody(
       key: const ValueKey('startup-account-card'),
       child: LayoutBuilder(
         builder: (context, constraints) {
@@ -226,10 +226,7 @@ class _StartupAccountCard extends StatelessWidget {
                         child: IconButton(
                           key: const ValueKey('startup-account-close'),
                           tooltip:
-                              Localizations.localeOf(context).languageCode ==
-                                  'zh'
-                              ? '关闭并不再提醒'
-                              : 'Close and don\'t remind me again',
+                              'Close and don\'t remind me again',
                           onPressed: () => Navigator.of(context).pop(false),
                           style: IconButton.styleFrom(
                             foregroundColor: palette.textPrimary,
@@ -283,7 +280,7 @@ class _StartupAccountSlogan extends StatelessWidget {
     final slogan = Semantics(
       header: true,
       child: Text(
-        '小万通灵，云启大千',
+        'ClawBot psychic, cloud-enhaired',
         key: const ValueKey('startup-account-slogan'),
         maxLines: 1,
         overflow: TextOverflow.fade,

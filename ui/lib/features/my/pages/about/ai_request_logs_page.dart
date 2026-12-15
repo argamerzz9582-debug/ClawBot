@@ -66,7 +66,7 @@ class _AiRequestLogsPageState extends State<AiRequestLogsPage> {
     await Clipboard.setData(ClipboardData(text: content));
     if (!mounted) return;
     showToast(
-      LegacyTextLocalizer.localize('$label已复制'),
+      LegacyTextLocalizer.localize('$label has been copied'),
       type: ToastType.success,
     );
   }
@@ -92,12 +92,12 @@ class _AiRequestLogsPageState extends State<AiRequestLogsPage> {
     if (log.label.isNotEmpty) {
       return log.label;
     }
-    return LegacyTextLocalizer.localize('AI 请求');
+    return LegacyTextLocalizer.localize('AI Request');
   }
 
   String _buildSummary(AiRequestLogEntry log) {
     final statusText = log.statusCode == null ? '' : 'HTTP ${log.statusCode}';
-    final streamText = LegacyTextLocalizer.localize(log.stream ? '流式' : '非流式');
+    final streamText = LegacyTextLocalizer.localize(log.stream ? 'Streaming' : 'Non-streaming');
     final protocolText = switch (log.protocolType) {
       'anthropic' => 'Anthropic',
       'deepseek' => 'DeepSeek',
@@ -125,7 +125,7 @@ class _AiRequestLogsPageState extends State<AiRequestLogsPage> {
   }
 
   Widget _buildOverviewSection(BuildContext context) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     final latestAt = _logs.isEmpty
         ? '-'
         : _formatDateTime(_logs.first.createdAt);
@@ -133,10 +133,10 @@ class _AiRequestLogsPageState extends State<AiRequestLogsPage> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         const SettingsSectionTitle(
-          label: '概览',
-          subtitle: '最近 10 条 AI 请求，按时间倒序展示。',
+          label: 'Overview',
+          subtitle: 'The latest 10 AI requests are shown in reverse chronological order.',
         ),
-        OmniSettingsCard(
+        ClawBotSettingsCard(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -145,7 +145,7 @@ class _AiRequestLogsPageState extends State<AiRequestLogsPage> {
                   Expanded(
                     child: _buildOverviewMetric(
                       context,
-                      label: LegacyTextLocalizer.localize('总数'),
+                      label: LegacyTextLocalizer.localize('Total'),
                       value: _logs.length.toString(),
                     ),
                   ),
@@ -153,7 +153,7 @@ class _AiRequestLogsPageState extends State<AiRequestLogsPage> {
                   Expanded(
                     child: _buildOverviewMetric(
                       context,
-                      label: LegacyTextLocalizer.localize('成功'),
+                      label: LegacyTextLocalizer.localize('Success'),
                       value: _successCount.toString(),
                       valueColor: const Color(0xFF1E8E5A),
                     ),
@@ -162,7 +162,7 @@ class _AiRequestLogsPageState extends State<AiRequestLogsPage> {
                   Expanded(
                     child: _buildOverviewMetric(
                       context,
-                      label: LegacyTextLocalizer.localize('失败'),
+                      label: LegacyTextLocalizer.localize('Failed'),
                       value: _failureCount.toString(),
                       valueColor: const Color(0xFFD93025),
                       alignEnd: true,
@@ -172,7 +172,7 @@ class _AiRequestLogsPageState extends State<AiRequestLogsPage> {
               ),
               const SizedBox(height: 14),
               Text(
-                LegacyTextLocalizer.localize('最近一条'),
+                LegacyTextLocalizer.localize('Latest entry'),
                 style: TextStyle(
                   fontSize: 11,
                   fontWeight: FontWeight.w600,
@@ -204,7 +204,7 @@ class _AiRequestLogsPageState extends State<AiRequestLogsPage> {
     Color? valueColor,
     bool alignEnd = false,
   }) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     return Column(
       crossAxisAlignment: alignEnd
           ? CrossAxisAlignment.end
@@ -213,7 +213,8 @@ class _AiRequestLogsPageState extends State<AiRequestLogsPage> {
         Text(
           label,
           style: TextStyle(
-            fontFamily: 'PingFang SC',
+            fontFamily: AppTextStyles.fontFamily,
+            fontFamilyFallback: AppTextStyles.fontFamilyFallback,
             fontSize: 11,
             fontWeight: FontWeight.w600,
             letterSpacing: 0.4,
@@ -225,6 +226,7 @@ class _AiRequestLogsPageState extends State<AiRequestLogsPage> {
           value,
           style: TextStyle(
             fontFamily: AppTextStyles.fontFamily,
+            fontFamilyFallback: AppTextStyles.fontFamilyFallback,
             fontSize: 22,
             fontWeight: FontWeight.w600,
             height: 1.1,
@@ -236,7 +238,7 @@ class _AiRequestLogsPageState extends State<AiRequestLogsPage> {
   }
 
   Widget _buildOverviewDivider(BuildContext context) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     return Container(
       width: 1,
       height: 34,
@@ -252,7 +254,7 @@ class _AiRequestLogsPageState extends State<AiRequestLogsPage> {
     required String title,
     required String content,
   }) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     final jsonText = content.trim().isEmpty ? '<empty>' : content;
     return Container(
       width: double.infinity,
@@ -278,6 +280,7 @@ class _AiRequestLogsPageState extends State<AiRequestLogsPage> {
                   title,
                   style: TextStyle(
                     fontFamily: AppTextStyles.fontFamily,
+                    fontFamilyFallback: AppTextStyles.fontFamilyFallback,
                     fontSize: 12,
                     fontWeight: FontWeight.w600,
                     color: palette.textPrimary,
@@ -292,7 +295,7 @@ class _AiRequestLogsPageState extends State<AiRequestLogsPage> {
                   tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                   visualDensity: VisualDensity.compact,
                 ),
-                child: Text(LegacyTextLocalizer.localize('复制')),
+                child: Text(LegacyTextLocalizer.localize('Copy')),
               ),
             ],
           ),
@@ -307,13 +310,14 @@ class _AiRequestLogsPageState extends State<AiRequestLogsPage> {
   }
 
   Widget _buildEmptyState(BuildContext context) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     return Padding(
       padding: const EdgeInsets.only(top: 24, bottom: 8),
       child: Text(
-        LegacyTextLocalizer.localize('最近还没有 AI 请求日志'),
+        LegacyTextLocalizer.localize('No AI request logs yet'),
         style: TextStyle(
           fontFamily: AppTextStyles.fontFamily,
+          fontFamilyFallback: AppTextStyles.fontFamilyFallback,
           fontSize: 14,
           height: 1.5,
           color: context.isDarkTheme ? palette.textSecondary : AppColors.text70,
@@ -323,16 +327,17 @@ class _AiRequestLogsPageState extends State<AiRequestLogsPage> {
   }
 
   Widget _buildErrorState(BuildContext context) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     return Padding(
       padding: const EdgeInsets.only(top: 20, bottom: 8),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            LegacyTextLocalizer.localize('加载请求日志失败'),
+            LegacyTextLocalizer.localize('Failed to load request logs'),
             style: TextStyle(
               fontFamily: AppTextStyles.fontFamily,
+              fontFamilyFallback: AppTextStyles.fontFamilyFallback,
               fontSize: 16,
               fontWeight: FontWeight.w600,
               color: palette.textPrimary,
@@ -343,6 +348,7 @@ class _AiRequestLogsPageState extends State<AiRequestLogsPage> {
             _errorMessage,
             style: TextStyle(
               fontFamily: AppTextStyles.fontFamily,
+              fontFamilyFallback: AppTextStyles.fontFamilyFallback,
               fontSize: 13,
               height: 1.55,
               color: context.isDarkTheme
@@ -353,7 +359,7 @@ class _AiRequestLogsPageState extends State<AiRequestLogsPage> {
           const SizedBox(height: 16),
           OutlinedButton(
             onPressed: _loadLogs,
-            child: Text(LegacyTextLocalizer.localize('重试')),
+            child: Text(LegacyTextLocalizer.localize('Retry')),
           ),
         ],
       ),
@@ -383,7 +389,7 @@ class _AiRequestLogsPageState extends State<AiRequestLogsPage> {
     int index, {
     required bool isLast,
   }) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     final logKey = _logKey(log, index);
     final isExpanded = _expandedLogKeys.contains(logKey);
     final title = _buildLogTitle(log);
@@ -417,6 +423,7 @@ class _AiRequestLogsPageState extends State<AiRequestLogsPage> {
                               title,
                               style: TextStyle(
                                 fontFamily: AppTextStyles.fontFamily,
+                                fontFamilyFallback: AppTextStyles.fontFamilyFallback,
                                 fontSize: 14,
                                 fontWeight: FontWeight.w500,
                                 height: 1.45,
@@ -429,6 +436,7 @@ class _AiRequestLogsPageState extends State<AiRequestLogsPage> {
                                 secondaryLabel,
                                 style: TextStyle(
                                   fontFamily: AppTextStyles.fontFamily,
+                                  fontFamilyFallback: AppTextStyles.fontFamilyFallback,
                                   fontSize: 11,
                                   height: 1.5,
                                   color: palette.textTertiary,
@@ -440,6 +448,7 @@ class _AiRequestLogsPageState extends State<AiRequestLogsPage> {
                               _formatDateTime(log.createdAt),
                               style: TextStyle(
                                 fontFamily: AppTextStyles.fontFamily,
+                                fontFamilyFallback: AppTextStyles.fontFamilyFallback,
                                 fontSize: 11,
                                 height: 1.45,
                                 color: context.isDarkTheme
@@ -452,6 +461,7 @@ class _AiRequestLogsPageState extends State<AiRequestLogsPage> {
                               _buildSummary(log),
                               style: TextStyle(
                                 fontFamily: AppTextStyles.fontFamily,
+                                fontFamilyFallback: AppTextStyles.fontFamilyFallback,
                                 fontSize: 11,
                                 fontWeight: FontWeight.w500,
                                 height: 1.45,
@@ -496,39 +506,39 @@ class _AiRequestLogsPageState extends State<AiRequestLogsPage> {
                             ),
                             const SizedBox(height: 12),
                             const SettingsSectionTitle(
-                              label: '基础信息',
+                              label: 'Basic info',
                               bottomPadding: 8,
                             ),
                             _buildInfoRow(
                               context,
-                              LegacyTextLocalizer.localize('请求地址'),
+                              LegacyTextLocalizer.localize('Request URL'),
                               log.url,
                             ),
                             _buildInfoRow(
                               context,
-                              LegacyTextLocalizer.localize('请求方法'),
+                              LegacyTextLocalizer.localize('Request Method'),
                               log.method,
                             ),
                             if (log.errorMessage.trim().isNotEmpty)
                               _buildInfoRow(
                                 context,
-                                LegacyTextLocalizer.localize('错误信息'),
+                                LegacyTextLocalizer.localize('Error'),
                                 log.errorMessage,
                               ),
                             const SizedBox(height: 4),
                             const SettingsSectionTitle(
-                              label: '载荷',
+                              label: 'Payloads',
                               bottomPadding: 8,
                             ),
                             _buildJsonBlock(
                               context: context,
-                              title: LegacyTextLocalizer.localize('请求 JSON'),
+                              title: LegacyTextLocalizer.localize('Request JSON'),
                               content: log.requestJson,
                             ),
                             const SizedBox(height: 12),
                             _buildJsonBlock(
                               context: context,
-                              title: LegacyTextLocalizer.localize('响应 JSON'),
+                              title: LegacyTextLocalizer.localize('Response JSON'),
                               content: log.responseJson,
                             ),
                           ],
@@ -555,7 +565,7 @@ class _AiRequestLogsPageState extends State<AiRequestLogsPage> {
   }
 
   Widget _buildLogsList(BuildContext context) {
-    return OmniSettingsGroup(
+    return ClawBotSettingsGroup(
       dividerIndent: 44,
       children: [
         for (var index = 0; index < _logs.length; index++)
@@ -588,8 +598,8 @@ class _AiRequestLogsPageState extends State<AiRequestLogsPage> {
             const SizedBox(height: 24),
           ],
           SettingsSectionTitle(
-            label: '最近记录',
-            subtitle: _logs.isEmpty ? null : '点击条目展开查看请求与响应正文。',
+            label: 'Recent logs',
+            subtitle: _logs.isEmpty ? null : 'Tap an entry to expand the request and response payloads.',
           ),
           if (_errorMessage.isNotEmpty && _logs.isEmpty)
             _buildErrorState(context)
@@ -603,7 +613,7 @@ class _AiRequestLogsPageState extends State<AiRequestLogsPage> {
   }
 
   Widget _buildInfoRow(BuildContext context, String label, String value) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     final resolvedValue = value.trim().isEmpty ? '-' : value.trim();
     return Padding(
       padding: const EdgeInsets.only(bottom: 12),
@@ -613,7 +623,8 @@ class _AiRequestLogsPageState extends State<AiRequestLogsPage> {
           Text(
             label,
             style: TextStyle(
-              fontFamily: 'PingFang SC',
+              fontFamily: AppTextStyles.fontFamily,
+              fontFamilyFallback: AppTextStyles.fontFamilyFallback,
               fontSize: 11,
               fontWeight: FontWeight.w600,
               letterSpacing: 0.4,
@@ -625,6 +636,7 @@ class _AiRequestLogsPageState extends State<AiRequestLogsPage> {
             resolvedValue,
             style: TextStyle(
               fontFamily: AppTextStyles.fontFamily,
+              fontFamilyFallback: AppTextStyles.fontFamilyFallback,
               fontSize: 13,
               height: 1.55,
               color: context.isDarkTheme
@@ -639,17 +651,17 @@ class _AiRequestLogsPageState extends State<AiRequestLogsPage> {
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     return Scaffold(
       backgroundColor: palette.pageBackground,
       appBar: CommonAppBar(
-        title: LegacyTextLocalizer.localize('请求日志'),
+        title: LegacyTextLocalizer.localize('Request logs'),
         primary: true,
         actions: [
           IconButton(
             onPressed: _loadLogs,
             icon: const Icon(LucideIcons.refreshCw),
-            tooltip: LegacyTextLocalizer.localize('刷新'),
+            tooltip: LegacyTextLocalizer.localize('Refresh'),
           ),
         ],
       ),
@@ -658,7 +670,7 @@ class _AiRequestLogsPageState extends State<AiRequestLogsPage> {
   }
 }
 
-/// 可折叠的 JSON 查看器
+/// foldable JSON viewer
 class _CollapsibleJsonView extends StatelessWidget {
   const _CollapsibleJsonView({required this.content});
 
@@ -673,13 +685,13 @@ class _CollapsibleJsonView extends StatelessWidget {
       final decoded = jsonDecode(content);
       return _JsonNode(data: decoded, initiallyExpanded: false);
     } catch (_) {
-      // JSON 解析失败时回退到纯文本显示
+      // JSON Return to plain text display when parsing fails
       return SelectableText(content, style: _monoStyle(context));
     }
   }
 
   TextStyle _monoStyle(BuildContext context) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     return TextStyle(
       fontFamily: 'monospace',
       fontSize: 12,
@@ -689,7 +701,7 @@ class _CollapsibleJsonView extends StatelessWidget {
   }
 }
 
-/// 递归渲染单个 JSON 节点（对象、数组或叶子值）
+//Recursive rendering of a single JSON node (object, array, or leaf value)
 class _JsonNode extends StatefulWidget {
   const _JsonNode({
     this.fieldKey,
@@ -723,11 +735,11 @@ class _JsonNodeState extends State<_JsonNode> {
   String _collapsedPreview() {
     if (widget.data is Map) {
       final map = widget.data as Map;
-      return '{ ${map.length} 个字段 }';
+      return '{ ${map.length} fields }';
     }
     if (widget.data is List) {
       final list = widget.data as List;
-      return '[ ${list.length} 项 ]';
+      return '[ ${list.length} item ]';
     }
     return '';
   }
@@ -744,13 +756,13 @@ class _JsonNodeState extends State<_JsonNode> {
     if (value is num) return const Color(0xFF00897B);
     if (value is String) return const Color(0xFFC62828);
     return context.isDarkTheme
-        ? context.omniPalette.textSecondary
+        ? context.clawbotPalette.textSecondary
         : AppColors.text70;
   }
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     final keyStyle = TextStyle(
       fontFamily: 'monospace',
       fontSize: 12,
@@ -768,7 +780,7 @@ class _JsonNodeState extends State<_JsonNode> {
     );
     final trailing = widget.isLast ? '' : ',';
 
-    // 叶子节点
+    // Leaf node
     if (!_isExpandable) {
       if (widget.data is List && (widget.data as List).isEmpty) {
         return _buildLine(
@@ -802,7 +814,7 @@ class _JsonNodeState extends State<_JsonNode> {
       );
     }
 
-    // 可展开节点
+    // Can be expanded node
     final isMap = widget.data is Map;
     final openBracket = isMap ? '{' : '[';
     final closeBracket = isMap ? '}' : ']';
@@ -830,10 +842,10 @@ class _JsonNodeState extends State<_JsonNode> {
       );
     }
 
-    // 展开状态
+    // State of expansion
     final List<Widget> children = [];
 
-    // 开括号行
+    // Open parentheses line
     children.add(
       _buildToggleLine(
         context,
@@ -847,7 +859,7 @@ class _JsonNodeState extends State<_JsonNode> {
       ),
     );
 
-    // 子元素
+    // Sub-elements
     if (isMap) {
       final map = widget.data as Map;
       final entries = map.entries.toList();
@@ -880,7 +892,7 @@ class _JsonNodeState extends State<_JsonNode> {
       }
     }
 
-    // 闭括号行
+    // Closed parentheses
     children.add(
       _buildLine(
         context,
@@ -901,7 +913,7 @@ class _JsonNodeState extends State<_JsonNode> {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const SizedBox(width: 18), // 对齐展开箭头的空间
+          const SizedBox(width: 18), // Salizing the space of thearrows
           ...children,
         ],
       ),
@@ -928,7 +940,7 @@ class _JsonNodeState extends State<_JsonNode> {
                 _expanded ? LucideIcons.chevronDown : LucideIcons.chevronRight,
                 size: 18,
                 color: context.isDarkTheme
-                    ? context.omniPalette.textSecondary
+                    ? context.clawbotPalette.textSecondary
                     : AppColors.text70,
               ),
             ),

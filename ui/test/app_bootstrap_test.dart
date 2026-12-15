@@ -30,7 +30,7 @@ void main() {
     });
     debugDefaultTargetPlatformOverride = TargetPlatform.android;
     addTearDown(() => debugDefaultTargetPlatformOverride = null);
-    const channel = MethodChannel('cn.com.omnimind.bot/app_state');
+    const channel = MethodChannel('com.clawbot.ai/app_state');
     final messenger =
         TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
     messenger.setMockMethodCallHandler(channel, (call) async {

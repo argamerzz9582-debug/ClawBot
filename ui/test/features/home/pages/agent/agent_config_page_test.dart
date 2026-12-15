@@ -28,9 +28,9 @@ Future<void> _sendBackGesture(
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  const agentRuntimeChannel = MethodChannel('cn.com.omnimind.bot/AgentRuntime');
+  const agentRuntimeChannel = MethodChannel('com.clawbot.ai/AgentRuntime');
   const assistCoreChannel = MethodChannel(
-    'cn.com.omnimind.bot/AssistCoreEvent',
+    'com.clawbot.ai/AssistCoreEvent',
   );
 
   setUp(() async {
@@ -169,7 +169,7 @@ void main() {
           throw StateError('Production Na must not access configuration');
         });
     await _pumpPage(tester, 'na-cloud');
-    expect(find.text('Na 自动使用当前登录账号，无需配置。'), findsOneWidget);
+    expect(find.text('Na uses your signed-in account automatically. No configuration is needed.'), findsOneWidget);
     expect(find.byKey(const Key('na-account')), findsOneWidget);
     expect(find.byKey(const Key('agent-config-save')), findsNothing);
     expect(find.byKey(const Key('na-development-connection')), findsNothing);
@@ -267,7 +267,7 @@ void main() {
         });
 
     await _pumpPage(tester, 'my-acp-agent');
-    expect(find.textContaining('保存不会中断当前对话'), findsOneWidget);
+    expect(find.textContaining('Saving does not interrupt the current conversation'), findsOneWidget);
     const command = '/workspace/my agent/bin/acp';
     const arguments = '--config\n/workspace/my agent/settings.json';
     const environment =
@@ -518,12 +518,12 @@ void main() {
           theme: AppTheme.lightTheme,
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
-          locale: const Locale('zh'),
+          locale: const Locale('en'),
           home: Scaffold(
             body: Builder(
               builder: (context) => TextButton(
                 onPressed: () => Navigator.of(context).push(
-                  OmniPageRoute<void>(
+                  ClawBotPageRoute<void>(
                     builder: (_) => const AgentConfigPage(agentId: 'codex-acp'),
                   ),
                 ),
@@ -636,7 +636,7 @@ Future<void> _pumpPage(WidgetTester tester, String agentId) async {
       theme: AppTheme.lightTheme,
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
-      locale: const Locale('zh'),
+      locale: const Locale('en'),
       home: AgentConfigPage(agentId: agentId),
     ),
   );

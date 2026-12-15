@@ -2,7 +2,7 @@
 # Run the maintained local Agent/ACP regression set.
 #
 # By default this is safe for offline development: it runs local JVM, Flutter,
-# and Node tests. Pass --live (or set OMNIBOT_LIVE_PROVIDER_TEST=1) to add one
+# and Node tests. Pass --live (or set CLAWBOT_LIVE_PROVIDER_TEST=1) to add one
 # short real Provider model-list + chat-completion request. The token is read
 # only from the environment and is never printed.
 set -euo pipefail
@@ -13,7 +13,7 @@ cd "$ROOT_DIR"
 RUN_GRADLE=1
 RUN_FLUTTER=1
 RUN_WEBCHAT=1
-RUN_LIVE="${OMNIBOT_LIVE_PROVIDER_TEST:-0}"
+RUN_LIVE="${CLAWBOT_LIVE_PROVIDER_TEST:-0}"
 HARNESS_CLI_DIR=""
 RUN_LIVE_HARNESSES=0
 
@@ -34,11 +34,11 @@ Options:
   --help          Show this help.
 
 Live Provider environment:
-  OMNIBOT_TEST_API_KEY   Preferred token; fallback: LLMTHU_API_KEY or OPENAI_API_KEY.
-  OMNIBOT_TEST_BASE_URL  Preferred base URL; fallback: LLMTHU_API_BASE or LLMTHU_API_BASE_URL.
-  OMNIBOT_TEST_MODEL     Preferred model; fallback: LLMTHU_MODEL or GLM-5.1.
-  OMNIBOT_TEST_SECOND_MODEL Required distinct model for --live-harnesses.
-  OMNIBOT_TEST_TIMEOUT_MS Request timeout; default: 120000.
+  CLAWBOT_TEST_API_KEY   Preferred token; fallback: LLMTHU_API_KEY or OPENAI_API_KEY.
+  CLAWBOT_TEST_BASE_URL  Preferred base URL; fallback: LLMTHU_API_BASE or LLMTHU_API_BASE_URL.
+  CLAWBOT_TEST_MODEL     Preferred model; fallback: LLMTHU_MODEL or GLM-5.1.
+  CLAWBOT_TEST_SECOND_MODEL Required distinct model for --live-harnesses.
+  CLAWBOT_TEST_TIMEOUT_MS Request timeout; default: 120000.
 EOF
 }
 
@@ -57,8 +57,8 @@ while [[ $# -gt 0 ]]; do
   shift
 done
 
-if [[ "$RUN_LIVE_HARNESSES" == "1" && -z "${OMNIBOT_TEST_SECOND_MODEL:-}" ]]; then
-  echo '--live-harnesses requires OMNIBOT_TEST_SECOND_MODEL; missing cases cannot count as passed.' >&2
+if [[ "$RUN_LIVE_HARNESSES" == "1" && -z "${CLAWBOT_TEST_SECOND_MODEL:-}" ]]; then
+  echo '--live-harnesses requires CLAWBOT_TEST_SECOND_MODEL; missing cases cannot count as passed.' >&2
   exit 2
 fi
 
@@ -75,10 +75,10 @@ run_step "Node protocol/provider tests" \
     scripts/agent-ui-xml.test.mjs \
     scripts/verify-agent-user-journey.test.mjs \
     scripts/send-agent-test-message.test.mjs \
-    scripts/verify-xiaowan-context-suite.test.mjs \
-    scripts/fixtures/xiaowan-session-scenarios.test.mjs \
-    scripts/fixtures/xiaowan-failure-scenarios.test.mjs \
-    scripts/fixtures/xiaowan-schedule-scenarios.test.mjs \
+    scripts/verify-clawbot-context-suite.test.mjs \
+    scripts/fixtures/clawbot-session-scenarios.test.mjs \
+    scripts/fixtures/clawbot-failure-scenarios.test.mjs \
+    scripts/fixtures/clawbot-schedule-scenarios.test.mjs \
     scripts/agent-provider-observer.test.mjs \
     scripts/install-dev-shell.test.mjs \
     scripts/skill-install-shell.test.mjs \
@@ -97,94 +97,94 @@ python3 scripts/test-terminal-host-stop.py
 if [[ "$RUN_GRADLE" == "1" ]]; then
   run_step "Shizuku binding lifecycle tests" \
     ./gradlew --no-daemon --no-parallel :baselib:testDebugUnitTest \
-      --tests 'cn.com.omnimind.baselib.shizuku.ShizukuServiceBindingTest'
+      --tests 'com.clawbot.ai.baselib.shizuku.ShizukuServiceBindingTest'
   run_step "Android Agent/ACP JVM tests" \
     ./gradlew --no-daemon --no-parallel \
       -Dkotlin.incremental=false \
       -Dkotlin.compiler.execution.strategy=in-process \
       :app:testDevelopStandardDebugUnitTest \
-      --tests 'cn.com.omnimind.bot.agent.WorkspaceScheduledTaskContractTest' \
-      --tests 'cn.com.omnimind.bot.agent.AgentOrchestratorTest' \
-      --tests 'cn.com.omnimind.bot.agent.AgentContextOverflowTest' \
-      --tests 'cn.com.omnimind.bot.agent.AgentConversationContextCompactorTest' \
-      --tests 'cn.com.omnimind.bot.agent.AgentContextBudgetTest' \
-      --tests 'cn.com.omnimind.bot.agent.AgentFileReadSupportTest' \
-      --tests 'cn.com.omnimind.bot.agent.AgentToolOutputMetadataTest' \
-      --tests 'cn.com.omnimind.bot.terminal.PersistentSessionCommandTest' \
-      --tests 'cn.com.omnimind.bot.terminal.EmbeddedTerminalRuntimeTest' \
-      --tests 'cn.com.omnimind.bot.agent.tool.handlers.FileContentSearchTest' \
-      --tests 'cn.com.omnimind.bot.agent.tool.handlers.FileSearchTraversalTest' \
-      --tests 'cn.com.omnimind.bot.agent.tool.handlers.FileListTraversalTest' \
-      --tests 'cn.com.omnimind.bot.agent.runtime.XiaowanPromptWorkerTest' \
-      --tests 'cn.com.omnimind.bot.agent.runtime.McpRequestTimeoutTest' \
-      --tests 'cn.com.omnimind.bot.agent.runtime.McpProcessCleanupTest' \
-      --tests 'cn.com.omnimind.bot.agent.AgentEventAdapterTest' \
-      --tests 'cn.com.omnimind.bot.agent.AgentConversationModePolicyTest' \
-      --tests 'cn.com.omnimind.bot.agent.ConversationUiActionsTest' \
-      --tests 'cn.com.omnimind.bot.agent.AgentSystemPromptTest' \
-      --tests 'cn.com.omnimind.bot.agent.AgentLlmStreamAccumulatorTest' \
-      --tests 'cn.com.omnimind.bot.agent.HttpAgentLlmClientTest' \
-      --tests 'cn.com.omnimind.bot.agent.HttpControllerCustomHeadersTest' \
-      --tests 'cn.com.omnimind.bot.agent.AgentRuntimeErrorSupportTest' \
-      --tests 'cn.com.omnimind.bot.agent.AgentConversationHistorySupportTest' \
-      --tests 'cn.com.omnimind.bot.agent.AgentConversationHistoryRepositoryTest' \
-      --tests 'cn.com.omnimind.bot.agent.AgentToolDefinitionsVlmTest' \
-      --tests 'cn.com.omnimind.bot.agent.BrowserHostStoreTest' \
-      --tests 'cn.com.omnimind.bot.agent.BrowserObservationScriptsTest' \
-      --tests 'cn.com.omnimind.bot.agent.BrowserToolResultPayloadsTest' \
-      --tests 'cn.com.omnimind.bot.agent.LongTermMemoryIndexTest' \
-      --tests 'cn.com.omnimind.bot.agent.WorkspaceMemoryEmbeddingIndexTest' \
-      --tests 'cn.com.omnimind.bot.agent.WorkspaceMemoryShortHistoryIndexTest' \
-      --tests 'cn.com.omnimind.bot.webchat.WorkspaceFileServiceTest' \
-      --tests 'cn.com.omnimind.bot.webchat.BrowserMirrorServiceTest' \
-      --tests 'cn.com.omnimind.bot.webchat.RealtimeHubTest' \
-      --tests 'cn.com.omnimind.bot.webchat.WebConversationCreationTest' \
-    --tests 'cn.com.omnimind.bot.agent.SubagentProgressTextTest' \
-    --tests 'cn.com.omnimind.bot.agent.SubagentConcurrencyTest' \
-    --tests 'cn.com.omnimind.bot.agent.SubagentProfileRegistryTest' \
-    --tests 'cn.com.omnimind.bot.agent.SubagentCapabilityInheritanceTest' \
-    --tests 'cn.com.omnimind.bot.agent.AgentToolDefinitionsSubagentTest' \
-      --tests 'cn.com.omnimind.bot.agent.AgentToolDefinitionsUnboundedParametersTest' \
-      --tests 'cn.com.omnimind.bot.agent.SkillRuntimeBehaviorTest' \
-      --tests 'cn.com.omnimind.bot.agent.CalendarListLimitTest' \
-    --tests 'cn.com.omnimind.bot.agent.BrowserUseRequestTest' \
-      --tests 'cn.com.omnimind.bot.agent.AgentRuntimeContextQueryTest' \
-      --tests 'cn.com.omnimind.bot.agent.runtime.LocalAcpRuntimeTest' \
-      --tests 'cn.com.omnimind.bot.agent.runtime.LocalAcpRuntimeOwnershipTest' \
-      --tests 'cn.com.omnimind.bot.agent.runtime.LocalAcpDraftSessionTest' \
-      --tests 'cn.com.omnimind.bot.agent.runtime.NaCloudDraftSessionTest' \
-      --tests 'cn.com.omnimind.bot.agent.runtime.LocalAcpSessionListStateTest' \
-      --tests 'cn.com.omnimind.bot.agent.runtime.LocalAcpCancellationFailureTest' \
-      --tests 'cn.com.omnimind.bot.agent.runtime.LocalAcpSessionCloseTest' \
-      --tests 'cn.com.omnimind.bot.agent.runtime.XiaowanSessionCloseCleanupTest' \
-      --tests 'cn.com.omnimind.bot.agent.runtime.XiaowanSessionDeleteCleanupTest' \
-      --tests 'cn.com.omnimind.bot.agent.runtime.XiaowanSessionAdmissionTest' \
-      --tests 'cn.com.omnimind.bot.agent.runtime.LocalAcpSessionDeleteTest' \
-      --tests 'cn.com.omnimind.bot.agent.runtime.AgentSessionBindingMetadataTest' \
-      --tests 'cn.com.omnimind.bot.agent.runtime.AgentSessionBindingOwnershipTest' \
-      --tests 'cn.com.omnimind.bot.agent.runtime.AgentSessionMissingConversationTest' \
-      --tests 'cn.com.omnimind.bot.agent.runtime.LocalAcpRuntimeConfigTest' \
-      --tests 'cn.com.omnimind.bot.agent.runtime.LocalAcpRuntimeInitializationTest' \
-      --tests 'cn.com.omnimind.bot.agent.runtime.AcpAgentProfileStoreTest' \
-      --tests 'cn.com.omnimind.bot.agent.runtime.XiaowanSessionConfigTest' \
-      --tests 'cn.com.omnimind.bot.agent.runtime.XiaowanAcpConnectionTest' \
-      --tests 'cn.com.omnimind.bot.agent.runtime.RemoteCodexBridgeConnectionTest' \
-      --tests 'cn.com.omnimind.bot.agent.runtime.AgentRuntimeProtocolPayloadTest' \
-      --tests 'cn.com.omnimind.bot.agent.runtime.XiaowanAcpPresentationBridgeTest' \
-      --tests 'cn.com.omnimind.bot.agent.runtime.AgentRuntimeManagerConfigTest' \
-      --tests 'cn.com.omnimind.bot.agent.runtime.AgentConfigAdaptersTest' \
-      --tests 'cn.com.omnimind.bot.agent.runtime.AgentAdapterCatalogTest' \
-      --tests 'cn.com.omnimind.bot.agent.ManagedAcpAdapterPreparationTest' \
-      --tests 'cn.com.omnimind.bot.agent.AcpPromptInputCompatibilityAdapterTest' \
-      --tests 'cn.com.omnimind.bot.plugin.official.agentweb.AgentWebRuntimeTest' \
-      --tests 'cn.com.omnimind.bot.plugin.official.agentweb.AgentWebPluginTest' \
-      --tests 'cn.com.omnimind.bot.plugin.sandbox.XiaowanChatCompletionRequestFactoryTest' \
-      --tests 'cn.com.omnimind.bot.agent.PlatformEmbeddingGatewayTest' \
-      --tests 'cn.com.omnimind.bot.agent.AgentImageAttachmentSupportTest' \
-      --tests 'cn.com.omnimind.bot.agent.AgentWorkspaceAttachmentSupportTest' \
-      --tests 'cn.com.omnimind.bot.mcp.RemoteMcpClientInteropTest' \
-      --tests 'cn.com.omnimind.bot.mcp.RemoteMcpSseCancellationTest' \
-      --tests 'cn.com.omnimind.bot.mcp.McpFileInboxTest' \
+      --tests 'com.clawbot.ai.agent.WorkspaceScheduledTaskContractTest' \
+      --tests 'com.clawbot.ai.agent.AgentOrchestratorTest' \
+      --tests 'com.clawbot.ai.agent.AgentContextOverflowTest' \
+      --tests 'com.clawbot.ai.agent.AgentConversationContextCompactorTest' \
+      --tests 'com.clawbot.ai.agent.AgentContextBudgetTest' \
+      --tests 'com.clawbot.ai.agent.AgentFileReadSupportTest' \
+      --tests 'com.clawbot.ai.agent.AgentToolOutputMetadataTest' \
+      --tests 'com.clawbot.ai.terminal.PersistentSessionCommandTest' \
+      --tests 'com.clawbot.ai.terminal.EmbeddedTerminalRuntimeTest' \
+      --tests 'com.clawbot.ai.agent.tool.handlers.FileContentSearchTest' \
+      --tests 'com.clawbot.ai.agent.tool.handlers.FileSearchTraversalTest' \
+      --tests 'com.clawbot.ai.agent.tool.handlers.FileListTraversalTest' \
+      --tests 'com.clawbot.ai.agent.runtime.ClawBotPromptWorkerTest' \
+      --tests 'com.clawbot.ai.agent.runtime.McpRequestTimeoutTest' \
+      --tests 'com.clawbot.ai.agent.runtime.McpProcessCleanupTest' \
+      --tests 'com.clawbot.ai.agent.AgentEventAdapterTest' \
+      --tests 'com.clawbot.ai.agent.AgentConversationModePolicyTest' \
+      --tests 'com.clawbot.ai.agent.ConversationUiActionsTest' \
+      --tests 'com.clawbot.ai.agent.AgentSystemPromptTest' \
+      --tests 'com.clawbot.ai.agent.AgentLlmStreamAccumulatorTest' \
+      --tests 'com.clawbot.ai.agent.HttpAgentLlmClientTest' \
+      --tests 'com.clawbot.ai.agent.HttpControllerCustomHeadersTest' \
+      --tests 'com.clawbot.ai.agent.AgentRuntimeErrorSupportTest' \
+      --tests 'com.clawbot.ai.agent.AgentConversationHistorySupportTest' \
+      --tests 'com.clawbot.ai.agent.AgentConversationHistoryRepositoryTest' \
+      --tests 'com.clawbot.ai.agent.AgentToolDefinitionsVlmTest' \
+      --tests 'com.clawbot.ai.agent.BrowserHostStoreTest' \
+      --tests 'com.clawbot.ai.agent.BrowserObservationScriptsTest' \
+      --tests 'com.clawbot.ai.agent.BrowserToolResultPayloadsTest' \
+      --tests 'com.clawbot.ai.agent.LongTermMemoryIndexTest' \
+      --tests 'com.clawbot.ai.agent.WorkspaceMemoryEmbeddingIndexTest' \
+      --tests 'com.clawbot.ai.agent.WorkspaceMemoryShortHistoryIndexTest' \
+      --tests 'com.clawbot.ai.webchat.WorkspaceFileServiceTest' \
+      --tests 'com.clawbot.ai.webchat.BrowserMirrorServiceTest' \
+      --tests 'com.clawbot.ai.webchat.RealtimeHubTest' \
+      --tests 'com.clawbot.ai.webchat.WebConversationCreationTest' \
+    --tests 'com.clawbot.ai.agent.SubagentProgressTextTest' \
+    --tests 'com.clawbot.ai.agent.SubagentConcurrencyTest' \
+    --tests 'com.clawbot.ai.agent.SubagentProfileRegistryTest' \
+    --tests 'com.clawbot.ai.agent.SubagentCapabilityInheritanceTest' \
+    --tests 'com.clawbot.ai.agent.AgentToolDefinitionsSubagentTest' \
+      --tests 'com.clawbot.ai.agent.AgentToolDefinitionsUnboundedParametersTest' \
+      --tests 'com.clawbot.ai.agent.SkillRuntimeBehaviorTest' \
+      --tests 'com.clawbot.ai.agent.CalendarListLimitTest' \
+    --tests 'com.clawbot.ai.agent.BrowserUseRequestTest' \
+      --tests 'com.clawbot.ai.agent.AgentRuntimeContextQueryTest' \
+      --tests 'com.clawbot.ai.agent.runtime.LocalAcpRuntimeTest' \
+      --tests 'com.clawbot.ai.agent.runtime.LocalAcpRuntimeOwnershipTest' \
+      --tests 'com.clawbot.ai.agent.runtime.LocalAcpDraftSessionTest' \
+      --tests 'com.clawbot.ai.agent.runtime.NaCloudDraftSessionTest' \
+      --tests 'com.clawbot.ai.agent.runtime.LocalAcpSessionListStateTest' \
+      --tests 'com.clawbot.ai.agent.runtime.LocalAcpCancellationFailureTest' \
+      --tests 'com.clawbot.ai.agent.runtime.LocalAcpSessionCloseTest' \
+      --tests 'com.clawbot.ai.agent.runtime.ClawBotSessionCloseCleanupTest' \
+      --tests 'com.clawbot.ai.agent.runtime.ClawBotSessionDeleteCleanupTest' \
+      --tests 'com.clawbot.ai.agent.runtime.ClawBotSessionAdmissionTest' \
+      --tests 'com.clawbot.ai.agent.runtime.LocalAcpSessionDeleteTest' \
+      --tests 'com.clawbot.ai.agent.runtime.AgentSessionBindingMetadataTest' \
+      --tests 'com.clawbot.ai.agent.runtime.AgentSessionBindingOwnershipTest' \
+      --tests 'com.clawbot.ai.agent.runtime.AgentSessionMissingConversationTest' \
+      --tests 'com.clawbot.ai.agent.runtime.LocalAcpRuntimeConfigTest' \
+      --tests 'com.clawbot.ai.agent.runtime.LocalAcpRuntimeInitializationTest' \
+      --tests 'com.clawbot.ai.agent.runtime.AcpAgentProfileStoreTest' \
+      --tests 'com.clawbot.ai.agent.runtime.ClawBotSessionConfigTest' \
+      --tests 'com.clawbot.ai.agent.runtime.ClawBotAcpConnectionTest' \
+      --tests 'com.clawbot.ai.agent.runtime.RemoteCodexBridgeConnectionTest' \
+      --tests 'com.clawbot.ai.agent.runtime.AgentRuntimeProtocolPayloadTest' \
+      --tests 'com.clawbot.ai.agent.runtime.ClawBotAcpPresentationBridgeTest' \
+      --tests 'com.clawbot.ai.agent.runtime.AgentRuntimeManagerConfigTest' \
+      --tests 'com.clawbot.ai.agent.runtime.AgentConfigAdaptersTest' \
+      --tests 'com.clawbot.ai.agent.runtime.AgentAdapterCatalogTest' \
+      --tests 'com.clawbot.ai.agent.ManagedAcpAdapterPreparationTest' \
+      --tests 'com.clawbot.ai.agent.AcpPromptInputCompatibilityAdapterTest' \
+      --tests 'com.clawbot.ai.plugin.official.agentweb.AgentWebRuntimeTest' \
+      --tests 'com.clawbot.ai.plugin.official.agentweb.AgentWebPluginTest' \
+      --tests 'com.clawbot.ai.plugin.sandbox.ClawBotChatCompletionRequestFactoryTest' \
+      --tests 'com.clawbot.ai.agent.PlatformEmbeddingGatewayTest' \
+      --tests 'com.clawbot.ai.agent.AgentImageAttachmentSupportTest' \
+      --tests 'com.clawbot.ai.agent.AgentWorkspaceAttachmentSupportTest' \
+      --tests 'com.clawbot.ai.mcp.RemoteMcpClientInteropTest' \
+      --tests 'com.clawbot.ai.mcp.RemoteMcpSseCancellationTest' \
+      --tests 'com.clawbot.ai.mcp.McpFileInboxTest' \
       --tests 'com.ai.assistance.operit.terminal.setup.EnvironmentInstallExecutionTest' \
       --tests 'com.ai.assistance.operit.terminal.setup.EnvironmentSetupLogicTest'
 fi
@@ -208,7 +208,7 @@ if [[ "$RUN_FLUTTER" == "1" ]]; then
       test/widgets/streaming_text_test.dart \\
       test/widgets/glass_popup_back_test.dart \\
       test/widgets/message_bubble_timing_test.dart \\
-      test/widgets/omnibot_markdown_body_math_test.dart \\
+      test/widgets/clawbot_markdown_body_math_test.dart \\
       test/agent_tool_transcript_test.dart \\
       test/features/home/pages/chat/state/chat_page_mode_state_test.dart \\
       test/features/home/pages/chat/harness_switch_send_barrier_test.dart \\
@@ -249,8 +249,8 @@ if [[ "$RUN_WEBCHAT" == "1" ]]; then
 fi
 
 if [[ "$RUN_LIVE" == "1" ]]; then
-  if [[ -z "${OMNIBOT_TEST_API_KEY:-${LLMTHU_API_KEY:-${OPENAI_API_KEY:-}}}" ]]; then
-    echo "--live requires OMNIBOT_TEST_API_KEY, LLMTHU_API_KEY, or OPENAI_API_KEY." >&2
+  if [[ -z "${CLAWBOT_TEST_API_KEY:-${LLMTHU_API_KEY:-${OPENAI_API_KEY:-}}}" ]]; then
+    echo "--live requires CLAWBOT_TEST_API_KEY, LLMTHU_API_KEY, or OPENAI_API_KEY." >&2
     exit 1
   fi
   run_step "Live Provider smoke" node scripts/agent_provider_smoke.mjs

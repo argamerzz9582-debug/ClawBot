@@ -1,12 +1,12 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ui/services/agent_web_status_service.dart';
-import 'package:ui/services/omni_plugin_service.dart';
+import 'package:ui/services/clawbot_plugin_service.dart';
 
 void main() {
-  OmniPluginActionItem action(Map<String, dynamic> presentation) {
-    return OmniPluginActionItem(
+  ClawBotPluginActionItem action(Map<String, dynamic> presentation) {
+    return ClawBotPluginActionItem(
       id: 'open_kimi_web',
-      pluginId: 'com.omnimind.agent-web',
+      pluginId: 'com.clawbot.agent-web',
       displayName: 'Kimi Code Web',
       description: 'Open Kimi Code Web',
       presentation: presentation,
@@ -25,7 +25,7 @@ void main() {
     );
     expect(AgentWebStatusService.stopActionId(linked), 'stop_kimi_web');
     expect(AgentWebStatusService.keyFor(linked),
-        'com.omnimind.agent-web/open_kimi_web');
+        'com.clawbot.agent-web/open_kimi_web');
 
     final legacy = action(<String, dynamic>{'placement': 'agent_settings'});
     expect(AgentWebStatusService.supportsLifecycle(legacy), isFalse);

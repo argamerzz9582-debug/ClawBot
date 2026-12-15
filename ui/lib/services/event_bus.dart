@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-/// 轻量事件总线：OSS 版本仅保留基础广播能力。
+//Lightweight Event Bus: The OSS version only retains the basic broadcast capability.
 class EventBus {
   static final EventBus _instance = EventBus._internal();
   factory EventBus() => _instance;
@@ -26,11 +26,11 @@ final eventBusProvider = Provider<EventBus>((ref) {
   return EventBus();
 });
 
-/// 兼容入口：订阅并消费事件，避免上层初始化链路变更。
+//Compatible entry: Subscription and consumption of events, avoiding upper-level initialization link changes.
 final eventListenerProvider = Provider<void>((ref) {
   final eventBus = ref.read(eventBusProvider);
   eventBus.events.listen((event) {
-    // OSS 版本暂不处理扩展事件，保留占位监听避免未消费广播。
+    // The OSS version does not handle the extension event, and retains the footprint to avoid unconsumpted broadcasts.
     // ignore: avoid_print
     print("eventBus listen: $event");
   });

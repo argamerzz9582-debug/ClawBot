@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:ui/widgets/flclash/popup.dart';
 import 'package:flutter/material.dart';
-import 'package:ui/widgets/omni_menu.dart';
+import 'package:ui/widgets/clawbot_menu.dart';
 import 'package:ui/widgets/settings_ui.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:ui/services/agent_runtime_service.dart';
@@ -12,30 +12,8 @@ import 'package:ui/services/model_provider_config_service.dart';
 import 'package:ui/theme/theme_context.dart';
 
 /// Labels are presentation only; IDs, values and types remain ACP-owned.
-String acpConfigLabel(Map<String, dynamic> option, {bool english = false}) {
-  final name = option['name']?.toString() ?? option['id'].toString();
-  if (english) return name;
-  final category = option['category'];
-  if (category == 'thought_level') return '思考强度';
-  if (category == 'model') return '模型';
-  if (category == 'mode') return '运行模式';
-  return const <String, String>{
-        'reasoning_effort': '思考强度',
-        'thinking_budget': '思考预算',
-        'enable_thinking': '启用思考',
-        'temperature': '回答随机性',
-        'top_p': '采样范围',
-        'max_tokens': '最大输出长度',
-        'max_output_tokens': '最大输出长度',
-        'max_completion_tokens': '最大输出长度',
-        'model': '模型',
-        'mode': '运行模式',
-        'approval_policy': '操作确认方式',
-        'sandbox_mode': '执行权限',
-        'collaboration_mode': '协作模式',
-      }[option['id']] ??
-      name;
-}
+String acpConfigLabel(Map<String, dynamic> option) =>
+    option['name']?.toString() ?? option['id'].toString();
 
 List<Map<String, dynamic>> acpConfigOptions(Map<String, dynamic> response) =>
     (response['configOptions'] as List? ?? const [])
@@ -194,14 +172,13 @@ class AcpConfigButtonState extends State<AcpConfigButton> {
 
   @override
   Widget build(BuildContext context) {
-    final english = Localizations.localeOf(context).languageCode == 'en';
     final rawLabel = (_returnedModelLabel ?? widget.modelLabel ?? '').trim();
     // Provider prefixes are redundant in this narrow control; the complete
     // value remains available to accessibility and in the configuration panel.
     final label = rawLabel.isEmpty
-        ? (english ? 'Model' : '模型')
+        ? 'Model'
         : rawLabel.split('/').last;
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     return TextFieldTapRegion(
       child: FlClashPopupSource(
         glass: false,
@@ -209,8 +186,8 @@ class AcpConfigButtonState extends State<AcpConfigButton> {
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
         builder: (anchor) => Tooltip(
           message: rawLabel.isEmpty
-              ? (english ? 'Model & settings' : '模型与参数')
-              : (english ? 'Model & settings: $rawLabel' : '模型与参数：$rawLabel'),
+              ? 'Model & settings'
+              : 'Model & settings: $rawLabel',
           child: InkWell(
             key: const ValueKey('chat-acp-config-button'),
             borderRadius: BorderRadius.circular(10),
@@ -277,7 +254,6 @@ class _AcpConfigPanelState extends State<AcpConfigPanel> {
   bool _loading = true;
   bool _saving = false;
   String? _expandedId;
-  bool get _english => Localizations.localeOf(context).languageCode == 'en';
 
   @override
   void initState() {
@@ -336,17 +312,17 @@ class _AcpConfigPanelState extends State<AcpConfigPanel> {
     final id = option['id'].toString();
     final enabled =
         !_loading && !_saving && !widget.readOnly && _sessionId != null;
-    final label = acpConfigLabel(option, english: _english);
+    final label = acpConfigLabel(option);
     final value = option['currentValue'];
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     if (option['type'] == 'boolean') {
       return MergeSemantics(
-        child: OmniMenuItem(
+        child: ClawBotMenuItem(
           key: ValueKey('acp-config-$id'),
           enabled: enabled,
           onTap: enabled ? () => _save(id, value != true) : null,
           label: label,
-          trailing: OmniSettingsSwitch(
+          trailing: ClawBotSettingsSwitch(
             value: value == true,
             enabled: enabled,
             onToggle: (next) => _save(id, next),
@@ -373,7 +349,7 @@ class _AcpConfigPanelState extends State<AcpConfigPanel> {
     final expanded = expandable && _expandedId == id;
     final isThought =
         option['category'] == 'thought_level' || id == 'reasoning_effort';
-    return OmniMenuItem(
+    return ClawBotMenuItem(
       key: ValueKey('acp-config-$id'),
       enabled: !_loading && !_saving && expandable,
       onTap: !_loading && !_saving && expandable
@@ -398,7 +374,7 @@ class _AcpConfigPanelState extends State<AcpConfigPanel> {
                 ? LucideIcons.sparkles
                 : LucideIcons.slidersHorizontal,
           ),
-          const SizedBox(width: OmniMenuStyle.iconGap),
+          const SizedBox(width: ClawBotMenuStyle.iconGap),
           Expanded(child: Text(label)),
           const SizedBox(width: 8),
           Flexible(
@@ -420,7 +396,7 @@ class _AcpConfigPanelState extends State<AcpConfigPanel> {
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     final selected = _options
         .where((item) => item['id'].toString() == _expandedId)
         .firstOrNull;
@@ -451,16 +427,16 @@ class _AcpConfigPanelState extends State<AcpConfigPanel> {
         showVendorIcons: selected['category'] == 'model',
         showSearchField: selected['category'] == 'model',
         emptyMatchesLabel: _loading
-            ? (_english ? 'Loading models…' : '正在实时获取模型…')
+            ? 'Loading models…'
             : null,
         onSelectValue: _loading || _saving || widget.readOnly
             ? null
             : (value) => _save(selected['id'].toString(), value),
-        header: OmniMenuItem(
+        header: ClawBotMenuItem(
           key: const ValueKey('acp-config-back'),
           onTap: () => setState(() => _expandedId = null),
           leading: const Icon(Icons.chevron_left_rounded),
-          label: acpConfigLabel(selected, english: _english),
+          label: acpConfigLabel(selected),
         ),
         footer: Column(
           mainAxisSize: MainAxisSize.min,
@@ -481,7 +457,7 @@ class _AcpConfigPanelState extends State<AcpConfigPanel> {
         ),
       );
     }
-    return OmniMenuSurface(
+    return ClawBotMenuSurface(
       width: 280,
       child: Material(
         color: Colors.transparent,
@@ -507,7 +483,7 @@ class _AcpConfigPanelState extends State<AcpConfigPanel> {
                         child: Text(
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
-                          _english ? 'Model & settings' : '模型与参数',
+                          'Model & settings',
                           style: TextStyle(
                             fontSize: 12,
                             fontWeight: FontWeight.w600,
@@ -518,8 +494,8 @@ class _AcpConfigPanelState extends State<AcpConfigPanel> {
                       const SizedBox(width: 8),
                       Text(
                         widget.readOnly
-                            ? (_english ? 'Running' : '运行中')
-                            : (_english ? 'Next turn' : '下一轮生效'),
+                            ? 'Running'
+                            : 'Next turn',
                         style: TextStyle(
                           fontSize: 11,
                           color: palette.textTertiary,
@@ -540,9 +516,7 @@ class _AcpConfigPanelState extends State<AcpConfigPanel> {
                   Padding(
                     padding: const EdgeInsets.all(12),
                     child: Text(
-                      _english
-                          ? 'This Agent exposes no configurable options'
-                          : '当前 Agent 未提供可调整参数',
+                      'This Agent exposes no configurable options',
                       style: TextStyle(
                         fontSize: 12,
                         color: palette.textSecondary,
@@ -569,20 +543,20 @@ class _AcpConfigPanelState extends State<AcpConfigPanel> {
                           option['category'] == 'thought_level' ||
                           option['id'] == 'reasoning_effort',
                     ))
-                  OmniMenuItem(
+                  ClawBotMenuItem(
                     key: const ValueKey('acp-reasoning-model-default'),
                     onTap: null,
                     child: Row(
                       children: [
                         const Icon(LucideIcons.brain),
-                        const SizedBox(width: OmniMenuStyle.iconGap),
+                        const SizedBox(width: ClawBotMenuStyle.iconGap),
                         Expanded(
-                          child: Text(_english ? 'Reasoning effort' : '思考强度'),
+                          child: Text('Reasoning effort'),
                         ),
                         const SizedBox(width: 8),
                         Flexible(
                           child: Text(
-                            _english ? 'Model default' : '模型默认',
+                            'Model default',
                             style: TextStyle(color: palette.textSecondary),
                           ),
                         ),
@@ -602,17 +576,17 @@ class _AcpConfigPanelState extends State<AcpConfigPanel> {
                   ),
                 if ((_error != null || _options.isEmpty) &&
                     widget.configureModel != null)
-                  OmniMenuItem(
+                  ClawBotMenuItem(
                     enabled: !widget.readOnly,
                     onTap: widget.readOnly ? null : widget.configureModel,
                     leading: const Icon(LucideIcons.sparkles),
-                    label: _english ? 'Choose model' : '选择模型',
+                    label: 'Choose model',
                   ),
                 if (_error != null && _options.isEmpty)
-                  OmniMenuItem(
+                  ClawBotMenuItem(
                     onTap: _load,
                     leading: const Icon(LucideIcons.refreshCw),
-                    label: _english ? 'Reload' : '重新加载',
+                    label: 'Reload',
                   ),
               ],
             ),

@@ -12,7 +12,7 @@ import 'package:ui/services/conversation_history_service.dart';
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   final coordinator = ChatConversationRuntimeCoordinator.instance;
-  const channel = MethodChannel('cn.com.omnimind.bot/AssistCoreEvent');
+  const channel = MethodChannel('com.clawbot.ai/AssistCoreEvent');
   final messenger =
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
   ConversationModel conversation(int id, String agent) => ConversationModel(
@@ -47,11 +47,11 @@ void main() {
     AssistsMessageService.visibleNaOwnerPrefix = null;
     messenger.setMockMethodCallHandler(channel, (_) async => null);
     messenger.setMockMethodCallHandler(
-      const MethodChannel('cn.com.omnimind.bot/VoicePlayback'),
+      const MethodChannel('com.clawbot.ai/VoicePlayback'),
       (_) async => null,
     );
     messenger.setMockMethodCallHandler(
-      const MethodChannel('cn.com.omnimind.bot/AgentRuntimeEvents'),
+      const MethodChannel('com.clawbot.ai/AgentRuntimeEvents'),
       (_) async => null,
     );
     coordinator.ensureInitialized();
@@ -64,7 +64,7 @@ void main() {
       final alice = conversation(101, 'na-cloud');
       for (final c in [
         alice,
-        conversation(102, 'xiaowan-acp'),
+        conversation(102, 'clawbot-acp'),
         conversation(103, 'my-byok-agent'),
       ]) {
         final runtime = coordinator.ensureRuntime(
@@ -193,7 +193,7 @@ void main() {
       await changed();
       reply.complete([
         conversation(1, 'na-cloud').toJson(),
-        conversation(2, 'xiaowan-acp').toJson(),
+        conversation(2, 'clawbot-acp').toJson(),
       ]);
       expect((await pending).map((c) => c.id), [2]);
     },

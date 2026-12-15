@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ui/widgets/chat_drawer_gesture_guard.dart';
-import 'package:ui/widgets/omnibot_markdown_body.dart';
+import 'package:ui/widgets/clawbot_markdown_body.dart';
 
 enum _SurfaceMode { normal, workspace }
 
@@ -375,7 +375,7 @@ class _ChatContentSurfaceState extends State<_ChatContentSurface> {
               color: Colors.white,
               borderRadius: BorderRadius.circular(12),
             ),
-            child: const OmnibotMarkdownBody(
+            child: const ClawBotMarkdownBody(
               data:
                   '| Name | Summary | Notes |\n'
                   '| --- | --- | --- |\n'

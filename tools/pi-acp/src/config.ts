@@ -7,7 +7,7 @@ import { ModelRuntime } from "@earendil-works/pi-coding-agent";
 
 export const VERSION = "0.1.0";
 export const PI_VERSION = "1.4.0";
-export const PROVIDER_ID = "omnibot";
+export const PROVIDER_ID = "clawbot";
 
 export interface LaunchConfig {
   agentDir: string;
@@ -24,14 +24,14 @@ export interface LaunchConfig {
 const THINKING_LEVELS = new Set<string>(["off", "minimal", "low", "medium", "high", "xhigh", "max"]);
 
 function capabilityIdentity(document: any): LaunchConfig["capabilityIdentity"] {
-  const metadata = document?._meta?.omnibot;
+  const metadata = document?._meta?.clawbot;
   if (typeof metadata?.providerProfileId !== "string" || !metadata.providerProfileId.trim() ||
       !Number.isSafeInteger(metadata.providerRevision) || metadata.providerRevision < 0) return undefined;
   return { providerProfileId: metadata.providerProfileId, providerRevision: metadata.providerRevision };
 }
 
 function modelThinkingDefaults(document: any): Record<string, ThinkingLevel> {
-  const defaults = document?._meta?.omnibot?.modelThinkingDefaults ?? {};
+  const defaults = document?._meta?.clawbot?.modelThinkingDefaults ?? {};
   if (typeof defaults !== "object" || defaults === null || Array.isArray(defaults) ||
       Object.values(defaults).some((value) => typeof value !== "string" || !THINKING_LEVELS.has(value))) {
     throw new Error("Invalid shared Provider thinking defaults.");
@@ -80,8 +80,8 @@ function catalogProvider(document: any): LaunchConfig["provider"] {
 }
 
 function verifyLaunchIdentity(document: any, provider: LaunchConfig["provider"], env: NodeJS.ProcessEnv): void {
-  const expected = [env.OMNIBOT_PI_PROVIDER_ID, env.OMNIBOT_PI_PROVIDER_REVISION,
-    env.OMNIBOT_PI_PROVIDER_API, env.OMNIBOT_PI_PROVIDER_BASE_URL];
+  const expected = [env.CLAWBOT_PI_PROVIDER_ID, env.CLAWBOT_PI_PROVIDER_REVISION,
+    env.CLAWBOT_PI_PROVIDER_API, env.CLAWBOT_PI_PROVIDER_BASE_URL];
   if (expected.every((value) => value === undefined)) return;
   if (expected.some((value) => !value?.trim()) || !/^\d+$/.test(expected[1]!) ||
       !Number.isSafeInteger(Number(expected[1]))) {
@@ -127,20 +127,20 @@ export function piLiteral(value: string): string {
 }
 
 export function readLaunchConfig(env = process.env): LaunchConfig {
-  const agentDir = resolve(env.PI_CODING_AGENT_DIR || join(homedir(), ".pi", "omnibot-acp"));
-  const configPath = resolve(env.OMNIBOT_PI_MODELS_PATH || join(agentDir, "models.json"));
+  const agentDir = resolve(env.PI_CODING_AGENT_DIR || join(homedir(), ".pi", "clawbot-acp"));
+  const configPath = resolve(env.CLAWBOT_PI_MODELS_PATH || join(agentDir, "models.json"));
   const document = JSON.parse(readFileSync(configPath, "utf8"));
   const provider = catalogProvider(document);
   verifyLaunchIdentity(document, provider, env);
-  const modelId = env.OMNIBOT_PI_MODEL?.trim();
-  const apiKey = env.OMNIBOT_PI_API_KEY;
+  const modelId = env.CLAWBOT_PI_MODEL?.trim();
+  const apiKey = env.CLAWBOT_PI_API_KEY;
   if (!modelId || !provider.models!.some((model) => model.id === modelId)) {
     throw new Error("Select a model from the shared Provider before starting Pi.");
   }
   if (!apiKey) throw new Error("Pi requires shared Provider credentials.");
   // Snapshot configuration at process launch. Other conversations/processes may
   // subsequently write their own shared-Provider configuration to the file.
-  const headers = JSON.parse(env.OMNIBOT_PI_HEADERS || "{}");
+  const headers = JSON.parse(env.CLAWBOT_PI_HEADERS || "{}");
   if (Object.values(headers).some((value) => typeof value !== "string")) {
     throw new Error("Provider headers must contain string values.");
   }
@@ -154,7 +154,7 @@ export function readLaunchConfig(env = process.env): LaunchConfig {
       apiKey: undefined,
       headers: Object.fromEntries(Object.entries(headers).map(([name, value]) => [name, piLiteral(value as string)])),
     },
-    skillPaths: (env.OMNIBOT_PI_SKILL_PATHS || "").split(":").filter(Boolean),
+    skillPaths: (env.CLAWBOT_PI_SKILL_PATHS || "").split(":").filter(Boolean),
     configPath,
     capabilityIdentity: capabilityIdentity(document),
     modelThinkingDefaults: modelThinkingDefaults(document),

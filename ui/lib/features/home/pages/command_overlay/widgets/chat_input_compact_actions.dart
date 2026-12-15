@@ -12,7 +12,7 @@ extension _CompactComposerActions on _ChatInputAreaStateBase {
 
     // The button is inset inside the composer. Both menus grow from the
     // composer's outside corner, so their left/bottom edges share its outline.
-    final diameter = OmniMenuStyle.panelRadius.bottomLeft.x * 2;
+    final diameter = ClawBotMenuStyle.panelRadius.bottomLeft.x * 2;
     return Rect.fromLTWH(
       surface.left,
       surface.bottom - diameter,
@@ -22,7 +22,6 @@ extension _CompactComposerActions on _ChatInputAreaStateBase {
   }
 
   Widget _buildCompactAddButton() {
-    final english = Localizations.localeOf(context).languageCode == 'en';
     final canOpen =
         widget.onPickImages != null ||
         widget.onPickAttachment != null ||
@@ -35,8 +34,8 @@ extension _CompactComposerActions on _ChatInputAreaStateBase {
         key: const ValueKey('chat-input-add-or-cancel-edit-button'),
         padding: EdgeInsets.zero,
         tooltip: widget.isEditingUserMessage
-            ? (english ? 'Exit editing' : '退出编辑')
-            : (english ? 'Attachments and permissions' : '附件与权限'),
+            ? 'Exit editing'
+            : 'Attachments and permissions',
         icon: AnimatedRotation(
           key: const ValueKey('chat-input-add-or-cancel-edit-icon'),
           turns: widget.isEditingUserMessage ? 0.125 : 0,
@@ -45,7 +44,7 @@ extension _CompactComposerActions on _ChatInputAreaStateBase {
           child: Icon(
             LucideIcons.plus,
             size: 22,
-            color: context.omniPalette.textPrimary,
+            color: context.clawbotPalette.textPrimary,
           ),
         ),
         onPressed: widget.isEditingUserMessage
@@ -69,7 +68,6 @@ extension _CompactComposerActions on _ChatInputAreaStateBase {
       _composerStateMachine.popupClosed(ChatComposerPopup.compactActions);
       return;
     }
-    final english = Localizations.localeOf(context).languageCode == 'en';
     final handle = showOverlayGlassPopup<_CompactComposerAction>(
       context: context,
       sourceContext: anchorContext,
@@ -77,7 +75,7 @@ extension _CompactComposerActions on _ChatInputAreaStateBase {
       placementAnchor: anchor,
       preferBelow: false,
       builder: (handle) => TextFieldTapRegion(
-        child: OmniMenuSurface(
+        child: ClawBotMenuSurface(
           width: 224,
           child: Column(
             mainAxisSize: MainAxisSize.min,
@@ -86,21 +84,21 @@ extension _CompactComposerActions on _ChatInputAreaStateBase {
                 _CompactComposerMenuRow(
                   action: _CompactComposerAction.images,
                   icon: LucideIcons.image,
-                  title: english ? 'Photos' : '图片',
+                  title: 'Photos',
                   onTap: () => handle.dismiss(_CompactComposerAction.images),
                 ),
               if (widget.onPickAttachment != null)
                 _CompactComposerMenuRow(
                   action: _CompactComposerAction.files,
                   icon: LucideIcons.paperclip,
-                  title: english ? 'Files' : '文件',
+                  title: 'Files',
                   onTap: () => handle.dismiss(_CompactComposerAction.files),
                 ),
               if (_shouldShowAgentPermissionSelector)
                 _CompactComposerMenuRow(
                   action: _CompactComposerAction.permissions,
                   icon: LucideIcons.shield,
-                  title: english ? 'Permissions' : '权限模式',
+                  title: 'Permissions',
                   subtitle: _agentPermissionLabel(widget.agentPermissionMode!),
                   onTap: () =>
                       handle.dismiss(_CompactComposerAction.permissions),
@@ -160,7 +158,7 @@ class _CompactComposerMenuRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return OmniMenuItem(
+    return ClawBotMenuItem(
       key: ValueKey('chat-input-add-${action.name}'),
       onTap: onTap,
       label: title,

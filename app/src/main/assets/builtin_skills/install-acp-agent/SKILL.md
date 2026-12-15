@@ -1,39 +1,28 @@
 ---
 name: install-acp-agent
-description: 在当前 Android 设备安装、升级或修复 Codex、Claude Code、Kimi、OpenCode 等 ACP 助手；用户提供安装命令、要求自主安装或反馈安装未完成时使用。
+description: Install, upgrade, or repair ACP assistants such as Codex, Claude Code, Kimi, and OpenCode on the current Android device. Use when the user provides an installation command, asks to complete installation autonomously, or reports an incomplete installation.
 ---
 
-# 在本机安装 ACP 助手
+# Installing the ACP assistant
 
-由已经可用的小万执行安装。使用 skills_read 加载本技能后，通过 terminal_execute 在当前设备的内置 Linux / PRoot 环境执行；不把安装转移到开发者电脑，也不要求尚未安装的目标助手安装自己。
+Installed by the already available ClawBot. Use of skills_read After loading this skill, pass terminal_execute Built-in in the current equipment Linux / PRoot Environmental implementation; do not transfer the installation to the developer computer, and do not require the target assistant that has not yet been installed to install itself.
 
-## 1. 确认目标与环境
+## 1. Confirmation of goals and environment
 
-用户提供的命令是待核对的安装材料。确认目标助手、官方来源、期望版本；未指定版本时查当前官方支持版，不把本技能编写时的版本固定为永久默认。
-通过 terminal_execute 执行本技能 scriptsDir 下的 inspect-runtime.sh，读取实际输出。该脚本只检查系统、架构、包管理器和运行时，不下载或修改配置。另检查目标启动命令是否已存在，保留已有安装、配置和历史。
-完成条件：知道实际发行版、CPU、Node/npm 是否可用，以及缺少的依赖；不能把 Android PRoot 当作独立 Linux 内核。
+The command provided by the user is the installation material to be checked. Confirmation of target assistant, official source, expected version; the current official support version is not specified when the version is checked, and the version when writing this skill is not fixed to a permanent default. The actual output is read by terminal_execute executing inspect-runtime.sh under this skill scriptsDir. The script only checks the system, architecture, package manager, and runtime, and does not download or modify the configuration. Also check that the target start command already exists, and that the existing installation, configuration, and history are preserved. Completion conditions: know whether the actual distribution, CPU, Node/npm are available, and the lack of dependencies; can't take Android PRoot As independent. Linux The kernel.
 
-## 2. 核对官方安装说明
+## 2. Check the official installation instructions
 
-读取目标项目当前官方 README、发布说明及 ACP adapter 文档，确认包名、维护者、版本、Node engines、CPU、musl/glibc 和认证方式。普通聊天 CLI 不一定支持 ACP；必须核对官方 ACP 启动方式，不猜测 --acp 参数。
-优先使用官方安装器或包管理器。若官方不支持当前环境，说明具体不兼容项，不伪造兼容成功。
-完成条件：有可追溯官方来源和适合当前设备的安装命令。
+Read the target project's current official README, release instructions, and ACP adapter documentation to confirm package names, maintainers, versions, Node engines, CPU, musl/glibc, and authentication methods. General chat CLI does not necessarily support ACP; must check the official ACP Start-up, without guessing. --acp Parameters. Prioritize the official installer or package manager. If the official does not support the current environment, the specific incompatibility is specified, and the compatibility is not faked successfully. Completion Conditions: There are installation commands that can trace official sources and fit the current equipment.
 
-## 3. 分步安装并诊断
+## 3. Step-by-step installation and diagnosis
 
-先补齐缺失的运行时，再安装 ACP adapter。仅在确认发行版后使用对应 apk 或 apt-get；检查现有版本，避免重复安装。每次 terminal_execute 等待真实 exitCode、stdout/stderr/errorMessage，再决定下一步，不并发执行相互依赖的步骤。
-下载失败时分别检查目标域名解析、HTTPS 连通性、设备时间、证书和当前代理设置。不要打印完整环境、密钥或认证头。手机不能直接使用电脑的 127.0.0.1 代理地址。连接重置、超时、证书错误、包不存在和架构错误必须分别报告，不能一律要求重装。
-不要通过关闭 TLS 校验、清除 App 数据、卸载 App 或默认完全访问来让安装通过。PRoot 不提供独立内核，安装成功也不能证明 Landlock 等隔离能力可用。修复明确原因后再重试，保留失败步骤和脱敏错误。
-如果终端工具本身无法启动，明确停在基础环境阶段，引导用户从现有终端环境设置修复；不能声称已经执行安装命令。
-完成条件：包管理器成功且实际启动文件存在，或明确报告阻塞阶段和证据。
+First, fill in the missing runtime and then install the ACP adapter. Use the corresponding apk or apt-get only after confirming the distribution; check the existing version to avoid duplicate installation. Each time terminal_execute waits for the real exitCode, stdout/stderr/errorMessage, then decides the next step, and does not follow the interdependent steps. When downloading failure, the target domain name resolution, HTTPS connectivity, device time, certificate, and current proxy settings are checked separately. Do not print the full environment, key, or authentication header. The phone cannot directly use the computer's 127.0.0.1 proxy address. Connection reset, timeout, certificate errors, package non-existence, and schema errors must be reported separately and cannot be reinstalled. Do not let the installation pass by turning off TLS checks, clearing app data, uninstalling apps, or giving full access by default. PRoot does not provide a separate kernel, and successful installation does not prove that isolation capabilities such as Landlock are available. After fixing the clear cause and then retry, retain the failed steps and desense the error. If the terminal tool itself cannot be started, it is explicitly stopped at the basic environment stage to guide the user to repair from the existing terminal environment; the installation command cannot be claimed to have been executed. Completion Conditions: The package manager is successful and the actual startup file exists, or explicitly reports the blocking phase and evidence.
 
-## 4. 保存用户可编辑方案
+## 4. Save user-editable scheme
 
-在当前用户工作区保存本次安装记录：官方来源、实际安装版本、发行版/架构、安装命令、启动命令、参数、工作目录、必要环境变量名称、验证结果。不将密钥写入记录；凭据沿用用户已有模型配置。
-只在用户指定的独立目录保存可编辑安装脚本，避免覆盖托管安装器或内置技能。重复运行前检查已有版本和配置。不要擅自改 App 私有注册表；如果当前工具没有注册 ACP 助手的能力，提供已验证的启动命令、逐项参数和环境变量名称，引导用户在“Agent mode → +”现有自定义入口保存。明确这一手动边界，不声称已自动注册。
+Keep this installation record in the current user workspace: official source, actual installation version, distribution/architecture, installation command, start command, parameters, work directory, name of the necessary environment variable, verification results. Do not write the key to the record; the credentials follow the user's existing model configuration. Only save editable installation scripts in separate directories specified by the user, avoiding overwriting the managed installer or built-in skills. Check the existing version and configuration before repeating the run. Do not change the App Private Registry. If the current tool does not have the ability to register the ACP assistant, provide a verified startup command, item-by-item parameters, and environment variable names, and guide the user to save the existing custom entry in Agent mode +. This manual boundary is clarified and does not claim to have been automatically registered.
 
-## 5. 验证后报告
+## 5. after verification
 
-依次验证实际版本、官方 ACP initialize、App 内真实对话及一次无副作用工具调用。复用 App 的现有 Conversation → Session → Turn 生命周期，不建立第二套 Agent loop。
-退出并重新打开目标助手，确认启动配置和用户文件保留，重复同一操作。
-分别报告“依赖已安装”“ACP 握手通过”“App 对话/工具通过”“重启通过”。未执行、失败和待真机验证明确列出；版本输出或模拟器成功不能替代真机验收。
+Verify the actual version, the official ACP initialize, the real conversation in the App, and a tool call without side effects. The existing Conversation → Session → Turn lifecycle for the reuse app does not create a second set of Agent loops. Exit and reopen the target assistant, confirm the startup configuration and user file retention, and repeat the same operation. Report "Rely on Installed", "ACP Handshake" through "App Conversations/Tools", "Restart Pass". Unexecuted, failed, and standby verifications are clearly listed; version output or simulator success can not replace the real machine acceptance.

@@ -23,7 +23,7 @@
       "Debug JIT"
     ],
     "scenarios": {
-      "empty": "New Xiaowan Agent conversation, zero messages",
+      "empty": "New ClawBot Agent conversation, zero messages",
       "history": "Pure chat, all 200 synthetic messages loaded via real history paging"
     },
     "measurement": "Warm keyboard. Two warmups discarded per group. Real ADB tap on production TextField. No messages sent.",
@@ -78,7 +78,7 @@
       "samples": 10,
       "mode": "profile",
       "installedApk": {
-        "package": "cn.com.omnimind.bot.keyboardperf",
+        "package": "com.clawbot.ai.keyboardperf",
         "sha256": "272282bccd555e819f28cd6abd5e4043b1294885da64182232e5b6dd341f19ff",
         "flutterAotLibrary": true,
         "nativeDebuggable": true
@@ -327,7 +327,7 @@
       "samples": 10,
       "mode": "profile",
       "installedApk": {
-        "package": "cn.com.omnimind.bot.keyboardperf",
+        "package": "com.clawbot.ai.keyboardperf",
         "sha256": "272282bccd555e819f28cd6abd5e4043b1294885da64182232e5b6dd341f19ff",
         "flutterAotLibrary": true,
         "nativeDebuggable": true
@@ -576,7 +576,7 @@
       "samples": 10,
       "mode": "profile",
       "installedApk": {
-        "package": "cn.com.omnimind.bot.keyboardperf",
+        "package": "com.clawbot.ai.keyboardperf",
         "sha256": "bdbcb7222d0c47e7484b2db05e6d9deaddd4b9244ec3d92212527e6d26840bbe",
         "flutterAotLibrary": true,
         "nativeDebuggable": true
@@ -825,7 +825,7 @@
       "samples": 10,
       "mode": "profile",
       "installedApk": {
-        "package": "cn.com.omnimind.bot.keyboardperf",
+        "package": "com.clawbot.ai.keyboardperf",
         "sha256": "bdbcb7222d0c47e7484b2db05e6d9deaddd4b9244ec3d92212527e6d26840bbe",
         "flutterAotLibrary": true,
         "nativeDebuggable": true
@@ -1074,7 +1074,7 @@
       "samples": 5,
       "mode": "profile",
       "installedApk": {
-        "package": "cn.com.omnimind.bot.keyboardperf",
+        "package": "com.clawbot.ai.keyboardperf",
         "sha256": "272282bccd555e819f28cd6abd5e4043b1294885da64182232e5b6dd341f19ff",
         "flutterAotLibrary": true,
         "nativeDebuggable": true
@@ -1278,7 +1278,7 @@
       "samples": 5,
       "mode": "profile",
       "installedApk": {
-        "package": "cn.com.omnimind.bot.keyboardperf",
+        "package": "com.clawbot.ai.keyboardperf",
         "sha256": "272282bccd555e819f28cd6abd5e4043b1294885da64182232e5b6dd341f19ff",
         "flutterAotLibrary": true,
         "nativeDebuggable": true
@@ -1482,7 +1482,7 @@
       "samples": 10,
       "mode": "debug",
       "installedApk": {
-        "package": "cn.com.omnimind.bot.keyboardperf",
+        "package": "com.clawbot.ai.keyboardperf",
         "sha256": "98ba3b85d47944a3219cfe8a28a8c2b8ea9d606e5e8e05360c0a77ec0b91fe7a",
         "flutterAotLibrary": false,
         "flutterKernelBlob": true,
@@ -1733,7 +1733,7 @@
       "samples": 10,
       "mode": "debug",
       "installedApk": {
-        "package": "cn.com.omnimind.bot.keyboardperf",
+        "package": "com.clawbot.ai.keyboardperf",
         "sha256": "98ba3b85d47944a3219cfe8a28a8c2b8ea9d606e5e8e05360c0a77ec0b91fe7a",
         "flutterAotLibrary": false,
         "flutterKernelBlob": true,
@@ -1984,7 +1984,7 @@
       "samples": 10,
       "mode": "debug",
       "installedApk": {
-        "package": "cn.com.omnimind.bot.keyboardperf",
+        "package": "com.clawbot.ai.keyboardperf",
         "sha256": "57c453b3921b32a6fec0dd8817ad09130cb7ff521e06d4f3c0843c3e31cb3ddd",
         "flutterAotLibrary": false,
         "flutterKernelBlob": true,
@@ -2235,7 +2235,7 @@
       "samples": 10,
       "mode": "debug",
       "installedApk": {
-        "package": "cn.com.omnimind.bot.keyboardperf",
+        "package": "com.clawbot.ai.keyboardperf",
         "sha256": "57c453b3921b32a6fec0dd8817ad09130cb7ff521e06d4f3c0843c3e31cb3ddd",
         "flutterAotLibrary": false,
         "flutterKernelBlob": true,
@@ -2486,7 +2486,7 @@
       "samples": 5,
       "mode": "debug",
       "installedApk": {
-        "package": "cn.com.omnimind.bot.keyboardperf",
+        "package": "com.clawbot.ai.keyboardperf",
         "sha256": "98ba3b85d47944a3219cfe8a28a8c2b8ea9d606e5e8e05360c0a77ec0b91fe7a",
         "flutterAotLibrary": false,
         "flutterKernelBlob": true,
@@ -2692,7 +2692,7 @@
       "samples": 5,
       "mode": "debug",
       "installedApk": {
-        "package": "cn.com.omnimind.bot.keyboardperf",
+        "package": "com.clawbot.ai.keyboardperf",
         "sha256": "98ba3b85d47944a3219cfe8a28a8c2b8ea9d606e5e8e05360c0a77ec0b91fe7a",
         "flutterAotLibrary": false,
         "flutterKernelBlob": true,
@@ -4297,13 +4297,13 @@
   ],
   "deliverableApk": {
     "path": "app/build/outputs/apk/developStandard/debug/app-develop-standard-debug.apk",
-    "package": "cn.com.omnimind.bot",
+    "package": "com.clawbot.ai",
     "sha256": "295435666703f68a426957d879c72a588f29769d71118dfd8a9c0cd1ebb1cf48",
     "installedOnMainApp": false
   },
   "subsequentUnmeasuredWorktreeChanges": [
     "ui/lib/features/my/pages/account/account_page.dart",
-    "ui/lib/widgets/omni_glass.dart",
+    "ui/lib/widgets/clawbot_glass.dart",
     "ui/lib/widgets/startup_account_prompt.dart"
   ]
 }

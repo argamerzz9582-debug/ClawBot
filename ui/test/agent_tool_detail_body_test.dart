@@ -7,22 +7,22 @@ import 'package:ui/features/home/pages/command_overlay/widgets/cards/agent_diff_
 import 'package:ui/features/home/pages/command_overlay/widgets/cards/agent_tool_transcript.dart';
 import 'package:ui/l10n/legacy_text_localizer.dart';
 import 'package:ui/services/assists_core_service.dart';
-import 'package:ui/services/omnibot_resource_service.dart';
+import 'package:ui/services/clawbot_resource_service.dart';
 import 'package:ui/services/special_permission.dart';
 import 'package:ui/theme/app_theme.dart';
-import 'package:ui/theme/omni_theme_palette.dart';
+import 'package:ui/theme/clawbot_theme_palette.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  const fileChannel = MethodChannel('cn.com.omnimind.bot/file_save');
+  const fileChannel = MethodChannel('com.clawbot.ai/file_save');
   final messenger =
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
   final clipboard = <String>[];
   final fileCalls = <MethodCall>[];
 
   setUp(() {
-    LegacyTextLocalizer.setResolvedLocale(const Locale('zh'));
+    LegacyTextLocalizer.setResolvedLocale(const Locale('en'));
     clipboard.clear();
     fileCalls.clear();
     messenger.setMockMethodCallHandler(AssistsMessageService.assistCore, (
@@ -42,11 +42,11 @@ void main() {
       fileCalls.add(call);
       return null;
     });
-    OmnibotResourceService.debugSetWorkspacePaths(
-      const OmnibotWorkspacePaths(
-        rootPath: '/data/user/0/cn.com.omnimind.bot/workspace',
+    ClawBotResourceService.debugSetWorkspacePaths(
+      const ClawBotWorkspacePaths(
+        rootPath: '/data/user/0/com.clawbot.ai/workspace',
         shellRootPath: '/workspace',
-        internalRootPath: '/data/user/0/cn.com.omnimind.bot/workspace/.omnibot',
+        internalRootPath: '/data/user/0/com.clawbot.ai/workspace/.clawbot',
       ),
     );
   });
@@ -55,7 +55,7 @@ void main() {
     messenger.setMockMethodCallHandler(AssistsMessageService.assistCore, null);
     messenger.setMockMethodCallHandler(spePermission, null);
     messenger.setMockMethodCallHandler(fileChannel, null);
-    OmnibotResourceService.debugResetWorkspacePaths();
+    ClawBotResourceService.debugResetWorkspacePaths();
     LegacyTextLocalizer.clearResolvedLocale();
   });
 
@@ -79,7 +79,7 @@ void main() {
       ),
     );
 
-    expect(find.text('输入'), findsOneWidget);
+    expect(find.text('Input'), findsOneWidget);
     expect(controller.hasClients, isTrue);
     expect(controller.position.maxScrollExtent, greaterThan(0));
     final output = tester
@@ -87,7 +87,7 @@ void main() {
         .last;
     expect(output.data, contains('record-127'));
 
-    await tester.tap(find.byTooltip('复制详情'));
+    await tester.tap(find.byTooltip('Copy details'));
     await tester.pump();
     expect(clipboard.single, contains('external_list'));
     expect(clipboard.single, contains('record-127'));
@@ -122,13 +122,13 @@ void main() {
         ),
       );
 
-      expect(find.text('命令'), findsOneWidget);
+      expect(find.text('Command'), findsOneWidget);
       final output = tester.widget<SelectableText>(
         find.byWidgetPredicate(
           (widget) => widget is SelectableText && widget.data == 'hello',
         ),
       );
-      final palette = theme.extension<OmniThemePalette>()!;
+      final palette = theme.extension<ClawBotThemePalette>()!;
       expect(output.data, 'hello');
       expect(
         _contrast(output.style!.color!, palette.surfacePrimary),
@@ -173,7 +173,7 @@ diff --git a/lib/main.dart b/lib/main.dart
       tester.widget<AgentDiffViewer>(find.byType(AgentDiffViewer)).scrollable,
       isFalse,
     );
-    await tester.tap(find.byTooltip('复制详情'));
+    await tester.tap(find.byTooltip('Copy details'));
     await tester.pump();
     expect(clipboard.single, contains('-old line'));
     expect(clipboard.single, contains('+new line'));
@@ -182,7 +182,7 @@ diff --git a/lib/main.dart b/lib/main.dart
 
   testWidgets('resource action preserves its original payload', (tester) async {
     const sourcePath =
-        '/data/user/0/cn.com.omnimind.bot/workspace/session-42/report.txt';
+        '/data/user/0/com.clawbot.ai/workspace/session-42/report.txt';
     await tester.pumpWidget(
       _app(
         const AgentToolDetailBody(

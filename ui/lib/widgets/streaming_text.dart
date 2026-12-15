@@ -4,25 +4,25 @@ import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:ui/l10n/legacy_text_localizer.dart';
 import 'package:ui/services/assists_core_service.dart';
-import 'package:ui/services/omnibot_resource_service.dart';
+import 'package:ui/services/clawbot_resource_service.dart';
 import 'package:ui/theme/theme_context.dart';
 import 'package:ui/utils/ui.dart';
-import 'package:ui/widgets/omni_glass.dart';
-import 'package:ui/widgets/omnibot_markdown_body.dart';
-import 'package:ui/widgets/omnibot_resource_widgets.dart';
+import 'package:ui/widgets/clawbot_glass.dart';
+import 'package:ui/widgets/clawbot_markdown_body.dart';
+import 'package:ui/widgets/clawbot_resource_widgets.dart';
 
-/// 思考中的加载文案（原始中文值，用于数据比较）
-const String kThinkingText = '小万正在思考...';
+/// Loading copy in thinking (original Chinese value for data comparison)
+const String kThinkingText = 'ClawBot is thinking...';
 
-/// 思考中的加载文案（本地化显示用）
+/// Loading Copy in Thinking (Localized Display)
 String get kThinkingTextLocalized =>
     LegacyTextLocalizer.localize(kThinkingText);
 
-/// 总结中的加载文案（本地化显示用）
-String get kSummarizingText => LegacyTextLocalizer.localize('总结中');
+/// Loading copy in summary (localized display)
+String get kSummarizingText => LegacyTextLocalizer.localize('Summarizing');
 
-/// 总结完成的提示文案（本地化显示用）
-String get kSummaryCompleteText => LegacyTextLocalizer.localize('总结如下');
+/// Summary of completed copy (localized display)
+String get kSummaryCompleteText => LegacyTextLocalizer.localize('Summary');
 
 final RegExp _structuredMarkdownInlineLinkPattern = RegExp(
   r'!?\[[^\]]+\]\([^\)]+\)',
@@ -53,7 +53,7 @@ final RegExp _structuredMarkdownIndentedCodePattern = RegExp(
   multiLine: true,
 );
 
-int _clampOmnibotTextToCodePointBoundary(String text, int requestedLength) {
+int _clampClawBotTextToCodePointBoundary(String text, int requestedLength) {
   var safeLength = requestedLength.clamp(0, text.length);
   if (safeLength <= 0 || safeLength >= text.length) {
     return safeLength;
@@ -69,46 +69,46 @@ int _clampOmnibotTextToCodePointBoundary(String text, int requestedLength) {
   return safeLength;
 }
 
-/// 流式文本显示组件，支持平滑逐字透出效果
+/// Stream text display component with smooth verbatim out effect
 ///
-/// 用于显示流式推送的文本内容
+/// Text content for displaying streaming
 ///
-/// **性能策略**：
-/// - 启用 Markdown 但内容仍是普通正文时，持续使用同一个
-///   [OmnibotPacedRevealText]，不随批次边界切换布局。
-/// - 只含加粗标记的正文使用同一个 RichText 逐字透出，不嵌套整段
-///   WidgetSpan。
-/// - 复杂 Markdown 限频更新同一个文档；大批文字分步透出，避免瞬间撑高。
-///   表格保持完整行，流式结束后继续透出剩余文字；历史记录立即显示。
-/// - 未启用 Markdown 时走 [OmnibotPacedRevealText] 做逐字透出（轻量）。
+/// **Performance strategy**:
+///- Enable Markdown but the content is still the same text when it is still a normal text
+/// [ClawBotPacedRevealText] does not switch layouts with batch boundaries.
+///- The text containing only the bold tag uses the same RichText verbatim, without nesting the whole paragraph
+///   WidgetSpan.
+///- Complex Markdown frequency update the same document; A large number of words are written out step by step to avoid instant support.
+/// The table remains complete row, and the remaining text continues to be revealed after the flow is over; the history is immediately displayed.
+///- Go [ClawBotPacedRevealText] without Markdown to do verbatim (light).
 class StreamingText extends StatefulWidget {
-  /// 完整的文本内容（会随着流式推送逐渐增加）
+  /// Complete text content (with the gradual increase in streaming)
   final String fullText;
 
-  /// 文本样式
+  /// Text Styles
   final TextStyle style;
 
-  /// 是否启用Markdown渲染，默认为false
+  /// Whether to enable Markdown rendering, default to false
   final bool enableMarkdown;
 
-  /// 是否可被选择
+  /// Can be selected
   final bool selectable;
 
-  /// 文本流式显示发生布局变化时回调
+  /// Recall when the text flow display changes in the layout
   final VoidCallback? onDisplayedTextChanged;
 
-  /// 尾随在文本末尾的内联组件
+  /// Inline components that follow the end of the text
   final Widget? trailing;
 
-  /// 当前文本是否已经是最终态。
+  //The current text is already the final state.
   ///
-  /// 仅影响文字动画，不决定 Markdown 是否渲染。
+  /// Only affect text animation, does not determine whether Markdown renders.
   final bool isFinal;
 
-  /// 自定义聊天内资源打开方式。
-  final OmnibotResourceOpenCallback? onResourceOpen;
+  /// Customize how in-chat resources are opened.
+  final ClawBotResourceOpenCallback? onResourceOpen;
 
-  /// 兼容旧调用方的快照字段；不再用于拆分或延迟 Markdown 渲染。
+  //Compatible with the snapshot field of the old caller; it is no longer used to split or delay Markdown rendering.
   final int? markdownRenderedLength;
 
   const StreamingText({
@@ -132,7 +132,7 @@ class _StreamingTextState extends State<StreamingText> {
   String _previousFullText = '';
   bool _isFirstBuild = true;
   late bool _requiresStructuredMarkdown;
-  String? _lastSelectedContent; // 跟踪最后选中的内容
+  String? _lastSelectedContent; // Track the last selected content
   int? _lastNotifiedDisplayLength;
   int _displayedTextLength = 0;
 
@@ -141,7 +141,7 @@ class _StreamingTextState extends State<StreamingText> {
     super.initState();
     _requiresStructuredMarkdown =
         widget.enableMarkdown &&
-        omnibotTextRequiresStructuredMarkdown(widget.fullText);
+        clawbotTextRequiresStructuredMarkdown(widget.fullText);
   }
 
   @override
@@ -151,7 +151,7 @@ class _StreamingTextState extends State<StreamingText> {
       _requiresStructuredMarkdown = false;
     } else if (!oldWidget.enableMarkdown ||
         !widget.fullText.startsWith(oldWidget.fullText)) {
-      _requiresStructuredMarkdown = omnibotTextRequiresStructuredMarkdown(
+      _requiresStructuredMarkdown = clawbotTextRequiresStructuredMarkdown(
         widget.fullText,
       );
     } else if (oldWidget.fullText != widget.fullText) {
@@ -160,7 +160,7 @@ class _StreamingTextState extends State<StreamingText> {
       // keep the Markdown path stable for the remainder of this message.
       _requiresStructuredMarkdown =
           _requiresStructuredMarkdown ||
-          omnibotTextRequiresStructuredMarkdown(widget.fullText);
+          clawbotTextRequiresStructuredMarkdown(widget.fullText);
     }
     if (oldWidget.fullText != widget.fullText) {
       _previousFullText = _resolveAnimationStartText(
@@ -205,7 +205,7 @@ class _StreamingTextState extends State<StreamingText> {
   Widget build(BuildContext context) {
     final animateInitialStreamingText =
         _isFirstBuild && !widget.isFinal && widget.fullText.isNotEmpty;
-    // 第一次build时，初始化_previousFullText
+    // The first build is initialized_previousFullText
     if (_isFirstBuild) {
       _previousFullText = widget.fullText;
       _displayedTextLength = animateInitialStreamingText
@@ -214,11 +214,11 @@ class _StreamingTextState extends State<StreamingText> {
       _isFirstBuild = false;
     }
 
-    // 如果是思考中文案，直接显示，不做动画
+    // If you are thinking about the Chinese case, directly display, do not do animation
     if (widget.fullText == kThinkingText) {
       final localizedText = kThinkingTextLocalized;
       Widget child = widget.enableMarkdown
-          ? OmnibotMarkdownBody(
+          ? ClawBotMarkdownBody(
               data: localizedText,
               baseStyle: widget.style,
               inlineResourcePlainStyle: true,
@@ -230,7 +230,7 @@ class _StreamingTextState extends State<StreamingText> {
     }
 
     if (widget.enableMarkdown && _requiresStructuredMarkdown) {
-      if (omnibotTextCanUseStableBoldStreaming(
+      if (clawbotTextCanUseStableBoldStreaming(
         widget.fullText,
         allowUnclosed: !widget.isFinal,
       )) {
@@ -263,26 +263,26 @@ class _StreamingTextState extends State<StreamingText> {
     );
   }
 
-  // ── 纯文本路径 ──
-  // 普通正文继续使用现有逐字透出引擎。
+  // The plain text path –
+  // Ordinary text continues to use the existing verbatim out of the engine.
   Widget _buildPlainAnimatedContent({
     bool animateInitialStreamingText = false,
     bool renderBoldMarkdown = false,
   }) {
-    // 从"思考中..."切换到实际内容时，强制重建 widget 从 0 开始动画。
+    // When switching from "Thinking" to the actual content, the forced reconstruction widget starts with 0 animation.
     final isThinkingTransition = _previousFullText == kThinkingText;
     return _wrapSelectable(
-      OmnibotPacedRevealText(
+      ClawBotPacedRevealText(
         key: isThinkingTransition
             ? ValueKey('paced-${widget.fullText.hashCode}')
-            : const ValueKey('omnibot-plain-reveal'),
+            : const ValueKey('clawbot-plain-reveal'),
         text: widget.fullText,
         style: widget.style,
         trailing: widget.trailing,
         initialVisibleLength:
             isThinkingTransition || animateInitialStreamingText ? 0 : null,
         onRevealedLengthChanged: _notifyDisplayedTextChanged,
-        spanBuilder: renderBoldMarkdown ? omnibotBuildStreamingBoldSpan : null,
+        spanBuilder: renderBoldMarkdown ? clawbotBuildStreamingBoldSpan : null,
       ),
     );
   }
@@ -302,7 +302,7 @@ class _StreamingTextState extends State<StreamingText> {
     );
   }
 
-  /// 构建选择文本的上下文菜单（使用 AssistsMessageService 复制到剪贴板）
+  /// Build a context menu for selecting text (copy to clipboard using AssistsMessageService)
   Widget _buildSelectionContextMenu(
     SelectableRegionState selectableRegionState,
   ) {
@@ -331,19 +331,17 @@ class _StreamingTextState extends State<StreamingText> {
 
   Future<void> _shareSelectedText(String selectedText) async {
     try {
-      final shared = await OmnibotResourceService.shareText(selectedText);
+      final shared = await ClawBotResourceService.shareText(selectedText);
       if (!shared) {
         showToast(
-          LegacyTextLocalizer.isEnglish
-              ? 'Share failed, please try again later'
-              : '发送失败，请稍后重试',
+          'Share failed, please try again later',
           type: ToastType.error,
         );
       }
     } catch (error) {
       debugPrint('share selected text failed: $error');
       showToast(
-        LegacyTextLocalizer.isEnglish ? 'Share failed' : '发送失败',
+        'Share failed',
         type: ToastType.error,
       );
     }
@@ -367,7 +365,7 @@ class _SmoothedMarkdown extends StatefulWidget {
   final TextStyle style;
   final bool isFinal;
   final ValueChanged<int> onDisplayed;
-  final OmnibotResourceOpenCallback? onResourceOpen;
+  final ClawBotResourceOpenCallback? onResourceOpen;
   final Widget? trailing;
   @override
   State<_SmoothedMarkdown> createState() => _SmoothedMarkdownState();
@@ -380,9 +378,9 @@ class _SmoothedMarkdownState extends State<_SmoothedMarkdown> {
   Timer? timer;
   Widget? cachedBody;
 
-  int revealEnd(int requested) => omnibotMarkdownRevealBoundary(
+  int revealEnd(int requested) => clawbotMarkdownRevealBoundary(
     widget.text,
-    _clampOmnibotTextToCodePointBoundary(widget.text, requested),
+    _clampClawBotTextToCodePointBoundary(widget.text, requested),
   );
 
   @override
@@ -456,7 +454,7 @@ class _SmoothedMarkdownState extends State<_SmoothedMarkdown> {
   @override
   Widget build(BuildContext context) {
     widget.onDisplayed(displayed.length);
-    return cachedBody ??= OmnibotMarkdownBody(
+    return cachedBody ??= ClawBotMarkdownBody(
       data: displayed,
       baseStyle: widget.style,
       inlineResourcePlainStyle: true,
@@ -474,10 +472,10 @@ class _SmoothedMarkdownState extends State<_SmoothedMarkdown> {
 /// the parser flush boundary advances, which produces visible 1-2 px baseline
 /// jumps. This deliberately conservative detector keeps real Markdown features
 /// on the Markdown renderer while ordinary prose stays in one Text layout.
-bool omnibotTextRequiresStructuredMarkdown(String source) {
+bool clawbotTextRequiresStructuredMarkdown(String source) {
   if (source.isEmpty) return false;
-  source = normalizeOmnibotMarkdown(source);
-  if (source.contains('omnibot://') ||
+  source = normalizeClawBotMarkdown(source);
+  if (source.contains('clawbot://') ||
       source.contains('```') ||
       source.contains('~~~') ||
       source.contains('**') ||
@@ -495,7 +493,7 @@ bool omnibotTextRequiresStructuredMarkdown(String source) {
       _structuredMarkdownBlockPattern.hasMatch(source) ||
       _structuredMarkdownRulePattern.hasMatch(source) ||
       _structuredMarkdownIndentedCodePattern.hasMatch(source) ||
-      omnibotMarkdownContainsTableCandidate(source)) {
+      clawbotMarkdownContainsTableCandidate(source)) {
     return true;
   }
   return false;
@@ -504,17 +502,17 @@ bool omnibotTextRequiresStructuredMarkdown(String source) {
 /// Whether [source] contains only prose plus strong-emphasis markers.
 ///
 /// This subset can stay in one paced [Text.rich] for its entire lifetime. More
-/// complex inline or block Markdown keeps using [OmnibotMarkdownBody].
-bool omnibotTextCanUseStableBoldStreaming(
+/// complex inline or block Markdown keeps using [ClawBotMarkdownBody].
+bool clawbotTextCanUseStableBoldStreaming(
   String source, {
   bool allowUnclosed = true,
 }) {
-  source = normalizeOmnibotMarkdown(source);
+  source = normalizeClawBotMarkdown(source);
   final hasBold = source.contains('**') || source.contains('__');
   if (!hasBold || source.contains('***') || source.contains('___')) {
     return false;
   }
-  if (source.contains('omnibot://') ||
+  if (source.contains('clawbot://') ||
       source.contains('```') ||
       source.contains('~~~') ||
       source.contains('~~') ||
@@ -539,18 +537,18 @@ bool omnibotTextCanUseStableBoldStreaming(
       !_structuredMarkdownBlockPattern.hasMatch(source) &&
       !_structuredMarkdownRulePattern.hasMatch(source) &&
       !_structuredMarkdownIndentedCodePattern.hasMatch(source) &&
-      !omnibotMarkdownContainsTableCandidate(source);
+      !clawbotMarkdownContainsTableCandidate(source);
 }
 
 /// Builds the visible portion of strong-emphasis prose without exposing its
 /// Markdown delimiters. Unclosed markers are treated as an in-progress bold
 /// span so streaming does not flash raw `**` before the closing marker arrives.
-InlineSpan omnibotBuildStreamingBoldSpan(
+InlineSpan clawbotBuildStreamingBoldSpan(
   String source,
   int visibleSourceLength,
   TextStyle style,
 ) {
-  final visibleEnd = _clampOmnibotTextToCodePointBoundary(
+  final visibleEnd = _clampClawBotTextToCodePointBoundary(
     source,
     visibleSourceLength.clamp(0, source.length),
   );
@@ -703,7 +701,7 @@ class _GlassSelectionContextMenu extends StatelessWidget {
         topSafePadding: safePadding.top,
         bottomSafePadding: safePadding.bottom,
       ),
-      child: OmniGlassPanel(
+      child: ClawBotGlassPanel(
         borderRadius: BorderRadius.circular(14),
         padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 4),
         child: Material(
@@ -715,17 +713,17 @@ class _GlassSelectionContextMenu extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
                 _GlassSelectionMenuButton(
-                  label: LegacyTextLocalizer.isEnglish ? 'Select all' : '全选',
+                  label: 'Select all',
                   onPressed: onSelectAll,
                 ),
                 const _GlassSelectionMenuDivider(),
                 _GlassSelectionMenuButton(
-                  label: LegacyTextLocalizer.isEnglish ? 'Copy' : '复制',
+                  label: 'Copy',
                   onPressed: onCopy,
                 ),
                 const _GlassSelectionMenuDivider(),
                 _GlassSelectionMenuButton(
-                  label: LegacyTextLocalizer.isEnglish ? 'Share' : '发送',
+                  label: 'Share',
                   onPressed: onShare,
                 ),
               ],
@@ -748,7 +746,7 @@ class _GlassSelectionMenuButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     return Tooltip(
       message: label,
       child: InkWell(
@@ -788,7 +786,7 @@ class _GlassSelectionMenuDivider extends StatelessWidget {
     return Container(
       width: 1,
       height: 20,
-      color: context.omniPalette.borderSubtle.withValues(alpha: 0.55),
+      color: context.clawbotPalette.borderSubtle.withValues(alpha: 0.55),
     );
   }
 }
@@ -862,16 +860,16 @@ double _clampToMenuBounds(double value, double min, double max) {
 const double _kSelectionMenuScreenPadding = 8.0;
 const double _kSelectionMenuAnchorGap = 10.0;
 
-/// 流式尾部文本（fast-path 内嵌 / 纯文本独立渲染）。
+/// Streaming tail text (fast-path embedded / plain text independently rendered).
 ///
-/// 基于 [Ticker] 的逐字透出引擎：
-/// - 输入文本仅支持前缀增长（[text] 以旧值为前缀），非前缀变化直接跳至末态
-/// - 使用 credit 累进方式以约 30 ms/字的稳定速率逐字显示
-/// - 当积压较大（>20 字）时自动加速避免显示延迟过大
-/// - 大批文字积压按剩余长度追赶，避免回复结束后仍持续数分钟透出
-/// - 整体动画仅触发本地小区域重绘，不拉动外层 markdown 子树
-class OmnibotPacedRevealText extends StatefulWidget {
-  const OmnibotPacedRevealText({
+/// The [Ticker] based verbatim out of the engine:
+///- Input text only supports prefix growth ([text] with old value), and non-presumption changes jump directly to the last state
+///- Use credit progressive to display verbatim at a steady rate of about 30 ms/word
+///- Automatic acceleration when the backlog is large (>20 words) to avoid excessive display delay
+///- A large backlog of text is chased by the remaining length, to avoid the end of the reply still lasting for several minutes to pass out
+///- The overall animation only triggers a local small area repainted, without pulling the outer markdown subtree
+class ClawBotPacedRevealText extends StatefulWidget {
+  const ClawBotPacedRevealText({
     super.key,
     required this.text,
     required this.style,
@@ -885,12 +883,12 @@ class OmnibotPacedRevealText extends StatefulWidget {
   final TextStyle style;
   final Widget? trailing;
 
-  /// 初始可见字符数。
-  /// `null`（默认）→ 从 [text.length] 开始（即全量显示，仅对后续增长做动画）。
-  /// 传入具体值（如 `0`）→ 从此长度开始逐字透出到 [text.length]。
+  /// The number of visible characters.
+  /// `null`(By default) → from [text.length] Start (i.e., full display, animation only for subsequent growth).
+  /// Incoming specific values (such as `0`) → From this length began to be verbatimized to [text.length].
   final int? initialVisibleLength;
 
-  /// 每次透出长度变化时回调，用于父级跨 flush 追踪总可见字符数。
+  /// Each time a length change is revealed, the callback is used to track the total number of visible characters across flush by the parent.
   final void Function(int revealedLength)? onRevealedLengthChanged;
 
   /// Optional formatter for the visible source prefix. It must return inline
@@ -903,28 +901,28 @@ class OmnibotPacedRevealText extends StatefulWidget {
   spanBuilder;
 
   @override
-  State<OmnibotPacedRevealText> createState() => _OmnibotPacedRevealTextState();
+  State<ClawBotPacedRevealText> createState() => _ClawBotPacedRevealTextState();
 }
 
-class _OmnibotPacedRevealTextState extends State<OmnibotPacedRevealText>
+class _ClawBotPacedRevealTextState extends State<ClawBotPacedRevealText>
     with SingleTickerProviderStateMixin {
-  // ── 透出参数 ──
-  /// 基础速率：每 30 ms 显示 1 个字符（≈33 字/秒）
+  // – to reveal the parameters –
+  /// Base rate: 1 character per 30 ms (≈33 words/second)
   static const int _kBaseIntervalMs = 30;
 
-  /// 最小帧间隔，防止热循环
+  /// Minimum frame interval to prevent heat circulation
   static const Duration _kMinFrameInterval = Duration(milliseconds: 8);
 
-  /// 积压超过此值时开始加速
+  /// The backlog starts to accelerate when it exceeds this value
   static const int _kSpeedupBacklog = 20;
 
-  /// 最大加速倍数
+  //Maximum acceleration multiple
   static const double _kMaxSpeedMultiplier = 4.0;
 
   static const int _kCatchUpBacklog = 256;
   static const int _kCatchUpIntervalUs = 180000;
 
-  // ── 状态 ──
+  // The state –
   late final Ticker _ticker;
   int _visibleLength = 0;
   Duration _lastTickTime = Duration.zero;
@@ -957,19 +955,19 @@ class _OmnibotPacedRevealTextState extends State<OmnibotPacedRevealText>
   }
 
   @override
-  void didUpdateWidget(OmnibotPacedRevealText oldWidget) {
+  void didUpdateWidget(ClawBotPacedRevealText oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (widget.text == oldWidget.text) return;
 
     if (widget.text.length > oldWidget.text.length &&
         widget.text.startsWith(oldWidget.text)) {
-      // 前缀扩展：保持当前可见长度，让 ticker 追赶新目标
+      // Presuppix extension: Keep the current visible length, allowing the ticker to catch up with the new target
       _startRevealIfNeeded();
     } else {
-      // 文本回退或整体替换：
-      // 当 initialVisibleLength 显式传入了值时（如 StreamingText fast-path
-      // 尾部推进场景），从该值重新开始逐字透出而非瞬时收敛；
-      // 未传入时保持旧行为：直接跳到全文可见。
+      // Text back or overall substitution:
+      // When initialVisibleLength is explicitly passed to a value (such as StreamingText fast-path)
+      // The tail propulsion scenario), starting from the value again verbatim rather than instantaneous convergence;
+      // Keep old behavior when not coming: jump directly to the full text visible.
       _visibleLength = (widget.initialVisibleLength ?? widget.text.length)
           .clamp(0, widget.text.length);
       _credit = 0.0;
@@ -1035,7 +1033,7 @@ class _OmnibotPacedRevealTextState extends State<OmnibotPacedRevealText>
   @override
   Widget build(BuildContext context) {
     final hasTrailing = widget.trailing != null;
-    final safeVisible = _clampOmnibotTextToCodePointBoundary(
+    final safeVisible = _clampClawBotTextToCodePointBoundary(
       widget.text,
       _visibleLength.clamp(0, widget.text.length),
     );

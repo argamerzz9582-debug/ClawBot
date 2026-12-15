@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="clawbot_flow_phase_reasoning">Intelligent reasoning</string>
+    <string name="clawbot_flow_phase_automatic">Auto-execution</string>
+    <string name="clawbot_flow_paused_label">Suspended and can be operated manually</string>
+    <string name="clawbot_flow_action_takeover">Take over</string>
+    <string name="clawbot_flow_action_stop">Stop</string>
+    <string name="clawbot_flow_action_complete">Completed</string>
+    <string name="clawbot_flow_action_continue">Continue</string>
+    <string name="clawbot_flow_stopping">is stopping.</string>
+</resources>

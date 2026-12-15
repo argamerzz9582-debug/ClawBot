@@ -69,9 +69,9 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text('访问报告的权限'), findsOneWidget);
-      expect(find.text('已允许'), findsOneWidget);
-      expect(find.text('允许'), findsNothing);
-      expect(find.text('拒绝'), findsNothing);
+      expect(find.text('allowed'), findsOneWidget);
+      expect(find.text('Allow'), findsNothing);
+      expect(find.text('Deny'), findsNothing);
       expect(find.textContaining('最终结论', findRichText: true), findsOneWidget);
 
       tester
@@ -103,8 +103,8 @@ void main() {
     await tester.pump();
 
     expect(find.text('访问报告的权限'), findsOneWidget);
-    expect(find.text('允许'), findsOneWidget);
-    expect(find.text('拒绝'), findsOneWidget);
+    expect(find.text('Allow'), findsOneWidget);
+    expect(find.text('Deny'), findsOneWidget);
     expect(
       tester
           .widget<AgentRunHeader>(find.byType(AgentRunHeader))
@@ -128,7 +128,7 @@ Widget _app(Widget child) {
     theme: AppTheme.lightTheme,
     localizationsDelegates: AppLocalizations.localizationsDelegates,
     supportedLocales: AppLocalizations.supportedLocales,
-    locale: const Locale('zh'),
+    locale: const Locale('en'),
     home: Scaffold(body: SingleChildScrollView(child: child)),
   );
 }

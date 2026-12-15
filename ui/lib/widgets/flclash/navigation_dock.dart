@@ -1,6 +1,6 @@
 // Adapted from FlClash (GPL-3.0), lib/ui/navigation_dock.dart.
 // Source: https://github.com/chen08209/FlClash/tree/7fd417fb9a9a277c6a9339a8ac87f907df7c25f7
-// OmnibotApp modifications: Flutter Material imports, IconData destinations,
+// ClawBotApp modifications: Flutter Material imports, IconData destinations,
 // the upstream solid/glass surfaces, quality modes and lifted selection lens,
 // and an axis-aware layout for the tablet rail using the same glass engine.
 // Geometry, spring simulations, lens tinting and pointer handling are retained.

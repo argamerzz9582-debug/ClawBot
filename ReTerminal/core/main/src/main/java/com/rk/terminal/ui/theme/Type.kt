@@ -9,7 +9,7 @@ import androidx.compose.ui.unit.sp
 /*
  * Typography definition for theming.
  *
- * Uses the system default font family, matching the main OmnibotApp
+ * Uses the system default font family, matching the main ClawBotApp
  * (PingFang SC / SF Pro on the Flutter side resolves to system fonts).
  */
 val Typography =

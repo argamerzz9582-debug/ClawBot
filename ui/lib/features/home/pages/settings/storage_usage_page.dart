@@ -1,12 +1,11 @@
 import 'dart:math' as math;
 
-import 'package:ui/widgets/omni_adaptive_layout.dart';
+import 'package:ui/widgets/clawbot_adaptive_layout.dart';
 import 'package:ui/widgets/flclash/page_activity.dart';
 import 'package:flutter/material.dart';
-import 'package:ui/widgets/omni_glass.dart';
+import 'package:ui/widgets/clawbot_glass.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:ui/l10n/l10n.dart';
-import 'package:ui/l10n/legacy_text_localizer.dart';
 import 'package:ui/services/storage_usage_service.dart';
 import 'package:ui/theme/theme_context.dart';
 import 'package:ui/utils/ui.dart';
@@ -61,12 +60,6 @@ class _StorageUsagePageState extends State<StorageUsagePage>
     _loadSummary();
   }
 
-  String _t(BuildContext context, String zh, String en) {
-    if (LegacyTextLocalizer.isEnglish) {
-      return en;
-    }
-    return context.trLegacy(zh);
-  }
 
   Future<void> _loadSummary({bool silent = false}) async {
     if (!await waitForPageReady() || !mounted) return;
@@ -88,11 +81,7 @@ class _StorageUsagePageState extends State<StorageUsagePage>
       if (!await waitForPageReady() || !mounted) return;
       setState(() {
         _loading = false;
-        _error = _t(
-          context,
-          '存储分析失败，请重试',
-          'Storage analysis failed, please try again',
-        );
+        _error = 'Storage analysis failed, please try again';
       });
     }
   }
@@ -122,11 +111,7 @@ class _StorageUsagePageState extends State<StorageUsagePage>
 
       if (result.success) {
         showToast(
-          _t(
-            context,
-            '已清理 ${category.name}，释放 ${_formatBytes(result.releasedBytes)}',
-            'Cleaned ${category.name}, freed ${_formatBytes(result.releasedBytes)}',
-          ),
+          'Cleaned ${category.name}, freed ${_formatBytes(result.releasedBytes)}',
           type: ToastType.success,
         );
       } else {
@@ -134,19 +119,15 @@ class _StorageUsagePageState extends State<StorageUsagePage>
         final hint = _translateHint(rawHint);
         showToast(
           hint.isNotEmpty
-              ? _t(context, '部分清理失败：$hint', 'Some cleanup failed: $hint')
-              : _t(
-                  context,
-                  '部分文件清理失败，请稍后重试',
-                  'Some files failed to clean up, please try again later',
-                ),
+              ? 'Some cleanup failed: $hint'
+              : 'Some files failed to clean up, please try again later',
           type: ToastType.error,
         );
       }
     } catch (_) {
       if (!mounted) return;
       showToast(
-        _t(context, '清理失败，请稍后重试', 'Cleanup failed, please try again later'),
+        'Cleanup failed, please try again later',
         type: ToastType.error,
       );
     } finally {
@@ -161,23 +142,19 @@ class _StorageUsagePageState extends State<StorageUsagePage>
   Future<int?> _showClearOptionsDialog(StorageUsageCategory category) async {
     int selected = 0;
     final canRetention = category.riskLevel != 'dangerous';
-    return showOmniGlassCardSheet<int>(
+    return showClawBotGlassCardSheet<int>(
       context: context,
       builder: (dialogContext) {
-        final palette = dialogContext.omniPalette;
+        final palette = dialogContext.clawbotPalette;
         return StatefulBuilder(
           builder: (dialogContext, setDialogState) {
-            return OmniGlassAlertDialog(
+            return ClawBotGlassAlertDialog(
               backgroundColor: palette.surfacePrimary,
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(16),
               ),
               title: Text(
-                _t(
-                  dialogContext,
-                  '清理 ${category.name}',
-                  'Clean ${category.name}',
-                ),
+                'Clean ${category.name}',
               ),
               content: Column(
                 mainAxisSize: MainAxisSize.min,
@@ -185,17 +162,13 @@ class _StorageUsagePageState extends State<StorageUsagePage>
                 children: [
                   Text(
                     category.cleanupHint ??
-                        _t(
-                          dialogContext,
-                          '确认清理该分类数据吗？',
-                          'Confirm cleanup for this category?',
-                        ),
+                        'Confirm cleanup for this category?',
                     style: TextStyle(color: palette.textSecondary),
                   ),
                   if (canRetention) ...[
                     const SizedBox(height: 12),
                     Text(
-                      _t(dialogContext, '清理范围', 'Cleanup scope'),
+                      'Cleanup scope',
                       style: TextStyle(
                         color: palette.textPrimary,
                         fontWeight: FontWeight.w600,
@@ -206,17 +179,17 @@ class _StorageUsagePageState extends State<StorageUsagePage>
                       spacing: 8,
                       children: [
                         ChoiceChip(
-                          label: Text(_t(dialogContext, '全部', 'All')),
+                          label: Text('All'),
                           selected: selected == 0,
                           onSelected: (_) => setDialogState(() => selected = 0),
                         ),
                         ChoiceChip(
-                          label: Text(_t(dialogContext, '7天前', '7 days ago')),
+                          label: Text('7 days ago'),
                           selected: selected == 7,
                           onSelected: (_) => setDialogState(() => selected = 7),
                         ),
                         ChoiceChip(
-                          label: Text(_t(dialogContext, '30天前', '30 days ago')),
+                          label: Text('30 days ago'),
                           selected: selected == 30,
                           onSelected: (_) =>
                               setDialogState(() => selected = 30),
@@ -229,11 +202,11 @@ class _StorageUsagePageState extends State<StorageUsagePage>
               actions: [
                 TextButton(
                   onPressed: () => Navigator.of(dialogContext).pop(null),
-                  child: Text(_t(dialogContext, '取消', 'Cancel')),
+                  child: Text('Cancel'),
                 ),
                 FilledButton(
                   onPressed: () => Navigator.of(dialogContext).pop(selected),
-                  child: Text(_t(dialogContext, '确认清理', 'Confirm cleanup')),
+                  child: Text('Confirm cleanup'),
                 ),
               ],
             );
@@ -244,21 +217,17 @@ class _StorageUsagePageState extends State<StorageUsagePage>
   }
 
   Future<void> _applyStrategy(StorageCleanupStrategyPreset preset) async {
-    final confirmed = await showOmniGlassCardSheet<bool>(
+    final confirmed = await showClawBotGlassCardSheet<bool>(
       context: context,
       builder: (dialogContext) {
-        final palette = dialogContext.omniPalette;
-        return OmniGlassAlertDialog(
+        final palette = dialogContext.clawbotPalette;
+        return ClawBotGlassAlertDialog(
           backgroundColor: palette.surfacePrimary,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(16),
           ),
           title: Text(
-            _t(
-              dialogContext,
-              '执行策略：${preset.name}',
-              'Run strategy: ${preset.name}',
-            ),
+            'Run strategy: ${preset.name}',
           ),
           content: Text(
             preset.description,
@@ -267,11 +236,11 @@ class _StorageUsagePageState extends State<StorageUsagePage>
           actions: [
             TextButton(
               onPressed: () => Navigator.of(dialogContext).pop(false),
-              child: Text(_t(dialogContext, '取消', 'Cancel')),
+              child: Text('Cancel'),
             ),
             FilledButton(
               onPressed: () => Navigator.of(dialogContext).pop(true),
-              child: Text(_t(dialogContext, '开始执行', 'Run')),
+              child: Text('Run'),
             ),
           ],
         );
@@ -300,31 +269,19 @@ class _StorageUsagePageState extends State<StorageUsagePage>
           .length;
       if (failedCount == 0) {
         showToast(
-          _t(
-            context,
-            '策略执行完成，释放 ${_formatBytes(result.releasedBytes)}',
-            'Cleanup strategy completed, freed ${_formatBytes(result.releasedBytes)}',
-          ),
+          'Cleanup strategy completed, freed ${_formatBytes(result.releasedBytes)}',
           type: ToastType.success,
         );
       } else {
         showToast(
-          _t(
-            context,
-            '策略执行完成，释放 ${_formatBytes(result.releasedBytes)}，$failedCount 项未完全成功',
-            'Cleanup strategy finished, freed ${_formatBytes(result.releasedBytes)}, $failedCount actions were incomplete',
-          ),
+          'Cleanup strategy finished, freed ${_formatBytes(result.releasedBytes)}, $failedCount actions were incomplete',
           type: ToastType.error,
         );
       }
     } catch (_) {
       if (!mounted) return;
       showToast(
-        _t(
-          context,
-          '策略执行失败，请稍后重试',
-          'Cleanup strategy failed, please try again later',
-        ),
+        'Cleanup strategy failed, please try again later',
         type: ToastType.error,
       );
     } finally {
@@ -339,14 +296,14 @@ class _StorageUsagePageState extends State<StorageUsagePage>
   @override
   Widget build(BuildContext context) {
     final summary = _summary;
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     return Scaffold(
       backgroundColor: palette.pageBackground,
       appBar: CommonAppBar(
-        title: _t(context, '存储占用', 'Storage Usage'),
+        title: 'Storage Usage',
         primary: true,
       ),
-      body: OmniContentWidth(
+      body: ClawBotContentWidth(
         child: _loading
             ? Center(
                 child: CircularProgressIndicator(
@@ -367,36 +324,24 @@ class _StorageUsagePageState extends State<StorageUsagePage>
                   ),
                   children: [
                     SettingsSectionTitle(
-                      label: _t(context, '存储概览', 'Storage overview'),
-                      subtitle: _t(
-                        context,
-                        '查看当前占用总量、可清理空间和最近变化',
-                        'Review total usage, cleanable space, and recent changes',
-                      ),
+                      label: 'Storage overview',
+                      subtitle: 'Review total usage, cleanable space, and recent changes',
                     ),
-                    OmniSettingsCard(child: _buildOverviewSection(summary)),
+                    ClawBotSettingsCard(child: _buildOverviewSection(summary)),
                     if (summary.strategyPresets.isNotEmpty) ...[
                       const SizedBox(height: 22),
                       SettingsSectionTitle(
-                        label: _t(context, '清理建议', 'Cleanup suggestions'),
-                        subtitle: _t(
-                          context,
-                          '根据当前占用情况执行推荐的清理策略',
-                          'Run recommended cleanup actions based on current usage',
-                        ),
+                        label: 'Cleanup suggestions',
+                        subtitle: 'Run recommended cleanup actions based on current usage',
                       ),
-                      OmniSettingsCard(child: _buildStrategySection(summary)),
+                      ClawBotSettingsCard(child: _buildStrategySection(summary)),
                     ],
                     const SizedBox(height: 22),
                     SettingsSectionTitle(
-                      label: _t(context, '分类占用', 'Usage by category'),
-                      subtitle: _t(
-                        context,
-                        '查看各类数据占用，并对可清理项进行处理',
-                        'Review occupied categories and clean removable data',
-                      ),
+                      label: 'Usage by category',
+                      subtitle: 'Review occupied categories and clean removable data',
                     ),
-                    OmniSettingsCard(child: _buildCategorySection(summary)),
+                    ClawBotSettingsCard(child: _buildCategorySection(summary)),
                   ],
                 ),
               ),
@@ -405,19 +350,19 @@ class _StorageUsagePageState extends State<StorageUsagePage>
   }
 
   Widget _buildErrorView() {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     return Center(
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
           Text(
-            _error ?? _t(context, '加载失败', 'Load failed'),
+            _error ?? 'Load failed',
             style: TextStyle(color: palette.textSecondary),
           ),
           const SizedBox(height: 12),
           FilledButton(
             onPressed: _loadSummary,
-            child: Text(_t(context, '重新分析', 'Analyze again')),
+            child: Text('Analyze again'),
           ),
         ],
       ),
@@ -425,7 +370,7 @@ class _StorageUsagePageState extends State<StorageUsagePage>
   }
 
   Widget _buildOverviewSection(StorageUsageSummary summary) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     final sourceText = _metricsSourceText(summary.metricsSource);
     final trend = summary.trend;
     final hasBothTotals =
@@ -445,7 +390,7 @@ class _StorageUsagePageState extends State<StorageUsagePage>
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    _t(context, '总占用', 'Total usage'),
+                    'Total usage',
                     style: TextStyle(
                       fontSize: 12,
                       color: palette.textSecondary,
@@ -466,59 +411,47 @@ class _StorageUsagePageState extends State<StorageUsagePage>
             TextButton.icon(
               onPressed: _loadSummary,
               icon: const Icon(LucideIcons.refreshCw, size: 16),
-              label: Text(_t(context, '重新分析', 'Analyze again')),
+              label: Text('Analyze again'),
             ),
           ],
         ),
         const SizedBox(height: 12),
         _buildOverviewMetricRow(
-          _t(context, '应用大小', 'App size'),
+          'App size',
           _formatBytes(summary.appBinaryBytes),
         ),
         _buildSectionDivider(),
         _buildOverviewMetricRow(
-          _t(context, '用户数据', 'User data'),
+          'User data',
           _formatBytes(summary.userDataBytes),
         ),
         _buildSectionDivider(),
         _buildOverviewMetricRow(
-          _t(context, '可清理', 'Cleanable'),
+          'Cleanable',
           _formatBytes(summary.cleanableBytes),
           valueColor: summary.cleanableBytes > 0 ? palette.accentPrimary : null,
         ),
         const SizedBox(height: 12),
         Text(
-          _t(
-            context,
-            '最后分析：${_formatDateTime(summary.generatedAt)}',
-            'Analyzed at: ${_formatDateTime(summary.generatedAt)}',
-          ),
+          'Analyzed at: ${_formatDateTime(summary.generatedAt)}',
           style: TextStyle(fontSize: 12, color: palette.textSecondary),
         ),
         const SizedBox(height: 4),
         Text(
-          _t(context, '统计口径：$sourceText', 'Metrics source: $sourceText'),
+          'Metrics source: $sourceText',
           style: TextStyle(fontSize: 12, color: palette.textSecondary),
         ),
         if (summary.packageName.isNotEmpty) ...[
           const SizedBox(height: 4),
           Text(
-            _t(
-              context,
-              '当前包名：${summary.packageName}',
-              'Package: ${summary.packageName}',
-            ),
+            'Package: ${summary.packageName}',
             style: TextStyle(fontSize: 12, color: palette.textSecondary),
           ),
         ],
         if (hasBothTotals && diffBytes != 0) ...[
           const SizedBox(height: 4),
           Text(
-            _t(
-              context,
-              '系统口径与扫描口径差异：${_signedBytes(diffBytes)}',
-              'Delta between system and scan totals: ${_signedBytes(diffBytes)}',
-            ),
+            'Delta between system and scan totals: ${_signedBytes(diffBytes)}',
             style: TextStyle(fontSize: 12, color: palette.textSecondary),
           ),
         ],
@@ -535,16 +468,8 @@ class _StorageUsagePageState extends State<StorageUsagePage>
             Expanded(
               child: Text(
                 trend.hasPrevious
-                    ? _t(
-                        context,
-                        '较上次分析：总占用 $totalDeltaText，可清理 $cleanableDeltaText',
-                        'Since last analysis: total $totalDeltaText, cleanable $cleanableDeltaText',
-                      )
-                    : _t(
-                        context,
-                        '这是首次分析，后续将展示占用变化趋势',
-                        'This is the first analysis. Trend data will appear next time.',
-                      ),
+                    ? 'Since last analysis: total $totalDeltaText, cleanable $cleanableDeltaText'
+                    : 'This is the first analysis. Trend data will appear next time.',
                 style: TextStyle(
                   fontSize: 12,
                   height: 1.5,
@@ -563,7 +488,7 @@ class _StorageUsagePageState extends State<StorageUsagePage>
     String value, {
     Color? valueColor,
   }) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 2),
       child: Row(
@@ -589,7 +514,7 @@ class _StorageUsagePageState extends State<StorageUsagePage>
   }
 
   Widget _buildSectionDivider() {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     return Divider(
       height: 1,
       thickness: 1,
@@ -600,7 +525,7 @@ class _StorageUsagePageState extends State<StorageUsagePage>
   }
 
   Widget _buildStrategySection(StorageUsageSummary summary) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     final colorScheme = Theme.of(context).colorScheme;
     final presets = summary.strategyPresets;
     if (presets.isEmpty) {
@@ -661,7 +586,7 @@ class _StorageUsagePageState extends State<StorageUsagePage>
                             ),
                           ),
                         )
-                      : Text(_t(context, '执行', 'Run')),
+                      : Text('Run'),
                 ),
               ],
             ),
@@ -677,13 +602,13 @@ class _StorageUsagePageState extends State<StorageUsagePage>
   }
 
   Widget _buildCategorySection(StorageUsageSummary summary) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     final colorScheme = Theme.of(context).colorScheme;
     final categories = summary.categories.toList();
     final colorMap = _buildCategoryColorMap(categories);
     if (categories.isEmpty) {
       return Text(
-        _t(context, '暂无可展示数据', 'No storage data available'),
+        'No storage data available',
         style: TextStyle(fontSize: 12, color: palette.textSecondary),
       );
     }
@@ -694,11 +619,7 @@ class _StorageUsagePageState extends State<StorageUsagePage>
         _buildCategoryVisualization(summary, categories, colorMap),
         const SizedBox(height: 12),
         Text(
-          _t(
-            context,
-            '最后分析：${_formatDateTime(summary.generatedAt)}',
-            'Analyzed at: ${_formatDateTime(summary.generatedAt)}',
-          ),
+          'Analyzed at: ${_formatDateTime(summary.generatedAt)}',
           style: TextStyle(fontSize: 12, color: palette.textSecondary),
         ),
         const SizedBox(height: 14),
@@ -735,7 +656,7 @@ class _StorageUsagePageState extends State<StorageUsagePage>
     List<StorageUsageCategory> categories,
     Map<String, Color> colorMap,
   ) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     final visibleCategories = categories
         .where((item) => item.bytes > 0)
         .toList();
@@ -764,7 +685,7 @@ class _StorageUsagePageState extends State<StorageUsagePage>
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              _t(context, '占用分布', 'Usage distribution'),
+              'Usage distribution',
               style: TextStyle(
                 fontSize: 13,
                 fontWeight: FontWeight.w600,
@@ -813,11 +734,7 @@ class _StorageUsagePageState extends State<StorageUsagePage>
               );
             }),
             Text(
-              _t(
-                context,
-                '饼图仅作为分类占用的快速预览，详细信息见下方列表',
-                'The pie chart is a quick preview; see the list below for details',
-              ),
+              'The pie chart is a quick preview; see the list below for details',
               style: TextStyle(fontSize: 11, color: palette.textSecondary),
             ),
           ],
@@ -849,7 +766,7 @@ class _StorageUsagePageState extends State<StorageUsagePage>
     required ColorScheme colorScheme,
     required bool isClearing,
   }) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -904,11 +821,7 @@ class _StorageUsagePageState extends State<StorageUsagePage>
                 crossAxisAlignment: WrapCrossAlignment.center,
                 children: [
                   Text(
-                    _t(
-                      context,
-                      '占比 ${percent.toStringAsFixed(1)}%',
-                      'Share ${percent.toStringAsFixed(1)}%',
-                    ),
+                    'Share ${percent.toStringAsFixed(1)}%',
                     style: TextStyle(
                       fontSize: 11,
                       color: palette.textSecondary,
@@ -917,7 +830,7 @@ class _StorageUsagePageState extends State<StorageUsagePage>
                   _buildRiskTag(category.riskLevel),
                   if (!category.cleanable)
                     Text(
-                      _t(context, '当前不可清理', 'Not cleanable'),
+                      'Not cleanable',
                       style: TextStyle(
                         fontSize: 11,
                         color: palette.textSecondary,
@@ -954,7 +867,7 @@ class _StorageUsagePageState extends State<StorageUsagePage>
                       ),
                     ),
                   )
-                : Text(_t(context, '清理', 'Clean')),
+                : Text('Clean'),
           ),
         ],
       ],
@@ -962,12 +875,12 @@ class _StorageUsagePageState extends State<StorageUsagePage>
   }
 
   Widget _buildCategoryBreakdownFlat(List<StorageUsageBreakdownEntry> entries) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          _t(context, '细项', 'Breakdown'),
+          'Breakdown',
           style: TextStyle(
             fontSize: 11,
             fontWeight: FontWeight.w600,
@@ -996,16 +909,18 @@ class _StorageUsagePageState extends State<StorageUsagePage>
 
   String _translateHint(String raw) {
     final l = context.l10n;
-    if (raw.contains('历史未释放') || raw.contains('conversation_history')) {
+    final normalized = raw.toLowerCase();
+    if (raw.contains('\u{5386}\u{53f2}\u{672a}\u{91ca}\u{653e}') ||
+        normalized.contains('conversation_history')) {
       return l.storageHintConversation;
     }
-    if (raw.contains('终端运行时被清理') || raw.contains('terminal')) {
+    if (raw.contains('\u{7ec8}\u{7aef}\u{8fd0}\u{884c}\u{65f6}\u{88ab}\u{6e05}\u{7406}') || normalized.contains('terminal')) {
       return l.storageHintTerminal;
     }
-    if (raw.contains('当前不可清理')) {
+    if (raw.contains('\u{5f53}\u{524d}\u{4e0d}\u{53ef}\u{6e05}\u{7406}') || normalized.contains('not cleanable')) {
       return l.storageHintNotCleanable;
     }
-    if (raw.contains('已跳过') || raw.contains('skipped')) {
+    if (raw.contains('\u{5df2}\u{8df3}\u{8fc7}') || normalized.contains('skipped')) {
       return l.storageHintSkipped;
     }
     return l.storageHintGeneral;
@@ -1018,24 +933,24 @@ class _StorageUsagePageState extends State<StorageUsagePage>
     late final Color fgColor;
     switch (riskLevel) {
       case 'safe':
-        text = _t(context, '低风险', 'Low risk');
+        text = 'Low risk';
         bgColor = isDark ? const Color(0xFF1D4C38) : const Color(0xFFE6F8F0);
         fgColor = isDark ? const Color(0xFF7CE2B4) : const Color(0xFF0E9F6E);
         break;
       case 'caution':
-        text = _t(context, '谨慎', 'Caution');
+        text = 'Caution';
         bgColor = isDark ? const Color(0xFF4E3C1E) : const Color(0xFFFFF4E5);
         fgColor = isDark ? const Color(0xFFFFD37A) : const Color(0xFFB76E00);
         break;
       case 'dangerous':
-        text = _t(context, '高风险', 'High risk');
+        text = 'High risk';
         bgColor = isDark ? const Color(0xFF4C2225) : const Color(0xFFFFECEC);
         fgColor = isDark ? const Color(0xFFFF9A9A) : const Color(0xFFCC3C3C);
         break;
       default:
-        text = _t(context, '只读', 'Read-only');
-        bgColor = context.omniPalette.surfaceSecondary;
-        fgColor = context.omniPalette.textSecondary;
+        text = 'Read-only';
+        bgColor = context.clawbotPalette.surfaceSecondary;
+        fgColor = context.clawbotPalette.textSecondary;
         break;
     }
     return Container(
@@ -1073,7 +988,7 @@ class _StorageUsagePageState extends State<StorageUsagePage>
     List<StorageUsageCategory> categories,
     Map<String, Color> colorMap,
   ) {
-    final fallbackColor = context.omniPalette.textTertiary;
+    final fallbackColor = context.clawbotPalette.textTertiary;
     final sorted = [...categories]..sort((a, b) => b.bytes.compareTo(a.bytes));
     if (sorted.length <= 7) {
       return sorted.map((item) {
@@ -1096,7 +1011,7 @@ class _StorageUsagePageState extends State<StorageUsagePage>
           colorMap[item.id] ?? fallbackColor,
         ),
       ),
-      _PieChartSegment(_t(context, '其他', 'Others'), tailBytes, fallbackColor),
+      _PieChartSegment('Others', tailBytes, fallbackColor),
     ];
   }
 
@@ -1109,14 +1024,10 @@ class _StorageUsagePageState extends State<StorageUsagePage>
   String _metricsSourceText(String source) {
     switch (source) {
       case 'system_storage_stats':
-        return _t(
-          context,
-          '系统统计（与系统设置更接近）',
-          'System stats (closer to Settings)',
-        );
+        return 'System stats (closer to Settings)';
       case 'filesystem_estimate':
       default:
-        return _t(context, '目录扫描估算', 'Directory scan estimate');
+        return 'Directory scan estimate';
     }
   }
 

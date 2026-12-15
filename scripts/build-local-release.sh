@@ -21,7 +21,7 @@ PUBLISH_GITHUB=0
 PUBLISH_WORKER=0
 GITHUB_REPO="${GITHUB_REPOSITORY:-}"
 GITHUB_TARGET=""
-WORKER_URL="${OMNIBOT_BACKEND_URL:-${APP_UPDATE_WORKER_URL:-$DEFAULT_WORKER_URL}}"
+WORKER_URL="${CLAWBOT_BACKEND_URL:-${APP_UPDATE_WORKER_URL:-$DEFAULT_WORKER_URL}}"
 RELEASE_TRACK=""
 RELEASE_DRAFT=""
 RELEASE_PRERELEASE=""
@@ -54,13 +54,13 @@ Options:
   --help              Show this help text.
 
 Required signing values (environment, ~/.gradle/gradle.properties, or prompt):
-  OMNI_RELEASE_STORE_PWD
-  OMNI_RELEASE_KEY_ALIAS
+  CLAWBOT_RELEASE_STORE_PWD
+  CLAWBOT_RELEASE_KEY_ALIAS
 
 Optional environment variables:
-  OMNI_RELEASE_STORE_FILE   Defaults to ./release.jks when present.
-  OMNI_RELEASE_KEY_PWD      Defaults to OMNI_RELEASE_STORE_PWD.
-  OMNI_RELEASE_*            May also be set in ~/.gradle/gradle.properties.
+  CLAWBOT_RELEASE_STORE_FILE   Defaults to ./release.jks when present.
+  CLAWBOT_RELEASE_KEY_PWD      Defaults to CLAWBOT_RELEASE_STORE_PWD.
+  CLAWBOT_RELEASE_*            May also be set in ~/.gradle/gradle.properties.
   ANDROID_SDK_ROOT          Auto-detected from local.properties when absent.
   ANDROID_NDK_HOME          Auto-detected as $ANDROID_SDK_ROOT/ndk/28.2.13676358 when absent.
   GRADLE_OPTS              Defaults to the same memory settings used in CI.
@@ -69,7 +69,7 @@ Publishing credentials are read from environment variables only, to avoid
 leaking tokens through shell history or process listings:
   GH_TOKEN or GITHUB_TOKEN
   APP_UPDATE_WORKER_TOKEN
-  OMNIBOT_BACKEND_URL      Optional override for the website backend URL.
+  CLAWBOT_BACKEND_URL      Optional override for the website backend URL.
   APP_UPDATE_WORKER_URL    Legacy override; --worker-url is also supported.
 EOF
 }
@@ -116,6 +116,26 @@ load_gradle_property_if_empty() {
       return
     fi
   done
+}
+
+load_release_signing_properties() {
+  local suffix=""
+
+  # Canonical environment > canonical Gradle > legacy environment > legacy Gradle.
+  # Loading canonical properties first prevents a stale OMNI_RELEASE_* entry in
+  # gradle.properties from being copied into an unset CLAWBOT_RELEASE_* variable.
+  for suffix in STORE_FILE STORE_PWD KEY_ALIAS KEY_PWD; do
+    load_gradle_property_if_empty "CLAWBOT_RELEASE_${suffix}"
+  done
+  for suffix in STORE_FILE STORE_PWD KEY_ALIAS KEY_PWD; do
+    load_gradle_property_if_empty "OMNI_RELEASE_${suffix}"
+  done
+  : "${CLAWBOT_RELEASE_STORE_FILE:=${OMNI_RELEASE_STORE_FILE:-}}"
+  : "${CLAWBOT_RELEASE_STORE_PWD:=${OMNI_RELEASE_STORE_PWD:-}}"
+  : "${CLAWBOT_RELEASE_KEY_ALIAS:=${OMNI_RELEASE_KEY_ALIAS:-}}"
+  : "${CLAWBOT_RELEASE_KEY_PWD:=${OMNI_RELEASE_KEY_PWD:-}}"
+  export CLAWBOT_RELEASE_STORE_FILE CLAWBOT_RELEASE_STORE_PWD
+  export CLAWBOT_RELEASE_KEY_ALIAS CLAWBOT_RELEASE_KEY_PWD
 }
 
 prompt_if_empty() {
@@ -274,8 +294,8 @@ staged_release_files() {
   local edition=""
 
   for edition in "${EDITIONS[@]}"; do
-    printf '%s\n' "$OUT_DIR/OpenOmniBot-${SAFE_REF_NAME}-${edition}.apk"
-    printf '%s\n' "$OUT_DIR/OpenOmniBot-${SAFE_REF_NAME}-${edition}.apk.sha256"
+    printf '%s\n' "$OUT_DIR/ClawBot-${SAFE_REF_NAME}-${edition}.apk"
+    printf '%s\n' "$OUT_DIR/ClawBot-${SAFE_REF_NAME}-${edition}.apk.sha256"
   done
 }
 
@@ -389,7 +409,7 @@ publish_worker_release() {
   fi
 
   for edition in "${EDITIONS[@]}"; do
-    apk_path="$OUT_DIR/OpenOmniBot-${SAFE_REF_NAME}-${edition}.apk"
+    apk_path="$OUT_DIR/ClawBot-${SAFE_REF_NAME}-${edition}.apk"
     sha_path="${apk_path}.sha256"
     apk_sha256="$(awk '{print $1}' "$sha_path")"
     sha_file_sha256="$(sha256_of "$sha_path")"
@@ -437,7 +457,7 @@ def env_bool(name: str) -> bool:
     return os.environ.get(name, "").lower() == "true"
 
 def apk_asset(edition: str) -> dict:
-    name = f"OpenOmniBot-{safe_ref}-{edition}.apk"
+    name = f"ClawBot-{safe_ref}-{edition}.apk"
     apk_path = asset_dir / name
     sha256 = (asset_dir / f"{name}.sha256").read_text(encoding="utf-8").split()[0]
     return {
@@ -660,56 +680,54 @@ fi
 preflight_publish_settings
 
 if [[ "$SKIP_BUILD" -eq 0 ]]; then
-load_gradle_property_if_empty OMNI_RELEASE_STORE_FILE
-load_gradle_property_if_empty OMNI_RELEASE_STORE_PWD
-load_gradle_property_if_empty OMNI_RELEASE_KEY_ALIAS
-load_gradle_property_if_empty OMNI_RELEASE_KEY_PWD
+  # Accept pre-rebrand properties only when no canonical value is available.
+  load_release_signing_properties
 
-if [[ -z "${OMNI_RELEASE_STORE_FILE:-}" && -f "$ROOT_DIR/release.jks" ]]; then
-  export OMNI_RELEASE_STORE_FILE="$ROOT_DIR/release.jks"
+if [[ -z "${CLAWBOT_RELEASE_STORE_FILE:-}" && -f "$ROOT_DIR/release.jks" ]]; then
+  export CLAWBOT_RELEASE_STORE_FILE="$ROOT_DIR/release.jks"
 fi
 
-if [[ -n "${OMNI_RELEASE_STORE_FILE:-}" ]]; then
-  case "$OMNI_RELEASE_STORE_FILE" in
-    "~/"*) export OMNI_RELEASE_STORE_FILE="${HOME}/${OMNI_RELEASE_STORE_FILE#~/}" ;;
+if [[ -n "${CLAWBOT_RELEASE_STORE_FILE:-}" ]]; then
+  case "$CLAWBOT_RELEASE_STORE_FILE" in
+    "~/"*) export CLAWBOT_RELEASE_STORE_FILE="${HOME}/${CLAWBOT_RELEASE_STORE_FILE#~/}" ;;
     /*) ;;
-    *) export OMNI_RELEASE_STORE_FILE="$ROOT_DIR/$OMNI_RELEASE_STORE_FILE" ;;
+    *) export CLAWBOT_RELEASE_STORE_FILE="$ROOT_DIR/$CLAWBOT_RELEASE_STORE_FILE" ;;
   esac
 fi
 
-prompt_if_empty OMNI_RELEASE_STORE_PWD "Release keystore password" 1
-prompt_if_empty OMNI_RELEASE_KEY_ALIAS "Release key alias" 0
+prompt_if_empty CLAWBOT_RELEASE_STORE_PWD "Release keystore password" 1
+prompt_if_empty CLAWBOT_RELEASE_KEY_ALIAS "Release key alias" 0
 
-if [[ -z "${OMNI_RELEASE_STORE_PWD:-}" ]]; then
-  echo "Missing OMNI_RELEASE_STORE_PWD" >&2
+if [[ -z "${CLAWBOT_RELEASE_STORE_PWD:-}" ]]; then
+  echo "Missing CLAWBOT_RELEASE_STORE_PWD" >&2
   echo "Set it in the environment, ~/.gradle/gradle.properties, or rerun without --non-interactive to enter it." >&2
   exit 1
 fi
 
-if [[ -z "${OMNI_RELEASE_KEY_ALIAS:-}" ]]; then
-  echo "Missing OMNI_RELEASE_KEY_ALIAS" >&2
+if [[ -z "${CLAWBOT_RELEASE_KEY_ALIAS:-}" ]]; then
+  echo "Missing CLAWBOT_RELEASE_KEY_ALIAS" >&2
   echo "Set it in the environment, ~/.gradle/gradle.properties, or rerun without --non-interactive to enter it." >&2
   exit 1
 fi
 
-if [[ -z "${OMNI_RELEASE_STORE_FILE:-}" ]]; then
-  echo "Missing OMNI_RELEASE_STORE_FILE and default ./release.jks was not found" >&2
+if [[ -z "${CLAWBOT_RELEASE_STORE_FILE:-}" ]]; then
+  echo "Missing CLAWBOT_RELEASE_STORE_FILE and default ./release.jks was not found" >&2
   exit 1
 fi
 
-if [[ ! -f "$OMNI_RELEASE_STORE_FILE" ]]; then
-  echo "Keystore not found: $OMNI_RELEASE_STORE_FILE" >&2
+if [[ ! -f "$CLAWBOT_RELEASE_STORE_FILE" ]]; then
+  echo "Keystore not found: $CLAWBOT_RELEASE_STORE_FILE" >&2
   exit 1
 fi
 
-if [[ -z "${OMNI_RELEASE_KEY_PWD:-}" ]]; then
-  export OMNI_RELEASE_KEY_PWD="$OMNI_RELEASE_STORE_PWD"
+if [[ -z "${CLAWBOT_RELEASE_KEY_PWD:-}" ]]; then
+  export CLAWBOT_RELEASE_KEY_PWD="$CLAWBOT_RELEASE_STORE_PWD"
 fi
 
-export ORG_GRADLE_PROJECT_OMNI_RELEASE_STORE_FILE="$OMNI_RELEASE_STORE_FILE"
-export ORG_GRADLE_PROJECT_OMNI_RELEASE_STORE_PWD="$OMNI_RELEASE_STORE_PWD"
-export ORG_GRADLE_PROJECT_OMNI_RELEASE_KEY_ALIAS="$OMNI_RELEASE_KEY_ALIAS"
-export ORG_GRADLE_PROJECT_OMNI_RELEASE_KEY_PWD="$OMNI_RELEASE_KEY_PWD"
+export ORG_GRADLE_PROJECT_CLAWBOT_RELEASE_STORE_FILE="$CLAWBOT_RELEASE_STORE_FILE"
+export ORG_GRADLE_PROJECT_CLAWBOT_RELEASE_STORE_PWD="$CLAWBOT_RELEASE_STORE_PWD"
+export ORG_GRADLE_PROJECT_CLAWBOT_RELEASE_KEY_ALIAS="$CLAWBOT_RELEASE_KEY_ALIAS"
+export ORG_GRADLE_PROJECT_CLAWBOT_RELEASE_KEY_PWD="$CLAWBOT_RELEASE_KEY_PWD"
 
 if [[ -z "${ANDROID_SDK_ROOT:-}" && -f "$ROOT_DIR/local.properties" ]]; then
   sdk_dir="$(sed -n 's/^sdk\.dir=//p' "$ROOT_DIR/local.properties" | tail -n 1)"
@@ -764,7 +782,7 @@ echo "Edition(s): ${EDITIONS[*]}"
 echo "Release ref: $REF_NAME"
 echo "Release track: $RELEASE_TRACK"
 echo "Staging dir: $OUT_DIR"
-echo "Keystore: $OMNI_RELEASE_STORE_FILE"
+echo "Keystore: $CLAWBOT_RELEASE_STORE_FILE"
 echo "Android SDK: $ANDROID_SDK_ROOT"
 echo "Android NDK: $ANDROID_NDK_HOME"
 echo "Gradle max workers: $max_workers"
@@ -781,7 +799,7 @@ for edition in "${EDITIONS[@]}"; do
   task="$(task_for_edition "$edition")"
   flutter_target="$(flutter_target_for_edition "$edition")"
   source_apk="$(apk_path_for_edition "$edition")"
-  artifact_apk="$ARTIFACT_DIR/OpenOmniBot-${edition}.apk"
+  artifact_apk="$ARTIFACT_DIR/ClawBot-${edition}.apk"
 
   echo "Building $edition release APK with $flutter_target..."
   ./gradlew \
@@ -823,8 +841,8 @@ MANIFEST_PATH="$OUT_DIR/manifest.txt"
 } > "$MANIFEST_PATH"
 
 for edition in "${EDITIONS[@]}"; do
-  source_apk="$ARTIFACT_DIR/OpenOmniBot-${edition}.apk"
-  target_apk="$OUT_DIR/OpenOmniBot-${SAFE_REF_NAME}-${edition}.apk"
+  source_apk="$ARTIFACT_DIR/ClawBot-${edition}.apk"
+  target_apk="$OUT_DIR/ClawBot-${SAFE_REF_NAME}-${edition}.apk"
 
   if [[ -f "$source_apk" ]]; then
     cp "$source_apk" "$target_apk"

@@ -1,18 +1,18 @@
 import 'package:flutter/material.dart';
-import 'package:ui/widgets/omni_segmented_slider.dart';
-import 'package:ui/widgets/omni_glass.dart';
+import 'package:ui/widgets/clawbot_segmented_slider.dart';
+import 'package:ui/widgets/clawbot_glass.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:ui/models/scheduled_task.dart';
 import 'package:ui/theme/theme_context.dart';
 import 'package:ui/l10n/legacy_text_localizer.dart';
 import 'package:ui/widgets/settings_ui.dart';
 import 'package:ui/widgets/settings_detail_sheet.dart';
-import 'package:ui/widgets/omni_circle_button.dart';
+import 'package:ui/widgets/clawbot_circle_button.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
-/// 定时任务配置底部弹窗
+/// Timed task configuration bottom pop-up window
 class ScheduleTaskSheet extends StatefulWidget {
-  /// 现有的定时任务（用于编辑）
+  /// Existing timed tasks (for editing)
   final ScheduledTask existingTask;
 
   const ScheduleTaskSheet({super.key, required this.existingTask});
@@ -20,7 +20,7 @@ class ScheduleTaskSheet extends StatefulWidget {
   @override
   State<ScheduleTaskSheet> createState() => _ScheduleTaskSheetState();
 
-  /// 显示定时任务配置弹窗
+  /// Displays the timing task configuration pop-up window
   static Future<ScheduledTask?> show({
     required BuildContext context,
     required ScheduledTask existingTask,
@@ -34,16 +34,16 @@ class ScheduleTaskSheet extends StatefulWidget {
 }
 
 class _ScheduleTaskSheetState extends State<ScheduleTaskSheet> {
-  /// 当前选择的标签页索引 (0: 固定时间, 1: 倒计时)
+  /// Currently selected tab index (0: fixed time, 1: countdown)
   int _selectedTabIndex = 0;
 
-  /// 是否每日重复
+  //Whether it is repeated daily
   bool _repeatDaily = false;
 
-  /// 固定时间
+  /// Fixed time
   TimeOfDay _selectedTime = TimeOfDay.now();
 
-  /// 倒计时分钟数
+  //Countdown minutes.
   int _countdownMinutes = 30;
 
   /// PageController for tab switching
@@ -80,15 +80,15 @@ class _ScheduleTaskSheetState extends State<ScheduleTaskSheet> {
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     final textScaler = MediaQuery.textScalerOf(context);
     final pickerHeight =
         (textScaler.scale(36) * 1.35 + textScaler.scale(15) * 1.35 + 40)
             .clamp(200.0, double.infinity)
             .toDouble();
     return SettingsDetailSheet(
-      title: LegacyTextLocalizer.isEnglish ? 'Set scheduled task' : '设置定时任务',
-      headerAction: OmniCircleButton(
+      title: 'Set scheduled task',
+      headerAction: ClawBotCircleButton(
         key: const ValueKey('schedule-task-close'),
         icon: LucideIcons.x,
         size: 40,
@@ -139,12 +139,12 @@ class _ScheduleTaskSheetState extends State<ScheduleTaskSheet> {
               children: [
                 Expanded(
                   child: Text(
-                    LegacyTextLocalizer.isEnglish ? 'Repeat daily' : '每日重复执行',
+                    'Repeat daily',
                     style: TextStyle(fontSize: 15, color: palette.textPrimary),
                   ),
                 ),
                 const SizedBox(width: 12),
-                OmniSettingsSwitch(
+                ClawBotSettingsSwitch(
                   value: _repeatDaily,
                   onToggle: (value) => setState(() => _repeatDaily = value),
                 ),
@@ -166,7 +166,7 @@ class _ScheduleTaskSheetState extends State<ScheduleTaskSheet> {
             elevation: 0,
           ),
           child: Text(
-            LegacyTextLocalizer.localize('确认'),
+            LegacyTextLocalizer.localize('Confirm'),
             style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
           ),
         ),
@@ -174,17 +174,17 @@ class _ScheduleTaskSheetState extends State<ScheduleTaskSheet> {
     );
   }
 
-  Widget _buildTabSelector() => OmniSegmentedSlider<int>(
+  Widget _buildTabSelector() => ClawBotSegmentedSlider<int>(
     keyPrefix: 'schedule-time-mode',
     value: _selectedTabIndex,
     options: [
-      OmniSegmentedOption(
+      ClawBotSegmentedOption(
         value: 0,
-        label: LegacyTextLocalizer.isEnglish ? 'Fixed time' : '固定时间',
+        label: 'Fixed time',
       ),
-      OmniSegmentedOption(
+      ClawBotSegmentedOption(
         value: 1,
-        label: LegacyTextLocalizer.isEnglish ? 'Countdown' : '倒计时',
+        label: 'Countdown',
       ),
     ],
     onChanged: (index) {
@@ -198,9 +198,9 @@ class _ScheduleTaskSheetState extends State<ScheduleTaskSheet> {
     },
   );
 
-  /// 构建固定时间选择
+  //Build a fixed-time selection
   Widget _buildFixedTimeTab() {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     return SizedBox(
       height: 200,
       child: CupertinoTheme(
@@ -209,7 +209,7 @@ class _ScheduleTaskSheetState extends State<ScheduleTaskSheet> {
           primaryColor: palette.accentPrimary,
           textTheme: CupertinoTextThemeData(
             dateTimePickerTextStyle: TextStyle(
-              fontSize: 26, // 增大字体
+              fontSize: 26, // Increase the font.
               color: palette.textPrimary,
             ),
           ),
@@ -230,23 +230,21 @@ class _ScheduleTaskSheetState extends State<ScheduleTaskSheet> {
             });
           },
           use24hFormat: true,
-          itemExtent: 40, // 增加行高
+          itemExtent: 40, // Increased height
         ),
       ),
     );
   }
 
-  /// 构建倒计时选择
+  /// Build Countdown Choices
   Widget _buildCountdownTab() {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     return Center(
       child: Row(
         children: [
           _buildCountdownButton(
             icon: LucideIcons.minus,
-            tooltip: LegacyTextLocalizer.isEnglish
-                ? 'Subtract 5 minutes'
-                : '减少 5 分钟',
+            tooltip: 'Subtract 5 minutes',
             onTap: _countdownMinutes > 5
                 ? () => setState(() => _countdownMinutes -= 5)
                 : null,
@@ -283,7 +281,7 @@ class _ScheduleTaskSheetState extends State<ScheduleTaskSheet> {
                   ),
                   const SizedBox(height: 4),
                   Text(
-                    LegacyTextLocalizer.isEnglish ? 'Execute after' : '后执行',
+                    'Execute after',
                     textAlign: TextAlign.center,
                     style: TextStyle(
                       fontSize: 15,
@@ -297,9 +295,7 @@ class _ScheduleTaskSheetState extends State<ScheduleTaskSheet> {
           const SizedBox(width: 12),
           _buildCountdownButton(
             icon: LucideIcons.plus,
-            tooltip: LegacyTextLocalizer.isEnglish
-                ? 'Add 5 minutes'
-                : '增加 5 分钟',
+            tooltip: 'Add 5 minutes',
             onTap: _countdownMinutes < 1440
                 ? () => setState(() => _countdownMinutes += 5)
                 : null,
@@ -309,9 +305,9 @@ class _ScheduleTaskSheetState extends State<ScheduleTaskSheet> {
     );
   }
 
-  /// 显示倒计时输入对话框
+  /// Display the countdown input dialog
   Future<void> _showCountdownInputDialog() async {
-    final minutes = await showOmniGlassCardSheet<int>(
+    final minutes = await showClawBotGlassCardSheet<int>(
       context: context,
       useRootNavigator: false,
       builder: (_) => _CountdownInputDialog(initialMinutes: _countdownMinutes),
@@ -323,18 +319,17 @@ class _ScheduleTaskSheetState extends State<ScheduleTaskSheet> {
     });
   }
 
-  /// 格式化倒计时显示
+  /// Format the countdown display
   String _formatCountdown(int minutes) {
-    final isEnglish = LegacyTextLocalizer.isEnglish;
     if (minutes >= 60) {
       final hours = minutes ~/ 60;
       final mins = minutes % 60;
       if (mins > 0) {
         return '${hours}h ${mins}m';
       }
-      return isEnglish ? '${hours}h' : '$hours小时';
+      return '${hours}h';
     }
-    return isEnglish ? '${minutes}m' : '$minutes分钟';
+    return '${minutes}m';
   }
 
   /// Uses the shared glass control for touch, focus and keyboard activation.
@@ -342,16 +337,16 @@ class _ScheduleTaskSheetState extends State<ScheduleTaskSheet> {
     required IconData icon,
     required String tooltip,
     required VoidCallback? onTap,
-  }) => OmniCircleButton(
+  }) => ClawBotCircleButton(
     icon: icon,
     tooltip: tooltip,
     size: 40,
     tapTargetSize: MaterialTapTargetSize.padded,
-    foregroundColor: context.omniPalette.accentPrimary,
+    foregroundColor: context.clawbotPalette.accentPrimary,
     onPressed: onTap,
   );
 
-  /// 确认创建定时任务
+  /// Confirmation of creation of timed tasks
   void _onConfirm() {
     final task = ScheduledTask(
       id: widget.existingTask.id,
@@ -374,7 +369,7 @@ class _ScheduleTaskSheetState extends State<ScheduleTaskSheet> {
       createdAt: widget.existingTask.createdAt,
     );
 
-    // 计算下次执行时间
+    // Calculate the next execution time
     final taskWithNextTime = task.copyWith(
       nextExecutionTime: task.calculateNextExecutionTime(),
     );
@@ -424,9 +419,7 @@ class _CountdownInputDialogState extends State<_CountdownInputDialog> {
     final minutes = int.tryParse(_controller.text.trim());
     if (minutes == null || minutes <= 0 || minutes > 1440) {
       setState(() {
-        _errorText = LegacyTextLocalizer.isEnglish
-            ? 'Enter minutes between 1 and 1440'
-            : '请输入 1-1440 之间的分钟数';
+        _errorText = 'Enter minutes between 1 and 1440';
       });
       return;
     }
@@ -435,7 +428,7 @@ class _CountdownInputDialogState extends State<_CountdownInputDialog> {
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     final inputBorder = OutlineInputBorder(
       borderSide: BorderSide(color: palette.borderStrong),
     );
@@ -447,11 +440,11 @@ class _CountdownInputDialogState extends State<_CountdownInputDialog> {
       onPopInvokedWithResult: (didPop, _) {
         if (didPop) _focusNode.unfocus();
       },
-      child: OmniGlassAlertDialog(
+      child: ClawBotGlassAlertDialog(
         backgroundColor: palette.surfacePrimary,
         surfaceTintColor: Colors.transparent,
         title: Text(
-          LegacyTextLocalizer.isEnglish ? 'Set countdown' : '设置倒计时',
+          'Set countdown',
           style: TextStyle(color: palette.textPrimary),
         ),
         content: Row(
@@ -464,7 +457,7 @@ class _CountdownInputDialogState extends State<_CountdownInputDialog> {
                 keyboardType: TextInputType.number,
                 style: TextStyle(color: palette.textPrimary),
                 decoration: InputDecoration(
-                  suffixText: LegacyTextLocalizer.isEnglish ? 'min' : '分钟',
+                  suffixText: 'min',
                   suffixStyle: TextStyle(color: palette.textSecondary),
                   border: inputBorder,
                   enabledBorder: inputBorder,
@@ -492,11 +485,11 @@ class _CountdownInputDialogState extends State<_CountdownInputDialog> {
         actions: [
           TextButton(
             onPressed: () => _close(),
-            child: Text(LegacyTextLocalizer.isEnglish ? 'Cancel' : '取消'),
+            child: Text('Cancel'),
           ),
           TextButton(
             onPressed: _submit,
-            child: Text(LegacyTextLocalizer.isEnglish ? 'OK' : '确定'),
+            child: Text('OK'),
           ),
         ],
       ),

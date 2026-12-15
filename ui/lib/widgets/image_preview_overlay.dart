@@ -2,8 +2,7 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
-import 'package:ui/l10n/legacy_text_localizer.dart';
-import 'package:ui/services/omnibot_resource_service.dart';
+import 'package:ui/services/clawbot_resource_service.dart';
 import 'package:ui/utils/ui.dart';
 
 /// Represents the source of an image to preview.
@@ -304,7 +303,7 @@ class _ImagePreviewPageState extends State<_ImagePreviewPage>
                   // Only the currently visible page gets a Hero tag to
                   // avoid duplicate-tag conflicts from PageView caching.
                   final tag = index == _currentIndex ? _heroTagAt(index) : null;
-                  return OmnibotInteractiveImageView(
+                  return ClawBotInteractiveImageView(
                     source: widget.sources[index],
                     onTap: _dismiss,
                     onScaleChanged: (zoomed) {
@@ -357,7 +356,7 @@ class _ImagePreviewPageState extends State<_ImagePreviewPage>
   }
 }
 
-class OmnibotInteractiveImageView extends StatefulWidget {
+class ClawBotInteractiveImageView extends StatefulWidget {
   final ImagePreviewSource source;
   final VoidCallback? onTap;
   final ValueChanged<bool>? onScaleChanged;
@@ -366,7 +365,7 @@ class OmnibotInteractiveImageView extends StatefulWidget {
   final double viewportFraction;
   final Key? previewBoundsKey;
 
-  const OmnibotInteractiveImageView({
+  const ClawBotInteractiveImageView({
     super.key,
     required this.source,
     this.onTap,
@@ -378,12 +377,12 @@ class OmnibotInteractiveImageView extends StatefulWidget {
   });
 
   @override
-  State<OmnibotInteractiveImageView> createState() =>
-      _OmnibotInteractiveImageViewState();
+  State<ClawBotInteractiveImageView> createState() =>
+      _ClawBotInteractiveImageViewState();
 }
 
-class _OmnibotInteractiveImageViewState
-    extends State<OmnibotInteractiveImageView> {
+class _ClawBotInteractiveImageViewState
+    extends State<ClawBotInteractiveImageView> {
   final TransformationController _transformController =
       TransformationController();
   ImageStream? _imageStream;
@@ -397,7 +396,7 @@ class _OmnibotInteractiveImageViewState
   }
 
   @override
-  void didUpdateWidget(covariant OmnibotInteractiveImageView oldWidget) {
+  void didUpdateWidget(covariant ClawBotInteractiveImageView oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (_isSameSource(oldWidget.source, widget.source)) {
       return;
@@ -424,18 +423,18 @@ class _OmnibotInteractiveImageViewState
     if (source is! FileImageSource) {
       return;
     }
-    final metadata = OmnibotResourceService.describePath(source.path);
+    final metadata = ClawBotResourceService.describePath(source.path);
     try {
-      final shared = await OmnibotResourceService.shareFile(
+      final shared = await ClawBotResourceService.shareFile(
         sourcePath: source.path,
         fileName: metadata.title,
         mimeType: metadata.mimeType,
       );
       if (!shared) {
-        showToast(LegacyTextLocalizer.isEnglish ? 'Share failed, please try again later' : '分享失败，请稍后重试', type: ToastType.error);
+        showToast('Share failed, please try again later', type: ToastType.error);
       }
     } catch (error) {
-      showToast(LegacyTextLocalizer.isEnglish ? 'Share failed: $error' : '分享失败：$error', type: ToastType.error);
+      showToast('Share failed: $error', type: ToastType.error);
     }
   }
 
@@ -633,7 +632,7 @@ class _OmnibotInteractiveImageViewState
       children: [
         const Icon(Icons.broken_image_outlined, size: 48, color: Colors.white54),
         const SizedBox(height: 8),
-        Text(LegacyTextLocalizer.isEnglish ? 'Unable to load image' : '无法加载图片', style: const TextStyle(color: Colors.white54, fontSize: 14)),
+        Text('Unable to load image', style: const TextStyle(color: Colors.white54, fontSize: 14)),
       ],
     );
   }

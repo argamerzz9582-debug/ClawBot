@@ -29,11 +29,11 @@ if ! command -v bash >/dev/null 2>&1 || ! command -v rg >/dev/null 2>&1; then
     exit 1
   fi
 fi
-PI_ACP_RUNTIME_ROOT="\${OMNIBOT_PI_INSTALL_ROOT:-/root/.local/share/omnibot/pi-acp}"
+PI_ACP_RUNTIME_ROOT="\${CLAWBOT_PI_INSTALL_ROOT:-/root/.local/share/clawbot/pi-acp}"
 PI_ACP_PACKAGE_DIR="$PI_ACP_RUNTIME_ROOT/versions/${digest}"
-PI_ACP_BIN_DIR="\${OMNIBOT_PI_BIN_DIR:-/root/.npm-global/bin}"
+PI_ACP_BIN_DIR="\${CLAWBOT_PI_BIN_DIR:-/root/.npm-global/bin}"
 export PI_ACP_PACKAGE_DIR PI_ACP_BIN_DIR
-node <<'OMNIBOT_PI_EXTRACT'
+node <<'CLAWBOT_PI_EXTRACT'
 const fs = require('node:fs');
 const path = require('node:path');
 const files = JSON.parse(require('node:zlib').gunzipSync(Buffer.from('${payload}', 'base64')).toString());
@@ -42,24 +42,24 @@ for (const [name, content] of Object.entries(files)) {
   fs.mkdirSync(path.dirname(destination), {recursive: true, mode: 0o700});
   fs.writeFileSync(destination, content, {mode: 0o600});
 }
-OMNIBOT_PI_EXTRACT
+CLAWBOT_PI_EXTRACT
 if ! node "$PI_ACP_PACKAGE_DIR/dist/index.js" --health >/dev/null 2>&1; then
   (
     cd "$PI_ACP_PACKAGE_DIR"
-    npm ci --omit=dev --ignore-scripts --no-audit --no-fund --registry="\${OMNIBOT_NPM_REGISTRY:-https://registry.npmmirror.com}" ||
+    npm ci --omit=dev --ignore-scripts --no-audit --no-fund --registry="\${CLAWBOT_NPM_REGISTRY:-https://registry.npmmirror.com}" ||
       npm ci --omit=dev --ignore-scripts --no-audit --no-fund --registry=https://registry.npmjs.org
   )
 fi
 node "$PI_ACP_PACKAGE_DIR/dist/index.js" --health
-node <<'OMNIBOT_PI_LAUNCHER'
+node <<'CLAWBOT_PI_LAUNCHER'
 const fs = require('node:fs');
 const path = require('node:path');
 const quote = value => "'" + value.replaceAll("'", "'\\\"'\\\"'") + "'";
 fs.mkdirSync(process.env.PI_ACP_BIN_DIR, {recursive: true});
-const launcher = path.join(process.env.PI_ACP_BIN_DIR, 'omnibot-pi-acp');
+const launcher = path.join(process.env.PI_ACP_BIN_DIR, 'clawbot-pi-acp');
 fs.writeFileSync(launcher + '.next', '#!/bin/sh\\nexec node ' + quote(path.join(process.env.PI_ACP_PACKAGE_DIR, 'dist/index.js')) + ' "$@"\\n', {mode: 0o755});
 fs.renameSync(launcher + '.next', launcher);
-OMNIBOT_PI_LAUNCHER
+CLAWBOT_PI_LAUNCHER
 `;
 const asset = join(repo, "app/src/main/assets/acp/install/pi.sh");
 const catalogPath = join(repo, "app/src/main/assets/acp/agents.json");

@@ -31,10 +31,10 @@ class _SvgTestAssetBundle extends CachingAssetBundle {
 }
 
 void main() {
-  setUp(() => LegacyTextLocalizer.setResolvedLocale(const Locale('zh')));
+  setUp(() => LegacyTextLocalizer.setResolvedLocale(const Locale('en')));
   tearDown(LegacyTextLocalizer.clearResolvedLocale);
   const assistCoreChannel = MethodChannel(
-    'cn.com.omnimind.bot/AssistCoreEvent',
+    'com.clawbot.ai/AssistCoreEvent',
   );
 
   TestWidgetsFlutterBinding.ensureInitialized();

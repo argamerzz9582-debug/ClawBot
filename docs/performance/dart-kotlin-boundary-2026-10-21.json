@@ -14,7 +14,7 @@
     "nativeMode": "debug, unminified",
     "buildJdk": 17,
     "unitTestJdk": 21,
-    "applicationId": "cn.com.omnimind.bot.boundaryperf",
+    "applicationId": "com.clawbot.ai.boundaryperf",
     "legacyReferenceIncludedInBothApks": true
   },
   "dataset": {
@@ -713,14 +713,14 @@
       "skipped": 0,
       "officeSuites": [
         {
-          "suite": "cn.com.omnimind.bot.resource.OfficeDocumentPreviewRepositoryTest",
+          "suite": "com.clawbot.ai.resource.OfficeDocumentPreviewRepositoryTest",
           "tests": 18,
           "failures": 0,
           "errors": 0,
           "skipped": 0
         },
         {
-          "suite": "cn.com.omnimind.bot.ui.channel.FileSaveChannelOfficePreviewTest",
+          "suite": "com.clawbot.ai.ui.channel.FileSaveChannelOfficePreviewTest",
           "tests": 2,
           "failures": 0,
           "errors": 0,

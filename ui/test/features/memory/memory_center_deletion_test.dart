@@ -10,7 +10,7 @@ import 'package:ui/widgets/selection_bottom_bar.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
-  const channel = MethodChannel('cn.com.omnimind.bot/AssistCoreEvent');
+  const channel = MethodChannel('com.clawbot.ai/AssistCoreEvent');
   final messenger =
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
   late List<Map<String, Object>> entries;
@@ -94,7 +94,7 @@ void main() {
             .onDeletePressed!();
         await finishDialogTransition(tester);
         expect(deletes, isEmpty);
-        expect(find.text('删除短期记忆？'), findsOneWidget);
+        expect(find.text('Delete short-term memories?'), findsOneWidget);
         await tester.tap(find.text('Delete').last);
         for (var i = 0; i < 6; i++) {
           await tester.pump(const Duration(milliseconds: 100));
@@ -136,7 +136,7 @@ void main() {
       for (var frame = 0; frame < 10; frame++) {
         await tester.pump(const Duration(milliseconds: 100));
       }
-      expect(find.text('删除短期记忆？'), findsNothing);
+      expect(find.text('Delete short-term memories?'), findsNothing);
       expect(deletes, isEmpty);
       expect(entries.length, 2);
       await tester.pumpWidget(const SizedBox());

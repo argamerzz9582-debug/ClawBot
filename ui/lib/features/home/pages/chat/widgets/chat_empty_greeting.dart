@@ -7,17 +7,6 @@ import 'package:ui/features/home/widgets/home_quick_prompt_icon.dart';
 import 'package:ui/services/home_greeting_settings_service.dart';
 import 'package:ui/theme/theme_context.dart';
 
-const List<String> _kChatGreetingWordsZh = <String>[
-  '聊天',
-  '执行',
-  '构建',
-  '探索',
-  '规划',
-  '总结',
-  '检索',
-  '记忆',
-];
-
 const List<String> _kChatGreetingWordsEn = <String>[
   'chat',
   'execute',
@@ -57,8 +46,7 @@ class ChatEmptyGreeting extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isEnglish = Localizations.localeOf(context).languageCode != 'zh';
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     final primaryColor = primaryTextColor ?? palette.textPrimary;
     final secondaryColor = secondaryTextColor ?? palette.textSecondary;
     final keywordColor = accentColor ?? palette.accentPrimary;
@@ -66,15 +54,13 @@ class ChatEmptyGreeting extends StatelessWidget {
         MediaQuery.maybeDisableAnimationsOf(context) ?? false;
     final resolvedAgentName = agentName?.trim() ?? '';
     final displayAgentName = resolvedAgentName.isEmpty
-        ? (isEnglish ? 'Omnibot' : '小万')
+        ? 'ClawBot'
         : resolvedAgentName;
-    final headline = isEnglish
-        ? "Hi 👋, I'm $displayAgentName"
-        : '你好👋，我是$displayAgentName';
-    final prefix = isEnglish ? 'I can help you' : '我可以帮助你';
+    final headline = "Hi 👋, I'm $displayAgentName";
+    final prefix = 'I can help you';
     final workspaceName = agentWorkspaceName?.trim() ?? '';
     final useAgentWorkspaceGreeting = workspaceName.isNotEmpty;
-    final words = isEnglish ? _kChatGreetingWordsEn : _kChatGreetingWordsZh;
+    final words = _kChatGreetingWordsEn;
     final fontSize = compact ? 17.0 : 19.0;
     final headlineStyle = TextStyle(
       color: primaryColor,
@@ -96,25 +82,22 @@ class ChatEmptyGreeting extends StatelessWidget {
       fontWeight: FontWeight.w400,
       height: 1.3,
       letterSpacing: 0,
-      fontFamily: isEnglish ? 'Georgia' : 'Noto Serif CJK SC',
+      fontFamily: 'Georgia',
       fontFamilyFallback: const <String>[
+        'Times New Roman',
+        'Noto Serif',
+        'serif',
+        // User-provided workspace names can still contain CJK glyphs.
         'Noto Serif CJK SC',
         'Source Han Serif SC',
         'Songti SC',
         'STSong',
-        'Georgia',
-        'Times New Roman',
-        'serif',
       ],
     );
 
     final greetingSemanticsLabel = useAgentWorkspaceGreeting
-        ? (isEnglish
-              ? '$headline\nWhat can we do in $workspaceName?'
-              : '$headline\n可以在$workspaceName中做点什么')
-        : (isEnglish
-              ? "$headline\nI can help you chat, execute, build, and explore."
-              : '$headline\n我可以帮助你聊天、执行、构建和探索。');
+        ? '$headline\nWhat can we do in $workspaceName?'
+        : ("$headline\nI can help you chat, execute, build, and explore.");
 
     return TweenAnimationBuilder<double>(
       tween: Tween<double>(begin: 0, end: 1),
@@ -162,7 +145,7 @@ class ChatEmptyGreeting extends StatelessWidget {
                         runSpacing: 2,
                         children: [
                           Text(
-                            isEnglish ? 'What can we do in' : '可以在',
+                            'What can we do in',
                             style: helperStyle,
                           ),
                           _AgentWorkspaceNameButton(
@@ -170,7 +153,7 @@ class ChatEmptyGreeting extends StatelessWidget {
                             style: keywordStyle,
                             onTap: onAgentWorkspaceTap,
                           ),
-                          Text(isEnglish ? '?' : '中做点什么', style: helperStyle),
+                          Text('?', style: helperStyle),
                         ],
                       )
                     else
@@ -325,11 +308,11 @@ class _RandomQuickPromptPillsState extends State<_RandomQuickPromptPills> {
             prompt.prompt,
             prompt.promptEn ?? '',
             prompt.iconKey,
-          ].join('\u0001'),
+          ].join('\u{0001}'),
         )
-        .join('\u0002');
-    final pinnedSignature = widget.pinnedQuickPromptIds.join('\u0003');
-    return '$promptSignature\u0004$pinnedSignature';
+        .join('\u{0002}');
+    final pinnedSignature = widget.pinnedQuickPromptIds.join('\u{0003}');
+    return '$promptSignature\u{0004}$pinnedSignature';
   }
 
   @override
@@ -374,7 +357,7 @@ class _QuickPromptPill extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final label = prompt.resolveTitle(context);
+    final label = prompt.resolveTitle();
     final backgroundColor = accentColor.withValues(
       alpha: context.isDarkTheme ? 0.13 : 0.09,
     );

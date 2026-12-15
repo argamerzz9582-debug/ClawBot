@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:ui/widgets/omni_adaptive_layout.dart';
-import 'package:ui/widgets/omni_segmented_slider.dart';
-import 'package:ui/widgets/omni_glass.dart';
+import 'package:ui/widgets/clawbot_adaptive_layout.dart';
+import 'package:ui/widgets/clawbot_segmented_slider.dart';
+import 'package:ui/widgets/clawbot_glass.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:ui/features/task/pages/scheduled_tasks/widgets/schedule_task_sheet.dart';
 import 'package:ui/models/scheduled_task.dart';
@@ -15,7 +15,7 @@ import 'package:ui/widgets/common_app_bar.dart';
 import 'package:ui/widgets/settings_ui.dart';
 import 'package:ui/l10n/legacy_text_localizer.dart';
 
-/// 定时任务列表页面
+/// Timed task list page
 class ScheduledTaskListPage extends StatefulWidget {
   const ScheduledTaskListPage({super.key, this.initialTab});
 
@@ -140,11 +140,11 @@ class _ScheduledTaskListPageState extends State<ScheduledTaskListPage> {
   }
 
   Future<void> _deleteScheduledTask(ScheduledTask task) async {
-    final confirmed = await showOmniGlassCardSheet<bool>(
+    final confirmed = await showClawBotGlassCardSheet<bool>(
       context: context,
       builder: (context) {
-        final palette = context.omniPalette;
-        return OmniGlassAlertDialog(
+        final palette = context.clawbotPalette;
+        return ClawBotGlassAlertDialog(
           backgroundColor: context.isDarkTheme ? palette.surfacePrimary : null,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(18),
@@ -153,27 +153,25 @@ class _ScheduledTaskListPageState extends State<ScheduledTaskListPage> {
                 : BorderSide.none,
           ),
           title: Text(
-            LegacyTextLocalizer.isEnglish ? 'Delete scheduled task' : '删除定时任务',
+            'Delete scheduled task',
             style: TextStyle(color: palette.textPrimary),
           ),
           content: Text(
-            LegacyTextLocalizer.isEnglish
-                ? 'Are you sure you want to delete the scheduled task "${task.title}"?'
-                : '确定要删除"${task.title}"的定时任务吗？',
+            'Are you sure you want to delete the scheduled task "${task.title}"?',
             style: TextStyle(color: palette.textSecondary),
           ),
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(context, false),
               child: Text(
-                LegacyTextLocalizer.localize('取消'),
+                LegacyTextLocalizer.localize('Cancel'),
                 style: TextStyle(color: palette.textSecondary),
               ),
             ),
             TextButton(
               onPressed: () => Navigator.pop(context, true),
               style: TextButton.styleFrom(foregroundColor: AppColors.alertRed),
-              child: Text(LegacyTextLocalizer.isEnglish ? 'Delete' : '删除'),
+              child: Text('Delete'),
             ),
           ],
         );
@@ -189,18 +187,16 @@ class _ScheduledTaskListPageState extends State<ScheduledTaskListPage> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(
-              LegacyTextLocalizer.isEnglish
-                  ? 'Scheduled task deleted'
-                  : '定时任务已删除',
+              'Scheduled task deleted',
             ),
             behavior: SnackBarBehavior.floating,
             backgroundColor: context.isDarkTheme
-                ? context.omniPalette.surfaceElevated
+                ? context.clawbotPalette.surfaceElevated
                 : AppColors.text.withValues(alpha: 0.8),
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(8),
               side: context.isDarkTheme
-                  ? BorderSide(color: context.omniPalette.borderSubtle)
+                  ? BorderSide(color: context.clawbotPalette.borderSubtle)
                   : BorderSide.none,
             ),
             margin: const EdgeInsets.all(16),
@@ -212,11 +208,11 @@ class _ScheduledTaskListPageState extends State<ScheduledTaskListPage> {
   }
 
   Future<void> _deleteExactAlarm(_AgentExactAlarmItem alarm) async {
-    final confirmed = await showOmniGlassCardSheet<bool>(
+    final confirmed = await showClawBotGlassCardSheet<bool>(
       context: context,
       builder: (context) {
-        final palette = context.omniPalette;
-        return OmniGlassAlertDialog(
+        final palette = context.clawbotPalette;
+        return ClawBotGlassAlertDialog(
           backgroundColor: context.isDarkTheme ? palette.surfacePrimary : null,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(18),
@@ -225,27 +221,25 @@ class _ScheduledTaskListPageState extends State<ScheduledTaskListPage> {
                 : BorderSide.none,
           ),
           title: Text(
-            LegacyTextLocalizer.isEnglish ? 'Delete alarm' : '删除闹钟',
+            'Delete alarm',
             style: TextStyle(color: palette.textPrimary),
           ),
           content: Text(
-            LegacyTextLocalizer.isEnglish
-                ? 'Are you sure you want to delete "${alarm.title}"?'
-                : '确定要删除"${alarm.title}"吗？',
+            'Are you sure you want to delete "${alarm.title}"?',
             style: TextStyle(color: palette.textSecondary),
           ),
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(context, false),
               child: Text(
-                LegacyTextLocalizer.localize('取消'),
+                LegacyTextLocalizer.localize('Cancel'),
                 style: TextStyle(color: palette.textSecondary),
               ),
             ),
             TextButton(
               onPressed: () => Navigator.pop(context, true),
               style: TextButton.styleFrom(foregroundColor: AppColors.alertRed),
-              child: Text(LegacyTextLocalizer.isEnglish ? 'Delete' : '删除'),
+              child: Text('Delete'),
             ),
           ],
         );
@@ -262,16 +256,14 @@ class _ScheduledTaskListPageState extends State<ScheduledTaskListPage> {
     if (deleted) {
       await _reloadExactAlarmsOnly();
       showToast(
-        LegacyTextLocalizer.isEnglish ? 'Alarm deleted' : '闹钟已删除',
+        'Alarm deleted',
         type: ToastType.success,
       );
       return;
     }
 
     showToast(
-      LegacyTextLocalizer.isEnglish
-          ? 'Failed to delete alarm, please try again later'
-          : '删除闹钟失败，请稍后重试',
+      'Failed to delete alarm, please try again later',
       type: ToastType.error,
     );
   }
@@ -304,21 +296,21 @@ class _ScheduledTaskListPageState extends State<ScheduledTaskListPage> {
             child: Container(
               padding: const EdgeInsets.all(12),
               decoration: BoxDecoration(
-                color: rootContext.omniPalette.surfacePrimary,
+                color: rootContext.clawbotPalette.surfacePrimary,
                 borderRadius: BorderRadius.circular(22),
-                border: Border.all(color: rootContext.omniPalette.borderSubtle),
+                border: Border.all(color: rootContext.clawbotPalette.borderSubtle),
               ),
               child: Row(
                 children: [
                   Container(
                     padding: const EdgeInsets.all(8),
                     decoration: BoxDecoration(
-                      color: rootContext.omniPalette.surfaceSecondary,
+                      color: rootContext.clawbotPalette.surfaceSecondary,
                       shape: BoxShape.circle,
                     ),
                     child: Icon(
                       Icons.alarm_on,
-                      color: rootContext.omniPalette.textPrimary,
+                      color: rootContext.clawbotPalette.textPrimary,
                       size: 20,
                     ),
                   ),
@@ -329,23 +321,19 @@ class _ScheduledTaskListPageState extends State<ScheduledTaskListPage> {
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         Text(
-                          LegacyTextLocalizer.isEnglish
-                              ? 'Scheduled task updated'
-                              : '定时任务已更新',
+                          'Scheduled task updated',
                           style: TextStyle(
                             fontSize: 14,
                             fontWeight: FontWeight.w600,
-                            color: rootContext.omniPalette.textPrimary,
+                            color: rootContext.clawbotPalette.textPrimary,
                           ),
                         ),
                         const SizedBox(height: 2),
                         Text(
-                          LegacyTextLocalizer.isEnglish
-                              ? 'Will execute at ${task.getDisplayTimeText()}'
-                              : '将在 ${task.getDisplayTimeText()} 执行',
+                          'Will execute at ${task.getDisplayTimeText()}',
                           style: TextStyle(
                             fontSize: 12,
-                            color: rootContext.omniPalette.textSecondary,
+                            color: rootContext.clawbotPalette.textSecondary,
                           ),
                         ),
                       ],
@@ -387,14 +375,14 @@ class _ScheduledTaskListPageState extends State<ScheduledTaskListPage> {
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     return Scaffold(
       backgroundColor: palette.pageBackground,
       appBar: CommonAppBar(
-        title: LegacyTextLocalizer.isEnglish ? 'Scheduled' : '定时',
+        title: 'Scheduled',
         primary: true,
       ),
-      body: OmniContentWidth(
+      body: ClawBotContentWidth(
         child: Column(
           children: [
             const SizedBox(height: 8),
@@ -422,17 +410,17 @@ class _ScheduledTaskListPageState extends State<ScheduledTaskListPage> {
 
   Widget _buildTabSwitcher() => Padding(
     padding: const EdgeInsets.symmetric(horizontal: 16),
-    child: OmniSegmentedSlider<int>(
+    child: ClawBotSegmentedSlider<int>(
       value: _currentTab,
       keyPrefix: 'scheduled-view',
       options: [
-        OmniSegmentedOption(
+        ClawBotSegmentedOption(
           value: _scheduleTab,
-          label: LegacyTextLocalizer.isEnglish ? 'Scheduled Tasks' : '定时任务',
+          label: 'Scheduled Tasks',
         ),
-        OmniSegmentedOption(
+        ClawBotSegmentedOption(
           value: _alarmTab,
-          label: LegacyTextLocalizer.isEnglish ? 'Alarms' : '闹钟列表',
+          label: 'Alarms',
         ),
       ],
       onChanged: _switchTab,
@@ -465,7 +453,7 @@ class _ScheduledTaskListPageState extends State<ScheduledTaskListPage> {
   }
 
   Widget _buildScheduledEmptyState() {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     return Center(
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
@@ -481,7 +469,7 @@ class _ScheduledTaskListPageState extends State<ScheduledTaskListPage> {
           ),
           const SizedBox(height: 16),
           Text(
-            LegacyTextLocalizer.isEnglish ? 'No scheduled tasks' : '暂无定时任务',
+            'No scheduled tasks',
             style: TextStyle(
               fontSize: 16,
               color: context.isDarkTheme
@@ -491,9 +479,7 @@ class _ScheduledTaskListPageState extends State<ScheduledTaskListPage> {
           ),
           const SizedBox(height: 8),
           Text(
-            LegacyTextLocalizer.isEnglish
-                ? 'Tap the alarm icon in task records to add'
-                : '在任务记录中点击闹钟图标添加',
+            'Tap the alarm icon in task records to add',
             style: TextStyle(
               fontSize: 14,
               color: context.isDarkTheme
@@ -507,7 +493,7 @@ class _ScheduledTaskListPageState extends State<ScheduledTaskListPage> {
   }
 
   Widget _buildAlarmEmptyState() {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     return Center(
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
@@ -521,7 +507,7 @@ class _ScheduledTaskListPageState extends State<ScheduledTaskListPage> {
           ),
           const SizedBox(height: 16),
           Text(
-            LegacyTextLocalizer.isEnglish ? 'No in-app alarms' : '暂无应用内闹钟',
+            'No in-app alarms',
             style: TextStyle(
               fontSize: 16,
               color: context.isDarkTheme
@@ -531,9 +517,7 @@ class _ScheduledTaskListPageState extends State<ScheduledTaskListPage> {
           ),
           const SizedBox(height: 8),
           Text(
-            LegacyTextLocalizer.isEnglish
-                ? 'Alarms created via Agent will appear here'
-                : '通过统一 Agent 创建 exact_alarm 后会显示在这里',
+            'Alarms created via Agent will appear here',
             style: TextStyle(
               fontSize: 14,
               color: context.isDarkTheme
@@ -561,13 +545,13 @@ class _ScheduledTaskListPageState extends State<ScheduledTaskListPage> {
   }
 
   Widget _buildAlarmItem(_AgentExactAlarmItem alarm) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     final triggerAt = DateTime.fromMillisecondsSinceEpoch(
       alarm.triggerAtMillis,
     );
     final timeText = _formatDateTime(triggerAt);
 
-    return OmniSettingsCard(
+    return ClawBotSettingsCard(
       padding: const EdgeInsets.all(14),
       child: Row(
         children: [
@@ -633,7 +617,7 @@ class _ScheduledTaskListPageState extends State<ScheduledTaskListPage> {
   }
 
   Widget _buildTaskItem(ScheduledTask task) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     final isExpired = _isTaskExpired(task);
     final titleColor = isExpired ? palette.textTertiary : palette.textPrimary;
     final secondaryTextColor = isExpired
@@ -643,7 +627,7 @@ class _ScheduledTaskListPageState extends State<ScheduledTaskListPage> {
         ? palette.textTertiary
         : palette.accentPrimary;
 
-    return OmniSettingsCard(
+    return ClawBotSettingsCard(
       padding: const EdgeInsets.all(14),
       color: isExpired ? palette.surfaceSecondary : palette.surfacePrimary,
       child: Stack(
@@ -693,9 +677,7 @@ class _ScheduledTaskListPageState extends State<ScheduledTaskListPage> {
                         if (!task.notificationEnabled) ...[
                           const SizedBox(width: 6),
                           Text(
-                            Localizations.localeOf(context).languageCode == 'en'
-                                ? 'Notifications off'
-                                : '通知关闭',
+                            'Notifications off',
                             style: TextStyle(
                               fontSize: 10.5,
                               color: secondaryTextColor,
@@ -749,7 +731,7 @@ class _ScheduledTaskListPageState extends State<ScheduledTaskListPage> {
                               borderRadius: BorderRadius.circular(6),
                             ),
                             child: Text(
-                              LegacyTextLocalizer.localize('每日'),
+                              LegacyTextLocalizer.localize('Daily'),
                               style: TextStyle(
                                 fontSize: 10,
                                 color: accentColor,
@@ -793,7 +775,7 @@ class _ScheduledTaskListPageState extends State<ScheduledTaskListPage> {
   }
 
   Widget _buildTaskIcon({required bool isExpired}) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     return Container(
       width: 24,
       height: 24,

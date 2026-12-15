@@ -18,7 +18,7 @@ export function LoginView({ initialToken, busy, error, onLogin }: LoginViewProps
 
   return (
     <main className="login-view">
-      <section className="login-panel" aria-label="登录">
+      <section className="login-panel" aria-label="Sign in">
         <form className="login-form" onSubmit={submit}>
           <label htmlFor="token-input">Server Token</label>
           <input
@@ -32,7 +32,7 @@ export function LoginView({ initialToken, busy, error, onLogin }: LoginViewProps
             required
           />
           <button className="primary-button" type="submit" disabled={busy}>
-            {busy ? "正在连接…" : "连接"}
+            {busy ? "Connecting…" : "Connect"}
           </button>
         </form>
         <p className="form-error" role="alert">{error}</p>

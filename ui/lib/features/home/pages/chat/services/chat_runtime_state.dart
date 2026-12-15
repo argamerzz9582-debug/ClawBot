@@ -26,8 +26,8 @@ class _StreamingTextBatchState {
   bool get reachedFlushThreshold =>
       pendingChunkCount >= _kStreamingTextChunkFlushThreshold;
 
-  /// 自上次 flush 以来的新增文本中是否包含换行符。
-  /// 遇到换行时立即 flush，确保 markdown 块级元素（段落、列表等）及时渲染。
+  /// Does the new text since the last flush contain a newline character?
+  /// Immediately flush when encountering newlines, ensure that markdown block-level elements (paragraphs, lists, etc.) are rendered in a timely manner.
   bool get containsNewlineSinceFlush {
     if (latestText.length <= lastFlushedText.length) return false;
     return latestText.indexOf('\n', lastFlushedText.length) >= 0;
@@ -137,7 +137,7 @@ class ChatConversationRuntimeState {
   /// Events that reached the ACP projection without enough identity to be
   /// safely attached to a turn. Keep a metadata-only trail instead
   /// of guessing the current run (which can merge a late Harness event into a
-  /// newer Xiaowan turn).  The payload deliberately excludes text/tool args.
+  /// newer ClawBot turn).  The payload deliberately excludes text/tool args.
   final List<Map<String, dynamic>> acpCompatibilityDiagnostics =
       <Map<String, dynamic>>[];
   bool acpCompatibilityWarningShown = false;

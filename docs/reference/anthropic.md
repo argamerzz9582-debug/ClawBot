@@ -1,21 +1,20 @@
-# 提示词缓存
+# Prompt caching
 
-通过允许从提示词中的特定前缀恢复来优化 API 使用。这显著减少了重复任务或具有一致元素的提示词的处理时间和成本。
-
+<!-- Canonical English snapshot: https://github.com/thevibeworks/claude-code-docs/blob/6c565dd0d641a5769ef1e58337ad00ded1ccd64b/content/en/build-with-claude/prompt-caching.md -->
 ---
 
-提示词缓存通过允许从提示词中的特定前缀恢复来优化您的 API 使用。这显著减少了重复任务或具有一致元素的提示词的处理时间和成本。
+Prompt caching optimizes your API usage by allowing resuming from specific prefixes in your prompts. This significantly reduces processing time and costs for repetitive tasks or prompts with consistent elements.
 
 <Note>
 This feature is eligible for [Zero Data Retention (ZDR)](/docs/en/build-with-claude/api-and-data-retention). When your organization has a ZDR arrangement, data sent through this feature is not stored after the API response is returned.
 </Note>
 
-有两种方式可以启用提示词缓存：
+There are two ways to enable prompt caching:
 
-- **[自动缓存](#automatic-caching)**：在请求的顶级添加单个 `cache_control` 字段。系统自动将缓存断点应用于最后一个可缓存块，并随着对话增长而向前移动。最适合多轮对话，其中不断增长的消息历史应该自动缓存。
-- **[显式缓存断点](#explicit-cache-breakpoints)**：直接在单个内容块上放置 `cache_control`，以对缓存内容进行细粒度控制。
+- **[Automatic caching](#automatic-caching)**: Add a single `cache_control` field at the top level of your request. The system automatically applies the cache breakpoint to the last cacheable block and moves it forward as conversations grow. Best for multi-turn conversations where the growing message history should be cached automatically.
+- **[Explicit cache breakpoints](#explicit-cache-breakpoints)**: Place `cache_control` directly on individual content blocks for fine-grained control over exactly what gets cached.
 
-最简单的开始方式是使用自动缓存：
+The simplest way to start is with automatic caching:
 
 <CodeGroup>
 
@@ -228,44 +227,44 @@ puts response.usage
 ```
 </CodeGroup>
 
-使用自动缓存，系统会缓存所有内容直到并包括最后一个可缓存块。在后续请求中使用相同前缀时，缓存的内容会自动重用。
+With automatic caching, the system caches all content up to and including the last cacheable block. On subsequent requests with the same prefix, cached content is reused automatically.
 
 ---
 
-## 提示词缓存如何工作
+## How prompt caching works
 
-当您发送启用了提示词缓存的请求时：
+When you send a request with prompt caching enabled:
 
-1. 系统检查提示词前缀（直到指定的缓存断点）是否已从最近的查询中缓存。
-2. 如果找到，它使用缓存版本，减少处理时间和成本。
-3. 否则，它处理完整提示词，并在响应开始后缓存前缀。
+1. The system checks if a prompt prefix, up to a specified cache breakpoint, is already cached from a recent query.
+2. If found, it uses the cached version, reducing processing time and costs.
+3. Otherwise, it processes the full prompt and caches the prefix once the response begins.
 
-这对以下情况特别有用：
-- 包含许多示例的提示词
-- 大量上下文或背景信息
-- 具有一致指令的重复任务
-- 长多轮对话
+This is especially useful for:
+- Prompts with many examples
+- Large amounts of context or background information
+- Repetitive tasks with consistent instructions
+- Long multi-turn conversations
 
-默认情况下，缓存的生命周期为 5 分钟。每次使用缓存的内容时，缓存都会以无额外成本的方式刷新。
+By default, the cache has a 5-minute lifetime. The cache is refreshed for no additional cost each time the cached content is used.
 
 <Note>
-如果您发现 5 分钟太短，Anthropic 还提供 1 小时缓存时长 [需额外付费](#pricing)。
+If you find that 5 minutes is too short, Anthropic also offers a 1-hour cache duration [at additional cost](#pricing).
 
-有关更多信息，请参阅 [1 小时缓存时长](#1-hour-cache-duration)。
+For more information, see [1-hour cache duration](#1-hour-cache-duration).
 </Note>
 
 <Tip>
-  **提示词缓存缓存完整前缀**
+  **Prompt caching caches the full prefix**
 
-提示词缓存引用整个提示词 - `tools`、`system` 和 `messages`（按该顺序）直到并包括用 `cache_control` 指定的块。
+Prompt caching references the entire prompt - `tools`, `system`, and `messages` (in that order) up to and including the block designated with `cache_control`.
 
 </Tip>
 
 ---
 
-## 定价
+## Pricing
 
-提示词缓存引入了新的定价结构。下表显示了每个支持的模型的每百万个令牌的价格：
+Prompt caching introduces a new pricing structure. The table below shows the price per million tokens for each supported model:
 
 | Model             | Base Input Tokens | 5m Cache Writes | 1h Cache Writes | Cache Hits & Refreshes | Output Tokens |
 |-------------------|-------------------|-----------------|-----------------|----------------------|---------------|
@@ -283,25 +282,25 @@ puts response.usage
 | Claude Haiku 3    | $0.25 / MTok      | $0.30 / MTok    | $0.50 / MTok    | $0.03 / MTok | $1.25 / MTok  |
 
 <Note>
-上表反映了提示词缓存的以下定价倍数：
-- 5 分钟缓存写入令牌是基础输入令牌价格的 1.25 倍
-- 1 小时缓存写入令牌是基础输入令牌价格的 2 倍
-- 缓存读取令牌是基础输入令牌价格的 0.1 倍
+The table above reflects the following pricing multipliers for prompt caching:
+- 5-minute cache write tokens are 1.25 times the base input tokens price
+- 1-hour cache write tokens are 2 times the base input tokens price
+- Cache read tokens are 0.1 times the base input tokens price
 
-这些倍数与其他定价修饰符（如 Batch API 折扣和数据驻留）叠加。有关完整详情，请参阅 [定价](/docs/zh-CN/about-claude/pricing)。
+These multipliers stack with other pricing modifiers such as the Batch API discount and data residency. See [pricing](/docs/en/about-claude/pricing) for full details.
 </Note>
 
 ---
 
-## 支持的模型
+## Supported models
 
-提示词缓存（自动和显式）在所有 [活跃 Claude 模型](/docs/zh-CN/about-claude/models/overview) 上受支持。
+Prompt caching (both automatic and explicit) is supported on all [active Claude models](/docs/en/about-claude/models/overview).
 
 ---
 
-## 自动缓存
+## Automatic caching
 
-自动缓存是启用提示词缓存的最简单方式。不是在单个内容块上放置 `cache_control`，而是在请求体的顶级添加单个 `cache_control` 字段。系统自动将缓存断点应用于最后一个可缓存块。
+Automatic caching is the simplest way to enable prompt caching. Instead of placing `cache_control` on individual content blocks, add a single `cache_control` field at the top level of your request body. The system automatically applies the cache breakpoint to the last cacheable block.
 
 <CodeGroup>
 
@@ -533,31 +532,31 @@ puts response.usage
 ```
 </CodeGroup>
 
-### 自动缓存在多轮对话中的工作原理
+### How automatic caching works in multi-turn conversations
 
-使用自动缓存，缓存点会随着对话增长而自动向前移动。每个新请求都会缓存直到最后一个可缓存块的所有内容，而之前的内容从缓存中读取。
+With automatic caching, the cache point moves forward automatically as conversations grow. Each new request caches everything up to the last cacheable block, and previous content is read from cache.
 
-| 请求 | 内容 | 缓存行为 |
+| Request | Content | Cache behavior |
 |---------|---------|----------------|
-| 请求 1 | 系统 <br/> + 用户(1) + 助手(1) <br/> + **用户(2)** ◀ 缓存 | 所有内容写入缓存 |
-| 请求 2 | 系统 <br/> + 用户(1) + 助手(1) <br/> + 用户(2) + 助手(2) <br/> + **用户(3)** ◀ 缓存 | 系统到用户(2) 从缓存读取；<br/> 助手(2) + 用户(3) 写入缓存 |
-| 请求 3 | 系统 <br/> + 用户(1) + 助手(1) <br/> + 用户(2) + 助手(2) <br/> + 用户(3) + 助手(3) <br/> + **用户(4)** ◀ 缓存 | 系统到用户(3) 从缓存读取；<br/> 助手(3) + 用户(4) 写入缓存 |
+| Request 1 | System <br/> + User(1) + Asst(1) <br/> + **User(2)** ◀ cache | Everything written to cache |
+| Request 2 | System <br/> + User(1) + Asst(1) <br/> + User(2) + Asst(2) <br/> + **User(3)** ◀ cache | System through User(2) read from cache; <br/> Asst(2) + User(3) written to cache |
+| Request 3 | System <br/> + User(1) + Asst(1) <br/> + User(2) + Asst(2) <br/> + User(3) + Asst(3) <br/> + **User(4)** ◀ cache | System through User(3) read from cache; <br/> Asst(3) + User(4) written to cache |
 
-缓存断点自动移动到每个请求中最后一个可缓存块，因此随着对话增长，您无需更新任何 `cache_control` 标记。
+The cache breakpoint automatically moves to the last cacheable block in each request, so you don't need to update any `cache_control` markers as the conversation grows.
 
-### TTL 支持
+### TTL support
 
-默认情况下，自动缓存使用 5 分钟 TTL。您可以指定 1 小时 TTL，价格为基础输入令牌价格的 2 倍：
+By default, automatic caching uses a 5-minute TTL. You can specify a 1-hour TTL at 2x the base input token price:
 
 ```json
 { "cache_control": { "type": "ephemeral", "ttl": "1h" } }
 ```
 
-### 与块级缓存结合
+### Combining with block-level caching
 
-自动缓存与 [显式缓存断点](#explicit-cache-breakpoints) 兼容。一起使用时，自动缓存断点使用 4 个可用断点槽中的一个。
+Automatic caching is compatible with [explicit cache breakpoints](#explicit-cache-breakpoints). When used together, the automatic cache breakpoint uses one of the 4 available breakpoint slots.
 
-这让您可以结合两种方法。例如，使用显式断点独立缓存系统提示词和工具，同时自动缓存处理对话：
+This lets you combine both approaches. For example, use explicit breakpoints to cache your system prompt and tools independently, while automatic caching handles the conversation:
 
 ```json
 {
@@ -575,273 +574,273 @@ puts response.usage
 }
 ```
 
-### 保持不变的内容
+### What stays the same
 
-自动缓存使用相同的底层缓存基础设施。定价、最小令牌阈值、上下文排序要求和 20 块回溯窗口都与显式断点相同。
+Automatic caching uses the same underlying caching infrastructure. Pricing, minimum token thresholds, context ordering requirements, and the 20-block lookback window all apply the same as with explicit breakpoints.
 
-### 边界情况
+### Edge cases
 
-- 如果最后一个块已经有一个具有相同 TTL 的显式 `cache_control`，自动缓存是无操作的。
-- 如果最后一个块有一个具有不同 TTL 的显式 `cache_control`，API 返回 400 错误。
-- 如果已经存在 4 个显式块级断点，API 返回 400 错误（没有自动缓存的槽位）。
-- 如果最后一个块不符合自动缓存断点目标的条件，系统会静默向后遍历以找到最近的符合条件的块。如果找不到，缓存会被跳过。
+- If the last block already has an explicit `cache_control` with the same TTL, automatic caching is a no-op.
+- If the last block has an explicit `cache_control` with a different TTL, the API returns a 400 error.
+- If 4 explicit block-level breakpoints already exist, the API returns a 400 error (no slots left for automatic caching).
+- If the last block is not eligible as an automatic cache breakpoint target, the system silently walks backwards to find the nearest eligible block. If none is found, caching is skipped.
 
 <Note>
-自动缓存在 Claude API 和 Azure AI Foundry（预览版）上可用。对 Amazon Bedrock 和 Google Vertex AI 的支持即将推出。
+Automatic caching is available on the Claude API and Azure AI Foundry (preview). Support for Amazon Bedrock and Google Vertex AI is coming later.
 </Note>
 
 ---
 
-## 显式缓存断点
+## Explicit cache breakpoints
 
-为了更好地控制缓存，您可以直接在单个内容块上放置 `cache_control`。当您需要缓存以不同频率变化的不同部分，或需要对缓存内容进行细粒度控制时，这很有用。
+For more control over caching, you can place `cache_control` directly on individual content blocks. This is useful when you need to cache different sections that change at different frequencies, or need fine-grained control over exactly what gets cached.
 
-### 构建您的提示词
+### Structuring your prompt
 
-将静态内容（工具定义、系统指令、上下文、示例）放在提示词的开头。使用 `cache_control` 参数标记可重用内容的结尾以进行缓存。
+Place static content (tool definitions, system instructions, context, examples) at the beginning of your prompt. Mark the end of the reusable content for caching using the `cache_control` parameter.
 
-缓存前缀按以下顺序创建：`tools`、`system`，然后 `messages`。此顺序形成一个层次结构，其中每个级别都建立在前一个级别之上。
+Cache prefixes are created in the following order: `tools`, `system`, then `messages`. This order forms a hierarchy where each level builds upon the previous ones.
 
-#### 自动前缀检查如何工作
+#### How automatic prefix checking works
 
-您可以在静态内容的末尾使用单个缓存断点，系统会自动找到先前请求已写入缓存的最长前缀。理解这如何工作有助于您优化缓存策略。
+You can use just one cache breakpoint at the end of your static content, and the system will automatically find the longest prefix that a prior request already wrote to the cache. Understanding how this works helps you optimize your caching strategy.
 
-**三个核心原则：**
+**Three core principles:**
 
-1. **缓存写入仅在您的断点处发生。** 用 `cache_control` 标记块会写入恰好一个缓存条目：在该块处结束的前缀的哈希。系统不会为任何较早的位置写入条目。因为哈希是累积的，涵盖直到并包括断点的所有内容，改变断点处或之前的任何块会在下一个请求中产生不同的哈希。
+1. **Cache writes happen only at your breakpoint.** Marking a block with `cache_control` writes exactly one cache entry: a hash of the prefix ending at that block. The system does not write entries for any earlier position. Because the hash is cumulative, covering everything up to and including the breakpoint, changing any block at or before the breakpoint produces a different hash on the next request.
 
-2. **缓存读取向后查找先前请求写入的条目。** 在每个请求上，系统计算您的断点处的前缀哈希，并检查匹配的缓存条目。如果不存在，它逐块向后遍历，检查每个较早位置的前缀哈希是否与已在缓存中的内容匹配。它在寻找先前的写入，而不是稳定的内容。
+2. **Cache reads look backward for entries that prior requests wrote.** On each request the system computes the prefix hash at your breakpoint and checks for a matching cache entry. If none exists, it walks backward one block at a time, checking whether the prefix hash at each earlier position matches something already in the cache. It is looking for prior writes, not for stable content.
 
-3. **回溯窗口是 20 块。** 系统每个断点最多检查 20 个位置，将断点本身计为第一个。如果系统在该窗口内找不到匹配的条目，检查停止（或从下一个显式断点恢复，如果有的话）。
+3. **The lookback window is 20 blocks.** The system checks at most 20 positions per breakpoint, counting the breakpoint itself as the first. If the system finds no matching entry in that window, checking stops (or resumes from the next explicit breakpoint, if any).
 
-**示例：在不断增长的对话中回溯**
+**Example: Lookback in a growing conversation**
 
-您在每个轮次追加新块，并在每个请求的最后一个块上设置 `cache_control`：
+You append new blocks each turn and set `cache_control` on the final block of each request:
 
-- **轮次 1：** 10 块，断点在块 10。不存在先前的缓存条目。系统在块 10 处写入条目。
-- **轮次 2：** 15 块，断点在块 15。块 15 没有条目，所以系统向后遍历到块 10 并找到轮次 1 条目。块 10 处缓存命中；系统仅处理块 11 到 15 的新内容，并在块 15 处写入新条目。
-- **轮次 3：** 35 块，断点在块 35。系统检查 20 个位置（块 35 到 16）并找不到任何内容。轮次 2 条目在块 15 处，位于窗口外一个位置，所以没有缓存命中。添加第二个断点在块 15 处启动第二个回溯窗口，该窗口找到轮次 2 条目。
+- **Turn 1:** 10 blocks, breakpoint on block 10. No prior cache entries exist. The system writes an entry at block 10.
+- **Turn 2:** 15 blocks, breakpoint on block 15. Block 15 has no entry, so the system walks back to block 10 and finds the turn-1 entry. Cache hit at block 10; the system processes only blocks 11 through 15 fresh and writes a new entry at block 15.
+- **Turn 3:** 35 blocks, breakpoint on block 35. The system checks 20 positions (blocks 35 through 16) and finds nothing. The turn-2 entry at block 15 is one position outside the window, so there is no cache hit. Adding a second breakpoint at block 15 starts a second lookback window there, which finds the turn-2 entry.
 
-**常见错误：断点在每个请求都变化的内容上**
+**Common mistake: Breakpoint on content that changes every request**
 
-您的提示词有一个大的静态系统上下文（块 1 到 5），后面是包含时间戳和用户消息的每个请求块（块 6）。您在块 6 上设置 `cache_control`：
+Your prompt has a large static system context (blocks 1 through 5) followed by a per-request block containing a timestamp and the user message (block 6). You set `cache_control` on block 6:
 
-- **请求 1：** 块 6 处缓存写入。哈希包括时间戳。
-- **请求 2：** 时间戳不同，所以块 6 处的前缀哈希不同。回溯遍历块 5、4、3、2 和 1，但系统从未在这些位置中的任何一个写入条目。没有缓存命中。您在每个请求上支付新的缓存写入费用，永远不会获得读取。
+- **Request 1:** Cache write at block 6. The hash includes the timestamp.
+- **Request 2:** The timestamp differs, so the prefix hash at block 6 differs. The lookback walks through blocks 5, 4, 3, 2, and 1, but the system never wrote an entry at any of those positions. No cache hit. You pay for a fresh cache write on every request and never get a read.
 
-回溯不会在您的断点后面找到稳定的内容并缓存它。它找到先前请求已写入的条目，而写入仅在断点处发生。将 `cache_control` 移到块 5，即跨请求保持相同的最后一个块，每个后续请求都会读取缓存的前缀。[自动缓存](#automatic-caching) 陷入同样的陷阱：它将断点放在最后一个可缓存块上，在这个结构中是每个请求都变化的块，所以改为使用块 5 上的显式断点。
+The lookback does not find stable content behind your breakpoint and cache it. It finds entries that prior requests already wrote, and writes happen only at breakpoints. Move `cache_control` to block 5, the last block that stays the same across requests, and every subsequent request reads the cached prefix. [Automatic caching](#automatic-caching) hits the same trap: it places the breakpoint on the last cacheable block, which in this structure is the one that changes every request, so use an explicit breakpoint on block 5 instead.
 
-**关键要点：** 将 `cache_control` 放在最后一个块上，其前缀在您想要共享缓存的请求中是相同的。在不断增长的对话中，只要每个轮次添加少于 20 块，最后一个块就可以工作：较早的内容永远不会改变，所以下一个请求的回溯找到先前的写入。对于具有变化后缀的提示词（时间戳、每个请求的上下文、传入消息），将断点放在静态前缀的末尾，而不是在变化块上。
+**Key takeaway:** Place `cache_control` on the last block whose prefix is identical across the requests you want to share a cache. In a growing conversation the final block works as long as each turn adds fewer than 20 blocks: earlier content never changes, so the next request's lookback finds the prior write. For a prompt with a varying suffix (timestamps, per-request context, the incoming message), place the breakpoint at the end of the static prefix, not on the varying block.
 
-#### 何时使用多个断点
+#### When to use multiple breakpoints
 
-如果您想要以下情况，可以定义最多 4 个缓存断点：
-- 缓存以不同频率变化的不同部分（例如，工具很少变化，但上下文每天更新）
-- 对缓存内容进行更多控制
-- 确保缓存命中，当不断增长的对话将您的断点推过最后一次写入 20 个或更多块时
+You can define up to 4 cache breakpoints if you want to:
+- Cache different sections that change at different frequencies (for example, tools rarely change, but context updates daily)
+- Have more control over exactly what gets cached
+- Ensure a cache hit when a growing conversation pushes your breakpoint 20 or more blocks past the last cache write
 
 <Note>
-**重要限制：** 回溯只能找到较早请求已写入的条目。如果不断增长的对话将您的断点推过最后一次写入 20 个或更多块，回溯窗口会错过它。从一开始就添加第二个断点更接近该位置，以便在您需要它之前在那里积累写入。
+**Important limitation:** The lookback can only find entries that earlier requests already wrote. If a growing conversation pushes your breakpoint 20 or more blocks past the last write, the lookback window misses it. Add a second breakpoint closer to that position from the start so a write accumulates there before you need it.
 </Note>
 
-### 理解缓存断点成本
+### Understanding cache breakpoint costs
 
-**缓存断点本身不增加任何成本。** 您仅需为以下内容付费：
-- **缓存写入**：当新内容写入缓存时（比基础输入令牌多 25%，用于 5 分钟 TTL）
-- **缓存读取**：当使用缓存内容时（基础输入令牌价格的 10%）
-- **常规输入令牌**：对于任何未缓存的内容
+**Cache breakpoints themselves don't add any cost.** You are only charged for:
+- **Cache writes**: When new content is written to the cache (25% more than base input tokens for 5-minute TTL)
+- **Cache reads**: When cached content is used (10% of base input token price)
+- **Regular input tokens**: For any uncached content
 
-添加更多 `cache_control` 断点不会增加您的成本 - 您仍然根据实际缓存和读取的内容支付相同的金额。断点只是让您控制哪些部分可以独立缓存。
+Adding more `cache_control` breakpoints doesn't increase your costs - you still pay the same amount based on what content is actually cached and read. The breakpoints simply give you control over what sections can be cached independently.
 
 ---
 
-## 缓存策略和注意事项
+## Caching strategies and considerations
 
-### 缓存限制
-最小可缓存提示词长度为：
-- [Claude Mythos Preview](https://anthropic.com/glasswing)、Claude Opus 4.6 和 Claude Opus 4.5 为 4096 个令牌
-- Claude Sonnet 4.6 为 2048 个令牌
-- Claude Sonnet 4.5、Claude Opus 4.1、Claude Opus 4、Claude Sonnet 4 和 Claude Sonnet 3.7（[已弃用](/docs/zh-CN/about-claude/model-deprecations)）为 1024 个令牌
-- Claude Haiku 4.5 为 4096 个令牌
-- Claude Haiku 3.5（[已弃用](/docs/zh-CN/about-claude/model-deprecations)）和 Claude Haiku 3 为 2048 个令牌
+### Cache limitations
+The minimum cacheable prompt length is:
+- 4096 tokens for [Claude Mythos Preview](https://anthropic.com/glasswing), Claude Opus 4.6, and Claude Opus 4.5
+- 2048 tokens for Claude Sonnet 4.6
+- 1024 tokens for Claude Sonnet 4.5, Claude Opus 4.1, Claude Opus 4, Claude Sonnet 4, and Claude Sonnet 3.7 ([deprecated](/docs/en/about-claude/model-deprecations))
+- 4096 tokens for Claude Haiku 4.5
+- 2048 tokens for Claude Haiku 3.5 ([deprecated](/docs/en/about-claude/model-deprecations)) and Claude Haiku 3
 
-较短的提示词无法缓存，即使用 `cache_control` 标记也是如此。任何缓存少于此数量令牌的请求都将在没有缓存的情况下处理，不会返回错误。要验证提示词是否被缓存，请检查响应使用 [字段](/docs/zh-CN/build-with-claude/prompt-caching#tracking-cache-performance)：如果 `cache_creation_input_tokens` 和 `cache_read_input_tokens` 都为 0，则提示词未被缓存（可能是因为它未达到最小长度要求）。
+Shorter prompts cannot be cached, even if marked with `cache_control`. Any requests to cache fewer than this number of tokens will be processed without caching, and no error is returned. To verify whether a prompt was cached, check the response usage [fields](/docs/en/build-with-claude/prompt-caching#tracking-cache-performance): if both `cache_creation_input_tokens` and `cache_read_input_tokens` are 0, the prompt was not cached (likely because it did not meet the minimum length requirement).
 
-如果您的提示词略低于您使用的模型的最小值，扩展缓存内容以达到阈值通常是值得的。缓存读取的成本远低于未缓存的输入令牌，因此达到最小值可以降低频繁重用的提示词的成本。
+If your prompt falls just short of the minimum for the model you are using, expanding the cached content to reach the threshold is often worthwhile. Cache reads cost significantly less than uncached input tokens, so reaching the minimum can reduce costs for frequently reused prompts.
 
-对于并发请求，请注意缓存条目仅在第一个响应开始后才可用。如果您需要并行请求的缓存命中，请在发送后续请求之前等待第一个响应。
+For concurrent requests, note that a cache entry only becomes available after the first response begins. If you need cache hits for parallel requests, wait for the first response before sending subsequent requests.
 
-目前，"ephemeral"是唯一支持的缓存类型，默认生命周期为 5 分钟。
+Currently, "ephemeral" is the only supported cache type, which by default has a 5-minute lifetime.
 
-### 可以缓存的内容
-请求中的大多数块都可以缓存。这包括：
+### What can be cached
+Most blocks in the request can be cached. This includes:
 
-- 工具：`tools` 数组中的工具定义
-- 系统消息：`system` 数组中的内容块
-- 文本消息：`messages.content` 数组中的内容块，用于用户和助手轮次
-- 图像和文档：`messages.content` 数组中的内容块，在用户轮次中
-- 工具使用和工具结果：`messages.content` 数组中的内容块，在用户和助手轮次中
+- Tools: Tool definitions in the `tools` array
+- System messages: Content blocks in the `system` array
+- Text messages: Content blocks in the `messages.content` array, for both user and assistant turns
+- Images & Documents: Content blocks in the `messages.content` array, in user turns
+- Tool use and tool results: Content blocks in the `messages.content` array, in both user and assistant turns
 
-这些元素中的每一个都可以缓存，可以自动缓存或通过用 `cache_control` 标记来缓存。
+Each of these elements can be cached, either automatically or by marking them with `cache_control`.
 
-### 无法缓存的内容
-虽然大多数请求块都可以缓存，但有一些例外：
+### What cannot be cached
+While most request blocks can be cached, there are some exceptions:
 
-- 思考块无法直接用 `cache_control` 缓存。但是，思考块可以与其他内容一起缓存，当它们出现在先前的助手轮次中时。以这种方式缓存时，它们在从缓存读取时确实计为输入令牌。
-- 子内容块（如 [引用](/docs/zh-CN/build-with-claude/citations)）本身无法直接缓存。相反，缓存顶级块。
+- Thinking blocks cannot be cached directly with `cache_control`. However, thinking blocks CAN be cached alongside other content when they appear in previous assistant turns. When cached this way, they DO count as input tokens when read from cache.
+- Sub-content blocks (like [citations](/docs/en/build-with-claude/citations)) themselves cannot be cached directly. Instead, cache the top-level block.
 
-    在引用的情况下，作为引用源材料的顶级文档内容块可以缓存。这允许您通过缓存引用将引用的文档来有效地使用提示词缓存。
-- 空文本块无法缓存。
+    In the case of citations, the top-level document content blocks that serve as the source material for citations can be cached. This allows you to use prompt caching with citations effectively by caching the documents that citations will reference.
+- Empty text blocks cannot be cached.
 
-### 什么使缓存失效
+### What invalidates the cache
 
-对缓存内容的修改可能会使部分或全部缓存失效。
+Modifications to cached content can invalidate some or all of the cache.
 
-如 [构建您的提示词](#structuring-your-prompt) 中所述，缓存遵循层次结构：`tools` → `system` → `messages`。每个级别的更改会使该级别及所有后续级别失效。
+As described in [Structuring your prompt](#structuring-your-prompt), the cache follows the hierarchy: `tools` → `system` → `messages`. Changes at each level invalidate that level and all subsequent levels.
 
-下表显示了不同类型的更改会使缓存的哪些部分失效。✘ 表示缓存失效，✓ 表示缓存保持有效。
+The following table shows which parts of the cache are invalidated by different types of changes. ✘ indicates that the cache is invalidated, while ✓ indicates that the cache remains valid.
 
-| 变化内容 | 工具缓存 | 系统缓存 | 消息缓存 | 影响 |
+| What changes | Tools cache | System cache | Messages cache | Impact |
 |------------|------------------|---------------|----------------|-------------|
-| **工具定义** | ✘ | ✘ | ✘ | 修改工具定义（名称、描述、参数）会使整个缓存失效 |
-| **网络搜索切换** | ✓ | ✘ | ✘ | 启用/禁用网络搜索会修改系统提示词 |
-| **引用切换** | ✓ | ✘ | ✘ | 启用/禁用引用会修改系统提示词 |
-| **速度设置** | ✓ | ✘ | ✘ | 在 [`speed: "fast"` 和标准速度](/docs/zh-CN/build-with-claude/fast-mode) 之间切换会使系统和消息缓存失效 |
-| **工具选择** | ✓ | ✓ | ✘ | 对 `tool_choice` 参数的更改仅影响消息块 |
-| **图像** | ✓ | ✓ | ✘ | 在提示词中的任何位置添加/删除图像会影响消息块 |
-| **思考参数** | ✓ | ✓ | ✘ | 对扩展思考设置的更改（启用/禁用、预算）会影响消息块 |
-| **传递给扩展思考请求的非工具结果** | ✓ | ✓ | ✘ | 当在启用扩展思考的请求中传递非工具结果时，所有先前缓存的思考块都会从上下文中删除，任何跟随这些思考块的上下文中的消息都会从缓存中删除。有关更多详情，请参阅 [使用思考块缓存](#caching-with-thinking-blocks)。 |
+| **Tool definitions** | ✘ | ✘ | ✘ | Modifying tool definitions (names, descriptions, parameters) invalidates the entire cache |
+| **Web search toggle** | ✓ | ✘ | ✘ | Enabling/disabling web search modifies the system prompt |
+| **Citations toggle** | ✓ | ✘ | ✘ | Enabling/disabling citations modifies the system prompt |
+| **Speed setting** | ✓ | ✘ | ✘ | Switching between [`speed: "fast"` and standard speed](/docs/en/build-with-claude/fast-mode) invalidates system and message caches |
+| **Tool choice** | ✓ | ✓ | ✘ | Changes to `tool_choice` parameter only affect message blocks |
+| **Images** | ✓ | ✓ | ✘ | Adding/removing images anywhere in the prompt affects message blocks |
+| **Thinking parameters** | ✓ | ✓ | ✘ | Changes to extended thinking settings (enable/disable, budget) affect message blocks |
+| **Non-tool results passed to extended thinking requests** | ✓ | ✓ | ✘ | When non-tool results are passed in requests while extended thinking is enabled, all previously-cached thinking blocks are stripped from context, and any messages in context that follow those thinking blocks are removed from the cache. For more details, see [Caching with thinking blocks](#caching-with-thinking-blocks). |
 
-### 跟踪缓存性能
+### Tracking cache performance
 
-使用这些 API 响应字段监控缓存性能，在响应中的 `usage` 内（或如果 [流式传输](/docs/zh-CN/build-with-claude/streaming) 则为 `message_start` 事件）：
+Monitor cache performance using these API response fields, within `usage` in the response (or `message_start` event if [streaming](/docs/en/build-with-claude/streaming)):
 
-- `cache_creation_input_tokens`：创建新条目时写入缓存的令牌数。
-- `cache_read_input_tokens`：为此请求从缓存检索的令牌数。
-- `input_tokens`：未从缓存读取或用于创建缓存的输入令牌数（即最后一个缓存断点之后的令牌）。
+- `cache_creation_input_tokens`: Number of tokens written to the cache when creating a new entry.
+- `cache_read_input_tokens`: Number of tokens retrieved from the cache for this request.
+- `input_tokens`: Number of input tokens which were not read from or used to create a cache (that is, tokens after the last cache breakpoint).
 
 <Note>
-**理解令牌分解**
+**Understanding the token breakdown**
 
-`input_tokens` 字段仅表示在您的请求中最后一个缓存断点**之后**的令牌 - 不是您发送的所有输入令牌。
+The `input_tokens` field represents only the tokens that come **after the last cache breakpoint** in your request - not all the input tokens you sent.
 
-要计算总输入令牌：
+To calculate total input tokens:
 ```text
 total_input_tokens = cache_read_input_tokens + cache_creation_input_tokens + input_tokens
 ```
 
-**空间解释：**
-- `cache_read_input_tokens` = 断点前已缓存的令牌（读取）
-- `cache_creation_input_tokens` = 断点前现在被缓存的令牌（写入）
-- `input_tokens` = 您最后一个断点之后的令牌（不符合缓存条件）
+**Spatial explanation:**
+- `cache_read_input_tokens` = tokens before breakpoint already cached (reads)
+- `cache_creation_input_tokens` = tokens before breakpoint being cached now (writes)
+- `input_tokens` = tokens after your last breakpoint (not eligible for cache)
 
-**示例：** 如果您有一个请求，其中有 100,000 个令牌的缓存内容（从缓存读取），0 个令牌的新内容被缓存，以及 50 个令牌在您的用户消息中（在缓存断点之后）：
-- `cache_read_input_tokens`：100,000
-- `cache_creation_input_tokens`：0
-- `input_tokens`：50
-- **处理的总输入令牌**：100,050 个令牌
+**Example:** If you have a request with 100,000 tokens of cached content (read from cache), 0 tokens of new content being cached, and 50 tokens in your user message (after the cache breakpoint):
+- `cache_read_input_tokens`: 100,000
+- `cache_creation_input_tokens`: 0
+- `input_tokens`: 50
+- **Total input tokens processed**: 100,050 tokens
 
-这对于理解成本和速率限制都很重要，因为在有效使用缓存时，`input_tokens` 通常会比您的总输入小得多。
+This is important for understanding both costs and rate limits, as `input_tokens` will typically be much smaller than your total input when using caching effectively.
 </Note>
 
-### 使用思考块进行缓存
+### Caching with thinking blocks
 
-当使用[扩展思考](/docs/zh-CN/build-with-claude/extended-thinking)与提示缓存时，思考块有特殊的行为：
+When using [extended thinking](/docs/en/build-with-claude/extended-thinking) with prompt caching, thinking blocks have special behavior:
 
-**与其他内容一起自动缓存**：虽然思考块不能用 `cache_control` 显式标记，但当您在后续 API 调用中传递工具结果时，它们会作为请求内容的一部分被缓存。这通常发生在工具使用期间，当您将思考块传回以继续对话时。
+**Automatic caching alongside other content**: While thinking blocks cannot be explicitly marked with `cache_control`, they get cached as part of the request content when you make subsequent API calls with tool results. This commonly happens during tool use when you pass thinking blocks back to continue the conversation.
 
-**输入令牌计数**：当思考块从缓存中读取时，它们在您的使用指标中计为输入令牌。这对于成本计算和令牌预算很重要。
+**Input token counting**: When thinking blocks are read from cache, they count as input tokens in your usage metrics. This is important for cost calculation and token budgeting.
 
-**缓存失效模式**：
-- 当仅提供工具结果作为用户消息时，缓存保持有效
-- 当添加非工具结果用户内容时，缓存会失效，导致所有先前的思考块被删除
-- 即使没有显式的 `cache_control` 标记，这种缓存行为也会发生
+**Cache invalidation patterns**:
+- Cache remains valid when only tool results are provided as user messages
+- Cache gets invalidated when non-tool-result user content is added, causing all previous thinking blocks to be stripped
+- This caching behavior occurs even without explicit `cache_control` markers
 
-有关缓存失效的更多详情，请参阅[什么会使缓存失效](#what-invalidates-the-cache)。
+For more details on cache invalidation, see [What invalidates the cache](#what-invalidates-the-cache).
 
-**工具使用示例**：
+**Example with tool use**:
 ```text
-请求 1：用户："巴黎的天气怎样？"
-响应：[thinking_block_1] + [tool_use block 1]
+Request 1: User: "What's the weather in Paris?"
+Response: [thinking_block_1] + [tool_use block 1]
 
-请求 2：
-用户：["巴黎的天气怎样？"],
-助手：[thinking_block_1] + [tool_use block 1],
-用户：[tool_result_1, cache=True]
-响应：[thinking_block_2] + [text block 2]
-# 请求 2 缓存其请求内容（不是响应）
-# 缓存包括：用户消息、thinking_block_1、tool_use block 1 和 tool_result_1
+Request 2:
+User: ["What's the weather in Paris?"],
+Assistant: [thinking_block_1] + [tool_use block 1],
+User: [tool_result_1, cache=True]
+Response: [thinking_block_2] + [text block 2]
+# Request 2 caches its request content (not the response)
+# The cache includes: user message, thinking_block_1, tool_use block 1, and tool_result_1
 
-请求 3：
-用户：["巴黎的天气怎样？"],
-助手：[thinking_block_1] + [tool_use block 1],
-用户：[tool_result_1, cache=True],
-助手：[thinking_block_2] + [text block 2],
-用户：[文本响应, cache=True]
-# 非工具结果用户块会导致所有思考块被忽略
-# 此请求的处理方式就像思考块从未存在过一样
+Request 3:
+User: ["What's the weather in Paris?"],
+Assistant: [thinking_block_1] + [tool_use block 1],
+User: [tool_result_1, cache=True],
+Assistant: [thinking_block_2] + [text block 2],
+User: [Text response, cache=True]
+# Non-tool-result user block causes all thinking blocks to be ignored
+# This request is processed as if thinking blocks were never present
 ```
 
-当包含非工具结果用户块时，它指定了一个新的助手循环，所有先前的思考块都会从上下文中删除。
+When a non-tool-result user block is included, it designates a new assistant loop and all previous thinking blocks are removed from context.
 
-有关更详细的信息，请参阅[扩展思考文档](/docs/zh-CN/build-with-claude/extended-thinking#understanding-thinking-block-caching-behavior)。
+For more detailed information, see the [extended thinking documentation](/docs/en/build-with-claude/extended-thinking#understanding-thinking-block-caching-behavior).
 
-### 缓存存储和共享
+### Cache storage and sharing
 
 <Warning>
-从 2026 年 2 月 5 日开始，提示缓存将使用工作区级隔离而不是组织级隔离。缓存将按工作区隔离，确保同一组织内工作区之间的数据分离。此更改适用于 Claude API 和 Azure AI Foundry（预览版）；Amazon Bedrock 和 Google Vertex AI 将保持组织级缓存隔离。如果您使用多个工作区，请审查您的缓存策略以考虑此更改。
+Starting February 5, 2026, prompt caching will use workspace-level isolation instead of organization-level isolation. Caches will be isolated per workspace, ensuring data separation between workspaces within the same organization. This change applies to the Claude API and Azure AI Foundry (preview); Amazon Bedrock and Google Vertex AI will maintain organization-level cache isolation. If you use multiple workspaces, review your caching strategy to account for this change.
 </Warning>
 
-- **组织隔离**：缓存在组织之间隔离。不同的组织永远不会共享缓存，即使他们使用相同的提示。
+- **Organization Isolation**: Caches are isolated between organizations. Different organizations never share caches, even if they use identical prompts.
 
-- **精确匹配**：缓存命中需要 100% 相同的提示段，包括所有文本和图像，直到并包括用缓存控制标记的块。
+- **Exact Matching**: Cache hits require 100% identical prompt segments, including all text and images up to and including the block marked with cache control.
 
-- **输出令牌生成**：提示缓存对输出令牌生成没有影响。您收到的响应将与不使用提示缓存时收到的响应相同。
+- **Output Token Generation**: Prompt caching has no effect on output token generation. The response you receive will be identical to what you would get if prompt caching was not used.
 
-### 有效缓存的最佳实践
+### Best practices for effective caching
 
-要优化提示缓存性能：
+To optimize prompt caching performance:
 
-- 从[自动缓存](#automatic-caching)开始进行多轮对话。它会自动处理断点管理。
-- 当您需要缓存具有不同更改频率的不同部分时，使用[显式块级断点](#explicit-cache-breakpoints)。
-- 缓存稳定、可重用的内容，如系统指令、背景信息、大型上下文或频繁的工具定义。
-- 将缓存内容放在提示的开头以获得最佳性能。
-- 策略性地使用缓存断点来分离不同的可缓存前缀部分。
-- 将断点放在跨请求保持相同的最后一个块上。对于具有静态前缀和变化后缀（时间戳、每个请求的上下文、传入消息）的提示，这是前缀的末尾，而不是变化块。
-- 定期分析缓存命中率并根据需要调整您的策略。
+- Start with [automatic caching](#automatic-caching) for multi-turn conversations. It handles breakpoint management automatically.
+- Use [explicit block-level breakpoints](#explicit-cache-breakpoints) when you need to cache different sections with different change frequencies.
+- Cache stable, reusable content like system instructions, background information, large contexts, or frequent tool definitions.
+- Place cached content at the prompt's beginning for best performance.
+- Use cache breakpoints strategically to separate different cacheable prefix sections.
+- Place the breakpoint on the last block that stays identical across requests. For a prompt with a static prefix and a varying suffix (timestamps, per-request context, the incoming message), that is the end of the prefix, not the varying block.
+- Regularly analyze cache hit rates and adjust your strategy as needed.
 
-### 针对不同用例进行优化
+### Optimizing for different use cases
 
-根据您的场景定制您的提示缓存策略：
+Tailor your prompt caching strategy to your scenario:
 
-- 对话代理：降低成本并减少扩展对话的延迟，特别是那些具有长指令或上传文档的对话。
-- 编码助手：通过在提示中保留相关部分或代码库的摘要版本来改进自动完成和代码库问答。
-- 大型文档处理：将完整的长篇材料（包括图像）合并到您的提示中，而不增加响应延迟。
-- 详细指令集：共享广泛的指令、程序和示例列表，以微调 Claude 的响应。开发人员通常在提示中包含一两个示例，但使用提示缓存，您可以通过包含 20 多个高质量答案的多样化示例来获得更好的性能。
-- 代理工具使用：增强涉及多个工具调用和迭代代码更改的场景的性能，其中每一步通常需要新的 API 调用。
-- 与书籍、论文、文档、播客转录和其他长篇内容交谈：通过将整个文档嵌入到提示中，让用户向其提问，使任何知识库活跃起来。
+- Conversational agents: Reduce cost and latency for extended conversations, especially those with long instructions or uploaded documents.
+- Coding assistants: Improve autocomplete and codebase Q&A by keeping relevant sections or a summarized version of the codebase in the prompt.
+- Large document processing: Incorporate complete long-form material including images in your prompt without increasing response latency.
+- Detailed instruction sets: Share extensive lists of instructions, procedures, and examples to fine-tune Claude's responses.  Developers often include an example or two in the prompt, but with prompt caching you can get even better performance by including 20+ diverse examples of high quality answers.
+- Agentic tool use: Enhance performance for scenarios involving multiple tool calls and iterative code changes, where each step typically requires a new API call.
+- Talk to books, papers, documentation, podcast transcripts, and other longform content:  Bring any knowledge base alive by embedding the entire document(s) into the prompt, and letting users ask it questions.
 
-### 排查常见问题
+### Troubleshooting common issues
 
-如果遇到意外行为：
+If experiencing unexpected behavior:
 
-- 确保缓存的部分在调用中相同。对于显式断点，验证 `cache_control` 标记位于相同位置
-- 检查调用是否在缓存生命周期内进行（默认为 5 分钟）
-- 验证 `tool_choice` 和图像使用在调用之间保持一致
-- 验证您正在缓存至少最少数量的令牌以用于您使用的模型（请参阅[缓存限制](#cache-limitations)）。基于长度的缓存失败是无声的：请求成功，但 `cache_creation_input_tokens` 和 `cache_read_input_tokens` 都将为 0
-- 确认您的断点位于跨请求保持相同的块上。缓存写入仅在断点处发生，如果该块更改（时间戳、每个请求的上下文、传入消息），前缀哈希永远不会匹配。回溯不会在断点后面找到稳定内容；它只会找到早期请求在其自己的断点处写入的条目
-- 验证您的 `tool_use` 内容块中的键具有稳定的顺序，因为某些语言（例如 Swift、Go）在 JSON 转换期间随机化键顺序，破坏缓存
+- Ensure cached sections are identical across calls. For explicit breakpoints, verify that `cache_control` markers are in the same locations
+- Check that calls are made within the cache lifetime (5 minutes by default)
+- Verify that `tool_choice` and image usage remain consistent between calls
+- Validate that you are caching at least the minimum number of tokens for the model you are using (see [Cache limitations](#cache-limitations)). Length-based caching failures are silent: the request succeeds but both `cache_creation_input_tokens` and `cache_read_input_tokens` will be 0
+- Confirm your breakpoint is on a block that stays identical across requests. Cache writes happen only at the breakpoint, and if that block changes (timestamps, per-request context, the incoming message), the prefix hash never matches. The lookback does not find stable content behind the breakpoint; it only finds entries that earlier requests wrote at their own breakpoints
+- Verify that the keys in your `tool_use` content blocks have stable ordering as some languages (for example, Swift, Go) randomize key order during JSON conversion, breaking caches
 
 <Note>
-对 `tool_choice` 的更改或提示中任何位置的图像的存在/不存在将使缓存失效，需要创建新的缓存条目。有关缓存失效的更多详情，请参阅[什么会使缓存失效](#what-invalidates-the-cache)。
+Changes to `tool_choice` or the presence/absence of images anywhere in the prompt will invalidate the cache, requiring a new cache entry to be created. For more details on cache invalidation, see [What invalidates the cache](#what-invalidates-the-cache).
 </Note>
 
 ---
-## 1 小时缓存持续时间
+## 1-hour cache duration
 
-如果您发现 5 分钟太短，Anthropic 还提供 1 小时缓存持续时间[需额外付费](#pricing)。
+If you find that 5 minutes is too short, Anthropic also offers a 1-hour cache duration [at additional cost](#pricing).
 
-要使用扩展缓存，请在 `cache_control` 定义中包含 `ttl`，如下所示：
+To use the extended cache, include `ttl` in the `cache_control` definition like this:
 ```json hidelines={1,-1}
 {
   "cache_control": {
@@ -851,7 +850,7 @@ total_input_tokens = cache_read_input_tokens + cache_creation_input_tokens + inp
 }
 ```
 
-响应将包含详细的缓存信息，如下所示：
+The response will include detailed cache information like the following:
 ```json Output
 {
   "usage": {
@@ -868,51 +867,50 @@ total_input_tokens = cache_read_input_tokens + cache_creation_input_tokens + inp
 }
 ```
 
-请注意，当前的 `cache_creation_input_tokens` 字段等于 `cache_creation` 对象中值的总和。
+Note that the current `cache_creation_input_tokens` field equals the sum of the values in the `cache_creation` object.
 
-### 何时使用 1 小时缓存
+### When to use the 1-hour cache
 
-如果您有定期使用的提示（即每 5 分钟以上使用一次的系统提示），请继续使用 5 分钟缓存，因为这将继续以无额外费用的方式刷新。
+If you have prompts that are used at a regular cadence (that is, system prompts that are used more frequently than every 5 minutes), continue to use the 5-minute cache, since this will continue to be refreshed at no additional charge.
 
-1 小时缓存最适合用于以下场景：
-- 当您有可能使用频率少于 5 分钟但多于每小时一次的提示时。例如，当代理端代理需要超过 5 分钟时，或者当存储与用户的长聊天对话时，您通常预期该用户可能在接下来的 5 分钟内不会响应。
-- 当延迟很重要且您的后续提示可能在 5 分钟后发送时。
-- 当您想改进您的速率限制利用率时，因为缓存命中不会从您的速率限制中扣除。
-
-<Note>
-5 分钟和 1 小时缓存在延迟方面的行为相同。对于长文档，您通常会看到改进的首令牌时间。
-</Note>
-
-### 混合不同的 TTL
-
-您可以在同一请求中使用 1 小时和 5 分钟缓存控制，但有一个重要的限制：具有较长 TTL 的缓存条目必须出现在较短 TTL 之前（即 1 小时缓存条目必须出现在任何 5 分钟缓存条目之前）。
-
-混合 TTL 时，API 在您的提示中确定三个计费位置：
-1. 位置 `A`：最高缓存命中处的令牌计数（如果没有命中则为 0）。
-2. 位置 `B`：`A` 之后最高 1 小时 `cache_control` 块处的令牌计数（如果不存在则等于 `A`）。
-3. 位置 `C`：最后一个 `cache_control` 块处的令牌计数。
+The 1-hour cache is best used in the following scenarios:
+- When you have prompts that are likely used less frequently than 5 minutes, but more frequently than every hour. For example, when an agentic side-agent will take longer than 5 minutes, or when storing a long chat conversation with a user and you generally expect that user may not respond in the next 5 minutes.
+- When latency is important and your follow up prompts may be sent beyond 5 minutes.
+- When you want to improve your rate limit utilization, since cache hits are not deducted against your rate limit.
 
 <Note>
-如果 `B` 和/或 `C` 大于 `A`，它们必然是缓存未命中，因为 `A` 是最高缓存命中。
+The 5-minute and 1-hour cache behave the same with respect to latency. You will generally see improved time-to-first-token for long documents.
 </Note>
 
-您将被收费：
-1. `A` 的缓存读取令牌。
-2. `(B - A)` 的 1 小时缓存写入令牌。
-3. `(C - B)` 的 5 分钟缓存写入令牌。
+### Mixing different TTLs
 
-以下是 3 个示例。这描绘了 3 个请求的输入令牌，每个请求都有不同的缓存命中和缓存未命中。每个都有不同的计算定价，如彩色框所示。
-![混合 TTL 图表](/docs/images/prompt-cache-mixed-ttl.svg)
+You can use both 1-hour and 5-minute cache controls in the same request, but with an important constraint: Cache entries with longer TTL must appear before shorter TTLs (that is, a 1-hour cache entry must appear before any 5-minute cache entries).
+
+When mixing TTLs, the API determines three billing locations in your prompt:
+1. Position `A`: The token count at the highest cache hit (or 0 if no hits).
+2. Position `B`: The token count at the highest 1-hour `cache_control` block after `A` (or equals `A` if none exist).
+3. Position `C`: The token count at the last `cache_control` block.
+
+<Note>
+If `B` and/or `C` are larger than `A`, they will necessarily be cache misses, because `A` is the highest cache hit.
+</Note>
+
+You'll be charged for:
+1. Cache read tokens for `A`.
+2. 1-hour cache write tokens for `(B - A)`.
+3. 5-minute cache write tokens for `(C - B)`.
+
+Here are 3 examples. This depicts the input tokens of 3 requests, each of which has different cache hits and cache misses. Each has a different calculated pricing, shown in the colored boxes, as a result.
+![Mixing TTLs Diagram](/docs/images/prompt-cache-mixed-ttl.svg)
 
 ---
+## Prompt caching examples
 
-## 提示词缓存示例
+To help you get started with prompt caching, the [prompt caching cookbook](https://platform.claude.com/cookbook/misc-prompt-caching) provides detailed examples and best practices.
 
-为了帮助您开始使用提示词缓存，[提示词缓存cookbook](https://platform.claude.com/cookbook/misc-prompt-caching)提供了详细的示例和最佳实践。
+The following code snippets showcase various prompt caching patterns. These examples demonstrate how to implement caching in different scenarios, helping you understand the practical applications of this feature:
 
-以下代码片段展示了各种提示词缓存模式。这些示例演示了如何在不同场景中实现缓存，帮助您理解此功能的实际应用：
-
-<section title="大型上下文缓存示例">
+<section title="Large context caching example">
 
 <CodeGroup>
 ```bash Shell
@@ -1207,23 +1205,23 @@ message = client.messages.create(
 puts message
 ```
 </CodeGroup>
-此示例演示了基本的提示词缓存用法，将法律协议的完整文本缓存为前缀，同时保持用户指令未缓存。
+This example demonstrates basic prompt caching usage, caching the full text of the legal agreement as a prefix while keeping the user instruction uncached.
 
-对于第一个请求：
-- `input_tokens`：仅用户消息中的令牌数
-- `cache_creation_input_tokens`：整个系统消息中的令牌数，包括法律文档
-- `cache_read_input_tokens`：0（第一个请求时没有缓存命中）
+For the first request:
+- `input_tokens`: Number of tokens in the user message only
+- `cache_creation_input_tokens`: Number of tokens in the entire system message, including the legal document
+- `cache_read_input_tokens`: 0 (no cache hit on first request)
 
-对于缓存生命周期内的后续请求：
-- `input_tokens`：仅用户消息中的令牌数
-- `cache_creation_input_tokens`：0（无新的缓存创建）
-- `cache_read_input_tokens`：整个缓存系统消息中的令牌数
+For subsequent requests within the cache lifetime:
+- `input_tokens`: Number of tokens in the user message only
+- `cache_creation_input_tokens`: 0 (no new cache creation)
+- `cache_read_input_tokens`: Number of tokens in the entire cached system message
 
 </section>
 
-<section title="缓存工具定义">
+<section title="Caching tool definitions">
 
-工具定义可以通过在`tools`数组中的最后一个工具上放置`cache_control`来缓存。在该工具之前和包括该工具的所有工具都被缓存为单个前缀。
+Tool definitions can be cached by placing `cache_control` on the last tool in your `tools` array. All tools defined before and including that tool are cached as a single prefix.
 
 ```json
 {
@@ -1254,13 +1252,13 @@ puts message
 }
 ```
 
-在第一个请求中，`cache_creation_input_tokens`反映所有工具定义的令牌计数。在缓存生命周期内的后续请求中，这些令牌改为出现在`cache_read_input_tokens`下。
+On the first request, `cache_creation_input_tokens` reflects the token count of all tool definitions. On subsequent requests within the cache lifetime, those tokens appear under `cache_read_input_tokens` instead.
 
-有关工具定义、`defer_loading`和缓存失效之间的详细交互，请参阅[使用提示词缓存的工具使用](/docs/zh-CN/agents-and-tools/tool-use/tool-use-with-prompt-caching)。
+For detailed interaction between tool definitions, `defer_loading`, and cache invalidation, see [Tool use with prompt caching](/docs/en/agents-and-tools/tool-use/tool-use-with-prompt-caching).
 
 </section>
 
-<section title="继续多轮对话">
+<section title="Continuing a multi-turn conversation">
 
 <CodeGroup>
 
@@ -1688,22 +1686,22 @@ puts message
 ```
 </CodeGroup>
 
-此示例演示了如何在多轮对话中使用提示词缓存。
+This example demonstrates how to use prompt caching in a multi-turn conversation.
 
-在每个轮次中，最后一条消息的最后一个块被标记为`cache_control`，以便对话可以逐步缓存。系统将自动查找并使用最长的先前缓存的块序列用于后续消息。也就是说，之前标记为`cache_control`块的块稍后不标记此项，但如果在5分钟内命中，它们仍将被视为缓存命中（也是缓存刷新！）。
+During each turn, the final block of the final message is marked with `cache_control` so the conversation can be incrementally cached. The system will automatically lookup and use the longest previously cached sequence of blocks for follow-up messages. That is, blocks that were previously marked with a `cache_control` block are later not marked with this, but they will still be considered a cache hit (and also a cache refresh!) if they are hit within 5 minutes.
 
-此外，请注意`cache_control`参数放在系统消息上。这是为了确保如果它从缓存中被逐出（在5分钟以上未使用后），它将在下一个请求时被添加回缓存。
+In addition, note that the `cache_control` parameter is placed on the system message. This is to ensure that if this gets evicted from the cache (after not being used for more than 5 minutes), it will get added back to the cache on the next request.
 
-这种方法对于在进行中的对话中维护上下文而无需重复处理相同信息很有用。
+This approach is useful for maintaining context in ongoing conversations without repeatedly processing the same information.
 
-当正确设置此项时，您应该在每个请求的使用响应中看到以下内容：
-- `input_tokens`：新用户消息中的令牌数（将是最小的）
-- `cache_creation_input_tokens`：新的助手和用户轮次中的令牌数
-- `cache_read_input_tokens`：对话中直到上一轮的令牌数
+When this is set up properly, you should see the following in the usage response of each request:
+- `input_tokens`: Number of tokens in the new user message (will be minimal)
+- `cache_creation_input_tokens`: Number of tokens in the new assistant and user turns
+- `cache_read_input_tokens`: Number of tokens in the conversation up to the previous turn
 
 </section>
 
-<section title="综合示例：多个缓存断点">
+<section title="Putting it all together: Multiple cache breakpoints">
 
 <CodeGroup>
 
@@ -2639,200 +2637,200 @@ puts message
 ```
 </CodeGroup>
 
-这个综合示例演示了如何使用所有4个可用的缓存断点来优化提示词的不同部分：
+This comprehensive example demonstrates how to use all 4 available cache breakpoints to optimize different parts of your prompt:
 
-1. **工具缓存**（缓存断点1）：最后一个工具定义上的`cache_control`参数缓存所有工具定义。
+1. **Tools cache** (cache breakpoint 1): The `cache_control` parameter on the last tool definition caches all tool definitions.
 
-2. **可重用指令缓存**（缓存断点2）：系统提示中的静态指令被单独缓存。这些指令在请求之间很少改变。
+2. **Reusable instructions cache** (cache breakpoint 2): The static instructions in the system prompt are cached separately. These instructions rarely change between requests.
 
-3. **RAG上下文缓存**（缓存断点3）：知识库文档被独立缓存，允许您更新RAG文档而不会使工具或指令缓存失效。
+3. **RAG context cache** (cache breakpoint 3): The knowledge base documents are cached independently, allowing you to update the RAG documents without invalidating the tools or instructions cache.
 
-4. **对话历史缓存**（缓存断点4）：助手的响应被标记为`cache_control`以启用对话的增量缓存。
+4. **Conversation history cache** (cache breakpoint 4): The assistant's response is marked with `cache_control` to enable incremental caching of the conversation as it progresses.
 
-这种方法提供了最大的灵活性：
-- 如果您仅更新最后的用户消息，所有四个缓存段都会被重用
-- 如果您更新RAG文档但保持相同的工具和指令，前两个缓存段会被重用
-- 如果您更改对话但保持相同的工具、指令和文档，前三个段会被重用
-- 每个缓存断点可以根据应用程序中的更改内容独立失效
+This approach provides maximum flexibility:
+- If you only update the final user message, all four cache segments are reused
+- If you update the RAG documents but keep the same tools and instructions, the first two cache segments are reused
+- If you change the conversation but keep the same tools, instructions, and documents, the first three segments are reused
+- Each cache breakpoint can be invalidated independently based on what changes in your application
 
-对于第一个请求：
-- `input_tokens`：最后一条用户消息中的令牌数
-- `cache_creation_input_tokens`：所有缓存段中的令牌数（工具+指令+RAG文档+对话历史）
-- `cache_read_input_tokens`：0（无缓存命中）
+For the first request:
+- `input_tokens`: Tokens in the final user message
+- `cache_creation_input_tokens`: Tokens in all cached segments (tools + instructions + RAG documents + conversation history)
+- `cache_read_input_tokens`: 0 (no cache hits)
 
-对于仅有新用户消息的后续请求：
-- `input_tokens`：仅新用户消息中的令牌数
-- `cache_creation_input_tokens`：添加到对话历史的任何新令牌
-- `cache_read_input_tokens`：所有先前缓存的令牌（工具+指令+RAG文档+先前对话）
+For subsequent requests with only a new user message:
+- `input_tokens`: Tokens in the new user message only
+- `cache_creation_input_tokens`: Any new tokens added to conversation history
+- `cache_read_input_tokens`: All previously cached tokens (tools + instructions + RAG documents + previous conversation)
 
-这种模式对以下情况特别强大：
-- 具有大型文档上下文的RAG应用程序
-- 使用多个工具的代理系统
-- 需要维护上下文的长期运行对话
-- 需要独立优化提示词不同部分的应用程序
+This pattern is especially powerful for:
+- RAG applications with large document contexts
+- Agent systems that use multiple tools
+- Long-running conversations that need to maintain context
+- Applications that need to optimize different parts of the prompt independently
 
 </section>
 
-## 数据保留
+## Data retention
 
-提示词缓存（自动和显式）符合 ZDR 资格。Anthropic 不存储您的提示词或 Claude 响应的原始文本。
+Prompt caching (both automatic and explicit) is ZDR eligible. Anthropic does not store the raw text of your prompts or Claude's responses.
 
-KV（键值）缓存表示和缓存内容的密码学哈希值仅保存在内存中，不会存储在静止状态。缓存条目的最小生命周期为 5 分钟（标准）或 60 分钟（扩展），之后会被迅速（但不是立即）删除。缓存条目在组织之间是隔离的。
+KV (key-value) cache representations and cryptographic hashes of cached content are held in memory only and are not stored at rest. Cached entries have a minimum lifetime of 5 minutes (standard) or 60 minutes (extended), after which they are promptly, though not immediately, deleted. Cache entries are isolated between organizations.
 
-有关所有功能的 ZDR 资格，请参阅 [API 和数据保留](/docs/zh-CN/build-with-claude/api-and-data-retention)。
+For ZDR eligibility across all features, see [API and data retention](/docs/en/build-with-claude/api-and-data-retention).
 
 ---
-## 常见问题
+## FAQ
 
-  <section title="我需要多个缓存断点还是在末尾放一个就足够了？">
+  <section title="Do I need multiple cache breakpoints or is one at the end sufficient?">
 
-    **在大多数情况下，在静态内容末尾放置单个缓存断点就足够了。** 缓存写入仅在您标记的块处发生。将其放在跨请求保持相同的最后一个块上，每个后续请求都会读取该相同的条目。如果后面的块因请求而异（时间戳、传入消息），请在它之前的最后一个稳定块上保持断点。
+    **In most cases, a single cache breakpoint at the end of your static content is sufficient.** Cache writes happen only at the block you mark. Place it on the last block that stays identical across requests, and every subsequent request reads that same entry. If a later block varies per request (a timestamp, the incoming message), keep the breakpoint before it, on the last stable block.
 
-    您只需要多个断点，如果：
-    - 不断增长的对话将您的断点推向最后一次缓存写入之后 20 个或更多块，将先前的条目置于回溯窗口之外
-    - 您想独立缓存以不同频率更新的部分
-    - 您需要对缓存内容进行显式控制以优化成本
+    You only need multiple breakpoints if:
+    - A growing conversation pushes your breakpoint 20 or more blocks past the last cache write, putting the prior entry outside the lookback window
+    - You want to cache sections that update at different frequencies independently
+    - You need explicit control over what gets cached for cost optimization
 
-    示例：如果您有系统指令（很少更改）和 RAG 上下文（每天更改），您可能会使用两个断点来分别缓存它们。
+    Example: If you have system instructions (rarely change) and RAG context (changes daily), you might use two breakpoints to cache them separately.
   
 </section>
 
-  <section title="缓存断点会增加额外成本吗？">
+  <section title="Do cache breakpoints add extra cost?">
 
-    不会，缓存断点本身是免费的。您只需支付：
-    - 将内容写入缓存（比基础输入令牌多 25%，用于 5 分钟 TTL）
-    - 从缓存读取（基础输入令牌价格的 10%）
-    - 未缓存内容的常规输入令牌
+    No, cache breakpoints themselves are free. You only pay for:
+    - Writing content to cache (25% more than base input tokens for 5-minute TTL)
+    - Reading from cache (10% of base input token price)
+    - Regular input tokens for uncached content
 
-    断点的数量不会影响定价 - 只有缓存和读取的内容量才重要。
+    The number of breakpoints doesn't affect pricing - only the amount of content cached and read matters.
   
 </section>
 
-  <section title="我如何从使用字段计算总输入令牌？">
+  <section title="How do I calculate total input tokens from the usage fields?">
 
-    使用响应包括三个单独的输入令牌字段，它们共同代表您的总输入：
+    The usage response includes three separate input token fields that together represent your total input:
 
     ```text
     total_input_tokens = cache_read_input_tokens + cache_creation_input_tokens + input_tokens
     ```
 
-    - `cache_read_input_tokens`：从缓存检索的令牌（缓存断点之前被缓存的所有内容）
-    - `cache_creation_input_tokens`：被写入缓存的新令牌（在缓存断点处）
-    - `input_tokens`：最后一个缓存断点之后未被缓存的令牌
+    - `cache_read_input_tokens`: Tokens retrieved from cache (everything before cache breakpoints that was cached)
+    - `cache_creation_input_tokens`: New tokens being written to cache (at cache breakpoints)
+    - `input_tokens`: Tokens **after the last cache breakpoint** that aren't cached
 
-    **重要：** `input_tokens` 不代表所有输入令牌 - 仅代表最后一个缓存断点之后的部分。如果您有缓存内容，`input_tokens` 通常会远小于您的总输入。
+    **Important:** `input_tokens` does NOT represent all input tokens - only the portion after your last cache breakpoint. If you have cached content, `input_tokens` will typically be much smaller than your total input.
 
-    **示例：** 使用缓存的 200k 令牌文档和 50 令牌用户问题：
-    - `cache_read_input_tokens`：200,000
-    - `cache_creation_input_tokens`：0
-    - `input_tokens`：50
-    - **总计**：200,050 令牌
+    **Example:** With a 200k token document cached and a 50 token user question:
+    - `cache_read_input_tokens`: 200,000
+    - `cache_creation_input_tokens`: 0
+    - `input_tokens`: 50
+    - **Total**: 200,050 tokens
 
-    这种分解对于理解您的成本和速率限制使用都至关重要。有关更多详细信息，请参阅 [跟踪缓存性能](#tracking-cache-performance)。
+    This breakdown is critical for understanding both your costs and rate limit usage. See [Tracking cache performance](#tracking-cache-performance) for more details.
   
 </section>
 
-  <section title="缓存生命周期是多少？">
+  <section title="What is the cache lifetime?">
 
-    缓存的默认最小生命周期 (TTL) 是 5 分钟。每次使用缓存内容时，此生命周期都会刷新。
+    The cache's default minimum lifetime (TTL) is 5 minutes. This lifetime is refreshed each time the cached content is used.
 
-    如果您发现 5 分钟太短，Anthropic 还提供 [1 小时缓存 TTL](#1-hour-cache-duration)。
+    If you find that 5 minutes is too short, Anthropic also offers a [1-hour cache TTL](#1-hour-cache-duration).
   
 </section>
 
-  <section title="我可以使用多少个缓存断点？">
+  <section title="How many cache breakpoints can I use?">
 
-    您可以在提示词中定义最多 4 个缓存断点（使用 `cache_control` 参数）。
+    You can define up to 4 cache breakpoints (using `cache_control` parameters) in your prompt.
   
 </section>
 
-  <section title="提示词缓存是否适用于所有模型？">
+  <section title="Is prompt caching available for all models?">
 
-    提示词缓存在所有 [活跃 Claude 模型](/docs/zh-CN/about-claude/models/overview) 上受支持。
+    Prompt caching is supported on all [active Claude models](/docs/en/about-claude/models/overview).
   
 </section>
 
-  <section title="提示词缓存如何与扩展思考配合使用？">
+  <section title="How does prompt caching work with extended thinking?">
 
-    缓存的系统提示词和工具在思考参数更改时将被重用。但是，思考更改（启用/禁用或预算更改）将使之前缓存的带有消息内容的提示词前缀失效。
+    Cached system prompts and tools will be reused when thinking parameters change. However, thinking changes (enabling/disabling or budget changes) will invalidate previously cached prompt prefixes with messages content.
 
-    有关缓存失效的更多详细信息，请参阅 [什么使缓存失效](#what-invalidates-the-cache)。
+    For more details on cache invalidation, see [What invalidates the cache](#what-invalidates-the-cache).
 
-    有关扩展思考的更多信息，包括其与工具使用和提示词缓存的交互，请参阅 [扩展思考文档](/docs/zh-CN/build-with-claude/extended-thinking#extended-thinking-and-prompt-caching)。
+    For more on extended thinking, including its interaction with tool use and prompt caching, see the [extended thinking documentation](/docs/en/build-with-claude/extended-thinking#extended-thinking-and-prompt-caching).
   
 </section>
 
-  <section title="我如何启用提示词缓存？">
+  <section title="How do I enable prompt caching?">
 
-    最简单的方法是在请求体的顶级添加 `"cache_control": {"type": "ephemeral"}`（[自动缓存](#automatic-caching)）。或者，在单个内容块上包含至少一个 `cache_control` 断点（[显式缓存断点](#explicit-cache-breakpoints)）。
+    The easiest way is to add `"cache_control": {"type": "ephemeral"}` at the top level of your request body ([automatic caching](#automatic-caching)). Alternatively, include at least one `cache_control` breakpoint on individual content blocks ([explicit cache breakpoints](#explicit-cache-breakpoints)).
   
 </section>
 
-  <section title="我可以将提示词缓存与其他 API 功能一起使用吗？">
+  <section title="Can I use prompt caching with other API features?">
 
-    是的，提示词缓存可以与其他 API 功能（如工具使用和视觉功能）一起使用。但是，更改提示词中是否有图像或修改工具使用设置将破坏缓存。
+    Yes, prompt caching can be used alongside other API features like tool use and vision capabilities. However, changing whether there are images in a prompt or modifying tool use settings will break the cache.
 
-    有关缓存失效的更多详细信息，请参阅 [什么使缓存失效](#what-invalidates-the-cache)。
+    For more details on cache invalidation, see [What invalidates the cache](#what-invalidates-the-cache).
   
 </section>
 
-  <section title="提示词缓存如何影响定价？">
+  <section title="How does prompt caching affect pricing?">
 
-    提示词缓存引入了新的定价结构，其中缓存写入成本比基础输入令牌多 25%，而缓存命中仅成本基础输入令牌价格的 10%。
+    Prompt caching introduces a new pricing structure where cache writes cost 25% more than base input tokens, while cache hits cost only 10% of the base input token price.
   
 </section>
 
-  <section title="我可以手动清除缓存吗？">
+  <section title="Can I manually clear the cache?">
 
-    目前，没有办法手动清除缓存。缓存前缀在最少 5 分钟不活动后自动过期。
+    Currently, there's no way to manually clear the cache. Cached prefixes automatically expire after a minimum of 5 minutes of inactivity.
   
 </section>
 
-  <section title="我如何跟踪缓存策略的有效性？">
+  <section title="How can I track the effectiveness of my caching strategy?">
 
-    您可以使用 API 响应中的 `cache_creation_input_tokens` 和 `cache_read_input_tokens` 字段监控缓存性能。
+    You can monitor cache performance using the `cache_creation_input_tokens` and `cache_read_input_tokens` fields in the API response.
   
 </section>
 
-  <section title="什么会破坏缓存？">
+  <section title="What can break the cache?">
 
-    有关缓存失效的更多详细信息，请参阅 [什么使缓存失效](#what-invalidates-the-cache)，包括需要创建新缓存条目的更改列表。
+    See [What invalidates the cache](#what-invalidates-the-cache) for more details on cache invalidation, including a list of changes that require creating a new cache entry.
   
 </section>
 
-  <section title="提示词缓存如何处理隐私和数据分离？">
+  <section title="How does prompt caching handle privacy and data separation?">
 
-提示词缓存设计有强大的隐私和数据分离措施：
+Prompt caching is designed with strong privacy and data separation measures:
 
-1. 缓存键使用缓存控制点之前的提示词的密码学哈希生成。这意味着只有具有相同提示词的请求才能访问特定缓存。
+1. Cache keys are generated using a cryptographic hash of the prompts up to the cache control point. This means only requests with identical prompts can access a specific cache.
 
-2. 缓存是特定于组织的。同一组织内的用户如果使用相同的提示词可以访问相同的缓存，但缓存不会在不同组织之间共享，即使提示词相同。
+2. Caches are organization-specific. Users within the same organization can access the same cache if they use identical prompts, but caches are not shared across different organizations, even for identical prompts.
 
-3. 缓存机制设计用于维护每个唯一对话或上下文的完整性和隐私。
+3. The caching mechanism is designed to maintain the integrity and privacy of each unique conversation or context.
 
-4. 在提示词中的任何地方使用 `cache_control` 是安全的。为了使缓存产生读取，将断点放在稳定前缀的末尾：将其放在每个请求都会更改的块上（例如时间戳或用户的任意输入）会每次写入新条目，永远不会命中。
+4. It's safe to use `cache_control` anywhere in your prompts. For caching to produce reads, place the breakpoint at the end of a stable prefix: placing it on a block that changes every request (such as a timestamp or the user's arbitrary input) writes a fresh entry each time and never hits.
 
-这些措施确保提示词缓存在提供性能优势的同时维护数据隐私和安全。
+These measures ensure that prompt caching maintains data privacy and security while offering performance benefits.
 
-注意：从 2026 年 2 月 5 日开始，缓存将按工作区而不是按组织隔离。此更改适用于 Claude API 和 Azure AI Foundry（预览版）。有关详细信息，请参阅 [缓存存储和共享](#cache-storage-and-sharing)。
+Note: Starting February 5, 2026, caches will be isolated per workspace instead of per organization. This change applies to the Claude API and Azure AI Foundry (preview). See [Cache storage and sharing](#cache-storage-and-sharing) for details.
 
   
 </section>
-  <section title="我可以将提示词缓存与批处理 API 一起使用吗？">
+  <section title="Can I use prompt caching with the Batches API?">
 
-    是的，可以将提示词缓存与您的 [批处理 API](/docs/zh-CN/build-with-claude/batch-processing) 请求一起使用。但是，由于异步批处理请求可以并发处理且顺序任意，缓存命中是尽力而为的基础。
+    Yes, it is possible to use prompt caching with your [Batches API](/docs/en/build-with-claude/batch-processing) requests. However, because asynchronous batch requests can be processed concurrently and in any order, cache hits are provided on a best-effort basis.
 
-    [1 小时缓存](#1-hour-cache-duration) 可以帮助改进您的缓存命中。使用它最具成本效益的方式如下：
-    - 收集一组具有共享前缀的消息请求。
-    - 发送仅包含一个具有此共享前缀和 1 小时缓存块的请求的批处理请求。这将被写入 1 小时缓存。
-    - 完成后立即提交其余请求。您必须监控作业以了解何时完成。
+    The [1-hour cache](#1-hour-cache-duration) can help improve your cache hits. The most cost effective way of using it is the following:
+    - Gather a set of message requests that have a shared prefix.
+    - Send a batch request with just a single request that has this shared prefix and a 1-hour cache block. This will get written to the 1-hour cache.
+    - As soon as this is complete, submit the rest of the requests. You will have to monitor the job to know when it completes.
 
-    这通常比使用 5 分钟缓存更好，因为批处理请求通常需要 5 分钟到 1 小时才能完成。Anthropic 正在考虑改进这些缓存命中率的方法，并使此过程更加直接。
+    This is typically better than using the 5-minute cache simply because it's common for batch requests to take between 5 minutes and 1 hour to complete. Anthropic is considering ways to improve these cache hit rates and making this process more straightforward.
   
 </section>
-  <section title="为什么我在 Python 中看到错误 `AttributeError: 'Beta' object has no attribute 'prompt_caching'`？">
+  <section title="Why am I seeing the error `AttributeError: 'Beta' object has no attribute 'prompt_caching'` in Python?">
 
-  当您升级了 SDK 或使用过时的代码示例时，通常会出现此错误。提示词缓存现在已普遍可用，因此您不再需要 beta 前缀。而不是：
+  This error typically appears when you have upgraded your SDK or you are using outdated code examples. Prompt caching is now generally available, so you no longer need the beta prefix. Instead of:
     <CodeGroup>
       
       ```python Python nocheck
@@ -2887,7 +2885,7 @@ KV（键值）缓存表示和缓存内容的密码学哈希值仅保存在内存
       echo $message->content[0]->text;
       ```
     </CodeGroup>
-    只需使用：
+    Simply use:
     <CodeGroup>
       
       ```python Python nocheck
@@ -2964,15 +2962,15 @@ KV（键值）缓存表示和缓存内容的密码学哈希值仅保存在内存
     </CodeGroup>
   
 </section>
-  <section title="为什么我看到 'TypeError: Cannot read properties of undefined (reading 'messages')'？">
+  <section title="Why am I seeing 'TypeError: Cannot read properties of undefined (reading 'messages')'?">
 
-  当您升级了 SDK 或使用过时的代码示例时，通常会出现此错误。提示词缓存现在已普遍可用，因此您不再需要 beta 前缀。而不是：
+  This error typically appears when you have upgraded your SDK or you are using outdated code examples. Prompt caching is now generally available, so you no longer need the beta prefix. Instead of:
 
       ```typescript TypeScript
       client.beta.promptCaching.messages.create(/* ... */);
       ```
 
-      只需使用：
+      Simply use:
 
       ```typescript
       client.messages.create(/* ... */);

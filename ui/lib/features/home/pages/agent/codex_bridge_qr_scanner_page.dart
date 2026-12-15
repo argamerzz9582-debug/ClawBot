@@ -27,7 +27,7 @@ class CodexBridgeQrScanResult {
 
     final uri = Uri.tryParse(raw);
     if (uri == null) return null;
-    if (uri.scheme == 'omnibot' &&
+    if (uri.scheme == 'clawbot' &&
         (uri.host == 'codex-bridge' || uri.path.contains('codex-bridge'))) {
       final bridgeUrl =
           _firstQueryValue(uri, const <String>[
@@ -83,7 +83,7 @@ class CodexBridgeQrScanResult {
     if (bridgeUrl.isEmpty) return null;
     if (type != null &&
         type.isNotEmpty &&
-        type != 'omnibot.codex_bridge' &&
+        type != 'clawbot.codex_bridge' &&
         type != 'codex_bridge') {
       return null;
     }
@@ -177,7 +177,6 @@ class _CodexBridgeQrScannerPageState extends State<CodexBridgeQrScannerPage> {
   bool _handled = false;
   DateTime? _lastInvalidToastAt;
 
-  bool get _isEnglish => Localizations.localeOf(context).languageCode == 'en';
 
   @override
   void initState() {
@@ -220,9 +219,7 @@ class _CodexBridgeQrScannerPageState extends State<CodexBridgeQrScannerPage> {
     }
     _lastInvalidToastAt = now;
     showToast(
-      _isEnglish
-          ? 'This is not an Omnibot Codex Bridge QR code.'
-          : '这不是 Omnibot Codex Bridge 二维码。',
+      'This is not an ClawBot Codex Bridge QR code.',
       type: ToastType.warning,
     );
   }
@@ -236,17 +233,17 @@ class _CodexBridgeQrScannerPageState extends State<CodexBridgeQrScannerPage> {
         foregroundColor: Colors.white,
         elevation: 0,
         title: Text(
-          LegacyTextLocalizer.localize('扫描 Codex Bridge'),
+          LegacyTextLocalizer.localize('Scan Codex Bridge'),
           style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
         ),
         actions: [
           IconButton(
-            tooltip: _isEnglish ? 'Torch' : '手电筒',
+            tooltip: 'Torch',
             onPressed: () => unawaited(_controller.toggleTorch()),
             icon: const Icon(LucideIcons.zap),
           ),
           IconButton(
-            tooltip: _isEnglish ? 'Switch camera' : '切换摄像头',
+            tooltip: 'Switch camera',
             onPressed: () => unawaited(_controller.switchCamera()),
             icon: const Icon(LucideIcons.switchCamera),
           ),
@@ -263,9 +260,7 @@ class _CodexBridgeQrScannerPageState extends State<CodexBridgeQrScannerPage> {
                 child: Padding(
                   padding: const EdgeInsets.all(28),
                   child: Text(
-                    _isEnglish
-                        ? 'Camera unavailable: ${error.errorCode.name}'
-                        : '摄像头不可用：${error.errorCode.name}',
+                    'Camera unavailable: ${error.errorCode.name}',
                     textAlign: TextAlign.center,
                     style: const TextStyle(color: Colors.white, fontSize: 14),
                   ),
@@ -305,9 +300,7 @@ class _CodexBridgeQrScannerPageState extends State<CodexBridgeQrScannerPage> {
                   const SizedBox(width: 10),
                   Expanded(
                     child: Text(
-                      _isEnglish
-                          ? 'Scan the QR code printed by the PC Bridge terminal.'
-                          : '扫描 PC Bridge 终端打印的二维码。',
+                      'Scan the QR code printed by the PC Bridge terminal.',
                       style: const TextStyle(
                         color: Colors.white,
                         fontSize: 13,

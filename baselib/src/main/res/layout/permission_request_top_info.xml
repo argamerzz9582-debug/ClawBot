@@ -4,7 +4,7 @@
     android:layout_height="match_parent"
     android:background="@android:color/transparent">
 
-    <!-- 顶部权限使用说明（不可点击，仅展示） -->
+    <!-- Top permissions instructions (not clicked, show only) -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"

@@ -100,7 +100,6 @@ class _InstallationNotificationPermissionButtonState
     if (_granted != false || _preparation.snapshot?.running != true) {
       return const SizedBox.shrink();
     }
-    final english = Localizations.localeOf(context).languageCode == 'en';
     return TextButton.icon(
       key: const ValueKey('installation-notification-permission'),
       style: TextButton.styleFrom(foregroundColor: widget.textColor),
@@ -108,8 +107,8 @@ class _InstallationNotificationPermissionButtonState
       icon: const Icon(LucideIcons.bell, size: 16),
       label: Text(
         _denied
-            ? (english ? 'Notification settings' : '通知设置')
-            : (english ? 'Show installation notification' : '显示安装通知'),
+            ? 'Notification settings'
+            : 'Show installation notification',
       ),
     );
   }

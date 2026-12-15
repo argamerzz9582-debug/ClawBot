@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:ui/widgets/omni_segmented_slider.dart';
+import 'package:ui/widgets/clawbot_segmented_slider.dart';
 import 'package:ui/services/usage_statistics_service.dart';
-import 'package:ui/theme/omni_theme_palette.dart';
+import 'package:ui/theme/clawbot_theme_palette.dart';
 import 'package:ui/theme/theme_context.dart';
 import 'package:ui/l10n/legacy_text_localizer.dart';
 import 'package:ui/widgets/flclash/page_activity.dart';
@@ -42,7 +42,7 @@ class _ActivityDashboardCardState extends State<ActivityDashboardCard>
   // -- tab --
   static const int _convTab = 0;
   static const int _tokenTab = 1;
-  int _currentTab = 0; // 0=对话  1=Token
+  int _currentTab = 0; // 0 = Conversation 1 = Token
 
   // -- conversation data --
   Map<String, int> _activityMap = {};
@@ -309,7 +309,7 @@ class _ActivityDashboardCardState extends State<ActivityDashboardCard>
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     final isDark = context.isDarkTheme;
     final isLoading = _isConvLoading && _isTokenLoading;
 
@@ -348,7 +348,7 @@ class _ActivityDashboardCardState extends State<ActivityDashboardCard>
   //  Skeleton
   // -----------------------------------------------------------------------
 
-  Widget _buildSkeleton(OmniThemePalette palette, bool isDark) {
+  Widget _buildSkeleton(ClawBotThemePalette palette, bool isDark) {
     final c = palette.surfaceSecondary;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -396,7 +396,7 @@ class _ActivityDashboardCardState extends State<ActivityDashboardCard>
   //  Stats row — unified header
   // -----------------------------------------------------------------------
 
-  Widget _buildStatsRow(OmniThemePalette palette, bool isDark) {
+  Widget _buildStatsRow(ClawBotThemePalette palette, bool isDark) {
     final accentBlue = palette.textPrimary;
     final streakColor = _currentStreak >= 3
         ? const Color(0xFFF59E0B)
@@ -429,13 +429,13 @@ class _ActivityDashboardCardState extends State<ActivityDashboardCard>
             statistic(
               Icons.chat_bubble_outline_rounded,
               _isConvLoading || _hasConvError ? '—' : '$_totalConversations',
-              LegacyTextLocalizer.localize('次对话'),
+              LegacyTextLocalizer.localize('conversations'),
               accentBlue,
             ),
             statistic(
               Icons.local_fire_department_rounded,
               _isConvLoading || _hasConvError ? '—' : '$_currentStreak',
-              LegacyTextLocalizer.localize('天连续'),
+              LegacyTextLocalizer.localize('day streak'),
               streakColor,
             ),
             statistic(
@@ -450,14 +450,14 @@ class _ActivityDashboardCardState extends State<ActivityDashboardCard>
               statistic(
                 Icons.hub_outlined,
                 '${_modelTotals.length}',
-                LegacyTextLocalizer.localize('个模型'),
+                LegacyTextLocalizer.localize('models'),
                 _modelColor(_modelOrder.first, isDark),
               ),
             if (!_isTokenLoading && !_hasTokenError && _totalCached > 0)
               statistic(
                 Icons.cached_rounded,
                 _formatTokenCount(_totalCached),
-                LegacyTextLocalizer.localize('缓存'),
+                LegacyTextLocalizer.localize('Cache'),
                 _cachedColor(isDark),
               ),
           ],
@@ -471,7 +471,7 @@ class _ActivityDashboardCardState extends State<ActivityDashboardCard>
     String value,
     String label,
     Color iconColor,
-    OmniThemePalette palette, {
+    ClawBotThemePalette palette, {
     required bool spacious,
   }) {
     return Row(
@@ -507,16 +507,16 @@ class _ActivityDashboardCardState extends State<ActivityDashboardCard>
     setState(() => _currentTab = tabIndex);
   }
 
-  Widget _buildSegmentedControl() => OmniSegmentedSlider<int>(
+  Widget _buildSegmentedControl() => ClawBotSegmentedSlider<int>(
     value: _currentTab,
     keyPrefix: 'activity-view',
     height: 38 + (MediaQuery.textScalerOf(context).scale(12.5) - 12.5) * 1.4,
     options: [
-      OmniSegmentedOption(
+      ClawBotSegmentedOption(
         value: _convTab,
-        label: LegacyTextLocalizer.isEnglish ? 'Chat' : '对话',
+        label: 'Chat',
       ),
-      const OmniSegmentedOption(value: _tokenTab, label: 'Token'),
+      const ClawBotSegmentedOption(value: _tokenTab, label: 'Token'),
     ],
     onChanged: _switchTab,
   );
@@ -525,7 +525,7 @@ class _ActivityDashboardCardState extends State<ActivityDashboardCard>
   //  Conversation tab — heatmap
   // -----------------------------------------------------------------------
 
-  Widget _buildConversationView(bool isDark, OmniThemePalette palette) {
+  Widget _buildConversationView(bool isDark, ClawBotThemePalette palette) {
     if (_isConvLoading) {
       return const SizedBox(
         height: 100,
@@ -540,9 +540,7 @@ class _ActivityDashboardCardState extends State<ActivityDashboardCard>
     }
     if (_hasConvError) {
       return _buildLoadError(
-        LegacyTextLocalizer.isEnglish
-            ? 'Could not load conversations. Tap to retry.'
-            : '对话统计加载失败，点击重试',
+        'Could not load conversations. Tap to retry.',
         _loadConversationData,
       );
     }
@@ -553,7 +551,7 @@ class _ActivityDashboardCardState extends State<ActivityDashboardCard>
   }
 
   Widget _buildHeatmapGrid(bool isDark) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     final now = DateTime.now();
     final today = DateTime(now.year, now.month, now.day);
     final daysBack = widget.weeksToShow * 7 - 1;
@@ -686,7 +684,7 @@ class _ActivityDashboardCardState extends State<ActivityDashboardCard>
     final scaler = MediaQuery.textScalerOf(context);
     final label = TextPainter(
       text: TextSpan(
-        text: LegacyTextLocalizer.isEnglish ? 'Wed' : _dayLabel(0),
+        text: 'Wed',
         style: const TextStyle(
           fontSize: 11,
           height: 1.2,
@@ -713,7 +711,7 @@ class _ActivityDashboardCardState extends State<ActivityDashboardCard>
     required int week,
     required int day,
     required _ActivityChartGeometry geometry,
-    required OmniThemePalette palette,
+    required ClawBotThemePalette palette,
     required bool isDark,
   }) {
     final count = _activityMap[_dateKey(date)] ?? 0;
@@ -736,9 +734,9 @@ class _ActivityDashboardCardState extends State<ActivityDashboardCard>
       enableFeedback: false,
       message: count > 0
           ? LegacyTextLocalizer.localize(
-              '$count 次对话 · ${date.month}/${date.day}',
+              '$count The next dialogue · ${date.month}/${date.day}',
             )
-          : LegacyTextLocalizer.localize('无对话 · ${date.month}/${date.day}'),
+          : LegacyTextLocalizer.localize('No dialogue · ${date.month}/${date.day}'),
       preferBelow: false,
       verticalOffset: 12,
       decoration: BoxDecoration(
@@ -750,57 +748,22 @@ class _ActivityDashboardCardState extends State<ActivityDashboardCard>
     );
   }
 
-  String _monthName(int m) {
-    if (LegacyTextLocalizer.isEnglish) {
-      const names = [
-        '',
-        'Jan',
-        'Feb',
-        'Mar',
-        'Apr',
-        'May',
-        'Jun',
-        'Jul',
-        'Aug',
-        'Sep',
-        'Oct',
-        'Nov',
-        'Dec',
-      ];
-      return names[m];
-    }
-    const names = [
-      '',
-      '1月',
-      '2月',
-      '3月',
-      '4月',
-      '5月',
-      '6月',
-      '7月',
-      '8月',
-      '9月',
-      '10月',
-      '11月',
-      '12月',
-    ];
-    return names[m];
-  }
+  static const _monthNames = [
+    '', 'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
+    'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec',
+  ];
 
-  String _dayLabel(int i) {
-    if (LegacyTextLocalizer.isEnglish) {
-      const labels = ['Mon', '', 'Wed', '', 'Fri', '', 'Sun'];
-      return labels[i];
-    }
-    const labels = ['一', '', '三', '', '五', '', '日'];
-    return labels[i];
-  }
+  static const _dayLabels = ['Mon', '', 'Wed', '', 'Fri', '', 'Sun'];
+
+  String _monthName(int m) => _monthNames[m];
+
+  String _dayLabel(int i) => _dayLabels[i];
 
   // -----------------------------------------------------------------------
   //  Token tab — stacked bars
   // -----------------------------------------------------------------------
 
-  Widget _buildTokenView(bool isDark, OmniThemePalette palette) {
+  Widget _buildTokenView(bool isDark, ClawBotThemePalette palette) {
     if (_isTokenLoading) {
       return const SizedBox(
         height: 100,
@@ -815,9 +778,7 @@ class _ActivityDashboardCardState extends State<ActivityDashboardCard>
     }
     if (_hasTokenError) {
       return _buildLoadError(
-        LegacyTextLocalizer.isEnglish
-            ? 'Could not load token usage. Tap to retry.'
-            : 'Token 统计加载失败，点击重试',
+        'Could not load token usage. Tap to retry.',
         _loadTokenData,
       );
     }
@@ -826,7 +787,7 @@ class _ActivityDashboardCardState extends State<ActivityDashboardCard>
         height: 70,
         child: Center(
           child: Text(
-            LegacyTextLocalizer.localize('暂无 Token 消耗数据'),
+            LegacyTextLocalizer.localize('No token usage data yet'),
             style: TextStyle(fontSize: 13, color: palette.textSecondary),
           ),
         ),
@@ -851,7 +812,7 @@ class _ActivityDashboardCardState extends State<ActivityDashboardCard>
           icon: const Icon(Icons.refresh_rounded, size: 16),
           label: Text(message),
           style: TextButton.styleFrom(
-            foregroundColor: context.omniPalette.textSecondary,
+            foregroundColor: context.clawbotPalette.textSecondary,
             textStyle: const TextStyle(fontSize: 13),
           ),
         ),
@@ -859,7 +820,7 @@ class _ActivityDashboardCardState extends State<ActivityDashboardCard>
     );
   }
 
-  Widget _buildModelLegendStrip(bool isDark, OmniThemePalette palette) =>
+  Widget _buildModelLegendStrip(bool isDark, ClawBotThemePalette palette) =>
       LayoutBuilder(
         builder: (context, constraints) => Wrap(
           key: const ValueKey('activity-model-legend'),
@@ -884,7 +845,7 @@ class _ActivityDashboardCardState extends State<ActivityDashboardCard>
     required String modelId,
     required int tokens,
     required bool isDark,
-    required OmniThemePalette palette,
+    required ClawBotThemePalette palette,
   }) {
     final color = _modelColor(modelId, isDark);
     return Tooltip(
@@ -932,7 +893,7 @@ class _ActivityDashboardCardState extends State<ActivityDashboardCard>
     );
   }
 
-  Widget _buildStackedBars(bool isDark, OmniThemePalette palette) {
+  Widget _buildStackedBars(bool isDark, ClawBotThemePalette palette) {
     final maxWeekTotal = _weeklyData.fold<int>(
       0,
       (p, w) => w.totalTokens > p ? w.totalTokens : p,
@@ -967,7 +928,7 @@ class _ActivityDashboardCardState extends State<ActivityDashboardCard>
                     enableFeedback: false,
                     message: week.totalTokens > 0
                         ? _buildWeekTooltip(week, modelIds)
-                        : LegacyTextLocalizer.localize('无消耗'),
+                        : LegacyTextLocalizer.localize('No usage'),
                     preferBelow: false,
                     verticalOffset: 12,
                     decoration: BoxDecoration(
@@ -1068,7 +1029,7 @@ class _ActivityDashboardCardState extends State<ActivityDashboardCard>
     }
     if (week.cachedTokens > 0) {
       lines.add(
-        '${LegacyTextLocalizer.localize('缓存')} ${_formatTokenCount(week.cachedTokens)}',
+        '${LegacyTextLocalizer.localize('Cache')} ${_formatTokenCount(week.cachedTokens)}',
       );
     }
     return lines.join('\n');

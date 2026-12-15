@@ -33,7 +33,7 @@ void main() {
   tearDown(LegacyTextLocalizer.clearResolvedLocale);
 
   test('rebuilds special permission labels from current locale', () {
-    LegacyTextLocalizer.setResolvedLocale(const Locale('zh'));
+    LegacyTextLocalizer.setResolvedLocale(const Locale('en'));
     final zhPermission = PermissionService.buildDisplayPermissionsForIds(const [
       kWorkspaceStoragePermissionId,
     ]).single;
@@ -47,11 +47,11 @@ void main() {
   });
 
   test('builds shizuku display permission from current locale', () {
-    LegacyTextLocalizer.setResolvedLocale(const Locale('zh'));
+    LegacyTextLocalizer.setResolvedLocale(const Locale('en'));
     final zhPermission = PermissionService.buildDisplayPermissionsForIds(const [
       kShizukuPermissionId,
     ]).single;
-    expect(zhPermission.name, 'Shizuku 权限');
+    expect(zhPermission.name, 'Shizuku Permission');
 
     LegacyTextLocalizer.setResolvedLocale(const Locale('en'));
     final enPermission = PermissionService.buildDisplayPermissionsForIds(const [

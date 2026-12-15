@@ -4,7 +4,6 @@ import 'package:ui/theme/theme_context.dart';
 import 'package:ui/widgets/settings_ui.dart';
 
 import '../onboarding_definitions.dart';
-import '../onboarding_l10n.dart';
 import '../onboarding_provider_controller.dart';
 import '../widgets/onboarding_common.dart';
 import '../widgets/onboarding_page_scaffold.dart';
@@ -47,7 +46,7 @@ class OnboardingSceneModelsPage extends StatelessWidget {
             Divider(
               height: 1,
               thickness: 1,
-              color: context.omniPalette.borderSubtle,
+              color: context.clawbotPalette.borderSubtle,
             ),
             const SizedBox(height: 18),
           ],
@@ -70,7 +69,7 @@ class _SceneModelBlock extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     final selectedModel = controller.sceneModelSelections[scene.id];
     final modelOptions = controller.modelOptions;
     final validValue =
@@ -120,7 +119,7 @@ class _SceneModelBlock extends StatelessWidget {
                   ),
                   const SizedBox(height: 4),
                   Text(
-                    onbTr(context, scene.descriptionZh, scene.descriptionEn),
+                    scene.descriptionEn,
                     style: Theme.of(context).textTheme.bodySmall
                         ?.copyWith(color: palette.textSecondary, height: 1.5),
                   ),
@@ -130,14 +129,14 @@ class _SceneModelBlock extends StatelessWidget {
           ],
         ),
         const SizedBox(height: 14),
-        OmniSettingsDropdown<String?>(
+        ClawBotSettingsDropdown<String?>(
           key: ValueKey<String>(
             '${scene.id}-${controller.activeProfile?.id ?? 'none'}-${modelOptions.length}',
           ),
           value: validValue,
           options: modelOptions
               .map(
-                (model) => OmniSettingsOption<String?>(
+                (model) => ClawBotSettingsOption<String?>(
                   value: model.id,
                   label: model.displayName.trim().isEmpty
                       ? model.id
@@ -153,10 +152,10 @@ class _SceneModelBlock extends StatelessWidget {
                 },
           decoration: onboardingInputDecoration(
             context,
-            label: onbTr(context, '此场景使用', 'Model for this role'),
+            label: 'Model for this role',
             hint: modelOptions.isEmpty
-                ? onbTr(context, '请先连接并添加模型', 'Connect and add a model first')
-                : onbTr(context, '选择模型', 'Choose a model'),
+                ? 'Connect and add a model first'
+                : 'Choose a model',
             icon: LucideIcons.cpu,
           ),
           style: Theme.of(context).textTheme.bodyMedium

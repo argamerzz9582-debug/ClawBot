@@ -34,7 +34,7 @@ import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.rk.terminal.service.SessionService
-import com.rk.libcommons.OMNIBOT_SETUP_SESSION_ID
+import com.rk.libcommons.CLAWBOT_SETUP_SESSION_ID
 import com.rk.terminal.ui.navHosts.MainActivityNavHost
 import com.rk.terminal.ui.routes.MainActivityRoutes
 import com.rk.terminal.ui.screens.terminal.TerminalScreen
@@ -198,11 +198,11 @@ class MainActivity : ComponentActivity() {
 
     private fun cleanupSetupSessionIfNeeded() {
         val binder = sessionBinder ?: return
-        if (binder.getSession(OMNIBOT_SETUP_SESSION_ID) == null) {
+        if (binder.getSession(CLAWBOT_SETUP_SESSION_ID) == null) {
             return
         }
         runCatching {
-            binder.terminateSession(OMNIBOT_SETUP_SESSION_ID)
+            binder.terminateSession(CLAWBOT_SETUP_SESSION_ID)
         }
     }
 }

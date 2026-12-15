@@ -1,14 +1,14 @@
-# Omnibot Codex Bridge
+# ClawBot Codex Bridge
 
-Self-host this small bridge on a Windows, macOS, or Linux PC that has the official `codex-acp` adapter available. Omnibot connects to the bridge over WebSocket; the bridge forwards ACP JSON-RPC over stdio without exposing harness-specific methods.
+Self-host this small bridge on a Windows, macOS, or Linux PC that has the official `codex-acp` adapter available. ClawBot connects to the bridge over WebSocket; the bridge forwards ACP JSON-RPC over stdio without exposing harness-specific methods.
 
-The bridge also exposes authenticated HTTP helpers used by Omnibot:
+The bridge also exposes authenticated HTTP helpers used by ClawBot:
 
 - `GET /health`: check bridge and Codex CLI availability.
 - `GET /fs/list?path=/abs/path`: list remote directories for the in-app cwd picker.
 - `GET /fs/read?path=/abs/path`: read a remote file for preview/editing.
 - `POST /fs/write`: write UTF-8 text back to a remote file.
-- `POST /fs/upload`: upload a base64-encoded attachment into `<cwd>/.omnibot/attachments`.
+- `POST /fs/upload`: upload a base64-encoded attachment into `<cwd>/.clawbot/attachments`.
 - `POST /fs/delete`: delete a remote file or directory.
 - `POST /fs/move`: rename or move a remote file or directory.
 
@@ -24,7 +24,7 @@ npx @thuocean/codex-bridge
 
 The bridge opens a terminal setup flow where you can use Up/Down and Enter to choose the LAN address to listen on and either auto-generate a token, enter a token manually, or disable token auth. Custom values are typed in place on the selected row. Press Esc on later steps to go back and reselect the previous setup item.
 
-When you enter a token manually, the bridge remembers it in `~/.omnibot/codex-bridge.json` and reuses it on later launches. If the setup UI opens, the remembered token appears as the default token choice so you can reuse, replace, or forget it without adding flags. Run with `--interactive` to force this setup UI, or `--forget-token` to clear the remembered token before setup.
+When you enter a token manually, the bridge remembers it in `~/.clawbot/codex-bridge.json` and reuses it on later launches. If the setup UI opens, the remembered token appears as the default token choice so you can reuse, replace, or forget it without adding flags. Run with `--interactive` to force this setup UI, or `--forget-token` to clear the remembered token before setup.
 
 Scripted startup is still supported:
 
@@ -45,7 +45,7 @@ npm install -g @thuocean/codex-bridge
 codex-bridge
 ```
 
-When the bridge starts, it prints a terminal QR code. In Omnibot, tap Settings -> 服务与环境 -> Codex -> 扫码连接 to fill the remote Bridge URL, cwd, and token automatically.
+When the bridge starts, it prints a terminal QR code. In ClawBot tap Settings -> Services and Environment -> Codex -> to fill the remote bridge URL, cwd, and token automatically.
 
 For local development from this repository:
 
@@ -55,7 +55,7 @@ npm install
 npm start -- --cwd "/Users/you/code/project" --token auto --no-interactive
 ```
 
-If you do not use the QR code, set these values in Omnibot under Settings -> 服务与环境 -> Codex:
+If you do not use the QR code, set these values in ClawBot under Settings -> Services and Environment -> Codex:
 
 - Bridge URL: the printed `Quick connect bridge URL`, usually `ws://<pc-lan-ip>:17321/codex`
 - Remote cwd: the project path passed with `--cwd`
@@ -69,7 +69,7 @@ If the printed IP is not reachable from your phone, override the advertised addr
 npx @thuocean/codex-bridge --cwd "/Users/you/code/project" --token auto --public-host 192.168.1.20
 ```
 
-For unattended scripts or service managers, pass `--no-interactive` or set `OMNIBOT_BRIDGE_INTERACTIVE=0`.
+For unattended scripts or service managers, pass `--no-interactive` or set `CLAWBOT_BRIDGE_INTERACTIVE=0`.
 
 ## CLI Options
 
@@ -88,21 +88,21 @@ For unattended scripts or service managers, pass `--no-interactive` or set `OMNI
 
 ## Environment
 
-- `OMNIBOT_BRIDGE_HOST`: listen host, default `0.0.0.0`
-- `OMNIBOT_BRIDGE_PUBLIC_HOST`: optional advertised host/IP used in the QR code
-- `OMNIBOT_BRIDGE_PORT`: listen port, default `17321`
-- `OMNIBOT_BRIDGE_TOKEN`: optional bearer token; set to `auto` to generate one
-- `OMNIBOT_BRIDGE_CWD`: default project directory
+- `CLAWBOT_BRIDGE_HOST`: listen host, default `0.0.0.0`
+- `CLAWBOT_BRIDGE_PUBLIC_HOST`: optional advertised host/IP used in the QR code
+- `CLAWBOT_BRIDGE_PORT`: listen port, default `17321`
+- `CLAWBOT_BRIDGE_TOKEN`: optional bearer token; set to `auto` to generate one
+- `CLAWBOT_BRIDGE_CWD`: default project directory
 - `CODEX_ACP_BIN`: ACP agent executable override
-- `OMNIBOT_BRIDGE_INTERACTIVE`: set to `0`/`false` to disable prompts, or `1`/`true` to force prompts
-- `OMNIBOT_BRIDGE_CONFIG`: bridge config path, default `~/.omnibot/codex-bridge.json`
-- `OMNIBOT_BRIDGE_MAX_READ_BYTES`: max file preview payload, default 12 MiB
-- `OMNIBOT_BRIDGE_MAX_UPLOAD_BYTES`: max decoded attachment upload size, default 24 MiB
+- `CLAWBOT_BRIDGE_INTERACTIVE`: set to `0`/`false` to disable prompts, or `1`/`true` to force prompts
+- `CLAWBOT_BRIDGE_CONFIG`: bridge config path, default `~/.clawbot/codex-bridge.json`
+- `CLAWBOT_BRIDGE_MAX_READ_BYTES`: max file preview payload, default 12 MiB
+- `CLAWBOT_BRIDGE_MAX_UPLOAD_BYTES`: max decoded attachment upload size, default 24 MiB
 - `CODEX_HOME`: optional Codex config directory override
 
 ## Troubleshooting
 
-If Omnibot can reach the bridge but reports that remote Codex is unavailable, open the printed health check URL:
+If ClawBot can reach the bridge but reports that remote Codex is unavailable, open the printed health check URL:
 
 ```bash
 curl -H "Authorization: Bearer <token>" http://<pc-lan-ip>:17321/health

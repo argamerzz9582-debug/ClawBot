@@ -7,8 +7,8 @@ import '../../../../../services/conversation_service.dart';
 import '../../../../../services/conversation_history_service.dart';
 import '../utils/deep_thinking_persistence.dart';
 
-/// 对话管理 Mixin
-/// 负责对话的创建、加载、保存、切换等功能
+/// Dialogue Management Mixin
+/// Responsible for the creation, loading, saving, switching and other functions of the dialogue
 mixin ConversationManager<T extends StatefulWidget> on State<T> {
   bool _hasSavedConversation = false;
 
@@ -38,7 +38,7 @@ mixin ConversationManager<T extends StatefulWidget> on State<T> {
     }
   }
 
-  // ===================== 抽象属性/方法（需要在主类中实现）=====================
+  // ===================== Abstract properties/methods (required in the main class) =====================
 
   List<ChatMessageModel> get messages;
   int? get currentConversationId;
@@ -99,9 +99,9 @@ mixin ConversationManager<T extends StatefulWidget> on State<T> {
   bool _isConversationOperationCurrent(int token) =>
       mounted && isConversationLifecycleTokenCurrent(token);
 
-  // ===================== 对话初始化 =====================
+  // ===================== conversation initialization =====================
 
-  /// 初始化对话
+  /// Initialization of the conversation
   Future<void> initializeConversation({int? lifecycleToken}) async {
     final token = lifecycleToken ?? captureConversationLifecycleToken();
     if (!_isConversationOperationCurrent(token)) {
@@ -110,7 +110,7 @@ mixin ConversationManager<T extends StatefulWidget> on State<T> {
     final target = routeThreadTarget;
     final operationMode = target?.mode ?? activeConversationModeValue;
 
-    // 多引擎/跨隔离场景下，仅在原生路由携带 conversationId 时刷新缓存
+    // Multi-engine/cross-isolated scenarios, refresh the cache only when the native route carries conversationId
     if (target?.fromNativeRoute == true) {
       await ConversationHistoryService.reloadLocalCache();
       if (!_isConversationOperationCurrent(token)) {
@@ -167,7 +167,7 @@ mixin ConversationManager<T extends StatefulWidget> on State<T> {
       }
     }
 
-    // 如果没有传入conversationId，尝试恢复上次的对话
+    // If you don't pass conversationId, try to restore the last conversation
     final savedTarget =
         await ConversationHistoryService.getCurrentConversationTarget(
           mode: operationMode,
@@ -218,7 +218,7 @@ mixin ConversationManager<T extends StatefulWidget> on State<T> {
         return;
       }
 
-      // 恢复对话后，再次验证对话是否仍然存在
+      // After the resumption of the dialogue, verify again whether the dialogue is still there
       verifyConversationExists(lifecycleToken: token);
       return;
     }
@@ -262,7 +262,7 @@ mixin ConversationManager<T extends StatefulWidget> on State<T> {
         return;
       }
     } catch (e) {
-      debugPrint('恢复最近对话失败: $e');
+      debugPrint('Recovery of recent dialogue failures: $e');
     }
 
     if (!_isConversationOperationCurrent(token)) {
@@ -303,7 +303,7 @@ mixin ConversationManager<T extends StatefulWidget> on State<T> {
     );
   }
 
-  /// 加载对话
+  /// Loading the dialogue
   Future<void> loadConversation(
     int conversationId, {
     ConversationMode? mode,
@@ -464,13 +464,13 @@ mixin ConversationManager<T extends StatefulWidget> on State<T> {
         nextOffset: selectedPage.nextOffset,
       );
     } catch (e) {
-      debugPrint('加载对话失败: $e');
+      debugPrint('Loading a Conversation Failed: $e');
     }
   }
 
-  // ===================== 分页加载更多 =====================
+  // ===================== pagination load more =====================
 
-  /// 加载更多历史消息
+  //Loading more historical messages
   Future<void> loadMoreMessages({int? lifecycleToken}) async {
     final token = lifecycleToken ?? captureConversationLifecycleToken();
     if (isLoadingMore) return;
@@ -535,7 +535,7 @@ mixin ConversationManager<T extends StatefulWidget> on State<T> {
         );
       }
     } catch (e) {
-      debugPrint('加载更多消息失败: $e');
+      debugPrint('Load more messages failed: $e');
       if (_isConversationOperationCurrent(token)) {
         setState(() {
           isLoadingMore = false;
@@ -544,9 +544,9 @@ mixin ConversationManager<T extends StatefulWidget> on State<T> {
     }
   }
 
-  // ===================== 对话存在性检查 =====================
+  // ===================== Dialogue presence check =====================
 
-  /// 检查当前对话是否还存在，如果不存在则切换到新对话
+  //Check if the current conversation exists and switch to a new one if it does not exist
   Future<void> checkConversationExists({int? lifecycleToken}) async {
     final token = lifecycleToken ?? captureConversationLifecycleToken();
     final operationMode = activeConversationModeValue;
@@ -578,7 +578,7 @@ mixin ConversationManager<T extends StatefulWidget> on State<T> {
           return;
         }
         if (restored) {
-          debugPrint('当前对话不在列表中，已从消息记录恢复: $currentConversationId');
+          debugPrint('The current conversation is not in the list and has been recovered from the message record: $currentConversationId');
           return;
         }
         invalidateConversationLifecycle();
@@ -612,12 +612,12 @@ mixin ConversationManager<T extends StatefulWidget> on State<T> {
             fallbackTarget,
             mode: fallbackConversation.mode,
           );
-          debugPrint('当前对话已失效，已切换到最近对话: ${fallbackConversation.id}');
+          debugPrint('The current dialogue has failed and has been switched to the most recent dialogue: ${fallbackConversation.id}');
           return;
         }
 
         if (_isConversationOperationCurrent(transitionToken)) {
-          // 对话已被删除，切换到新对话
+          // The conversation has been removed, switch to a new conversation
           setState(() {
             messages.clear();
             currentConversationId = null;
@@ -641,10 +641,10 @@ mixin ConversationManager<T extends StatefulWidget> on State<T> {
           blankTarget,
           mode: operationMode,
         );
-        debugPrint('当前对话已被删除，已切换到新对话');
+        debugPrint('The current dialogue has been deleted and has been switched to a new conversation.');
       }
     } catch (e) {
-      debugPrint('检查对话存在性失败: $e');
+      debugPrint('Check the dialogue for existential failure: $e');
     }
   }
 
@@ -696,9 +696,9 @@ mixin ConversationManager<T extends StatefulWidget> on State<T> {
 
       final firstUserMessage = savedMessages.firstWhere(
         (m) => m.user == 1 && (m.text ?? '').isNotEmpty,
-        orElse: () => ChatMessageModel.userMessage("新对话"),
+        orElse: () => ChatMessageModel.userMessage("The New Dialogue"),
       );
-      final titleText = firstUserMessage.text ?? '新对话';
+      final titleText = firstUserMessage.text ?? 'The New Dialogue';
       final title = titleText.length > 20
           ? '${titleText.substring(0, 20)}...'
           : titleText;
@@ -784,36 +784,36 @@ mixin ConversationManager<T extends StatefulWidget> on State<T> {
       }
       return true;
     } catch (e) {
-      debugPrint('从消息记录恢复对话失败: $e');
+      debugPrint('Recovery from message record conversation failure: $e');
       return false;
     }
   }
 
-  /// 验证对话是否存在（延迟执行，避免阻塞初始化）
+  //Verify whether the conversation exists (delayed execution, blocking initialization)
   void verifyConversationExists({int? lifecycleToken}) {
     final token = lifecycleToken ?? captureConversationLifecycleToken();
-    // 延迟检查，给 UI 渲染留出时间
+    // Delayed check to allow time for UI rendering
     Future.delayed(const Duration(milliseconds: 100), () async {
       if (!_isConversationOperationCurrent(token)) return;
       await checkConversationExists(lifecycleToken: token);
     });
   }
 
-  /// 检查并处理已删除的对话（用于 drawer 关闭时）
+  /// Check and process deleted conversations (for drawer when closed)
   void checkAndHandleDeletedConversation({int? lifecycleToken}) {
     final token = lifecycleToken ?? captureConversationLifecycleToken();
     if (currentConversationId == null) return;
 
-    // 延迟检查，确保 drawer 关闭动画完成且路由导航完成
+    // Delay check to ensure that the drawer closes the animation and the routing navigation is complete
     Future.delayed(const Duration(milliseconds: 300), () async {
       if (!_isConversationOperationCurrent(token)) return;
       await checkConversationExists(lifecycleToken: token);
     });
   }
 
-  // ===================== 对话保存 =====================
+  // ===================== Conversation Save =====================
 
-  /// 持久化对话快照
+  /// Persistence conversation snapshots
   Future<void> persistConversationSnapshot({
     bool markComplete = false,
     int? lifecycleToken,
@@ -822,7 +822,7 @@ mixin ConversationManager<T extends StatefulWidget> on State<T> {
     if (messages.isEmpty) return;
     final token = lifecycleToken ?? captureConversationLifecycleToken();
 
-    // 立即捕获状态，防止异步操作期间上下文切换导致的脏读
+    // Capture state immediately to prevent dirty readings caused by context switching during asynchronous operation
     final snapshotMessages = List<ChatMessageModel>.from(messages);
     final snapshotConversationId = currentConversationId;
     final snapshotConversation = currentConversation;
@@ -836,7 +836,7 @@ mixin ConversationManager<T extends StatefulWidget> on State<T> {
     }
 
     try {
-      debugPrint("[conversation manager] 对话持久化 markComplete: $markComplete");
+      debugPrint("[conversation manager] Conversation persistence markComplete: $markComplete");
       final now = DateTime.now().millisecondsSinceEpoch;
       final lastMessage = snapshotMessages.isNotEmpty
           ? (snapshotMessages[0].text ?? '')
@@ -845,9 +845,9 @@ mixin ConversationManager<T extends StatefulWidget> on State<T> {
 
       final firstUserMessage = snapshotMessages.firstWhere(
         (m) => m.user == 1,
-        orElse: () => ChatMessageModel.userMessage("新对话"),
+        orElse: () => ChatMessageModel.userMessage("The New Dialogue"),
       );
-      final userText = firstUserMessage.text ?? '新对话';
+      final userText = firstUserMessage.text ?? 'The New Dialogue';
       final title = userText.length > 20
           ? '${userText.substring(0, 20)}...'
           : userText;
@@ -909,7 +909,7 @@ mixin ConversationManager<T extends StatefulWidget> on State<T> {
       }
 
       if (targetId != null) {
-        // 只有当前上下文仍然是该对话时，才更新全局当前对话ID
+        // Update the current conversation only if the current context is still the conversationID
         if (_isConversationOperationCurrent(token) &&
             currentConversationId == targetId) {
           await ConversationService.setCurrentConversationId(
@@ -979,25 +979,25 @@ mixin ConversationManager<T extends StatefulWidget> on State<T> {
         }
       }
     } catch (e) {
-      debugPrint('保存对话失败: $e');
+      debugPrint('Save the conversation failure: $e');
       if (rethrowOnFailure) rethrow;
     }
   }
 
-  /// 保存已有对话快照
+  /// Save existing conversation snapshots
   Future<void> saveExistingConversation() async {
     if (_hasSavedConversation) {
       await persistConversationSnapshot(markComplete: true);
     }
   }
 
-  /// 保存对话
+  /// Preservation of dialogue
   Future<void> saveConversation() async {
     _hasSavedConversation = true;
     await persistConversationSnapshot(markComplete: true);
   }
 
-  /// 创建新对话
+  //Creating a new dialogue
   Future<void> createNewConversation() async {
     invalidateConversationLifecycle();
     final token = captureConversationLifecycleToken();

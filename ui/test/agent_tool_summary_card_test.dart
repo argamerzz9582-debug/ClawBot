@@ -31,14 +31,14 @@ void main() {
       );
       expect(isAgentToolAwaitingConfirmation(card), isFalse);
       expect(find.text(resolveAgentToolStatusLabel(card)), findsOneWidget);
-      expect(find.textContaining('等待确认'), findsNothing);
-      expect(find.textContaining('正在写入'), findsNothing);
-      expect(find.text('成功'), findsNothing);
+      expect(find.textContaining('Waiting for confirmation'), findsNothing);
+      expect(find.textContaining('Writing file'), findsNothing);
+      expect(find.text('Success'), findsNothing);
     },
   );
 
   setUp(() {
-    LegacyTextLocalizer.setResolvedLocale(const Locale('zh'));
+    LegacyTextLocalizer.setResolvedLocale(const Locale('en'));
   });
 
   tearDown(() {
@@ -137,8 +137,8 @@ void main() {
       ),
     );
 
-    expect(find.text('等待确认'), findsOneWidget);
-    expect(find.text('执行中'), findsNothing);
+    expect(find.text('Waiting for confirmation'), findsOneWidget);
+    expect(find.text('Executing'), findsNothing);
     expect(find.text('安卓高级动作'), findsOneWidget);
   });
 
@@ -167,11 +167,11 @@ void main() {
     );
 
     expect(find.byKey(const ValueKey('vlm-task-result-card')), findsOneWidget);
-    expect(find.text('GUI 任务已完成'), findsOneWidget);
+    expect(find.text('GUI The task is completed'), findsOneWidget);
     expect(find.text('蓝牙已打开'), findsOneWidget);
     expect(find.textContaining('可注册为复用指令'), findsOneWidget);
-    expect(find.text('查看 RunLog'), findsOneWidget);
-    expect(find.text('注册为复用指令'), findsOneWidget);
+    expect(find.text('View RunLog'), findsOneWidget);
+    expect(find.text('Registration as a Reuse Instruction'), findsOneWidget);
     expect(find.byKey(kAgentToolDetailSheetKey), findsNothing);
   });
 
@@ -201,7 +201,7 @@ void main() {
           ),
         ),
         GoRoute(
-          path: '/task/omniflow',
+          path: '/task/clawbot_flow',
           builder: (context, state) => Scaffold(
             body: Text('function:${state.uri.queryParameters['functionId']}'),
           ),
@@ -254,9 +254,9 @@ void main() {
 
     await tester.pumpWidget(MaterialApp.router(routerConfig: router));
 
-    expect(find.text('GUI 任务未完成'), findsOneWidget);
+    expect(find.text('GUI The task is not completed'), findsOneWidget);
     expect(find.byKey(const ValueKey('vlm-task-open-run-log')), findsOneWidget);
-    expect(find.text('复用指令'), findsNothing);
+    expect(find.text('Reuse of instructions'), findsNothing);
 
     await tester.tap(find.byKey(const ValueKey('vlm-task-open-run-log')));
     await tester.pumpAndSettle();
@@ -325,7 +325,7 @@ void main() {
                 {
                   'type': 'workspace',
                   'label': '打开项目目录',
-                  'target': 'omnibot://workspace/project',
+                  'target': 'clawbot://workspace/project',
                   'payload': {'workspaceId': 'conversation_42'},
                 },
               ],
@@ -365,7 +365,7 @@ void main() {
     await tester.tap(find.text('定时任务已创建'));
     await tester.pumpAndSettle();
 
-    expect(find.text('查看定时任务'), findsOneWidget);
+    expect(find.text('View scheduled tasks'), findsOneWidget);
   });
 
   testWidgets('ACP image tool opens the shared full-screen preview', (
@@ -401,7 +401,7 @@ void main() {
     await tester.tap(thumbnail);
     await tester.pumpAndSettle();
 
-    expect(find.byType(OmnibotInteractiveImageView), findsOneWidget);
+    expect(find.byType(ClawBotInteractiveImageView), findsOneWidget);
   });
 
   testWidgets('codex tool card uses inline tool row style', (tester) async {
@@ -427,7 +427,7 @@ void main() {
 
     expect(find.text('读取 README.md'), findsOneWidget);
     expect(find.byIcon(LucideIcons.folder), findsOneWidget);
-    expect(find.text('工作区'), findsNothing);
+    expect(find.text('Workspace'), findsNothing);
 
     await tester.tap(find.text('读取 README.md'));
     await tester.pumpAndSettle();
@@ -467,9 +467,9 @@ void main() {
         'toolName': 'file_write',
         'toolType': 'file',
         'argsJson': jsonEncode({'path': 'notes/draft.md'}),
-      }, isEnglish: false);
+      });
 
-      expect(label, '正在写入文件：draft.md');
+      expect(label, 'Writing file: draft.md');
     },
   );
 
@@ -493,7 +493,7 @@ void main() {
       ),
     );
 
-    expect(find.textContaining('正在写入文件'), findsOneWidget);
+    expect(find.textContaining('Writing to the document'), findsOneWidget);
     expect(find.text('draft.md'), findsOneWidget);
   });
 
@@ -539,7 +539,7 @@ void main() {
       ),
     );
 
-    expect(find.text('超时'), findsOneWidget);
+    expect(find.text('Timeout'), findsOneWidget);
     expect(find.byIcon(LucideIcons.hourglass), findsOneWidget);
     expect(find.byType(CircularProgressIndicator), findsNothing);
   });
@@ -567,7 +567,7 @@ void main() {
     );
 
     expect(find.text('查看配置'), findsOneWidget);
-    expect(find.text('工作区'), findsOneWidget);
+    expect(find.text('Workspace'), findsOneWidget);
   });
 
   testWidgets('file diff card expands diff inline instead of opening sheet', (

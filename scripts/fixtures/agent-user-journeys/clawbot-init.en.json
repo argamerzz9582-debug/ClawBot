@@ -1,0 +1,11 @@
+{
+  "name": "ClawBot init creation or update and restart repeat",
+  "requireClockSync": true,
+  "steps": [
+    {"action": "expect", "text": "Command", "timeoutMs": 30000},
+    {"action": "init", "timeoutMs": 600000},
+    {"action": "restart"},
+    {"action": "expect", "text": "Command", "timeoutMs": 30000},
+    {"action": "init", "timeoutMs": 600000}
+  ]
+}

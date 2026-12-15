@@ -18,7 +18,7 @@ void main() {
           children: [
             AgentRunHeader(
               taskId: 'reasoning',
-              agentId: 'xiaowan-acp',
+              agentId: 'clawbot-acp',
               status: AgentRunStatus.finished,
               startedAt: start,
               finishedAt: start.add(const Duration(seconds: 12)),
@@ -51,7 +51,7 @@ void main() {
         _wrap(
           AgentRunHeader(
             taskId: 'terminal',
-            agentId: 'xiaowan-acp',
+            agentId: 'clawbot-acp',
             status: outcome.key,
             startedAt: end.subtract(const Duration(seconds: 2)),
             finishedAt: end,
@@ -60,7 +60,7 @@ void main() {
       );
       await tester.pumpAndSettle();
       expect(find.textContaining(outcome.value), findsOneWidget);
-      expect(find.textContaining('已处理'), findsNothing);
+      expect(find.textContaining('Processed'), findsNothing);
     });
   }
 
@@ -96,7 +96,7 @@ void main() {
       _wrap(
         AgentRunHeader(
           taskId: 'turn-file-write',
-          agentId: 'xiaowan-acp',
+          agentId: 'clawbot-acp',
           status: AgentRunStatus.running,
           startedAt: DateTime.now(),
           activeToolLabel: '正在写入文件：draft.md',
@@ -106,7 +106,7 @@ void main() {
     await tester.pump();
 
     expect(find.textContaining('正在写入文件：draft.md'), findsOneWidget);
-    expect(find.textContaining('正在处理'), findsNothing);
+    expect(find.textContaining('Processing'), findsNothing);
   });
 
   testWidgets(
@@ -128,7 +128,7 @@ void main() {
       );
       await tester.pump();
 
-      expect(find.textContaining('已处理'), findsOneWidget);
+      expect(find.textContaining('Processed'), findsOneWidget);
       expect(find.textContaining('1m 23s'), findsOneWidget);
       expect(find.byKey(const ValueKey('acp-processing-label')), findsNothing);
       expect(
@@ -184,7 +184,7 @@ void main() {
   });
 
   for (final agentId in const <String>[
-    'xiaowan-acp',
+    'clawbot-acp',
     'codex-acp',
     'claude-code-acp',
     'opencode-acp',
@@ -285,19 +285,19 @@ void main() {
     );
     await tester.pump();
 
-    expect(find.text('已处理'), findsOneWidget);
+    expect(find.text('Processed'), findsOneWidget);
   });
 }
 
 Widget _wrap(Widget child) {
   return MaterialApp(
-    locale: const Locale('zh'),
+    locale: const Locale('en'),
     localizationsDelegates: const <LocalizationsDelegate<dynamic>>[
       GlobalMaterialLocalizations.delegate,
       GlobalWidgetsLocalizations.delegate,
       GlobalCupertinoLocalizations.delegate,
     ],
-    supportedLocales: const <Locale>[Locale('zh'), Locale('en')],
+    supportedLocales: const <Locale>[Locale('en'), Locale('en')],
     home: Scaffold(
       body: Align(alignment: Alignment.topLeft, child: child),
     ),

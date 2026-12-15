@@ -39,7 +39,7 @@ const escapeXml = value => String(value).replaceAll('&','&amp;').replaceAll('"',
 
 for (const [name, target, expectedFailure] of [
   ['explicit unsent owner', {agentId:'kimi-code-acp',mode:'agent',isNewConversation:true}, null],
-  ['another draft owner', {agentId:'xiaowan-acp',mode:'agent',isNewConversation:true}, /Wrong draft conversation owner/],
+  ['another draft owner', {agentId:'clawbot-acp',mode:'agent',isNewConversation:true}, /Wrong draft conversation owner/],
   ['persisted conversation', {agentId:'kimi-code-acp',mode:'agent',isNewConversation:true,conversationId:42}, /created durable history/],
   ['legacy selection without draft ownership', null, /Wrong draft conversation owner/],
 ]) {
@@ -47,9 +47,9 @@ for (const [name, target, expectedFailure] of [
     const directory=mkdtempSync(join(tmpdir(),'oob-draft-owner-'));
     try {
       const marker='OOB_LIVE_SWITCH_DRAFT_12345';
-      const scenario=JSON.parse(readFileSync('scripts/fixtures/user-scenarios/xiaowan-switch-reply.json','utf8'));
+      const scenario=JSON.parse(readFileSync('scripts/fixtures/user-scenarios/clawbot-switch-reply.json','utf8'));
       const expected=`${scenario.prompt.replaceAll('{{MARKER}}',marker)} End your final reply with ${marker}_DONE.`;
-      const xml=`<hierarchy><node package="cn.com.omnimind.bot" class="android.widget.EditText" text="${escapeXml(expected)}"/><node package="cn.com.omnimind.bot" text="Kimi Code"/></hierarchy>`;
+      const xml=`<hierarchy><node package="com.clawbot.ai" class="android.widget.EditText" text="${escapeXml(expected)}"/><node package="com.clawbot.ai" text="Kimi Code"/></hierarchy>`;
       const preferences=`<map><string name="flutter.last_visible_conversation_target">${escapeXml(JSON.stringify(target))}</string></map>`;
       const legacyPreferences='<map><string name="selected_profile_id">kimi-code-acp</string></map>';
       const adb=join(directory,'adb');
@@ -61,14 +61,14 @@ fs.appendFileSync(${JSON.stringify(calls)},JSON.stringify(args)+"\\n");
 const command=args.slice(2).join(' ');
 if(command==='shell uiautomator dump /data/local/tmp/oob-user-journey.xml') process.stdout.write('UI hierarchy dumped to: /data/local/tmp/oob-user-journey.xml');
 else if(command==='shell cat /data/local/tmp/oob-user-journey.xml') process.stdout.write(${JSON.stringify(xml)});
-else if(command==='exec-out run-as cn.com.omnimind.bot cat shared_prefs/FlutterSharedPreferences.xml') process.stdout.write(${JSON.stringify(preferences)});
-else if(command==='exec-out run-as cn.com.omnimind.bot cat shared_prefs/acp_agent_profiles.xml') process.stdout.write(${JSON.stringify(legacyPreferences)});
+else if(command==='exec-out run-as com.clawbot.ai cat shared_prefs/FlutterSharedPreferences.xml') process.stdout.write(${JSON.stringify(preferences)});
+else if(command==='exec-out run-as com.clawbot.ai cat shared_prefs/acp_agent_profiles.xml') process.stdout.write(${JSON.stringify(legacyPreferences)});
 else if(command==='exec-out screencap -p') process.stdout.write('fixture-image');
 else process.exit(7);
 `,{mode:0o700});
       const journey=join(directory,'journey.json');
       writeFileSync(journey,JSON.stringify({name:'draft ownership fixture',steps:[{
-        action:'assert-draft',marker,scenario:'xiaowan-switch-reply.json',agentId:'kimi-code-acp',agentLabel:'Kimi Code',
+        action:'assert-draft',marker,scenario:'clawbot-switch-reply.json',agentId:'kimi-code-acp',agentLabel:'Kimi Code',
       }]}));
       const evidence=join(directory,'evidence');
       const result=spawnSync(process.execPath,['scripts/verify-agent-user-journey.mjs','emulator-1234',journey,evidence],

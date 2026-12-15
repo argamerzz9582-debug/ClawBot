@@ -1,4 +1,4 @@
-name = "omnibot-app-update-worker"
+name = "clawbot-app-update-worker"
 main = "worker.js"
 compatibility_date = "2026-05-12"
 compatibility_flags = ["global_fetch_strictly_public"]
@@ -11,10 +11,10 @@ bucket_name = "replace-with-your-r2-bucket-name"
 # Writing data points only needs this binding; the dataset is created lazily.
 [[analytics_engine_datasets]]
 binding = "UPDATE_ANALYTICS"
-dataset = "omnibot_app_updates"
+dataset = "clawbot_app_updates"
 
 [vars]
-GITHUB_REPO = "omnimind-ai/OpenOmniBot"
+GITHUB_REPO = "argamerzz9582-debug/ClawBot"
 DEFAULT_SOURCE = "worker"
 R2_RELEASES_PREFIX = "releases"
 R2_METADATA_PREFIX = "metadata/releases"
@@ -23,7 +23,7 @@ R2_METADATA_PREFIX = "metadata/releases"
 # .github/workflows/sync-models-dev.yml.
 MODELS_DEV_R2_PREFIX = "metadata/models-dev"
 # Must match the dataset name above; used by the admin console queries.
-ANALYTICS_DATASET = "omnibot_app_updates"
+ANALYTICS_DATASET = "clawbot_app_updates"
 # Cloudflare account id, needed by the admin console to query Analytics Engine.
 CF_ACCOUNT_ID = ""
 

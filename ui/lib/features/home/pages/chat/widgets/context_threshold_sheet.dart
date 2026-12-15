@@ -2,9 +2,8 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:ui/l10n/legacy_text_localizer.dart';
 import 'package:ui/theme/theme_context.dart';
-import 'package:ui/widgets/omni_glass.dart';
+import 'package:ui/widgets/clawbot_glass.dart';
 
 const int _kDefaultContextTokenThreshold = 128000;
 
@@ -119,9 +118,7 @@ class _ContextThresholdSheetState extends State<ContextThresholdSheet> {
     if (raw.isEmpty) {
       if (showEmptyError) {
         setState(() {
-          _errorText = LegacyTextLocalizer.isEnglish
-              ? 'Please enter a threshold'
-              : '请输入阈值';
+          _errorText = 'Please enter a threshold';
         });
       }
       return null;
@@ -129,17 +126,13 @@ class _ContextThresholdSheetState extends State<ContextThresholdSheet> {
     final parsed = int.tryParse(raw);
     if (parsed == null) {
       setState(() {
-        _errorText = LegacyTextLocalizer.isEnglish
-            ? 'Threshold must be an integer'
-            : '阈值必须是整数';
+        _errorText = 'Threshold must be an integer';
       });
       return null;
     }
     if (parsed <= 0) {
       setState(() {
-        _errorText = LegacyTextLocalizer.isEnglish
-            ? 'Threshold must be positive'
-            : '阈值必须为正整数';
+        _errorText = 'Threshold must be positive';
       });
       return null;
     }
@@ -196,9 +189,7 @@ class _ContextThresholdSheetState extends State<ContextThresholdSheet> {
       }
       setState(() {
         _isSaving = false;
-        _saveErrorText = LegacyTextLocalizer.isEnglish
-            ? 'Auto-save failed, please try again later'
-            : '自动保存失败，请稍后重试';
+        _saveErrorText = 'Auto-save failed, please try again later';
       });
       break;
     }
@@ -248,7 +239,7 @@ class _ContextThresholdSheetState extends State<ContextThresholdSheet> {
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     final isDark = context.isDarkTheme;
     final bottomInset = MediaQuery.of(context).viewInsets.bottom;
     final draftThreshold = _draftThreshold.round();
@@ -257,7 +248,7 @@ class _ContextThresholdSheetState extends State<ContextThresholdSheet> {
     final usageRatio = currentUsageTokens == null
         ? null
         : currentUsageTokens / draftThreshold;
-    final noUsageData = LegacyTextLocalizer.isEnglish ? 'No data yet' : '暂无数据';
+    final noUsageData = 'No data yet';
     final dividerColor = isDark
         ? palette.borderSubtle
         : palette.borderSubtle.withValues(alpha: 0.9);
@@ -271,15 +262,13 @@ class _ContextThresholdSheetState extends State<ContextThresholdSheet> {
     final pendingAutoSave = _autoSaveTimer?.isActive ?? false;
     final statusText = switch ((_saveErrorText, _isSaving, pendingAutoSave)) {
       (final String message?, _, _) => message,
-      (_, true, _) => LegacyTextLocalizer.isEnglish ? 'Saving…' : '正在自动保存…',
+      (_, true, _) => 'Saving…',
       (_, false, true) =>
-        LegacyTextLocalizer.isEnglish ? 'Pending auto-save' : '即将自动保存',
+        'Pending auto-save',
       _ =>
         draftThreshold == _lastSavedThreshold
-            ? (LegacyTextLocalizer.isEnglish ? 'Auto-saved' : '已自动保存')
-            : (LegacyTextLocalizer.isEnglish
-                  ? 'Auto-save on change'
-                  : '修改后自动保存'),
+            ? 'Auto-saved'
+            : 'Auto-save on change',
     };
     final statusColor = _saveErrorText != null
         ? warningColor
@@ -308,7 +297,7 @@ class _ContextThresholdSheetState extends State<ContextThresholdSheet> {
           child: MediaQuery.removeViewInsets(
             context: context,
             removeBottom: true,
-            child: OmniGlassSheet(
+            child: ClawBotGlassSheet(
               borderRadius: const BorderRadius.vertical(
                 top: Radius.circular(28),
               ),
@@ -336,9 +325,7 @@ class _ContextThresholdSheetState extends State<ContextThresholdSheet> {
                       ),
                       const SizedBox(height: 18),
                       Text(
-                        LegacyTextLocalizer.isEnglish
-                            ? 'Adjust Context Threshold'
-                            : '调整上下文阈值',
+                        'Adjust Context Threshold',
                         style: TextStyle(
                           fontSize: 20,
                           fontWeight: FontWeight.w700,
@@ -347,9 +334,7 @@ class _ContextThresholdSheetState extends State<ContextThresholdSheet> {
                       ),
                       const SizedBox(height: 6),
                       Text(
-                        LegacyTextLocalizer.isEnglish
-                            ? 'Changes are auto-saved. The new threshold takes effect immediately.'
-                            : '修改后自动保存，新的阈值会立刻用于当前对话。',
+                        'Changes are auto-saved. The new threshold takes effect immediately.',
                         style: TextStyle(
                           fontSize: 13,
                           height: 1.4,
@@ -369,9 +354,7 @@ class _ContextThresholdSheetState extends State<ContextThresholdSheet> {
                           children: [
                             Expanded(
                               child: _ThresholdMetric(
-                                label: LegacyTextLocalizer.isEnglish
-                                    ? 'Current context'
-                                    : '当前上下文',
+                                label: 'Current context',
                                 value: currentUsageTokens == null
                                     ? noUsageData
                                     : _formatTokenCount(currentUsageTokens),
@@ -385,9 +368,7 @@ class _ContextThresholdSheetState extends State<ContextThresholdSheet> {
                             ),
                             Expanded(
                               child: _ThresholdMetric(
-                                label: LegacyTextLocalizer.isEnglish
-                                    ? 'Target threshold'
-                                    : '目标阈值',
+                                label: 'Target threshold',
                                 value: _formatTokenCount(draftThreshold),
                                 accent: accentColor,
                               ),
@@ -399,9 +380,7 @@ class _ContextThresholdSheetState extends State<ContextThresholdSheet> {
                             ),
                             Expanded(
                               child: _ThresholdMetric(
-                                label: LegacyTextLocalizer.isEnglish
-                                    ? 'Usage'
-                                    : '占用比例',
+                                label: 'Usage',
                                 value: usageRatio == null
                                     ? noUsageData
                                     : _formatUsagePercent(usageRatio),
@@ -497,10 +476,10 @@ class _ContextThresholdSheetState extends State<ContextThresholdSheet> {
                           FilteringTextInputFormatter.digitsOnly,
                         ],
                         decoration: InputDecoration(
-                          labelText: '精确阈值',
+                          labelText: 'Precise threshold',
                           hintText: _kDefaultContextTokenThreshold.toString(),
                           helperText:
-                              '默认 $_kDefaultContextTokenThreshold，可输入任意正整数',
+                              'Default $_kDefaultContextTokenThreshold to enter any positive integer',
                           errorText: _errorText,
                           filled: true,
                           fillColor: palette.surfaceSecondary,
@@ -543,7 +522,7 @@ class _ContextThresholdSheetState extends State<ContextThresholdSheet> {
                           if (parsed <= 0) {
                             _autoSaveTimer?.cancel();
                             setState(() {
-                              _errorText = '阈值必须为正整数';
+                              _errorText = 'The threshold must be positive.';
                             });
                             return;
                           }
@@ -610,7 +589,7 @@ class _ThresholdMetric extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 8),
       child: Column(

@@ -6,7 +6,7 @@ import { toolContent, toolDescription } from "./content.js";
 
 type Update = SessionNotification["update"];
 export type Publish = (update: Update) => void;
-const MESSAGE_ID_ENTRY = "omnibot.acp.message";
+const MESSAGE_ID_ENTRY = "clawbot.acp.message";
 
 /** Translate Pi events at the ACP boundary. This does not own prompt completion. */
 export class PiProjection {

@@ -1,5 +1,5 @@
 {
-  "name": "Xiaowan bounded context across twenty file reads and restart",
+  "name": "ClawBot bounded context across twenty file reads and restart",
   "serial": "emulator-5560",
   "runId": "1788869368670",
   "kind": "emulator-user-interface",
@@ -63,8 +63,8 @@
       "errorType": "Error",
       "status": 1,
       "signal": null,
-      "detail": "Traceback (most recent call last):\n  File \"/Users/wuzewen/Projects/Omni/OpenOmniBot-integration/scripts/assert-agent-turn-outcome.py\", line 41, in <module>\n    print(json.dumps(verify(db,marker,expected,summary[0] if summary else None)))\n                     ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/wuzewen/Projects/Omni/OpenOmniBot-integration/scripts/assert-agent-turn-outcome.py\", line 31, in verify\n    assert len(replies)==1 and replies[0].get('streamMeta',{}).get('stopReason')=='end_turn', 'Missing canonical completion'\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: Missing canonical completion\n",
-      "assertionSite": "at file:///Users/wuzewen/Projects/Omni/OpenOmniBot-integration/scripts/verify-agent-user-journey.mjs:88:35"
+      "detail": "Traceback (most recent call last):\n  File \"/Users/wuzewen/Projects/ClawBot/ClawBot-integration/scripts/assert-agent-turn-outcome.py\", line 41, in <module>\n    print(json.dumps(verify(db,marker,expected,summary[0] if summary else None)))\n                     ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/wuzewen/Projects/ClawBot/ClawBot-integration/scripts/assert-agent-turn-outcome.py\", line 31, in verify\n    assert len(replies)==1 and replies[0].get('streamMeta',{}).get('stopReason')=='end_turn', 'Missing canonical completion'\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: Missing canonical completion\n",
+      "assertionSite": "at file:///Users/wuzewen/Projects/ClawBot/ClawBot-integration/scripts/verify-agent-user-journey.mjs:88:35"
     }
   ]
 }

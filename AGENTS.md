@@ -4,7 +4,7 @@ This file provides guidance to Codex (Codex.ai/code) when working with code in t
 
 ## Project Overview
 
-OmnibotApp is an AI-powered intelligent robot assistant application for Android. It's a hybrid app combining native Android Kotlin code with Flutter UI, implementing a modular architecture with clear separation of concerns.
+ClawBotApp is an AI-powered intelligent robot assistant application for Android. It's a hybrid app combining native Android Kotlin code with Flutter UI, implementing a modular architecture with clear separation of concerns.
 
 **Key characteristics:**
 - Android app with embedded Flutter UI module
@@ -64,7 +64,7 @@ flutter analyze
 
 ### Module Structure
 ```
-OmnibotApp/
+ClawBotApp/
 ├── app/                 # Main application module (entry point, activities)
 ├── ui/                  # Flutter UI module (cross-platform UI with Riverpod)
 ├── baselib/             # Core libraries (database, networking, auth, storage)
@@ -112,7 +112,7 @@ Directory structure:
 **Database Layer** (`baselib/`)
 - Room database with DAOs for conversations and messages
 - MMKV for lightweight key-value storage
-- Located in `baselib/src/main/java/cn/com/omnimind/baselib/database/`
+- Located in `baselib/src/main/java/com/clawbot/ai/baselib/database/`
 
 **Flutter UI** (`ui/`)
 - Riverpod for state management
@@ -125,11 +125,11 @@ Directory structure:
 The project uses product flavors for different environments:
 
 **develop**: Development environment
-- Optional backend via `OMNIBOT_BASE_URL` (empty by default in open-source mode)
+- Optional backend via `CLAWBOT_BASE_URL` (empty by default in open-source mode)
 - Debug signing config (Android default debug keystore)
 
 **production**: Production environment
-- Optional backend via `OMNIBOT_BASE_URL` (empty by default in open-source mode)
+- Optional backend via `CLAWBOT_BASE_URL` (empty by default in open-source mode)
 - Release signing config with V2/V3 signatures
 
 ## Configuration
@@ -138,13 +138,13 @@ Optional/required properties in `gradle.properties` or `~/.gradle/gradle.propert
 
 ```properties
 # Optional backend endpoint for self-hosted deployments
-OMNIBOT_BASE_URL=
+CLAWBOT_BASE_URL=
 
 # Required only for release signing
-OMNI_RELEASE_STORE_FILE=/abs/path/release.jks
-OMNI_RELEASE_STORE_PWD=***
-OMNI_RELEASE_KEY_ALIAS=***
-OMNI_RELEASE_KEY_PWD=***
+CLAWBOT_RELEASE_STORE_FILE=/abs/path/release.jks
+CLAWBOT_RELEASE_STORE_PWD=***
+CLAWBOT_RELEASE_KEY_ALIAS=***
+CLAWBOT_RELEASE_KEY_PWD=***
 ```
 
 ## Development Notes
@@ -232,7 +232,7 @@ convenience or safety rule changes what ACP considers active, complete,
 cancelled, or failed, reject it unless the ACP contract itself requires it.
 
 The plugin system is for MCP/tool capabilities. The standalone external App
-surface, WebView launcher, desktop shortcut, and `window.omni.app` bridge are
+surface, WebView launcher, desktop shortcut, and `window.clawbot.app` bridge are
 removed. Do not reintroduce them; use an MCP/plugin tool instead. Provider and
 model resolution remains owned by the configured Provider, and ACP transport
 refactors must not modify long-term memory APIs or stored memory data.
@@ -242,22 +242,22 @@ refactors must not modify long-term memory APIs or stored memory data.
 - Validate WebUI changes with focused source inspection plus `cd webchat && pnpm run typecheck && pnpm run build`.
 
 ### Navigation and Page Motion
-- Flutter navigation stays owned by GoRouter/Navigator. `GoRouterManager.buildPage` creates `OmniPage`; imperative pushes use `OmniPageRoute`. Both live in `ui/lib/widgets/navigation/page_route.dart` and share the same transition. Route declarations normally supply a `builder`, not a page-specific animation.
-- Ordinary pages, including home -> chat and back, use a 450ms quarter-width horizontal transition with paint-only fades in `page_transition.dart`. A settings row with a measured origin uses `OmniOpenContainer` (300ms expand/contract) instead. These are alternative route presentations, never nested transitions.
+- Flutter navigation stays owned by GoRouter/Navigator. `GoRouterManager.buildPage` creates `ClawBotPage`; imperative pushes use `ClawBotPageRoute`. Both live in `ui/lib/widgets/navigation/page_route.dart` and share the same transition. Route declarations normally supply a `builder`, not a page-specific animation.
+- Ordinary pages, including home -> chat and back, use a 450ms quarter-width horizontal transition with paint-only fades in `page_transition.dart`. A settings row with a measured origin uses `ClawBotOpenContainer` (300ms expand/contract) instead. These are alternative route presentations, never nested transitions.
 - Only pointer drags drive interactive page position through `DragBackRouteMixin` (linear travel, 350ms settle). Android system back commits the route's ordinary pop; cancellation leaves it in place. Do not add system-progress observers, a second animation controller, per-page back animations, or theme overrides to these routes.
 - Preserve PopScope vetoes, returned results, keyboard focus/insets, reduced-motion preferences and departing-route guards. Updating the selected conversation must read the current `Page` while retaining its route and ChatPage state; motion must not create another conversation/session owner.
 - The old predictive-back setting and custom Flutter motion have been removed. Previously stored values are ignored. Native activities use platform transitions and back dispatch; the terminal uses its navigation component defaults. The manifest's `enableOnBackInvokedCallback` remains enabled for platform back support.
-- Use neutral or Omni names. Keep code comments and maintenance prose about application behavior and ownership; upstream product names belong only in the provenance and license files in `docs/third-party/`. Prefer one shared implementation and delete retired paths rather than keeping compatibility aliases for internal UI code.
-- Regression coverage: `ui/test/widgets/omni_page_route_test.dart`, `ui/test/widgets/omni_open_container_test.dart`, `ui/test/core/router/go_router_config_test.dart`, and the real home/settings/chat tests. Check push, button/system return, pointer cancel/commit, vetoes, results and retained conversation state when changing motion.
+- Use neutral or ClawBot names. Keep code comments and maintenance prose about application behavior and ownership; upstream product names belong only in the provenance and license files in `docs/third-party/`. Prefer one shared implementation and delete retired paths rather than keeping compatibility aliases for internal UI code.
+- Regression coverage: `ui/test/widgets/clawbot_page_route_test.dart`, `ui/test/widgets/clawbot_open_container_test.dart`, `ui/test/core/router/go_router_config_test.dart`, and the real home/settings/chat tests. Check push, button/system return, pointer cancel/commit, vetoes, results and retained conversation state when changing motion.
 
 ### ReTerminal Theming
-- The embedded terminal (ReTerminal/, built as the `:core:*` modules) is themed to match the main app: `core/main/src/main/java/com/rk/terminal/ui/theme/Color.kt` mirrors the Flutter tokens in `ui/lib/theme/omni_theme_palette.dart` (light accent `#2C7FEB`, dark accent `#98AD90`, error `#FF6464`), Monet/dynamic color is off by default (`Settings.monet`), typography uses the system font, and icons are Lucide-style stroke vectors in `core/resources/src/main/res/drawable/ic_lucide_*.xml`. Keep these in sync when the main app palette changes.
-- ReTerminal settings pages replicate the main app's list style in Compose (no cards, hairline row dividers, 18dp page padding, 24dp group spacing, centered 17sp title bar): see `core/components/src/main/java/com/rk/components/compose/preferences/` and the extra tokens in `OmniPaletteExtras.kt` (provided by `KarbonTheme`).
+- The embedded terminal (ReTerminal/, built as the `:core:*` modules) is themed to match the main app: `core/main/src/main/java/com/rk/terminal/ui/theme/Color.kt` mirrors the Flutter tokens in `ui/lib/theme/clawbot_theme_palette.dart` (light accent `#2C7FEB`, dark accent `#98AD90`, error `#FF6464`), Monet/dynamic color is off by default (`Settings.monet`), typography uses the system font, and icons are Lucide-style stroke vectors in `core/resources/src/main/res/drawable/ic_lucide_*.xml`. Keep these in sync when the main app palette changes.
+- ReTerminal settings pages replicate the main app's list style in Compose (no cards, hairline row dividers, 18dp page padding, 24dp group spacing, centered 17sp title bar): see `core/components/src/main/java/com/rk/components/compose/preferences/` and the extra tokens in `ClawBotPaletteExtras.kt` (provided by `KarbonTheme`).
 - Native terminal navigation uses the existing Android Navigation Compose dependency: `rememberNavController`, typed `MainActivityRoutes`, and `NavHost` in `MainActivityNavHost.kt`. Keep the official default transitions and system back handling; do not add custom animation parameters, gesture drivers, or navigation wrappers. Use `launchSingleTop` for settings destinations. Activity open/close uses Android defaults, and the terminal module targets Java/Kotlin JVM 17. Preserve drawer-first back handling, destination-based focus/IME cleanup and the independent terminal session service.
 
 ### Na Personal Page UI
-- `NaPersonalPage` (`ui/lib/features/home/pages/agent/na_personal_page.dart`) and its child widgets (`na_composio_settings.dart`, `na_connector_grants.dart`, `na_notification_settings.dart`) use the app's shared liquid-glass components: `OmniSegmentedSlider` for the tab row, `OmniGlassCard` (`LiquidGlassStyle.regular`) for cards, `OmniSettingsSearchField` for search, and `OmniCircleButton` for header actions. Do not add page-local card, chip, or search styles to these pages.
-- Na page copy stays short and user-facing: no internal identifiers (Composio/toolkit slugs, account ids, tool versions, revisions, IANA) in the primary UI — collapse them under a 详情/advanced affordance. Prefer one short empty-state line over explanatory paragraphs.
+- `NaPersonalPage` (`ui/lib/features/home/pages/agent/na_personal_page.dart`) and its child widgets (`na_composio_settings.dart`, `na_connector_grants.dart`, `na_notification_settings.dart`) use the app's shared liquid-glass components: `ClawBotSegmentedSlider` for the tab row, `ClawBotGlassCard` (`LiquidGlassStyle.regular`) for cards, `ClawBotSettingsSearchField` for search, and `ClawBotCircleButton` for header actions. Do not add page-local card, chip, or search styles to these pages.
+- Na page copy stays short and user-facing: no internal identifiers (Composio/toolkit slugs, account ids, tool versions, revisions, IANA) in the primary UI — Collapse them under a Details/advanced affordance. Prefer one short empty-state line over explanatory paragraphs.
 
 ### GitHub Codex Bot Rules
 - The self-hosted GitHub Actions Codex bot is configured in `.github/workflows/codex-bot.yml`.
@@ -304,10 +304,10 @@ flutter analyze --no-fatal-warnings --no-fatal-infos
 - Standard Android permissions as needed
 
 ### Key Files to Understand
-- `app/src/main/java/cn/com/omnimind/bot/App.kt`: Application entry point with MCP integration
-- `assists/src/main/java/cn/com/omnimind/assists/StateMachine.kt`: Task state machine
-- `assists/src/main/java/cn/com/omnimind/assists/AssistsCore.kt`: Task SDK interface
-- `baselib/src/main/java/cn/com/omnimind/baselib/database/`: Database layer
+- `app/src/main/java/com/clawbot/ai/App.kt`: Application entry point with MCP integration
+- `assists/src/main/java/com/clawbot/ai/assists/StateMachine.kt`: Task state machine
+- `assists/src/main/java/com/clawbot/ai/assists/AssistsCore.kt`: Task SDK interface
+- `baselib/src/main/java/com/clawbot/ai/baselib/database/`: Database layer
 
 ## Version Management
 

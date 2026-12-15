@@ -5,7 +5,7 @@ import 'package:ui/models/chat_link_preview.dart';
 class LinkPreviewService {
   static final instance = LinkPreviewService();
   static const maxPreviewsPerMessage = 3;
-  static const _channel = MethodChannel('cn.com.omnimind.bot/AssistCoreEvent');
+  static const _channel = MethodChannel('com.clawbot.ai/AssistCoreEvent');
 
   Future<List<Map<String, dynamic>>?> reconcilePreviewMaps({
     required String text,

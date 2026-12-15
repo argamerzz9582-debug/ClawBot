@@ -81,7 +81,7 @@ object EmbeddedRuntimeInstaller {
     private const val LEGACY_EXPANDED_MIN_BYTES = 64 * 1024 * 1024L
     private const val MAX_REDIRECTS = 5
     @VisibleForTesting
-    const val ROOTFS_READY_MARKER_NAME = ".omnibot-rootfs-ready"
+    const val ROOTFS_READY_MARKER_NAME = ".clawbot-rootfs-ready"
     private const val LEGACY_UBUNTU_SHA256 =
         "04207713ece899c3740823d33690441ad3a7f0ded1101aca744e2b0f37ac7ff2"
     private const val OFFICIAL_UBUNTU_VERSION = "24.04.4"
@@ -111,17 +111,17 @@ object EmbeddedRuntimeInstaller {
     ): InstallStatus = withContext(Dispatchers.IO) {
         installMutex.withLock {
             try {
-                emit(onProgress, "checking", distribution, "正在校验终端环境运行资源")
+                emit(onProgress, "checking", distribution, "Verifying terminal runtime assets")
                 val installedFiles = installCommonAssets(context)
                 installDistribution(context, distribution, onProgress)
                 installCommonHelpers(installedFiles)
                 ProotSeccompCompatibility.probeAndConfigureIfNeeded(context, distribution)
-                emit(onProgress, "ready", distribution, "终端环境运行资源已就绪。", progress = 1.0)
-                InstallStatus(true, true, "终端环境运行资源已就绪。")
+                emit(onProgress, "ready", distribution, "Terminal runtime resources are ready.", progress = 1.0)
+                InstallStatus(true, true, "Terminal runtime resources are ready.")
             } catch (error: CancellationException) {
                 throw error
             } catch (error: Exception) {
-                val message = error.message ?: "安装终端环境运行资源失败。"
+                val message = error.message ?: "Failed to install terminal runtime resources."
                 emit(onProgress, "error", distribution, message, error = message)
                 InstallStatus(false, false, message)
             }
@@ -142,7 +142,7 @@ object EmbeddedRuntimeInstaller {
         onProgress: suspend (RuntimeInstallProgress) -> Unit
     ) {
         val rootfs = rootfsDirectory(context, distribution)
-            ?: throw IOException("无法定位终端 rootfs 目录。")
+            ?: throw IOException("Unable to locate terminal rootfs directory.")
         if (isRootfsInstalled(rootfs, distribution)) {
             if (!File(rootfs, ROOTFS_READY_MARKER_NAME).isFile) {
                 RootfsArchiveExtractor.markRootfsReadyAtomically(
@@ -151,14 +151,14 @@ object EmbeddedRuntimeInstaller {
                     distributionId = distribution.id
                 )
             }
-            emit(onProgress, "ready", distribution, "${distribution.displayName} 系统已安装。")
+            emit(onProgress, "ready", distribution, "The ${distribution.displayName} system is installed.")
             return
         }
 
         val currentCoroutineContext = coroutineContext
         val archive = File(context.filesDir, distribution.rootfsArchiveName)
         if (distribution.id == TerminalDistribution.alpine.id) {
-            emit(onProgress, "installing", distribution, "正在解压 Alpine 离线运行资源")
+            emit(onProgress, "installing", distribution, "Unpacking Alpine running resources offline")
             extractRootfsArchive(
                 rootfs = rootfs,
                 distribution = distribution,
@@ -178,7 +178,7 @@ object EmbeddedRuntimeInstaller {
             val estimatedExpandedSize = savedExpandedSize.takeIf { it > 0L }
                 ?: maxOf(LEGACY_EXPANDED_MIN_BYTES, archive.length() * 4L)
             ensureAvailableSpace(context, estimatedExpandedSize + DISK_SAFETY_BYTES)
-            emit(onProgress, "installing", distribution, "正在解压 Ubuntu 运行资源")
+            emit(onProgress, "installing", distribution, "Ubuntu is being decompressed to run resources")
             extractRootfsArchive(
                 rootfs = rootfs,
                 distribution = distribution,
@@ -190,18 +190,18 @@ object EmbeddedRuntimeInstaller {
 
         val manifestOverride = BuildConfig.TERMINAL_RUNTIME_MANIFEST_URL.trim()
         val entry = if (manifestOverride.isBlank()) {
-            emit(onProgress, "manifest", distribution, "正在准备 Ubuntu 官方下载")
+            emit(onProgress, "manifest", distribution, "Ready for Ubuntu official download")
             officialUbuntuRuntime()
         } else {
-            emit(onProgress, "manifest", distribution, "正在获取 Ubuntu 下载信息")
+            emit(onProgress, "manifest", distribution, "Get Ubuntu Download information")
             fetchManifestEntry(
-                requireHttpsUrl(manifestOverride, "终端运行时清单"),
+                requireHttpsUrl(manifestOverride, "Terminal Runtime List"),
                 distribution.id
             )
         }
         ensureDiskSpace(context, entry, File(context.filesDir, "${archive.name}.part"))
         downloadVerifiedArchive(context, distribution, entry, archive, onProgress)
-        emit(onProgress, "installing", distribution, "正在解压 Ubuntu 运行资源")
+        emit(onProgress, "installing", distribution, "Ubuntu is being decompressed to run resources")
         extractRootfsArchive(
             rootfs = rootfs,
             distribution = distribution,
@@ -228,7 +228,7 @@ object EmbeddedRuntimeInstaller {
                 )
             }
             if (!hasCompleteDistributionLayout(rootfs, distribution)) {
-                throw IOException("解压后的 ${distribution.displayName} rootfs 不完整。")
+                throw IOException("After decompression ${distribution.displayName} rootfs incompletely.")
             }
             RootfsArchiveExtractor.markRootfsReadyAtomically(
                 rootfsDir = rootfs,
@@ -252,7 +252,7 @@ object EmbeddedRuntimeInstaller {
         if (legacyArchive.isFile && legacyArchive.length() > 0L) {
             return legacyArchive.inputStream()
         }
-        error("缺少内置终端运行资源：${assetCandidates.first()}。")
+        error("Lack of built-in terminal running resources: ${assetCandidates.first()}.")
     }
 
     @VisibleForTesting
@@ -264,7 +264,7 @@ object EmbeddedRuntimeInstaller {
         compressedSize = OFFICIAL_UBUNTU_COMPRESSED_SIZE,
         expandedSize = OFFICIAL_UBUNTU_EXPANDED_SIZE,
         sha256 = LEGACY_UBUNTU_SHA256,
-        downloadUrl = requireHttpsUrl(OFFICIAL_UBUNTU_URL, "Ubuntu 官方下载地址")
+        downloadUrl = requireHttpsUrl(OFFICIAL_UBUNTU_URL, "Ubuntu Official download address")
     )
 
     private fun installCommonAssets(context: Context): MutableMap<String, File> {
@@ -378,12 +378,12 @@ object EmbeddedRuntimeInstaller {
         val request = Request.Builder()
             .url(manifestUrl)
             .header("Accept", "application/json")
-            .header("User-Agent", "OpenOmniBot-TerminalRuntime")
+            .header("User-Agent", "ClawBot-TerminalRuntime")
             .get()
             .build()
         return executeHttps(request) { response ->
-            if (!response.isSuccessful) throw IOException("获取终端运行时清单失败（HTTP ${response.code}）。")
-            val body = response.body ?: throw IOException("终端运行时清单为空。")
+            if (!response.isSuccessful) throw IOException("Failed to obtain a terminal runtime list (HTTP ${response.code}).")
+            val body = response.body ?: throw IOException("The terminal runtime list is empty.")
             val bytes = readBoundedManifest(body.byteStream(), body.contentLength())
             parseManifest(String(bytes, Charsets.UTF_8), distributionId)
         }
@@ -394,7 +394,7 @@ object EmbeddedRuntimeInstaller {
         input: InputStream,
         declaredSize: Long = -1L
     ): ByteArray {
-        if (declaredSize > MAX_MANIFEST_BYTES) throw IOException("终端运行时清单过大。")
+        if (declaredSize > MAX_MANIFEST_BYTES) throw IOException("The terminal runtime list is too large.")
         val initialCapacity = declaredSize
             .takeIf { it in 1..MAX_MANIFEST_BYTES }
             ?.toInt()
@@ -407,7 +407,7 @@ object EmbeddedRuntimeInstaller {
             val read = input.read(buffer)
             if (read < 0) break
             total += read
-            if (total > MAX_MANIFEST_BYTES) throw IOException("终端运行时清单过大。")
+            if (total > MAX_MANIFEST_BYTES) throw IOException("The terminal runtime list is too large.")
             output.write(buffer, 0, read)
         }
         return output.toByteArray()
@@ -416,8 +416,8 @@ object EmbeddedRuntimeInstaller {
     @VisibleForTesting
     internal fun parseManifest(rawJson: String, distributionId: String): RuntimeManifestEntry {
         val payload = JSONObject(rawJson)
-        if (payload.optInt("schemaVersion", -1) != 1) throw IOException("不支持的终端运行时清单版本。")
-        val runtimes = payload.optJSONArray("runtimes") ?: throw IOException("终端运行时清单缺少 runtimes。")
+        if (payload.optInt("schemaVersion", -1) != 1) throw IOException("The unsupported terminal runtime manifest version.")
+        val runtimes = payload.optJSONArray("runtimes") ?: throw IOException("The terminal runtime list lacks runtimes.")
         var match: JSONObject? = null
         for (index in 0 until runtimes.length()) {
             val item = runtimes.optJSONObject(index) ?: continue
@@ -426,7 +426,7 @@ object EmbeddedRuntimeInstaller {
                 break
             }
         }
-        val item = match ?: throw IOException("清单中没有适用于 arm64-v8a 的 $distributionId 运行时。")
+        val item = match ?: throw IOException("There is no $distributionId runtime for arm64-v8a in the list.")
         val id = item.optString("id").trim()
         val version = item.optString("version").trim()
         val abi = item.optString("abi").trim()
@@ -434,15 +434,15 @@ object EmbeddedRuntimeInstaller {
         val compressedSize = item.optLong("compressedSize", -1L)
         val expandedSize = item.optLong("expandedSize", -1L)
         val digest = item.optString("sha256").trim().lowercase()
-        val downloadUrl = requireHttpsUrl(item.optString("downloadUrl"), "终端运行时下载地址")
-        if (id != TerminalDistribution.ubuntu.id || abi != "arm64-v8a") throw IOException("终端运行时标识无效。")
+        val downloadUrl = requireHttpsUrl(item.optString("downloadUrl"), "Terminal Runtime Download Address")
+        if (id != TerminalDistribution.ubuntu.id || abi != "arm64-v8a") throw IOException("The terminal runtime logo is invalid.")
         if (version.isBlank() || !fileName.matches(Regex("^[A-Za-z0-9._-]+\\.tar\\.gz$"))) {
-            throw IOException("终端运行时文件信息无效。")
+            throw IOException("The terminal runtime file information is invalid.")
         }
         if (compressedSize !in MIN_RUNTIME_BYTES..MAX_RUNTIME_BYTES || expandedSize < compressedSize) {
-            throw IOException("终端运行时大小信息无效。")
+            throw IOException("The terminal runtime size information is invalid.")
         }
-        if (!digest.matches(Regex("^[a-f0-9]{64}$"))) throw IOException("终端运行时 SHA-256 无效。")
+        if (!digest.matches(Regex("^[a-f0-9]{64}$"))) throw IOException("The terminal runtime SHA-256 is invalid.")
         return RuntimeManifestEntry(id, version, abi, fileName, compressedSize, expandedSize, digest, downloadUrl)
     }
 
@@ -468,10 +468,10 @@ object EmbeddedRuntimeInstaller {
             }
             partial.delete()
             if (attempt == 0) {
-                emit(onProgress, "verifying", distribution, "Ubuntu 校验失败，正在重新完整下载")
+                emit(onProgress, "verifying", distribution, "Ubuntu The check failed and is being downloaded again")
             }
         }
-        throw IOException("Ubuntu 运行资源校验失败，请检查网络后重试。")
+        throw IOException("Ubuntu Run resource validation failure, please check the network and try again.")
     }
 
     private suspend fun downloadAttempt(
@@ -485,7 +485,7 @@ object EmbeddedRuntimeInstaller {
         val builder = Request.Builder()
             .url(entry.downloadUrl)
             .header("Accept", "application/octet-stream")
-            .header("User-Agent", "OpenOmniBot-TerminalRuntime")
+            .header("User-Agent", "ClawBot-TerminalRuntime")
             .get()
         if (existing > 0L) builder.header("Range", "bytes=$existing-")
         executeHttps(builder.build()) { response ->
@@ -493,14 +493,14 @@ object EmbeddedRuntimeInstaller {
                 partial.delete()
                 return@executeHttps downloadAttempt(distribution, entry, partial, onProgress)
             }
-            if (!response.isSuccessful) throw IOException("下载 Ubuntu 运行资源失败（HTTP ${response.code}）。")
+            if (!response.isSuccessful) throw IOException("Download Ubuntu Run resource failure (HTTP ${response.code}).")
             val append = existing > 0L && response.code == 206 &&
                 response.header("Content-Range")?.startsWith("bytes $existing-") == true
             if (existing > 0L && !append) {
                 existing = 0L
                 partial.delete()
             }
-            val body = response.body ?: throw IOException("Ubuntu 下载响应为空。")
+            val body = response.body ?: throw IOException("Ubuntu Download the response is empty.")
             var downloaded = existing
             emitDownload(onProgress, distribution, downloaded, entry.compressedSize)
             java.io.FileOutputStream(partial, append).use { output ->
@@ -511,7 +511,7 @@ object EmbeddedRuntimeInstaller {
                         val read = input.read(buffer)
                         if (read < 0) break
                         downloaded += read
-                        if (downloaded > entry.compressedSize) throw IOException("Ubuntu 下载内容超过清单声明大小。")
+                        if (downloaded > entry.compressedSize) throw IOException("Ubuntu Download content exceeds the list declaration size.")
                         output.write(buffer, 0, read)
                         emitDownload(onProgress, distribution, downloaded, entry.compressedSize)
                     }
@@ -530,7 +530,7 @@ object EmbeddedRuntimeInstaller {
     private fun ensureAvailableSpace(context: Context, required: Long) {
         val available = StatFs(context.filesDir.absolutePath).availableBytes
         if (available < required) {
-            throw IOException("存储空间不足：Ubuntu 初始化至少还需要 ${formatMiB(required)}，当前可用 ${formatMiB(available)}。")
+            throw IOException("Insufficient storage space: Ubuntu initialization also requires at least ${formatMiB(required)}, currently available ${formatMiB(available)}.")
         }
     }
 
@@ -545,7 +545,7 @@ object EmbeddedRuntimeInstaller {
     ): T {
         var request = initialRequest
         repeat(MAX_REDIRECTS + 1) { redirectCount ->
-            if (request.url.scheme != "https") throw IOException("终端运行时仅允许通过 HTTPS 下载。")
+            if (request.url.scheme != "https") throw IOException("The terminal runtime is only allowed to be downloaded via HTTPS.")
             when (
                 val result = executeCancellableCall(client.newCall(request)) { response ->
                     if (response.code !in 300..399) {
@@ -553,12 +553,12 @@ object EmbeddedRuntimeInstaller {
                     } else {
                         val location = response.header("Location")
                         if (redirectCount >= MAX_REDIRECTS || location.isNullOrBlank()) {
-                            throw IOException("终端运行时下载重定向无效。")
+                            throw IOException("The terminal runtime download redirect is invalid.")
                         }
                         val next = request.url.resolve(location)
-                            ?: throw IOException("终端运行时下载重定向无效。")
+                            ?: throw IOException("The terminal runtime download redirect is invalid.")
                         if (next.scheme != "https") {
-                            throw IOException("终端运行时下载拒绝非 HTTPS 重定向。")
+                            throw IOException("The terminal runtime download rejects the non-HTTPS redirect.")
                         }
                         HttpsCallResult.Redirect(request.newBuilder().url(next).build())
                     }
@@ -568,7 +568,7 @@ object EmbeddedRuntimeInstaller {
                 is HttpsCallResult.Redirect -> request = result.request
             }
         }
-        throw IOException("终端运行时下载重定向过多。")
+        throw IOException("There are too many download redirects at the terminal runtime.")
     }
 
     @VisibleForTesting
@@ -604,8 +604,8 @@ object EmbeddedRuntimeInstaller {
     }
 
     private fun requireHttpsUrl(raw: String, label: String): HttpUrl {
-        val url = raw.trim().toHttpUrlOrNull() ?: throw IOException("$label 未配置或格式无效。")
-        if (url.scheme != "https" || url.host.isBlank()) throw IOException("$label 必须使用 HTTPS。")
+        val url = raw.trim().toHttpUrlOrNull() ?: throw IOException("$label Not configured or format invalid.")
+        if (url.scheme != "https" || url.host.isBlank()) throw IOException("$label must use HTTPS.")
         return url
     }
 
@@ -617,7 +617,7 @@ object EmbeddedRuntimeInstaller {
     ): Boolean {
         val assetName = candidates.firstOrNull { name ->
             runCatching { context.assets.open("$ASSET_ROOT/$name").close() }.isSuccess
-        } ?: error("缺少内置终端运行资源：${candidates.first()}。")
+        } ?: error("Lack of built-in terminal running resources: ${candidates.first()}.")
         val assetPath = "$ASSET_ROOT/$assetName"
         val assetDigest = context.assets.open(assetPath).use(::sha256)
         val changed = sha256OrNull(target) != assetDigest
@@ -659,7 +659,7 @@ object EmbeddedRuntimeInstaller {
         try {
             Os.rename(source.absolutePath, target.absolutePath)
         } catch (error: ErrnoException) {
-            throw IOException("无法替换已校验的终端运行资源。", error)
+            throw IOException("Cannot replace the verified terminal running resources.", error)
         }
     }
 
@@ -688,7 +688,7 @@ object EmbeddedRuntimeInstaller {
         RuntimeInstallProgress(
             phase = "downloading",
             distribution = distribution.id,
-            message = "正在下载 Ubuntu 运行资源 ${formatMiB(downloaded)} / ${formatMiB(total)}",
+            message = "Download Ubuntu Run resource ${formatMiB(downloaded)} / ${formatMiB(total)}",
             downloadedBytes = downloaded,
             totalBytes = total,
             progress = if (total > 0L) downloaded.toDouble() / total else null

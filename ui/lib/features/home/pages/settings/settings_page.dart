@@ -3,7 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
-import 'package:ui/widgets/omni_adaptive_layout.dart';
+import 'package:ui/widgets/clawbot_adaptive_layout.dart';
 import 'package:ui/core/router/go_router_manager.dart';
 import 'package:ui/l10n/l10n.dart';
 import 'package:ui/services/mcp_server_service.dart';
@@ -11,7 +11,7 @@ import 'package:ui/services/storage_service.dart';
 import 'package:ui/services/workspace_memory_service.dart';
 import 'package:ui/theme/theme_context.dart';
 import 'package:ui/utils/ui.dart';
-import 'package:ui/widgets/omni_root_toolbar.dart';
+import 'package:ui/widgets/clawbot_root_toolbar.dart';
 import 'package:ui/widgets/navigation/open_container.dart';
 import 'package:ui/widgets/flclash/page_activity.dart';
 import 'package:ui/widgets/settings_detail_sheet.dart';
@@ -36,7 +36,7 @@ class _SettingsPageState extends State<SettingsPage> with FlClashPageLoadMixin {
   @override
   void initState() {
     super.initState();
-    // 同步读取缓存初始值，首帧即渲染真实状态，避免一帧加载占位符闪烁。
+    // Sync read the initial value of the cache, and the first frame is rendered in real state, avoiding a frame loading placeholder flicker.
     _mcpEnabled =
         StorageService.getBool(StorageService.kMcpLocalServiceEnabledKey) ??
         false;
@@ -68,7 +68,7 @@ class _SettingsPageState extends State<SettingsPage> with FlClashPageLoadMixin {
         _mcpInfo = info;
         _mcpEnabled = enabled;
       });
-      // 回写缓存，供下次首帧同步渲染。
+      // Write back the cache for the next first frame to be rendered simultaneously.
       await StorageService.setBool(
         StorageService.kMcpLocalServiceEnabledKey,
         enabled,
@@ -98,7 +98,7 @@ class _SettingsPageState extends State<SettingsPage> with FlClashPageLoadMixin {
       setState(() {
         _workspaceMemoryConfigured = config.configured;
       });
-      // 回写缓存，供下次首帧同步渲染。
+      // Write back the cache for the next first frame to be rendered simultaneously.
       unawaited(
         StorageService.setBool(
           StorageService.kWorkspaceMemoryConfiguredKey,
@@ -125,7 +125,7 @@ class _SettingsPageState extends State<SettingsPage> with FlClashPageLoadMixin {
         _mcpInfo = info;
         _mcpEnabled = enabled;
       });
-      // 同步更新缓存，保证下次进入设置页首帧即正确。
+      // Sync the update cache to ensure that the next time you enter the top frame of the set page, it is correct.
       unawaited(
         StorageService.setBool(
           StorageService.kMcpLocalServiceEnabledKey,
@@ -136,9 +136,7 @@ class _SettingsPageState extends State<SettingsPage> with FlClashPageLoadMixin {
         final endpoint = info?.endpoint ?? '';
         if (info?.isLoopbackOnly == true) {
           showToast(
-            Localizations.localeOf(context).languageCode != 'zh'
-                ? 'Service is available on this device only. Connect to a local network to share it.'
-                : '服务当前仅在此设备可用，连接局域网后可供电脑访问。',
+            'Service is available on this device only. Connect to a local network to share it.',
           );
         } else if (endpoint.isNotEmpty) {
           showToast(
@@ -177,12 +175,11 @@ class _SettingsPageState extends State<SettingsPage> with FlClashPageLoadMixin {
     final info = _mcpInfo;
     if (info == null || info.endpoint.isEmpty) return;
     final l10n = context.l10n;
-    final isEnglish = Localizations.localeOf(context).languageCode != 'zh';
 
     showSettingsDetailSheet<void>(
       context: context,
       builder: (sheetContext) {
-        final sheetPalette = sheetContext.omniPalette;
+        final sheetPalette = sheetContext.clawbotPalette;
         final labelStyle = TextStyle(
           fontSize: 12,
           fontWeight: FontWeight.w500,
@@ -223,9 +220,7 @@ class _SettingsPageState extends State<SettingsPage> with FlClashPageLoadMixin {
             children: [
               if (info.isLoopbackOnly) ...[
                 Text(
-                  isEnglish
-                      ? 'This address works only on this device. To use the WebUI or MCP from a computer, connect to a local network and enable local network access.'
-                      : '此地址仅能在当前设备访问。电脑访问 WebUI 或 MCP 前，请连接局域网并开启局域网访问。',
+                  'This address works only on this device. To use the WebUI or MCP from a computer, connect to a local network and enable local network access.',
                   style: valueStyle,
                 ),
                 const SizedBox(height: 12),
@@ -249,7 +244,7 @@ class _SettingsPageState extends State<SettingsPage> with FlClashPageLoadMixin {
                   _toggleMcpServer(true);
                 },
                 child: Text(
-                  isEnglish ? 'Enable local network access' : '开启局域网访问',
+                  'Enable local network access',
                 ),
               ),
             TextButton(
@@ -293,9 +288,7 @@ class _SettingsPageState extends State<SettingsPage> with FlClashPageLoadMixin {
           ],
           footer: Text(
             info.isLoopbackOnly
-                ? (isEnglish
-                      ? 'The local service remains available to agents on this device.'
-                      : '本机 Agent 仍可使用本地服务。')
+                ? 'The local service remains available to agents on this device.'
                 : l10n.settingsMcpSecurityNotice,
             style: TextStyle(fontSize: 12, color: sheetPalette.textSecondary),
           ),
@@ -306,7 +299,7 @@ class _SettingsPageState extends State<SettingsPage> with FlClashPageLoadMixin {
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     final workspaceMemorySubtitle = _workspaceMemoryConfigured
         ? context.l10n.settingsWorkspaceMemoryEnabled
         : context.l10n.settingsWorkspaceMemoryLexical;
@@ -314,12 +307,12 @@ class _SettingsPageState extends State<SettingsPage> with FlClashPageLoadMixin {
 
     return Scaffold(
       backgroundColor: palette.pageBackground,
-      appBar: OmniRootToolbar(
+      appBar: ClawBotRootToolbar(
         title: context.l10n.settingsTitle,
         primary: true,
         showBackButton: !widget.embedded,
       ),
-      body: OmniContentWidth(
+      body: ClawBotContentWidth(
         child: SafeArea(
           top: false,
           bottom: false,
@@ -340,18 +333,15 @@ class _SettingsPageState extends State<SettingsPage> with FlClashPageLoadMixin {
   }
 
   List<_SettingSection> _buildSections(String workspaceMemorySubtitle) {
-    final isEnglish = Localizations.localeOf(context).languageCode != 'zh';
     return [
       _SettingSection(
-        label: isEnglish ? 'Account' : '账号',
+        label: 'Account',
         isAccount: true,
         items: [
           _SettingItem(
             icon: LucideIcons.userRoundCog,
-            title: isEnglish ? 'Account & AI service' : '账号与 AI 服务',
-            subtitle: isEnglish
-                ? 'Sign in, view platform quota'
-                : '注册登录、查看平台额度',
+            title: 'Account & AI service',
+            subtitle: 'Sign in, view platform quota',
             route: '/my/account',
           ),
         ],
@@ -376,7 +366,7 @@ class _SettingsPageState extends State<SettingsPage> with FlClashPageLoadMixin {
             title: context.l10n.settingsWorkspaceMemoryTitle,
             subtitle: workspaceMemorySubtitle,
             trailingText: _workspaceMemoryConfigured
-                ? (isEnglish ? 'Configured' : '已配置')
+                ? 'Configured'
                 : null,
             route: '/home/workspace_memory_setting',
             onReturned: _loadWorkspaceMemoryState,
@@ -388,18 +378,14 @@ class _SettingsPageState extends State<SettingsPage> with FlClashPageLoadMixin {
         items: [
           _SettingItem(
             icon: LucideIcons.wrench,
-            title: isEnglish ? 'Tools' : '工具',
-            subtitle: isEnglish
-                ? 'Explore tools available to agents'
-                : '查看 Agent 可调用的工具',
+            title: 'Tools',
+            subtitle: 'Explore tools available to agents',
             route: '/home/tools',
           ),
           _SettingItem(
             icon: LucideIcons.globe,
-            title: isEnglish ? 'Web Search & Fetch' : '网页搜索与读取',
-            subtitle: isEnglish
-                ? 'Configure DuckDuckGo, DeepSeek, or custom web backends'
-                : '配置内置 DuckDuckGo、DeepSeek 或自定义网页服务',
+            title: 'Web Search & Fetch',
+            subtitle: 'Configure DuckDuckGo, DeepSeek, or custom web backends',
             route: '/home/web_tools_setting',
           ),
           _SettingItem(
@@ -412,11 +398,9 @@ class _SettingsPageState extends State<SettingsPage> with FlClashPageLoadMixin {
             icon: LucideIcons.monitorSmartphone,
             title: context.l10n.settingsLocalServiceTitle,
             subtitle: _mcpInfo?.isLoopbackOnly == true
-                ? (isEnglish
-                      ? 'Available on this device only; tap to enable local network access'
-                      : '当前仅本机可用，点击开启局域网访问')
+                ? 'Available on this device only; tap to enable local network access'
                 : context.l10n.settingsLocalServiceSubtitle,
-            trailing: OmniSettingsSwitch(
+            trailing: ClawBotSettingsSwitch(
               value: _mcpEnabled,
               enabled: !_mcpBusy,
               onToggle: (val) async {
@@ -444,8 +428,8 @@ class _SettingsPageState extends State<SettingsPage> with FlClashPageLoadMixin {
           ),
           _SettingItem(
             icon: LucideIcons.settings2,
-            title: context.trLegacy('杂项'),
-            subtitle: context.trLegacy('首页、后台隐藏、闹钟、振动与打开方式'),
+            title: context.trLegacy('Misc'),
+            subtitle: context.trLegacy('Home, Hide from Recents, alarms, vibration, and open behavior'),
             route: '/home/experience_misc_setting',
           ),
         ],
@@ -456,7 +440,7 @@ class _SettingsPageState extends State<SettingsPage> with FlClashPageLoadMixin {
           _SettingItem(
             icon: LucideIcons.shieldCheck,
             title: context.l10n.authorizePageTitle,
-            subtitle: context.trLegacy('查看并配置悬浮窗、后台运行、Shizuku 等权限'),
+            subtitle: context.trLegacy('Review overlay, background operation, Shizuku, and related permissions'),
             route: '/home/authorize_setting',
           ),
           _SettingItem(
@@ -476,7 +460,7 @@ class _SettingsPageState extends State<SettingsPage> with FlClashPageLoadMixin {
   }
 
   Widget _buildSettingsSection(_SettingSection section) {
-    return OmniSettingsGroup(
+    return ClawBotSettingsGroup(
       title: section.isAccount ? null : section.label,
       translateTitle: false,
       children: [
@@ -488,7 +472,7 @@ class _SettingsPageState extends State<SettingsPage> with FlClashPageLoadMixin {
   Widget _buildSettingsItem(_SettingItem item, _SettingSection section) {
     Widget buildTile(VoidCallback? onTap) => Semantics(
       hint: item.subtitle,
-      child: OmniSettingsTile(
+      child: ClawBotSettingsTile(
         icon: item.icon,
         title: item.title,
         trailingText: item.trailingText,
@@ -504,7 +488,7 @@ class _SettingsPageState extends State<SettingsPage> with FlClashPageLoadMixin {
     final route = item.route;
     if (route == null) return buildTile(item.onTap);
     // Carry the row surface and group corners into the destination; the
-    // parent OmniSettingsGroup stays behind. Keep the container defaults:
+    // parent ClawBotSettingsGroup stays behind. Keep the container defaults:
     // the expanding rectangle has page color, with the shaped row inside it.
     final index = section.items.indexOf(item);
     final rowShape = RoundedRectangleBorder(
@@ -515,17 +499,17 @@ class _SettingsPageState extends State<SettingsPage> with FlClashPageLoadMixin {
             : Radius.zero,
       ),
     );
-    return OmniOpenContainer(
+    return ClawBotOpenContainer(
       key: ValueKey('settings-open-$route'),
       closedBuilder: (rowContext, open) => Material(
-        color: rowContext.omniPalette.surfacePrimary,
+        color: rowContext.clawbotPalette.surfacePrimary,
         shape: rowShape,
         clipBehavior: Clip.antiAlias,
         child: buildTile(open),
       ),
       onOpen: (source) => GoRouterManager.pushForResult<Object?>(
         route,
-        extra: {omniContainerExtraKey: source},
+        extra: {clawbotContainerExtraKey: source},
       ),
       onClosed: (_) => item.onReturned?.call(),
     );

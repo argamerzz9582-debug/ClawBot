@@ -3,7 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:ui/features/home/pages/edit_profile/edit_profile_page.dart';
 import 'package:ui/theme/app_theme.dart';
-import 'package:ui/theme/omni_theme_palette.dart';
+import 'package:ui/theme/clawbot_theme_palette.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -37,7 +37,7 @@ void main() {
     final state = tester.state(find.byType(EditProfilePage));
     expect(
       tester.widget<Scaffold>(find.byType(Scaffold)).backgroundColor,
-      AppTheme.darkTheme.extension<OmniThemePalette>()!.pageBackground,
+      AppTheme.darkTheme.extension<ClawBotThemePalette>()!.pageBackground,
     );
     await tester.tap(find.byKey(const ValueKey('profile-avatar-5')));
     await tester.pump();

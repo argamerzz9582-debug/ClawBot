@@ -4,12 +4,12 @@ import argparse,json,re,subprocess,xml.etree.ElementTree as ET
 from agent_test_database import agent_database_snapshot
 p=argparse.ArgumentParser();p.add_argument('serial');p.add_argument('marker');p.add_argument('agent');a=p.parse_args()
 assert re.fullmatch(r'OOB_LIVE_SWITCH_DRAFT_\d+',a.marker)
-assert a.agent in ('xiaowan-acp','kimi-code-acp')
+assert a.agent in ('clawbot-acp','kimi-code-acp')
 with agent_database_snapshot(a.serial) as db:
  rows=db.execute("SELECT id,conversationId FROM agent_conversation_entries WHERE entryType='user_message' AND instr(payloadJson,?)>0",(a.marker,)).fetchall();assert len(rows)==1,'Missing or repeated user admission'
  entry,conversation=rows[0];binding=db.execute('SELECT threadId FROM codex_thread_bindings WHERE conversationId=?',(conversation,)).fetchone();assert binding
  session=binding[0]
- root=ET.fromstring(subprocess.check_output(['adb','-s',a.serial,'exec-out','run-as','cn.com.omnimind.bot','cat','shared_prefs/acp_agent_profiles.xml'],timeout=30))
+ root=ET.fromstring(subprocess.check_output(['adb','-s',a.serial,'exec-out','run-as','com.clawbot.ai','cat','shared_prefs/acp_agent_profiles.xml'],timeout=30))
  bindings=json.loads(next(n.text for n in root if n.get('name')=='session_bindings'))
  assert bindings.get(session)==a.agent,'Session belongs to another Harness'
  end=db.execute("SELECT min(id) FROM agent_conversation_entries WHERE conversationId=? AND id>? AND entryType='user_message'",(conversation,entry)).fetchone()[0] or 2**63-1

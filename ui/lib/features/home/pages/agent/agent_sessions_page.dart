@@ -1,9 +1,9 @@
 import 'package:ui/widgets/navigation/page_route.dart';
 import 'dart:async';
 
-import 'package:ui/widgets/omni_adaptive_layout.dart';
+import 'package:ui/widgets/clawbot_adaptive_layout.dart';
 import 'package:ui/widgets/glass_popup.dart';
-import 'package:ui/widgets/omni_circle_button.dart';
+import 'package:ui/widgets/clawbot_circle_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:ui/features/home/pages/agent/codex_remote_directory_picker.dart';
@@ -14,10 +14,11 @@ import 'package:ui/models/conversation_model.dart';
 import 'package:ui/models/conversation_thread_target.dart';
 import 'package:ui/services/agent_runtime_service.dart';
 import 'package:ui/theme/theme_context.dart';
-import 'package:ui/widgets/omni_menu.dart';
+import 'package:ui/widgets/clawbot_menu.dart';
 import 'package:ui/utils/ui.dart';
 import 'package:ui/widgets/common_app_bar.dart';
 import 'package:ui/widgets/settings_section_title.dart';
+import 'package:ui/theme/app_text_styles.dart';
 
 class AgentSessionsPage extends StatefulWidget {
   const AgentSessionsPage({super.key, required this.agentId});
@@ -40,7 +41,6 @@ class _AgentSessionsPageState extends State<AgentSessionsPage> {
   Timer? _sessionPollTimer;
   bool _isRefreshing = false;
 
-  bool get _isEnglish => Localizations.localeOf(context).languageCode == 'en';
 
   @override
   void initState() {
@@ -165,9 +165,7 @@ class _AgentSessionsPageState extends State<AgentSessionsPage> {
       final conversationId = _intValue(response['conversationId']);
       if (conversationId == null) {
         throw StateError(
-          _isEnglish
-              ? 'Agent session did not return a local conversation'
-              : 'Agent session 未返回本地对话',
+          'Agent session did not return a local conversation',
         );
       }
       if (!mounted) return;
@@ -183,7 +181,7 @@ class _AgentSessionsPageState extends State<AgentSessionsPage> {
     } catch (error) {
       if (!mounted) return;
       showToast(
-        _isEnglish ? 'Failed to open session: $error' : '打开 session 失败：$error',
+        'Failed to open session: $error',
         type: ToastType.error,
       );
     } finally {
@@ -211,9 +209,7 @@ class _AgentSessionsPageState extends State<AgentSessionsPage> {
       final threadId = _threadIdFromResponse(response);
       if (threadId == null) {
         throw StateError(
-          _isEnglish
-              ? 'Agent did not return a session id'
-              : 'Agent 未返回 session id',
+          'Agent did not return a session id',
         );
       }
       if (!mounted) return;
@@ -230,9 +226,7 @@ class _AgentSessionsPageState extends State<AgentSessionsPage> {
     } catch (error) {
       if (!mounted) return;
       showToast(
-        _isEnglish
-            ? 'Failed to start remote session: $error'
-            : '创建远程 session 失败：$error',
+        'Failed to start remote session: $error',
         type: ToastType.error,
       );
     } finally {
@@ -256,9 +250,7 @@ class _AgentSessionsPageState extends State<AgentSessionsPage> {
       if (!mounted) return;
       if (!config.remoteEnabled || config.remoteBridgeUrl.trim().isEmpty) {
         showToast(
-          _isEnglish
-              ? 'Remote Codex Bridge is not configured'
-              : '远程 Codex Bridge 尚未配置',
+          'Remote Codex Bridge is not configured',
           type: ToastType.warning,
         );
         return;
@@ -288,16 +280,14 @@ class _AgentSessionsPageState extends State<AgentSessionsPage> {
         _status = status;
       });
       showToast(
-        _isEnglish
-            ? 'Workspace switched to ${_lastPathSegment(nextCwd) ?? nextCwd}'
-            : '已切换到 ${_lastPathSegment(nextCwd) ?? nextCwd}',
+        'Workspace switched to ${_lastPathSegment(nextCwd) ?? nextCwd}',
         type: ToastType.success,
       );
       unawaited(_loadSessions(showLoading: false));
     } catch (error) {
       if (!mounted) return;
       showToast(
-        _isEnglish ? 'Failed to switch workspace: $error' : '切换工作目录失败：$error',
+        'Failed to switch workspace: $error',
         type: ToastType.error,
       );
     } finally {
@@ -318,47 +308,47 @@ class _AgentSessionsPageState extends State<AgentSessionsPage> {
     final actions = [
       (
         Icons.open_in_new_rounded,
-        _isEnglish ? 'Open session' : '打开 Session',
+        'Open session',
         _AgentSessionAction.open,
       ),
       (
         Icons.folder_open_rounded,
-        _isEnglish ? 'Open workspace' : '打开工作区',
+        'Open workspace',
         _AgentSessionAction.workspace,
       ),
       (
         Icons.drive_file_rename_outline_rounded,
-        _isEnglish ? 'Rename' : '重命名',
+        'Rename',
         _AgentSessionAction.rename,
       ),
       (
         session.archived ? Icons.unarchive_outlined : Icons.archive_outlined,
         session.archived
-            ? (_isEnglish ? 'Unarchive' : '取消归档')
-            : (_isEnglish ? 'Archive' : '归档'),
+            ? 'Unarchive'
+            : 'Archive',
         session.archived
             ? _AgentSessionAction.unarchive
             : _AgentSessionAction.archive,
       ),
       (
         Icons.copy_rounded,
-        _isEnglish ? 'Copy thread id' : '复制 Thread ID',
+        'Copy thread id',
         _AgentSessionAction.copyThreadId,
       ),
       if (session.cwd.trim().isNotEmpty)
         (
           Icons.content_copy_rounded,
-          _isEnglish ? 'Copy workspace path' : '复制工作区路径',
+          'Copy workspace path',
           _AgentSessionAction.copyCwd,
         ),
     ];
-    final action = await showOmniMenu<_AgentSessionAction>(
+    final action = await showClawBotMenu<_AgentSessionAction>(
       context: context,
       sourceContext: anchorContext,
       anchor: anchor,
       width: 300,
       items: [
-        OmniPopupMenuItem(
+        ClawBotPopupMenuItem(
           enabled: false,
           child: Text(
             session.title,
@@ -367,12 +357,12 @@ class _AgentSessionsPageState extends State<AgentSessionsPage> {
           ),
         ),
         for (final (icon, label, value) in actions)
-          OmniPopupMenuItem(
+          ClawBotPopupMenuItem(
             value: value,
             child: Row(
               children: [
                 Icon(icon),
-                const SizedBox(width: OmniMenuStyle.iconGap),
+                const SizedBox(width: ClawBotMenuStyle.iconGap),
                 Expanded(child: Text(label)),
               ],
             ),
@@ -394,12 +384,12 @@ class _AgentSessionsPageState extends State<AgentSessionsPage> {
       case _AgentSessionAction.copyThreadId:
         await _copyText(
           session.threadId,
-          _isEnglish ? 'Thread id copied' : '已复制 Thread ID',
+          'Thread id copied',
         );
       case _AgentSessionAction.copyCwd:
         await _copyText(
           session.cwd,
-          _isEnglish ? 'Workspace path copied' : '已复制工作区路径',
+          'Workspace path copied',
         );
     }
   }
@@ -407,16 +397,16 @@ class _AgentSessionsPageState extends State<AgentSessionsPage> {
   Future<void> _renameSession(_AgentSessionSummary session) async {
     final nextName = (await AppDialog.input(
       context,
-      title: _isEnglish ? 'Rename session' : '重命名 Session',
-      hintText: _isEnglish ? 'Session name' : 'Session 名称',
+      title: 'Rename session',
+      hintText: 'Session name',
       initialValue: session.title,
-      confirmText: _isEnglish ? 'Save' : '保存',
-      cancelText: _isEnglish ? 'Cancel' : '取消',
+      confirmText: 'Save',
+      cancelText: 'Cancel',
     ))?.trim();
     if (!mounted || nextName == null) return;
     if (nextName.isEmpty) {
       showToast(
-        _isEnglish ? 'Name is required' : '名称不能为空',
+        'Name is required',
         type: ToastType.warning,
       );
       return;
@@ -441,14 +431,14 @@ class _AgentSessionsPageState extends State<AgentSessionsPage> {
             .toList(growable: false);
       });
       showToast(
-        _isEnglish ? 'Session renamed' : 'Session 已重命名',
+        'Session renamed',
         type: ToastType.success,
       );
       unawaited(_loadSessions(showLoading: false));
     } catch (error) {
       if (!mounted) return;
       showToast(
-        _isEnglish ? 'Rename failed: $error' : '重命名失败：$error',
+        'Rename failed: $error',
         type: ToastType.error,
       );
     }
@@ -482,8 +472,8 @@ class _AgentSessionsPageState extends State<AgentSessionsPage> {
       });
       showToast(
         archived
-            ? (_isEnglish ? 'Session archived' : 'Session 已归档')
-            : (_isEnglish ? 'Session restored' : 'Session 已恢复'),
+            ? 'Session archived'
+            : 'Session restored',
         type: ToastType.success,
       );
       unawaited(_loadSessions(showLoading: false));
@@ -491,8 +481,8 @@ class _AgentSessionsPageState extends State<AgentSessionsPage> {
       if (!mounted) return;
       showToast(
         archived
-            ? (_isEnglish ? 'Archive failed: $error' : '归档失败：$error')
-            : (_isEnglish ? 'Unarchive failed: $error' : '取消归档失败：$error'),
+            ? 'Archive failed: $error'
+            : 'Unarchive failed: $error',
         type: ToastType.error,
       );
     }
@@ -513,17 +503,17 @@ class _AgentSessionsPageState extends State<AgentSessionsPage> {
           : config.remoteCwd.trim();
       if (config.remoteBridgeUrl.trim().isEmpty || workspacePath.isEmpty) {
         showToast(
-          _isEnglish ? 'Remote workspace is not configured' : '远程工作区尚未配置',
+          'Remote workspace is not configured',
           type: ToastType.warning,
         );
         return;
       }
       await Navigator.of(context).push(
-        OmniPageRoute<void>(
+        ClawBotPageRoute<void>(
           builder: (_) => _AgentSessionWorkspacePage(
             title: session.cwdLabel.isNotEmpty
                 ? session.cwdLabel
-                : (_isEnglish ? 'Remote workspace' : '远程工作区'),
+                : 'Remote workspace',
             workspacePath: workspacePath,
             remoteBridgeUrl: config.remoteBridgeUrl,
             remoteBridgeToken: config.remoteBridgeToken,
@@ -533,23 +523,23 @@ class _AgentSessionsPageState extends State<AgentSessionsPage> {
     } catch (error) {
       if (!mounted) return;
       showToast(
-        _isEnglish ? 'Failed to open workspace: $error' : '打开工作区失败：$error',
+        'Failed to open workspace: $error',
         type: ToastType.error,
       );
     }
   }
 
   String get _title => _isRemoteRuntime
-      ? (_isEnglish ? 'Remote Codex Sessions' : '远程 Codex Sessions')
-      : (_isEnglish ? 'Local Agent Sessions' : '本地 Agent Sessions');
+      ? 'Remote Codex Sessions'
+      : 'Local Agent Sessions';
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     return Scaffold(
       backgroundColor: palette.pageBackground,
       appBar: CommonAppBar(title: _title, primary: true),
-      body: OmniContentWidth(
+      body: ClawBotContentWidth(
         child: SafeArea(
           top: false,
           bottom: false,
@@ -569,9 +559,9 @@ class _AgentSessionsPageState extends State<AgentSessionsPage> {
     if (_error != null && !_isRemoteRuntime && _sessions.isEmpty) {
       return _AgentSessionsStateView(
         icon: Icons.error_outline_rounded,
-        title: _isEnglish ? 'Unable to load sessions' : '无法加载 Sessions',
+        title: 'Unable to load sessions',
         subtitle: _error!,
-        actionLabel: _isEnglish ? 'Retry' : '重试',
+        actionLabel: 'Retry',
         onAction: () => unawaited(_loadSessions()),
       );
     }
@@ -588,9 +578,9 @@ class _AgentSessionsPageState extends State<AgentSessionsPage> {
           const SizedBox(height: 18),
           _buildInlineState(
             icon: Icons.error_outline_rounded,
-            title: _isEnglish ? 'Bridge unavailable' : 'Bridge 不可用',
+            title: 'Bridge unavailable',
             subtitle: _error!,
-            actionLabel: _isEnglish ? 'Retry' : '重试',
+            actionLabel: 'Retry',
             onAction: () => unawaited(_loadSessions()),
           ),
         ],
@@ -600,24 +590,16 @@ class _AgentSessionsPageState extends State<AgentSessionsPage> {
         if (_sessions.isEmpty && _error == null)
           _buildInlineState(
             icon: Icons.history_rounded,
-            title: _isEnglish ? 'No Agent sessions' : '暂无 Agent Sessions',
+            title: 'No Agent sessions',
             subtitle: _isRemoteRuntime
-                ? (_isEnglish
-                      ? 'The remote PC Bridge returned no sessions.'
-                      : '远程 PC Bridge 暂无可用 session。')
-                : (_isEnglish
-                      ? 'Local Agent returned no sessions.'
-                      : '本地 Agent 暂无可用 session。'),
+                ? 'The remote PC Bridge returned no sessions.'
+                : 'Local Agent returned no sessions.',
           )
         else if (_sessions.isNotEmpty && visibleSessions.isEmpty)
           _buildInlineState(
             icon: Icons.filter_alt_off_rounded,
-            title: _isEnglish
-                ? 'No sessions in this filter'
-                : '当前筛选下暂无 Session',
-            subtitle: _isEnglish
-                ? 'Switch filters or refresh after the bridge syncs.'
-                : '切换筛选，或等待 Bridge 同步后刷新。',
+            title: 'No sessions in this filter',
+            subtitle: 'Switch filters or refresh after the bridge syncs.',
           )
         else
           for (var index = 0; index < visibleSessions.length; index++) ...[
@@ -646,7 +628,7 @@ class _AgentSessionsPageState extends State<AgentSessionsPage> {
   }
 
   Widget _buildOverviewPanel() {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     final stats = _AgentSessionStats.from(_sessions);
     final isRemote = _isRemoteRuntime;
     final ready = _status.ready;
@@ -656,19 +638,19 @@ class _AgentSessionsPageState extends State<AgentSessionsPage> {
     final activeConnections = _status.remoteActiveConnections;
     final uptimeLabel = _formatUptime(_status.remoteUptimeMs);
     final statusLines = [
-      ready ? (_isEnglish ? 'Ready' : '可用') : (_isEnglish ? 'Offline' : '离线'),
-      if (_status.connected) _isEnglish ? 'connected' : '已连接',
+      ready ? 'Ready' : 'Offline',
+      if (_status.connected) 'connected',
       if (bridgeLabel.isNotEmpty) bridgeLabel,
       if (transport.isNotEmpty) transport,
       if (activeConnections != null)
-        _isEnglish ? '$activeConnections clients' : '$activeConnections 个连接',
+        '$activeConnections clients',
       if (uptimeLabel.isNotEmpty) uptimeLabel,
     ];
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         SettingsSectionTitle(
-          label: _isEnglish ? 'Runtime' : '运行时',
+          label: 'Runtime',
           bottomPadding: 10,
         ),
         Padding(
@@ -687,8 +669,8 @@ class _AgentSessionsPageState extends State<AgentSessionsPage> {
                   children: [
                     Text(
                       isRemote
-                          ? (_isEnglish ? 'Remote PC Bridge' : '远程 PC Bridge')
-                          : (_isEnglish ? 'Local ACP Agent' : '本地 ACP Agent'),
+                          ? 'Remote PC Bridge'
+                          : 'Local ACP Agent',
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
@@ -696,7 +678,8 @@ class _AgentSessionsPageState extends State<AgentSessionsPage> {
                         fontSize: 16,
                         fontWeight: FontWeight.w700,
                         height: 1.25,
-                        fontFamily: 'PingFang SC',
+                        fontFamily: AppTextStyles.fontFamily,
+                        fontFamilyFallback: AppTextStyles.fontFamilyFallback,
                       ),
                     ),
                     const SizedBox(height: 4),
@@ -708,7 +691,8 @@ class _AgentSessionsPageState extends State<AgentSessionsPage> {
                         color: palette.textSecondary,
                         fontSize: 11.5,
                         height: 1.35,
-                        fontFamily: 'PingFang SC',
+                        fontFamily: AppTextStyles.fontFamily,
+                        fontFamilyFallback: AppTextStyles.fontFamilyFallback,
                       ),
                     ),
                   ],
@@ -717,8 +701,8 @@ class _AgentSessionsPageState extends State<AgentSessionsPage> {
               const SizedBox(width: 10),
               _StatusPill(
                 label: ready
-                    ? (_isEnglish ? 'Live' : '在线')
-                    : (_isEnglish ? 'Down' : '不可用'),
+                    ? 'Live'
+                    : 'Down',
                 color: ready
                     ? const Color(0xFF1F9D55)
                     : const Color(0xFFE53935),
@@ -739,34 +723,34 @@ class _AgentSessionsPageState extends State<AgentSessionsPage> {
   }
 
   Widget _buildMetricRail(_AgentSessionStats stats) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     return IntrinsicHeight(
       child: Row(
         children: [
           Expanded(
             child: _MetricChip(
-              label: _isEnglish ? 'Sessions' : '总数',
+              label: 'Sessions',
               value: '${stats.total}',
             ),
           ),
           _MetricDivider(color: palette.borderSubtle),
           Expanded(
             child: _MetricChip(
-              label: _isEnglish ? 'Running' : '运行中',
+              label: 'Running',
               value: '${stats.active}',
             ),
           ),
           _MetricDivider(color: palette.borderSubtle),
           Expanded(
             child: _MetricChip(
-              label: _isEnglish ? 'Loaded' : '已载入',
+              label: 'Loaded',
               value: '${stats.loaded}',
             ),
           ),
           _MetricDivider(color: palette.borderSubtle),
           Expanded(
             child: _MetricChip(
-              label: _isEnglish ? 'Archived' : '已归档',
+              label: 'Archived',
               value: '${stats.archived}',
             ),
           ),
@@ -793,7 +777,7 @@ class _AgentSessionsPageState extends State<AgentSessionsPage> {
                     child: CircularProgressIndicator(strokeWidth: 2),
                   )
                 : const Icon(Icons.add_rounded, size: 17),
-            label: Text(_isEnglish ? 'New' : '新建'),
+            label: Text('New'),
           ),
         if (isRemote)
           TextButton.icon(
@@ -808,19 +792,19 @@ class _AgentSessionsPageState extends State<AgentSessionsPage> {
                     child: CircularProgressIndicator(strokeWidth: 2),
                   )
                 : const Icon(Icons.folder_open_rounded, size: 17),
-            label: Text(_isEnglish ? 'Workspace' : '工作区'),
+            label: Text('Workspace'),
           ),
         TextButton.icon(
           onPressed: () => GoRouterManager.push('/home/remote_codex_setting'),
           icon: const Icon(Icons.tune_rounded, size: 17),
-          label: Text(_isEnglish ? 'Settings' : '设置'),
+          label: Text('Settings'),
         ),
       ],
     );
   }
 
   Widget _buildWorkspaceLine(String workspacePath) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     return Column(
       children: [
         Padding(
@@ -842,17 +826,18 @@ class _AgentSessionsPageState extends State<AgentSessionsPage> {
                     color: palette.textSecondary,
                     fontSize: 11.5,
                     height: 1.3,
-                    fontFamily: 'PingFang SC',
+                    fontFamily: AppTextStyles.fontFamily,
+                    fontFamilyFallback: AppTextStyles.fontFamilyFallback,
                   ),
                 ),
               ),
-              OmniCircleButton(
+              ClawBotCircleButton(
                 size: 32,
-                tooltip: _isEnglish ? 'Copy path' : '复制路径',
+                tooltip: 'Copy path',
                 onPressed: () => unawaited(
                   _copyText(
                     workspacePath,
-                    _isEnglish ? 'Workspace path copied' : '已复制工作区路径',
+                    'Workspace path copied',
                   ),
                 ),
                 icon: Icons.copy_rounded,
@@ -873,12 +858,12 @@ class _AgentSessionsPageState extends State<AgentSessionsPage> {
 
   Widget _buildFilterBar() {
     final stats = _AgentSessionStats.from(_sessions);
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         SettingsSectionTitle(
-          label: _isEnglish ? 'Sessions' : '会话',
+          label: 'Sessions',
           bottomPadding: 8,
         ),
         DecoratedBox(
@@ -897,27 +882,19 @@ class _AgentSessionsPageState extends State<AgentSessionsPage> {
               children: [
                 _buildFilterChip(
                   filter: _AgentSessionFilter.all,
-                  label: _isEnglish
-                      ? 'All ${stats.total}'
-                      : '全部 ${stats.total}',
+                  label: 'All ${stats.total}',
                 ),
                 _buildFilterChip(
                   filter: _AgentSessionFilter.active,
-                  label: _isEnglish
-                      ? 'Live ${stats.active + stats.loaded}'
-                      : '在线 ${stats.active + stats.loaded}',
+                  label: 'Live ${stats.active + stats.loaded}',
                 ),
                 _buildFilterChip(
                   filter: _AgentSessionFilter.recent,
-                  label: _isEnglish
-                      ? 'Recent ${stats.recent}'
-                      : '最近 ${stats.recent}',
+                  label: 'Recent ${stats.recent}',
                 ),
                 _buildFilterChip(
                   filter: _AgentSessionFilter.archived,
-                  label: _isEnglish
-                      ? 'Archived ${stats.archived}'
-                      : '已归档 ${stats.archived}',
+                  label: 'Archived ${stats.archived}',
                 ),
               ],
             ),
@@ -931,7 +908,7 @@ class _AgentSessionsPageState extends State<AgentSessionsPage> {
     required _AgentSessionFilter filter,
     required String label,
   }) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     final selected = _filter == filter;
     final color = selected ? palette.accentPrimary : palette.textSecondary;
     return Material(
@@ -958,7 +935,8 @@ class _AgentSessionsPageState extends State<AgentSessionsPage> {
                     fontSize: 12.5,
                     fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
                     height: 1.2,
-                    fontFamily: 'PingFang SC',
+                    fontFamily: AppTextStyles.fontFamily,
+                    fontFamilyFallback: AppTextStyles.fontFamilyFallback,
                   ),
                 ),
               ),
@@ -983,7 +961,7 @@ class _AgentSessionsPageState extends State<AgentSessionsPage> {
     required _AgentSessionSummary session,
     required bool isLast,
   }) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     final opening = _openingThreadId == session.threadId;
     final statusColor = _statusColorForSession(session);
     return Builder(
@@ -1034,7 +1012,8 @@ class _AgentSessionsPageState extends State<AgentSessionsPage> {
                                     fontSize: 15,
                                     fontWeight: FontWeight.w600,
                                     height: 1.35,
-                                    fontFamily: 'PingFang SC',
+                                    fontFamily: AppTextStyles.fontFamily,
+                                    fontFamilyFallback: AppTextStyles.fontFamilyFallback,
                                   ),
                                 ),
                               ),
@@ -1055,7 +1034,8 @@ class _AgentSessionsPageState extends State<AgentSessionsPage> {
                               color: palette.textSecondary,
                               fontSize: 11,
                               height: 1.35,
-                              fontFamily: 'PingFang SC',
+                              fontFamily: AppTextStyles.fontFamily,
+                              fontFamilyFallback: AppTextStyles.fontFamilyFallback,
                             ),
                           ),
                           if (session.preview.isNotEmpty) ...[
@@ -1068,7 +1048,8 @@ class _AgentSessionsPageState extends State<AgentSessionsPage> {
                                 color: palette.textSecondary,
                                 fontSize: 12,
                                 height: 1.42,
-                                fontFamily: 'PingFang SC',
+                                fontFamily: AppTextStyles.fontFamily,
+                                fontFamilyFallback: AppTextStyles.fontFamilyFallback,
                               ),
                             ),
                           ],
@@ -1114,11 +1095,9 @@ class _AgentSessionsPageState extends State<AgentSessionsPage> {
                             height: 18,
                             child: CircularProgressIndicator(strokeWidth: 2),
                           )
-                        : OmniCircleButton.popup(
+                        : ClawBotCircleButton.popup(
                             size: 36,
-                            tooltip: _isEnglish
-                                ? 'Session actions'
-                                : 'Session 操作',
+                            tooltip: 'Session actions',
                             onOpen: (buttonContext) => unawaited(
                               _showSessionActions(session, buttonContext),
                             ),
@@ -1152,7 +1131,7 @@ class _AgentSessionsPageState extends State<AgentSessionsPage> {
     String? actionLabel,
     VoidCallback? onAction,
   }) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 36),
       child: Column(
@@ -1166,7 +1145,8 @@ class _AgentSessionsPageState extends State<AgentSessionsPage> {
               color: palette.textPrimary,
               fontSize: 15,
               fontWeight: FontWeight.w600,
-              fontFamily: 'PingFang SC',
+              fontFamily: AppTextStyles.fontFamily,
+              fontFamilyFallback: AppTextStyles.fontFamilyFallback,
             ),
           ),
           const SizedBox(height: 5),
@@ -1177,7 +1157,8 @@ class _AgentSessionsPageState extends State<AgentSessionsPage> {
               color: palette.textSecondary,
               fontSize: 12,
               height: 1.45,
-              fontFamily: 'PingFang SC',
+              fontFamily: AppTextStyles.fontFamily,
+              fontFamilyFallback: AppTextStyles.fontFamilyFallback,
             ),
           ),
           if (actionLabel != null && onAction != null) ...[
@@ -1195,7 +1176,7 @@ class _AgentSessionsPageState extends State<AgentSessionsPage> {
 
   String _sessionMetaLine(_AgentSessionSummary session) {
     return [
-      if (session.archived) LegacyTextLocalizer.localize('已归档'),
+      if (session.archived) LegacyTextLocalizer.localize('Archived'),
       if (session.cwd.isNotEmpty) session.cwd,
       if (session.timeLabel.isNotEmpty) session.timeLabel,
       if (session.threadId.isNotEmpty) _shortThreadId(session.threadId),
@@ -1204,15 +1185,15 @@ class _AgentSessionsPageState extends State<AgentSessionsPage> {
 
   Color _statusColorForSession(_AgentSessionSummary session) {
     if (session.archived) {
-      return context.omniPalette.textTertiary;
+      return context.clawbotPalette.textTertiary;
     }
     if (session.active) {
       return const Color(0xFF1F9D55);
     }
     if (session.loaded) {
-      return context.omniPalette.accentPrimary;
+      return context.clawbotPalette.accentPrimary;
     }
-    return context.omniPalette.textSecondary;
+    return context.clawbotPalette.textSecondary;
   }
 }
 
@@ -1233,7 +1214,7 @@ class _AgentSessionsStateView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     return ListView(
       physics: const AlwaysScrollableScrollPhysics(),
       children: [
@@ -1290,11 +1271,11 @@ class _AgentSessionWorkspacePage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     return Scaffold(
       backgroundColor: palette.pageBackground,
       appBar: CommonAppBar(title: title, primary: true),
-      body: OmniContentWidth(
+      body: ClawBotContentWidth(
         child: SafeArea(
           top: false,
           bottom: false,
@@ -1317,7 +1298,7 @@ class _MetricChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 8),
       child: Column(
@@ -1332,7 +1313,8 @@ class _MetricChip extends StatelessWidget {
               fontSize: 16,
               fontWeight: FontWeight.w700,
               height: 1.15,
-              fontFamily: 'PingFang SC',
+              fontFamily: AppTextStyles.fontFamily,
+              fontFamilyFallback: AppTextStyles.fontFamilyFallback,
             ),
           ),
           const SizedBox(height: 3),
@@ -1345,7 +1327,8 @@ class _MetricChip extends StatelessWidget {
               fontSize: 11,
               fontWeight: FontWeight.w500,
               height: 1.2,
-              fontFamily: 'PingFang SC',
+              fontFamily: AppTextStyles.fontFamily,
+              fontFamilyFallback: AppTextStyles.fontFamilyFallback,
             ),
           ),
         ],
@@ -1400,7 +1383,8 @@ class _StatusPill extends StatelessWidget {
             fontSize: compact ? 10.5 : 11.5,
             fontWeight: FontWeight.w700,
             height: 1.2,
-            fontFamily: 'PingFang SC',
+            fontFamily: AppTextStyles.fontFamily,
+            fontFamilyFallback: AppTextStyles.fontFamilyFallback,
           ),
         ),
       ],
@@ -1416,7 +1400,7 @@ class _SessionTag extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     return ConstrainedBox(
       constraints: const BoxConstraints(maxWidth: 180),
       child: Row(
@@ -1434,7 +1418,8 @@ class _SessionTag extends StatelessWidget {
                 fontSize: 10.5,
                 height: 1.2,
                 fontWeight: FontWeight.w500,
-                fontFamily: 'PingFang SC',
+                fontFamily: AppTextStyles.fontFamily,
+                fontFamilyFallback: AppTextStyles.fontFamilyFallback,
               ),
             ),
           ),
@@ -1566,22 +1551,22 @@ class _AgentSessionSummary {
 
   String get statusLabel {
     if (archived) {
-      return LegacyTextLocalizer.localize('已归档');
+      return LegacyTextLocalizer.localize('Archived');
     }
     if (active) {
-      return LegacyTextLocalizer.localize('活动中');
+      return LegacyTextLocalizer.localize('Activities');
     }
     if (loaded) {
-      return LegacyTextLocalizer.localize('已载入');
+      return LegacyTextLocalizer.localize('Loaded');
     }
     if (status.isEmpty) {
-      return LegacyTextLocalizer.localize('空闲');
+      return LegacyTextLocalizer.localize('Idle');
     }
     final normalized = status.toLowerCase();
     return switch (normalized) {
-      'running' || 'active' || 'busy' => LegacyTextLocalizer.localize('活动中'),
-      'loaded' => LegacyTextLocalizer.localize('已载入'),
-      'idle' => LegacyTextLocalizer.localize('空闲'),
+      'running' || 'active' || 'busy' => LegacyTextLocalizer.localize('Activities'),
+      'loaded' => LegacyTextLocalizer.localize('Loaded'),
+      'idle' => LegacyTextLocalizer.localize('Idle'),
       _ => status,
     };
   }
@@ -1961,10 +1946,10 @@ String _formatSessionTime(int? timestampMs) {
   final hh = time.hour.toString().padLeft(2, '0');
   final mm = time.minute.toString().padLeft(2, '0');
   if (day == today) {
-    return '${LegacyTextLocalizer.localize('今天')} $hh:$mm';
+    return '${LegacyTextLocalizer.localize('Today')} $hh:$mm';
   }
   if (day == today.subtract(const Duration(days: 1))) {
-    return '${LegacyTextLocalizer.localize('昨天')} $hh:$mm';
+    return '${LegacyTextLocalizer.localize('Yesterday')} $hh:$mm';
   }
   return '${time.month.toString().padLeft(2, '0')}/${time.day.toString().padLeft(2, '0')} $hh:$mm';
 }

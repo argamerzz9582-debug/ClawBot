@@ -43,10 +43,10 @@ reports/
 /.codex-build-*.stderr.log
 /.codex-proot-test/
 /.pnpm-store/
-/omnibot-installed.png
+/clawbot-installed.png
 
 # Optional local on-device model checkout is not part of the host app.
-/third_party/omniinfer/
+/third_party/clawbotinfer/
 
 # Local T3 orchestration scratchpad
 /.t3/
@@ -81,3 +81,7 @@ dist-electron/
 /apps/desktop/**/.env.*
 !/apps/desktop/**/.env.example
 /apps/desktop/packages/ssh/.ssh-launcher-test-*/
+
+# Python tooling bytecode caches (localization/performance/verification scripts)
+__pycache__/
+*.py[cod]

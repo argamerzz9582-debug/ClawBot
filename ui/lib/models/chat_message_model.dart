@@ -18,42 +18,42 @@ final class _MessageSnapshotList extends UnmodifiableListView<dynamic> {
     : super([for (final value in source) ChatMessageModel._freeze(value)]);
 }
 
-/// AI聊天消息模型
+//The AI Chat Message Model
 ///
-/// 支持不同类型的消息：用户消息、AI回复消息，以及卡片类型消息
+//Support for different types of messages: user messages, AI replies messages, and card type messages
 
-/// 聊天消息模型
+//The Chat Message Model
 class ChatMessageModel {
-  /// 消息唯一标识
+  //The message unique logo
   final String id;
 
-  /// 消息类型：1=普通消息, 2=卡片消息
+  /// Message type: 1 = ordinary message, 2 = card message
   final int type;
 
-  /// 发送方：1=用户, 2=AI, 3=系统（卡片消息）
+  /// The sender: 1 = the user, 2 = AI, 3 = the system (card message)
   final int user;
 
-  /// 内容数据（包含text、cardData、id等）
+  /// Content data (including text, cardData, id, etc.)
   final Map<String, dynamic>? content;
 
-  /// 是否为加载中状态
+  //Whether it is the loading state
   final bool isLoading;
 
-  /// 是否为第一个切片（用于流式消息持久化）
+  //Whether it is the first slice (for streaming message persistence)
   final bool isFirst;
 
-  /// 是否为错误消息
+  //Whether it is an error message
   final bool isError;
 
-  /// 是否为总结中状态
+  //Whether it is the state in the summary
   final bool isSummarizing;
 
-  /// 原生流式排序元数据
+  /// Native Stream Sort Metadata
   final Map<String, dynamic>? streamMeta;
   final Map<String, dynamic>? turnUsage;
   final String? reasoningContent;
 
-  /// 创建时间
+  /// Creation time
   final DateTime createAt;
 
   ChatMessageModel({
@@ -87,13 +87,13 @@ class ChatMessageModel {
     _ => value,
   };
 
-  /// 获取文本内容
+  /// Get text content
   String? get text {
     final value = content?['text'];
     return value == null ? null : value.toString();
   }
 
-  /// 获取卡片数据
+  /// Get card data
   Map<String, dynamic>? get cardData {
     final value = content?['cardData'];
     if (value is Map<String, dynamic>) {
@@ -120,13 +120,13 @@ class ChatMessageModel {
         .toList(growable: false);
   }
 
-  /// 获取内容ID（用于卡片）
+  /// Get content ID (for cards)
   String? get contentId {
     final value = content?['id'];
     return value == null ? null : value.toString();
   }
 
-  /// 生成此消息的 ACP Agent。旧消息可能为空，渲染层使用通用 Agent 外观。
+  /// Generate the ACP agent for this message. Old messages may be empty, and the rendering layer uses the generic Agent look.
   String? get agentId => _normalizeOptionalString(
     content?['agentId'] ?? cardData?['agentId'] ?? streamMeta?['agentId'],
   );
@@ -163,7 +163,7 @@ class ChatMessageModel {
     streamMeta?['cardId'] ?? cardData?['cardId'] ?? contentId,
   );
 
-  /// 获取数据库ID（用于本地存储和渲染key）
+  /// Get the database ID (for local storage and rendering key)
   int? get dbId => _asNullableInt(content?['dbId']);
 
   List<ChatLinkPreview> get linkPreviews {
@@ -178,7 +178,7 @@ class ChatMessageModel {
         .toList();
   }
 
-  /// 从JSON创建
+  //Created from JSON
   factory ChatMessageModel.fromJson(Map<String, dynamic> json) {
     final normalizedContent = _normalizeDynamic(json['content']);
     final normalizedType = _asNullableInt(json['type']) ?? 1;
@@ -208,7 +208,7 @@ class ChatMessageModel {
     );
   }
 
-  /// 转换为JSON
+  //Convert to JSON
   Map<String, dynamic> toJson() {
     return {
       'id': id,
@@ -226,18 +226,18 @@ class ChatMessageModel {
     };
   }
 
-  /// 创建用户发送的消息
+  /// Create messages sent by users
   factory ChatMessageModel.userMessage(String text, {String? id}) {
     final messageId = id ?? DateTime.now().millisecondsSinceEpoch.toString();
     return ChatMessageModel(
       id: messageId,
-      type: 1, // 普通消息
-      user: 1, // 用户
+      type: 1, // Ordinary news.
+      user: 1, // User
       content: {'text': text, 'id': messageId},
     );
   }
 
-  /// 创建AI回复的消息
+  //Creating an AI Reply
   factory ChatMessageModel.assistantMessage(
     String text, {
     String? id,
@@ -247,7 +247,7 @@ class ChatMessageModel {
     final messageId = id ?? DateTime.now().millisecondsSinceEpoch.toString();
     return ChatMessageModel(
       id: messageId,
-      type: 1, // 普通消息
+      type: 1, // Ordinary news.
       user: 2, // AI
       content: {'text': text, 'id': messageId},
       isLoading: isLoading,
@@ -255,7 +255,7 @@ class ChatMessageModel {
     );
   }
 
-  /// 创建卡片消息
+  //Creating a Card Message
   factory ChatMessageModel.cardMessage(
     Map<String, dynamic> cardData, {
     String? id,
@@ -264,14 +264,14 @@ class ChatMessageModel {
     final messageId = id ?? DateTime.now().millisecondsSinceEpoch.toString();
     return ChatMessageModel(
       id: messageId,
-      type: 2, // 卡片消息
-      user: 3, // 系统
+      type: 2, // Card message
+      user: 3, // System
       content: {'cardData': cardData, 'id': messageId},
       streamMeta: streamMeta,
     );
   }
 
-  /// 复制消息并更新字段（用于流式更新）
+  //Copy messages and update fields (for streaming updates)
   ChatMessageModel copyWith({
     String? id,
     int? type,

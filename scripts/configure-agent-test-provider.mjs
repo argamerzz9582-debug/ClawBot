@@ -15,14 +15,14 @@ const profileId = 'oob-emulator-regression';
 const quote = s => `'${s.replaceAll("'", "'\\''")}'`;
 const extras = {operation: 'configure', profileId, name: 'Emulator regression',
   baseUrl, apiKey, modelId: model};
-const command = 'am broadcast -n cn.com.omnimind.bot/.debug.DebugModelProviderConfigReceiver ' +
-  '-a cn.com.omnimind.bot.debug.CONFIGURE_MODEL_PROVIDER ' +
+const command = 'am broadcast -n com.clawbot.ai/.debug.DebugModelProviderConfigReceiver ' +
+  '-a com.clawbot.ai.debug.CONFIGURE_MODEL_PROVIDER ' +
   Object.entries(extras).map(([key,value]) => `--es ${key} ${quote(value)}`).join(' ');
 try {
   execFileSync(adb, ['-s', serial, 'shell', 'sh'], {input: command + '\n',
     encoding: 'utf8', timeout: 30000, stdio: ['pipe', 'pipe', 'pipe']});
   const result = JSON.parse(execFileSync(adb, ['-s', serial, 'shell', 'run-as',
-    'cn.com.omnimind.bot', 'cat', 'files/debug-model-provider-config-result.json'],
+    'com.clawbot.ai', 'cat', 'files/debug-model-provider-config-result.json'],
     {encoding: 'utf8', timeout: 15000, stdio: ['ignore', 'pipe', 'pipe']}));
   assert(result.success && result.configuredProfileId === profileId &&
     result.configuredModelId === model, 'Receiver did not confirm the requested configuration');

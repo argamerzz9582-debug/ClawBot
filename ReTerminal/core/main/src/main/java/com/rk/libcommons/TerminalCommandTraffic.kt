@@ -1,10 +1,10 @@
 package com.rk.libcommons
 
 var pendingCommand: TerminalCommand? = null
-const val OMNIBOT_SETUP_SESSION_ID = "setup"
+const val CLAWBOT_SETUP_SESSION_ID = "setup"
 
-fun isOmnibotSetupSessionId(sessionId: String?): Boolean {
-    return sessionId?.trim() == OMNIBOT_SETUP_SESSION_ID
+fun isClawBotSetupSessionId(sessionId: String?): Boolean {
+    return sessionId?.trim() == CLAWBOT_SETUP_SESSION_ID
 }
 
 data class TerminalCommand(

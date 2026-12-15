@@ -40,14 +40,14 @@
                 android:textSize="14sp" />
         </LinearLayout>
 
-        <!-- 分隔线 -->
+        <!-- Line of separation -->
         <View
             android:layout_width="match_parent"
             android:layout_height="1dp"
             android:layout_marginTop="16dp"
             android:background="@color/permission_divider" />
 
-        <!-- 是否允许 APP [权限操作] -->
+        <!-- Whether the app is allowed [permissions] -->
         <TextView
             android:id="@+id/permission_prompt"
             android:layout_width="match_parent"
@@ -57,7 +57,7 @@
             android:textColor="@color/permission_primary_text"
             android:textSize="15sp" />
 
-        <!-- 禁止 | 允许 -->
+        <!-- Prohibited | allowed -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="48dp"

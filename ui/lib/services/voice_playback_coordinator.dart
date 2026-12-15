@@ -260,7 +260,7 @@ class VoicePlaybackCoordinator extends ChangeNotifier {
           binding.providerProfileId.trim().isNotEmpty &&
           binding.modelId.trim().isNotEmpty,
     );
-    // 自定义 curl 模式无需绑定 Provider：只要命令非空即视为可用。
+    // Custom curl mode does not need to bind Provider: as long as the command is not empty, it is considered available.
     final customCurlReady =
         voiceConfig.isCustomCurl && voiceConfig.hasCustomCurlCommand;
     final nextAvailable = voiceConfig.usesSpeechProvider

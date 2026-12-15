@@ -3,14 +3,14 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:ui/features/task/pages/scheduled_tasks/widgets/schedule_task_sheet.dart';
 import 'package:ui/l10n/legacy_text_localizer.dart';
 import 'package:ui/models/scheduled_task.dart';
-import 'package:ui/widgets/omni_segmented_slider.dart';
-import 'package:ui/widgets/omni_glass.dart';
+import 'package:ui/widgets/clawbot_segmented_slider.dart';
+import 'package:ui/widgets/clawbot_glass.dart';
 
 void main() {
   testWidgets(
     'short Pad sheet scrolls settings with confirm always reachable',
     (tester) async {
-      LegacyTextLocalizer.setResolvedLocale(const Locale('zh'));
+      LegacyTextLocalizer.setResolvedLocale(const Locale('en'));
       addTearDown(LegacyTextLocalizer.clearResolvedLocale);
       tester.view.devicePixelRatio = 1;
       tester.view.physicalSize = const Size(1024, 420);
@@ -65,7 +65,7 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(countdown);
       await tester.pumpAndSettle();
-      final increase = find.byTooltip('增加 5 分钟');
+      final increase = find.byTooltip('Add 5 minutes');
       await tester.ensureVisible(increase);
       await tester.pumpAndSettle();
       await tester.tap(increase);
@@ -87,7 +87,7 @@ void main() {
   testWidgets('countdown input swipe closes only itself and preserves submit', (
     tester,
   ) async {
-    LegacyTextLocalizer.setResolvedLocale(const Locale('zh'));
+    LegacyTextLocalizer.setResolvedLocale(const Locale('en'));
     addTearDown(LegacyTextLocalizer.clearResolvedLocale);
     tester.view.devicePixelRatio = 1;
     tester.view.physicalSize = const Size(390, 844);
@@ -121,29 +121,29 @@ void main() {
     );
     await tester.tap(find.text('Open'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('30分钟'));
+    await tester.tap(find.text('30 minutes.'));
     await tester.pumpAndSettle();
     await tester.dragFrom(
-      tester.getTopLeft(find.byType(OmniGlassPanel)) + const Offset(100, 24),
+      tester.getTopLeft(find.byType(ClawBotGlassPanel)) + const Offset(100, 24),
       const Offset(0, 500),
     );
     await tester.pumpAndSettle();
-    expect(find.byType(OmniGlassAlertDialog), findsNothing);
+    expect(find.byType(ClawBotGlassAlertDialog), findsNothing);
     expect(find.byType(ScheduleTaskSheet), findsOneWidget);
     expect(result, isNull);
 
-    await tester.tap(find.text('30分钟'));
+    await tester.tap(find.text('30 minutes.'));
     await tester.pumpAndSettle();
     tester.view.viewInsets = const FakeViewPadding(bottom: 320);
     await tester.pumpAndSettle();
     await tester.enterText(find.byType(TextField), '45');
-    await tester.tap(find.text('确定'));
+    await tester.tap(find.text('OK'));
     await tester.pumpAndSettle();
-    expect(find.byType(OmniGlassAlertDialog), findsNothing);
+    expect(find.byType(ClawBotGlassAlertDialog), findsNothing);
     expect(find.text('45分钟'), findsOneWidget);
     tester.view.viewInsets = const FakeViewPadding();
     await tester.pumpAndSettle();
-    await tester.tap(find.text('确认'));
+    await tester.tap(find.text('Confirm'));
     await tester.pumpAndSettle();
     expect(result?.countdownMinutes, 45);
     expect(tester.takeException(), isNull);
@@ -152,7 +152,7 @@ void main() {
   testWidgets('dragging time mode saves the selected schedule type', (
     tester,
   ) async {
-    LegacyTextLocalizer.setResolvedLocale(const Locale('zh'));
+    LegacyTextLocalizer.setResolvedLocale(const Locale('en'));
     addTearDown(LegacyTextLocalizer.clearResolvedLocale);
     ScheduledTask? result;
     final existing = ScheduledTask(
@@ -190,13 +190,13 @@ void main() {
     await tester.pumpAndSettle();
     expect(
       tester
-          .widget<OmniSegmentedSlider<int>>(
-            find.byType(OmniSegmentedSlider<int>),
+          .widget<ClawBotSegmentedSlider<int>>(
+            find.byType(ClawBotSegmentedSlider<int>),
           )
           .value,
       1,
     );
-    await tester.tap(find.text('确认'));
+    await tester.tap(find.text('Confirm'));
     await tester.pumpAndSettle();
     expect(result?.type, ScheduledTaskType.countdown);
     expect(result?.countdownMinutes, 30);

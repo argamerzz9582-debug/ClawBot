@@ -1,4 +1,4 @@
-import 'package:ui/services/omni_plugin_service.dart';
+import 'package:ui/services/clawbot_plugin_service.dart';
 
 /// Runtime state of a managed Agent Web process, reported by the native
 /// AgentWebRuntimeManager through the plugin action boundary.
@@ -17,23 +17,23 @@ extension AgentWebStatusState on AgentWebStatus {
 class AgentWebStatusService {
   const AgentWebStatusService._();
 
-  static String keyFor(OmniPluginActionItem action) =>
+  static String keyFor(ClawBotPluginActionItem action) =>
       '${action.pluginId}/${action.id}';
 
-  static String? statusActionId(OmniPluginActionItem action) =>
+  static String? statusActionId(ClawBotPluginActionItem action) =>
       _linkedActionId(action, 'statusAction');
 
-  static String? stopActionId(OmniPluginActionItem action) =>
+  static String? stopActionId(ClawBotPluginActionItem action) =>
       _linkedActionId(action, 'stopAction');
 
-  static bool supportsLifecycle(OmniPluginActionItem action) =>
+  static bool supportsLifecycle(ClawBotPluginActionItem action) =>
       statusActionId(action) != null && stopActionId(action) != null;
 
-  static Future<AgentWebStatus> query(OmniPluginActionItem action) async {
+  static Future<AgentWebStatus> query(ClawBotPluginActionItem action) async {
     final actionId = statusActionId(action);
     if (actionId == null) return AgentWebStatus.unknown;
     try {
-      final response = await OmniPluginService.invokeAction(
+      final response = await ClawBotPluginService.invokeAction(
         action.pluginId,
         actionId,
       );
@@ -46,7 +46,7 @@ class AgentWebStatusService {
   }
 
   static Future<Map<String, AgentWebStatus>> queryAll(
-    List<OmniPluginActionItem> actions,
+    List<ClawBotPluginActionItem> actions,
   ) async {
     final entries = await Future.wait(
       actions.map(
@@ -65,17 +65,17 @@ class AgentWebStatusService {
 
   /// Stops the managed process. Returns true when the runtime confirms the
   /// process is no longer running.
-  static Future<bool> stop(OmniPluginActionItem action) async {
+  static Future<bool> stop(ClawBotPluginActionItem action) async {
     final actionId = stopActionId(action);
     if (actionId == null) return false;
-    final response = await OmniPluginService.invokeAction(
+    final response = await ClawBotPluginService.invokeAction(
       action.pluginId,
       actionId,
     );
     return response['success'] == true && response['running'] != true;
   }
 
-  static String? _linkedActionId(OmniPluginActionItem action, String key) {
+  static String? _linkedActionId(ClawBotPluginActionItem action, String key) {
     final value = action.presentation[key]?.toString().trim() ?? '';
     return value.isEmpty ? null : value;
   }

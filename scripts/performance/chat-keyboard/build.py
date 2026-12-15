@@ -18,7 +18,7 @@ def main():
     args = parser.parse_args()
     output = Path(args.output).resolve()
     manifest = json.loads((output / "keyboard-perf.json").read_text())
-    if manifest.get("package") != "cn.com.omnimind.bot.keyboardperf":
+    if manifest.get("package") != "com.clawbot.ai.keyboardperf":
         raise SystemExit("Not a keyboard performance workspace")
     source = output / args.variant / "ui"
     suffix = "-debug" if args.mode == "debug" else ""

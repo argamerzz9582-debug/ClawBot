@@ -3,7 +3,7 @@ package com.rk.terminal.ui.screens.terminal
 import android.content.Context
 import android.os.Environment
 import android.util.Log
-import com.rk.libcommons.OmnibotTerminalEnvironment
+import com.rk.libcommons.ClawBotTerminalEnvironment
 import com.rk.libcommons.ShellArgv
 import com.rk.libcommons.ShellAssetWriter
 import com.rk.libcommons.TerminalCommand
@@ -75,10 +75,10 @@ object MkSession {
                 "PKG=${packageName}",
                 "RISH_APPLICATION_ID=${packageName}",
                 "PKG_PATH=${applicationInfo.sourceDir}",
-                "OMNIBOT_HOST_WORKSPACE=${hostWorkspaceDir.absolutePath}",
-                "OMNIBOT_TERMINAL_DISTRIBUTION=${distribution.id}",
-                "OMNIBOT_ALPINE_APK_REPOSITORY_BASE=${AlpineRepositoryManager.selectedBaseUrl()}",
-                "OMNIBOT_UBUNTU_APT_REPOSITORY_BASE=${UbuntuRepositoryManager.selectedBaseUrl()}",
+                "CLAWBOT_HOST_WORKSPACE=${hostWorkspaceDir.absolutePath}",
+                "CLAWBOT_TERMINAL_DISTRIBUTION=${distribution.id}",
+                "CLAWBOT_ALPINE_APK_REPOSITORY_BASE=${AlpineRepositoryManager.selectedBaseUrl()}",
+                "CLAWBOT_UBUNTU_APT_REPOSITORY_BASE=${UbuntuRepositoryManager.selectedBaseUrl()}",
                 "PROOT_TMP_DIR=${getTempDir().child(session_id).also { if (it.exists().not()){it.mkdirs()} }}",
                 "TMPDIR=${getTempDir().absolutePath}"
             )
@@ -92,7 +92,7 @@ object MkSession {
                 env.add("PROOT_LOADER=${applicationInfo.nativeLibraryDir}/libproot-loader.so")
             }
 
-            OmnibotTerminalEnvironment.buildTerminalEnvironment(applicationContext)
+            ClawBotTerminalEnvironment.buildTerminalEnvironment(applicationContext)
                 .forEach { (key, value) ->
                     val normalizedKey = key.trim()
                     if (normalizedKey.isNotEmpty()) {

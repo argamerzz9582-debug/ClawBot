@@ -5,7 +5,7 @@ plugins {
 }
 
 android {
-    namespace = "cn.com.omnimind.baselib"
+    namespace = "com.clawbot.ai.baselib"
     compileSdk = 37
 
     defaultConfig {
@@ -49,11 +49,11 @@ dependencies {
     api(libs.mmkv)
     api(libs.gson)
     api(libs.glide)
-    kapt(libs.compiler) // Glide 注解处理器需用 kapt
+    kapt(libs.compiler) // Glide annotation processor requires kapt
 //    api(libs.search)
 //    api(libs.location)
     api(libs.logging.interceptor)
-    // 修改Room相关依赖的引入方式
+    // Modification of the introduction of Room related dependencies
     implementation(libs.androidx.room.ktx)
     implementation(libs.androidx.paging.common) {
         exclude(group = "com.intellij", module = "annotations")
@@ -61,7 +61,7 @@ dependencies {
     implementation(libs.androidx.room.paging)
     implementation(libs.androidx.compose.material.core)
 
-    // 将Room编译器移到kapt作用域
+    // Move the Room compiler to the kapt scope
     kapt(libs.androidx.room.compiler)
     kapt(libs.kotlin.metadata.jvm)
 

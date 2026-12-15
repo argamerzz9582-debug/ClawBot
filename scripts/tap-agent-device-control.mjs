@@ -19,7 +19,7 @@ const parents = parentLabel ? nodes.filter(([node]) => labelOf(node) === parentL
 assert(!parentLabel || parents.length === 1, 'Expected one visible parent row');
 const parentBounds = parents.length ? boundsOf(parents[0][0]) : null;
 const matches = nodes
-  .filter(([node]) => node.includes('package="cn.com.omnimind.bot"') &&
+  .filter(([node]) => node.includes('package="com.clawbot.ai"') &&
     node.includes('clickable="true"') && node.includes('enabled="true"'))
   .filter(([node]) => labelOf(node) === label)
   .filter(([node]) => {

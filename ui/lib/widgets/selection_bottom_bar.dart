@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:ui/l10n/legacy_text_localizer.dart';
 import 'package:ui/theme/app_colors.dart';
   
 
@@ -21,7 +20,7 @@ import 'package:ui/theme/app_colors.dart';
       }
       return _buildSelectionBottomBar();
     }
-  // 选择模式下的底部删除按钮栏
+  // Select the bottom delete button bar in mode
   Widget _buildSelectionBottomBar() {
     return GestureDetector(
       onTap: onDeletePressed,
@@ -47,7 +46,7 @@ import 'package:ui/theme/app_colors.dart';
               ),
             ),
             Text(
-              LegacyTextLocalizer.isEnglish ? 'Delete' : '删除',
+              'Delete',
               style: TextStyle(
                 color: AppColors.alertRed,
                 fontSize: 12,

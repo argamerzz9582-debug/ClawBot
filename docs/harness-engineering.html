@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Harness｜工程简介</title>
-  <meta name="description" content="一页看懂 Agent Harness：它是什么、为什么出现，以及 Codex、Claude Code、pi agent、dsh 的共同问题。" />
+  <title>Harness | Engineering Overview</title>
+  <meta name="description" content="A one-page guide to the Agent Harness: what it is, why it emerged, and the shared problem addressed by Codex, Claude Code, pi agent, and dsh." />
   <style>
     :root {
       --ink: #e9eee8;
@@ -150,8 +150,8 @@
 <body>
   <header class="topbar">
     <div class="wrap">
-      <a class="mark" href="#top"><span class="mark-dot"></span> Harness / 工程简介</a>
-      <nav aria-label="页面导航"><a href="#what">01 定义</a><a href="#timeline">02 时间</a><a href="#representatives">03 代表</a><a href="#future">04 未来</a></nav>
+      <a class="mark" href="#top"><span class="mark-dot"></span> Harness / Engineering Overview</a>
+      <nav aria-label="Page navigation"><a href="#what">01 Definition</a><a href="#timeline">02 Timeline</a><a href="#representatives">03 Examples</a><a href="#future">04 Future</a></nav>
     </div>
   </header>
 
@@ -159,12 +159,12 @@
     <section class="hero wrap">
       <div class="hero-text reveal">
         <div class="eyebrow">Agent engineering note · 2026</div>
-        <h1>让 Agent<br /><em>真正可用</em>的那一层</h1>
-        <p class="hero-copy">Harness 不是另一个更长的 prompt。它是把模型接入真实世界的运行时：给它上下文、工具、边界、状态与一条能复盘的路。</p>
+        <h1>The layer that makes<br /><em>Agents truly useful</em></h1>
+        <p class="hero-copy">A harness is not just a longer prompt. It is the runtime that connects a model to the real world, giving it context, tools, boundaries, state, and a trail that can be reviewed.</p>
         <div class="hero-meta"><span class="tag">Codex</span><span class="tag">cc</span><span class="tag">pi agent</span><span class="tag">dsh</span></div>
-        <div class="hero-note"><strong>一句话：</strong>模型负责生成下一步；harness 负责让这一步发生、被观察、能撤回。</div>
+        <div class="hero-note"><strong>In short:</strong> the model proposes the next step; the harness makes it happen, observes it, and makes it reversible.</div>
       </div>
-      <div class="map reveal" aria-label="Harness 运行时结构图">
+      <div class="map reveal" aria-label="Harness runtime architecture diagram">
         <div class="orbit"></div><div class="flow-line l1"></div><div class="flow-line l2"></div><div class="flow-line l3"></div><div class="flow-line l4"></div>
         <div class="core"><span class="small">THE LAYER BETWEEN</span><strong>HARNESS</strong></div>
         <div class="node n1"><i></i>CONVERSATION</div><div class="node n2"><i></i>SESSION</div><div class="node n3"><i></i>TURN</div><div class="node n4"><i></i>ITEM</div>
@@ -173,74 +173,74 @@
 
     <section class="section" id="what">
       <div class="wrap">
-        <div class="section-head reveal"><div class="section-kicker">01 / Definition</div><h2>它不是“提示词工程”，<br /><span>而是运行时工程。</span></h2></div>
+        <div class="section-head reveal"><div class="section-kicker">01 / Definition</div><h2>Not prompt engineering,<br /><span>but runtime engineering.</span></h2></div>
         <div class="definition reveal">
-          <p>当模型需要读写文件、调用 shell、请求审批、恢复会话，或在失败后安全重试时，单靠 system prompt 已经不够。<strong>Harness 把这些不确定性收进一个可编排、可观测、可约束的执行边界。</strong></p>
+          <p>When a model needs to read and write files, invoke a shell, request approval, resume a session, or retry safely after failure, a system prompt alone is not enough. <strong>A harness contains these uncertainties within an orchestratable, observable, constrained execution boundary.</strong></p>
           <div class="ingredients">
-            <div class="ingredient"><div class="num">01</div><div><strong>Context / 上下文</strong><small>代码、记忆、环境、当前任务</small></div><code>what it knows</code></div>
-            <div class="ingredient"><div class="num">02</div><div><strong>Tools / 工具</strong><small>浏览器、终端、文件、MCP、设备</small></div><code>what it can do</code></div>
-            <div class="ingredient"><div class="num">03</div><div><strong>Control / 控制</strong><small>权限、审批、超时、重试、取消</small></div><code>what it may do</code></div>
-            <div class="ingredient"><div class="num">04</div><div><strong>State / 状态</strong><small>session、turn、item、历史与恢复</small></div><code>what happened</code></div>
+            <div class="ingredient"><div class="num">01</div><div><strong>Context</strong><small>Code, memory, environment, and the current task</small></div><code>what it knows</code></div>
+            <div class="ingredient"><div class="num">02</div><div><strong>Tools</strong><small>Browser, terminal, files, MCP, and devices</small></div><code>what it can do</code></div>
+            <div class="ingredient"><div class="num">03</div><div><strong>Control</strong><small>Permissions, approvals, timeouts, retries, and cancellation</small></div><code>what it may do</code></div>
+            <div class="ingredient"><div class="num">04</div><div><strong>State</strong><small>Sessions, turns, items, history, and recovery</small></div><code>what happened</code></div>
           </div>
         </div>
         <div class="compare reveal" style="margin-top:78px;">
-          <div class="compare-block"><div class="compare-title"><h3>System prompt</h3><span>MODEL-SIDE</span></div><p>告诉模型“你是谁、应该怎么回答”。它影响推理与表达，但不能可靠地执行权限、保存状态或保证一次工具调用真的发生。</p><div class="axis"><div>指令与语气</div><div>角色与约束</div></div></div>
-          <div class="compare-block"><div class="compare-title"><h3>Harness</h3><span>RUNTIME-SIDE</span></div><p>决定“此刻给什么上下文、允许调用什么、结果如何归档”。它可以把模型的意图变成真实、可审计的动作。</p><div class="axis"><div>执行与编排</div><div>状态与边界</div></div></div>
+          <div class="compare-block"><div class="compare-title"><h3>System prompt</h3><span>MODEL-SIDE</span></div><p>Tells the model who it is and how to respond. It shapes reasoning and expression, but cannot reliably enforce permissions, preserve state, or guarantee that a tool call actually happens.</p><div class="axis"><div>Instructions and tone</div><div>Role and constraints</div></div></div>
+          <div class="compare-block"><div class="compare-title"><h3>Harness</h3><span>RUNTIME-SIDE</span></div><p>Determines what context to provide now, which calls are allowed, and how results are recorded. It turns model intent into real, auditable actions.</p><div class="axis"><div>Execution and orchestration</div><div>State and boundaries</div></div></div>
         </div>
       </div>
     </section>
 
     <section class="section" id="timeline">
       <div class="wrap">
-        <div class="section-head reveal"><div class="section-kicker">02 / Arrival</div><h2>它是什么时候<br /><span>被“引进”来的？</span></h2></div>
+        <div class="section-head reveal"><div class="section-kicker">02 / Arrival</div><h2>When did it<br /><span>emerge?</span></h2></div>
         <div class="timeline reveal">
-          <article class="era"><span class="dot"></span><time>2022 — 2023</time><h3>Prompt-centric</h3><p>模型像一个聪明的聊天框。工程重点是 prompt、RAG 与输出格式。</p></article>
-          <article class="era"><span class="dot"></span><time>2023 — 2024</time><h3>Agent loop</h3><p>工具调用与 ReAct 让模型开始“行动”，但循环、失败与上下文拼接各自为政。</p></article>
-          <article class="era"><span class="dot"></span><time>2024 — 2025</time><h3>Harness</h3><p>随着 coding agent 进入真实仓库，执行边界、审批、恢复与观察性变成一等公民。</p></article>
-          <article class="era"><span class="dot"></span><time>NOW</time><h3>Runtime boundary</h3><p>harness 开始与 ACP、MCP、插件和多 agent 协作对齐，成为产品与模型之间的操作系统层。</p></article>
+          <article class="era"><span class="dot"></span><time>2022 — 2023</time><h3>Prompt-centric</h3><p>The model resembled a clever chat box. Engineering focused on prompts, RAG, and output formats.</p></article>
+          <article class="era"><span class="dot"></span><time>2023 — 2024</time><h3>Agent loop</h3><p>Tool calling and ReAct let models take action, but loops, failures, and context assembly remained fragmented.</p></article>
+          <article class="era"><span class="dot"></span><time>2024 — 2025</time><h3>Harness</h3><p>As coding agents entered real repositories, execution boundaries, approvals, recovery, and observability became first-class concerns.</p></article>
+          <article class="era"><span class="dot"></span><time>NOW</time><h3>Runtime boundary</h3><p>Harnesses began aligning with ACP, MCP, plugins, and multi-agent collaboration, becoming an operating-system layer between products and models.</p></article>
         </div>
-        <p class="caveat reveal">这里没有一个公认的“发布日期”。更准确的说法是：2024–2025 年，随着可执行 Agent 产品化，harness 这个工程边界逐渐显形并被命名。</p>
+        <p class="caveat reveal">There is no universally accepted release date. More precisely, as executable agents became products in 2024–2025, this engineering boundary gradually took shape and acquired the name “harness.”</p>
       </div>
     </section>
 
     <section class="section" id="representatives">
       <div class="wrap">
-        <div class="section-head reveal"><div class="section-kicker">03 / Four shapes</div><h2>四个名字，<br /><span>四种重心。</span></h2></div>
+        <div class="section-head reveal"><div class="section-kicker">03 / Four shapes</div><h2>Four names,<br /><span>four priorities.</span></h2></div>
         <div class="representatives reveal">
-          <article class="rep"><div class="top"><h3>Codex</h3><span class="type">REPO-NATIVE</span></div><p>把任务放进代码仓库的生命周期：读上下文、改文件、跑检查、汇报 diff。核心资产是可审计的工程工作流。</p><div class="line">重心：<b>代码上下文 × 受控执行</b></div></article>
-          <article class="rep"><div class="top"><h3>cc <span style="font-family:var(--sans);font-size:13px;letter-spacing:0;color:var(--muted);">/ Claude Code</span></h3><span class="type">TERMINAL-FIRST</span></div><p>以对话驱动终端工作。它把 shell、文件树与人类确认放在同一条短路径上，强调连续的现场感。</p><div class="line">重心：<b>人机共驾 × 即时反馈</b></div></article>
-          <article class="rep"><div class="top"><h3>pi agent</h3><span class="type">MINIMAL CORE</span></div><p>尽量薄的 agent 核心：把循环、工具和会话接口留在一个容易替换的边界里，适合实验与二次构建。</p><div class="line">重心：<b>可组合 × 可移植</b></div></article>
-          <article class="rep"><div class="top"><h3>dsh</h3><span class="type">SHELL-NATIVE</span></div><p>把 Agent 当作开发者 shell 的延伸：命令、脚本与环境变量就是原生语言，适合自动化与批处理。</p><div class="line">重心：<b>脚本化 × 低摩擦</b></div></article>
+          <article class="rep"><div class="top"><h3>Codex</h3><span class="type">REPO-NATIVE</span></div><p>Places tasks inside the repository lifecycle: read context, edit files, run checks, and report diffs. Its core asset is an auditable engineering workflow.</p><div class="line">Focus: <b>Code context × controlled execution</b></div></article>
+          <article class="rep"><div class="top"><h3>cc <span style="font-family:var(--sans);font-size:13px;letter-spacing:0;color:var(--muted);">/ Claude Code</span></h3><span class="type">TERMINAL-FIRST</span></div><p>Drives terminal work through conversation, putting the shell, file tree, and human confirmation on one short path with a continuous sense of presence.</p><div class="line">Focus: <b>Human–agent collaboration × immediate feedback</b></div></article>
+          <article class="rep"><div class="top"><h3>pi agent</h3><span class="type">MINIMAL CORE</span></div><p>A deliberately thin agent core that keeps the loop, tools, and session interfaces behind an easily replaceable boundary, suited to experimentation and extension.</p><div class="line">Focus: <b>Composability × portability</b></div></article>
+          <article class="rep"><div class="top"><h3>dsh</h3><span class="type">SHELL-NATIVE</span></div><p>Treats the agent as an extension of the developer shell, where commands, scripts, and environment variables are the native language for automation and batch work.</p><div class="line">Focus: <b>Scriptability × low friction</b></div></article>
         </div>
-        <p class="caveat reveal">本页把 cc、pi agent、dsh 作为“形状样本”来讨论：它们不一定共享同一套官方定义，但都在回答同一个问题——模型如何稳定地进入工作现场。</p>
+        <p class="caveat reveal">This page treats cc, pi agent, and dsh as architectural examples. They may not share one official definition, but each addresses the same question: how can a model reliably enter a real working environment?</p>
       </div>
     </section>
 
     <section class="section future" id="future">
       <div class="wrap">
-        <div class="section-head reveal"><div class="section-kicker">04 / The next layer</div><h2>未来，harness 会<br /><span>变厚还是变薄？</span></h2></div>
+        <div class="section-head reveal"><div class="section-kicker">04 / The next layer</div><h2>Will future harnesses<br /><span>grow thicker or thinner?</span></h2></div>
         <div class="stance reveal">
-          <div><h3>厚在运行时，<br /><em>薄在编排。</em></h3><div class="toggle" role="group" aria-label="切换观点"><button class="on" data-mode="thick">厚运行时</button><button data-mode="thin">薄编排</button></div></div>
-          <div class="stance-copy"><p id="stanceText">安全、状态、权限、观测、恢复这些“脏活”会越来越厚；但业务团队不该反复手写 agent loop。好的 harness 把复杂性沉到底层，把上层留给目标、策略与组合。</p><div class="stance-result" id="stanceResult">判断：厚的是可靠性，不是流程模板。</div></div>
+          <div><h3>Richer runtimes,<br /><em>thinner orchestration.</em></h3><div class="toggle" role="group" aria-label="Switch perspective"><button class="on" data-mode="thick">Rich runtime</button><button data-mode="thin">Thin orchestration</button></div></div>
+          <div class="stance-copy"><p id="stanceText">Safety, state, permissions, observability, and recovery will take on more responsibility in the runtime, but product teams should not have to keep rewriting agent loops. A good harness pushes complexity into the foundation and leaves goals, policies, and composition to the layer above.</p><div class="stance-result" id="stanceResult">Takeaway: reliability should grow richer, not workflow templates.</div></div>
         </div>
         <div class="questions reveal">
-          <article class="question"><div class="qno">Q / 01</div><h4>自进化 harness</h4><p>让系统从轨迹、失败与人工修正中学习“下一次如何更好”，但把可学习参数和不可突破的安全边界分开。</p></article>
-          <article class="question"><div class="qno">Q / 02</div><h4>用什么语言？</h4><p>底层需要强类型、可取消、可观测；上层需要声明式。未来更像“runtime + policy DSL”，而不是某一种万能语言。</p></article>
-          <article class="question"><div class="qno">Q / 03</div><h4>抽象到哪一层？</h4><p>稳定的不是 UI，也不是某家模型，而是 Conversation → Session → Turn → Item 这条可恢复的生命周期。</p></article>
-          <article class="question"><div class="qno">Q / 04</div><h4>个性化 harness</h4><p>同一底座可以拥有不同的记忆、审批阈值、工具集与表达风格；个性化应配置化，而非复制一套 runtime。</p></article>
+          <article class="question"><div class="qno">Q / 01</div><h4>Self-improving harnesses</h4><p>Learn how to improve the next run from traces, failures, and human corrections, while keeping learnable parameters separate from inviolable safety boundaries.</p></article>
+          <article class="question"><div class="qno">Q / 02</div><h4>Which language?</h4><p>The foundation needs strong typing, cancellation, and observability; the upper layer needs declarative configuration. The future looks more like “runtime + policy DSL” than one universal language.</p></article>
+          <article class="question"><div class="qno">Q / 03</div><h4>Where should abstraction stop?</h4><p>The stable abstraction is neither the UI nor a model vendor, but the recoverable Conversation → Session → Turn → Item lifecycle.</p></article>
+          <article class="question"><div class="qno">Q / 04</div><h4>Personalized harnesses</h4><p>One foundation can support different memories, approval thresholds, toolsets, and communication styles. Personalization should be configuration, not a copied runtime.</p></article>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="footer"><div class="wrap footer-grid"><div class="formula">Model 生成意图<br /><span>Harness 让意图成为事实。</span></div><small>Harness engineering note / OpenOmniBot<br />用于内部讨论与架构对齐。观点可变，边界要清楚。</small></div></footer>
+  <footer class="footer"><div class="wrap footer-grid"><div class="formula">The model proposes intent.<br /><span>The harness turns intent into reality.</span></div><small>Harness engineering note / ClawBot<br />For internal discussion and architectural alignment. Viewpoints can evolve; boundaries must stay clear.</small></div></footer>
 
   <script>
     const revealObserver = new IntersectionObserver((entries) => entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); }), { threshold: .14 });
     document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
     const modeCopy = {
-      thick: ['安全、状态、权限、观测、恢复这些“脏活”会越来越厚；但业务团队不该反复手写 agent loop。好的 harness 把复杂性沉到底层，把上层留给目标、策略与组合。', '判断：厚的是可靠性，不是流程模板。'],
-      thin: ['对使用者而言，harness 应该越来越薄：一次接入，默认拥有会话恢复、工具契约与审批策略。薄不是简陋，而是把复杂性隐藏在稳定接口之后。', '判断：薄的是心智负担，不是系统能力。']
+      thick: ['Safety, state, permissions, observability, and recovery will take on more responsibility in the runtime, but product teams should not have to keep rewriting agent loops. A good harness pushes complexity into the foundation and leaves goals, policies, and composition to the layer above.', 'Takeaway: reliability should grow richer, not workflow templates.'],
+      thin: ['For users, the harness should feel increasingly thin: integrate once and get session recovery, tool contracts, and approval policies by default. Thin does not mean simplistic; it means hiding complexity behind stable interfaces.', 'Takeaway: reduce cognitive overhead, not system capability.']
     };
     document.querySelectorAll('.toggle button').forEach(button => button.addEventListener('click', () => {
       document.querySelectorAll('.toggle button').forEach(item => item.classList.remove('on'));

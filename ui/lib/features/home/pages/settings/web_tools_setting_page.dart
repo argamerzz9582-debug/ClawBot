@@ -6,7 +6,7 @@ import 'package:ui/theme/theme_context.dart';
 import 'package:ui/utils/ui.dart';
 import 'package:ui/widgets/common_app_bar.dart';
 import 'package:ui/widgets/flclash/page_activity.dart';
-import 'package:ui/widgets/omni_adaptive_layout.dart';
+import 'package:ui/widgets/clawbot_adaptive_layout.dart';
 import 'package:ui/widgets/settings_section_title.dart';
 import 'package:ui/widgets/settings_ui.dart';
 
@@ -72,8 +72,6 @@ class _WebToolsSettingPageState extends State<WebToolsSettingPage>
   );
   final _customFetchHeadersController = TextEditingController();
 
-  bool get _isEnglish => Localizations.localeOf(context).languageCode != 'zh';
-  String _text(String zh, String en) => _isEnglish ? en : zh;
 
   @override
   void initState() {
@@ -116,7 +114,7 @@ class _WebToolsSettingPageState extends State<WebToolsSettingPage>
     } catch (_) {
       if (mounted) {
         showToast(
-          _text('无法读取网页工具设置', 'Failed to load web tools settings'),
+          'Failed to load web tools settings',
           type: ToastType.error,
         );
       }
@@ -190,19 +188,19 @@ class _WebToolsSettingPageState extends State<WebToolsSettingPage>
       final saved = await WebToolsConfigService.saveConfig(next);
       if (!mounted) return;
       _applyConfig(saved);
-      showToast(_text('已保存', 'Saved'), type: ToastType.success);
+      showToast('Saved', type: ToastType.success);
     } on PlatformException catch (e) {
       if (!mounted) return;
       final message = e.message?.trim();
       showToast(
         (message != null && message.isNotEmpty)
             ? message
-            : _text('保存失败', 'Failed to save'),
+            : 'Failed to save',
         type: ToastType.error,
       );
     } catch (_) {
       if (!mounted) return;
-      showToast(_text('保存失败', 'Failed to save'), type: ToastType.error);
+      showToast('Failed to save', type: ToastType.error);
     } finally {
       if (mounted) {
         setState(() => _saving = false);
@@ -211,22 +209,22 @@ class _WebToolsSettingPageState extends State<WebToolsSettingPage>
   }
 
   String _searchBackendLabel(WebToolBackend backend) => switch (backend) {
-    WebToolBackend.builtin => _text('内置默认 (DuckDuckGo)', 'Built-in (DuckDuckGo)'),
+    WebToolBackend.builtin => 'Built-in (DuckDuckGo)',
     WebToolBackend.deepseek => 'DeepSeek',
-    WebToolBackend.custom => _text('自定义接口', 'Custom API'),
+    WebToolBackend.custom => 'Custom API',
   };
 
   String _fetchBackendLabel(WebToolBackend backend) => switch (backend) {
-    WebToolBackend.builtin => _text('内置默认 (静态抓取)', 'Built-in (Static)'),
+    WebToolBackend.builtin => 'Built-in (Static)',
     WebToolBackend.deepseek => 'DeepSeek',
-    WebToolBackend.custom => _text('自定义接口', 'Custom API'),
+    WebToolBackend.custom => 'Custom API',
   };
 
-  List<OmniSettingsOption<WebToolBackend>> _backendOptions({
+  List<ClawBotSettingsOption<WebToolBackend>> _backendOptions({
     required bool isSearch,
   }) => [
     for (final b in WebToolBackend.values)
-      OmniSettingsOption(
+      ClawBotSettingsOption(
         value: b,
         label: isSearch ? _searchBackendLabel(b) : _fetchBackendLabel(b),
       ),
@@ -234,7 +232,7 @@ class _WebToolsSettingPageState extends State<WebToolsSettingPage>
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     final usesDeepSeek =
         _searchBackend == WebToolBackend.deepseek ||
         _fetchBackend == WebToolBackend.deepseek;
@@ -245,10 +243,10 @@ class _WebToolsSettingPageState extends State<WebToolsSettingPage>
     return Scaffold(
       backgroundColor: palette.pageBackground,
       appBar: CommonAppBar(
-        title: _text('网页搜索与读取', 'Web Search & Fetch'),
+        title: 'Web Search & Fetch',
         primary: true,
       ),
-      body: OmniContentWidth(
+      body: ClawBotContentWidth(
         child: SafeArea(
           top: false,
           bottom: false,
@@ -262,27 +260,21 @@ class _WebToolsSettingPageState extends State<WebToolsSettingPage>
                     const EdgeInsets.fromLTRB(22, 12, 22, 32),
                   ),
                   children: [
-                    OmniSettingsGroup(
-                      title: _text('服务', 'Services'),
+                    ClawBotSettingsGroup(
+                      title: 'Services',
                       translateTitle: false,
                       dividerIndent: 18,
                       footer: Text(
                         usesRemote
-                            ? _text(
-                                '远端网页读取失败时会自动回退到本地静态抓取；同一网页翻页复用当前运行缓存，不重复请求。',
-                                'Remote fetch automatically falls back to local static fetching on failure. Pagination reuses the in-run snapshot.',
-                              )
-                            : _text(
-                                '内置方案免配置开箱即用；切换为 DeepSeek 或自定义接口可获得更佳的检索质量与 Markdown 正文提取。',
-                                'Built-in mode works out of the box. Switch to DeepSeek or a custom endpoint for better search quality and Markdown extraction.',
-                              ),
+                            ? 'Remote fetch automatically falls back to local static fetching on failure. Pagination reuses the in-run snapshot.'
+                            : 'Built-in mode works out of the box. Switch to DeepSeek or a custom endpoint for better search quality and Markdown extraction.',
                       ),
                       children: [
-                        OmniSettingsTile(
+                        ClawBotSettingsTile(
                           icon: LucideIcons.search,
-                          title: _text('网页搜索 (web_search)', 'Web search (web_search)'),
+                          title: 'Web search (web_search)',
                           translateText: false,
-                          trailing: OmniSettingsDropdown<WebToolBackend>(
+                          trailing: ClawBotSettingsDropdown<WebToolBackend>(
                             dropdownKey: const Key('web-tools-search-backend'),
                             value: _searchBackend,
                             selectedLabel: _searchBackendLabel(_searchBackend),
@@ -295,11 +287,11 @@ class _WebToolsSettingPageState extends State<WebToolsSettingPage>
                             },
                           ),
                         ),
-                        OmniSettingsTile(
+                        ClawBotSettingsTile(
                           icon: LucideIcons.fileText,
-                          title: _text('网页读取 (web_fetch)', 'Web fetch (web_fetch)'),
+                          title: 'Web fetch (web_fetch)',
                           translateText: false,
-                          trailing: OmniSettingsDropdown<WebToolBackend>(
+                          trailing: ClawBotSettingsDropdown<WebToolBackend>(
                             dropdownKey: const Key('web-tools-fetch-backend'),
                             value: _fetchBackend,
                             selectedLabel: _fetchBackendLabel(_fetchBackend),
@@ -349,7 +341,7 @@ class _WebToolsSettingPageState extends State<WebToolsSettingPage>
                                   color: Colors.white,
                                 ),
                               )
-                            : Text(_text('保存', 'Save')),
+                            : Text('Save'),
                       ),
                     ),
                   ],
@@ -360,23 +352,17 @@ class _WebToolsSettingPageState extends State<WebToolsSettingPage>
   }
 
   Widget _buildDeepSeekSection(BuildContext context) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         SettingsSectionTitle(
           label: 'DeepSeek',
           subtitle: _hasProviderDeepSeekKey
-              ? _text(
-                  '已自动关联「模型提供商」中的 DeepSeek API Key；也可在此填写独立密钥覆盖。',
-                  'Automatically linked to the DeepSeek API Key in Model Providers; you can still override it here.',
-                )
-              : _text(
-                  '调用 DeepSeek /v1/tools/search 与 /v1/tools/fetch 接口；留空时将尝试复用 DeepSeek 模型提供商的密钥。',
-                  'Calls DeepSeek /v1/tools/search and /v1/tools/fetch. Leave API Key blank to reuse your DeepSeek provider key.',
-                ),
+              ? 'Automatically linked to the DeepSeek API Key in Model Providers; you can still override it here.'
+              : 'Calls DeepSeek /v1/tools/search and /v1/tools/fetch. Leave API Key blank to reuse your DeepSeek provider key.',
         ),
-        OmniSettingsCard(
+        ClawBotSettingsCard(
           padding: const EdgeInsets.all(16),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -384,16 +370,10 @@ class _WebToolsSettingPageState extends State<WebToolsSettingPage>
               if (_hasProviderDeepSeekKey) ...[
                 Padding(
                   padding: const EdgeInsets.only(bottom: 12),
-                  child: OmniSettingsStatusBadge(
+                  child: ClawBotSettingsStatusBadge(
                     label: _providerDeepSeekBaseUrl.isNotEmpty
-                        ? _text(
-                            '已关联 DeepSeek 提供商（$_providerDeepSeekBaseUrl）',
-                            'Linked to DeepSeek provider ($_providerDeepSeekBaseUrl)',
-                          )
-                        : _text(
-                            '已关联 DeepSeek 模型提供商',
-                            'Linked to DeepSeek model provider',
-                          ),
+                        ? 'Linked to DeepSeek provider ($_providerDeepSeekBaseUrl)'
+                        : 'Linked to DeepSeek model provider',
                     color: const Color(0xFF2F8F4E),
                   ),
                 ),
@@ -402,10 +382,10 @@ class _WebToolsSettingPageState extends State<WebToolsSettingPage>
                 key: const Key('web-tools-deepseek-base-url'),
                 controller: _deepSeekBaseUrlController,
                 keyboardType: TextInputType.url,
-                style: context.omniInputTextStyle,
-                decoration: omniSettingsInputDecoration(
+                style: context.clawbotInputTextStyle,
+                decoration: clawbotSettingsInputDecoration(
                   context,
-                  labelText: _text('接口地址 (Base URL)', 'Base URL'),
+                  labelText: 'Base URL',
                   hintText: WebToolsConfig.defaultDeepSeekBaseUrl,
                 ),
               ),
@@ -414,12 +394,12 @@ class _WebToolsSettingPageState extends State<WebToolsSettingPage>
                 key: const Key('web-tools-deepseek-api-key'),
                 controller: _deepSeekApiKeyController,
                 obscureText: _obscureDeepSeekKey,
-                style: context.omniInputTextStyle,
-                decoration: omniSettingsInputDecoration(
+                style: context.clawbotInputTextStyle,
+                decoration: clawbotSettingsInputDecoration(
                   context,
-                  labelText: _text('API Key（选填）', 'API Key (optional)'),
+                  labelText: 'API Key (optional)',
                   hintText: _hasProviderDeepSeekKey
-                      ? _text('留空则复用 DeepSeek 提供商密钥', 'Leave blank to reuse provider key')
+                      ? 'Leave blank to reuse provider key'
                       : 'sk-xxxx',
                   suffixIcon: IconButton(
                     splashRadius: 18,
@@ -444,29 +424,26 @@ class _WebToolsSettingPageState extends State<WebToolsSettingPage>
   }
 
   Widget _buildCustomSearchSection(BuildContext context) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         SettingsSectionTitle(
-          label: _text('自定义搜索', 'Custom Search'),
-          subtitle: _text(
-            '支持 {{query}}、{{query_json}} 与 {{count}} 占位符；填写 API Key 时默认附加 Bearer 鉴权头。',
-            'Supports {{query}}, {{query_json}}, and {{count}} placeholders. Sends Bearer Auth when API Key is provided.',
-          ),
+          label: 'Custom Search',
+          subtitle: 'Supports {{query}}, {{query_json}}, and {{count}} placeholders. Sends Bearer Auth when API Key is provided.',
         ),
-        OmniSettingsGroup(
+        ClawBotSettingsGroup(
           dividerIndent: 18,
           children: [
-            OmniSettingsTile(
-              title: _text('请求方式', 'HTTP Method'),
+            ClawBotSettingsTile(
+              title: 'HTTP Method',
               translateText: false,
-              trailing: OmniSettingsDropdown<WebHttpMethod>(
+              trailing: ClawBotSettingsDropdown<WebHttpMethod>(
                 value: _customSearchMethod,
                 selectedLabel: _customSearchMethod.wireName,
                 options: const [
-                  OmniSettingsOption(value: WebHttpMethod.post, label: 'POST'),
-                  OmniSettingsOption(value: WebHttpMethod.get, label: 'GET'),
+                  ClawBotSettingsOption(value: WebHttpMethod.post, label: 'POST'),
+                  ClawBotSettingsOption(value: WebHttpMethod.get, label: 'GET'),
                 ],
                 onChanged: (method) {
                   if (method != null) {
@@ -478,7 +455,7 @@ class _WebToolsSettingPageState extends State<WebToolsSettingPage>
           ],
         ),
         const SizedBox(height: 12),
-        OmniSettingsCard(
+        ClawBotSettingsCard(
           padding: const EdgeInsets.all(16),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -486,10 +463,10 @@ class _WebToolsSettingPageState extends State<WebToolsSettingPage>
               TextField(
                 controller: _customSearchUrlController,
                 keyboardType: TextInputType.url,
-                style: context.omniInputTextStyle,
-                decoration: omniSettingsInputDecoration(
+                style: context.clawbotInputTextStyle,
+                decoration: clawbotSettingsInputDecoration(
                   context,
-                  labelText: _text('接口地址 (URL)', 'Endpoint URL'),
+                  labelText: 'Endpoint URL',
                   hintText: 'https://api.example.com/search',
                 ),
               ),
@@ -497,10 +474,10 @@ class _WebToolsSettingPageState extends State<WebToolsSettingPage>
               TextField(
                 controller: _customSearchApiKeyController,
                 obscureText: _obscureCustomSearchKey,
-                style: context.omniInputTextStyle,
-                decoration: omniSettingsInputDecoration(
+                style: context.clawbotInputTextStyle,
+                decoration: clawbotSettingsInputDecoration(
                   context,
-                  labelText: _text('API Key（选填）', 'API Key (optional)'),
+                  labelText: 'API Key (optional)',
                   suffixIcon: IconButton(
                     splashRadius: 18,
                     onPressed: () => setState(
@@ -528,7 +505,7 @@ class _WebToolsSettingPageState extends State<WebToolsSettingPage>
                     children: [
                       Expanded(
                         child: Text(
-                          _text('请求模板与响应字段', 'Request Template & Field Mapping'),
+                          'Request Template & Field Mapping',
                           style: TextStyle(
                             fontSize: 13.5,
                             fontWeight: FontWeight.w500,
@@ -554,47 +531,47 @@ class _WebToolsSettingPageState extends State<WebToolsSettingPage>
                     controller: _customSearchBodyController,
                     maxLines: 3,
                     minLines: 2,
-                    style: context.omniInputTextStyle,
-                    decoration: omniSettingsInputDecoration(
+                    style: context.clawbotInputTextStyle,
+                    decoration: clawbotSettingsInputDecoration(
                       context,
-                      labelText: _text('请求体模板 (JSON)', 'Request Body Template (JSON)'),
+                      labelText: 'Request Body Template (JSON)',
                     ),
                   ),
                   const SizedBox(height: 12),
                 ],
                 TextField(
                   controller: _customSearchResultsPathController,
-                  style: context.omniInputTextStyle,
-                  decoration: omniSettingsInputDecoration(
+                  style: context.clawbotInputTextStyle,
+                  decoration: clawbotSettingsInputDecoration(
                     context,
-                    labelText: _text('结果数组路径', 'Results Array Path'),
+                    labelText: 'Results Array Path',
                   ),
                 ),
                 const SizedBox(height: 12),
                 TextField(
                   controller: _customSearchTitleFieldController,
-                  style: context.omniInputTextStyle,
-                  decoration: omniSettingsInputDecoration(
+                  style: context.clawbotInputTextStyle,
+                  decoration: clawbotSettingsInputDecoration(
                     context,
-                    labelText: _text('标题字段', 'Title Field'),
+                    labelText: 'Title Field',
                   ),
                 ),
                 const SizedBox(height: 12),
                 TextField(
                   controller: _customSearchUrlFieldController,
-                  style: context.omniInputTextStyle,
-                  decoration: omniSettingsInputDecoration(
+                  style: context.clawbotInputTextStyle,
+                  decoration: clawbotSettingsInputDecoration(
                     context,
-                    labelText: _text('链接字段', 'URL Field'),
+                    labelText: 'URL Field',
                   ),
                 ),
                 const SizedBox(height: 12),
                 TextField(
                   controller: _customSearchSnippetFieldController,
-                  style: context.omniInputTextStyle,
-                  decoration: omniSettingsInputDecoration(
+                  style: context.clawbotInputTextStyle,
+                  decoration: clawbotSettingsInputDecoration(
                     context,
-                    labelText: _text('摘要字段', 'Snippet Field'),
+                    labelText: 'Snippet Field',
                   ),
                 ),
                 const SizedBox(height: 12),
@@ -602,13 +579,10 @@ class _WebToolsSettingPageState extends State<WebToolsSettingPage>
                   controller: _customSearchHeadersController,
                   maxLines: 4,
                   minLines: 2,
-                  style: context.omniInputTextStyle,
-                  decoration: omniSettingsInputDecoration(
+                  style: context.clawbotInputTextStyle,
+                  decoration: clawbotSettingsInputDecoration(
                     context,
-                    labelText: _text(
-                      '自定义请求头（选填，每行 Header: Value）',
-                      'Custom Headers (optional, Header: Value per line)',
-                    ),
+                    labelText: 'Custom Headers (optional, Header: Value per line)',
                   ),
                 ),
               ],
@@ -620,29 +594,26 @@ class _WebToolsSettingPageState extends State<WebToolsSettingPage>
   }
 
   Widget _buildCustomFetchSection(BuildContext context) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         SettingsSectionTitle(
-          label: _text('自定义读取', 'Custom Fetch'),
-          subtitle: _text(
-            '支持 {{url}}、{{raw_url}} 与 {{url_json}} 占位符；远端读取失败时自动回退到本地静态抓取。',
-            'Supports {{url}}, {{raw_url}}, and {{url_json}} placeholders. Falls back to static fetch on failure.',
-          ),
+          label: 'Custom Fetch',
+          subtitle: 'Supports {{url}}, {{raw_url}}, and {{url_json}} placeholders. Falls back to static fetch on failure.',
         ),
-        OmniSettingsGroup(
+        ClawBotSettingsGroup(
           dividerIndent: 18,
           children: [
-            OmniSettingsTile(
-              title: _text('请求方式', 'HTTP Method'),
+            ClawBotSettingsTile(
+              title: 'HTTP Method',
               translateText: false,
-              trailing: OmniSettingsDropdown<WebHttpMethod>(
+              trailing: ClawBotSettingsDropdown<WebHttpMethod>(
                 value: _customFetchMethod,
                 selectedLabel: _customFetchMethod.wireName,
                 options: const [
-                  OmniSettingsOption(value: WebHttpMethod.post, label: 'POST'),
-                  OmniSettingsOption(value: WebHttpMethod.get, label: 'GET'),
+                  ClawBotSettingsOption(value: WebHttpMethod.post, label: 'POST'),
+                  ClawBotSettingsOption(value: WebHttpMethod.get, label: 'GET'),
                 ],
                 onChanged: (method) {
                   if (method != null) {
@@ -654,7 +625,7 @@ class _WebToolsSettingPageState extends State<WebToolsSettingPage>
           ],
         ),
         const SizedBox(height: 12),
-        OmniSettingsCard(
+        ClawBotSettingsCard(
           padding: const EdgeInsets.all(16),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -662,10 +633,10 @@ class _WebToolsSettingPageState extends State<WebToolsSettingPage>
               TextField(
                 controller: _customFetchUrlController,
                 keyboardType: TextInputType.url,
-                style: context.omniInputTextStyle,
-                decoration: omniSettingsInputDecoration(
+                style: context.clawbotInputTextStyle,
+                decoration: clawbotSettingsInputDecoration(
                   context,
-                  labelText: _text('接口地址 (URL)', 'Endpoint URL'),
+                  labelText: 'Endpoint URL',
                   hintText: 'https://api.example.com/fetch',
                 ),
               ),
@@ -673,10 +644,10 @@ class _WebToolsSettingPageState extends State<WebToolsSettingPage>
               TextField(
                 controller: _customFetchApiKeyController,
                 obscureText: _obscureCustomFetchKey,
-                style: context.omniInputTextStyle,
-                decoration: omniSettingsInputDecoration(
+                style: context.clawbotInputTextStyle,
+                decoration: clawbotSettingsInputDecoration(
                   context,
-                  labelText: _text('API Key（选填）', 'API Key (optional)'),
+                  labelText: 'API Key (optional)',
                   suffixIcon: IconButton(
                     splashRadius: 18,
                     onPressed: () => setState(
@@ -704,7 +675,7 @@ class _WebToolsSettingPageState extends State<WebToolsSettingPage>
                     children: [
                       Expanded(
                         child: Text(
-                          _text('请求模板与响应字段', 'Request Template & Field Mapping'),
+                          'Request Template & Field Mapping',
                           style: TextStyle(
                             fontSize: 13.5,
                             fontWeight: FontWeight.w500,
@@ -730,32 +701,29 @@ class _WebToolsSettingPageState extends State<WebToolsSettingPage>
                     controller: _customFetchBodyController,
                     maxLines: 3,
                     minLines: 2,
-                    style: context.omniInputTextStyle,
-                    decoration: omniSettingsInputDecoration(
+                    style: context.clawbotInputTextStyle,
+                    decoration: clawbotSettingsInputDecoration(
                       context,
-                      labelText: _text('请求体模板 (JSON)', 'Request Body Template (JSON)'),
+                      labelText: 'Request Body Template (JSON)',
                     ),
                   ),
                   const SizedBox(height: 12),
                 ],
                 TextField(
                   controller: _customFetchContentFieldController,
-                  style: context.omniInputTextStyle,
-                  decoration: omniSettingsInputDecoration(
+                  style: context.clawbotInputTextStyle,
+                  decoration: clawbotSettingsInputDecoration(
                     context,
-                    labelText: _text(
-                      '正文字段路径（留空则直接取响应文本）',
-                      'Content Field Path (blank = raw response text)',
-                    ),
+                    labelText: 'Content Field Path (blank = raw response text)',
                   ),
                 ),
                 const SizedBox(height: 12),
                 TextField(
                   controller: _customFetchTitleFieldController,
-                  style: context.omniInputTextStyle,
-                  decoration: omniSettingsInputDecoration(
+                  style: context.clawbotInputTextStyle,
+                  decoration: clawbotSettingsInputDecoration(
                     context,
-                    labelText: _text('标题字段', 'Title Field'),
+                    labelText: 'Title Field',
                   ),
                 ),
                 const SizedBox(height: 12),
@@ -763,13 +731,10 @@ class _WebToolsSettingPageState extends State<WebToolsSettingPage>
                   controller: _customFetchHeadersController,
                   maxLines: 4,
                   minLines: 2,
-                  style: context.omniInputTextStyle,
-                  decoration: omniSettingsInputDecoration(
+                  style: context.clawbotInputTextStyle,
+                  decoration: clawbotSettingsInputDecoration(
                     context,
-                    labelText: _text(
-                      '自定义请求头（选填，每行 Header: Value）',
-                      'Custom Headers (optional, Header: Value per line)',
-                    ),
+                    labelText: 'Custom Headers (optional, Header: Value per line)',
                   ),
                 ),
               ],

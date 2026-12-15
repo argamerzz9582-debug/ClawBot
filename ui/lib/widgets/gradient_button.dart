@@ -3,31 +3,31 @@ import 'package:ui/theme/theme_context.dart';
 
 /// Legacy button API rendered with the app's solid action surface.
 class GradientButton extends StatelessWidget {
-  /// 按钮文字
+  /// Button text
   final String text;
 
-  /// 按钮宽度
+  /// Button width
   final double width;
 
-  /// 按钮高度
+  //The button height.
   final double height;
 
-  /// 点击事件回调
+  /// Click on the event callback
   final VoidCallback? onTap;
 
-  /// 文字样式，如果不提供则使用默认样式
+  /// Text style, if not provided, use the default style
   final TextStyle? textStyle;
 
-  /// 圆角半径
+  /// Round radius
   final double borderRadius;
 
-  /// 是否启用（禁用时会显示灰色）
+  /// Whether enabled (gray is displayed when disabled)
   final bool enabled;
 
-  /// 文字后的图标（可选）
+  /// After the text icon (optional)
   final Widget? trailingIcon;
 
-  /// 文字和图标之间的间距
+  //The distance between text and icons
   final double iconSpacing;
 
   const GradientButton({
@@ -45,7 +45,7 @@ class GradientButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     final active = enabled && onTap != null;
     final fill = active ? palette.accentPrimary : palette.surfaceElevated;
     final foreground = active
@@ -61,7 +61,7 @@ class GradientButton extends StatelessWidget {
           ),
         ),
         child: InkWell(
-          borderRadius: BorderRadius.circular(borderRadius), // 波纹与圆角一致
+          borderRadius: BorderRadius.circular(borderRadius), // Corrugated and rounded angles consistent
           onTap: enabled ? onTap : null,
           child: SizedBox(
             width: width,

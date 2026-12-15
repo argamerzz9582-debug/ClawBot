@@ -4,15 +4,15 @@ import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:ui/services/omnibot_resource_service.dart';
+import 'package:ui/services/clawbot_resource_service.dart';
 import 'package:ui/services/special_permission.dart';
 import 'package:ui/widgets/image_preview_overlay.dart';
 
-const _fileChannel = MethodChannel('cn.com.omnimind.bot/file_save');
-const _workspacePaths = OmnibotWorkspacePaths(
-  rootPath: '/data/user/0/cn.com.omnimind.bot/workspace',
+const _fileChannel = MethodChannel('com.clawbot.ai/file_save');
+const _workspacePaths = ClawBotWorkspacePaths(
+  rootPath: '/data/user/0/com.clawbot.ai/workspace',
   shellRootPath: '/workspace',
-  internalRootPath: '/data/user/0/cn.com.omnimind.bot/workspace/.omnibot',
+  internalRootPath: '/data/user/0/com.clawbot.ai/workspace/.clawbot',
 );
 
 void main() {
@@ -30,13 +30,13 @@ void main() {
     smallPngBytes = await _createPngBytes(width: 200, height: 100);
     widePngBytes = await _createPngBytes(width: 800, height: 200);
     tempDir = await Directory.systemTemp.createTemp(
-      'omnibot_image_preview_overlay_test_',
+      'clawbot_image_preview_overlay_test_',
     );
     imageFile = File('${tempDir.path}/preview.png');
     await imageFile.writeAsBytes(largePngBytes);
     fileChannelCalls = <MethodCall>[];
 
-    OmnibotResourceService.debugSetWorkspacePaths(_workspacePaths);
+    ClawBotResourceService.debugSetWorkspacePaths(_workspacePaths);
     final messenger =
         TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
     messenger.setMockMethodCallHandler(spePermission, (call) async {
@@ -61,7 +61,7 @@ void main() {
         TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
     messenger.setMockMethodCallHandler(spePermission, null);
     messenger.setMockMethodCallHandler(_fileChannel, null);
-    OmnibotResourceService.debugResetWorkspacePaths();
+    ClawBotResourceService.debugResetWorkspacePaths();
     if (await tempDir.exists()) {
       await tempDir.delete(recursive: true);
     }
@@ -78,7 +78,7 @@ void main() {
             body: SizedBox(
               width: 400,
               height: 300,
-              child: OmnibotInteractiveImageView(
+              child: ClawBotInteractiveImageView(
                 source: MemoryImageSource(largePngBytes),
                 previewBoundsKey: boundsKey,
               ),
@@ -105,7 +105,7 @@ void main() {
           body: SizedBox(
             width: 400,
             height: 300,
-            child: OmnibotInteractiveImageView(
+            child: ClawBotInteractiveImageView(
               source: MemoryImageSource(smallPngBytes),
               previewBoundsKey: boundsKey,
             ),
@@ -131,7 +131,7 @@ void main() {
           body: SizedBox(
             width: 400,
             height: 300,
-            child: OmnibotInteractiveImageView(
+            child: ClawBotInteractiveImageView(
               source: MemoryImageSource(widePngBytes),
               previewBoundsKey: boundsKey,
             ),
@@ -160,7 +160,7 @@ void main() {
           body: SizedBox(
             width: 360,
             height: 280,
-            child: OmnibotInteractiveImageView(
+            child: ClawBotInteractiveImageView(
               source: FileImageSource(imageFile.path),
               enableFileShareOnLongPress: true,
               previewBoundsKey: boundsKey,
@@ -214,10 +214,10 @@ Future<Uint8List> _createPngBytes({
 }
 
 Future<void> _waitForImage(WidgetTester tester) async {
-  final context = tester.element(find.byType(OmnibotInteractiveImageView));
+  final context = tester.element(find.byType(ClawBotInteractiveImageView));
   final source = tester
-      .widget<OmnibotInteractiveImageView>(
-        find.byType(OmnibotInteractiveImageView),
+      .widget<ClawBotInteractiveImageView>(
+        find.byType(ClawBotInteractiveImageView),
       )
       .source;
   final ImageProvider provider = switch (source) {

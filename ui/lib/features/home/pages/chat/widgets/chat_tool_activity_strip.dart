@@ -5,7 +5,7 @@ import 'dart:math' as math;
 import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
-import 'package:ui/widgets/omni_segmented_slider.dart';
+import 'package:ui/widgets/clawbot_segmented_slider.dart';
 import 'package:ui/widgets/settings_ui.dart';
 import 'package:ui/features/home/pages/chat/tool_activity_utils.dart'
     hide buildAgentToolTranscript;
@@ -367,7 +367,7 @@ class _ChatToolActivityStripState extends State<ChatToolActivityStrip> {
       }
     });
     ScaffoldMessenger.maybeOf(context)?.showSnackBar(
-      SnackBar(content: Text(LegacyTextLocalizer.localize('停止工具调用失败，请稍后重试'))),
+      SnackBar(content: Text(LegacyTextLocalizer.localize('Failed to stop tool call. Please try again later.'))),
     );
   }
 
@@ -590,7 +590,7 @@ class _CommandDrawerSurface extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final dividerColor = context.isDarkTheme
-        ? context.omniPalette.borderSubtle.withValues(alpha: 0.52)
+        ? context.clawbotPalette.borderSubtle.withValues(alpha: 0.52)
         : const Color(0x140F2034);
     return _ActivitySurface(
       key: const ValueKey('chat-command-activity-bar'),
@@ -690,7 +690,7 @@ class _ActivityDrawerSurface extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final dividerColor = context.isDarkTheme
-        ? context.omniPalette.borderSubtle.withValues(alpha: 0.52)
+        ? context.clawbotPalette.borderSubtle.withValues(alpha: 0.52)
         : const Color(0x140F2034);
     return _ActivitySurface(
       key: kChatToolActivityBarKey,
@@ -769,7 +769,7 @@ class _ActivitySurface extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     final bottomReveal = suppressShadow
         ? _kToolActivityAttachedBorderReveal
         : 0.0;
@@ -817,7 +817,7 @@ class _ActivityBarTrailing extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final color = context.isDarkTheme
-        ? context.omniPalette.textSecondary
+        ? context.clawbotPalette.textSecondary
         : const Color(0xFF657891);
     return GestureDetector(
       key: kChatToolActivityToggleKey,
@@ -844,7 +844,7 @@ class _ToolStopButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     final baseColor = context.isDarkTheme
         ? palette.textSecondary
         : const Color(0xFF657891);
@@ -859,7 +859,7 @@ class _ToolStopButton extends StatelessWidget {
         : Colors.white.withValues(alpha: enabled ? 0.9 : 0.72);
 
     return Tooltip(
-      message: LegacyTextLocalizer.localize(enabled ? '停止工具' : '正在停止工具'),
+      message: LegacyTextLocalizer.localize(enabled ? 'Stop tool' : 'Stopping tool'),
       child: GestureDetector(
         key: kChatToolActivityStopKey,
         behavior: HitTestBehavior.opaque,
@@ -911,7 +911,7 @@ class _HistoryDrawer extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final dividerColor = context.isDarkTheme
-        ? context.omniPalette.borderSubtle.withValues(alpha: 0.52)
+        ? context.clawbotPalette.borderSubtle.withValues(alpha: 0.52)
         : const Color(0x140F2034);
     final scrollable = cards.length > 4;
     return Container(
@@ -978,7 +978,7 @@ class ToolActivityRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     final primaryTextColor = context.isDarkTheme
         ? palette.textPrimary
         : AppColors.text;
@@ -1268,7 +1268,7 @@ class _StatusDot extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final color = resolveAgentToolStatusColor(status);
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     final outerColor = context.isDarkTheme
         ? Color.alphaBlend(
             color.withValues(alpha: 0.14),
@@ -1298,7 +1298,7 @@ class _StatusTag extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final color = resolveAgentToolStatusColor(status);
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     final backgroundColor = context.isDarkTheme
         ? Color.alphaBlend(
             color.withValues(alpha: 0.14),
@@ -1347,14 +1347,14 @@ class _CommandEffortSlider extends StatelessWidget {
   Widget build(BuildContext context) => Semantics(
     label: semanticLabel,
     value: selectedValue ?? '',
-    child: OmniSegmentedSlider<String>(
+    child: ClawBotSegmentedSlider<String>(
       keyPrefix: 'command-effort',
       value: selectedValue,
       height: 22,
       fontSize: 8.2,
       options: [
         for (final option in options)
-          OmniSegmentedOption(value: option, label: option),
+          ClawBotSegmentedOption(value: option, label: option),
       ],
       onChanged: onChanged,
     ),
@@ -1381,7 +1381,7 @@ class _CommandToggleSwitch extends StatelessWidget {
         width: _kCommandToggleWidth,
         height: _kToolActivityRowHeight,
         child: FittedBox(
-          child: OmniSettingsSwitch(
+          child: ClawBotSettingsSwitch(
             value: value,
             enabled: onTap != null,
             onToggle: (_) => onTap?.call(),
@@ -1558,7 +1558,7 @@ class _BrowserThumbnailState extends State<_BrowserThumbnail> {
   Widget build(BuildContext context) {
     final title = _previewTitle.trim().isNotEmpty
         ? _previewTitle.trim()
-        : LegacyTextLocalizer.localize('浏览器');
+        : LegacyTextLocalizer.localize('Browser');
     final host = _resolveHostLabel(_previewUrl);
     return PhysicalModel(
       color: Colors.white,
@@ -1627,7 +1627,7 @@ class _BrowserThumbnailState extends State<_BrowserThumbnail> {
   String _resolveHostLabel(String url) {
     final trimmed = url.trim();
     if (trimmed.isEmpty) {
-      return LegacyTextLocalizer.localize('浏览器');
+      return LegacyTextLocalizer.localize('Browser');
     }
     final uri = Uri.tryParse(trimmed);
     final host = uri?.host.trim() ?? '';

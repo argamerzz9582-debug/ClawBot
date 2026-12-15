@@ -1,7 +1,7 @@
 import 'package:go_router/go_router.dart';
 import 'pages/memory_center/memory_center_page.dart';
 
-/// Memory妯″潡璺敱閰嶇疆
+/// Memory module route configuration.
 List<GoRoute> memoryRoutes = [
   GoRoute(
     path: '/memory/memory_center_page',

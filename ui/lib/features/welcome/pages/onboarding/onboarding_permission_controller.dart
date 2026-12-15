@@ -5,7 +5,7 @@ import 'package:ui/services/special_permission.dart';
 import 'package:ui/utils/cache_util.dart';
 
 /// Owns the app-permission side of onboarding: the status of each
-/// authorization item shown in Settings › 应用权限授权, plus the notification
+/// authorization item shown in Settings › App permission authorization, plus the notification
 /// preference. Statuses refresh whenever the app resumes, since granting a
 /// permission always involves a trip to the system settings.
 class OnboardingPermissionController extends ChangeNotifier

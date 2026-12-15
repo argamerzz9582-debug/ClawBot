@@ -3,15 +3,15 @@
   "retiredAgentIds": ["gemini-cli-acp", "deepseek-harness-acp"],
   "agents": [
     {
-      "id": "xiaowan-acp",
-      "name": "小万",
-      "nameEn": "Omnibot",
-      "description": "小万内置能力通过官方 ACP Agent 接口提供",
-      "descriptionEn": "Omnibot's built-in capabilities through the official ACP Agent interface",
-      "command": "omnibot-xiaowan-acp",
+      "id": "clawbot-acp",
+      "name": "ClawBot",
+      "nameEn": "ClawBot",
+      "description": "ClawBot built-in capability is available via the official ACP Agent interface",
+      "descriptionEn": "ClawBot's built-in capabilities through the official ACP Agent interface",
+      "command": "clawbot-clawbot-acp",
       "builtIn": true,
       "runtime": {
-        "discoveryCommand": "omnibot-xiaowan-acp",
+        "discoveryCommand": "clawbot-clawbot-acp",
         "usesSharedProvider": true,
         "embedded": true
       }
@@ -20,7 +20,7 @@
       "id": "na-cloud",
       "name": "Na",
       "nameEn": "Na",
-      "description": "云端个人助手 · 独立模型、长期记忆与任务",
+      "description": "Cloud Personal Assistants · Independent Models, Long-Term Memory, and Tasks",
       "descriptionEn": "Cloud personal assistant with its own models, long-term memory, and tasks",
       "command": "na-cloud",
       "arguments": [],
@@ -101,19 +101,19 @@
     {
       "id": "pi-acp",
       "name": "Pi",
-      "description": "Pi official SDK through the OmniBot ACP adapter",
-      "command": "omnibot-pi-acp",
+      "description": "Pi official SDK through the ClawBot ACP adapter",
+      "command": "clawbot-pi-acp",
       "builtIn": true,
       "runtime": {
-        "discoveryCommand": "omnibot-pi-acp",
+        "discoveryCommand": "clawbot-pi-acp",
         "managedAdapterPackages": ["@earendil-works/pi-coding-agent@1.4.0"],
         "configAdapterId": "pi",
         "usesSharedProvider": true,
         "terminalPackageId": "pi",
         "managedUninstallStrategy": "pi",
-        "managedInstallScriptPath": "/root/.local/share/omnibot/install-pi-acp.sh",
+        "managedInstallScriptPath": "/root/.local/share/clawbot/install-pi-acp.sh",
         "managedInstallCommandAsset": "acp/install/pi.sh",
-        "managedAdapterHealthCommand": "PATH=/root/.npm-global/bin:$PATH; export PATH; omnibot-pi-acp --health",
+        "managedAdapterHealthCommand": "PATH=/root/.npm-global/bin:$PATH; export PATH; clawbot-pi-acp --health",
         "preparationRevision": "pi-1.4.0-4a48f6d36fbd1811e5ac"
       }
     },

@@ -1,52 +1,52 @@
 import 'package:flutter/services.dart';
 
-/// 设备信息服务
+/// Equipment Information Services
 class DeviceService {
   static const MethodChannel _methodChannel = MethodChannel('device_info');
 
-  /// 获取Android设备ID
+  //Get Android devices ID
   static Future<String?> getAndroidId() async {
     try {
       final String? androidId = await _methodChannel.invokeMethod('getAndroidId');
       return androidId;
     } on PlatformException catch (e) {
-      print('获取Android ID失败: ${e.message}');
+      print('Get Android IDFailure: ${e.message}');
       return null;
     } catch (e) {
-      print('获取Android ID时发生未知错误: $e');
+      print('An unknown error occurred when you obtained Android ID: $e');
       return null;
     }
   }
 
-  /// 获取设备信息
+  /// Obtaining equipment information
   static Future<Map<String, dynamic>?> getDeviceInfo() async {
     try {
       final result = await _methodChannel.invokeMethod('getDeviceInfo');
       return _mapFromResult(result);
     } on PlatformException catch (e) {
-      print('获取设备信息失败: ${e.message}');
+      print('Failed access to device information: ${e.message}');
       return null;
     } catch (e) {
-      print('获取设备信息时发生未知错误: $e');
+      print('An unknown error occurred when obtaining device information: $e');
       return null;
     }
   }
 
-  /// 获取设备IP地址
+  /// Get the device IP address
   static Future<String?> getIpAddress() async {
     try {
       final String? ipAddress = await _methodChannel.invokeMethod('getIpAddress');
       return ipAddress;
     } on PlatformException catch (e) {
-      print('获取IP地址失败: ${e.message}');
+      print('Failed IP address: ${e.message}');
       return null;
     } catch (e) {
-      print('获取IP地址时发生未知错误: $e');
+      print('An unknown error occurred when obtaining the IP address: $e');
       return null;
     }
   }
 
-  /// 获取应用版本信息（版本号、平台类型）
+  /// Get application version information (version number, platform type)
   static Future<Map<String, dynamic>?> getAppVersion() async {
     try {
       final result = await _methodChannel.invokeMethod('getAppVersion');
@@ -55,22 +55,22 @@ class DeviceService {
       }
       return Map<String, dynamic>.from(result);
     } on PlatformException catch (e) {
-      print('获取应用版本失败: ${e.message}');
+      print('Get the application version failed: ${e.message}');
       return null;
     } catch (e) {
-      print('获取应用版本时发生未知错误: $e');
+      print('An unknown error occurred while obtaining the application version: $e');
       return null;
     }
   }
 
-  /// 将从平台调用返回的动态结果规范化为 Map<String, dynamic>
+  /// The dynamic result returned from the platform call is normalized to Map<String, dynamic>
   static Map<String, dynamic>? _mapFromResult(dynamic result) {
     if (result == null) return null;
     if (result is Map) {
       try {
         return result.map((key, value) => MapEntry(key?.toString() ?? '', value));
       } catch (e) {
-        print('无法将结果转换为 Map<String, dynamic>: $e');
+        print('Unable to convert results to Map<String, dynamic>: $e');
         return null;
       }
     }

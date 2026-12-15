@@ -4,7 +4,7 @@ import 'package:ui/services/chatgpt_oauth_service.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
-  const channel = MethodChannel('cn.com.omnimind.bot/AssistCoreEvent');
+  const channel = MethodChannel('com.clawbot.ai/AssistCoreEvent');
 
   test(
     'rejects unexpected authorization destinations and cancels the attempt',
@@ -91,7 +91,7 @@ void main() {
     );
     expect(known.diagnostic, 'start_login / secure_storage_invalid_format');
     expect(
-      known.message(english: true),
+      known.message(),
       contains('Local secure credential storage'),
     );
     expect(known.toString(), isNot(contains('secret-token')));
@@ -139,6 +139,6 @@ void main() {
     );
     expect(account.secureStorageAvailable, isFalse);
     expect(error.isStorageFailure, isTrue);
-    expect(error.message(english: true), isNot(contains('expired')));
+    expect(error.message(), isNot(contains('expired')));
   });
 }

@@ -1,4 +1,4 @@
-# Omnibot App Update Worker
+# ClawBot App Update Worker
 
 Cloudflare Worker for public app update checks, a resilient models.dev catalog mirror, two independently replaceable community QR images, authenticated release metadata management, APK delivery through Cloudflare R2, a built-in admin console, and usage statistics via Workers Analytics Engine. Release metadata, model catalog snapshots, the QR images, and APK files are stored in R2; no KV namespace is required.
 
@@ -65,10 +65,10 @@ curl --fail-with-body \
 
 `GET /admin` serves a self-contained management console (token login via `ADMIN_TOKEN`):
 
-- **版本管理** — create/edit releases, write the changelog shown in the app's update card, toggle stable/beta track and draft state, upload APKs straight from the browser (large files use R2 multipart upload automatically, SHA-256 is computed client-side), copy download links, delete releases/assets.
-- **云服务门禁** — set the minimum app version allowed to register, sign in, or use official cloud AI, plus the message shown to blocked users. Saving writes the policy to R2 and takes effect on the next update check; clearing the minimum disables the gate.
-- **社群二维码** — independently preview, upload, replace, and copy the permanent public link for **微信群二维码 1** and **微信群二维码 2**. JPEG, PNG, and WebP files up to 5 MB each are accepted.
-- **数据统计** — daily update-check/download trends, unique devices, device model / app version / Android version distributions, per-asset download counts. Backed by Workers Analytics Engine.
+- **Version management** — create/edit releases, write the changelog shown in the app's update card, toggle stable/beta track and draft state, upload APKs straight from the browser (large files use R2 multipart upload automatically, SHA-256 is computed client-side), copy download links, delete releases/assets.
+- **Access to cloud services** — set the minimum app version allowed to register, sign in, or use official cloud AI, plus the message shown to blocked users. Saving writes the policy to R2 and takes effect on the next update check; clearing the minimum disables the gate.
+- **Community two-dimensional code** — independently preview, upload, replace, and copy the permanent public link for **WeChat group two-dimensional code 1** and **WeChat Group Two-dimensional Code 2**. JPEG, PNG, and WebP files up to 5 MB each are accepted.
+- **Statistics of data** — daily update-check/download trends, unique devices, device model / app version / Android version distributions, per-asset download counts. Backed by Workers Analytics Engine.
 
 A changelog curated in the console survives CI republishes: the CI payload carries no `releaseNotes`, and the worker keeps existing notes when an upsert omits them.
 
@@ -136,7 +136,7 @@ A changelog curated in the console survives CI republishes: the CI payload carri
 
 ## Analytics Engine schema
 
-One dataset (default `omnibot_app_updates`), event type in `index1`/`blob1`:
+One dataset (default `clawbot_app_updates`), event type in `index1`/`blob1`:
 
 | Field | check event | download event |
 |---|---|---|
@@ -156,7 +156,7 @@ Counts must be computed as `sum(_sample_interval)` (the admin console does this)
 Create an R2 bucket, bind it and the Analytics Engine dataset to the Worker, then configure the tokens.
 
 ```bash
-wrangler r2 bucket create omnibot-app-updates
+wrangler r2 bucket create clawbot-app-updates
 cp wrangler.toml.example wrangler.toml
 # Put the created bucket name and your Cloudflare account id in wrangler.toml.
 wrangler secret put ADMIN_TOKEN            # admin console + release API token
@@ -179,13 +179,12 @@ uses its server-managed key.
 
 ### Two permanent community QR links
 
-After deploying the Worker, open `/admin` → **社群二维码**. Each image has its
-own preview, file picker, upload/replace, refresh, and copy-link controls:
+After deploying the Worker, open `/admin` → **Community two-dimensional code**. Each image has its own preview, file picker, upload/replace, refresh, and copy-link controls:
 
 | Image | Public path | R2 object key |
 |---|---|---|
-| 微信群二维码 1 | `/community/wechat-qr` | `metadata/community/wechat-qr` |
-| 微信群二维码 2 | `/community/wechat-qr-2` | `metadata/community/wechat-qr-2` |
+| WeChat group two-dimensional code 1 | `/community/wechat-qr` | `metadata/community/wechat-qr` |
+| WeChat Group Two-dimensional Code 2 | `/community/wechat-qr-2` | `metadata/community/wechat-qr-2` |
 
 Both images reuse the existing `APP_UPDATE_BUCKET` binding and `ADMIN_TOKEN`.
 The original image, URL, and README references continue to work without a
@@ -194,13 +193,7 @@ leaves the other image and both public URLs unchanged.
 
 ### Cloud-service minimum version
 
-Open `/admin`, choose **云服务门禁**, and set the oldest version that may
-register, sign in, or use official cloud AI. The policy is stored at
-`metadata/config/cloud-service-policy.json` in the bound R2 bucket; Worker
-environment variables are not used for this setting. Comparison is numeric by
-dot-separated segment, and the minimum is inclusive (`0.5.7` allows `0.5.7`
-and newer). Leave the minimum empty and save to disable the gate. The optional
-message overrides the default text shown by blocked clients.
+Open `/admin`, choose **Access to cloud services**, and set the oldest version that may register, sign in, or use official cloud AI. The policy is stored at `metadata/config/cloud-service-policy.json` in the bound R2 bucket; Worker environment variables are not used for this setting. Comparison is numeric by dot-separated segment, and the minimum is inclusive (`0.5.7` allows `0.5.7` and newer). Leave the minimum empty and save to disable the gate. The optional message overrides the default text shown by blocked clients.
 
 Publish an installable release at or above the new floor before raising it, so
 blocked users always have an upgrade target. Deploy the Worker policy before
@@ -220,7 +213,7 @@ GitHub Actions.
 Dashboard bindings (when not using wrangler):
 
 - `R2 bucket` → variable `APP_UPDATE_BUCKET`
-- `Analytics Engine` → variable `UPDATE_ANALYTICS`, dataset `omnibot_app_updates`
+- `Analytics Engine` → variable `UPDATE_ANALYTICS`, dataset `clawbot_app_updates`
 
 Notes:
 
@@ -236,10 +229,10 @@ Notes:
 
 Use the deployed Worker URL as:
 
-- Android Gradle property: `OMNIBOT_UPDATE_WORKER_URL`
+- Android Gradle property: `CLAWBOT_UPDATE_WORKER_URL`
 - GitHub Actions secret: `APP_UPDATE_WORKER_URL`
 - Optional Flutter compile-time override:
-  `--dart-define=OMNIBOT_MODELS_CATALOG_URL=https://your-worker.example/catalog/models-dev/api.json`
+  `--dart-define=CLAWBOT_MODELS_CATALOG_URL=https://your-worker.example/catalog/models-dev/api.json`
 
 Use the same token as the GitHub Actions secret `APP_UPDATE_WORKER_TOKEN`.
 
@@ -250,7 +243,7 @@ python3 scripts/upload_release_asset_to_worker.py \
   --worker-url "$APP_UPDATE_WORKER_URL" \
   --token "$APP_UPDATE_WORKER_TOKEN" \
   --tag v1.6.2 \
-  --file OpenOmniBot-v1.6.2-standard.apk \
+  --file ClawBot-v1.6.2-standard.apk \
   --content-type application/vnd.android.package-archive \
   --sha256 "$APK_SHA256"
 ```

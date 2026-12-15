@@ -4,7 +4,7 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:ui/l10n/l10n.dart';
 import 'package:ui/theme/app_theme_controller.dart';
 import 'package:ui/theme/app_theme_mode.dart';
-import 'package:ui/widgets/omni_segmented_slider.dart';
+import 'package:ui/widgets/clawbot_segmented_slider.dart';
 import 'package:ui/widgets/settings_section_title.dart';
 
 class ThemeModeSettingCard extends ConsumerWidget {
@@ -25,24 +25,24 @@ class ThemeModeSettingCard extends ConsumerWidget {
           subtitle: subtitle ?? context.l10n.themeModeSubtitle,
           bottomPadding: 10,
         ),
-        OmniSegmentedSlider<AppThemeMode>(
+        ClawBotSegmentedSlider<AppThemeMode>(
           key: const ValueKey('theme-mode-slider'),
           value: mode,
           keyPrefix: 'theme-mode-option',
           options: [
-            OmniSegmentedOption<AppThemeMode>(
+            ClawBotSegmentedOption<AppThemeMode>(
               value: AppThemeMode.system,
               label: context.l10n.themeModeSystem,
               icon: LucideIcons.sunMoon,
               id: 'system',
             ),
-            OmniSegmentedOption<AppThemeMode>(
+            ClawBotSegmentedOption<AppThemeMode>(
               value: AppThemeMode.light,
               label: context.l10n.themeModeLight,
               icon: LucideIcons.sun,
               id: 'light',
             ),
-            OmniSegmentedOption<AppThemeMode>(
+            ClawBotSegmentedOption<AppThemeMode>(
               value: AppThemeMode.dark,
               label: context.l10n.themeModeDark,
               icon: LucideIcons.moon,

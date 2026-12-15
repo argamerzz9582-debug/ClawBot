@@ -2,11 +2,11 @@
 set -e
 
 if ! arch="$(dpkg --print-architecture)"; then
-    echo "无法读取 Ubuntu 系统架构，请检查 dpkg 是否可用。" >&2
+    echo "Unable to read the Ubuntu system architecture. Check that dpkg is available." >&2
     exit 1
 fi
 if [ "$arch" != arm64 ]; then
-    printf 'Ubuntu 系统架构为 %s；当前终端需要 arm64。请使用 arm64 的 Ubuntu 环境。\n' "$arch" >&2
+    printf 'Ubuntu architecture is %s; this terminal requires arm64. Use an arm64 Ubuntu environment.\n' "$arch" >&2
     exit 1
 fi
 

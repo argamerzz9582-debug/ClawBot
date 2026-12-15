@@ -3,6 +3,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:ui/l10n/legacy_text_localizer.dart';
 import 'package:ui/theme/theme_context.dart';
 import 'package:ui/widgets/agent_avatar.dart';
+import 'package:ui/theme/app_text_styles.dart';
 
 class BotStatus extends StatelessWidget {
   final BotStatusType status;
@@ -24,54 +25,27 @@ class BotStatus extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final currentCostTime = costTime;
-    final normalizedCostTime = currentCostTime == null
-        ? ''
-        : LegacyTextLocalizer.isEnglish
-        ? currentCostTime
-        : currentCostTime.replaceAll(' ', '');
-    if (status == BotStatusType.completed && LegacyTextLocalizer.isEnglish) {
-      final completedEnglishText = normalizedCostTime.isEmpty
-          ? 'Thought complete'
-          : 'Thought for $normalizedCostTime';
+    final elapsed = costTime ?? '';
+    if (status == BotStatusType.completed) {
       return _buildStatusRow(
         context,
         customIcon: showAvatar
             ? const AgentAvatarButton(size: 30, showBorder: false)
             : null,
-        text: completedEnglishText,
+        text: elapsed.isEmpty ? 'Thought complete' : 'Thought for $elapsed',
         shimmerText: false,
       );
     }
-
-    switch (status) {
-      case BotStatusType.completed:
-        return _buildStatusRow(
-          context,
-          customIcon: showAvatar
-              ? const AgentAvatarButton(size: 30, showBorder: false)
-              : null,
-          text: LegacyTextLocalizer.localize('思考完成'),
-          timeDesc: costTime == null
-              ? null
-              : LegacyTextLocalizer.localize('用时'),
-          costTime: costTime,
-          shimmerText: false,
-        );
-      case BotStatusType.hint:
-        return _buildStatusRow(
-          context,
-          customIcon: showAvatar
-              ? const AgentAvatarButton(size: 30, showBorder: false)
-              : null,
-          text: LegacyTextLocalizer.localize(hintText ?? '正在思考'),
-          timeDesc: costTime != null
-              ? LegacyTextLocalizer.localize('用时')
-              : null,
-          costTime: costTime,
-          shimmerText: shimmerText,
-        );
-    }
+    return _buildStatusRow(
+      context,
+      customIcon: showAvatar
+          ? const AgentAvatarButton(size: 30, showBorder: false)
+          : null,
+      text: LegacyTextLocalizer.localize(hintText ?? 'Thinking'),
+      timeDesc: costTime == null ? null : 'For',
+      costTime: costTime,
+      shimmerText: shimmerText,
+    );
   }
 
   Widget _buildStatusRow(
@@ -85,7 +59,7 @@ class BotStatus extends StatelessWidget {
     String? timeDescSuffix = '',
     bool shimmerText = false,
   }) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     final defaultTextColor = context.isDarkTheme
         ? palette.textSecondary
         : const Color(0x80353E53);
@@ -94,7 +68,8 @@ class BotStatus extends StatelessWidget {
         TextStyle(
           color: defaultTextColor,
           fontSize: 12,
-          fontFamily: 'PingFang SC',
+          fontFamily: AppTextStyles.fontFamily,
+          fontFamilyFallback: AppTextStyles.fontFamilyFallback,
           fontWeight: FontWeight.w400,
           height: 1.50,
           letterSpacing: 0.33,
@@ -121,17 +96,9 @@ class BotStatus extends StatelessWidget {
       iconWidget = null;
     }
 
-    final normalizedCostTime = costTime == null
-        ? ''
-        : LegacyTextLocalizer.isEnglish
-        ? costTime
-        : costTime.replaceAll(' ', '');
+    final normalizedCostTime = costTime ?? '';
     final timeJoiner =
-        timeDesc != null &&
-            normalizedCostTime.isNotEmpty &&
-            LegacyTextLocalizer.isEnglish
-        ? ' '
-        : '';
+        timeDesc != null && normalizedCostTime.isNotEmpty ? ' ' : '';
     final timeText = timeDesc != null
         ? '($timeDesc$timeJoiner$normalizedCostTime)$timeDescSuffix'
         : '';

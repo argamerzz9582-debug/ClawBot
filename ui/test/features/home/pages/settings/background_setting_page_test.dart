@@ -17,7 +17,7 @@ import 'package:ui/theme/app_theme_controller.dart';
 import 'package:ui/theme/app_theme_mode.dart';
 import 'package:ui/widgets/app_background_widgets.dart';
 import 'package:ui/widgets/settings_ui.dart';
-import 'package:ui/widgets/omni_slider.dart';
+import 'package:ui/widgets/clawbot_slider.dart';
 import 'package:ui/widgets/flclash/liquid_glass.dart';
 import 'package:ui/theme/liquid_glass_controller.dart';
 
@@ -86,7 +86,7 @@ void main() {
   testWidgets('shows six icons and persists an Android launcher change', (
     tester,
   ) async {
-    const channel = MethodChannel('cn.com.omnimind.bot/app_state');
+    const channel = MethodChannel('com.clawbot.ai/app_state');
     final messenger =
         TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
     final calls = <MethodCall>[];
@@ -154,7 +154,7 @@ void main() {
   testWidgets('keeps the previous selection when Android rejects a change', (
     tester,
   ) async {
-    const channel = MethodChannel('cn.com.omnimind.bot/app_state');
+    const channel = MethodChannel('com.clawbot.ai/app_state');
     final messenger =
         TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
     var attempts = 0;
@@ -173,7 +173,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(attempts, 1);
-    expect(find.text('无法更换应用图标，请重试。'), findsOneWidget);
+    expect(find.text('Couldn\'t change the app icon. Try again.'), findsOneWidget);
     expect(tester.widget<Semantics>(dot).properties.selected, isFalse);
     expect(StorageService.getAppIconVariant(), AppIconVariant.sparkle);
     expect(AppIconController.currentNotifier.value, AppIconVariant.sparkle);
@@ -203,11 +203,11 @@ void main() {
       final quality = find.byKey(
         const ValueKey('appearance-liquid-glass-quality'),
       );
-      expect(tester.widget<OmniSettingsSwitch>(toggle).value, isTrue);
+      expect(tester.widget<ClawBotSettingsSwitch>(toggle).value, isTrue);
       expect(
         tester
-            .widget<OmniSettingsDropdown<LiquidGlassQuality>>(
-              find.byType(OmniSettingsDropdown<LiquidGlassQuality>),
+            .widget<ClawBotSettingsDropdown<LiquidGlassQuality>>(
+              find.byType(ClawBotSettingsDropdown<LiquidGlassQuality>),
             )
             .value,
         LiquidGlassQuality.ultra,
@@ -226,12 +226,12 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(toggle);
       await tester.pumpAndSettle();
-      expect(tester.widget<OmniSettingsSwitch>(toggle).value, isFalse);
+      expect(tester.widget<ClawBotSettingsSwitch>(toggle).value, isFalse);
       expect(StorageService.getBool(LiquidGlassController.enabledKey), isFalse);
       expect(
         tester
-            .widget<OmniSettingsDropdown<LiquidGlassQuality>>(
-              find.byType(OmniSettingsDropdown<LiquidGlassQuality>),
+            .widget<ClawBotSettingsDropdown<LiquidGlassQuality>>(
+              find.byType(ClawBotSettingsDropdown<LiquidGlassQuality>),
             )
             .onChanged,
         isNull,
@@ -292,7 +292,7 @@ void main() {
   testWidgets(
     'periodic pet refresh does not invalidate a slow in-flight read',
     (tester) async {
-      const channel = MethodChannel('cn.com.omnimind.bot/overlay');
+      const channel = MethodChannel('com.clawbot.ai/overlay');
       final messenger =
           TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
       final firstState = Completer<Map<String, dynamic>>();
@@ -317,7 +317,7 @@ void main() {
       await tester.pumpAndSettle();
       await tester.pump(const Duration(seconds: 5));
       expect(reads, 1);
-      firstState.complete({'selectedId': 'builtin:xiaowan'});
+      firstState.complete({'selectedId': 'builtin:clawbot'});
       await tester.pumpAndSettle();
       expect(
         reads,
@@ -346,7 +346,7 @@ void main() {
 
     await tester.pumpWidget(buildTestApp(const BackgroundSettingPage()));
 
-    expect(find.text('外观设置'), findsOneWidget);
+    expect(find.text('Appearance'), findsOneWidget);
     expect(find.byKey(const ValueKey('theme-mode-slider')), findsOneWidget);
     expect(
       find.byType(AppBackgroundPreview),
@@ -459,21 +459,21 @@ void main() {
       const ValueKey('appearance-background-blur-slider'),
     );
     await scrollTo(tester, blur, 350);
-    final blurWidget = tester.widget<OmniSlider>(blur);
+    final blurWidget = tester.widget<ClawBotSlider>(blur);
     expect((blurWidget.min, blurWidget.max), (0, 24));
     expect(
       tester
-          .widget<OmniSlider>(
+          .widget<ClawBotSlider>(
             find.byKey(const ValueKey('appearance-overlay-intensity-slider')),
           )
           .max,
       0.55,
     );
-    final brightness = tester.widget<OmniSlider>(
+    final brightness = tester.widget<ClawBotSlider>(
       find.byKey(const ValueKey('appearance-overlay-brightness-slider')),
     );
     expect((brightness.min, brightness.max), (0.5, 1.5));
-    final size = tester.widget<OmniSlider>(
+    final size = tester.widget<ClawBotSlider>(
       find.byKey(const ValueKey('appearance-chat-text-size-slider')),
     );
     expect((size.min, size.max), (12, 22));
@@ -485,7 +485,7 @@ void main() {
     await tester.pump(const Duration(milliseconds: 260));
     await tester.pumpAndSettle();
     expect(AppBackgroundService.current.blurSigma, closeTo(18, 0.0001));
-    expect(tester.widget<OmniSlider>(blur).value, closeTo(18, 0.0001));
+    expect(tester.widget<ClawBotSlider>(blur).value, closeTo(18, 0.0001));
     await tester.pumpWidget(const SizedBox.shrink());
   });
 

@@ -1,15 +1,15 @@
 import 'package:flutter/material.dart';
-import 'package:ui/theme/omni_theme_palette.dart';
+import 'package:ui/theme/clawbot_theme_palette.dart';
 
-extension OmniThemeContext on BuildContext {
-  OmniThemePalette get omniPalette =>
-      Theme.of(this).extension<OmniThemePalette>() ??
+extension ClawBotThemeContext on BuildContext {
+  ClawBotThemePalette get clawbotPalette =>
+      Theme.of(this).extension<ClawBotThemePalette>() ??
       (Theme.of(this).brightness == Brightness.dark
-          ? OmniThemePalette.dark
-          : OmniThemePalette.light);
+          ? ClawBotThemePalette.dark
+          : ClawBotThemePalette.light);
 
   bool get isDarkTheme => Theme.of(this).brightness == Brightness.dark;
 
-  TextStyle get omniInputTextStyle =>
-      TextStyle(color: omniPalette.textPrimary, fontSize: 13);
+  TextStyle get clawbotInputTextStyle =>
+      TextStyle(color: clawbotPalette.textPrimary, fontSize: 13);
 }

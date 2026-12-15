@@ -1,29 +1,29 @@
-# 当前安装版本：运行环境与命令能力
+# Current installation version: Run environment and command capability
 
-设备：emulator-45562，Android 13 ARM64；App UID 10174。APK v0.6.2.2 develop debug，SHA-256 `8a3e5e93fe4501245b676a13b728542080f5901a4a9e5cb0bb473181c84bca3b`。
+Equipment: emulator-45562, Android 13 ARM64; app UID 10174.APK v0.6.2.2 develop debug,SHA-256 `8a3e5e93fe4501245b676a13b728542080f5901a4a9e5cb0bb473181c84bca3b`.
 
-## DSH 后端就绪：失败
+## DSH backend ready: failure
 
 ```sh
 python3 scripts/verify-dsh-sandbox.py emulator-45562 docs/testing/artifacts/dsh-sandbox-20260909-current/probe.json
 python3 scripts/verify-terminal-stdio.py emulator-45562 docs/testing/artifacts/dsh-sandbox-20260909-current/terminal-stdio.json
 ```
 
-两个探针均以 App UID 运行，没有更改权限或使用完全访问回退。DSH 0.1.2-rc.1 的官方 read-only 与 workspace-write 均返回 `SANDBOX_UNAVAILABLE`，因此第一个脚本返回 1 是实际验收失败，不能改为成功：
+Both probes run as App UID, do not change permissions or use full access to fallback. DSH 0.1.2-rc.1 official read-only and workspace-write both return `SANDBOX_UNAVAILABLE`, so the first script return 1 is the actual acceptance failure, can not be changed to success:
 
-- bash 启动成功。
-- bubblewrap 0.12.0 已安装，但官方启动参数在读取 `/proc/sys/kernel/overflowuid` 时遭到 Permission denied。
-- Landlock 启动器在 PRoot 内外均返回 125，报告内核 ABI 不支持或未启用。当前内核为 `5.15.119-android13-8-00034-gd34029c8258b-ab10871489`。
-- 第二个探针通过：安装的终端运行时保留标准输入与非零退出码 7。这不等于 DSH 沙箱可用。
+- Bash started successfully.
+- bubblewrap 0.12.0 is installed, but the official boot parameter is Permission denied when reading `/proc/sys/kernel/overflowuid`.
+- The Landlock launcher returns 125 inside and outside PRoot, reporting that kernel ABI is not supported or enabled. The current kernel is `5.15.119-android13-8-00034-gd34029c8258b-ab10871489`.
+- The second probe passes: the installed terminal runtime retains the standard input and the non-zero exit code 7. This is not the same as the DSH sandbox available.
 
-需要支持官方隔离后端的运行环境才能继续受限命令的隔离验收。不得将应用权限内的普通 shell 成功当成工作区隔离成功；本次没有执行 DSH 模型任务，也没有确认其 UI 错误展示。
+The operating environment of the official isolated backend needs to be supported to continue the isolation acceptance of the restricted command. The ordinary shell within the application permissions must not be successfully isolated as a workspace; this time, the DSH model task is not performed, and it is not confirmed that its UI error display is displayed.
 
-## 小万能力边界
+## ClawBot capability boundary
 
-当前 `xiaowanAgentCapabilities` 声明 ACP session/resume、close、delete 等能力。session/resume 恢复持久化上下文，不表示暂停后恢复执行栈。执行 pause/resume 不能从 ACP Session 恢复能力推导出来。
+The current `clawbotAgentCapabilities` declares the ability of ACP session/resume, close, delete, etc. session/resume Restores the persistence context without representing the recovery of the execution stack after pause. The execution of pause/resume cannot be derived from the ACP Session recovery capability.
 
-既有回归入口 `xiaowan-unsupported-lifecycle.en.json` 检查菜单包含 init/compact、不包含 plan/review/pause/resume；手动输入 /pause 与 /resume 时验证没有提交用户消息、没有启动任务；重启后重复。这项测试不发模型请求，不能替代 init/compact 的真实 API 执行验收。
+The existing regression entry `clawbot-unsupported-lifecycle.en.json` check menu contains init/compact and does not contain plan/review/pause/resume; manually enter /pause and /resume to verify that no user message is submitted and no start-up task; repeat after restart. This test does not issue a model request and cannot replace the true API of init/compact to perform acceptance.
 
-该当前安装版本已完整执行上述 **23/23 步并通过**；结果与执行用例归档到 `artifacts/dsh-sandbox-20260909-current/`。在重启前后各输入一次 /pause、/resume，四次均未产生用户消息入库或运行中任务。菜单检查仅证明能力显示符合现有声明，不表示新增了计划或执行暂停功能。
+The current installation version is fully executed with the above **23/23 Step by step and pass**; the result is archived with the execution use case to `artifacts/dsh-sandbox-20260909-current/`. Before and after restart, each input once /pause, /resume, four times did not generate user messages into the library or running tasks. The menu check only proves that the capability display is consistent with the existing declaration and does not indicate that a plan has been added or a pause function has been performed.
 
-**待真机验证**。环境探针只验证其明确范围，不代表五类整体目标已完成。
+**Authentication of the standby machine**.The environmental probe only validates its clear scope and does not mean that the five categories of overall objectives have been completed.

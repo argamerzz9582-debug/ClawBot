@@ -5,7 +5,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-DAO = (ROOT / "baselib/src/main/java/cn/com/omnimind/baselib/database/AgentConversationEntryDao.kt").read_text()
+DAO = (ROOT / "baselib/src/main/java/com/clawbot/ai/baselib/database/AgentConversationEntryDao.kt").read_text()
 
 
 def query(method, ids):

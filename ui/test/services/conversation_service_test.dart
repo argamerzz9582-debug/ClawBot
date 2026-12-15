@@ -8,8 +8,8 @@ import 'package:ui/services/storage_service.dart';
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  const channel = MethodChannel('cn.com.omnimind.bot/AssistCoreEvent');
-  const agentRuntimeChannel = MethodChannel('cn.com.omnimind.bot/AgentRuntime');
+  const channel = MethodChannel('com.clawbot.ai/AssistCoreEvent');
+  const agentRuntimeChannel = MethodChannel('com.clawbot.ai/AgentRuntime');
   final messenger =
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
   late List<Map<String, dynamic>> nativeConversations;

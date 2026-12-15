@@ -64,10 +64,10 @@ extension _HomeDrawerActions on HomeDrawerState {
   }
 
   void _openNewConversation() {
-    // `subagent` 模式是"计划任务执行体"的内部语义,从 HomeDrawer 加号按钮新建的对话
-    // 永远不应继承它(否则 subagent_dispatch / schedule_* / alarm_* / calendar_*
-    // 都会被 AgentConversationModePolicy 过滤掉)。chatOnly 保持继承,因为那是用户
-    // 主动选择的纯聊天模式。
+    // The `subagent` mode is the internal semantics of the "planned task execution", a new conversation from the HomeDrawer plus button
+    // Never inherit it (otherwise subagent_dispatch / schedule_* / alarm_* / calendar_*
+    // It is filtered out by AgentConversationModePolicy.)chatOnly to keep the inheritance, because that's the user
+    // Choose the pure chat mode.
     final requestedMode = widget.homePage
         ? _homeFilter.mode
         : widget.newConversationMode;
@@ -78,7 +78,7 @@ extension _HomeDrawerActions on HomeDrawerState {
       ConversationThreadTarget.newConversation(
         mode: newMode,
         agentId: widget.homePage && newMode == ConversationMode.agent
-            ? _homeFilter.agentId ?? 'xiaowan-acp'
+            ? _homeFilter.agentId ?? 'clawbot-acp'
             : null,
         requestKey: DateTime.now().microsecondsSinceEpoch.toString(),
       ),
@@ -196,7 +196,7 @@ extension _HomeDrawerActions on HomeDrawerState {
         _replaceConversationInState(conversation);
       });
       _persistCurrentConversationSnapshot();
-      showToast(context.trLegacy('重命名失败'), type: ToastType.error);
+      showToast(context.trLegacy('Failed to rename provider'), type: ToastType.error);
     }
   }
 
@@ -219,7 +219,7 @@ extension _HomeDrawerActions on HomeDrawerState {
         agentId: conversation.agentId?.trim().isNotEmpty == true
             ? conversation.agentId!.trim()
             : (conversation.mode == ConversationMode.agent
-                  ? 'xiaowan-acp'
+                  ? 'clawbot-acp'
                   : null),
       ),
     );
@@ -271,7 +271,7 @@ extension _HomeDrawerActions on HomeDrawerState {
     _persistCurrentConversationSnapshot();
 
     showToast(
-      deleted ? context.trLegacy('已删除') : context.trLegacy('删除失败'),
+      deleted ? context.trLegacy('Deleted') : context.trLegacy('Failed to delete'),
       type: deleted ? ToastType.success : ToastType.error,
     );
   }
@@ -286,7 +286,7 @@ extension _HomeDrawerActions on HomeDrawerState {
     );
     if (!mounted) return;
     showToast(
-      copied ? context.trLegacy('已复制对话') : context.trLegacy('复制失败'),
+      copied ? context.trLegacy('Copyed dialogue') : context.trLegacy('The replication failed.'),
       type: copied ? ToastType.success : ToastType.error,
     );
   }
@@ -330,7 +330,7 @@ extension _HomeDrawerActions on HomeDrawerState {
     _persistCurrentConversationSnapshot();
 
     showToast(
-      archived ? context.trLegacy('已归档') : context.trLegacy('归档失败'),
+      archived ? context.trLegacy('Archived') : context.trLegacy('Category: Archiving failures'),
       type: archived ? ToastType.success : ToastType.error,
     );
   }
@@ -374,7 +374,7 @@ extension _HomeDrawerActions on HomeDrawerState {
     _persistCurrentConversationSnapshot();
 
     showToast(
-      restored ? context.trLegacy('已取消归档') : context.trLegacy('取消归档失败'),
+      restored ? context.trLegacy('Unfiled') : context.trLegacy('Cancellation of file failure'),
       type: restored ? ToastType.success : ToastType.error,
     );
   }
@@ -420,8 +420,8 @@ extension _HomeDrawerActions on HomeDrawerState {
 
     showToast(
       updated
-          ? (pinned ? context.trLegacy('已置顶') : context.trLegacy('已取消置顶'))
-          : (pinned ? context.trLegacy('置顶失败') : context.trLegacy('取消置顶失败')),
+          ? (pinned ? context.trLegacy('Toped') : context.trLegacy('Cancelled top.'))
+          : (pinned ? context.trLegacy('Top failure') : context.trLegacy('Cancelled top failure')),
       type: updated ? ToastType.success : ToastType.error,
     );
   }
@@ -460,9 +460,6 @@ extension _HomeDrawerActions on HomeDrawerState {
       barrierLabel: MaterialLocalizations.of(rowContext)
           .modalBarrierDismissLabel,
       pageBuilder: (dialogContext, animation, secondaryAnimation) {
-        final isEnglish =
-            Localizations.localeOf(dialogContext).languageCode != 'zh';
-        String tr(String zh, String en) => isEnglish ? en : zh;
         return ConversationContextMenu(
           animation: animation,
           onDismiss: () => Navigator.of(dialogContext).pop(),
@@ -493,27 +490,27 @@ extension _HomeDrawerActions on HomeDrawerState {
                     ? LucideIcons.pinOff
                     : LucideIcons.pin,
                 label: conversation.isPinned
-                    ? tr('取消置顶', 'Unpin')
-                    : tr('置顶对话', 'Pin'),
+                    ? 'Unpin'
+                    : 'Pin',
               ),
             _buildConversationMenuOption(
               dialogContext,
               action: _ConversationContextAction.rename,
               icon: LucideIcons.pencil,
-              label: tr('重命名', 'Rename'),
+              label: 'Rename',
             ),
             _buildConversationMenuOption(
               dialogContext,
               action: _ConversationContextAction.copy,
               icon: LucideIcons.copy,
-              label: tr('复制对话', 'Copy'),
+              label: 'Copy',
             ),
             if (widget.homePage)
               _buildConversationMenuOption(
                 dialogContext,
                 action: _ConversationContextAction.select,
                 icon: LucideIcons.listChecks,
-                label: tr('多选', 'Select'),
+                label: 'Select',
               ),
             _buildConversationMenuOption(
               dialogContext,
@@ -522,14 +519,14 @@ extension _HomeDrawerActions on HomeDrawerState {
                   ? LucideIcons.archiveRestore
                   : LucideIcons.archive,
               label: conversation.isArchived
-                  ? tr('取消归档', 'Unarchive')
-                  : tr('归档对话', 'Archive'),
+                  ? 'Unarchive'
+                  : 'Archive',
             ),
             _buildConversationMenuOption(
               dialogContext,
               action: _ConversationContextAction.delete,
               icon: LucideIcons.trash2,
-              label: tr('删除对话', 'Delete'),
+              label: 'Delete',
               isDestructive: true,
             ),
           ],
@@ -597,14 +594,14 @@ extension _HomeDrawerActions on HomeDrawerState {
     required String label,
     bool isDestructive = false,
   }) {
-    return OmniMenuItem(
+    return ClawBotMenuItem(
       key: ValueKey('home-drawer-context-${action.name}'),
       label: label,
       leading: Icon(icon),
       destructive: isDestructive,
       onTap: () {
         if (ModalRoute.of(dialogContext)?.isCurrent != true) return;
-        performOmniSelectionHaptic();
+        performClawBotSelectionHaptic();
         Navigator.of(dialogContext).pop(action);
       },
     );
@@ -616,6 +613,6 @@ extension _HomeDrawerActions on HomeDrawerState {
       return title;
     }
     final summary = (conversation.summary ?? '').trim();
-    return summary.isNotEmpty ? summary : context.trLegacy('未命名对话');
+    return summary.isNotEmpty ? summary : context.trLegacy('Untitled conversation');
   }
 }

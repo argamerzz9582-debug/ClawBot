@@ -28,7 +28,7 @@ void main() {
           {
             'id': 'running-thread',
             'title': 'Fix remote Codex UX',
-            'cwd': '/Users/ocean/code/OmnibotApp',
+            'cwd': '/Users/ocean/code/ClawBotApp',
             'status': 'running',
             'summary': 'Building the native mobile control surface',
             'model': 'gpt-5-codex',

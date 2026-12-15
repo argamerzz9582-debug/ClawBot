@@ -2,8 +2,8 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_cache_manager/flutter_cache_manager.dart';
 
-/// 缓存时长: 30天
-/// 最大缓存数量: 300
+//Cache duration: 30 days
+//Maximum number of caches: 300
 class AppCacheManager {
   static const key = 'appCachedImageData';
   
@@ -17,25 +17,25 @@ class AppCacheManager {
 }
 
 class CachedImage extends StatelessWidget {
-  /// 图片URL
+  //Photo by URL
   final String imageUrl;
   
-  /// 图片宽度
+  /// Image width
   final double? width;
   
-  /// 图片高度
+  /// Photo height
   final double? height;
   
-  /// 图片填充模式
+  /// Picture Filling Mode
   final BoxFit? fit;
   
-  /// 圆角
+  /// Rounded
   final BorderRadius? borderRadius;
   
-  /// 加载时的占位组件
+  /// The place-holder component at the time of loading
   final Widget? placeholder;
   
-  /// 加载失败时的组件
+  /// Components when loading failure
   final Widget? errorWidget;
 
   const CachedImage({
@@ -79,8 +79,8 @@ class CachedImage extends StatelessWidget {
   }
 }
 
-/// 获取带缓存的网络图片 ImageProvider
-/// 使用 AppCacheManager 进行缓存管理
+/// Get a network image with cache ImageProvider
+//Using AppCacheManager for Cache Management
 CachedNetworkImageProvider getCachedNetworkImageProvider(String imageUrl) {
   return CachedNetworkImageProvider(
     imageUrl,

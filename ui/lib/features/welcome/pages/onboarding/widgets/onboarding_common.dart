@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:ui/theme/theme_context.dart';
 
-/// Small pill used for inline labels such as "轻量推荐" / "仅保存在本机".
+/// Small pill used for inline labels such as "Lightweight Recommendations" / "Saved only on this machine".
 class OnboardingBadge extends StatelessWidget {
   const OnboardingBadge({super.key, required this.text, this.selected = false});
 
@@ -13,7 +13,7 @@ class OnboardingBadge extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 5),
       decoration: BoxDecoration(
@@ -58,7 +58,7 @@ class OnboardingInlineError extends StatelessWidget {
             child: Text(
               message,
               style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                color: context.omniPalette.textPrimary,
+                color: context.clawbotPalette.textPrimary,
                 height: 1.5,
               ),
             ),
@@ -77,7 +77,7 @@ class OnboardingLoadingRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 18),
       child: Row(
@@ -150,7 +150,7 @@ InputDecoration onboardingInputDecoration(
   String? helper,
   Widget? suffix,
 }) {
-  final palette = context.omniPalette;
+  final palette = context.clawbotPalette;
   final border = OutlineInputBorder(
     borderRadius: BorderRadius.circular(14),
     borderSide: BorderSide(color: palette.borderSubtle),

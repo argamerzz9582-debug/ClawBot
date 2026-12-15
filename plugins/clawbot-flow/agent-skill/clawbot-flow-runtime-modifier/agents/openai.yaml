@@ -1,0 +1,4 @@
+interface:
+  display_name: "ClawBotFlow Runtime Modifier"
+  short_description: "Safely edit and reload ClawBotFlow Python runtime"
+  default_prompt: "Use $clawbot-flow-runtime-modifier to inspect and safely update an ClawBotFlow Python planner file."

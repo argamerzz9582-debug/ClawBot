@@ -15,10 +15,10 @@ with agent_database_snapshot(a.serial) as db:
         if tool.get('toolName')!='file_read' or tool.get('success') is not True:continue
         args=tool.get('args',{});args=json.loads(args) if isinstance(args,str) else args
         path=args.get('path','')
-        if path.startswith('/workspace/.omnibot/attachments/') and path.endswith(name):reads.append((tool,path))
+        if path.startswith('/workspace/.clawbot/attachments/') and path.endswith(name):reads.append((tool,path))
     assert len(reads)==1,'Expected one successful model tool read of the staged fixture'
     tool,path=reads[0];assert expected.decode().strip() in tool.get('rawResultJson',''),'Tool did not return fixture bytes'
     for target in [refs[0]['path'],path.replace('/workspace/','workspace/',1)]:
-        data=subprocess.check_output(['adb','-s',a.serial,'exec-out','run-as','cn.com.omnimind.bot','cat',target],timeout=30)
+        data=subprocess.check_output(['adb','-s',a.serial,'exec-out','run-as','com.clawbot.ai','cat',target],timeout=30)
         assert data==expected,'Referenced file differs from fixture'
     print(json.dumps({'passed':True,'userEntryId':a.entry,'toolCallId':tool['toolCallId'],'sessionId':tool['sessionId'],'turnId':tool['turnId'],'bytes':len(expected),'sha256':hashlib.sha256(expected).hexdigest(),'historyReferenceAndWorkspaceCopyReadable':True,'modelToolReadReturnedFixture':True}))

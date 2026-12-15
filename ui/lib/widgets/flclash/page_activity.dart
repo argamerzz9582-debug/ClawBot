@@ -1,7 +1,7 @@
 // Page activity/keep-alive boundary adapted from FlClash lib/ui/inherited.dart,
 // lib/widgets/active_polling.dart and lib/pages/home.dart at
 // 7fd417fb9a9a277c6a9339a8ac87f907df7c25f7. The settle-aware UI work gate is an
-// OmnibotApp adaptation; it never owns or delays ACP/runtime business events.
+// ClawBotApp adaptation; it never owns or delays ACP/runtime business events.
 // See docs/third-party/flclash-NOTICE.md. SPDX-License-Identifier: GPL-3.0-only
 // ignore_for_file: prefer_initializing_formals
 import 'dart:async';

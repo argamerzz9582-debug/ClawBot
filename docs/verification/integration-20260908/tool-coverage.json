@@ -216,7 +216,7 @@
     {
       "name": "tools_search",
       "deviceEvidence": "session-tools-provider.jsonl",
-      "deviceStatus": "not advertised by current Xiaowan; deliberate legacy call rejected and task recovered"
+      "deviceStatus": "not advertised by current ClawBot; deliberate legacy call rejected and task recovered"
     },
     {
       "name": "vlm_task",

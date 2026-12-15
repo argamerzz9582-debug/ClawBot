@@ -1,6 +1,6 @@
 import 'dart:io';
 
-import 'package:ui/services/omnibot_resource_service.dart';
+import 'package:ui/services/clawbot_resource_service.dart';
 
 class WorkspaceMountEntry {
   final String alias;
@@ -24,9 +24,9 @@ class WorkspaceMountEntry {
 
 class WorkspaceMountService {
   static Future<List<WorkspaceMountEntry>> listMountedDirectories() async {
-    await OmnibotResourceService.ensureWorkspacePathsLoaded();
+    await ClawBotResourceService.ensureWorkspacePathsLoaded();
     return listMountedDirectoriesSync(
-      rootPath: OmnibotResourceService.rootPath,
+      rootPath: ClawBotResourceService.rootPath,
     );
   }
 
@@ -128,11 +128,11 @@ class WorkspaceMountService {
     required String sourcePath,
     required String alias,
   }) async {
-    await OmnibotResourceService.ensureWorkspacePathsLoaded();
+    await ClawBotResourceService.ensureWorkspacePathsLoaded();
     return mountDirectorySync(
       sourcePath: sourcePath,
       alias: alias,
-      rootPath: OmnibotResourceService.rootPath,
+      rootPath: ClawBotResourceService.rootPath,
     );
   }
 
@@ -150,21 +150,21 @@ class WorkspaceMountService {
 
     final sourceDirectory = Directory(_normalizePath(sourcePath));
     if (!sourceDirectory.existsSync()) {
-      throw ArgumentError('目录不存在：${sourceDirectory.path}');
+      throw ArgumentError('The directory does not exist: ${sourceDirectory.path}');
     }
     if (FileSystemEntity.typeSync(sourceDirectory.path) !=
         FileSystemEntityType.directory) {
-      throw ArgumentError('仅支持挂载文件夹：${sourceDirectory.path}');
+      throw ArgumentError('Only mount folders are supported: ${sourceDirectory.path}');
     }
 
     final canonicalRoot = _resolveExistingDirectoryPath(normalizedRoot);
     final canonicalSource = _resolveExistingDirectoryPath(sourceDirectory.path);
     if (canonicalSource == canonicalRoot ||
         canonicalSource.startsWith('$canonicalRoot/')) {
-      throw ArgumentError('不能把 workspace 目录自身再次挂载到 /workspace。');
+      throw ArgumentError('The workspace directory itself cannot be mounted again to /workspace.');
     }
     if (canonicalRoot.startsWith('$canonicalSource/')) {
-      throw ArgumentError('不能把 workspace 的父级目录直接挂载进 /workspace。');
+      throw ArgumentError('The parent directory of workspace cannot be mounted directly into /workspace.');
     }
 
     final linkPath = _normalizePath('$canonicalRoot/$normalizedAlias');
@@ -181,7 +181,7 @@ class WorkspaceMountService {
           existingMount.sourcePath == canonicalSource) {
         return existingMount;
       }
-      throw ArgumentError('/workspace/$normalizedAlias 已存在，请更换挂载名称。');
+      throw ArgumentError('/workspace/$normalizedAlias already exists, please replace the mounted name.');
     }
 
     final link = Link(linkPath);
@@ -198,7 +198,7 @@ class WorkspaceMountService {
   }
 
   static Future<void> unmountDirectory(WorkspaceMountEntry entry) async {
-    await OmnibotResourceService.ensureWorkspacePathsLoaded();
+    await ClawBotResourceService.ensureWorkspacePathsLoaded();
     unmountDirectorySync(entry.linkPath);
   }
 
@@ -206,7 +206,7 @@ class WorkspaceMountService {
     final normalizedLinkPath = _normalizePath(linkPath);
     if (FileSystemEntity.typeSync(normalizedLinkPath, followLinks: false) !=
         FileSystemEntityType.link) {
-      throw ArgumentError('挂载入口不存在：$normalizedLinkPath');
+      throw ArgumentError('The mounting entrance does not exist: $normalizedLinkPath');
     }
     Link(normalizedLinkPath).deleteSync();
   }
@@ -240,22 +240,22 @@ class WorkspaceMountService {
   static String? validateAlias(String alias) {
     final trimmed = alias.trim();
     if (trimmed.isEmpty) {
-      return '挂载名称不能为空';
+      return 'The name cannot be empty.';
     }
     if (trimmed == '.' || trimmed == '..') {
-      return '挂载名称不能为 . 或 ..';
+      return 'The mounted name cannot be. or...';
     }
     if (trimmed.contains('/')) {
-      return '挂载名称不能包含 /';
+      return 'The mounted name cannot contain /';
     }
     if (trimmed.contains('\\')) {
-      return '挂载名称不能包含 \\';
+      return 'The mounted name cannot contain \\';
     }
-    if (trimmed.contains('\u0000')) {
-      return '挂载名称包含非法字符';
+    if (trimmed.contains('\u{0000}')) {
+      return 'The mounted name contains illegal characters.';
     }
-    if (trimmed == '.omnibot' || trimmed.startsWith('.omnibot/')) {
-      return '挂载名称不能与内部目录冲突';
+    if (trimmed == '.clawbot' || trimmed.startsWith('.clawbot/')) {
+      return 'The mounted name cannot conflict with the internal directory';
     }
     return null;
   }

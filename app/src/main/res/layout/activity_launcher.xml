@@ -16,7 +16,7 @@
         android:src="@drawable/splash_logo"
         android:scaleType="centerInside" />
 
-    <!-- 应用名称 -->
+    <!-- Application name -->
     <TextView
         android:id="@+id/tv_app_name"
         android:layout_width="wrap_content"
@@ -28,7 +28,7 @@
         android:textStyle="bold"
         android:fontFamily="sans-serif-medium" />
 
-    <!-- 加载指示器 -->
+    <!-- Loading indicator -->
     <ProgressBar
         android:id="@+id/pb_loading"
         android:layout_width="32dp"
@@ -36,7 +36,7 @@
         android:layout_marginBottom="16dp"
         android:indeterminateTint="#F5F7FA" />
 
-    <!-- 加载文字 -->
+    <!-- Loading text -->
     <TextView
         android:id="@+id/tv_loading"
         android:layout_width="wrap_content"

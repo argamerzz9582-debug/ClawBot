@@ -1,22 +1,22 @@
-# 上下文圈默认零值
+# Context Circle defaults to zero
 
-用户要求：输入框保持一个圈，初始/暂无用量时默认 0，不显示问号，并重装模拟器验证。
+User requirements: the input box is kept in a circle, the default 0 is 0 when there is no use, no question mark is displayed, and the emulator verification is reinstalled.
 
-修改仅作用于展示：移除 `_ContextUsageRingButton` 的问号覆盖层；缺少有效 ratio 时仍以 0 绘制圈，默认 tooltip 为 0%。已设置上下文阈值的聊天沿用 `0 / 阈值 tokens` 展示，已有有效用量仍显示真实数值。没有写入虚构 usage，没有改变模型容量、阈值或自动压缩判断；未设置阈值的说明继续保留。
+Modifications only to display: remove the question mark overlay of `_ContextUsageRingButton`; when there is no effective ratio, the 0 drawing circle is still used, and the default tooltip is 0%. Chats that have set context thresholds are displayed with `0 / threshold tokens`, and the valid usage still shows the true value. No writing of fictitious usage, no change in model capacity, thresholds, or autocompression judgments; instructions that do not set thresholds continue to remain.
 
-## 可执行回归
+## Executable return
 
-既有 `chat_input_area_test.dart` 的大小输入框两项用例改为断言无问号、默认 0% 且长按调整仍有效；已知 0 和非零进度用例保留。与 `agent_request_card_test.dart` 一起在隔离兼容基线上实际运行 45 项通过。
+The two use cases of the size input box of the existing `chat_input_area_test.dart` are changed to assert that no question mark, default 0%, and long-term adjustment is still valid; known 0 and non-zero progress use cases are retained. With `agent_request_card_test.dart`, 45 items actually run on the isolated compatibility baseline.
 
 ```sh
 cd ui
 flutter test --no-pub test/features/home/pages/command_overlay/widgets/chat_input_area_test.dart test/features/home/pages/command_overlay/widgets/agent_request_card_test.dart
 ```
 
-## 构建边界
+## Building the Border
 
-最新主线 Flutter 3.47.2 / Dart ^3.13.0 工具链仍未就绪。本次使用隔离的 `f07a09841` 合并前基线，加入与整合分支相同的历史确认卡修复和本次零值圈修改，生成兼容验证包；不回退整合分支、不声称该包包含主线依赖升级。该基线已包含此前长上下文和抽屉按需构建修复。兼容基线离线解析使用本机旧 SDK 的依赖，不改变当前主线 lockfile。
+The latest main line Flutter 3.47.2 / Dart ^3.13.0 The toolchain is still not ready. This use of isolated `f07a09841` consolidation pre-baseline, adding the same historical confirmation card repair as the integrated branch and this zero-value circle modification to generate a compatible verification package; do not fall back on the integrated branch, do not claim that the package contains main line dependencies upgrade. This baseline already contains the previous long context and drawer build fixes on demand. Compatible with baseline offline resolution using the local old SDK dependency without changing the current main line lockfile.
 
-兼容基线 `assembleDevelopStandardDebug` 构建成功（4m57s）。APK SHA-256：`eda987e1ff23d095d92e698eb3b75fedead45140b4693dc4bec81db521766c4a`，0.6.2.2（14），`adb -s emulator-5560 install -r` 成功，已有历史保留。重装后截图检查空环无问号；UIAutomator 确认 `0 / 128,000 tokens`，长按打开 Adjust Context Threshold，未修改阈值；关闭弹层、force-stop/重新启动后仍为相同零值显示。设置页真实 usage 仍为 No data yet，证明没有为了界面零值写入虚构观测。
+Compatible with baseline `assembleDevelopStandardDebug` build success (4m57s). APK SHA-256:`eda987e1ff23d095d92e698eb3b75fedead45140b4693dc4bec81db521766c4a`,0.6.2.2(14),`adb -s emulator-5560 install -r` Success has been preserved in history. After reinstalling the screenshot to check the empty ring no question mark; UIAutomator Confirms `0 / 128,000 tokens`, long press Adjust Context Threshold, unmodified threshold; the same zero value is displayed after the bullet layer is turned off, and the force-stop/ restart is still displayed at the same zero. The set page real usage is still No data yet, which proves that no fictitious observations are written for the zero value of the interface.
 
-结构化证据见 [verification.json](artifacts/context-ring-zero-20260909/verification.json)。**待真机验证**，兼容验证不能替代新主线构建与验收；该包也未执行历史确认卡的设备专项回归。
+For structured evidence, see [verification.json](artifacts/context-ring-zero-20260909/verification.json). **Authentication of the standby machine**, compatibility verification can not replace the new main line construction and acceptance; the package also did not perform a special return of equipment for the historical confirmation card.

@@ -1,7 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:ui/widgets/omni_glass.dart';
-import 'package:ui/widgets/omni_sheet_motion.dart';
+import 'package:ui/widgets/clawbot_glass.dart';
+import 'package:ui/widgets/clawbot_sheet_motion.dart';
 import 'package:ui/widgets/flclash/liquid_glass.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:ui/features/home/pages/chat/tool_activity_utils.dart';
@@ -11,7 +11,7 @@ import 'package:ui/features/home/pages/command_overlay/widgets/history_payload_a
 import 'package:ui/models/chat_message_model.dart';
 import 'package:ui/services/agent_message_kinds.dart';
 import 'package:ui/theme/theme_context.dart';
-import 'package:ui/widgets/omni_circle_button.dart';
+import 'package:ui/widgets/clawbot_circle_button.dart';
 import 'package:ui/widgets/streaming_text.dart';
 
 /// The existing turn's historical trace, in its original arrival order.
@@ -112,7 +112,7 @@ class _AgentRunDetailsRoute extends ModalBottomSheetRoute<void> {
       _ => barrier,
     };
     return glass
-        ? wrapOmniGlassModalBarrier(dismissibleBarrier)
+        ? wrapClawBotGlassModalBarrier(dismissibleBarrier)
         : dismissibleBarrier;
   }
 }
@@ -134,7 +134,7 @@ class _AgentRunDetailsSheetState extends State<AgentRunDetailsSheet>
   static const _minimumExtent = 0.32;
   static const _maximumExtent = 0.92;
   final _extentController = DraggableScrollableController();
-  late final _elastic = OmniSheetElasticController(this);
+  late final _elastic = ClawBotSheetElasticController(this);
   ScrollController? _scrollController;
   String? _selectedMessageId;
   double _timelineOffset = 0;
@@ -214,9 +214,7 @@ class _AgentRunDetailsSheetState extends State<AgentRunDetailsSheet>
         final selected = messages
             .where((message) => message.id == _selectedMessageId)
             .firstOrNull;
-        final isEnglish =
-            Localizations.maybeLocaleOf(context)?.languageCode == 'en';
-        final palette = context.omniPalette;
+        final palette = context.clawbotPalette;
         return PopScope<void>(
           canPop: selected == null,
           onPopInvokedWithResult: (didPop, _) {
@@ -231,7 +229,7 @@ class _AgentRunDetailsSheetState extends State<AgentRunDetailsSheet>
             expand: false,
             builder: (context, scrollController) {
               _scrollController = scrollController;
-              final pane = OmniGlassSheet(
+              final pane = ClawBotGlassSheet(
                 key: ValueKey('agent-run-details-sheet-${group.taskId}'),
                 backgroundColor: palette.pageBackground,
                 borderRadius: const BorderRadius.vertical(
@@ -272,7 +270,7 @@ class _AgentRunDetailsSheetState extends State<AgentRunDetailsSheet>
                                 ),
                                 child: Row(
                                   children: [
-                                    OmniCircleButton(
+                                    ClawBotCircleButton(
                                       key: const ValueKey(
                                         'agent-run-details-back',
                                       ),
@@ -280,16 +278,14 @@ class _AgentRunDetailsSheetState extends State<AgentRunDetailsSheet>
                                       size: 40,
                                       tapTargetSize:
                                           MaterialTapTargetSize.padded,
-                                      tooltip: isEnglish
-                                          ? 'Back to steps'
-                                          : '返回过程列表',
+                                      tooltip: 'Back to steps',
                                       foregroundColor: palette.textSecondary,
                                       onPressed: _showTimeline,
                                     ),
                                     const SizedBox(width: 8),
                                     Expanded(
                                       child: Text(
-                                        _messageTitle(selected, isEnglish),
+                                        _messageTitle(selected),
                                         key: const ValueKey(
                                           'agent-run-details-title',
                                         ),
@@ -326,10 +322,7 @@ class _AgentRunDetailsSheetState extends State<AgentRunDetailsSheet>
                                 itemBuilder: (context, index) =>
                                     _AgentRunTimelineRow(
                                       message: messages[index],
-                                      title: _messageTitle(
-                                        messages[index],
-                                        isEnglish,
-                                      ),
+                                      title: _messageTitle(messages[index]),
                                       hasNext: index < messages.length - 1,
                                       onTap: () =>
                                           _selectMessage(messages[index]),
@@ -383,7 +376,7 @@ class _AgentRunDetailsSheetState extends State<AgentRunDetailsSheet>
                   ),
                 ),
               );
-              return OmniSheetElasticSurface(controller: _elastic, child: pane);
+              return ClawBotSheetElasticSurface(controller: _elastic, child: pane);
             },
           ),
         );
@@ -392,18 +385,18 @@ class _AgentRunDetailsSheetState extends State<AgentRunDetailsSheet>
   }
 }
 
-String _messageTitle(ChatMessageModel message, bool isEnglish) {
+String _messageTitle(ChatMessageModel message) {
   final card = message.cardData;
   if (card?['type'] == 'deep_thinking') {
-    return isEnglish ? 'Thinking' : '深度思考';
+    return 'Thinking';
   }
   if (isAgentToolSummaryMessage(message)) {
     if (card?['toolType'] == 'terminal') {
-      return isEnglish ? 'Run command' : '执行命令';
+      return 'Run command';
     }
     return resolveAgentToolTitle(card!);
   }
-  return isEnglish ? 'Progress update' : '过程说明';
+  return 'Progress update';
 }
 
 class _AgentRunTimelineRow extends StatelessWidget {
@@ -421,7 +414,7 @@ class _AgentRunTimelineRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     final card = message.cardData;
     final status = card?['status']?.toString().toLowerCase();
     final isTool = isAgentToolSummaryMessage(message);

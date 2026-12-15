@@ -8,13 +8,13 @@ import 'package:ui/l10n/generated/app_localizations.dart';
 import 'package:ui/l10n/legacy_text_localizer.dart';
 import 'package:ui/models/chat_message_model.dart';
 import 'package:ui/theme/app_theme.dart';
-import 'package:ui/theme/omni_theme_palette.dart';
+import 'package:ui/theme/clawbot_theme_palette.dart';
 import 'package:ui/widgets/streaming_text.dart';
-import 'package:ui/widgets/omni_glass.dart';
+import 'package:ui/widgets/clawbot_glass.dart';
 import 'package:ui/widgets/flclash/liquid_glass.dart';
 
 void main() {
-  setUp(() => LegacyTextLocalizer.setResolvedLocale(const Locale('zh')));
+  setUp(() => LegacyTextLocalizer.setResolvedLocale(const Locale('en')));
   Future<ValueNotifier<AgentRunTimelineGroup>> openSheet(
     WidgetTester tester, {
     AgentRunTimelineGroup? group,
@@ -33,7 +33,7 @@ void main() {
         theme: dark ? AppTheme.darkTheme : AppTheme.lightTheme,
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
-        locale: const Locale('zh'),
+        locale: const Locale('en'),
         builder: (context, child) =>
             LiquidGlassScope(enabled: glass, child: child!),
         home: Scaffold(
@@ -62,12 +62,12 @@ void main() {
         );
         final size = tester.getSize(sheet);
         expect(size.height, inInclusiveRange(858 * 0.48, 858 * 0.57));
-        final surface = tester.widget<OmniGlassSheet>(sheet);
+        final surface = tester.widget<ClawBotGlassSheet>(sheet);
         expect(
           surface.backgroundColor,
           dark
-              ? OmniThemePalette.dark.pageBackground
-              : OmniThemePalette.light.pageBackground,
+              ? ClawBotThemePalette.dark.pageBackground
+              : ClawBotThemePalette.light.pageBackground,
         );
         expect(
           find.byKey(const ValueKey('agent-run-details-title')),
@@ -117,8 +117,8 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.byType(BottomSheet), findsOneWidget);
       expect(tester.getRect(sheet), initialRect);
-      expect(find.text('命令'), findsOneWidget);
-      expect(find.text('输出'), findsOneWidget);
+      expect(find.text('Command'), findsOneWidget);
+      expect(find.text('Output'), findsOneWidget);
       expect(find.textContaining('git status --short'), findsOneWidget);
       expect(find.textContaining('original output'), findsOneWidget);
       expect(

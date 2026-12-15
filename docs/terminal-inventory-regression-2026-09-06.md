@@ -1,26 +1,26 @@
-# 环境检测链路修复（2026-09-06）
+# Environmental detection link repair (2026-09-06)
 
-## 边界与行为
+## Borders and behavior
 
-沿既有“EnvironmentSetupLogic → EmbeddedTerminalSetupManager → SpecialPermission → TermuxSettingPage”修改，不涉及 ACP 生命周期、配置缓存或额外重试。
+Modifications along with the existing "EnvironmentSetupLogic → EmbeddedTerminalSetupManager → SpecialPermission → TermuxSettingPage" do not involve the ACP life cycle, configuration cache, or additional retry.
 
-- `ready=true`：检测确认可用；`false`：检测确认未就绪；`null`：检测失败或未返回结果。跨原生/Flutter 边界保留这个区别，不将未知转为缺失。
-- 单个组件在独立 shell 子进程中检测。版本命令先检查退出状态，再截取首行；失败返回 ERROR，其他组件继续。基础 cwd 检测失败仍终止整次请求。
-- 解析保留空版本字段，也接受上游整体 trim 后的末行空版本；未知状态不冒充 MISSING。
-- 整体检测失败时页面显示检测错误，不展示误导性的 0/14，不全选安装；单项未知不可选择。已确认缺失项仍可选择，安装前只要求所选组件的状态有效，避免无关异常阻断安装。
-- 每次刷新重新读取，不持久缓存检测结果。页面请求序号和发行版身份共同拒绝旧结果；发行版读取也有失效边界，切换期间不发起下拉刷新。
+- `ready=true`: Detection confirmation is available; `false`: The detection confirmation is not ready; `null`: Failure to detect or failure to return results. Keep this distinction across native/Flutter boundaries and do not turn the unknown into missing.
+- A single component is detected in a separate shell subprocess. The version command first checks the exit status and then intercepts the first line; failure returns ERROR and other components continue. The basic cdD detection failure still terminates the entire request.
+- Parsing the reserved empty version field, and also accepting the last empty version of the upstream overall trim; unknown state does not imperse missing.
+- When the overall detection fails, the page shows a detection error, does not show the misleading 0/14, and does not select the installation; the individual unknown is not selected. The confirmed missing items are still optional, and only the selected components are required to be valid before installation, so as to avoid unrelated exceptions to block the installation.
+- Each refresh re-read does not last the cache detection result. The page request number and distribution identity collectively reject the old result; the distribution read also has a failure boundary, and no drop-down refresh is initiated during the switchover.
 
-## 回归覆盖
+## Back to Coverage
 
-原生 `EnvironmentSetupLogicTest.inventory*`：空版本与状态解析、失败退出码与后续组件继续、Bad substitution 隔离及空输出成功、基础 cwd 故障保持失败。
+Native `EnvironmentSetupLogicTest.inventory*`: Empty version and state resolution, failure exit code and subsequent component continuation, Bad substitution, empty output success, basic cwd failure to maintain failure.
 
-Flutter 页面/服务测试：整体检测失败不全选、仅明确缺失可选、旧发行版成功与异常均被丢弃、同发行版重复刷新、失败后刷新恢复、切换取消/失败回滚、未知字段不强转 false。
+Flutter Page/Service test: the overall detection failure is not complete, only the missing optional, the old distribution success and exception are discarded, the same release repeated refresh, the failure refresh recovery, the switch cancellation / failure rollback, the unknown field does not force false.
 
-本轮没有安装 APK 或执行真机验收；自动化测试不代表真实发行版上的安装验收。
+This round does not have APK installed or the real machine acceptance; automated testing does not represent installation acceptance on real distributions.
 
-## 执行结果
+## Results of implementation
 
-- Gradle 原生定向测试：4 项通过，包含真实 `/bin/sh` 执行；Android 主代码和测试代码编译通过。
-- Flutter 页面与服务测试：11 项通过。
-- 变更涉及的 Dart 文件分析无问题，`git diff --check` 通过。
-- 原生首轮用例因 macOS 没有 `/root` 被基础检查拦截；夹具只模拟该目录检查后重新运行通过，同时单独测试基础检查失败仍会终止，未弱化生产检查。
+- Gradle native orientation test: 4 passes, including true `/bin/sh` execution; Android The main code and test code are compiled.
+- Flutter Page and service testing: 11 passes.
+- The change involves Dart file analysis without problem, `git diff --check` passed.
+- Native first-round use cases are intercepted by a basic check because macOS does not have `/root`; the fixture only simulates the directory inspection after re-running, while the individual test basic inspection failure will still be terminated, and the production inspection will not be weakened.

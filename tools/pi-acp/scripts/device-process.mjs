@@ -8,7 +8,7 @@ export function deviceProcess(serial, distribution, command) {
   if (!/^emulator-\d+$/.test(serial || "")) throw new Error("An explicit disposable emulator is required.");
   if (!["alpine", "ubuntu"].includes(distribution)) throw new Error("Expected alpine or ubuntu.");
   const adb = process.env.ADB || "adb";
-  const pkg = "cn.com.omnimind.bot";
+  const pkg = "com.clawbot.ai";
   const apk = execFileSync(adb, ["-s", serial, "shell", "pm", "path", pkg], { encoding: "utf8", timeout: 15000 }).trim();
   if (!/^package:\/[^\n]+\/base\.apk$/.test(apk)) throw new Error("Expected one installed debug APK.");
   const nativeDir = apk.slice(8, -9) + "/lib/arm64";
@@ -19,9 +19,9 @@ mkdir -p cache/pi-acp-probe tmp
 export PREFIX=${quote(prefix)} LINKER=/system/bin/linker64
 export LD_LIBRARY_PATH="$PREFIX/local/lib" PROOT_LOADER=${quote(`${nativeDir}/libproot-loader.so`)}
 export PROOT_TMP_DIR="$PREFIX/cache/pi-acp-probe" TMPDIR="$PREFIX/tmp"
-export OMNIBOT_TERMINAL_DISTRIBUTION=${distribution} OMNIBOT_HEADLESS=1
-if [ -s "$PREFIX/local/omnibot-resolv.conf" ]; then
-  export OMNIBOT_DNS_FILE="$PREFIX/local/omnibot-resolv.conf"
+export CLAWBOT_TERMINAL_DISTRIBUTION=${distribution} CLAWBOT_HEADLESS=1
+if [ -s "$PREFIX/local/clawbot-resolv.conf" ]; then
+  export CLAWBOT_DNS_FILE="$PREFIX/local/clawbot-resolv.conf"
 fi
 exec /system/bin/sh "$PREFIX/local/bin/init-host" /bin/sh -lc ${quote(`export HOME=/root; export PATH=/root/.npm-global/bin:$PATH; ${command}`)}
 `;

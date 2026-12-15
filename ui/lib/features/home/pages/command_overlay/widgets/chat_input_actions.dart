@@ -4,9 +4,7 @@ extension _ChatInputActionSupport on _ChatInputAreaStateBase {
   Widget _buildTerminalButton({required double iconSize}) {
     return IconButton(
       padding: EdgeInsets.zero,
-      tooltip: Localizations.localeOf(context).languageCode == 'en'
-          ? 'Open terminal'
-          : '打开终端',
+      tooltip: 'Open terminal',
       iconSize: iconSize,
       icon: SizedBox(
         width: 24,
@@ -36,9 +34,9 @@ extension _ChatInputActionSupport on _ChatInputAreaStateBase {
     }
   }
 
-  /// 统一的输入框组件
+  /// Unified input box components
   Widget _buildTextField({bool multiline = false, bool expanded = false}) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     final useKeyboardNewline =
         multiline && _isIndependentSendButtonEnabledForKeyboard();
     final keyboardType = useKeyboardNewline
@@ -110,12 +108,8 @@ extension _ChatInputActionSupport on _ChatInputAreaStateBase {
               TextInputContextMenu(editableTextState: editableTextState),
           decoration: InputDecoration(
             hintText: widget.isProcessing && widget.onQueueMessage != null
-                ? (Localizations.localeOf(context).languageCode == 'en'
-                      ? 'Add a follow-up…'
-                      : '继续输入任务或补充要求…')
-                : (Localizations.localeOf(context).languageCode == 'en'
-                      ? 'Describe your task…'
-                      : '描述你的任务…'),
+                ? 'Add a follow-up…'
+                : 'Describe your task…',
             hintStyle: TextStyle(
               fontSize: multiline ? 15.0 : 14.0,
               color: hintColor,
@@ -138,8 +132,8 @@ extension _ChatInputActionSupport on _ChatInputAreaStateBase {
     );
   }
 
-  /// OpenClaw 开关按钮（位于语音按钮左侧）
-  /// 点击切换开关，长按唤出配置面板
+  /// OpenClaw Switch button (on the left side of the voice button)
+  /// Click on the switch, long press call out the configuration panel
   Widget? _buildOpenClawButton() {
     if (widget.openClawEnabled == null || widget.onToggleOpenClaw == null) {
       return null;
@@ -178,7 +172,7 @@ extension _ChatInputActionSupport on _ChatInputAreaStateBase {
     );
   }
 
-  /// 右侧发送/添加按钮
+  /// Send/Add button on the right
   Widget _buildSendButton() {
     Widget icon;
     VoidCallback? onPressed;

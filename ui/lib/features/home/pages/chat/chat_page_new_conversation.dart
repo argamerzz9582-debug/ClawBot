@@ -24,7 +24,7 @@ mixin _ChatPageNewConversationMixin on _ChatPageStateBase {
   String get _newConversationModeId =>
       _activeMode == ChatPageMode.normal && _isPureChatSelected
       ? kNewConversationPureChatModeId
-      : (_activeAcpAgentId ?? _kXiaowanAcpAgentId);
+      : (_activeAcpAgentId ?? _kClawBotAcpAgentId);
 
   @override
   Future<void> _selectNewConversationMode(String modeId) async {
@@ -77,9 +77,7 @@ mixin _ChatPageNewConversationMixin on _ChatPageStateBase {
           _harnessSwitchSendBarrier.isCurrent(generation) &&
           _showNewConversationModeSelector) {
         showToast(
-          LegacyTextLocalizer.isEnglish
-              ? 'Unable to switch conversation mode: $error'
-              : '切换会话模式失败：$error',
+          'Unable to switch conversation mode: $error',
           type: ToastType.error,
         );
       }

@@ -1,11 +1,11 @@
-import 'package:ui/widgets/omni_adaptive_layout.dart';
+import 'package:ui/widgets/clawbot_adaptive_layout.dart';
 import 'package:ui/widgets/flclash/page_activity.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:ui/l10n/l10n.dart';
-import 'package:ui/models/omni_plugin_item.dart';
-import 'package:ui/services/omni_plugin_service.dart';
+import 'package:ui/models/clawbot_plugin_item.dart';
+import 'package:ui/services/clawbot_plugin_service.dart';
 import 'package:ui/theme/theme_context.dart';
 import 'package:ui/utils/ui.dart';
 import 'package:ui/widgets/common_app_bar.dart';
@@ -22,10 +22,10 @@ class _PluginMarketPageState extends State<PluginMarketPage>
     with FlClashPageLoadMixin {
   final TextEditingController _searchController = TextEditingController();
   final FocusNode _searchFocusNode = FocusNode();
-  List<OmniPluginItem> _plugins = const <OmniPluginItem>[];
+  List<ClawBotPluginItem> _plugins = const <ClawBotPluginItem>[];
   bool _loading = true;
 
-  List<OmniPluginItem> get _visiblePlugins {
+  List<ClawBotPluginItem> get _visiblePlugins {
     final query = _searchController.text.trim().toLowerCase();
     if (query.isEmpty) return _plugins;
     return _plugins
@@ -64,7 +64,7 @@ class _PluginMarketPageState extends State<PluginMarketPage>
     if (!await waitForPageReady() || !mounted) return;
     if (await waitForPageReady() && mounted) setState(() => _loading = true);
     try {
-      final plugins = await OmniPluginService.listPlugins();
+      final plugins = await ClawBotPluginService.listPlugins();
       if (!await waitForPageReady() || !mounted) return;
       setState(() {
         _plugins = plugins
@@ -79,7 +79,7 @@ class _PluginMarketPageState extends State<PluginMarketPage>
     }
   }
 
-  Future<void> _openPlugin(OmniPluginItem plugin) async {
+  Future<void> _openPlugin(ClawBotPluginItem plugin) async {
     final changed = await context.push<bool>(
       '/home/plugin_market/${Uri.encodeComponent(plugin.id)}',
       extra: plugin,
@@ -91,14 +91,14 @@ class _PluginMarketPageState extends State<PluginMarketPage>
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     return Scaffold(
       backgroundColor: palette.pageBackground,
       appBar: CommonAppBar(
         title: context.l10n.pluginMarketTitle,
         primary: true,
       ),
-      body: OmniContentWidth(
+      body: ClawBotContentWidth(
         child: _loading
             ? const Center(child: CircularProgressIndicator())
             : SafeArea(
@@ -108,7 +108,7 @@ class _PluginMarketPageState extends State<PluginMarketPage>
                   children: [
                     Padding(
                       padding: const EdgeInsets.fromLTRB(16, 12, 16, 10),
-                      child: OmniSettingsSearchField(
+                      child: ClawBotSettingsSearchField(
                         controller: _searchController,
                         focusNode: _searchFocusNode,
                         hintText: context.l10n.pluginSearchHint,
@@ -127,7 +127,7 @@ class _PluginMarketPageState extends State<PluginMarketPage>
     );
   }
 
-  Widget _buildContent(List<OmniPluginItem> visiblePlugins) {
+  Widget _buildContent(List<ClawBotPluginItem> visiblePlugins) {
     if (_plugins.isEmpty) {
       return _buildStateList(
         icon: LucideIcons.puzzle,
@@ -149,7 +149,7 @@ class _PluginMarketPageState extends State<PluginMarketPage>
         const EdgeInsets.fromLTRB(16, 6, 16, 28),
       ),
       children: [
-        OmniSettingsGroup(
+        ClawBotSettingsGroup(
           dividerIndent: 64,
           children: [
             for (final plugin in visiblePlugins) _buildPluginTile(plugin),
@@ -159,8 +159,8 @@ class _PluginMarketPageState extends State<PluginMarketPage>
     );
   }
 
-  Widget _buildPluginTile(OmniPluginItem plugin) {
-    final palette = context.omniPalette;
+  Widget _buildPluginTile(ClawBotPluginItem plugin) {
+    final palette = context.clawbotPalette;
     final status = _statusLabel(plugin);
     final isEnabled = plugin.installed && plugin.enabled;
     final statusColor = isEnabled
@@ -277,7 +277,7 @@ class _PluginMarketPageState extends State<PluginMarketPage>
     required String title,
     String? description,
   }) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     return ListView(
       physics: const AlwaysScrollableScrollPhysics(),
       padding: edgeToEdgeScrollPadding(
@@ -320,7 +320,7 @@ class _PluginMarketPageState extends State<PluginMarketPage>
     );
   }
 
-  String _statusLabel(OmniPluginItem plugin) {
+  String _statusLabel(ClawBotPluginItem plugin) {
     if (!plugin.compatible) return context.l10n.pluginIncompatible;
     if (!plugin.installed) return context.l10n.pluginStatusNotInstalled;
     if (plugin.enabled) return context.l10n.pluginStatusEnabled;
@@ -344,7 +344,7 @@ class _PluginMarketPageState extends State<PluginMarketPage>
     return '${(bytes / 1024).toStringAsFixed(0)} KB';
   }
 
-  String _pluginDescription(OmniPluginItem plugin) {
+  String _pluginDescription(ClawBotPluginItem plugin) {
     final presented = _localized(plugin.presentation['description']);
     if (presented.isNotEmpty) return presented;
     return plugin.description.trim().isEmpty
@@ -356,13 +356,9 @@ class _PluginMarketPageState extends State<PluginMarketPage>
     if (value is String) return value.trim();
     if (value is! Map) return '';
     final localized = Map<String, dynamic>.from(value);
-    final languageCode = Localizations.localeOf(context).languageCode;
-    return (localized[languageCode] ?? localized['en'] ?? localized['zh'])
+    return (localized['en'] ?? localized['zh'])
             ?.toString()
             .trim() ??
         '';
   }
-
-  String _text(String zh, String en) =>
-      Localizations.localeOf(context).languageCode == 'en' ? en : zh;
 }

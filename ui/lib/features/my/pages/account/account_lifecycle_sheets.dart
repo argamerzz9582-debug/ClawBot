@@ -10,11 +10,8 @@ import 'package:ui/widgets/settings_detail_sheet.dart';
 class PlatformUsageSheet extends StatefulWidget {
   const PlatformUsageSheet({
     super.key,
-    required this.english,
     required this.errorMessage,
   });
-
-  final bool english;
   final String Function(PlatformException) errorMessage;
 
   @override
@@ -24,8 +21,6 @@ class PlatformUsageSheet extends StatefulWidget {
 class _PlatformUsageSheetState extends State<PlatformUsageSheet> {
   List<PlatformUsageEntry>? _entries;
   String? _error;
-
-  String _text(String zh, String en) => widget.english ? en : zh;
 
   @override
   void initState() {
@@ -46,10 +41,7 @@ class _PlatformUsageSheetState extends State<PlatformUsageSheet> {
     } catch (_) {
       if (mounted) {
         setState(() {
-          _error = _text(
-            '暂时无法读取用量，请稍后重试',
-            'Usage is temporarily unavailable. Try again later.',
-          );
+          _error = 'Usage is temporarily unavailable. Try again later.';
         });
       }
     }
@@ -59,17 +51,14 @@ class _PlatformUsageSheetState extends State<PlatformUsageSheet> {
   Widget build(BuildContext context) {
     return SettingsDetailSheet(
       key: const ValueKey('platform-usage-sheet'),
-      title: _text('最近平台用量', 'Recent platform usage'),
-      subtitle: _text(
-        '仅显示最近 20 条，额度以服务器结算为准。',
-        'Shows the latest 20 records. Server settlement is authoritative.',
-      ),
+      title: 'Recent platform usage',
+      subtitle: 'Shows the latest 20 records. Server settlement is authoritative.',
       fillAvailableHeight: true,
       headerAction: TextButton(
         key: const ValueKey('refresh-platform-usage'),
         style: settingsDetailSheetActionStyle(context),
         onPressed: _entries == null ? null : _load,
-        child: Text(_text('刷新', 'Refresh')),
+        child: Text('Refresh'),
       ),
       body: _buildBody(),
     );
@@ -81,7 +70,7 @@ class _PlatformUsageSheetState extends State<PlatformUsageSheet> {
       return _SheetMessage(
         icon: LucideIcons.circleAlert,
         message: error,
-        actionLabel: _text('重试', 'Retry'),
+        actionLabel: 'Retry',
         onAction: _load,
       );
     }
@@ -92,10 +81,7 @@ class _PlatformUsageSheetState extends State<PlatformUsageSheet> {
     if (entries.isEmpty) {
       return _SheetMessage(
         icon: LucideIcons.chartNoAxesColumnIncreasing,
-        message: _text(
-          '还没有平台用量记录。使用官方 AI 后会显示在这里。',
-          'No platform usage yet. Official AI calls will appear here.',
-        ),
+        message: 'No platform usage yet. Official AI calls will appear here.',
       );
     }
     return Column(
@@ -105,7 +91,7 @@ class _PlatformUsageSheetState extends State<PlatformUsageSheet> {
         final index = itemIndex ~/ 2;
         final entry = entries[index];
         final model = entry.model.trim().isEmpty
-            ? _text('官方模型', 'Official model')
+            ? 'Official model'
             : entry.model;
         return _PlatformUsageRow(
           key: ValueKey('platform-usage-$index'),
@@ -116,7 +102,6 @@ class _PlatformUsageSheetState extends State<PlatformUsageSheet> {
           completionTokens: entry.completionTokens,
           totalTokens: entry.totalTokens,
           quotaUsed: entry.quotaUsed,
-          english: widget.english,
         );
       }),
     );
@@ -126,11 +111,8 @@ class _PlatformUsageSheetState extends State<PlatformUsageSheet> {
 class SessionsSheet extends StatefulWidget {
   const SessionsSheet({
     super.key,
-    required this.english,
     required this.errorMessage,
   });
-
-  final bool english;
   final String Function(PlatformException) errorMessage;
 
   @override
@@ -143,8 +125,6 @@ class _SessionsSheetState extends State<SessionsSheet> {
   String? _notice;
   String? _busySessionId;
   bool _revokingAll = false;
-
-  String _text(String zh, String en) => widget.english ? en : zh;
   bool get _busy => _busySessionId != null || _revokingAll;
 
   @override
@@ -175,10 +155,7 @@ class _SessionsSheetState extends State<SessionsSheet> {
     } catch (_) {
       if (mounted) {
         setState(() {
-          _error = _text(
-            '暂时无法读取登录设备，请稍后重试',
-            'Signed-in devices are temporarily unavailable. Try again later.',
-          );
+          _error = 'Signed-in devices are temporarily unavailable. Try again later.';
         });
       }
     }
@@ -189,18 +166,15 @@ class _SessionsSheetState extends State<SessionsSheet> {
       context: context,
       builder: (sheetContext) => SettingsDetailSheet(
         key: ValueKey('revoke-session-sheet-${session.id}'),
-        title: _text('退出这个设备？', 'Sign out this device?'),
+        title: 'Sign out this device?',
         body: Text(
-          _text(
-            '这个设备需要重新输入邮箱和密码才能使用账号。',
-            'This device must sign in again with the email and password.',
-          ),
+          'This device must sign in again with the email and password.',
         ),
         actions: [
           TextButton(
             style: settingsDetailSheetActionStyle(sheetContext),
             onPressed: () => Navigator.pop(sheetContext, false),
-            child: Text(_text('取消', 'Cancel')),
+            child: Text('Cancel'),
           ),
           TextButton(
             key: const ValueKey('confirm-revoke-session'),
@@ -209,7 +183,7 @@ class _SessionsSheetState extends State<SessionsSheet> {
               foregroundColor: Theme.of(sheetContext).colorScheme.error,
             ),
             onPressed: () => Navigator.pop(sheetContext, true),
-            child: Text(_text('确认退出', 'Sign out')),
+            child: Text('Sign out'),
           ),
         ],
       ),
@@ -228,7 +202,7 @@ class _SessionsSheetState extends State<SessionsSheet> {
             ?.where((item) => item.id != session.id)
             .toList(growable: false);
         _busySessionId = null;
-        _notice = _text('已退出该设备', 'Device signed out');
+        _notice = 'Device signed out';
       });
     } on PlatformException catch (error) {
       if (!mounted) return;
@@ -240,10 +214,7 @@ class _SessionsSheetState extends State<SessionsSheet> {
       if (!mounted) return;
       setState(() {
         _busySessionId = null;
-        _error = _text(
-          '退出设备失败，请稍后重试',
-          'Could not sign out the device. Try again later.',
-        );
+        _error = 'Could not sign out the device. Try again later.';
       });
     }
   }
@@ -253,18 +224,15 @@ class _SessionsSheetState extends State<SessionsSheet> {
       context: context,
       builder: (sheetContext) => SettingsDetailSheet(
         key: const ValueKey('revoke-other-sessions-sheet'),
-        title: _text('退出全部其他设备？', 'Sign out all other devices?'),
+        title: 'Sign out all other devices?',
         body: Text(
-          _text(
-            '当前设备会保持登录，其他设备都需要重新登录。',
-            'This device stays signed in. Other devices must sign in again.',
-          ),
+          'This device stays signed in. Other devices must sign in again.',
         ),
         actions: [
           TextButton(
             style: settingsDetailSheetActionStyle(sheetContext),
             onPressed: () => Navigator.pop(sheetContext, false),
-            child: Text(_text('取消', 'Cancel')),
+            child: Text('Cancel'),
           ),
           TextButton(
             key: const ValueKey('confirm-revoke-other-sessions'),
@@ -273,7 +241,7 @@ class _SessionsSheetState extends State<SessionsSheet> {
               foregroundColor: Theme.of(sheetContext).colorScheme.error,
             ),
             onPressed: () => Navigator.pop(sheetContext, true),
-            child: Text(_text('全部退出', 'Sign out all')),
+            child: Text('Sign out all'),
           ),
         ],
       ),
@@ -292,10 +260,7 @@ class _SessionsSheetState extends State<SessionsSheet> {
             ?.where((session) => session.current)
             .toList(growable: false);
         _revokingAll = false;
-        _notice = _text(
-          '已退出 $revoked 个其他设备',
-          'Signed out $revoked other device(s)',
-        );
+        _notice = 'Signed out $revoked other device(s)';
       });
     } on PlatformException catch (error) {
       if (!mounted) return;
@@ -307,10 +272,7 @@ class _SessionsSheetState extends State<SessionsSheet> {
       if (!mounted) return;
       setState(() {
         _revokingAll = false;
-        _error = _text(
-          '退出其他设备失败，请稍后重试',
-          'Could not sign out other devices. Try again later.',
-        );
+        _error = 'Could not sign out other devices. Try again later.';
       });
     }
   }
@@ -322,11 +284,8 @@ class _SessionsSheetState extends State<SessionsSheet> {
         sessions?.any((session) => !session.current) ?? false;
     return SettingsDetailSheet(
       key: const ValueKey('account-sessions-sheet'),
-      title: _text('登录设备', 'Signed-in devices'),
-      subtitle: _text(
-        '服务目前仅记录登录时间，暂不读取设备名称。',
-        'The service records sign-in times without reading device names.',
-      ),
+      title: 'Signed-in devices',
+      subtitle: 'The service records sign-in times without reading device names.',
       fillAvailableHeight: true,
       body: Column(
         mainAxisSize: MainAxisSize.min,
@@ -344,7 +303,7 @@ class _SessionsSheetState extends State<SessionsSheet> {
           key: const ValueKey('refresh-account-sessions'),
           style: settingsDetailSheetActionStyle(context),
           onPressed: sessions == null || _busy ? null : _load,
-          child: Text(_text('刷新', 'Refresh')),
+          child: Text('Refresh'),
         ),
         if (hasOtherSessions)
           TextButton.icon(
@@ -360,7 +319,7 @@ class _SessionsSheetState extends State<SessionsSheet> {
                     child: CircularProgressIndicator(strokeWidth: 2),
                   )
                 : const Icon(LucideIcons.logOut, size: 16),
-            label: Text(_text('退出全部其他设备', 'Sign out all other devices')),
+            label: Text('Sign out all other devices'),
           ),
       ],
     );
@@ -374,7 +333,7 @@ class _SessionsSheetState extends State<SessionsSheet> {
       return _SheetMessage(
         icon: LucideIcons.circleAlert,
         message: _error!,
-        actionLabel: _text('重试', 'Retry'),
+        actionLabel: 'Retry',
         onAction: _load,
       );
     }
@@ -382,7 +341,7 @@ class _SessionsSheetState extends State<SessionsSheet> {
     if (sessions.isEmpty) {
       return _SheetMessage(
         icon: LucideIcons.smartphone,
-        message: _text('没有可显示的登录设备', 'No sessions to display'),
+        message: 'No sessions to display',
       );
     }
     return Column(
@@ -398,15 +357,15 @@ class _SessionsSheetState extends State<SessionsSheet> {
                   .where((candidate) => !candidate.current)
                   .length;
         final title = session.current
-            ? _text('当前设备', 'Current device')
-            : _text('其他登录设备 $otherIndex', 'Other device $otherIndex');
+            ? 'Current device'
+            : 'Other device $otherIndex';
         final busy = _busySessionId == session.id;
         return _SheetListRow(
           key: ValueKey('account-session-${session.id}'),
           icon: session.current ? LucideIcons.smartphone : LucideIcons.monitor,
           title: title,
           details: [
-            '${_text('最近活动', 'Last active')} '
+            'Last active '
                 '${formatAccountDate(session.lastUsedAt ?? session.createdAt)}',
           ],
           trailing: session.current
@@ -423,7 +382,7 @@ class _SessionsSheetState extends State<SessionsSheet> {
                           dimension: 17,
                           child: CircularProgressIndicator(strokeWidth: 2),
                         )
-                      : Text(_text('退出', 'Sign out')),
+                      : Text('Sign out'),
                 ),
         );
       }),
@@ -441,7 +400,6 @@ class _PlatformUsageRow extends StatelessWidget {
     required this.completionTokens,
     required this.totalTokens,
     required this.quotaUsed,
-    required this.english,
   });
 
   final int index;
@@ -451,13 +409,10 @@ class _PlatformUsageRow extends StatelessWidget {
   final int completionTokens;
   final int totalTokens;
   final int quotaUsed;
-  final bool english;
-
-  String _text(String zh, String en) => english ? en : zh;
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     final vendor = ModelVendorCatalog.resolve(model);
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 14),
@@ -532,7 +487,7 @@ class _PlatformUsageRow extends StatelessWidget {
                               height: 1.2,
                             ),
                             children: [
-                              TextSpan(text: '${_text('消耗', 'Used')} '),
+                              TextSpan(text: 'Used '),
                               TextSpan(
                                 text: '$quotaUsed',
                                 style: const TextStyle(
@@ -555,17 +510,17 @@ class _PlatformUsageRow extends StatelessWidget {
                   children: [
                     _UsageMetric(
                       icon: LucideIcons.arrowDownToLine,
-                      label: _text('输入', 'Input'),
+                      label: 'Input',
                       value: promptTokens,
                     ),
                     _UsageMetric(
                       icon: LucideIcons.arrowUpFromLine,
-                      label: _text('输出', 'Output'),
+                      label: 'Output',
                       value: completionTokens,
                     ),
                     _UsageMetric(
                       icon: LucideIcons.sigma,
-                      label: _text('总计', 'Total'),
+                      label: 'Total',
                       value: totalTokens,
                     ),
                   ],
@@ -592,7 +547,7 @@ class _UsageMetric extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
@@ -644,7 +599,7 @@ class _SheetListDivider extends StatelessWidget {
       child: Divider(
         height: 1,
         thickness: 1,
-        color: context.omniPalette.borderSubtle.withValues(
+        color: context.clawbotPalette.borderSubtle.withValues(
           alpha: context.isDarkTheme ? 0.5 : 0.78,
         ),
       ),
@@ -668,7 +623,7 @@ class _SheetListRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 12),
       child: Row(

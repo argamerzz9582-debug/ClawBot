@@ -17,10 +17,10 @@ import 'package:ui/widgets/flclash/tab_view.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
-  const agent = MethodChannel('cn.com.omnimind.bot/AgentRuntime');
-  const plugin = MethodChannel('cn.com.omnimind.bot/PluginPlatform');
-  const assist = MethodChannel('cn.com.omnimind.bot/AssistCoreEvent');
-  const mcp = MethodChannel('cn.com.omnimind.bot/McpServer');
+  const agent = MethodChannel('com.clawbot.ai/AgentRuntime');
+  const plugin = MethodChannel('com.clawbot.ai/PluginPlatform');
+  const assist = MethodChannel('com.clawbot.ai/AssistCoreEvent');
+  const mcp = MethodChannel('com.clawbot.ai/McpServer');
   final messenger =
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
   late List<String> reads;
@@ -31,7 +31,7 @@ void main() {
     heldCatalog = null;
     SharedPreferences.setMockInitialValues({});
     await StorageService.init();
-    LegacyTextLocalizer.setResolvedLocale(const Locale('zh'));
+    LegacyTextLocalizer.setResolvedLocale(const Locale('en'));
     messenger.setMockMethodCallHandler(agent, (call) async {
       reads.add(call.method);
       if (call.method == 'agent/list') {
@@ -285,7 +285,7 @@ Map<String, dynamic> _catalog(String name) => {
 };
 Widget _pages(ValueNotifier<int> selected) => MaterialApp(
   theme: AppTheme.lightTheme,
-  locale: const Locale('zh'),
+  locale: const Locale('en'),
   localizationsDelegates: AppLocalizations.localizationsDelegates,
   supportedLocales: AppLocalizations.supportedLocales,
   home: ValueListenableBuilder<int>(

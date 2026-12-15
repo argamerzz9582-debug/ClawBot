@@ -175,7 +175,7 @@ void main() {
           .split('Future<void> _triggerDeleteHaptic()')
           .first;
       expect(create, contains('ConversationThreadTarget.newConversation('));
-      expect(create, contains("_homeFilter.agentId ?? 'xiaowan-acp'"));
+      expect(create, contains("_homeFilter.agentId ?? 'clawbot-acp'"));
       final open = home
           .split('void _openThreadTarget(ConversationThreadTarget target) {')
           .last
@@ -296,7 +296,7 @@ void main() {
     'remote notifications and snapshots do not decide prompt termination',
     () {
       final native = File(
-        '../app/src/main/java/cn/com/omnimind/bot/agent/runtime/AgentRuntimeManager.kt',
+        '../app/src/main/java/com/clawbot/ai/agent/runtime/AgentRuntimeManager.kt',
       ).readAsStringSync();
       final notification = native
           .split('val protocolEventType = if (method == "codex/event")')

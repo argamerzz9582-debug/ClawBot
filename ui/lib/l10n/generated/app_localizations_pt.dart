@@ -28,13 +28,13 @@ class AppLocalizationsPt extends AppLocalizations {
   String get memoryShortDeleted => 'Memórias de curto prazo excluídas';
 
   @override
-  String get appName => 'Omnibot';
+  String get appName => 'ClawBot';
 
   @override
-  String get brandName => 'Omnibot';
+  String get brandName => 'ClawBot';
 
   @override
-  String get brandNameEnglish => 'Omnibot';
+  String get brandNameEnglish => 'ClawBot';
 
   @override
   String get commonLoading => 'Carregando';
@@ -71,8 +71,6 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get languageFollowSystem => 'Sistema';
 
-  @override
-  String get languageZhHans => '简体中文';
 
   @override
   String get languageEnglish => 'English';
@@ -138,7 +136,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get settingsLocalServiceSubtitle =>
-      'Acessar o MCP e o webchat do Omnibot na sua rede local';
+      'Acessar o MCP e o webchat do ClawBot na sua rede local';
 
   @override
   String get settingsAlpineTitle => 'Ambiente de Terminal';
@@ -205,7 +203,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get settingsHabitualHandRight => 'Direita';
 
   @override
-  String get settingsAboutTitle => 'Sobre o Omnibot';
+  String get settingsAboutTitle => 'Sobre o ClawBot';
 
   @override
   String get settingsHideRecentsFailed =>
@@ -496,7 +494,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get rateLimitErrorMessage =>
-      'O Omnibot está ocupado no momento. Tente novamente em instantes.';
+      'O ClawBot está ocupado no momento. Tente novamente em instantes.';
 
   @override
   String get chatHistoryArchivedTitle => 'Conversas arquivadas';
@@ -1452,7 +1450,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get aboutDescription =>
-      'O Omnibot é um assistente de IA centrado em\nconversas inteligentes, combinando compreensão semântica\ne aprendizado contínuo para ajudar no processamento\nde informações, apoio à decisão e tarefas do dia a dia.';
+      'O ClawBot é um assistente de IA centrado em\nconversas inteligentes, combinando compreensão semântica\ne aprendizado contínuo para ajudar no processamento\nde informações, apoio à decisão e tarefas do dia a dia.';
 
   @override
   String get aboutBetaProgramTitle => 'Participar dos testes beta';
@@ -1480,11 +1478,11 @@ class AppLocalizationsPt extends AppLocalizations {
       'Ao usar este aplicativo, você concorda com nossa Política de Privacidade e consente com a coleta anônima de informações de uso pelo backend do site de código aberto para aprimorar o software. Você é o único responsável por eventuais perdas ou consequências decorrentes do uso do aplicativo.';
 
   @override
-  String get aboutApkSourceOptionCnb => 'Site do Omnibot';
+  String get aboutApkSourceOptionCnb => 'Site do ClawBot';
 
   @override
   String get aboutApkSourceOptionCnbDescription =>
-      'Distribuído pelo site do Omnibot';
+      'Distribuído pelo site do ClawBot';
 
   @override
   String get aboutApkSourceOptionGithub => 'GitHub';
@@ -1705,7 +1703,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get alpineBootTasksDesc =>
-      'Ao abrir o Omnibot, as tarefas ativadas são verificadas em segundo plano e iniciadas na sessão correspondente do ReTerminal. Ideal para serviços contínuos.';
+      'Ao abrir o ClawBot, as tarefas ativadas são verificadas em segundo plano e iniciadas na sessão correspondente do ReTerminal. Ideal para serviços contínuos.';
 
   @override
   String get alpineAddTask => 'Adicionar tarefa';
@@ -1767,7 +1765,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get alpineBootAutoStart =>
-      'Iniciar automaticamente ao abrir o Omnibot';
+      'Iniciar automaticamente ao abrir o ClawBot';
 
   @override
   String get alpineDevEnv => 'Ambiente de desenvolvimento';
@@ -1819,7 +1817,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get homeDrawerAgentSection => 'Agent';
 
   @override
-  String get homeDrawerOmniAiSection => 'OmniAi';
+  String get homeDrawerClawBotAiSection => 'ClawBotAi';
 
   @override
   String get homeDrawerChatOnlySection => 'Somente chat';
@@ -1831,7 +1829,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get homeDrawerGreeting => 'Olá!';
 
   @override
-  String get homeDrawerWelcome => 'Bem-vindo ao Omnibot';
+  String get homeDrawerWelcome => 'Bem-vindo ao ClawBot';
 
   @override
   String get homeDrawerDawnGreeting => 'Madrugada';
@@ -1891,7 +1889,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get homeDrawerLunchGreeting3 => 'Sem ideia do que comer?';
 
   @override
-  String get homeDrawerLunchSub3 => 'Deixe o Omnibot recomendar para você';
+  String get homeDrawerLunchSub3 => 'Deixe o ClawBot recomendar para você';
 
   @override
   String get homeDrawerAfternoonGreeting => 'Hora de uma pausa para o café';
@@ -1940,7 +1938,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get homeDrawerNightSub3 =>
-      'Deixe o Omnibot definir um alarme para você';
+      'Deixe o ClawBot definir um alarme para você';
 
   @override
   String get homeDrawerLateNightGreeting =>

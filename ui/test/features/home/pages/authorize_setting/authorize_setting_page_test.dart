@@ -63,7 +63,7 @@ void main() {
 
     await tester.pumpWidget(
       MaterialApp(
-        locale: const Locale('zh'),
+        locale: const Locale('en'),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         theme: AppTheme.lightTheme,
@@ -72,12 +72,12 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    final entry = find.text('所有文件访问权限');
+    final entry = find.text('All files access');
     await tester.scrollUntilVisible(entry, 120);
     await tester.pumpAndSettle();
 
     expect(entry, findsOneWidget);
-    expect(find.textContaining('公共存储'), findsOneWidget);
+    expect(find.textContaining('shared device storage'), findsOneWidget);
 
     await tester.tap(entry);
     await tester.pump();
@@ -126,7 +126,7 @@ void main() {
 
       await tester.pumpWidget(
         MaterialApp(
-          locale: const Locale('zh'),
+          locale: const Locale('en'),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           theme: AppTheme.lightTheme,
@@ -136,15 +136,15 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text('3 / 4 项核心授权已就绪'), findsOneWidget);
-      expect(find.text('无障碍权限'), findsOneWidget);
+      expect(find.text('Accessibility Permission'), findsOneWidget);
 
-      await tester.tap(find.text('无障碍权限'));
+      await tester.tap(find.text('Accessibility Permission'));
       await tester.pumpAndSettle();
 
-      expect(find.text('开启位置'), findsOneWidget);
-      expect(find.textContaining('已下载的应用'), findsOneWidget);
+      expect(find.text('Where to enable it'), findsOneWidget);
+      expect(find.textContaining('Downloaded apps'), findsOneWidget);
 
-      await tester.tap(find.text('打开系统无障碍设置'));
+      await tester.tap(find.text('Open Accessibility settings'));
       await tester.pump();
       expect(
         permissionCalls.map((call) => call.method),
@@ -175,7 +175,7 @@ void main() {
           });
       await tester.pumpWidget(
         MaterialApp(
-          locale: const Locale('zh'),
+          locale: const Locale('en'),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           theme: AppTheme.lightTheme,
@@ -183,24 +183,24 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
-      final entry = find.text('局域网访问');
+      final entry = find.text('Local network');
       await tester.scrollUntilVisible(entry, 120);
       await tester.pumpAndSettle();
       final tile = find.ancestor(
         of: entry,
-        matching: find.byType(OmniSettingsTile),
+        matching: find.byType(ClawBotSettingsTile),
       );
       expect(
-        find.descendant(of: tile, matching: find.text('去开启')),
+        find.descendant(of: tile, matching: find.text('Enable')),
         findsOneWidget,
       );
 
       await tester.tap(entry);
       await tester.pumpAndSettle();
       expect(calls, contains('requestLocalNetworkPermission'));
-      expect(find.textContaining('局域网访问未授权'), findsOneWidget);
+      expect(find.textContaining('Local network access was denied'), findsOneWidget);
       expect(
-        find.descendant(of: tile, matching: find.text('去开启')),
+        find.descendant(of: tile, matching: find.text('Enable')),
         findsOneWidget,
       );
 
@@ -208,7 +208,7 @@ void main() {
       await tester.tap(entry);
       await tester.pumpAndSettle();
       expect(
-        find.descendant(of: tile, matching: find.text('已开启')),
+        find.descendant(of: tile, matching: find.text('Enabled')),
         findsOneWidget,
       );
     },

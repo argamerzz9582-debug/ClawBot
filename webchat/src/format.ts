@@ -154,11 +154,11 @@ export function modeLabel(mode?: string, agentId?: string): string {
     } as Record<string, string>)[agentId ?? ""] ?? "Agent";
   }
   return ({
-    normal: "小万",
-    chat_only: "纯聊天",
+    normal: "ClawBot",
+    chat_only: "Chat only",
     openclaw: "OpenClaw",
     subagent: "SubAgent",
-  } as Record<string, string>)[mode ?? "normal"] ?? "普通";
+  } as Record<string, string>)[mode ?? "normal"] ?? "Normal";
 }
 
 export function relativeDate(raw?: number): string {
@@ -166,9 +166,9 @@ export function relativeDate(raw?: number): string {
   if (!Number.isFinite(value) || value <= 0) return "";
   const date = new Date(value);
   const diff = Date.now() - value;
-  if (diff < 60_000) return "刚刚";
-  if (diff < 3_600_000) return `${Math.floor(diff / 60_000)} 分钟`;
-  if (diff < 86_400_000) return `${Math.floor(diff / 3_600_000)} 小时`;
+  if (diff < 60_000) return "Just now";
+  if (diff < 3_600_000) return `${Math.floor(diff / 60_000)}m ago`;
+  if (diff < 86_400_000) return `${Math.floor(diff / 3_600_000)}h ago`;
   return `${date.getMonth() + 1}-${date.getDate()}`;
 }
 

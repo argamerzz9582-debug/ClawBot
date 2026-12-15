@@ -12,7 +12,7 @@ plugins {
 }
 
 val forcedCoroutinesVersion = libs.versions.kotlinxCoroutines.get()
-val androidNdkVersion = providers.gradleProperty("OMNI_NDK_VERSION").getOrElse("28.2.13676358")
+val androidNdkVersion = providers.gradleProperty("CLAWBOT_NDK_VERSION").getOrElse("28.2.13676358")
 
 subprojects {
     repositories {

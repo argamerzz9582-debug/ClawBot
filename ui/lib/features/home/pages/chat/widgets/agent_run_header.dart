@@ -11,8 +11,8 @@ import 'package:ui/widgets/agent_brand_icon.dart';
 
 /// The single header rendered above every agent turn.
 ///
-/// There used to be two of these — one for a run in flight ("正在处理 Ns") and a
-/// different one for a run restored from history (`已处理 <elapsed>` with a fold
+/// There used to be two of these — one for a run in flight (Ns) and a
+/// different one for a run restored from history (`processed <elapsed>` with a fold
 /// chevron). Because they were separate widgets fed by separate state, a live
 /// turn could sprout one header per streamed message while a restored turn
 /// could end up with none. One widget driven by one status makes both failures
@@ -107,18 +107,14 @@ class _AgentRunHeaderState extends State<AgentRunHeader> {
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.omniPalette;
-    final isEnglish =
-        Localizations.maybeLocaleOf(context)?.languageCode == 'en';
+    final palette = context.clawbotPalette;
     final running = widget.isRunning;
     final canToggleExpanded = !running && widget.onToggleExpanded != null;
     final label = running
         ? (widget.activeToolLabel?.trim().isNotEmpty == true
               ? '${widget.activeToolLabel} · ${_elapsedSeconds}s'
-              : (isEnglish
-                    ? 'Processing ${_elapsedSeconds}s'
-                    : '正在处理 ${_elapsedSeconds}s'))
-        : _finishedLabel(isEnglish);
+              : 'Processing ${_elapsedSeconds}s')
+        : _finishedLabel();
     final labelColor = running
         ? palette.textTertiary
         : (widget.expanded ? palette.textSecondary : palette.textTertiary);
@@ -233,12 +229,12 @@ class _AgentRunHeaderState extends State<AgentRunHeader> {
     );
   }
 
-  String _finishedLabel(bool isEnglish) {
+  String _finishedLabel() {
     final base = widget.status == AgentRunStatus.failed
-        ? (isEnglish ? 'Failed' : '执行失败')
+        ? 'Failed'
         : widget.status == AgentRunStatus.cancelled
-        ? (isEnglish ? 'Cancelled' : '已取消')
-        : (isEnglish ? 'Processed' : '已处理');
+        ? 'Cancelled'
+        : 'Processed';
     final elapsed = _formatElapsed(_elapsedSeconds);
     return elapsed.isEmpty ? base : '$base  $elapsed';
   }
@@ -259,7 +255,7 @@ class AgentRunAvatar extends StatelessWidget {
       );
     }
 
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     final backgroundColor = context.isDarkTheme
         ? palette.surfaceSecondary.withValues(alpha: 0.66)
         : palette.surfaceElevated.withValues(alpha: 0.92);

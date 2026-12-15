@@ -1,0 +1,22 @@
+[
+  {
+    "id": "168d7062441bd7396acb0adf",
+    "source": "|🌇傍晚| ☁️多云 |32°C |35°C |↖ 6-11 __PH0__| 7% |",
+    "error": "Error: residual Han\n    at translatePlainProse (file:///home/user/ClawBot/scripts/localization/translate_worker.mjs:342:26)\n    at async translateBySpans (file:///home/user/ClawBot/scripts/localization/translate_worker.mjs:367:17)\n    at async translateFragment (file:///home/user/ClawBot/scripts/localization/translate_worker.mjs:476:39)\n    at async Promise.allSettled (index 42)\n    at async file:///home/user/ClawBot/scripts/localization/translate_worker.mjs:516:21"
+  },
+  {
+    "id": "19d90bf087e756531435913f",
+    "source": "|🌙 夜间|🌧️局部小雨| 28°C| 31°C| ↖7-18 __PH0__ | 42% |",
+    "error": "Error: translation too short: Han=2 letters=0\n    at translatePlainProse (file:///home/user/ClawBot/scripts/localization/translate_worker.mjs:342:26)\n    at async translateBySpans (file:///home/user/ClawBot/scripts/localization/translate_worker.mjs:367:17)\n    at async translateFragment (file:///home/user/ClawBot/scripts/localization/translate_worker.mjs:476:39)\n    at async Promise.allSettled (index 2)\n    at async file:///home/user/ClawBot/scripts/localization/translate_worker.mjs:516:21"
+  },
+  {
+    "id": "43bdadb9794a24751883d132",
+    "source": "😀中",
+    "error": "Error: translation too short: Han=1 letters=0\n    at translatePlainProse (file:///home/user/ClawBot/scripts/localization/translate_worker.mjs:342:26)\n    at async translateBySpans (file:///home/user/ClawBot/scripts/localization/translate_worker.mjs:371:15)\n    at async translateFragment (file:///home/user/ClawBot/scripts/localization/translate_worker.mjs:476:39)\n    at async Promise.allSettled (index 10)\n    at async file:///home/user/ClawBot/scripts/localization/translate_worker.mjs:516:21"
+  },
+  {
+    "id": "a5ceb17ce7685c6d08c1d42e",
+    "source": "|🌅早上 |☀️晴 | 28°C | 30°C | ←6-7 __PH0__ |4% ||☀️ 中午| ☁️ 多云 |33°C |35°C |↖ __PH1__ |9% |",
+    "error": "Error: residual Han\n    at translatePlainProse (file:///home/user/ClawBot/scripts/localization/translate_worker.mjs:342:26)\n    at async translateBySpans (file:///home/user/ClawBot/scripts/localization/translate_worker.mjs:367:17)\n    at async translateFragment (file:///home/user/ClawBot/scripts/localization/translate_worker.mjs:476:39)\n    at async Promise.allSettled (index 22)\n    at async file:///home/user/ClawBot/scripts/localization/translate_worker.mjs:516:21"
+  }
+]

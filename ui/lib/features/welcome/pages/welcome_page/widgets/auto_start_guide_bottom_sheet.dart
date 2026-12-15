@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:ui/widgets/omni_glass.dart';
+import 'package:ui/widgets/clawbot_glass.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:ui/theme/app_colors.dart';
 import 'package:ui/widgets/gradient_button.dart';
@@ -18,13 +18,13 @@ class _GuidePageData {
   });
 }
 
-/// 自启动权限引导底部弹窗
-/// 包含三页滑动引导：1. 搜索应用启动管理 2. 开启所有开关 3. 完成设置
+/// Self-start permissions to guide the bottom pop-up window
+/// Contains three-page sliding boot: 1. Search application startup management 2. Turn on all switches 3. Complete the setup
 class AutoStartGuideBottomSheet extends StatefulWidget {
-  /// 点击"我已了解 去设置"的回调
+  /// Click on the callback "I already know to set up"
   final VoidCallback? onGoToSettings;
 
-  /// 点击"已完成"的回调
+  /// Click on the "completed" callback
   final VoidCallback? onCompleted;
 
   const AutoStartGuideBottomSheet({
@@ -33,13 +33,13 @@ class AutoStartGuideBottomSheet extends StatefulWidget {
     this.onCompleted,
   });
 
-  /// 显示自启动权限引导弹窗
+  /// Displays the self-start permissions boot pop-up window
   static Future<bool?> show(
     BuildContext context, {
     VoidCallback? onGoToSettings,
     VoidCallback? onCompleted,
   }) {
-    return showOmniGlassBottomSheet<bool>(
+    return showClawBotGlassBottomSheet<bool>(
       context: context,
       isScrollControlled: true,
       isDismissible: false,
@@ -63,18 +63,18 @@ class _AutoStartGuideBottomSheetState extends State<AutoStartGuideBottomSheet>
   final PageController _pageController = PageController(viewportFraction: 0.8);
   static const List<_GuidePageData> _guidePages = [
     _GuidePageData(
-      title: '打开"设置",搜索"应用启动管理"',
-      subtitle: '开启该权限后，可保证后台任务和浮窗交互持续运行，不会被系统识别为异常应用，您可通过搜索找到该功能',
+      title: 'Open Settings and search for "App Start Management"',
+      subtitle: 'After opening the permission, you can ensure that the background task and floating window interaction continue to run, will not be recognized as an exception application by the system, you can find the function through the search',
       imagePath: 'assets/welcome/auto_start_guide_1.png',
     ),
     _GuidePageData(
       title: '',
-      subtitle: '关闭小万右侧的"自动管理开关"(状态如图),此时会出现手动管理弹框。',
+      subtitle: 'Turn off the "Automantive Management Switch" on the right side of the ClawBot (state shown), and a manual management frame appears.',
       imagePath: 'assets/welcome/auto_start_guide_2.png',
       titleSpan: TextSpan(
         children: [
           TextSpan(
-            text: '确保" 小万 " 的启动管理为',
+            text: 'Ensure that the start-up management of "ClawBot" is',
             style: TextStyle(
               color: Colors.black,
               fontSize: 14,
@@ -83,7 +83,7 @@ class _AutoStartGuideBottomSheetState extends State<AutoStartGuideBottomSheet>
             ),
           ),
           TextSpan(
-            text: '关闭状态',
+            text: 'Closed state',
             style: TextStyle(
               color: Color(0xFFFF0000),
               fontSize: 14,
@@ -95,8 +95,8 @@ class _AutoStartGuideBottomSheetState extends State<AutoStartGuideBottomSheet>
       ),
     ),
     _GuidePageData(
-      title: '开启所有开关',
-      subtitle: '需要把所有的启动开关和后台活动开关都开启,小万就能随时陪着你啦!',
+      title: 'Turn on all switches.',
+      subtitle: 'All the start switches and background active switches need to be turned on, and ClawBot can accompany you at any time!',
       imagePath: 'assets/welcome/auto_start_guide_3.png',
     ),
   ];
@@ -118,7 +118,7 @@ class _AutoStartGuideBottomSheetState extends State<AutoStartGuideBottomSheet>
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
-    // 当应用从后台恢复时，显示"已完成"按钮
+    // When the app recovers from the background, the "Completed" button appears
     if (state == AppLifecycleState.resumed) {
       if (mounted) {
         setState(() {
@@ -137,16 +137,16 @@ class _AutoStartGuideBottomSheetState extends State<AutoStartGuideBottomSheet>
   Widget build(BuildContext context) {
     final bottomInset = MediaQuery.of(context).padding.bottom;
 
-    return OmniGlassSheet(
+    return ClawBotGlassSheet(
       backgroundColor: AppColors.background,
       borderRadius: const BorderRadius.vertical(top: Radius.circular(22)),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          // 标题栏
+          // Title column
           _buildHeader(),
           const SizedBox(height: 16),
-          // 内容区域
+          // Content area
           Column(
             children: [
               _buildGuideTextSection(),
@@ -171,14 +171,14 @@ class _AutoStartGuideBottomSheetState extends State<AutoStartGuideBottomSheet>
           _buildSlideHint(),
           const SizedBox(height: 24),
           _buildBottomButton(),
-          // 安全区域
+          // Safe area
           SizedBox(height: bottomInset + 12),
         ],
       ),
     );
   }
 
-  /// 构建标题栏
+  /// Build the title bar
   Widget _buildHeader() {
     return Padding(
       padding: const EdgeInsets.fromLTRB(24, 24, 16, 0),
@@ -186,7 +186,7 @@ class _AutoStartGuideBottomSheetState extends State<AutoStartGuideBottomSheet>
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           const Text(
-            '应用启动管理',
+            'Application Start Management',
             style: TextStyle(
               fontSize: 16,
               fontWeight: FontWeight.w500,
@@ -197,7 +197,7 @@ class _AutoStartGuideBottomSheetState extends State<AutoStartGuideBottomSheet>
           GestureDetector(
             onTap: () => Navigator.of(context).pop(),
             child: Text(
-              '稍后设置',
+              'Set up later.',
               style: TextStyle(
                 color: Colors.black.withOpacity(0.50),
                 fontSize: 12,
@@ -211,7 +211,7 @@ class _AutoStartGuideBottomSheetState extends State<AutoStartGuideBottomSheet>
     );
   }
 
-  /// 文案区域根据当前页切换
+  /// Copy area to switch according to the current page
   Widget _buildGuideTextSection() {
     final page = _guidePages[_currentPage];
 
@@ -220,7 +220,7 @@ class _AutoStartGuideBottomSheetState extends State<AutoStartGuideBottomSheet>
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // 标题
+          // Title
           page.titleSpan != null
               ? Text.rich(page.titleSpan!)
               : Text(
@@ -233,7 +233,7 @@ class _AutoStartGuideBottomSheetState extends State<AutoStartGuideBottomSheet>
                   ),
                 ),
           const SizedBox(height: 4),
-          // 副标题
+          // Subtitle
           SizedBox(
             height: 36,
             child: Text(
@@ -252,7 +252,7 @@ class _AutoStartGuideBottomSheetState extends State<AutoStartGuideBottomSheet>
     );
   }
 
-  /// 图片区域仅保留在 PageView 中
+  ///The image area is reserved only in PageView
   Widget _buildGuideImagePage(String imagePath) {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 12),
@@ -282,7 +282,7 @@ class _AutoStartGuideBottomSheetState extends State<AutoStartGuideBottomSheet>
     );
   }
 
-  /// 构建滑动提示
+  /// Build a sliding prompt
   Widget _buildSlideHint() {
     return Padding(
       padding: const EdgeInsets.only(top: 4),
@@ -292,7 +292,7 @@ class _AutoStartGuideBottomSheetState extends State<AutoStartGuideBottomSheet>
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   const Text(
-                    '滑动查看下一页',
+                    'Swipe to see the next page',
                     style: TextStyle(
                       fontSize: 12,
                       fontWeight: FontWeight.w400,
@@ -314,7 +314,7 @@ class _AutoStartGuideBottomSheetState extends State<AutoStartGuideBottomSheet>
     );
   }
 
-  /// 构建底部按钮
+  //Build the bottom button
   Widget _buildBottomButton() {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 24),
@@ -332,7 +332,7 @@ class _AutoStartGuideBottomSheetState extends State<AutoStartGuideBottomSheet>
                 ),
                 alignment: Alignment.center,
                 child: const Text(
-                  '去设置',
+                  'Go to Set',
                   style: TextStyle(
                     fontSize: 14,
                     fontWeight: FontWeight.w400,
@@ -348,7 +348,7 @@ class _AutoStartGuideBottomSheetState extends State<AutoStartGuideBottomSheet>
             child: Opacity(
               opacity: _showCompletedButton ? 1 : 0.5,
               child: GradientButton(
-                text: '我已开启',
+                text: 'I have opened.',
                 width: double.infinity,
                 height: 40,
                 borderRadius: 8,

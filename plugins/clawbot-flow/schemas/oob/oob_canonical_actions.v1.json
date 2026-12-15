@@ -1,0 +1,709 @@
+{
+  "schema_version": "oob.canonical_actions.v1",
+  "root_tool": "tool",
+  "root_args": "args",
+  "tools": [
+    {
+      "name": "click",
+      "kind": "action",
+      "ui_label": {
+        "zh_cn": "Click",
+        "en_us": "Click"
+      },
+      "description": {
+        "zh_cn": "Tap a visible target; x and y are required, while target_description is optional.",
+        "en_us": "Tap a visible target; x and y are required, while target_description is optional."
+      },
+      "prompt_guide": {
+        "zh_cn": "- click(target_description?, x, y): Tap a visible target; x/y are required 0..1000 relative coordinates, and target_description is an optional grounding hint.",
+        "en_us": "- click(target_description?, x, y): Tap a visible target; x/y are required 0..1000 relative coordinates, and target_description is an optional grounding hint."
+      },
+      "recordable": true,
+      "coordinate_action": true,
+      "point_target_action": true,
+      "args": [
+        {
+          "name": "target_description",
+          "type": "string",
+          "persisted": false,
+          "description": {
+            "zh_cn": "Optional. Description of the target to tap, used as a grounding hint.",
+            "en_us": "Optional. Description of the target to tap, used as a grounding hint."
+          }
+        },
+        {
+          "name": "node_id",
+          "type": "string",
+          "persisted": false,
+          "description": {
+            "zh_cn": "Optional. Confirmed accessibility node id from live XML.",
+            "en_us": "Optional. Confirmed accessibility node id from live XML."
+          }
+        },
+        {
+          "name": "node_resource_id",
+          "type": "string",
+          "persisted": false,
+          "description": {
+            "zh_cn": "Optional. Android resource-id captured from recording or XML grounding, used for replay targeting diagnostics and transfer.",
+            "en_us": "Optional. Android resource-id captured from recording or XML grounding, used for replay targeting diagnostics and transfer."
+          }
+        },
+        {
+          "name": "x",
+          "type": "number",
+          "required": true,
+          "description": {
+            "zh_cn": "Required 0..1000 relative X coordinate of the tap target; decoded to absolute screen pixels before execution.",
+            "en_us": "Required 0..1000 relative X coordinate of the tap target; decoded to absolute screen pixels before execution."
+          },
+          "minimum": 0,
+          "maximum": 1000
+        },
+        {
+          "name": "y",
+          "type": "number",
+          "required": true,
+          "description": {
+            "zh_cn": "Required 0..1000 relative Y coordinate of the tap target; decoded to absolute screen pixels before execution.",
+            "en_us": "Required 0..1000 relative Y coordinate of the tap target; decoded to absolute screen pixels before execution."
+          },
+          "minimum": 0,
+          "maximum": 1000
+        }
+      ]
+    },
+    {
+      "name": "long_press",
+      "kind": "action",
+      "ui_label": {
+        "zh_cn": "Long press",
+        "en_us": "Long press"
+      },
+      "description": {
+        "zh_cn": "Long-press a target.",
+        "en_us": "Long-press a target."
+      },
+      "prompt_guide": {
+        "zh_cn": "- long_press(target_description?, x, y): Long-press a target; x/y are required 0..1000 relative coordinates, and target_description is an optional grounding hint.",
+        "en_us": "- long_press(target_description?, x, y): Long-press a target; x/y are required 0..1000 relative coordinates, and target_description is an optional grounding hint."
+      },
+      "recordable": true,
+      "coordinate_action": true,
+      "point_target_action": true,
+      "args": [
+        {
+          "name": "target_description",
+          "type": "string",
+          "persisted": false,
+          "description": {
+            "zh_cn": "Optional. Description of the target to long-press, used as a grounding hint.",
+            "en_us": "Optional. Description of the target to long-press, used as a grounding hint."
+          }
+        },
+        {
+          "name": "node_id",
+          "type": "string",
+          "persisted": false,
+          "description": {
+            "zh_cn": "Optional. Confirmed accessibility node id from live XML.",
+            "en_us": "Optional. Confirmed accessibility node id from live XML."
+          }
+        },
+        {
+          "name": "node_resource_id",
+          "type": "string",
+          "persisted": false,
+          "description": {
+            "zh_cn": "Optional. Android resource-id captured from recording or XML grounding, used for replay targeting diagnostics and transfer.",
+            "en_us": "Optional. Android resource-id captured from recording or XML grounding, used for replay targeting diagnostics and transfer."
+          }
+        },
+        {
+          "name": "x",
+          "type": "number",
+          "required": true,
+          "description": {
+            "zh_cn": "0..1000 relative X coordinate of the long press; decoded to absolute screen pixels before execution.",
+            "en_us": "0..1000 relative X coordinate of the long press; decoded to absolute screen pixels before execution."
+          },
+          "minimum": 0,
+          "maximum": 1000
+        },
+        {
+          "name": "y",
+          "type": "number",
+          "required": true,
+          "description": {
+            "zh_cn": "0..1000 relative Y coordinate of the long press; decoded to absolute screen pixels before execution.",
+            "en_us": "0..1000 relative Y coordinate of the long press; decoded to absolute screen pixels before execution."
+          },
+          "minimum": 0,
+          "maximum": 1000
+        },
+        {
+          "name": "duration_ms",
+          "type": "integer",
+          "description": {
+            "zh_cn": "Long-press duration in milliseconds.",
+            "en_us": "Long-press duration in milliseconds."
+          },
+          "minimum": 0
+        }
+      ]
+    },
+    {
+      "name": "input_text",
+      "kind": "action",
+      "ui_label": {
+        "zh_cn": "Input text",
+        "en_us": "Input text"
+      },
+      "description": {
+        "zh_cn": "Type text into a visible input target; text, x, and y are required, while target_description is optional.",
+        "en_us": "Type text into a visible input target; text, x, and y are required, while target_description is optional."
+      },
+      "prompt_guide": {
+        "zh_cn": "- input_text(target_description?, text, x, y): Type into an input field; text and x/y are required, and target_description is an optional grounding hint.",
+        "en_us": "- input_text(target_description?, text, x, y): Type into an input field; text and x/y are required, and target_description is an optional grounding hint."
+      },
+      "recordable": true,
+      "coordinate_action": true,
+      "args": [
+        {
+          "name": "target_description",
+          "type": "string",
+          "persisted": false,
+          "description": {
+            "zh_cn": "Optional. Description of the input target, used as a grounding hint.",
+            "en_us": "Optional. Description of the input target, used as a grounding hint."
+          }
+        },
+        {
+          "name": "text",
+          "type": "string",
+          "required": true,
+          "description": {
+            "zh_cn": "Text content to type.",
+            "en_us": "Text content to type."
+          }
+        },
+        {
+          "name": "node_id",
+          "type": "string",
+          "persisted": false,
+          "description": {
+            "zh_cn": "Optional. Confirmed accessibility node id from live XML.",
+            "en_us": "Optional. Confirmed accessibility node id from live XML."
+          }
+        },
+        {
+          "name": "node_resource_id",
+          "type": "string",
+          "persisted": false,
+          "description": {
+            "zh_cn": "Optional. Android resource-id captured from recording or XML grounding, used for replay targeting diagnostics and transfer.",
+            "en_us": "Optional. Android resource-id captured from recording or XML grounding, used for replay targeting diagnostics and transfer."
+          }
+        },
+        {
+          "name": "x",
+          "type": "number",
+          "required": true,
+          "persisted": false,
+          "description": {
+            "zh_cn": "Required 0..1000 relative X coordinate of the input target center; decoded to absolute screen pixels before execution.",
+            "en_us": "Required 0..1000 relative X coordinate of the input target center; decoded to absolute screen pixels before execution."
+          },
+          "minimum": 0,
+          "maximum": 1000
+        },
+        {
+          "name": "y",
+          "type": "number",
+          "required": true,
+          "persisted": false,
+          "description": {
+            "zh_cn": "Required 0..1000 relative Y coordinate of the input target center; decoded to absolute screen pixels before execution.",
+            "en_us": "Required 0..1000 relative Y coordinate of the input target center; decoded to absolute screen pixels before execution."
+          },
+          "minimum": 0,
+          "maximum": 1000
+        }
+      ]
+    },
+    {
+      "name": "swipe",
+      "kind": "action",
+      "ui_label": {
+        "zh_cn": "Swipe",
+        "en_us": "Swipe"
+      },
+      "description": {
+        "zh_cn": "Swipe in a direction on the screen or inside a scrollable region.",
+        "en_us": "Swipe in a direction on the screen or inside a scrollable region."
+      },
+      "prompt_guide": {
+        "zh_cn": "- swipe(target_description?, direction, x1, y1, x2, y2, duration_ms?): Swipe on the screen or a target scrollable region; direction and x1/y1/x2/y2 are required, and target_description is an optional grounding hint.",
+        "en_us": "- swipe(target_description?, direction, x1, y1, x2, y2, duration_ms?): Swipe on the screen or a target scrollable region; direction and x1/y1/x2/y2 are required, and target_description is an optional grounding hint."
+      },
+      "recordable": true,
+      "coordinate_action": true,
+      "args": [
+        {
+          "name": "target_description",
+          "type": "string",
+          "persisted": false,
+          "description": {
+            "zh_cn": "Optional. Description of what this swipe action is trying to browse or locate, used as a grounding hint.",
+            "en_us": "Optional. Description of what this swipe action is trying to browse or locate, used as a grounding hint."
+          }
+        },
+        {
+          "name": "direction",
+          "type": "string",
+          "required": true,
+          "description": {
+            "zh_cn": "Swipe direction.",
+            "en_us": "Swipe direction."
+          },
+          "enum_values": [
+            "up",
+            "down",
+            "left",
+            "right"
+          ]
+        },
+        {
+          "name": "x",
+          "type": "number",
+          "persisted": false,
+          "description": {
+            "zh_cn": "Optional 0..1000 relative swipe anchor X coordinate; when omitted, the runtime uses a safe fallback region.",
+            "en_us": "Optional 0..1000 relative swipe anchor X coordinate; when omitted, the runtime uses a safe fallback region."
+          },
+          "minimum": 0,
+          "maximum": 1000
+        },
+        {
+          "name": "y",
+          "type": "number",
+          "persisted": false,
+          "description": {
+            "zh_cn": "Optional 0..1000 relative swipe anchor Y coordinate; when omitted, the runtime uses a safe fallback region.",
+            "en_us": "Optional 0..1000 relative swipe anchor Y coordinate; when omitted, the runtime uses a safe fallback region."
+          },
+          "minimum": 0,
+          "maximum": 1000
+        },
+        {
+          "name": "distance",
+          "type": "number",
+          "persisted": false,
+          "description": {
+            "zh_cn": "Optional swipe distance using the 0..1000 relative coordinate scale.",
+            "en_us": "Optional swipe distance using the 0..1000 relative coordinate scale."
+          },
+          "minimum": 0,
+          "maximum": 1000
+        },
+        {
+          "name": "x1",
+          "type": "number",
+          "required": true,
+          "description": {
+            "zh_cn": "Start 0..1000 relative X coordinate; decoded to absolute screen pixels before execution.",
+            "en_us": "Start 0..1000 relative X coordinate; decoded to absolute screen pixels before execution."
+          },
+          "minimum": 0,
+          "maximum": 1000
+        },
+        {
+          "name": "y1",
+          "type": "number",
+          "required": true,
+          "description": {
+            "zh_cn": "Start 0..1000 relative Y coordinate; decoded to absolute screen pixels before execution.",
+            "en_us": "Start 0..1000 relative Y coordinate; decoded to absolute screen pixels before execution."
+          },
+          "minimum": 0,
+          "maximum": 1000
+        },
+        {
+          "name": "x2",
+          "type": "number",
+          "required": true,
+          "description": {
+            "zh_cn": "End 0..1000 relative X coordinate; decoded to absolute screen pixels before execution.",
+            "en_us": "End 0..1000 relative X coordinate; decoded to absolute screen pixels before execution."
+          },
+          "minimum": 0,
+          "maximum": 1000
+        },
+        {
+          "name": "y2",
+          "type": "number",
+          "required": true,
+          "description": {
+            "zh_cn": "End 0..1000 relative Y coordinate; decoded to absolute screen pixels before execution.",
+            "en_us": "End 0..1000 relative Y coordinate; decoded to absolute screen pixels before execution."
+          },
+          "minimum": 0,
+          "maximum": 1000
+        },
+        {
+          "name": "duration_ms",
+          "type": "integer",
+          "description": {
+            "zh_cn": "Swipe duration in milliseconds.",
+            "en_us": "Swipe duration in milliseconds."
+          },
+          "minimum": 0
+        }
+      ]
+    },
+    {
+      "name": "open_app",
+      "kind": "action",
+      "ui_label": {
+        "zh_cn": "Open app",
+        "en_us": "Open app"
+      },
+      "description": {
+        "zh_cn": "Open a specific app.",
+        "en_us": "Open a specific app."
+      },
+      "prompt_guide": {
+        "zh_cn": "- open_app(package_name): Open a specific app.",
+        "en_us": "- open_app(package_name): Open a specific app."
+      },
+      "route_action": true,
+      "args": [
+        {
+          "name": "package_name",
+          "type": "string",
+          "required": true,
+          "description": {
+            "zh_cn": "Android package name of the target app.",
+            "en_us": "Android package name of the target app."
+          }
+        }
+      ]
+    },
+    {
+      "name": "press_key",
+      "kind": "action",
+      "ui_label": {
+        "zh_cn": "Press key",
+        "en_us": "Press key"
+      },
+      "description": {
+        "zh_cn": "Press one system navigation key; Enter may target a specific input field.",
+        "en_us": "Press one system navigation key; Enter may target a specific input field."
+      },
+      "prompt_guide": {
+        "zh_cn": "- press_key(key, target_description?, x?, y?): Press a system navigation key; key must be back, home, or enter.",
+        "en_us": "- press_key(key, target_description?, x?, y?): Press a system navigation key; key must be back, home, or enter."
+      },
+      "coordinate_action": true,
+      "route_action": true,
+      "args": [
+        {
+          "name": "key",
+          "type": "string",
+          "required": true,
+          "description": {
+            "zh_cn": "System key name.",
+            "en_us": "System key name."
+          },
+          "enum_values": [
+            "back",
+            "home",
+            "enter"
+          ]
+        },
+        {
+          "name": "target_description",
+          "type": "string",
+          "persisted": false,
+          "description": {
+            "zh_cn": "Optional description of the input field targeted by Enter.",
+            "en_us": "Optional description of the input field targeted by Enter."
+          }
+        },
+        {
+          "name": "node_resource_id",
+          "type": "string",
+          "persisted": false,
+          "description": {
+            "zh_cn": "Optional Android resource-id of the input field targeted by Enter.",
+            "en_us": "Optional Android resource-id of the input field targeted by Enter."
+          }
+        },
+        {
+          "name": "x",
+          "type": "number",
+          "persisted": false,
+          "description": {
+            "zh_cn": "Optional 0..1000 relative X coordinate of the input field targeted by Enter.",
+            "en_us": "Optional 0..1000 relative X coordinate of the input field targeted by Enter."
+          },
+          "minimum": 0,
+          "maximum": 1000
+        },
+        {
+          "name": "y",
+          "type": "number",
+          "persisted": false,
+          "description": {
+            "zh_cn": "Optional 0..1000 relative Y coordinate of the input field targeted by Enter.",
+            "en_us": "Optional 0..1000 relative Y coordinate of the input field targeted by Enter."
+          },
+          "minimum": 0,
+          "maximum": 1000
+        }
+      ]
+    },
+    {
+      "name": "wait",
+      "kind": "action",
+      "ui_label": {
+        "zh_cn": "Wait",
+        "en_us": "Wait"
+      },
+      "description": {
+        "zh_cn": "Wait for page loading, animation, or external state changes.",
+        "en_us": "Wait for page loading, animation, or external state changes."
+      },
+      "prompt_guide": {
+        "zh_cn": "- wait(duration_ms): Use only when the page is clearly loading, animating, or waiting for an external state change.",
+        "en_us": "- wait(duration_ms): Use only when the page is clearly loading, animating, or waiting for an external state change."
+      },
+      "model_visible": false,
+      "args": [
+        {
+          "name": "duration_ms",
+          "type": "integer",
+          "required": true,
+          "description": {
+            "zh_cn": "Wait duration in milliseconds.",
+            "en_us": "Wait duration in milliseconds."
+          },
+          "minimum": 0
+        }
+      ]
+    },
+    {
+      "name": "get_state",
+      "kind": "observe",
+      "ui_label": {
+        "zh_cn": "Get state",
+        "en_us": "Get state"
+      },
+      "description": {
+        "zh_cn": "Do not perform a UI action; refresh the current page state, package name, and Accessibility tree.",
+        "en_us": "Do not perform a UI action; refresh the current page state, package name, and Accessibility tree."
+      },
+      "prompt_guide": {
+        "zh_cn": "- Internal state refresh: the runtime reads the current page state automatically each turn; this action is not exposed to the model or frontend and does not tap, swipe, or type.",
+        "en_us": "- Internal state refresh: the runtime reads the current page state automatically each turn; this action is not exposed to the model or frontend and does not tap, swipe, or type."
+      },
+      "model_visible": false,
+      "replayable": false,
+      "editor_visible": false,
+      "args": [
+        {
+          "name": "reason",
+          "type": "string",
+          "description": {
+            "zh_cn": "Why state refresh is needed, such as previous action failed, page did not change, or current page is uncertain.",
+            "en_us": "Why state refresh is needed, such as previous action failed, page did not change, or current page is uncertain."
+          }
+        }
+      ]
+    },
+    {
+      "name": "finished",
+      "kind": "decision",
+      "ui_label": {
+        "zh_cn": "Finished",
+        "en_us": "Finished"
+      },
+      "description": {
+        "zh_cn": "End only when the current page or previous tool result directly proves the user's goal is complete.",
+        "en_us": "End only when the current page or previous tool result directly proves the user's goal is complete."
+      },
+      "prompt_guide": {
+        "zh_cn": "- finished(content?): Call only when the current page or previous tool result directly proves completion; if uncertain, continue with the next action.",
+        "en_us": "- finished(content?): Call only when the current page or previous tool result directly proves completion; if uncertain, continue with the next action."
+      },
+      "replayable": false,
+      "args_template": {
+        "content": "Done"
+      },
+      "args": [
+        {
+          "name": "content",
+          "type": "string",
+          "description": {
+            "zh_cn": "Final completion note for the user. May be empty.",
+            "en_us": "Final completion note for the user. May be empty."
+          }
+        }
+      ]
+    },
+    {
+      "name": "info",
+      "kind": "decision",
+      "ui_label": {
+        "zh_cn": "Info",
+        "en_us": "Info"
+      },
+      "description": {
+        "zh_cn": "Ask the user a question or request manual help.",
+        "en_us": "Ask the user a question or request manual help."
+      },
+      "prompt_guide": {
+        "zh_cn": "- info(value): Ask the user for information or manual assistance.",
+        "en_us": "- info(value): Ask the user for information or manual assistance."
+      },
+      "replayable": false,
+      "editor_visible": false,
+      "args": [
+        {
+          "name": "value",
+          "type": "string",
+          "required": true,
+          "description": {
+            "zh_cn": "Question to ask the user or instructions for the user to perform.",
+            "en_us": "Question to ask the user or instructions for the user to perform."
+          }
+        }
+      ]
+    },
+    {
+      "name": "feedback",
+      "kind": "decision",
+      "ui_label": {
+        "zh_cn": "Feedback",
+        "en_us": "Feedback"
+      },
+      "description": {
+        "zh_cn": "Report that the current context does not match the goal.",
+        "en_us": "Report that the current context does not match the goal."
+      },
+      "prompt_guide": {
+        "zh_cn": "- feedback(value): Ask the upper layer to re-plan.",
+        "en_us": "- feedback(value): Ask the upper layer to re-plan."
+      },
+      "replayable": false,
+      "editor_visible": false,
+      "args": [
+        {
+          "name": "value",
+          "type": "string",
+          "required": true,
+          "description": {
+            "zh_cn": "Reason for the feedback.",
+            "en_us": "Reason for the feedback."
+          }
+        }
+      ]
+    },
+    {
+      "name": "abort",
+      "kind": "decision",
+      "ui_label": {
+        "zh_cn": "Abort",
+        "en_us": "Abort"
+      },
+      "description": {
+        "zh_cn": "Abort when the task cannot continue.",
+        "en_us": "Abort when the task cannot continue."
+      },
+      "prompt_guide": {
+        "zh_cn": "- abort(value?): Abort when the task cannot continue.",
+        "en_us": "- abort(value?): Abort when the task cannot continue."
+      },
+      "replayable": false,
+      "editor_visible": false,
+      "args": [
+        {
+          "name": "value",
+          "type": "string",
+          "description": {
+            "zh_cn": "Reason for aborting the task.",
+            "en_us": "Reason for aborting the task."
+          }
+        }
+      ]
+    },
+    {
+      "name": "require_user_choice",
+      "kind": "decision",
+      "ui_label": {
+        "zh_cn": "User choice",
+        "en_us": "User choice"
+      },
+      "description": {
+        "zh_cn": "Ask the user to choose one option from a list.",
+        "en_us": "Ask the user to choose one option from a list."
+      },
+      "prompt_guide": {
+        "zh_cn": "- require_user_choice(options, prompt): Ask the user to make a mutually exclusive choice.",
+        "en_us": "- require_user_choice(options, prompt): Ask the user to make a mutually exclusive choice."
+      },
+      "replayable": false,
+      "editor_visible": false,
+      "args": [
+        {
+          "name": "options",
+          "type": "string_array",
+          "required": true,
+          "description": {
+            "zh_cn": "List of options the user can choose from.",
+            "en_us": "List of options the user can choose from."
+          }
+        },
+        {
+          "name": "prompt",
+          "type": "string",
+          "required": true,
+          "description": {
+            "zh_cn": "Prompt shown to the user when asking for a choice.",
+            "en_us": "Prompt shown to the user when asking for a choice."
+          }
+        }
+      ]
+    },
+    {
+      "name": "require_user_confirmation",
+      "kind": "decision",
+      "ui_label": {
+        "zh_cn": "User confirmation",
+        "en_us": "User confirmation"
+      },
+      "description": {
+        "zh_cn": "Ask the user to confirm the current state before continuing.",
+        "en_us": "Ask the user to confirm the current state before continuing."
+      },
+      "prompt_guide": {
+        "zh_cn": "- require_user_confirmation(prompt): Ask the user to confirm before continuing.",
+        "en_us": "- require_user_confirmation(prompt): Ask the user to confirm before continuing."
+      },
+      "replayable": false,
+      "editor_visible": false,
+      "args": [
+        {
+          "name": "prompt",
+          "type": "string",
+          "required": true,
+          "description": {
+            "zh_cn": "Prompt asking the user for confirmation.",
+            "en_us": "Prompt asking the user for confirmation."
+          }
+        }
+      ]
+    }
+  ]
+}

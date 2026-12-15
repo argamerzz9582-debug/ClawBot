@@ -4,7 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:ui/features/home/pages/authorize_setting/authorize_setting_page.dart';
 import 'package:ui/l10n/generated/app_localizations.dart';
 import 'package:ui/services/special_permission.dart';
-import 'package:ui/widgets/omni_menu.dart';
+import 'package:ui/widgets/clawbot_menu.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -37,23 +37,23 @@ void main() {
       );
       await tester.pumpWidget(
         MaterialApp(
-          locale: const Locale('zh'),
+          locale: const Locale('en'),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           home: const AuthorizeSettingPage(),
         ),
       );
       await tester.pumpAndSettle();
-      await tester.scrollUntilVisible(find.text('选择文件与文件夹'), 400);
+      await tester.scrollUntilVisible(find.text('Selected files and folders'), 400);
       await tester.pumpAndSettle();
-      await tester.ensureVisible(find.text('选择文件与文件夹'));
+      await tester.ensureVisible(find.text('Selected files and folders'));
       await tester.pumpAndSettle();
-      await tester.tap(find.text('选择文件与文件夹'));
+      await tester.tap(find.text('Selected files and folders'));
       await tester.pumpAndSettle();
-      expect(find.byType(OmniMenuSurface), findsOneWidget);
+      expect(find.byType(ClawBotMenuSurface), findsOneWidget);
       expect(find.byType(BottomSheet), findsNothing);
       expect(requests, isEmpty);
-      await tester.tap(find.text('选择文件夹'));
+      await tester.tap(find.text('Select a folder'));
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 250));
       expect(requests, isEmpty);
@@ -63,7 +63,7 @@ void main() {
         'capabilityId': 'documents',
         'directory': true,
       });
-      expect(find.byType(OmniMenuSurface), findsNothing);
+      expect(find.byType(ClawBotMenuSurface), findsNothing);
       expect(tester.takeException(), isNull);
     },
   );
@@ -100,7 +100,7 @@ void main() {
       );
       await tester.pumpWidget(
         MaterialApp(
-          locale: const Locale('zh'),
+          locale: const Locale('en'),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           home: const AuthorizeSettingPage(),
@@ -108,8 +108,8 @@ void main() {
       );
       await tester.pumpAndSettle();
       expect(requests, isEmpty);
-      await tester.scrollUntilVisible(find.text('读取日历'), 400);
-      await tester.tap(find.text('读取日历'));
+      await tester.scrollUntilVisible(find.text('Read calendars'), 400);
+      await tester.tap(find.text('Read calendars'));
       await tester.pumpAndSettle();
       expect(requests, hasLength(1));
       expect(requests.single.arguments['capabilityId'], 'calendar_read');
@@ -118,8 +118,8 @@ void main() {
       tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
       await tester.pumpAndSettle();
       expect(requests, hasLength(1));
-      await tester.scrollUntilVisible(find.text('读取短信'), 400);
-      expect(find.text('系统受限'), findsOneWidget);
+      await tester.scrollUntilVisible(find.text('Read SMS'), 400);
+      expect(find.text('Restricted'), findsOneWidget);
       await tester.pumpWidget(const SizedBox());
       tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
         spePermission,

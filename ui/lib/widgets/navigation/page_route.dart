@@ -9,8 +9,8 @@ import 'keyboard_inset_hold.dart';
 import 'page_transition.dart';
 
 /// The shared page entry for GoRouter, including home -> chat.
-class OmniPage<T> extends Page<T> {
-  const OmniPage({
+class ClawBotPage<T> extends Page<T> {
+  const ClawBotPage({
     required this.child,
     super.key,
     super.name,
@@ -21,23 +21,23 @@ class OmniPage<T> extends Page<T> {
   final Widget child;
 
   @override
-  Route<T> createRoute(BuildContext context) => OmniPageRoute<T>._page(this);
+  Route<T> createRoute(BuildContext context) => ClawBotPageRoute<T>._page(this);
 }
 
 /// The ordinary page route, shared by declarative and imperative pushes.
 /// System back commits a normal pop; only pointer drags drive page position.
-class OmniPageRoute<T> extends PageRoute<T>
+class ClawBotPageRoute<T> extends PageRoute<T>
     with
         DragBackRouteMixin<T>,
         DeferredPushRouteMixin<T>,
         SharedXPageRouteMixin<T> {
-  OmniPageRoute({
+  ClawBotPageRoute({
     required WidgetBuilder this._builder,
     super.settings,
     super.fullscreenDialog,
   });
 
-  OmniPageRoute._page(OmniPage<T> page)
+  ClawBotPageRoute._page(ClawBotPage<T> page)
     : _builder = null,
       super(settings: page);
 
@@ -55,7 +55,7 @@ class OmniPageRoute<T> extends PageRoute<T>
       _reduceMotion ? Duration.zero : SharedXPageTransition.duration;
 
   @override
-  bool sharesMotionWith(Route<dynamic>? route) => route is OmniPageRoute;
+  bool sharesMotionWith(Route<dynamic>? route) => route is ClawBotPageRoute;
 
   @override
   Color backdropOf(Color surface, {required bool dragging}) =>
@@ -70,7 +70,7 @@ class OmniPageRoute<T> extends PageRoute<T>
     // Read the current Page: GoRouter can update a conversation target while
     // retaining its route and ChatPage state. Never capture the initial child.
     final page = settings;
-    final child = page is OmniPage<T> ? page.child : _builder!(context);
+    final child = page is ClawBotPage<T> ? page.child : _builder!(context);
     return Semantics(
       scopesRoute: true,
       explicitChildNodes: true,

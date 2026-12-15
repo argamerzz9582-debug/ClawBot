@@ -2,10 +2,10 @@
 
 ## Build scope
 
-The OmniBot host now targets Android 17 (`targetSdk = 37`). Its compile SDK was
+The ClawBot host now targets Android 17 (`targetSdk = 37`). Its compile SDK was
 already 37; minimum Android remains API 29. All host flavors inherit the same
 target. The embedded terminal libraries use the host configuration; the separate
-`ReTerminal/app` application is not part of the OmniBot build.
+`ReTerminal/app` application is not part of the ClawBot build.
 
 The existing AGP 9.3.2, Gradle 9.5.0, JDK 17, Kotlin 2.4.10 and Flutter 3.47.2
 toolchain is retained. [AGP 9.3 officially supports API 37](https://developer.android.com/build/releases/agp-9-3-0-release-notes)
@@ -78,7 +78,7 @@ terminal installer combinatorial shell suite is outside this focused run:
 
 ```sh
 ./gradlew --no-daemon :app:testDevelopStandardDebugUnitTest \
-  --tests 'cn.com.omnimind.*' --tests 'com.rk.*' \
+  --tests 'com.clawbot.ai.*' --tests 'com.rk.*' \
   :baselib:testDebugUnitTest :app:lintDevelopStandardDebug \
   :app:assembleDevelopStandardDebug -Ptarget=lib/main_standard.dart
 cd ui

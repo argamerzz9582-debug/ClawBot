@@ -1,6 +1,6 @@
 part of 'chat_widgets.dart';
 
-/// 聊天输入区域包装器
+/// Chat input area wrapper
 class ChatInputWrapper extends StatelessWidget {
   final GlobalKey<ChatInputAreaState> inputAreaKey;
   final TextEditingController controller;

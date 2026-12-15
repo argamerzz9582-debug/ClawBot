@@ -498,10 +498,10 @@ mixin _ChatPageConversationFlowMixin on _ChatPageStateBase {
         }
       });
       if (rejectedNaAttachment) {
-        _showSnackBar('Na 附件单个不能超过 10 MiB，请重新选择。');
+        _showSnackBar('The Na attachment cannot exceed 10 MiB individually, please select again.');
       }
     } catch (e) {
-      _showSnackBar('添加附件失败：$e');
+      _showSnackBar('Add attachment failure: $e');
     }
   }
 
@@ -688,14 +688,14 @@ mixin _ChatPageConversationFlowMixin on _ChatPageStateBase {
         return true;
       }
     } catch (e) {
-      debugPrint('检查聊天模型配置失败: $e');
+      debugPrint('Check Chat Model Configuration Failure: $e');
     } finally {
       _isCheckingSendModelConfiguration = false;
     }
 
     if (mounted) {
       showToast(
-        LegacyTextLocalizer.localize('请先配置ai服务商和模型'),
+        LegacyTextLocalizer.localize('Please configure an AI provider and model first'),
         type: ToastType.warning,
       );
     }
@@ -810,12 +810,12 @@ mixin _ChatPageConversationFlowMixin on _ChatPageStateBase {
         if (!mounted) return;
         final succeeded = result['success'] == true;
         final text = succeeded
-            ? hasOmniFlowRegisteredFunction(result)
-                  ? '手动录制完成，复用指令已保存'
-                  : '手动录制完成，RunLog 已保存；复用指令生成失败'
+            ? hasClawBotFlowRegisteredFunction(result)
+                  ? 'Manual recording is complete, multiple instruction is saved'
+                  : 'Manual recording is complete, RunLog is saved; reuse instruction generation failure'
             : ((result['error_message'] ?? '').toString().trim().isEmpty
-                  ? '手动录制失败'
-                  : '手动录制失败：${result['error_message']}');
+                  ? 'Failed manual recording'
+                  : 'Manual recording failure: ${result['error_message']}');
         final card = buildManualRecordingResultCard(
           messageId: messageId,
           result: result,
@@ -881,7 +881,7 @@ mixin _ChatPageConversationFlowMixin on _ChatPageStateBase {
         attachments.any(
           (item) => (item['size'] as num? ?? 0) > 10 * 1024 * 1024,
         )) {
-      _showSnackBar('Na 附件单个不能超过 10 MiB，请重新选择。');
+      _showSnackBar('The Na attachment cannot exceed 10 MiB individually, please select again.');
       return;
     }
 
@@ -894,7 +894,7 @@ mixin _ChatPageConversationFlowMixin on _ChatPageStateBase {
     }
 
     if (_isOpenClawSurface && _openClawBaseUrl.trim().isEmpty) {
-      _showSnackBar('请先使用 /openclaw 完成配置');
+      _showSnackBar('Please use /openclaw to complete the configuration.');
       _showOpenClawCommandPanel(expand: true);
       return;
     }
@@ -1005,7 +1005,7 @@ mixin _ChatPageConversationFlowMixin on _ChatPageStateBase {
     if (!handled &&
         mounted &&
         _currentDispatchTurnId == messageIds.aiMessageId) {
-      handleAgentError('统一 Agent 启动失败，请检查模型提供商与场景模型配置。');
+      handleAgentError('Unify Agent startup failure, check the model provider and scenario model configuration.');
     }
   }
 
@@ -1055,7 +1055,7 @@ mixin _ChatPageConversationFlowMixin on _ChatPageStateBase {
       _messages[index] = message.copyWith(content: content);
     });
 
-    // 用户消息也先展示 loading 卡片，抓取完成后再回填真实预览。
+    // The user message also displays the loading card, and then backfills the real preview when the capture is complete.
     for (final previewMap in nextPreviews) {
       final preview = ChatLinkPreview.fromJson(previewMap);
       if (preview.status != ChatLinkPreview.statusLoading ||
@@ -1239,14 +1239,14 @@ mixin _ChatPageConversationFlowMixin on _ChatPageStateBase {
           _unboundConfigurationSessions[dispatchMode]?.sessionId ==
               dispatchSessionId &&
           _unboundConfigurationSessions[dispatchMode]?.agentId ==
-              _kXiaowanAcpAgentId &&
+              _kClawBotAcpAgentId &&
           dispatchSessionId != null;
       final acpSessionId = await _prepareAcpSessionForTurn(
         runtimeCoordinator: _runtimeCoordinator,
         taskId: aiMessageId,
         conversationId: resolvedConversationId,
         mode: dispatchModeKey,
-        agentId: _kXiaowanAcpAgentId,
+        agentId: _kClawBotAcpAgentId,
         existingSessionId: dispatchSessionId,
         preparedForFirstPrompt: wasPreparedForFirstPrompt,
         isTargetCurrent: isDispatchTargetCurrent,
@@ -1272,9 +1272,9 @@ mixin _ChatPageConversationFlowMixin on _ChatPageStateBase {
         conversationId: resolvedConversationId,
         sessionId: acpSessionId,
         requestId: _buildPromptRequestId(aiMessageId),
-        // Pure chat explicitly owns the in-process Xiaowan runtime with
+        // Pure chat explicitly owns the in-process ClawBot runtime with
         // tools disabled, independently of other conversations.
-        agentId: _kXiaowanAcpAgentId,
+        agentId: _kClawBotAcpAgentId,
         text: userMessage,
         attachments: userAttachments,
         approvalPolicy: dispatchPermissionMode.approvalPolicy,
@@ -1425,13 +1425,13 @@ mixin _ChatPageConversationFlowMixin on _ChatPageStateBase {
         taskId: aiMessageId,
         conversationId: resolvedConversationId,
         mode: dispatchModeKey,
-        agentId: _kXiaowanAcpAgentId,
+        agentId: _kClawBotAcpAgentId,
         existingSessionId: dispatchSessionId,
         preparedForFirstPrompt:
             _unboundConfigurationSessions[dispatchMode]?.sessionId ==
                 dispatchSessionId &&
             _unboundConfigurationSessions[dispatchMode]?.agentId ==
-                _kXiaowanAcpAgentId &&
+                _kClawBotAcpAgentId &&
             dispatchSessionId != null,
         isTargetCurrent: isDispatchTargetCurrent,
         model: dispatchSelection?.modelId,
@@ -1461,7 +1461,7 @@ mixin _ChatPageConversationFlowMixin on _ChatPageStateBase {
         // The visible conversation target is authoritative. Runtime status
         // can briefly describe the previous process during an ACP switch;
         // using it here can send the first turn to the old Harness.
-        agentId: _kXiaowanAcpAgentId,
+        agentId: _kClawBotAcpAgentId,
         text: dispatchUserMessage,
         attachments: dispatchAttachments,
         approvalPolicy: dispatchPermissionMode.approvalPolicy,
@@ -1795,7 +1795,7 @@ mixin _ChatPageConversationFlowMixin on _ChatPageStateBase {
       return;
     }
     final messageId = '$normalizedTaskId-cancelled';
-    final text = LegacyTextLocalizer.localize('任务已取消');
+    final text = LegacyTextLocalizer.localize('Task canceled');
     final streamMeta = ensureAgentStreamMessageMeta(
       null,
       seq: 1000000000,

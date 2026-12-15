@@ -55,7 +55,7 @@ class _PermissionSectionCardState extends State<PermissionSectionCard> {
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     return Container(
       width: double.infinity,
       margin: const EdgeInsets.only(top: 4),
@@ -86,7 +86,7 @@ class _PermissionSectionCardState extends State<PermissionSectionCard> {
               ),
             ),
             child: const Text(
-              '前往开启',
+              'Go to Open',
               style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600),
             ),
           ),

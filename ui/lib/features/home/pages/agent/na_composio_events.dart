@@ -7,8 +7,8 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:ui/services/agent_runtime_service.dart';
 import 'package:ui/theme/theme_context.dart';
 import 'package:ui/widgets/common_app_bar.dart';
-import 'package:ui/widgets/omni_adaptive_layout.dart';
-import 'package:ui/widgets/omni_circle_button.dart';
+import 'package:ui/widgets/clawbot_adaptive_layout.dart';
+import 'package:ui/widgets/clawbot_circle_button.dart';
 
 typedef NaComposioEventsRequest = Future<Map<String, dynamic>> Function(
   String operation, {
@@ -108,7 +108,7 @@ class _NaComposioEventsPageState extends State<NaComposioEventsPage> {
         error.message?.trim().isNotEmpty == true) {
       return error.message!.trim();
     }
-    return formatAgentRuntimeErrorForUser(error, fallback: '未能完成操作，请刷新状态后重试。');
+    return formatAgentRuntimeErrorForUser(error, fallback: 'The action could not be completed. Refresh the status and try again.');
   }
 
   void _adopt(Map<String, dynamic> settings) {
@@ -147,7 +147,7 @@ class _NaComposioEventsPageState extends State<NaComposioEventsPage> {
             .toList();
       } catch (_) {
         await request('status');
-        warning = '账号或职责列表暂不可用；事件接收设置仍可编辑。';
+        warning = 'Accounts and routines are temporarily unavailable; event settings can still be edited.';
       }
       if (!mounted || generation != _generation || request != widget.request) {
         return;
@@ -227,7 +227,7 @@ class _NaComposioEventsPageState extends State<NaComposioEventsPage> {
         value.userInfo.isNotEmpty ||
         value.hasQuery ||
         value.hasFragment) {
-      setState(() => _error = '请填写不含账号、令牌或查询参数的公网 HTTPS URL。');
+      setState(() => _error = 'Enter a public HTTPS URL without credentials, tokens, or query parameters.');
       return false;
     }
     return true;
@@ -328,7 +328,7 @@ class _NaComposioEventsPageState extends State<NaComposioEventsPage> {
       if (value.contains('[redacted]')) throw const FormatException();
       return decoded;
     } catch (_) {
-      setState(() => _error = '请填写 JSON 对象；被隐藏的私有配置值需要重新输入。');
+      setState(() => _error = 'Please fill in the JSON object; the hidden private configuration value needs to be re-entered.');
       return null;
     }
   }
@@ -347,11 +347,11 @@ class _NaComposioEventsPageState extends State<NaComposioEventsPage> {
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(context, false),
-              child: const Text('取消'),
+              child: const Text('Cancel'),
             ),
             FilledButton(
               onPressed: () => Navigator.pop(context, true),
-              child: const Text('确认'),
+              child: const Text('Confirm'),
             ),
           ],
         ),
@@ -375,8 +375,8 @@ class _NaComposioEventsPageState extends State<NaComposioEventsPage> {
     final config = _parseConfig(_config.text);
     if (config == null) return;
     if (!await _confirm(
-      '创建应用事件订阅',
-      '${_definition['name'] ?? _definition['slug']}\n账号：$_account\n职责：${_routines.where((r) => r['id'] == _routine).first['title']}\n\n这会在 Composio 注册监听。事件交给现有职责处理；应用操作仍遵守授权与审核策略。',
+      'Create app event subscription',
+      '${_definition['name'] ?? _definition['slug']}\nAccount: $_account\nRoutine: ${_routines.where((r) => r['id'] == _routine).first['title']}\n\nThis registers a listener in Composio. Matching events are forwarded to the selected routine; app actions still follow authorization and review policies.',
     )) {
       return;
     }
@@ -401,23 +401,23 @@ class _NaComposioEventsPageState extends State<NaComposioEventsPage> {
       final value = await showDialog<String>(
         context: context,
         builder: (context) => AlertDialog(
-          title: const Text('编辑事件配置'),
+          title: const Text('Edit event configuration'),
           scrollable: true,
           content: TextField(
             key: const Key('na-event-edit-config'),
             controller: controller,
             minLines: 4,
             maxLines: 12,
-            decoration: const InputDecoration(labelText: '配置 JSON'),
+            decoration: const InputDecoration(labelText: 'Configuration JSON'),
           ),
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(context),
-              child: const Text('取消'),
+              child: const Text('Cancel'),
             ),
             FilledButton(
               onPressed: () => Navigator.pop(context, controller.text),
-              child: const Text('保存'),
+              child: const Text('Save'),
             ),
           ],
         ),
@@ -448,17 +448,17 @@ class _NaComposioEventsPageState extends State<NaComposioEventsPage> {
         .where((a) => a['toolkit'] == _definition['toolkit'])
         .toList();
     return Scaffold(
-      backgroundColor: context.omniPalette.pageBackground,
+      backgroundColor: context.clawbotPalette.pageBackground,
       appBar: CommonAppBar(
         primary: true,
-        title: '应用事件',
+        title: 'App events',
         onBackPressed: () => Navigator.of(context).pop(),
         actions: [
           Padding(
             padding: const EdgeInsets.only(right: 12),
-            child: OmniCircleButton(
+            child: ClawBotCircleButton(
               icon: LucideIcons.refreshCw,
-              tooltip: '刷新应用事件',
+              tooltip: 'Refresh application events',
               onPressed: _busy ? null : _load,
             ),
           ),
@@ -466,14 +466,14 @@ class _NaComposioEventsPageState extends State<NaComposioEventsPage> {
       ),
       body: SafeArea(
         top: false,
-        child: OmniContentWidth(
+        child: ClawBotContentWidth(
           child: SingleChildScrollView(
             key: const Key('na-composio-events-scroll'),
             padding: const EdgeInsets.fromLTRB(18, 12, 18, 28),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text('让连接的应用在发生变化时唤起 Na，处理结果可通过安卓通知送达。定时主动消息不需要公网回调。'),
+                const Text('Connected apps can wake Na when something changes, and results can arrive as Android notifications. Scheduled proactive messages do not require a public callback URL.'),
                 const SizedBox(height: 20),
                 if (_loading || _busy)
                   const LinearProgressIndicator(minHeight: 2),
@@ -490,18 +490,18 @@ class _NaComposioEventsPageState extends State<NaComposioEventsPage> {
                   ),
                 if (_resourceWarning != null) Text(_resourceWarning!),
                 Text(
-                  _settings['enabled'] == true ? '事件接收已开启' : '事件接收未开启',
+                  _settings['enabled'] == true ? 'Event Receiving is open' : 'Event reception is not open',
                   style: Theme.of(context).textTheme.titleMedium,
                 ),
                 Text(
                   _settings['providerRegistered'] == true
-                      ? 'Composio 已登记回调'
-                      : '尚未确认 Composio 回调登记',
+                      ? 'Composio Registered to call back'
+                      : 'No confirmation of Composio callback registration',
                 ),
                 Text(
                   _settings['deliveryVerifiedAt'] != null
-                      ? '已收到通过签名校验的事件'
-                      : '尚未收到通过签名校验的事件',
+                      ? 'Events that have received verification by signature'
+                      : 'Events that have not received verification by signature',
                 ),
                 const SizedBox(height: 16),
                 TextField(
@@ -509,13 +509,13 @@ class _NaComposioEventsPageState extends State<NaComposioEventsPage> {
                   controller: _url,
                   enabled: !_disabled,
                   decoration: const InputDecoration(
-                    labelText: '公网 HTTPS 回调 URL',
+                    labelText: 'Public Network HTTPS callback URL',
                     hintText: 'https://your-na.example/api/integrations/composio/events/receive',
                   ),
                 ),
                 const Padding(
                   padding: EdgeInsets.only(top: 8, bottom: 12),
-                  child: Text('需要外部可访问的 Na 地址。只填写本机地址或保存设置，不代表 Composio 已能投递。'),
+                  child: Text('An external accessible Na address is required. Fill in only the local address or save settings, does not mean that Composio has been able to deliver.'),
                 ),
                 FilledButton(
                   onPressed: _disabled
@@ -523,8 +523,8 @@ class _NaComposioEventsPageState extends State<NaComposioEventsPage> {
                       : () async {
                           if (_validUrl() &&
                               await _confirm(
-                                '配置事件接收',
-                                '将此地址登记到当前 Composio 项目：\n${_url.text.trim()}\n\n已有其他 Webhook 订阅时不会覆盖。签名密钥只保存在 Na 服务端。',
+                                'Configure event reception',
+                                'Register this address to the current Composio project: \n${_url.text.trim()}\n\n is not covered when you have another Webhook subscription. The signature key is saved only on the Na server.',
                               )) {
                             await _mutate(
                               'composio.events.webhook',
@@ -535,16 +535,16 @@ class _NaComposioEventsPageState extends State<NaComposioEventsPage> {
                             );
                           }
                         },
-                  child: const Text('配置事件接收'),
+                  child: const Text('Configure event reception'),
                 ),
                 const SizedBox(height: 16),
                 ExpansionTile(
                   tilePadding: EdgeInsets.zero,
-                  title: const Text('已有 Webhook 或手动配置'),
+                  title: const Text('Already available or manually configured'),
                   children: [
                     SwitchListTile(
                       contentPadding: EdgeInsets.zero,
-                      title: const Text('启用事件接收'),
+                      title: const Text('Enable event reception'),
                       value: _enabled,
                       onChanged: _disabled
                           ? null
@@ -558,16 +558,16 @@ class _NaComposioEventsPageState extends State<NaComposioEventsPage> {
                       enableSuggestions: false,
                       enabled: !_disabled && !_clearSecret,
                       decoration: InputDecoration(
-                        labelText: 'Composio Webhook 签名密钥',
+                        labelText: 'Composio Webhook Signature Key',
                         hintText: _settings['signingSecretConfigured'] == true
-                            ? '留空保留现有密钥'
-                            : '只写入服务端，不回显',
+                            ? 'Leave the space to retain the existing key'
+                            : 'Write only to the server, not back to the display',
                       ),
                     ),
                     if (_settings['signingSecretConfigured'] == true)
                       CheckboxListTile(
                         contentPadding: EdgeInsets.zero,
-                        title: const Text('清除服务端签名密钥'),
+                        title: const Text('Clear the server signature key'),
                         value: _clearSecret,
                         onChanged: _disabled
                             ? null
@@ -581,7 +581,7 @@ class _NaComposioEventsPageState extends State<NaComposioEventsPage> {
                       children: [
                         FilledButton(
                           onPressed: _disabled ? null : _save,
-                          child: const Text('保存事件设置'),
+                          child: const Text('Save event settings'),
                         ),
                         if (_settings['subscriptionId'] != null)
                           TextButton(
@@ -589,8 +589,8 @@ class _NaComposioEventsPageState extends State<NaComposioEventsPage> {
                                 ? null
                                 : () async {
                                     if (await _confirm(
-                                      '移除 Na 的回调订阅',
-                                      '只移除本机登记并核对一致的 Na 回调。其他项目订阅不会改动。',
+                                      'Remove a callback subscription from Na',
+                                      'Remove only native registrations and check for consistent Na callbacks. Other subscriptions will not be changed.',
                                     )) {
                                       await _mutate(
                                         'composio.events.webhookRemove',
@@ -601,7 +601,7 @@ class _NaComposioEventsPageState extends State<NaComposioEventsPage> {
                                       );
                                     }
                                   },
-                            child: const Text('移除 Na 回调'),
+                            child: const Text('Remove the Na callback'),
                           ),
                       ],
                     ),
@@ -612,7 +612,7 @@ class _NaComposioEventsPageState extends State<NaComposioEventsPage> {
                   children: [
                     Expanded(
                       child: Text(
-                        '事件订阅',
+                        'Event Subscriptions',
                         style: Theme.of(context).textTheme.titleMedium,
                       ),
                     ),
@@ -620,14 +620,14 @@ class _NaComposioEventsPageState extends State<NaComposioEventsPage> {
                       onPressed: _disabled
                           ? null
                           : () => _mutate('composio.events.reconcile'),
-                      child: const Text('同步上游状态'),
+                      child: const Text('Synchronized upstream state'),
                     ),
                   ],
                 ),
                 if (_triggers.isEmpty)
                   const Padding(
                     padding: EdgeInsets.symmetric(vertical: 12),
-                    child: Text('尚未创建事件订阅。'),
+                    child: Text('No event subscription has been created.'),
                   ),
                 for (final row in _triggers)
                   Padding(
@@ -637,10 +637,10 @@ class _NaComposioEventsPageState extends State<NaComposioEventsPage> {
                       children: [
                         SwitchListTile(
                           contentPadding: EdgeInsets.zero,
-                          title: Text(row['slug']?.toString() ?? '应用事件'),
+                          title: Text(row['slug']?.toString() ?? 'App event'),
                           subtitle: Text(
                             row['stale'] == true
-                                ? '连接设置已变更，需要重新核对'
+                                ? 'Connection settings have changed and need to be re-checked'
                                 : '${row['state'] ?? 'unknown'} · ${row['accountId'] ?? ''}',
                           ),
                           value: row['enabled'] == true,
@@ -659,15 +659,15 @@ class _NaComposioEventsPageState extends State<NaComposioEventsPage> {
                           children: [
                             TextButton(
                               onPressed: _disabled ? null : () => _edit(row),
-                              child: const Text('编辑配置'),
+                              child: const Text('Editorial configuration'),
                             ),
                             TextButton(
                               onPressed: _disabled
                                   ? null
                                   : () async {
                                       if (await _confirm(
-                                        '删除事件订阅',
-                                        '停止这项职责的事件监听？共享监听会为其他职责保留。',
+                                        'Delete event subscription',
+                                        'Stop monitoring events for this routine? Shared listeners remain active for other routines.',
                                       )) {
                                         await _mutate(
                                           'composio.events.delete',
@@ -675,7 +675,7 @@ class _NaComposioEventsPageState extends State<NaComposioEventsPage> {
                                         );
                                       }
                                     },
-                              child: const Text('删除订阅'),
+                              child: const Text('Delete Subscriptions'),
                             ),
                           ],
                         ),
@@ -683,15 +683,15 @@ class _NaComposioEventsPageState extends State<NaComposioEventsPage> {
                     ),
                   ),
                 const Divider(height: 32),
-                Text('创建订阅', style: Theme.of(context).textTheme.titleMedium),
+                Text('Creating a subscription', style: Theme.of(context).textTheme.titleMedium),
                 const SizedBox(height: 8),
                 DropdownButtonFormField<String>(
                   key: const Key('na-events-toolkit'),
                   initialValue: _toolkit,
                   isExpanded: true,
-                  decoration: const InputDecoration(labelText: '筛选已开放的应用'),
+                  decoration: const InputDecoration(labelText: 'Screening for open applications'),
                   items: [
-                    const DropdownMenuItem(value: null, child: Text('全部已开放应用')),
+                    const DropdownMenuItem(value: null, child: Text('All are open applications.')),
                     for (final toolkit in _toolkits)
                       DropdownMenuItem(value: toolkit, child: Text(toolkit)),
                   ],
@@ -712,7 +712,7 @@ class _NaComposioEventsPageState extends State<NaComposioEventsPage> {
                   onPressed: _disabled || _catalogLoading
                       ? null
                       : () => _catalog(),
-                  child: Text(_catalogLoading ? '正在读取事件类型…' : '浏览事件类型'),
+                  child: Text(_catalogLoading ? 'The type of event is being read...' : 'Viewing Event Types'),
                 ),
                 for (final type in _types)
                   ListTile(
@@ -729,7 +729,7 @@ class _NaComposioEventsPageState extends State<NaComposioEventsPage> {
                     onPressed: _disabled || _catalogLoading
                         ? null
                         : () => _catalog(append: true),
-                    child: const Text('加载更多事件类型'),
+                    child: const Text('Load more event types'),
                   ),
                 if (_definition.isNotEmpty) ...[
                   Text(
@@ -743,7 +743,7 @@ class _NaComposioEventsPageState extends State<NaComposioEventsPage> {
                     Text(_definition['instructions'].toString()),
                   ExpansionTile(
                     tilePadding: EdgeInsets.zero,
-                    title: const Text('完整事件配置与数据定义'),
+                    title: const Text('Full event configuration and data definition'),
                     children: [
                       SelectableText(
                         _json({
@@ -758,7 +758,7 @@ class _NaComposioEventsPageState extends State<NaComposioEventsPage> {
                     key: ValueKey('na-event-account:${_definition['slug']}'),
                     initialValue: _account,
                     isExpanded: true,
-                    decoration: const InputDecoration(labelText: '执行账号'),
+                    decoration: const InputDecoration(labelText: 'Execute an account'),
                     items: [
                       for (final account in eligible)
                         DropdownMenuItem(
@@ -774,13 +774,13 @@ class _NaComposioEventsPageState extends State<NaComposioEventsPage> {
                         ? null
                         : (value) => setState(() => _account = value),
                   ),
-                  if (eligible.isEmpty) const Text('请先连接该应用的账号。'),
+                  if (eligible.isEmpty) const Text('Please connect to the application\'s account number first.'),
                   const SizedBox(height: 12),
                   DropdownButtonFormField<String>(
                     key: ValueKey('na-event-routine:${_definition['slug']}'),
                     initialValue: _routine,
                     isExpanded: true,
-                    decoration: const InputDecoration(labelText: '处理事件的职责'),
+                    decoration: const InputDecoration(labelText: 'Routine for events'),
                     items: [
                       for (final routine in _routines)
                         DropdownMenuItem(
@@ -795,7 +795,7 @@ class _NaComposioEventsPageState extends State<NaComposioEventsPage> {
                         ? null
                         : (value) => setState(() => _routine = value),
                   ),
-                  if (_routines.isEmpty) const Text('请在“职责”中或通过聊天创建并启用一项事件职责。'),
+                  if (_routines.isEmpty) const Text('Create and enable an event routine on the Routines tab or in chat.'),
                   const SizedBox(height: 12),
                   TextField(
                     key: const Key('na-event-config-json'),
@@ -804,7 +804,7 @@ class _NaComposioEventsPageState extends State<NaComposioEventsPage> {
                     maxLines: 8,
                     enabled: !_disabled,
                     decoration: const InputDecoration(
-                      labelText: '事件配置 JSON',
+                      labelText: 'Event configuration JSON',
                       hintText: '{}',
                     ),
                   ),
@@ -817,10 +817,10 @@ class _NaComposioEventsPageState extends State<NaComposioEventsPage> {
                             _routine == null
                         ? null
                         : _create,
-                    child: const Text('创建事件订阅'),
+                    child: const Text('Creating an Event Subscription'),
                   ),
                   if (_settings['configured'] != true)
-                    const Text('创建前请先配置事件接收；定时主动消息仍可正常使用。'),
+                    const Text('Set up event reception before creating a subscription. Scheduled proactive messages work without it.'),
                 ],
               ],
             ),

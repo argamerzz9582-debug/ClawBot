@@ -6,9 +6,9 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   const assistCoreChannel = MethodChannel(
-    'cn.com.omnimind.bot/AssistCoreEvent',
+    'com.clawbot.ai/AssistCoreEvent',
   );
-  const voiceChannel = MethodChannel('cn.com.omnimind.bot/VoicePlayback');
+  const voiceChannel = MethodChannel('com.clawbot.ai/VoicePlayback');
 
   late List<Map<String, dynamic>> sceneBindings;
   late Map<String, dynamic> sceneVoiceConfig;

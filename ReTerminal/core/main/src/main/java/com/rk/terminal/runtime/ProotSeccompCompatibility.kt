@@ -175,7 +175,7 @@ object ProotSeccompCompatibility {
                 "-0",
                 "/bin/sh",
                 "-c",
-                """cd /root && /bin/pwd >/dev/null && dir=${'$'}(mktemp -d /tmp/omni-proot.XXXXXX) && rmdir "${'$'}dir""""
+                """cd /root && /bin/pwd >/dev/null && dir=${'$'}(mktemp -d /tmp/clawbot-proot.XXXXXX) && rmdir "${'$'}dir""""
             )
         )
 

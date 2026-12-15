@@ -3,11 +3,11 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:ui/l10n/legacy_text_localizer.dart';
 import 'package:ui/services/app_background_service.dart';
 import 'package:ui/theme/app_theme.dart';
-import 'package:ui/theme/omni_theme_palette.dart';
+import 'package:ui/theme/clawbot_theme_palette.dart';
 import 'package:ui/widgets/app_background_widgets.dart';
 
 void main() {
-  setUp(() => LegacyTextLocalizer.setResolvedLocale(const Locale('zh')));
+  setUp(() => LegacyTextLocalizer.setResolvedLocale(const Locale('en')));
   tearDown(LegacyTextLocalizer.clearResolvedLocale);
   TestWidgetsFlutterBinding.ensureInitialized();
 
@@ -209,7 +209,7 @@ void main() {
       ),
     );
 
-    final titleWidget = tester.widget<Text>(find.text('聊天'));
+    final titleWidget = tester.widget<Text>(find.text('Chat'));
     expect(titleWidget.style?.color, const Color(0xFF1D3E7B));
     expect(
       titleWidget.style?.fontSize,
@@ -263,6 +263,6 @@ void main() {
     );
     final decoration = fallbackSurface.decoration as BoxDecoration;
 
-    expect(decoration.color, OmniThemePalette.dark.previewFallback);
+    expect(decoration.color, ClawBotThemePalette.dark.previewFallback);
   });
 }

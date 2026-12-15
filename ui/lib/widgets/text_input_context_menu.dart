@@ -1,19 +1,18 @@
 import 'package:flutter/material.dart';
-import 'package:ui/l10n/legacy_text_localizer.dart';
 import 'package:ui/services/assists_core_service.dart';
 
-/// 文本上下文菜单
+/// Text Context Menu
 /// 
-/// 支持可编辑和只读两种模式：
-/// - 可编辑模式：显示全选/剪切/复制/粘贴
-/// - 只读模式：仅显示全选/复制
+/// Supports both editable and read-only modes:
+///- Editable mode: display full selection/cut/copy/paste
+///- Read-Only Mode: Displays only all-selection/copying
 class TextInputContextMenu extends StatelessWidget {
   final EditableTextState editableTextState;
   
-  /// 是否为只读模式
+  //Whether it is a read-only mode
   /// 
-  /// - true: 仅显示全选和复制（用于 SelectableText）
-  /// - false: 显示全选/剪切/复制/粘贴（用于 TextField）
+  ///- true: Displays only all-selection and replication (for SelectableText)
+  ///- false: Shows full selection/cut/copy/paste (for TextField)
   final bool readOnly;
   
   const TextInputContextMenu({
@@ -29,14 +28,14 @@ class TextInputContextMenu extends StatelessWidget {
       buttonItems: [
         if (editableTextState.textEditingValue.text.isNotEmpty)
           ContextMenuButtonItem(
-            label: LegacyTextLocalizer.isEnglish ? 'Select all' : '全选',
+            label: 'Select all',
             onPressed: () {
               editableTextState.selectAll(SelectionChangedCause.toolbar);
             },
           ),
         if (!readOnly && !editableTextState.textEditingValue.selection.isCollapsed)
           ContextMenuButtonItem(
-            label: LegacyTextLocalizer.isEnglish ? 'Cut' : '剪切',
+            label: 'Cut',
             onPressed: () {
               final selection = editableTextState.textEditingValue.selection;
               final selectedText = selection.textInside(editableTextState.textEditingValue.text);
@@ -57,7 +56,7 @@ class TextInputContextMenu extends StatelessWidget {
           ),
         if (!editableTextState.textEditingValue.selection.isCollapsed)
           ContextMenuButtonItem(
-            label: LegacyTextLocalizer.isEnglish ? 'Copy' : '复制',
+            label: 'Copy',
             onPressed: () {
               final selection = editableTextState.textEditingValue.selection;
               final selectedText = selection.textInside(editableTextState.textEditingValue.text);
@@ -71,7 +70,7 @@ class TextInputContextMenu extends StatelessWidget {
           ),
         if (!readOnly)
           ContextMenuButtonItem(
-            label: LegacyTextLocalizer.isEnglish ? 'Paste' : '粘贴',
+            label: 'Paste',
             onPressed: () async {
             final value = editableTextState.textEditingValue;
             final selection = value.selection.isValid

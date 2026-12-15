@@ -6,16 +6,16 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:ui/features/home/pages/command_overlay/widgets/cards/artifact_card.dart';
 import 'package:ui/features/home/pages/command_overlay/widgets/message_bubble.dart';
-import 'package:ui/features/home/pages/omnibot_workspace/omnibot_artifact_preview_page.dart';
+import 'package:ui/features/home/pages/clawbot_workspace/clawbot_artifact_preview_page.dart';
 import 'package:ui/models/chat_message_model.dart';
-import 'package:ui/services/omnibot_resource_service.dart';
+import 'package:ui/services/clawbot_resource_service.dart';
 import 'package:ui/services/special_permission.dart';
 import 'package:ui/services/storage_service.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
-  const assistCore = MethodChannel('cn.com.omnimind.bot/AssistCoreEvent');
-  const voiceEvents = MethodChannel('cn.com.omnimind.bot/VoicePlaybackEvents');
+  const assistCore = MethodChannel('com.clawbot.ai/AssistCoreEvent');
+  const voiceEvents = MethodChannel('com.clawbot.ai/VoicePlaybackEvents');
   late Directory directory;
   late File record;
 
@@ -27,11 +27,11 @@ void main() {
     // If the file actions accidentally switch to text preview, UTF-8 decoding
     // fails. Opening a complete record must not eagerly read its contents.
     await record.writeAsBytes(List<int>.filled(4096, 255));
-    OmnibotResourceService.debugSetWorkspacePaths(
-      OmnibotWorkspacePaths(
+    ClawBotResourceService.debugSetWorkspacePaths(
+      ClawBotWorkspacePaths(
         rootPath: directory.path,
         shellRootPath: '/workspace',
-        internalRootPath: '${directory.path}/.omnibot',
+        internalRootPath: '${directory.path}/.clawbot',
       ),
     );
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
@@ -52,7 +52,7 @@ void main() {
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
           .setMockMethodCallHandler(channel, null);
     }
-    OmnibotResourceService.debugResetWorkspacePaths();
+    ClawBotResourceService.debugResetWorkspacePaths();
     await directory.delete(recursive: true);
   });
 
@@ -142,7 +142,7 @@ void main() {
                 'fileName': 'complete.json',
                 'androidPath': record.path,
                 'path': record.path,
-                'uri': 'omnibot://workspace/complete.json',
+                'uri': 'clawbot://workspace/complete.json',
                 'mimeType': 'application/json',
                 'previewKind': 'code',
                 'historyPayloadOffloaded': true,
@@ -162,20 +162,20 @@ void main() {
         await tester.pumpAndSettle();
         expect(find.text('完整消息记录'), findsOneWidget);
         expect(find.byType(ArtifactCard), findsOneWidget);
-        await tester.tap(find.text('预览'));
+        await tester.tap(find.text('Preview'));
         await tester.runAsync(() async {
           await Future<void>.delayed(const Duration(milliseconds: 20));
         });
         await tester.pumpAndSettle();
 
-        final preview = tester.widget<OmnibotArtifactPreviewPage>(
-          find.byType(OmnibotArtifactPreviewPage),
+        final preview = tester.widget<ClawBotArtifactPreviewPage>(
+          find.byType(ClawBotArtifactPreviewPage),
         );
         expect(preview.previewKind, 'file');
         expect(preview.path, record.path);
         expect(find.text('Open with system'), findsOneWidget);
-        expect(find.textContaining('读取失败'), findsNothing);
-        expect(find.byTooltip('编辑文件'), findsNothing);
+        expect(find.textContaining('Failed to read'), findsNothing);
+        expect(find.byTooltip('Edit File'), findsNothing);
         expect(tester.takeException(), isNull);
       },
     );

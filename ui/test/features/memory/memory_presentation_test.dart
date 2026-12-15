@@ -7,7 +7,7 @@ import 'package:ui/theme/app_theme.dart';
 void main() {
   Widget app(Widget home, {required bool dark}) => MaterialApp(
     theme: dark ? AppTheme.darkTheme : AppTheme.lightTheme,
-    locale: const Locale('zh'),
+    locale: const Locale('en'),
     localizationsDelegates: AppLocalizations.localizationsDelegates,
     supportedLocales: AppLocalizations.supportedLocales,
     builder: (context, child) => MediaQuery(
@@ -43,14 +43,14 @@ void main() {
                       ),
                     );
                   },
-                  child: const Text('打开'),
+                  child: const Text('Open'),
                 ),
               ),
             ),
             dark: dark,
           ),
         );
-        await tester.tap(find.text('打开'));
+        await tester.tap(find.text('Open'));
         await tester.pumpAndSettle();
         tester.view.viewInsets = const FakeViewPadding(bottom: 220);
         await tester.pumpAndSettle();

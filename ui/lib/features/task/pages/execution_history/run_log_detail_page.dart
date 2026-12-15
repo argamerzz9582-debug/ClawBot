@@ -4,14 +4,14 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:ui/widgets/common_app_bar.dart';
-import 'package:ui/widgets/omni_adaptive_layout.dart';
+import 'package:ui/widgets/clawbot_adaptive_layout.dart';
 import 'package:ui/utils/ui.dart';
-import 'package:ui/widgets/omni_glass_floating_action_button.dart';
-import 'package:ui/widgets/omni_glass.dart';
+import 'package:ui/widgets/clawbot_glass_floating_action_button.dart';
+import 'package:ui/widgets/clawbot_glass.dart';
 import 'package:ui/theme/theme_context.dart';
 import 'package:go_router/go_router.dart';
 import 'package:ui/features/task/pages/execution_history/widgets/run_log_timeline_components.dart';
-import 'package:ui/features/task/run_log/omniflow_tool_client.dart';
+import 'package:ui/features/task/run_log/clawbot_flow_tool_client.dart';
 import 'package:ui/features/task/run_log/run_log_metrics.dart';
 
 class RunLogDetailPage extends StatefulWidget {
@@ -44,8 +44,8 @@ class _RunLogDetailPageState extends State<RunLogDetailPage> {
     });
     try {
       final results = await Future.wait([
-        OmniFlowToolClient.getRunLog(widget.runId),
-        OmniFlowToolClient.listFunctions(),
+        ClawBotFlowToolClient.getRunLog(widget.runId),
+        ClawBotFlowToolClient.listFunctions(),
       ]);
       final runLog = results[0];
       final functions = _mapList(results[1]['functions']);
@@ -70,12 +70,12 @@ class _RunLogDetailPageState extends State<RunLogDetailPage> {
     if (_converting) return;
     setState(() => _converting = true);
     try {
-      final registration = await OmniFlowToolClient.registerFunctionFromRunLog(
+      final registration = await ClawBotFlowToolClient.registerFunctionFromRunLog(
         widget.runId,
       );
       if (!mounted) return;
       if (!registration.success) {
-        throw StateError(registration.errorMessage ?? '注册失败');
+        throw StateError(registration.errorMessage ?? 'Failed registration');
       }
       final function = registration.function!;
       final functionId = registration.functionId;
@@ -104,7 +104,7 @@ class _RunLogDetailPageState extends State<RunLogDetailPage> {
     if (resolved.isEmpty) return;
     context.push(
       Uri(
-        path: '/task/omniflow',
+        path: '/task/clawbot_flow',
         queryParameters: {'functionId': resolved},
       ).toString(),
     );
@@ -113,9 +113,9 @@ class _RunLogDetailPageState extends State<RunLogDetailPage> {
   Future<void> _showState(String stateId, Map<String, dynamic> action) async {
     if (stateId.isEmpty) return;
     try {
-      final state = await OmniFlowToolClient.getRunLogState(stateId);
+      final state = await ClawBotFlowToolClient.getRunLogState(stateId);
       if (!mounted) return;
-      await showOmniGlassModalBottomSheet<void>(
+      await showClawBotGlassModalBottomSheet<void>(
         context: context,
         isScrollControlled: true,
         builder: (context) => _StateSheet(state: state, action: action),
@@ -133,7 +133,7 @@ class _RunLogDetailPageState extends State<RunLogDetailPage> {
     int fallbackIndex,
     RunLogTokenUsage? tokenUsage,
   ) {
-    return showOmniGlassBottomSheet<void>(
+    return showClawBotGlassBottomSheet<void>(
       context: context,
       useRootNavigator: true,
       isScrollControlled: true,
@@ -151,13 +151,13 @@ class _RunLogDetailPageState extends State<RunLogDetailPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: context.omniPalette.pageBackground,
+      backgroundColor: context.clawbotPalette.pageBackground,
       appBar: CommonAppBar(
         primary: true,
-        title: _text(context, '运行记录', 'Run Log'),
+        title: 'Run Log',
         actions: [
           IconButton(
-            tooltip: _text(context, '刷新', 'Refresh'),
+            tooltip: 'Refresh',
             onPressed: _loading ? null : _load,
             icon: const Icon(Icons.refresh_rounded),
           ),
@@ -166,10 +166,10 @@ class _RunLogDetailPageState extends State<RunLogDetailPage> {
       floatingActionButtonLocation: const _RunLogActionLocation(),
       floatingActionButton: _runLog == null
           ? null
-          : OmniGlassFloatingActionButton(
+          : ClawBotGlassFloatingActionButton(
               builder: (context, glass) => FloatingActionButton.extended(
                 backgroundColor: glass ? Colors.transparent : null,
-                foregroundColor: glass ? context.omniPalette.textPrimary : null,
+                foregroundColor: glass ? context.clawbotPalette.textPrimary : null,
                 elevation: glass ? 0 : null,
                 focusElevation: glass ? 0 : null,
                 hoverElevation: glass ? 0 : null,
@@ -197,15 +197,15 @@ class _RunLogDetailPageState extends State<RunLogDetailPage> {
                       ),
                 label: Text(
                   _functionId?.isNotEmpty == true
-                      ? _text(context, '查看复用指令', 'View Function')
-                      : _text(context, '注册为复用指令', 'Register Function'),
+                      ? 'View Function'
+                      : 'Register Function',
                 ),
               ),
             ),
       body: SafeArea(
         top: false,
         bottom: false,
-        child: OmniContentWidth(child: _buildBody()),
+        child: ClawBotContentWidth(child: _buildBody()),
       ),
     );
   }
@@ -242,7 +242,7 @@ class _RunLogDetailPageState extends State<RunLogDetailPage> {
             key: const ValueKey('run-log-linked-function'),
             contentPadding: const EdgeInsets.symmetric(horizontal: 4),
             leading: const Icon(Icons.account_tree_outlined),
-            title: Text(_text(context, '对应复用指令', 'Linked Function')),
+            title: Text('Linked Function'),
             subtitle: Text(
               (_functionName?.trim().isNotEmpty == true
                       ? _functionName
@@ -255,7 +255,7 @@ class _RunLogDetailPageState extends State<RunLogDetailPage> {
         ],
         const SizedBox(height: 14),
         if (steps.isEmpty)
-          Text(_text(context, '没有可显示的步骤', 'No steps to display'))
+          Text('No steps to display')
         else
           for (var index = 0; index < steps.length; index++)
             RunLogTimelineStepCard(
@@ -358,7 +358,7 @@ class _StateSheet extends StatelessWidget {
                 ),
               )
             else
-              Text(_text(context, '状态截图不可用', 'State screenshot unavailable')),
+              Text('State screenshot unavailable'),
             const SizedBox(height: 16),
             Text(
               '${state['package_name'] ?? ''} ${state['activity_name'] ?? ''}',
@@ -388,5 +388,3 @@ Map<String, dynamic> _map(dynamic value) => value is Map
     ? value.map((key, nested) => MapEntry(key.toString(), nested))
     : <String, dynamic>{};
 
-String _text(BuildContext context, String zh, String en) =>
-    Localizations.localeOf(context).languageCode == 'en' ? en : zh;

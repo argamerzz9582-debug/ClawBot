@@ -4,9 +4,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:ui/features/home/pages/agent/codex_bridge_qr_scanner_page.dart';
 
 void main() {
-  test('parses omnibot codex bridge QR payload', () {
+  test('parses clawbot codex bridge QR payload', () {
     final payload = Uri(
-      scheme: 'omnibot',
+      scheme: 'clawbot',
       host: 'codex-bridge',
       queryParameters: <String, String>{
         'bridgeUrl': 'ws://192.168.1.20:17321/codex',
@@ -25,7 +25,7 @@ void main() {
   test('parses json payload and rejects unrelated QR codes', () {
     final result = CodexBridgeQrScanResult.tryParse(
       jsonEncode(<String, String>{
-        'type': 'omnibot.codex_bridge',
+        'type': 'clawbot.codex_bridge',
         'bridgeUrl': 'ws://10.0.0.5:17321/codex',
         'remoteCwd': '/repo',
       }),

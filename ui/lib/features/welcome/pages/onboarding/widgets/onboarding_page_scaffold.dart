@@ -16,7 +16,7 @@ class OnboardingPageHeading extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     return Row(
       key: const ValueKey('tutorial-page-heading'),
       crossAxisAlignment: CrossAxisAlignment.center,
@@ -74,7 +74,7 @@ class OnboardingPageScaffold extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     return Align(
       alignment: Alignment.topCenter,
       child: ConstrainedBox(

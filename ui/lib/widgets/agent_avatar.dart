@@ -5,15 +5,16 @@ import 'dart:typed_data';
 import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
-import 'package:ui/widgets/omni_glass.dart';
+import 'package:ui/widgets/clawbot_glass.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:ui/services/agent_avatar_service.dart';
 import 'package:ui/theme/app_icon_controller.dart';
 import 'package:ui/theme/theme_context.dart';
 import 'package:ui/utils/ui.dart';
+import 'package:ui/theme/app_text_styles.dart';
 
 Future<AgentAvatarState?> showAgentAvatarPicker(BuildContext context) {
-  return showOmniGlassCardSheet<AgentAvatarState>(
+  return showClawBotGlassCardSheet<AgentAvatarState>(
     context: context,
     barrierColor: Colors.black.withValues(alpha: 0.28),
     builder: (context) => const _AgentAvatarPickerDialog(),
@@ -24,7 +25,7 @@ class AgentAvatarButton extends StatefulWidget {
   const AgentAvatarButton({
     super.key,
     this.size = 28,
-    this.tooltip = '修改 Agent 头像',
+    this.tooltip = 'Change the Agent Head',
     this.showEditBadge = false,
     this.showCompletedBadge = false,
     this.showBorder = true,
@@ -126,10 +127,10 @@ class AgentAvatarCircle extends StatelessWidget {
   final bool showEditBadge;
   final bool showCompletedBadge;
 
-  /// 头像外圈那条 1.5px 描边。聊天页里 agent 头像不需要这圈白框
-  /// (`showBorder: false`);头像选择弹窗/设置页仍保留描边做视觉分隔。
-  /// 边线是 `foregroundDecoration`,盖在已铺满 `size` 的图片外沿上,
-  /// 去掉后图片自然补满这 1.5px,整体 `size×size` 尺寸不变。
+  /// The 1.5px side of the head on the outer ring. The agent avatar does not need this white frame on the chat page
+  /// (`showBorder: false`); the avatar selects the pop-up/set page that still retains the stroke for visual separation.
+  /// The edge is `foregroundDecoration`, covered on the outside of the picture that has been covered with `size`,
+  /// Remove the picture naturally fills this 1.5px, and the overall `size×size` size does not change.
   final bool showBorder;
 
   /// Solid backing for the built-in monochrome mark; custom photos are kept.
@@ -137,7 +138,7 @@ class AgentAvatarCircle extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     final badgeSize = (size * 0.38).clamp(10.0, 16.0).toDouble();
     final badgeIconSize = (badgeSize * 0.64).clamp(7.0, 11.0).toDouble();
     final resolvedPresetIndex = avatarIndex ?? state?.presetIndex ?? 0;
@@ -219,7 +220,7 @@ class _AvatarImage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     final presetAsset = AgentAvatarService.assetForIndex(presetIndex);
 
     Image assetImage(String asset, {Color? color}) => Image.asset(
@@ -313,7 +314,7 @@ class _AgentAvatarPickerDialogState extends State<_AgentAvatarPickerDialog> {
       if (!context.mounted) {
         return;
       }
-      final croppedBytes = await showOmniGlassCardSheet<Uint8List>(
+      final croppedBytes = await showClawBotGlassCardSheet<Uint8List>(
         context: context,
         barrierColor: Colors.black.withValues(alpha: 0.36),
         builder: (context) =>
@@ -330,7 +331,7 @@ class _AgentAvatarPickerDialogState extends State<_AgentAvatarPickerDialog> {
       }
       Navigator.of(context).pop(selectedState);
     } catch (error) {
-      showToast('选择头像失败：$error', type: ToastType.error);
+      showToast('Choose the avatar failure: $error', type: ToastType.error);
     } finally {
       _isImagePickerActive = false;
       if (mounted) {
@@ -343,9 +344,9 @@ class _AgentAvatarPickerDialogState extends State<_AgentAvatarPickerDialog> {
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
 
-    return OmniGlassCardBody(
+    return ClawBotGlassCardBody(
       padding: const EdgeInsets.fromLTRB(20, 4, 20, 20),
       child: SingleChildScrollView(
         child: Column(
@@ -363,17 +364,18 @@ class _AgentAvatarPickerDialogState extends State<_AgentAvatarPickerDialog> {
                 const SizedBox(width: 12),
                 Expanded(
                   child: Text(
-                    'Agent 头像',
+                    'Agent Head',
                     style: TextStyle(
                       color: palette.textPrimary,
                       fontSize: 17,
                       fontWeight: FontWeight.w700,
-                      fontFamily: 'PingFang SC',
+                      fontFamily: AppTextStyles.fontFamily,
+                      fontFamilyFallback: AppTextStyles.fontFamilyFallback,
                     ),
                   ),
                 ),
                 IconButton(
-                  tooltip: '关闭',
+                  tooltip: 'Dismiss',
                   visualDensity: VisualDensity.compact,
                   onPressed: () => Navigator.of(context).pop(),
                   icon: Icon(
@@ -430,7 +432,7 @@ class _LocalAvatarPickerButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     final accentColor = palette.accentPrimary;
     return Material(
       color: Colors.transparent,
@@ -471,12 +473,13 @@ class _LocalAvatarPickerButton extends StatelessWidget {
               const SizedBox(width: 11),
               Expanded(
                 child: Text(
-                  '从相册选择并裁剪',
+                  'Select and crop from the album',
                   style: TextStyle(
                     color: palette.textPrimary,
                     fontSize: 14,
                     fontWeight: FontWeight.w600,
-                    fontFamily: 'PingFang SC',
+                    fontFamily: AppTextStyles.fontFamily,
+                    fontFamilyFallback: AppTextStyles.fontFamilyFallback,
                   ),
                 ),
               ),
@@ -576,7 +579,7 @@ class _AgentAvatarCropDialogState extends State<_AgentAvatarCropDialog> {
   Future<Uint8List> _renderCroppedAvatar(double cropSize) async {
     final image = _image;
     if (image == null) {
-      throw StateError('图片还没有加载完成');
+      throw StateError('The picture is not finished yet.');
     }
 
     final effectiveScale = _baseScale(cropSize) * _scale;
@@ -620,7 +623,7 @@ class _AgentAvatarCropDialogState extends State<_AgentAvatarCropDialog> {
     croppedImage.dispose();
     picture.dispose();
     if (byteData == null) {
-      throw StateError('头像裁剪失败');
+      throw StateError('Headcuts fail.');
     }
     return byteData.buffer.asUint8List();
   }
@@ -637,7 +640,7 @@ class _AgentAvatarCropDialogState extends State<_AgentAvatarCropDialog> {
       }
       Navigator.of(context).pop(bytes);
     } catch (error) {
-      showToast('裁剪头像失败：$error', type: ToastType.error);
+      showToast('Cutting head failure: $error', type: ToastType.error);
     } finally {
       if (mounted) {
         setState(() => _isSaving = false);
@@ -683,7 +686,7 @@ class _AgentAvatarCropDialogState extends State<_AgentAvatarCropDialog> {
           children: [
             ClipOval(
               child: ColoredBox(
-                color: context.omniPalette.surfaceElevated,
+                color: context.clawbotPalette.surfaceElevated,
                 child: SizedBox(
                   width: cropSize,
                   height: cropSize,
@@ -730,8 +733,8 @@ class _AgentAvatarCropDialogState extends State<_AgentAvatarCropDialog> {
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.omniPalette;
-    return OmniGlassCardBody(
+    final palette = context.clawbotPalette;
+    return ClawBotGlassCardBody(
       padding: const EdgeInsets.fromLTRB(20, 4, 20, 20),
       child: LayoutBuilder(
         builder: (context, constraints) {
@@ -744,17 +747,18 @@ class _AgentAvatarCropDialogState extends State<_AgentAvatarCropDialog> {
                   children: [
                     Expanded(
                       child: Text(
-                        '裁剪头像',
+                        'Cutting head',
                         style: TextStyle(
                           color: palette.textPrimary,
                           fontSize: 17,
                           fontWeight: FontWeight.w700,
-                          fontFamily: 'PingFang SC',
+                          fontFamily: AppTextStyles.fontFamily,
+                          fontFamilyFallback: AppTextStyles.fontFamilyFallback,
                         ),
                       ),
                     ),
                     IconButton(
-                      tooltip: '关闭',
+                      tooltip: 'Dismiss',
                       visualDensity: VisualDensity.compact,
                       onPressed: _isSaving
                           ? null
@@ -772,11 +776,12 @@ class _AgentAvatarCropDialogState extends State<_AgentAvatarCropDialog> {
                   Padding(
                     padding: const EdgeInsets.symmetric(vertical: 40),
                     child: Text(
-                      '图片加载失败，请重新选择',
+                      'The image failed to load, please choose again.',
                       style: TextStyle(
                         color: palette.textSecondary,
                         fontSize: 13,
-                        fontFamily: 'PingFang SC',
+                        fontFamily: AppTextStyles.fontFamily,
+                        fontFamilyFallback: AppTextStyles.fontFamilyFallback,
                       ),
                     ),
                   )
@@ -784,12 +789,13 @@ class _AgentAvatarCropDialogState extends State<_AgentAvatarCropDialog> {
                   _buildCropViewport(cropSize.toDouble()),
                 const SizedBox(height: 12),
                 Text(
-                  '拖动或双指缩放，圆框内即头像',
+                  'Drag or double-finger zoom, the head in the circle frame',
                   style: TextStyle(
                     color: palette.textTertiary,
                     fontSize: 12,
                     fontWeight: FontWeight.w500,
-                    fontFamily: 'PingFang SC',
+                    fontFamily: AppTextStyles.fontFamily,
+                    fontFamilyFallback: AppTextStyles.fontFamilyFallback,
                   ),
                 ),
                 const SizedBox(height: 18),
@@ -808,7 +814,7 @@ class _AgentAvatarCropDialogState extends State<_AgentAvatarCropDialog> {
                           ),
                           padding: const EdgeInsets.symmetric(vertical: 12),
                         ),
-                        child: const Text('取消'),
+                        child: const Text('Cancel'),
                       ),
                     ),
                     const SizedBox(width: 10),
@@ -835,7 +841,7 @@ class _AgentAvatarCropDialogState extends State<_AgentAvatarCropDialog> {
                                       .onPrimary,
                                 ),
                               )
-                            : const Text('设为头像'),
+                            : const Text('Set as a head.'),
                       ),
                     ),
                   ],
@@ -912,7 +918,7 @@ class _AgentAvatarPickerItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     final selectedColor = palette.accentPrimary;
 
     return Material(

@@ -47,9 +47,9 @@ interface ContextMenuState {
 }
 
 const STATUS_LABELS: Record<ConnectionStatus, string> = {
-  online: "实时连接正常",
-  offline: "连接中断，正在重试",
-  connecting: "正在连接实时事件",
+  online: "Realtime connection healthy",
+  offline: "Connection lost; retrying",
+  connecting: "Connecting to realtime events",
 };
 
 const SECTION_ORDER = [
@@ -61,14 +61,14 @@ const SECTION_ORDER = [
   "pi",
   "na",
   "acp",
-  "omni",
+  "clawbot",
   "chat",
 ] as const;
 
 type ConversationSection = typeof SECTION_ORDER[number];
 
 const SECTION_LABELS: Record<ConversationSection, string> = {
-  pinned: "置顶会话",
+  pinned: "Pinned conversations",
   codex: "Codex",
   // Keep retired Agent history identifiable without offering new conversations.
   deepseek: "DeepSeek Harness",
@@ -77,8 +77,8 @@ const SECTION_LABELS: Record<ConversationSection, string> = {
   pi: "Pi",
   na: "Na",
   acp: "Agent",
-  omni: "小万",
-  chat: "纯聊天",
+  clawbot: "ClawBot",
+  chat: "Chat only",
 };
 
 const SECTION_ICONS: Record<Exclude<ConversationSection, "pinned">, IconName> = {
@@ -89,7 +89,7 @@ const SECTION_ICONS: Record<Exclude<ConversationSection, "pinned">, IconName> = 
   pi: "pi",
   na: "na",
   acp: "agent",
-  omni: "agent",
+  clawbot: "agent",
   chat: "chat",
 };
 
@@ -115,7 +115,7 @@ function conversationSection(conversation: Conversation): ConversationSection {
     return "acp";
   }
   if (conversation.mode === "chat_only") return "chat";
-  return "omni";
+  return "clawbot";
 }
 
 function clampMenuPosition(value: number, size: number, viewportSize: number): number {
@@ -156,15 +156,15 @@ export function ConversationSidebar({
     const profiles = agentProfiles;
     return [
       {
-        key: "omni",
-        target: { mode: "normal", agentId: "xiaowan-acp" } as ConversationCreateTarget,
-        label: "小万",
+        key: "clawbot",
+        target: { mode: "normal", agentId: "clawbot-acp" } as ConversationCreateTarget,
+        label: "ClawBot",
         icon: "agent" as IconName,
       },
       ...profiles
-        // Xiaowan already has the entry above; preserve the native catalog
+        // ClawBot already has the entry above; preserve the native catalog
         // order for every other Agent.
-        .filter((profile) => profile.enabled !== false && profile.id !== "xiaowan-acp")
+        .filter((profile) => profile.enabled !== false && profile.id !== "clawbot-acp")
         .map((profile) => ({
           key: profile.id,
           target: {
@@ -176,8 +176,8 @@ export function ConversationSidebar({
         })),
       {
         key: "chat",
-        target: { mode: "chat_only", agentId: "xiaowan-acp" } as ConversationCreateTarget,
-        label: "纯聊天模式",
+        target: { mode: "chat_only", agentId: "clawbot-acp" } as ConversationCreateTarget,
+        label: "Chat-only mode",
         icon: "chat" as IconName,
       },
     ];
@@ -390,13 +390,13 @@ export function ConversationSidebar({
           <Icon name="search" size={17} />
           <input
             type="search"
-            aria-label="搜索对话"
-            placeholder="搜索对话"
+            aria-label="Search conversations"
+            placeholder="Search conversations"
             value={search}
             onChange={(event) => setSearch(event.target.value)}
           />
           {search && (
-            <button className="search-clear" type="button" aria-label="清除搜索" onClick={() => setSearch("")}>
+            <button className="search-clear" type="button" aria-label="Clear search" onClick={() => setSearch("")}>
               <Icon name="x" size={14} />
             </button>
           )}
@@ -408,11 +408,11 @@ export function ConversationSidebar({
           <button
             className={`sidebar-round-button${archivePanelOpen ? " active" : ""}`}
             type="button"
-            aria-label="查看归档对话"
+            aria-label="View archived conversations"
             aria-haspopup="dialog"
             aria-expanded={archivePanelOpen}
             aria-controls={archivePanelOpen ? "archived-conversation-card" : undefined}
-            title="查看归档对话"
+            title="View archived conversations"
             ref={archiveButtonRef}
             onClick={toggleArchivePanel}
           >
@@ -427,12 +427,12 @@ export function ConversationSidebar({
             >
               <header className="archive-popover-header">
                 <span>
-                  <strong id="archived-conversation-title">已归档</strong>
+                  <strong id="archived-conversation-title">Archived</strong>
                   <small>{archivedConversations.length}</small>
                 </span>
                 <button
                   type="button"
-                  aria-label="关闭归档会话"
+                  aria-label="Close archived conversations"
                   onClick={() => {
                     setArchivePanelOpen(false);
                     archiveButtonRef.current?.focus();
@@ -443,7 +443,7 @@ export function ConversationSidebar({
               </header>
               <div className="archive-popover-list" aria-busy={archivedLoading} aria-live="polite">
                 {archivedLoading ? (
-                  <div className="archive-popover-status">正在加载归档会话…</div>
+                  <div className="archive-popover-status">Loading archived conversations…</div>
                 ) : archivedConversations.length ? (
                   archivedConversations.map((conversation) => {
                     const key = conversationKey(conversation);
@@ -451,15 +451,15 @@ export function ConversationSidebar({
                     return (
                       <article className="archive-conversation-item" key={key}>
                         <span className="archive-conversation-copy">
-                          <strong>{conversation.title || "新对话"}</strong>
+                          <strong>{conversation.title || "New conversation"}</strong>
                           <time>{relativeDate(conversation.updatedAt)}</time>
                         </span>
                         <span className="archive-conversation-actions">
                           <button
                             className="archive-item-action restore"
                             type="button"
-                            aria-label={`恢复“${conversation.title || "新对话"}”`}
-                            title="恢复会话"
+                            aria-label={`Restore "${conversation.title || "New conversation"}"`}
+                            title="Restore conversation"
                             disabled={busy}
                             onClick={() => void runConversationAction(
                               conversation,
@@ -471,8 +471,8 @@ export function ConversationSidebar({
                           <button
                             className="archive-item-action delete"
                             type="button"
-                            aria-label={`删除“${conversation.title || "新对话"}”`}
-                            title="删除会话"
+                            aria-label={`Delete "${conversation.title || "New conversation"}"`}
+                            title="Delete conversation"
                             disabled={busy}
                             onClick={() => void runConversationAction(
                               conversation,
@@ -488,7 +488,7 @@ export function ConversationSidebar({
                 ) : (
                   <div className="archive-popover-status empty">
                     <Archive aria-hidden="true" size={20} strokeWidth={1.7} />
-                    <span>暂无归档会话</span>
+                    <span>No archived conversations</span>
                   </div>
                 )}
               </div>
@@ -507,11 +507,11 @@ export function ConversationSidebar({
           <button
             className="sidebar-round-button primary"
             type="button"
-            aria-label="新建对话"
+            aria-label="New conversation"
             aria-haspopup="menu"
             aria-expanded={createMenuOpen}
             aria-controls={createMenuOpen ? "new-conversation-menu" : undefined}
-            title="新建对话"
+            title="New conversation"
             ref={createButtonRef}
             onClick={toggleCreateMenu}
           >
@@ -522,7 +522,7 @@ export function ConversationSidebar({
               className="new-conversation-menu"
               id="new-conversation-menu"
               role="menu"
-              aria-label="选择新对话模式"
+              aria-label="Choose new conversation mode"
               ref={createMenuRef}
               onKeyDown={(event) => handleMenuKeyDown(event, createMenuRef)}
             >
@@ -548,15 +548,15 @@ export function ConversationSidebar({
       <div className="conversation-list" aria-live="polite">
         {query && resultCount > 0 && (
           <div className="search-summary">
-            <span>搜索结果</span>
+            <span>Search results</span>
             <span>{resultCount}</span>
           </div>
         )}
         {!resultCount && (
           <div className="list-empty">
             <Icon name={query ? "search" : "agent"} size={24} />
-            <strong>{query ? "没有找到相关对话" : "还没有对话"}</strong>
-            <span>{query ? "换个关键词试试" : "点击右上角开始新对话"}</span>
+            <strong>{query ? "No matching conversations" : "No conversations yet"}</strong>
+            <span>{query ? "Try another keyword" : "Use the button above to start a conversation"}</span>
           </div>
         )}
         {sections.map((section) => {
@@ -602,7 +602,7 @@ export function ConversationSidebar({
                       onKeyDown={(event) => handleConversationKeyDown(event, conversation)}
                     >
                       <span className="conversation-item-heading">
-                        <strong>{conversation.title || "新对话"}</strong>
+                        <strong>{conversation.title || "New conversation"}</strong>
                         <time>{relativeDate(conversation.updatedAt)}</time>
                       </span>
                       {query && <p>{preview}</p>}
@@ -624,7 +624,7 @@ export function ConversationSidebar({
         <div
           className="conversation-context-menu"
           role="menu"
-          aria-label={`“${contextMenu.conversation.title || "新对话"}”操作`}
+          aria-label={`Actions for "${contextMenu.conversation.title || "New conversation"}"`}
           ref={contextMenuRef}
           style={{ left: contextMenu.x, top: contextMenu.y }}
           onKeyDown={(event) => handleMenuKeyDown(event, contextMenuRef)}
@@ -635,7 +635,7 @@ export function ConversationSidebar({
             onClick={() => runContextMenuAction(onArchive)}
           >
             <Archive aria-hidden="true" size={16} strokeWidth={1.8} />
-            <span>归档</span>
+            <span>Archive</span>
           </button>
           <button
             type="button"
@@ -649,7 +649,7 @@ export function ConversationSidebar({
             ) : (
               <Pin aria-hidden="true" size={16} strokeWidth={1.8} />
             )}
-            <span>{contextMenu.conversation.isPinned ? "取消置顶" : "置顶"}</span>
+            <span>{contextMenu.conversation.isPinned ? "Unpin" : "Pin"}</span>
           </button>
           <div className="conversation-context-menu-separator" role="separator" />
           <button
@@ -659,7 +659,7 @@ export function ConversationSidebar({
             onClick={() => runContextMenuAction(onDelete)}
           >
             <Trash2 aria-hidden="true" size={16} strokeWidth={1.8} />
-            <span>删除</span>
+            <span>Delete</span>
           </button>
         </div>
       )}

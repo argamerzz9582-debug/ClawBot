@@ -108,7 +108,7 @@ void main() {
     expect(entries.single.group?.taskId, 'run-1');
   });
 
-  test('restores review header for legacy Xiaowan timestamp-ai reply', () {
+  test('restores review header for legacy ClawBot timestamp-ai reply', () {
     const timestamp = '1787481000000';
     final messages = <ChatMessageModel>[
       ChatMessageModel(
@@ -117,7 +117,7 @@ void main() {
         user: 2,
         content: const <String, dynamic>{
           'id': '$timestamp-ai',
-          'text': '旧小万最终回复',
+          'text': '旧ClawBot最终回复',
         },
       ),
       _thinkingCard(
@@ -134,7 +134,7 @@ void main() {
     expect(entries.first.group?.taskId, '$timestamp-ai');
     expect(
       entries.first.group?.visibleMessagesNewestFirst.single.text,
-      '旧小万最终回复',
+      '旧ClawBot最终回复',
     );
     expect(entries.first.group?.thinkingCount, 1);
     expect(entries.first.group?.hasProcessMessages, isTrue);
@@ -417,7 +417,7 @@ void main() {
     // Regression for on-device conversation 58: codex-acp turns persisted with
     // isFinal:false on every assistant message because no terminal event was
     // ever emitted. Gating the group on that bit removed the agent avatar, the
-    // "已处理" label, and the fold all at once. Grouping must depend only on the
+    // "Processed" label, and the fold all at once. Grouping must depend only on the
     // run no longer being active.
     final messages = <ChatMessageModel>[
       _assistantMessage(
@@ -508,7 +508,7 @@ void main() {
   test('many message-less active ids collapse to a single running header', () {
     // Regression for the duplicated avatars: every streamed assistant message
     // used to leak its entry id into the active-task set, and each leaked id
-    // rendered its own avatar + "正在处理" row. "An agent is working and has
+    // Landed its own avatar + "Disable" row. "An agent is working and has
     // produced nothing yet" is one condition, so it gets at most one header
     // however many ids are in flight.
     final entries = buildAgentRunTimelineEntries(
@@ -753,7 +753,7 @@ void main() {
   });
 
   test(
-    'restores Xiaowan prompt before its completed run from an oldest-first snapshot',
+    'restores ClawBot prompt before its completed run from an oldest-first snapshot',
     () {
       const timestamp = '1786765190269';
       const taskId = '$timestamp-ai';
@@ -856,7 +856,7 @@ void main() {
   );
 
   test(
-    'restores partially sequenced Xiaowan prose inside its chronological tool rounds',
+    'restores partially sequenced ClawBot prose inside its chronological tool rounds',
     () {
       const timestamp = '1786765957366';
       const taskId = '$timestamp-ai';
@@ -963,7 +963,7 @@ void main() {
     },
   );
 
-  test('restores multiple legacy Xiaowan turns newest-first', () {
+  test('restores multiple legacy ClawBot turns newest-first', () {
     const firstTimestamp = '1786765116611';
     const secondTimestamp = '1786765190269';
     final messages = <ChatMessageModel>[

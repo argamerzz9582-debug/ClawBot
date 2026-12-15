@@ -1,0 +1,110 @@
+{
+  "name": "Structured ACP provider errors and next request survive restart",
+  "steps": [
+    {
+      "action": "send",
+      "marker": "OOB_FAILURE_STREAMAUTH"
+    },
+    {
+      "action": "expect",
+      "text": "Failed",
+      "timeoutMs": 45000
+    },
+    {
+      "action": "turn-outcome",
+      "marker": "OOB_FAILURE_STREAMAUTH",
+      "expected": "error",
+      "summary": "Provider authentication failed. Check the selected Provider's key and authentication headers."
+    },
+    {
+      "action": "send",
+      "marker": "OOB_FAILURE_STREAMSERVICE"
+    },
+    {
+      "action": "expect",
+      "text": "Failed",
+      "timeoutMs": 45000
+    },
+    {
+      "action": "turn-outcome",
+      "marker": "OOB_FAILURE_STREAMSERVICE",
+      "expected": "error",
+      "summary": "The model provider is temporarily unavailable. Try later or choose another connection."
+    },
+    {
+      "action": "send",
+      "marker": "OOB_FAILURE_STREAMREJECT"
+    },
+    {
+      "action": "expect",
+      "text": "Failed",
+      "timeoutMs": 45000
+    },
+    {
+      "action": "turn-outcome",
+      "marker": "OOB_FAILURE_STREAMREJECT",
+      "expected": "error",
+      "summary": "The model provider rejected this request. Check the model and request configuration."
+    },
+    {
+      "action": "send",
+      "marker": "OOB_FAILURE_STREAMMODEL"
+    },
+    {
+      "action": "expect",
+      "text": "Failed",
+      "timeoutMs": 45000
+    },
+    {
+      "action": "turn-outcome",
+      "marker": "OOB_FAILURE_STREAMMODEL",
+      "expected": "error",
+      "summary": "The provider rejected the current model. This turn has stopped; choose an available model and try again."
+    },
+    {
+      "action": "send",
+      "marker": "OOB_FAILURE_OK"
+    },
+    {
+      "action": "reply",
+      "text": "OOB_FAILURE_OK_DONE"
+    },
+    {
+      "action": "turn-outcome",
+      "marker": "OOB_FAILURE_OK",
+      "expected": "done"
+    },
+    {
+      "action": "restart"
+    },
+    {
+      "action": "turn-outcome",
+      "marker": "OOB_FAILURE_STREAMAUTH",
+      "expected": "error",
+      "summary": "Provider authentication failed. Check the selected Provider's key and authentication headers."
+    },
+    {
+      "action": "turn-outcome",
+      "marker": "OOB_FAILURE_STREAMSERVICE",
+      "expected": "error",
+      "summary": "The model provider is temporarily unavailable. Try later or choose another connection."
+    },
+    {
+      "action": "turn-outcome",
+      "marker": "OOB_FAILURE_STREAMREJECT",
+      "expected": "error",
+      "summary": "The model provider rejected this request. Check the model and request configuration."
+    },
+    {
+      "action": "turn-outcome",
+      "marker": "OOB_FAILURE_STREAMMODEL",
+      "expected": "error",
+      "summary": "The provider rejected the current model. This turn has stopped; choose an available model and try again."
+    },
+    {
+      "action": "turn-outcome",
+      "marker": "OOB_FAILURE_OK",
+      "expected": "done"
+    }
+  ]
+}

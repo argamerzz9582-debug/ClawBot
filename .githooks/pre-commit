@@ -33,7 +33,7 @@ if echo "${staged_files}" | has_match '\.(jks|keystore)$'; then
 fi
 
 # 2) Block known commercial residue and sensitive hard-coded keys in staged diff.
-banned_pattern='DEVELOP_BASE_URL|PRODUCTION_BASE_URL|WX_APP_ID|test-app\.omnimind\.com\.cn|app\.omnimind\.com\.cn|dl\.omnimind\.com\.cn|com\.amap\.api\.v2\.apikey'
+banned_pattern='DEVELOP_BASE_URL|PRODUCTION_BASE_URL|WX_APP_ID|test-app\.clawbot\.com\.cn|app\.clawbot\.com\.cn|dl\.clawbot\.com\.cn|com\.amap\.api\.v2\.apikey'
 if git diff --cached -U0 -- . ':(exclude).githooks/pre-commit' | grep -E '^\+[^+]' | has_match "${banned_pattern}"; then
   echo "[pre-commit] error: staged changes include banned legacy/commercial strings."
   echo "[pre-commit] please remove them before commit."
@@ -64,9 +64,9 @@ if [[ "${needs_kotlin_check}" == true ]]; then
     gradle_cmd=("./gradlew.bat")
   fi
 
-  echo "[pre-commit] kotlin compile check (:app:compileDevelopOmniinferDebugKotlin, :app:compileDevelopStandardDebugKotlin)..."
+  echo "[pre-commit] kotlin compile check (:app:compileDevelopStandardDebugKotlin, :app:compileDevelopStandardDebugKotlin)..."
   "${gradle_cmd[@]}" --no-daemon \
-    :app:compileDevelopOmniinferDebugKotlin \
+    :app:compileDevelopStandardDebugKotlin \
     :app:compileDevelopStandardDebugKotlin \
     -x :flutter:compileFlutterBuildDebug
 fi

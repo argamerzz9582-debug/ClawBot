@@ -1,0 +1,5890 @@
+{
+  "#FFFFFF 或 #FF112233": {
+    "en": "#FFFFFF or #FF112233",
+    "source": "arb:appearanceCustomColorHint"
+  },
+  "$providerLabel$modelSuffix 已就绪。": {
+    "en": "$providerLabel$modelSuffix is ready.",
+    "source": "ui/lib/features/home/pages/plugin_market/plugin_detail_page.dart:_text"
+  },
+  "${agent.name} 已卸载。配置、登录信息和历史记录已保留。": {
+    "en": "${agent.name} was uninstalled. Configuration, sign-in information, and history were kept.",
+    "source": "ui/lib/features/home/pages/agent/agent_mode_setting_page.dart:_text"
+  },
+  "30天前": {
+    "en": "30 days ago",
+    "source": "arb:storageClean30Days"
+  },
+  "7天前": {
+    "en": "7 days ago",
+    "source": "arb:storageClean7Days"
+  },
+  "8 到 16 个字符": {
+    "en": "8 to 16 characters",
+    "source": "ui/lib/features/my/pages/account/account_page.dart:_text"
+  },
+  "ACP 启动配置": {
+    "en": "ACP launch configuration",
+    "source": "ui/lib/features/home/pages/agent/agent_config_page.dart:_text"
+  },
+  "AI 请求": {
+    "en": "AI Request",
+    "source": "legacy_text_localizer"
+  },
+  "API Key（可选）": {
+    "en": "API Key (optional)",
+    "source": "legacy_text_localizer"
+  },
+  "API Key（选填）": {
+    "en": "API Key (optional)",
+    "source": "ui/lib/features/home/pages/settings/web_tools_setting_page.dart:_text"
+  },
+  "API 地址需以 http:// 或 https:// 开头，例如 https://api.openai.com/v1": {
+    "en": "API URL must start with http:// or https://, e.g. https://api.openai.com/v1",
+    "source": "ui/lib/features/home/pages/model_provider_setting/model_provider_detail_page.dart:_text"
+  },
+  "Agent Provider / 模型已更新。": {
+    "en": "Agent Provider / model updated.",
+    "source": "ui/lib/features/home/pages/agent/agent_config_page.dart:_text"
+  },
+  "Agent 模式": {
+    "en": "Agent Mode",
+    "source": "legacy_text_localizer"
+  },
+  "Agent 灵魂": {
+    "en": "Agent Soul",
+    "source": "arb:agentSoulSetting"
+  },
+  "Agent 灵魂设置保存失败": {
+    "en": "Failed to save Agent soul setting",
+    "source": "arb:agentSoulSaveFailed"
+  },
+  "Agent 灵魂设置已保存": {
+    "en": "Agent soul setting saved",
+    "source": "arb:agentSoulSaved"
+  },
+  "Agent 聊天将使用远程 ACP。": {
+    "en": "Agent chat will use the remote ACP runtime.",
+    "source": "ui/lib/features/home/pages/agent/remote_codex_setting_page.dart:_text"
+  },
+  "Agent 设置与记忆": {
+    "en": "Agent Settings and Memory",
+    "source": "arb:workspaceSettingsAndMemory"
+  },
+  "Agent 配置": {
+    "en": "Agent configuration",
+    "source": "ui/lib/features/home/pages/agent/agent_config_page.dart:_text"
+  },
+  "Alpine 环境": {
+    "en": "Terminal Environment",
+    "source": "legacy_text_localizer"
+  },
+  "Alpine/Ubuntu 终端 local 运行目录": {
+    "en": "Alpine/Ubuntu terminal local runtime directory",
+    "source": "arb:storageCatTerminalLocalDesc"
+  },
+  "Android GUI 无障碍权限": {
+    "en": "Android GUI Accessibility permission",
+    "source": "arb:permissionAccessibilityAndroidGui"
+  },
+  "Anthropic Claude Code CLI（供 ACP Agent 使用）": {
+    "en": "Anthropic Claude Code CLI for ACP Agents",
+    "source": "arb:alpineClaudeCode"
+  },
+  "Bridge Token（可选）": {
+    "en": "Bridge Token (optional)",
+    "source": "ui/lib/features/home/pages/agent/remote_codex_setting_page.dart:_text"
+  },
+  "Claude Code 配置": {
+    "en": "Claude Code configuration",
+    "source": "ui/lib/features/home/pages/agent/agent_config_page.dart:_text"
+  },
+  "Codex API 配置": {
+    "en": "Codex API configuration",
+    "source": "ui/lib/features/home/pages/agent/agent_config_page.dart:_text"
+  },
+  "Codex 动态宠物 · 7 类动作": {
+    "en": "Codex animated pet · 7 action types",
+    "source": "legacy_text_localizer"
+  },
+  "Codex 远程运行": {
+    "en": "Remote Codex runtime",
+    "source": "ui/lib/features/home/pages/agent/remote_codex_setting_page.dart:_text"
+  },
+  "Debug APK 已预置 $providerLabel$modelSuffix，无需再配置模型。": {
+    "en": "The debug APK includes $providerLabel$modelSuffix; no model setup is required.",
+    "source": "ui/lib/features/home/pages/plugin_market/plugin_detail_page.dart:_text"
+  },
+  "Git 版本控制": {
+    "en": "Git Version Control",
+    "source": "arb:alpineGit"
+  },
+  "Hi，我是小万": {
+    "en": "Hi, I'm Omnibot",
+    "source": "legacy_text_localizer"
+  },
+  "Kimi Code 官方 CLI 与本地 Web 界面": {
+    "en": "Kimi Code official CLI and local Web UI",
+    "source": "arb:alpineKimiCode"
+  },
+  "MCP 工具": {
+    "en": "MCP Tools",
+    "source": "arb:settingsMcpToolsTitle"
+  },
+  "MCP 已关闭": {
+    "en": "MCP disabled",
+    "source": "arb:settingsMcpDisabledToast"
+  },
+  "MCP 已开启：{endpoint}": {
+    "en": "MCP enabled: {endpoint}",
+    "source": "arb:settingsMcpEnabledToast"
+  },
+  "MCP 开关失败": {
+    "en": "Failed to toggle MCP",
+    "source": "arb:settingsMcpToggleFailed"
+  },
+  "MCP 收件箱": {
+    "en": "MCP Inbox",
+    "source": "arb:storageCatMcpInbox"
+  },
+  "MCP 文件传输接收目录": {
+    "en": "MCP file transfer receive directory",
+    "source": "arb:storageCatMcpInboxDesc"
+  },
+  "MEMORY.md 保存失败": {
+    "en": "Failed to save MEMORY.md",
+    "source": "arb:workspaceMemorySaveFailed"
+  },
+  "MEMORY.md 已保存": {
+    "en": "MEMORY.md saved",
+    "source": "arb:workspaceMemorySaved"
+  },
+  "MEMORY.md（长期记忆）": {
+    "en": "MEMORY.md (Long-term Memory)",
+    "source": "arb:workspaceMemoryMd"
+  },
+  "Na 云端连接": {
+    "en": "Na cloud connection",
+    "source": "ui/lib/features/home/pages/agent/agent_config_page.dart:_text"
+  },
+  "Na 自动使用当前登录账号连接你的云端空间。模型与使用额度由平台管理。": {
+    "en": "Na connects to your workspace using your signed-in account. The platform manages models and usage.",
+    "source": "ui/lib/features/home/pages/agent/agent_config_page.dart:_text"
+  },
+  "Na 自动使用当前登录账号，无需配置。": {
+    "en": "Na uses your signed-in account automatically. No configuration is needed.",
+    "source": "ui/lib/features/home/pages/agent/agent_config_page.dart:_text"
+  },
+  "Node.js 包管理器": {
+    "en": "Node.js Package Manager",
+    "source": "arb:alpineNpm"
+  },
+  "Node.js 运行时": {
+    "en": "Node.js Runtime",
+    "source": "arb:alpineNodeJs"
+  },
+  "OpenAI Codex CLI（供 ACP Agent 使用）": {
+    "en": "OpenAI Codex CLI for ACP Agents",
+    "source": "arb:alpineCodex"
+  },
+  "OpenClaw Base URL 为空，请先配置": {
+    "en": "OpenClaw Base URL is empty, please configure first",
+    "source": "arb:openclawBaseUrlEmpty"
+  },
+  "OpenClaw 已连接但未收到 challenge，请检查 Gateway 版本": {
+    "en": "OpenClaw connected but no challenge received, check Gateway version",
+    "source": "arb:openclawConnectedNoChallenge"
+  },
+  "OpenClaw 连接失败：{error}": {
+    "en": "OpenClaw connection failed: {error}",
+    "source": "arb:openclawFailed"
+  },
+  "OpenClaw 连接成功，Gateway 协议正常": {
+    "en": "OpenClaw connected successfully, Gateway protocol OK",
+    "source": "arb:openclawConnected"
+  },
+  "OpenClaw 连接超时，请检查服务地址和网络": {
+    "en": "OpenClaw connection timeout, check service address and network",
+    "source": "arb:openclawTimeout"
+  },
+  "OpenCode CLI（内置 ACP 支持）": {
+    "en": "OpenCode CLI with built-in ACP support",
+    "source": "arb:alpineOpenCode"
+  },
+  "OpenCode 配置": {
+    "en": "OpenCode configuration",
+    "source": "ui/lib/features/home/pages/agent/agent_config_page.dart:_text"
+  },
+  "OpenSSH 服务器": {
+    "en": "OpenSSH Server",
+    "source": "arb:alpineOpenSshServer"
+  },
+  "Pi Agent 与 MCP 工具支持": {
+    "en": "Pi Agent with MCP tool support",
+    "source": "arb:alpinePi"
+  },
+  "Provider 名称": {
+    "en": "Provider Name",
+    "source": "arb:modelProviderName"
+  },
+  "Provider 配置": {
+    "en": "Provider Configuration",
+    "source": "arb:modelProviderConfigTitle"
+  },
+  "Python 包安装器": {
+    "en": "Python Package Installer",
+    "source": "arb:alpinePipInstall"
+  },
+  "Python 解释器": {
+    "en": "Python Interpreter",
+    "source": "arb:alpinePython"
+  },
+  "Python 项目与包工具": {
+    "en": "Python Projects & Packages",
+    "source": "arb:alpinePip"
+  },
+  "SSH 客户端": {
+    "en": "SSH Client",
+    "source": "arb:alpineSshClient"
+  },
+  "SSH 密码辅助工具": {
+    "en": "SSH Password Helper",
+    "source": "arb:alpineSshpass"
+  },
+  "Shizuku 权限": {
+    "en": "Shizuku Permission",
+    "source": "legacy_text_localizer"
+  },
+  "Termux 终端能力": {
+    "en": "Termux terminal capability",
+    "source": "legacy_text_localizer"
+  },
+  "Ubuntu 下载内容超过清单声明大小。": {
+    "en": "Ubuntu download exceeded the declared archive size.",
+    "source": "legacy_text_localizer"
+  },
+  "Ubuntu 下载响应为空。": {
+    "en": "Ubuntu download response was empty.",
+    "source": "legacy_text_localizer"
+  },
+  "Ubuntu 校验失败，正在重新完整下载": {
+    "en": "Ubuntu verification failed; restarting full download",
+    "source": "legacy_text_localizer"
+  },
+  "Ubuntu 运行资源校验失败，请检查网络后重试。": {
+    "en": "Ubuntu runtime verification failed. Check your network and try again.",
+    "source": "legacy_text_localizer"
+  },
+  "Workspace 共享区": {
+    "en": "Workspace Shared",
+    "source": "arb:storageCatWorkspaceShared"
+  },
+  "Workspace 挂载": {
+    "en": "Workspace mounts",
+    "source": "legacy_text_localizer"
+  },
+  "Workspace 浏览器产物": {
+    "en": "Workspace Browser Artifacts",
+    "source": "arb:storageCatWorkspaceBrowser"
+  },
+  "Workspace 用户文件": {
+    "en": "Workspace User Files",
+    "source": "arb:storageCatWorkspaceUserFiles"
+  },
+  "Workspace 记忆": {
+    "en": "Workspace Memory",
+    "source": "arb:workspaceMemoryTitle"
+  },
+  "Workspace 记忆数据": {
+    "en": "Workspace Memory Data",
+    "source": "arb:storageCatWorkspaceMemory"
+  },
+  "Workspace 记忆配置": {
+    "en": "Workspace Memory",
+    "source": "arb:settingsWorkspaceMemoryTitle"
+  },
+  "Workspace 附件": {
+    "en": "Workspace Attachments",
+    "source": "arb:storageCatWorkspaceAttachments"
+  },
+  "[只显示最近的部分终端输出]\n": {
+    "en": "[Only the most recent terminal output is shown]\n",
+    "source": "arb:chatRecentTerminalOutputNotice"
+  },
+  "[更早记录已省略]": {
+    "en": "[Earlier records omitted]",
+    "source": "legacy_text_localizer"
+  },
+  "beta 测试设置更新失败": {
+    "en": "Failed to update beta testing preference",
+    "source": "arb:aboutBetaProgramToggleFailed"
+  },
+  "mp3 直链": {
+    "en": "MP3 URL",
+    "source": "arb:alarmMp3Url"
+  },
+  "proot/lib/rootfs 引导文件": {
+    "en": "proot/lib/rootfs bootstrap files",
+    "source": "arb:storageCatTerminalBootstrapDesc"
+  },
+  "{count} 条消息": {
+    "en": "{count} messages",
+    "source": "arb:chatHistoryMessageCount"
+  },
+  "{scene} 已恢复为默认模型": {
+    "en": "{scene} is back to the default model",
+    "source": "arb:sceneModelDefaultRestored"
+  },
+  "上下文长度": {
+    "en": "Context Window",
+    "source": "ui/lib/features/home/pages/model_provider_setting/provider_models_tab.dart:_text"
+  },
+  "上传压缩包": {
+    "en": "Upload Package",
+    "source": "legacy_text_localizer"
+  },
+  "上午好！": {
+    "en": "Good forenoon!",
+    "source": "arb:homeDrawerForenoonGreeting"
+  },
+  "上午的效率超棒！": {
+    "en": "Great momentum!",
+    "source": "arb:homeDrawerForenoonGreeting2"
+  },
+  "上次分析时间：{time}": {
+    "en": "Last analyzed: {time}",
+    "source": "arb:storageLastAnalyzed"
+  },
+  "上次检查": {
+    "en": "Last checked",
+    "source": "ui/lib/features/home/pages/agent/agent_mode_setting_page.dart:_text"
+  },
+  "上游版本": {
+    "en": "Upstream version",
+    "source": "ui/lib/features/home/pages/agent/agent_mode_setting_page.dart:_text"
+  },
+  "下一步": {
+    "en": "Next",
+    "source": "legacy_text_localizer"
+  },
+  "下次运行：{time}": {
+    "en": "Next run: {time}",
+    "source": "arb:workspaceNextRun"
+  },
+  "下载": {
+    "en": "Downloads",
+    "source": "ui/lib/features/home/pages/chat/widgets/chat_browser_overlay.dart:_text"
+  },
+  "下载大小": {
+    "en": "Download size",
+    "source": "arb:pluginDownloadSizeLabel"
+  },
+  "下载失败": {
+    "en": "Download failed",
+    "source": "arb:webviewDownloadFailed"
+  },
+  "下载完成": {
+    "en": "Download Complete",
+    "source": "legacy_text_localizer"
+  },
+  "不可用": {
+    "en": "Unavailable",
+    "source": "ui/lib/features/home/pages/agent/agent_mode_setting_page.dart:_text"
+  },
+  "不支持 $name，请改用其他请求头": {
+    "en": "$name is not allowed. Use a different header.",
+    "source": "ui/lib/features/home/pages/model_provider_setting/model_provider_detail_page.dart:_text"
+  },
+  "不能在这里退出当前设备": {
+    "en": "The current device cannot be revoked here",
+    "source": "ui/lib/features/my/pages/account/account_page.dart:_text"
+  },
+  "不透明度": {
+    "en": "Opacity",
+    "source": "app:quick_log_opacity"
+  },
+  "两次密码不一致": {
+    "en": "Passwords do not match",
+    "source": "ui/lib/features/my/pages/account/account_page.dart:_text"
+  },
+  "个模型": {
+    "en": "models",
+    "source": "legacy_text_localizer"
+  },
+  "中断": {
+    "en": "Interrupted",
+    "source": "legacy_text_localizer"
+  },
+  "临时文件与图片缓存，可安全清理": {
+    "en": "Temporary files and image cache, safe to clean",
+    "source": "arb:storageCatCacheDesc"
+  },
+  "主题模式": {
+    "en": "Theme Mode",
+    "source": "arb:themeModeTitle"
+  },
+  "云 AI 服务": {
+    "en": "Cloud AI Service",
+    "source": "legacy_text_localizer"
+  },
+  "云 AI 服务配置": {
+    "en": "Cloud AI Setup",
+    "source": "legacy_text_localizer"
+  },
+  "云内存中": {
+    "en": "Cloud Memory",
+    "source": "legacy_text_localizer"
+  },
+  "云服务开小差啦，请稍后重试": {
+    "en": "Operation failed. Try again later.",
+    "source": "ui/lib/features/my/pages/account/account_page.dart:_text"
+  },
+  "云服务最低版本策略无效，请稍后重试": {
+    "en": "Cloud service version policy is invalid, please try again later",
+    "source": "app:update_cloud_service_policy_invalid"
+  },
+  "云端": {
+    "en": "Cloud",
+    "source": "legacy_text_localizer"
+  },
+  "享受属于自己的时光吧～": {
+    "en": "Enjoy your own time",
+    "source": "arb:homeDrawerNightSub"
+  },
+  "仅删除离线产物，不影响核心功能": {
+    "en": "Only deletes offline artifacts, does not affect core functionality",
+    "source": "arb:storageCatWorkspaceOffloadsHint"
+  },
+  "仅删除选中的短期原文及其检索索引，不可撤销。不会删除聊天记录、随手记原件或已提炼的长期记忆，也不会清空当前对话上下文。": {
+    "en": "Permanently deletes only the selected short-term entries and their search index. Chat history, original quick notes, extracted long-term memories, and the current conversation context are preserved.",
+    "source": "arb:memoryShortDeleteScope"
+  },
+  "仅在需要 Adapter 专属参数时编辑。Provider 凭据不在这里填写。": {
+    "en": "Edit this only for Adapter-specific options. Provider credentials are not entered here.",
+    "source": "ui/lib/features/home/pages/agent/agent_config_page.dart:_text"
+  },
+  "仅显示最近 20 条，额度以服务器结算为准。": {
+    "en": "Shows the latest 20 records. Server settlement is authoritative.",
+    "source": "ui/lib/features/my/pages/account/account_lifecycle_sheets.dart:_text"
+  },
+  "仅显示近7天会话": {
+    "en": "Show Only Recent 7-Day Conversations",
+    "source": "arb:settingsRecentConversationsOnlyTitle"
+  },
+  "仅调整用户消息、AI 回复与思考区字号": {
+    "en": "Only affects user messages, AI replies, and the thinking panel",
+    "source": "arb:appearanceChatTextSizeSubtitle"
+  },
+  "仅配置远程 ACP 连接": {
+    "en": "Configure only the remote ACP connection",
+    "source": "legacy_text_localizer"
+  },
+  "今天": {
+    "en": "Today",
+    "source": "legacy_text_localizer"
+  },
+  "今晚好好放松～": {
+    "en": "Relax tonight",
+    "source": "arb:homeDrawerEveningSub"
+  },
+  "从 URL 安装": {
+    "en": "Install from URL",
+    "source": "ui/lib/features/home/pages/chat/widgets/chat_browser_overlay.dart:_text"
+  },
+  "从 URL 安装脚本": {
+    "en": "Install script from URL",
+    "source": "ui/lib/features/home/pages/chat/widgets/chat_browser_overlay.dart:_text"
+  },
+  "从服务商拉取远端模型目录，或手动添加指定的模型 ID；已启用的模型可在对话与各场景模型配置中选择使用。": {
+    "en": "Fetch the model catalog from the provider or add model IDs manually. Enabled models are available in chat and scene model settings.",
+    "source": "ui/lib/features/home/pages/model_provider_setting/provider_models_tab.dart:_text"
+  },
+  "从桌面快速记录内容，并同步到短期记忆": {
+    "en": "Capture memories from the home screen and sync them to short-term memory",
+    "source": "app:quick_log_widget_description"
+  },
+  "任务": {
+    "en": "Task",
+    "source": "legacy_text_localizer"
+  },
+  "任务名称": {
+    "en": "Task Name",
+    "source": "arb:alpineTaskName"
+  },
+  "任务完成通知": {
+    "en": "Task Completion Notifications",
+    "source": "legacy_text_localizer"
+  },
+  "任务已取消": {
+    "en": "Task canceled",
+    "source": "legacy_text_localizer"
+  },
+  "任务已完成": {
+    "en": "Task completed",
+    "source": "app:task_completed_default"
+  },
+  "任务运行期间保持屏幕常亮，适用于小万（OmniAi）、Agent 和纯聊天": {
+    "en": "Keep the screen awake while OmniAi, Agent, or chat tasks run",
+    "source": "legacy_text_localizer"
+  },
+  "任务选项": {
+    "en": "Task options",
+    "source": "legacy_text_localizer"
+  },
+  "优先清理低风险缓存与临时产物": {
+    "en": "Prioritize cleaning low-risk cache and temporary artifacts",
+    "source": "arb:storageStrategySafeQuickDesc"
+  },
+  "会删除 MCP 收件箱中的文件": {
+    "en": "Will delete files in MCP inbox",
+    "source": "arb:storageCatMcpInboxHint"
+  },
+  "会删除历史消息记录，且不可恢复": {
+    "en": "Will delete historical message records and cannot be recovered",
+    "source": "arb:storageCatConversationHint"
+  },
+  "会删除未发送的草稿附件": {
+    "en": "Will delete unsent draft attachments",
+    "source": "arb:storageCatSharedDraftsHint"
+  },
+  "会删除浏览器工具相关的中间文件": {
+    "en": "Will delete browser tool intermediate files",
+    "source": "arb:storageCatWorkspaceBrowserHint"
+  },
+  "会删除终端 local 目录，需重新初始化": {
+    "en": "Will delete terminal local directory, needs re-initialization",
+    "source": "arb:storageCatTerminalLocalHint"
+  },
+  "会删除终端引导文件，需重新初始化": {
+    "en": "Will delete terminal bootstrap files, needs re-initialization",
+    "source": "arb:storageCatTerminalBootstrapHint"
+  },
+  "会显示为 `/workspace/<名称>`": {
+    "en": "Will appear as `/workspace/<name>`",
+    "source": "legacy_text_localizer"
+  },
+  "会话": {
+    "en": "Sessions",
+    "source": "legacy_text_localizer"
+  },
+  "会话中的过程性信息会沉淀到短期记忆，并在后续整理后转入长期记忆。": {
+    "en": "Process information from conversations settles into short-term memory and later gets organized into long-term memory.",
+    "source": "arb:memoryNoShortTermDesc"
+  },
+  "会话历史": {
+    "en": "Conversation History",
+    "source": "arb:storageCatConversation"
+  },
+  "伴生应用": {
+    "en": "Companion app",
+    "source": "arb:pluginKindCompanionApp"
+  },
+  "但也要记得给身体留些休息呀～": {
+    "en": "Remember to get some rest.",
+    "source": "arb:homeDrawerDawnSub3"
+  },
+  "低风险": {
+    "en": "Low Risk",
+    "source": "arb:storageRiskLow"
+  },
+  "体验与外观": {
+    "en": "Experience & Appearance",
+    "source": "arb:settingsSectionExperienceAppearance"
+  },
+  "你做了什么、出现了什么、希望得到什么结果？": {
+    "en": "What did you do, what happened, and what did you expect?",
+    "source": "ui/lib/features/my/pages/feedback/feedback_page.dart:_text"
+  },
+  "你好呀，\n欢迎回来，我们会在这里慢慢整理你的记忆。": {
+    "en": "Hi there,\nWe'll keep your memories together here.",
+    "source": "arb:memoryGreeting"
+  },
+  "你好！": {
+    "en": "Hello!",
+    "source": "arb:homeDrawerGreeting"
+  },
+  "你的 AI 助手，随时准备就绪": {
+    "en": "Your AI assistant, always ready",
+    "source": "legacy_text_localizer"
+  },
+  "使用 ChatGPT 登录": {
+    "en": "Continue with ChatGPT",
+    "source": "ui/lib/features/home/pages/model_provider_setting/chatgpt_account_section.dart:_text"
+  },
+  "使用 http(s) 直链播放在线 mp3": {
+    "en": "Use an HTTP(S) URL to play an online MP3",
+    "source": "arb:alarmMp3UrlDesc"
+  },
+  "使用 workspace 记忆（当前为词法检索）": {
+    "en": "Use workspace memory (currently lexical retrieval)",
+    "source": "arb:settingsWorkspaceMemoryLexical"
+  },
+  "使用内置模型服务": {
+    "en": "Use Built-in Model Service",
+    "source": "legacy_text_localizer"
+  },
+  "使用小万打开": {
+    "en": "Open with Omnibot",
+    "source": "legacy_text_localizer"
+  },
+  "使用小万打开 - 图片": {
+    "en": "Open with Omnibot - Images",
+    "source": "legacy_text_localizer"
+  },
+  "使用小万打开 - 文件": {
+    "en": "Open with Omnibot - Files",
+    "source": "legacy_text_localizer"
+  },
+  "使用手册": {
+    "en": "User guide",
+    "source": "legacy_text_localizer"
+  },
+  "使用本软件即表示您同意我们的隐私政策，并同意我们通过开源的网站后端收集匿名使用信息，以持续改进软件。因使用本软件产生的任何损失或后果由您自行承担。": {
+    "en": "By using this app, you agree to our Privacy Policy and consent to the collection of anonymous usage information through the open-source website backend to help improve the software. You are solely responsible for any loss or consequence arising from your use of the app.",
+    "source": "arb:aboutApkSourceDisclaimer"
+  },
+  "使用条件": {
+    "en": "Requirements",
+    "source": "ui/lib/features/home/pages/tools/tools_page.dart:_text"
+  },
+  "使用独立测试服务": {
+    "en": "Use a development server",
+    "source": "ui/lib/features/home/pages/agent/agent_config_page.dart:_text"
+  },
+  "使用独立的发送按钮": {
+    "en": "Independent Send Button",
+    "source": "arb:settingsIndependentSendButtonTitle"
+  },
+  "例如：DeepSeek": {
+    "en": "e.g., DeepSeek",
+    "source": "arb:modelProviderNameHint"
+  },
+  "例如：python app.py 或 pnpm start": {
+    "en": "e.g., python app.py or pnpm start",
+    "source": "arb:alpineCommandExample"
+  },
+  "例如：我的 OpenAI": {
+    "en": "e.g., My OpenAI",
+    "source": "legacy_text_localizer"
+  },
+  "例如：本地 API 服务": {
+    "en": "e.g., Local API service",
+    "source": "arb:alpineTaskNameExample"
+  },
+  "保存": {
+    "en": "Save",
+    "source": "app:quick_log_save"
+  },
+  "保存 {scene} 配置失败：{error}": {
+    "en": "Failed to save {scene}: {error}",
+    "source": "arb:sceneModelSaveFailed"
+  },
+  "保存不会中断当前对话；启动命令、参数与环境变量在下次启动 Agent 进程时生效。Provider 和模型由该 Agent 自身的配置管理。": {
+    "en": "Saving does not interrupt the current conversation. Command, arguments, and environment changes apply when the Agent process next starts. Provider and model settings are managed by the Agent itself.",
+    "source": "ui/lib/features/home/pages/agent/agent_config_page.dart:_text"
+  },
+  "保存中...": {
+    "en": "Saving...",
+    "source": "legacy_text_localizer"
+  },
+  "保存修改": {
+    "en": "Save changes",
+    "source": "arb:memorySaveChanges"
+  },
+  "保存到长期记忆": {
+    "en": "Save to Long-term Memory",
+    "source": "arb:memorySaveToLongTerm"
+  },
+  "保存后，在聊天页的 Agent 列表选择 Na。": {
+    "en": "After saving, choose Na from the Agent list in chat.",
+    "source": "ui/lib/features/home/pages/agent/agent_config_page.dart:_text"
+  },
+  "保存失败": {
+    "en": "Save failed",
+    "source": "legacy_text_localizer"
+  },
+  "保存失败，请重试": {
+    "en": "Save failed. Please try again.",
+    "source": "app:quick_log_save_failed"
+  },
+  "保存并发送": {
+    "en": "Save & Send",
+    "source": "legacy_text_localizer"
+  },
+  "保存成功": {
+    "en": "Saved successfully",
+    "source": "legacy_text_localizer"
+  },
+  "保存服务商失败": {
+    "en": "Failed to save provider",
+    "source": "ui/lib/features/home/pages/model_provider_setting/model_provider_detail_page.dart:_text"
+  },
+  "保存自启动任务失败": {
+    "en": "Failed to save boot task",
+    "source": "arb:alpineBootTaskSaveFailed"
+  },
+  "保存配置": {
+    "en": "Save configuration",
+    "source": "ui/lib/features/home/pages/agent/agent_config_page.dart:_text"
+  },
+  "信息": {
+    "en": "Information",
+    "source": "arb:pluginInformationTitle"
+  },
+  "修复环境": {
+    "en": "Repair environment",
+    "source": "legacy_text_localizer"
+  },
+  "修复终端环境失败": {
+    "en": "Failed to repair terminal environment",
+    "source": "legacy_text_localizer"
+  },
+  "修改失败": {
+    "en": "Modify failed",
+    "source": "legacy_text_localizer"
+  },
+  "修改失败，请稍后重试": {
+    "en": "Could not change the password. Try again later.",
+    "source": "ui/lib/features/my/pages/account/account_page.dart:_text"
+  },
+  "修改密码": {
+    "en": "Change password",
+    "source": "ui/lib/features/my/pages/account/account_page.dart:_text"
+  },
+  "修改成功": {
+    "en": "Modified successfully",
+    "source": "legacy_text_localizer"
+  },
+  "修改成功后，其他设备会退出登录，当前设备不受影响。": {
+    "en": "Other devices will be signed out. This device stays signed in.",
+    "source": "ui/lib/features/my/pages/account/account_page.dart:_text"
+  },
+  "倾听声波": {
+    "en": "Listening Wave",
+    "source": "arb:appearanceAppIconWave"
+  },
+  "停止": {
+    "en": "Stop",
+    "source": "ui/lib/features/home/pages/agent/agent_mode_setting_page.dart:_text"
+  },
+  "停止加载": {
+    "en": "Stop loading",
+    "source": "ui/lib/features/home/pages/chat/widgets/chat_browser_overlay.dart:_text"
+  },
+  "停止工具": {
+    "en": "Stop tool",
+    "source": "legacy_text_localizer"
+  },
+  "停止工具调用失败，请稍后重试": {
+    "en": "Failed to stop tool call. Please try again later.",
+    "source": "legacy_text_localizer"
+  },
+  "傍晚了": {
+    "en": "Evening breeze",
+    "source": "arb:homeDrawerEveningGreeting2"
+  },
+  "允许": {
+    "en": "Allow",
+    "source": "ui/lib/features/home/pages/chat/widgets/chat_browser_overlay.dart:_text"
+  },
+  "允许 Agent 使用此插件提供的能力": {
+    "en": "Allow the Agent to use capabilities from this plugin",
+    "source": "arb:pluginEnableDescription"
+  },
+  "允许小万读取页面并执行点击、滑动和输入。": {
+    "en": "Allow Omnibot to observe the screen and perform taps, swipes, and text input.",
+    "source": "accessibility:xiaowan_accessibility_description"
+  },
+  "先写下要记住的内容吧": {
+    "en": "Write something to remember first",
+    "source": "app:quick_log_content_required"
+  },
+  "全不选": {
+    "en": "Deselect all",
+    "source": "arb:memoryDeselectAll"
+  },
+  "全选": {
+    "en": "Select all",
+    "source": "legacy_text_localizer"
+  },
+  "全部": {
+    "en": "All",
+    "source": "arb:storageCleanAll"
+  },
+  "全部关闭": {
+    "en": "Disable All",
+    "source": "ui/lib/features/home/pages/model_provider_setting/provider_models_tab.dart:_text"
+  },
+  "全部升级": {
+    "en": "Update all",
+    "source": "ui/lib/features/home/pages/agent/agent_mode_setting_page.dart:_text"
+  },
+  "全部启用": {
+    "en": "Enable All",
+    "source": "ui/lib/features/home/pages/model_provider_setting/provider_models_tab.dart:_text"
+  },
+  "全部已就绪": {
+    "en": "All ready",
+    "source": "arb:alpineAllReady"
+  },
+  "全部退出": {
+    "en": "Sign out all",
+    "source": "ui/lib/features/my/pages/account/account_lifecycle_sheets.dart:_text"
+  },
+  "公共文件访问": {
+    "en": "Public Storage Access",
+    "source": "arb:permissionPublicStorage"
+  },
+  "共 $totalCount 个模型 · 已启用 $visibleInChatCount 个": {
+    "en": "$totalCount models · $visibleInChatCount enabled",
+    "source": "ui/lib/features/home/pages/model_provider_setting/provider_models_tab.dart:_text"
+  },
+  "共 {count} 个模型": {
+    "en": "{count} models in total",
+    "source": "arb:modelListCount"
+  },
+  "共享草稿": {
+    "en": "Shared Drafts",
+    "source": "arb:storageCatSharedDrafts"
+  },
+  "关于": {
+    "en": "About",
+    "source": "arb:pluginAboutTitle"
+  },
+  "关于小万": {
+    "en": "About Omnibot",
+    "source": "arb:settingsAboutTitle"
+  },
+  "关闭": {
+    "en": "Dismiss",
+    "source": "legacy_text_localizer"
+  },
+  "关闭全部标签页": {
+    "en": "Close all tabs",
+    "source": "ui/lib/features/home/pages/chat/widgets/chat_browser_overlay.dart:_text"
+  },
+  "关闭后，聊天首页不再显示问候语和快捷指令": {
+    "en": "When disabled, the chat home will hide the greeting and quick prompts",
+    "source": "legacy_text_localizer"
+  },
+  "关闭当前标签页": {
+    "en": "Close current tab",
+    "source": "ui/lib/features/home/pages/chat/widgets/chat_browser_overlay.dart:_text"
+  },
+  "关闭标签页": {
+    "en": "Close tab",
+    "source": "ui/lib/features/home/pages/chat/widgets/chat_browser_overlay.dart:_text"
+  },
+  "关闭浏览器窗口": {
+    "en": "Close browser window",
+    "source": "arb:browserOverlayClose"
+  },
+  "其中 Termux 终端能力为可选项，未开启也不影响基础功能": {
+    "en": "Termux capability is optional; leaving it off will not affect basic features",
+    "source": "legacy_text_localizer"
+  },
+  "其他": {
+    "en": "Other",
+    "source": "arb:homeDrawerAgentNoProject"
+  },
+  "其他数据": {
+    "en": "Other Data",
+    "source": "arb:storageCatOtherUserData"
+  },
+  "其他登录设备 $otherIndex": {
+    "en": "Other device $otherIndex",
+    "source": "ui/lib/features/my/pages/account/account_lifecycle_sheets.dart:_text"
+  },
+  "具体描述": {
+    "en": "Description",
+    "source": "ui/lib/features/my/pages/feedback/feedback_page.dart:_text"
+  },
+  "内存中": {
+    "en": "Local Memory",
+    "source": "legacy_text_localizer"
+  },
+  "内嵌终端环境初始化失败。": {
+    "en": "Failed to initialize embedded terminal environment.",
+    "source": "legacy_text_localizer"
+  },
+  "内嵌终端环境和基础 Agent CLI 包均已就绪。": {
+    "en": "Embedded terminal environment and base Agent CLI packages are ready.",
+    "source": "legacy_text_localizer"
+  },
+  "内嵌终端环境已初始化，但基础 Agent CLI 包安装后仍未通过校验。": {
+    "en": "Embedded terminal initialized, but base Agent CLI packages failed verification.",
+    "source": "legacy_text_localizer"
+  },
+  "内嵌终端环境已就绪。": {
+    "en": "Embedded terminal environment is ready.",
+    "source": "legacy_text_localizer"
+  },
+  "内嵌终端环境已就绪，基础 Agent CLI 包尚未完成预装。": {
+    "en": "Embedded terminal environment is ready; base Agent CLI packages are not preinstalled yet.",
+    "source": "legacy_text_localizer"
+  },
+  "内置": {
+    "en": "Built-in",
+    "source": "arb:skillBuiltin"
+  },
+  "内置 Agent": {
+    "en": "Built-in agent",
+    "source": "ui/lib/features/home/pages/tools/tools_page.dart:_text"
+  },
+  "内置 Provider": {
+    "en": "Built-in Provider",
+    "source": "arb:modelBuiltinProvider"
+  },
+  "内置工具": {
+    "en": "Built-in tools",
+    "source": "ui/lib/features/home/pages/tools/tools_page.dart:_text"
+  },
+  "内置方案免配置开箱即用；切换为 DeepSeek 或自定义接口可获得更佳的检索质量与 Markdown 正文提取。": {
+    "en": "Built-in mode works out of the box. Switch to DeepSeek or a custom endpoint for better search quality and Markdown extraction.",
+    "source": "ui/lib/features/home/pages/settings/web_tools_setting_page.dart:_text"
+  },
+  "内置模块": {
+    "en": "Bundled module",
+    "source": "arb:pluginKindBundledModule"
+  },
+  "内置模型服务": {
+    "en": "Built-in Model Service",
+    "source": "legacy_text_localizer"
+  },
+  "内置模型服务已启用": {
+    "en": "Built-in model service enabled",
+    "source": "legacy_text_localizer"
+  },
+  "内置默认 (DuckDuckGo)": {
+    "en": "Built-in (DuckDuckGo)",
+    "source": "ui/lib/features/home/pages/settings/web_tools_setting_page.dart:_text"
+  },
+  "内置默认 (静态抓取)": {
+    "en": "Built-in (Static)",
+    "source": "ui/lib/features/home/pages/settings/web_tools_setting_page.dart:_text"
+  },
+  "再忙也别忘了活动下肩膀": {
+    "en": "Take a quick shoulder stretch",
+    "source": "arb:homeDrawerForenoonSub"
+  },
+  "再提交一条": {
+    "en": "Send more feedback",
+    "source": "ui/lib/features/my/pages/feedback/feedback_page.dart:_text"
+  },
+  "写下想记住的内容": {
+    "en": "Write what you want to remember",
+    "source": "app:quick_log_entry_hint"
+  },
+  "写下想记住的内容，小万会把它同步到短期记忆。": {
+    "en": "Write what you want to remember. Omnibot will sync it to short-term memory.",
+    "source": "app:quick_log_entry_subtitle"
+  },
+  "写入文件": {
+    "en": "Write File",
+    "source": "app:tool_file_write"
+  },
+  "写入记忆": {
+    "en": "Write memory",
+    "source": "app:quick_log_add_task"
+  },
+  "准备下早点休息啦～": {
+    "en": "Get ready to rest earlier",
+    "source": "arb:homeDrawerNightSub2"
+  },
+  "准备开始": {
+    "en": "Starting setup",
+    "source": "legacy_text_localizer"
+  },
+  "准备执行任务...": {
+    "en": "Preparing to execute task...",
+    "source": "legacy_text_localizer"
+  },
+  "凌晨啦": {
+    "en": "Late night",
+    "source": "arb:homeDrawerDawnGreeting"
+  },
+  "分别设置图片和文件的打开方式": {
+    "en": "Configure image and file open behavior separately",
+    "source": "legacy_text_localizer"
+  },
+  "切换 Provider 失败：{error}": {
+    "en": "Failed to switch providers: {error}",
+    "source": "arb:modelProviderSwitchFailed"
+  },
+  "切换到桌面模式": {
+    "en": "Switch to desktop mode",
+    "source": "ui/lib/features/home/pages/chat/widgets/chat_browser_overlay.dart:_text"
+  },
+  "切换到移动模式": {
+    "en": "Switch to mobile mode",
+    "source": "ui/lib/features/home/pages/chat/widgets/chat_browser_overlay.dart:_text"
+  },
+  "切换失败": {
+    "en": "Failed to toggle",
+    "source": "arb:skillToggleFailed"
+  },
+  "切换收藏": {
+    "en": "Toggle bookmark",
+    "source": "ui/lib/features/home/pages/chat/widgets/chat_browser_overlay.dart:_text"
+  },
+  "切换浅色、深色或跟随系统外观": {
+    "en": "Switch between light, dark, or system appearance",
+    "source": "arb:themeModeSubtitle"
+  },
+  "切换终端系统失败": {
+    "en": "Failed to switch terminal system",
+    "source": "legacy_text_localizer"
+  },
+  "列出文件": {
+    "en": "List Files",
+    "source": "app:tool_file_list"
+  },
+  "刚刚": {
+    "en": "Just now",
+    "source": "legacy_text_localizer"
+  },
+  "创建": {
+    "en": "Create",
+    "source": "legacy_text_localizer"
+  },
+  "创建小万账号": {
+    "en": "Create your account",
+    "source": "ui/lib/features/my/pages/account/account_page.dart:_text"
+  },
+  "初次使用教程": {
+    "en": "First-use Tutorial",
+    "source": "legacy_text_localizer"
+  },
+  "删除": {
+    "en": "Delete",
+    "source": "app:quick_log_delete"
+  },
+  "删除 ${manualIds.length} 个手动模型": {
+    "en": "Delete ${manualIds.length} Manual Models",
+    "source": "ui/lib/features/home/pages/model_provider_setting/provider_models_tab.dart:_text"
+  },
+  "删除 Agent": {
+    "en": "Delete Agent",
+    "source": "ui/lib/features/home/pages/agent/agent_config_page.dart:_text"
+  },
+  "删除 Agent？": {
+    "en": "Delete Agent?",
+    "source": "ui/lib/features/home/pages/agent/agent_config_page.dart:_text"
+  },
+  "删除 Provider": {
+    "en": "Delete Provider",
+    "source": "arb:modelDeleteProviderTitle"
+  },
+  "删除 Provider 失败：{error}": {
+    "en": "Failed to delete Provider: {error}",
+    "source": "arb:modelProviderDeleteFailed"
+  },
+  "删除任务失败": {
+    "en": "Failed to delete task",
+    "source": "arb:alpineBootTaskDeleteFailed"
+  },
+  "删除后该内容将不可找回": {
+    "en": "This action cannot be undone",
+    "source": "arb:memoryDeleteWarning"
+  },
+  "删除后该快捷指令将不再显示在首页问候语下方。": {
+    "en": "This quick prompt will no longer appear under the home greeting.",
+    "source": "legacy_text_localizer"
+  },
+  "删除失败": {
+    "en": "Failed to delete",
+    "source": "arb:skillDeleteFailed"
+  },
+  "删除失败，请稍后重试": {
+    "en": "Could not delete the account. Try again later.",
+    "source": "ui/lib/features/my/pages/account/account_page.dart:_text"
+  },
+  "删除失败，请重试": {
+    "en": "Delete failed. Please try again.",
+    "source": "app:quick_log_delete_failed"
+  },
+  "删除快捷指令": {
+    "en": "Delete Quick Prompt",
+    "source": "legacy_text_localizer"
+  },
+  "删除成功": {
+    "en": "Deleted",
+    "source": "legacy_text_localizer"
+  },
+  "删除手动模型": {
+    "en": "Delete Manual Model",
+    "source": "ui/lib/features/home/pages/model_provider_setting/provider_models_tab.dart:_text"
+  },
+  "删除手动模型 (${selectedManualIds.length})": {
+    "en": "Delete Manual (${selectedManualIds.length})",
+    "source": "ui/lib/features/home/pages/model_provider_setting/provider_models_tab.dart:_text"
+  },
+  "删除技能": {
+    "en": "Delete Skill",
+    "source": "arb:skillDeleteTitle"
+  },
+  "删除服务商": {
+    "en": "Delete Provider",
+    "source": "ui/lib/features/home/pages/model_provider_setting/model_provider_detail_page.dart:_text"
+  },
+  "删除未完成，列表已刷新，请重新选择后重试。": {
+    "en": "Deletion was not completed. The list has been refreshed; select the entries again and retry.",
+    "source": "arb:memoryShortDeleteFailed"
+  },
+  "删除模型失败": {
+    "en": "Failed to delete model",
+    "source": "arb:modelDeleteFailed"
+  },
+  "删除短期记忆？": {
+    "en": "Delete short-term memories?",
+    "source": "arb:memoryShortDeleteConfirm"
+  },
+  "删除自启动任务": {
+    "en": "Delete Boot Task",
+    "source": "arb:alpineDeleteBootTask"
+  },
+  "删除记忆": {
+    "en": "Delete memory",
+    "source": "app:quick_log_delete_task"
+  },
+  "删除账号": {
+    "en": "Delete account",
+    "source": "ui/lib/features/my/pages/account/account_page.dart:_text"
+  },
+  "删除这条长期记忆？": {
+    "en": "Delete this long-term memory?",
+    "source": "arb:memoryDeleteLongTermConfirm"
+  },
+  "刷新": {
+    "en": "Refresh",
+    "source": "arb:webviewRefresh"
+  },
+  "刷新 Token": {
+    "en": "Refresh Token",
+    "source": "arb:settingsRefreshToken"
+  },
+  "刷新 Token 失败": {
+    "en": "Failed to refresh token",
+    "source": "arb:settingsTokenRefreshFailed"
+  },
+  "刷新工具": {
+    "en": "Refresh tools",
+    "source": "ui/lib/features/home/pages/tools/tools_page.dart:_text"
+  },
+  "刷新检测": {
+    "en": "Refresh detection",
+    "source": "ui/lib/features/home/pages/agent/agent_mode_setting_page.dart:_text"
+  },
+  "刷新模型列表": {
+    "en": "Refresh model list",
+    "source": "arb:sceneModelRefreshList"
+  },
+  "刷新模型列表失败：{error}": {
+    "en": "Failed to refresh the model list: {error}",
+    "source": "arb:sceneModelRefreshFailed"
+  },
+  "刷新长期记忆": {
+    "en": "Refresh long-term memory",
+    "source": "legacy_text_localizer"
+  },
+  "刷新页面": {
+    "en": "Reload page",
+    "source": "ui/lib/features/home/pages/chat/widgets/chat_browser_overlay.dart:_text"
+  },
+  "前往填写连接信息": {
+    "en": "Configure Connection",
+    "source": "ui/lib/features/home/pages/model_provider_setting/provider_models_tab.dart:_text"
+  },
+  "前进": {
+    "en": "Forward",
+    "source": "ui/lib/features/home/pages/chat/widgets/chat_browser_overlay.dart:_text"
+  },
+  "剩下的任务也能轻松搞定～": {
+    "en": "You've got this!",
+    "source": "arb:homeDrawerAfternoonSub"
+  },
+  "加入 beta 测试": {
+    "en": "Join beta testing",
+    "source": "arb:aboutBetaProgramTitle"
+  },
+  "加载 workspace 记忆配置失败": {
+    "en": "Failed to load workspace memory config",
+    "source": "arb:workspaceMemoryLoadFailed"
+  },
+  "加载中": {
+    "en": "Loading",
+    "source": "arb:commonLoading"
+  },
+  "加载中...": {
+    "en": "Loading...",
+    "source": "arb:settingsWorkspaceMemoryLoading"
+  },
+  "加载场景模型配置失败": {
+    "en": "Failed to load scene model settings",
+    "source": "arb:sceneModelLoadFailed"
+  },
+  "加载失败": {
+    "en": "Failed to load",
+    "source": "arb:storageLoadFailed"
+  },
+  "加载技能仓库失败": {
+    "en": "Failed to load skills",
+    "source": "arb:skillLoadFailed"
+  },
+  "加载插件市场失败": {
+    "en": "Failed to load plugin market",
+    "source": "arb:pluginLoadFailed"
+  },
+  "加载模型提供商配置失败": {
+    "en": "Failed to load model provider settings",
+    "source": "arb:modelProviderLoadFailed"
+  },
+  "加载请求日志失败": {
+    "en": "Failed to load request logs",
+    "source": "legacy_text_localizer"
+  },
+  "加载运行日志失败": {
+    "en": "Failed to load runtime logs",
+    "source": "legacy_text_localizer"
+  },
+  "助手升级成功": {
+    "en": "Assistant updated",
+    "source": "ui/lib/features/home/pages/agent/agent_mode_setting_page.dart:_text"
+  },
+  "助手安装失败": {
+    "en": "Assistant installation failed",
+    "source": "ui/lib/features/home/pages/agent/agent_mode_setting_page.dart:_text"
+  },
+  "助手安装成功": {
+    "en": "Assistant installed",
+    "source": "ui/lib/features/home/pages/agent/agent_mode_setting_page.dart:_text"
+  },
+  "助手已准备好，可以开始对话。": {
+    "en": "The assistant is ready to chat.",
+    "source": "ui/lib/features/home/pages/agent/agent_mode_setting_page.dart:_text"
+  },
+  "助手已卸载": {
+    "en": "Assistant uninstalled",
+    "source": "ui/lib/features/home/pages/agent/agent_mode_setting_page.dart:_text"
+  },
+  "助手暂时无法启动": {
+    "en": "Assistant could not start",
+    "source": "ui/lib/features/home/pages/agent/agent_mode_setting_page.dart:_text"
+  },
+  "助手未能启动，请重试；若仍失败，可重新安装。": {
+    "en": "The assistant could not start. Try again, or reinstall if the problem continues.",
+    "source": "ui/lib/features/home/pages/agent/agent_mode_setting_page.dart:_text"
+  },
+  "助手检查通过": {
+    "en": "Assistant is ready",
+    "source": "ui/lib/features/home/pages/agent/agent_mode_setting_page.dart:_text"
+  },
+  "匹配 ${widget.filteredModelItems.length} / $totalCount 个模型": {
+    "en": "Matching ${widget.filteredModelItems.length} of $totalCount models",
+    "source": "ui/lib/features/home/pages/model_provider_setting/provider_models_tab.dart:_text"
+  },
+  "匹配度": {
+    "en": "Match Score",
+    "source": "arb:memoryMatchScore"
+  },
+  "升级": {
+    "en": "Update",
+    "source": "ui/lib/features/home/pages/agent/agent_mode_setting_page.dart:_text"
+  },
+  "升级后可能残留的旧 workspace 目录": {
+    "en": "Old workspace directories possibly left after upgrade",
+    "source": "arb:storageCatLegacyWorkspaceDesc"
+  },
+  "升级未完成": {
+    "en": "Update incomplete",
+    "source": "ui/lib/features/home/pages/agent/agent_mode_setting_page.dart:_text"
+  },
+  "升级结果": {
+    "en": "Update results",
+    "source": "ui/lib/features/home/pages/agent/agent_mode_setting_page.dart:_text"
+  },
+  "午安～": {
+    "en": "Good noon~",
+    "source": "arb:homeDrawerLunchGreeting2"
+  },
+  "午餐不知道吃什么？": {
+    "en": "Not sure what to eat?",
+    "source": "arb:homeDrawerLunchGreeting3"
+  },
+  "午饭时间到！": {
+    "en": "Lunch time!",
+    "source": "arb:homeDrawerLunchGreeting"
+  },
+  "协议类型": {
+    "en": "Protocol Type",
+    "source": "legacy_text_localizer"
+  },
+  "占用分析": {
+    "en": "Usage Analysis",
+    "source": "arb:storageUsageAnalysis"
+  },
+  "即将执行": {
+    "en": "Starting soon",
+    "source": "legacy_text_localizer"
+  },
+  "即将自动保存…": {
+    "en": "Autosave pending…",
+    "source": "ui/lib/features/home/pages/agent/remote_codex_setting_page.dart:_text"
+  },
+  "卸载 ${agent.name}？": {
+    "en": "Uninstall ${agent.name}?",
+    "source": "ui/lib/features/home/pages/agent/agent_mode_setting_page.dart:_text"
+  },
+  "卸载中": {
+    "en": "Uninstalling",
+    "source": "ui/lib/features/home/pages/agent/agent_mode_setting_page.dart:_text"
+  },
+  "卸载当前终端环境中的程序，保留配置、登录信息和历史记录。": {
+    "en": "Uninstall the program from the current terminal environment. Keep configuration, sign-in information, and history.",
+    "source": "ui/lib/features/home/pages/agent/agent_mode_setting_page.dart:_text"
+  },
+  "卸载挂载": {
+    "en": "Unmount directory",
+    "source": "legacy_text_localizer"
+  },
+  "卸载插件": {
+    "en": "Uninstall Plugin",
+    "source": "arb:pluginUninstallTitle"
+  },
+  "卸载未完成": {
+    "en": "Uninstall did not finish",
+    "source": "ui/lib/features/home/pages/agent/agent_mode_setting_page.dart:_text"
+  },
+  "卸载未完成，请重试。": {
+    "en": "Uninstall did not finish. Try again.",
+    "source": "ui/lib/features/home/pages/agent/agent_mode_setting_page.dart:_text"
+  },
+  "历史任务使用的附件文件": {
+    "en": "Attachment files used by historical tasks",
+    "source": "arb:storageCatWorkspaceAttachmentsDesc"
+  },
+  "历史记录": {
+    "en": "History",
+    "source": "ui/lib/features/home/pages/chat/widgets/chat_browser_overlay.dart:_text"
+  },
+  "去场景模型配置记忆嵌入模型": {
+    "en": "Go to scene model config to set up embedding model",
+    "source": "arb:workspaceGoToConfig"
+  },
+  "去开启": {
+    "en": "Enable",
+    "source": "legacy_text_localizer"
+  },
+  "反馈会附上账号邮箱 $_accountEmail，联系方式可修改。": {
+    "en": "Your account email $_accountEmail accompanies the feedback. Contact details are editable.",
+    "source": "ui/lib/features/my/pages/feedback/feedback_page.dart:_text"
+  },
+  "反馈已收到": {
+    "en": "Feedback received",
+    "source": "ui/lib/features/my/pages/feedback/feedback_page.dart:_text"
+  },
+  "发现": {
+    "en": "found",
+    "source": "legacy_text_localizer"
+  },
+  "发现新版本": {
+    "en": "New version available",
+    "source": "legacy_text_localizer"
+  },
+  "发现远程工具…": {
+    "en": "Discovering remote tools…",
+    "source": "ui/lib/features/home/pages/tools/tools_page.dart:_text"
+  },
+  "发送": {
+    "en": "Send",
+    "source": "ui/lib/features/my/pages/account/account_page.dart:_text"
+  },
+  "取消": {
+    "en": "Cancel",
+    "source": "app:quick_log_cancel"
+  },
+  "取消下载": {
+    "en": "Cancel",
+    "source": "legacy_text_localizer"
+  },
+  "取消任务": {
+    "en": "Cancel task",
+    "source": "legacy_text_localizer"
+  },
+  "取消全选": {
+    "en": "Deselect All",
+    "source": "ui/lib/features/home/pages/model_provider_setting/provider_models_tab.dart:_text"
+  },
+  "取消固定": {
+    "en": "Unpin",
+    "source": "legacy_text_localizer"
+  },
+  "变量直接传给 Agent，由 Agent 自身决定如何使用。": {
+    "en": "Variables are passed directly to the Agent.",
+    "source": "ui/lib/features/home/pages/agent/agent_mode_setting_page.dart:_text"
+  },
+  "另一个终端环境准备任务正在运行，请稍后再试。": {
+    "en": "Another terminal environment setup task is already running. Please try again later.",
+    "source": "legacy_text_localizer"
+  },
+  "另一个终端环境正在运行，请稍后重试。": {
+    "en": "Another terminal environment setup task is already running. Please try again later.",
+    "source": "legacy_text_localizer"
+  },
+  "只会退出当前设备，其他设备不受影响。": {
+    "en": "Only this device will be signed out.",
+    "source": "ui/lib/features/my/pages/account/account_page.dart:_text"
+  },
+  "只读": {
+    "en": "Read Only",
+    "source": "arb:storageReadOnly"
+  },
+  "可尝试更换关键词，或点击上方“手动添加”补充模型 ID。": {
+    "en": "Try another keyword, or tap \"Add Manually\" above to add a model ID.",
+    "source": "ui/lib/features/home/pages/model_provider_setting/provider_models_tab.dart:_text"
+  },
+  "可添加截图、录屏或日志，最多 5 个；每个不超过 10 MB，总计不超过 25 MB。": {
+    "en": "Screenshots, recordings or logs: up to 5 files, 10 MB each, 25 MB total.",
+    "source": "ui/lib/features/my/pages/feedback/feedback_page.dart:_text"
+  },
+  "可清理": {
+    "en": "Cleanable",
+    "source": "arb:storageCleanable"
+  },
+  "可用": {
+    "en": "Available",
+    "source": "ui/lib/features/home/pages/agent/agent_mode_setting_page.dart:_text"
+  },
+  "可用性测试": {
+    "en": "Availability Test",
+    "source": "ui/lib/features/home/pages/model_provider_setting/provider_models_tab.dart:_text"
+  },
+  "可能影响历史任务对附件的回看": {
+    "en": "May affect viewing attachments in historical tasks",
+    "source": "arb:storageCatWorkspaceAttachmentsHint"
+  },
+  "可能影响后续任务复用共享文件": {
+    "en": "May affect subsequent tasks reusing shared files",
+    "source": "arb:storageCatWorkspaceSharedHint"
+  },
+  "可选": {
+    "en": "Optional",
+    "source": "legacy_text_localizer"
+  },
+  "可选，允许 Agent 通过 Termux 执行终端命令": {
+    "en": "Optional: allow the Agent to run terminal commands via Termux",
+    "source": "legacy_text_localizer"
+  },
+  "右手": {
+    "en": "Right",
+    "source": "arb:settingsHabitualHandRight"
+  },
+  "吃完记得歇会儿": {
+    "en": "Take a short break after lunch",
+    "source": "arb:homeDrawerLunchSub2"
+  },
+  "吃顿好的犒劳自己～": {
+    "en": "Treat yourself to a good meal",
+    "source": "arb:homeDrawerEveningSub3"
+  },
+  "同时作用于聊天页和 Workspace 页面，并自动保存": {
+    "en": "Apply it to both Chat and Workspace pages and save automatically",
+    "source": "arb:appearanceEnableBackgroundSubtitle"
+  },
+  "同步官方 Skills 失败": {
+    "en": "Failed to sync official skills",
+    "source": "arb:skillSyncOfficialFailed"
+  },
+  "同步更换桌面图标、开屏动画和应用内图标。": {
+    "en": "Change the launcher icon, splash animation, and in-app icon together.",
+    "source": "arb:appearanceAppIconSubtitle"
+  },
+  "名称": {
+    "en": "Name",
+    "source": "legacy_text_localizer"
+  },
+  "名称不能为空": {
+    "en": "Agent name is required",
+    "source": "ui/lib/features/home/pages/agent/agent_mode_setting_page.dart:_text"
+  },
+  "后台安装 / 升级中": {
+    "en": "Installing / updating",
+    "source": "ui/lib/features/home/pages/agent/agent_mode_setting_page.dart:_text"
+  },
+  "后台运行权限": {
+    "en": "Background run permission",
+    "source": "legacy_text_localizer"
+  },
+  "后台隐藏": {
+    "en": "Hide from Recents",
+    "source": "arb:settingsHideRecentsTitle"
+  },
+  "后台隐藏、闹钟、振动与打开方式": {
+    "en": "Hide from Recents, alarms, vibration, and open behavior",
+    "source": "legacy_text_localizer"
+  },
+  "后退": {
+    "en": "Back",
+    "source": "ui/lib/features/home/pages/chat/widgets/chat_browser_overlay.dart:_text"
+  },
+  "含堆栈的条目可展开查看。": {
+    "en": "Entries with stack traces can be expanded for details.",
+    "source": "legacy_text_localizer"
+  },
+  "启动中": {
+    "en": "Starting",
+    "source": "ui/lib/features/home/pages/agent/agent_mode_setting_page.dart:_text"
+  },
+  "启动任务失败": {
+    "en": "Failed to start task",
+    "source": "arb:alpineStartFailed"
+  },
+  "启动参数（每行一个）": {
+    "en": "Arguments (one per line)",
+    "source": "ui/lib/features/home/pages/agent/agent_config_page.dart:_text"
+  },
+  "启动命令": {
+    "en": "Start Command",
+    "source": "arb:alpineStartCommand"
+  },
+  "启动命令不能为空": {
+    "en": "Agent command is required",
+    "source": "ui/lib/features/home/pages/agent/agent_mode_setting_page.dart:_text"
+  },
+  "启动命令不能为空。": {
+    "en": "Launch command is required.",
+    "source": "ui/lib/features/home/pages/agent/agent_config_page.dart:_text"
+  },
+  "启动命令已发送": {
+    "en": "Start command sent",
+    "source": "arb:alpineCommandSent"
+  },
+  "启动命令或路径": {
+    "en": "Command or path",
+    "source": "ui/lib/features/home/pages/agent/agent_config_page.dart:_text"
+  },
+  "启动文件服务器生成局域网链接": {
+    "en": "Start file server and create a LAN link",
+    "source": "legacy_text_localizer"
+  },
+  "启动时": {
+    "en": "On Startup",
+    "source": "legacy_text_localizer"
+  },
+  "启动环境变量": {
+    "en": "Launch environment",
+    "source": "ui/lib/features/home/pages/agent/agent_mode_setting_page.dart:_text"
+  },
+  "启动高权限会话": {
+    "en": "Start Privileged Session",
+    "source": "app:tool_privileged_session_start"
+  },
+  "启用": {
+    "en": "Enable",
+    "source": "ui/lib/features/home/pages/model_provider_setting/provider_models_tab.dart:_text"
+  },
+  "启用 Agent": {
+    "en": "Enable Agent",
+    "source": "ui/lib/features/home/pages/agent/agent_config_page.dart:_text"
+  },
+  "启用中": {
+    "en": "Enabled",
+    "source": "arb:skillEnabled"
+  },
+  "启用插件": {
+    "en": "Enable plugin",
+    "source": "arb:pluginEnableTitle"
+  },
+  "启用插件后，其工具会显示在这里。": {
+    "en": "Enable a plugin to see its tools here.",
+    "source": "ui/lib/features/home/pages/tools/tools_page.dart:_text"
+  },
+  "启用模型": {
+    "en": "Enable Model",
+    "source": "ui/lib/features/home/pages/model_provider_setting/provider_models_tab.dart:_text"
+  },
+  "启用模型 ${item.id}": {
+    "en": "Enable ${item.id}",
+    "source": "ui/lib/features/home/pages/model_provider_setting/provider_models_tab.dart:_text"
+  },
+  "启用背景图": {
+    "en": "Enable background image",
+    "source": "arb:appearanceEnableBackground"
+  },
+  "启用远程 PC Bridge": {
+    "en": "Enable Remote PC Bridge",
+    "source": "ui/lib/features/home/pages/agent/remote_codex_setting_page.dart:_text"
+  },
+  "启用远程模式需要填写 Bridge URL 和远程工作目录。": {
+    "en": "Bridge URL and remote cwd are required when Remote mode is enabled.",
+    "source": "ui/lib/features/home/pages/agent/remote_codex_setting_page.dart:_text"
+  },
+  "吹来的晚风很舒服呀！～": {
+    "en": "Feels nice, doesn't it?",
+    "source": "arb:homeDrawerEveningSub2"
+  },
+  "响应 JSON": {
+    "en": "Response JSON",
+    "source": "legacy_text_localizer"
+  },
+  "响应中": {
+    "en": "Responding",
+    "source": "legacy_text_localizer"
+  },
+  "唤起宠物": {
+    "en": "Show Pet",
+    "source": "legacy_text_localizer"
+  },
+  "唤起宠物失败，请确认悬浮窗权限已开启": {
+    "en": "Failed to show pet. Please make sure overlay permission is enabled",
+    "source": "legacy_text_localizer"
+  },
+  "喝杯茶提提神": {
+    "en": "Time for a tea break",
+    "source": "arb:homeDrawerAfternoonGreeting"
+  },
+  "回家路上慢点": {
+    "en": "Take it easy on the way home",
+    "source": "arb:homeDrawerEveningGreeting"
+  },
+  "固定": {
+    "en": "Pinned",
+    "source": "legacy_text_localizer"
+  },
+  "固定到首页": {
+    "en": "Pin to Home",
+    "source": "legacy_text_localizer"
+  },
+  "图片": {
+    "en": "Images",
+    "source": "legacy_text_localizer"
+  },
+  "图片可直接在上方预览里拖动和双指缩放，预览会尽量贴近实际效果。": {
+    "en": "You can drag the image and pinch to zoom in the preview above. The preview stays close to the actual effect.",
+    "source": "arb:appearancePreviewTip"
+  },
+  "图片填入对话，其他文件走文件传输": {
+    "en": "Attach images to chat; send other files through file transfer",
+    "source": "legacy_text_localizer"
+  },
+  "图片已保存到相册": {
+    "en": "Image saved to gallery",
+    "source": "arb:webviewImageSaved"
+  },
+  "图片直链": {
+    "en": "Image URL",
+    "source": "arb:appearanceRemoteImageUrl"
+  },
+  "在局域网内访问小万 MCP 和 webchat 服务": {
+    "en": "Access Omnibot MCP and webchat over your local network",
+    "source": "arb:settingsLocalServiceSubtitle"
+  },
+  "在线 VLM Provider": {
+    "en": "Online VLM provider",
+    "source": "ui/lib/features/home/pages/plugin_market/plugin_detail_page.dart:_text"
+  },
+  "在线圆点": {
+    "en": "Live Dot",
+    "source": "arb:appearanceAppIconDot"
+  },
+  "地址": {
+    "en": "Address",
+    "source": "arb:settingsMcpAddress"
+  },
+  "地址格式有误": {
+    "en": "Invalid URL",
+    "source": "ui/lib/features/home/pages/model_provider_setting/model_provider_detail_page.dart:_text"
+  },
+  "场景映射": {
+    "en": "Scene Mapping",
+    "source": "arb:sceneModelMapping"
+  },
+  "场景模型配置": {
+    "en": "Scene Model Config",
+    "source": "arb:settingsSceneModelTitle"
+  },
+  "基础 Agent CLI 包安装完成。": {
+    "en": "Base Agent CLI packages installed.",
+    "source": "legacy_text_localizer"
+  },
+  "基础 Agent CLI 包已就绪。": {
+    "en": "Base Agent CLI packages are ready.",
+    "source": "legacy_text_localizer"
+  },
+  "基础 Agent CLI 包检查异常，准备重新安装。": {
+    "en": "Base Agent CLI package check failed; reinstalling.",
+    "source": "legacy_text_localizer"
+  },
+  "基础信息": {
+    "en": "Basic info",
+    "source": "legacy_text_localizer"
+  },
+  "填充文本": {
+    "en": "Text to Fill",
+    "source": "legacy_text_localizer"
+  },
+  "增强统一蒙版，让页面元素更干净": {
+    "en": "Increase the unified overlay to make the UI cleaner",
+    "source": "arb:appearanceOverlayIntensitySubtitle"
+  },
+  "处理中": {
+    "en": "Processing",
+    "source": "legacy_text_localizer"
+  },
+  "复制": {
+    "en": "Copy",
+    "source": "legacy_text_localizer"
+  },
+  "复制 Token": {
+    "en": "Copy Token",
+    "source": "arb:settingsCopyToken"
+  },
+  "复制到 workspace 并在提示词中发送文件路径": {
+    "en": "Copy to workspace and send file paths in the prompt",
+    "source": "legacy_text_localizer"
+  },
+  "复制地址": {
+    "en": "Copy Address",
+    "source": "arb:settingsCopyAddress"
+  },
+  "复制模型 ID": {
+    "en": "Copy Model ID",
+    "source": "ui/lib/features/home/pages/model_provider_setting/provider_models_tab.dart:_text"
+  },
+  "外观设置": {
+    "en": "Appearance",
+    "source": "arb:appearanceTitle"
+  },
+  "外部分享导入的草稿缓存": {
+    "en": "Draft cache from external sharing imports",
+    "source": "arb:storageCatSharedDraftsDesc"
+  },
+  "夜色渐浓": {
+    "en": "Night is settling in",
+    "source": "arb:homeDrawerNightGreeting2"
+  },
+  "夜间整理开关更新失败": {
+    "en": "Failed to update nightly rollup toggle",
+    "source": "arb:workspaceRollupToggleFailed"
+  },
+  "夜间记忆整理（22:00）": {
+    "en": "Nightly Memory Rollup (22:00)",
+    "source": "arb:workspaceNightlyRollup"
+  },
+  "大": {
+    "en": "Large",
+    "source": "app:quick_log_font_large"
+  },
+  "天还没亮": {
+    "en": "Before dawn",
+    "source": "arb:homeDrawerDawnGreeting2"
+  },
+  "天连续": {
+    "en": "day streak",
+    "source": "legacy_text_localizer"
+  },
+  "失败": {
+    "en": "Failed",
+    "source": "legacy_text_localizer"
+  },
+  "好好吃饭，别凑合": {
+    "en": "Have a proper meal",
+    "source": "arb:homeDrawerLunchSub"
+  },
+  "好好和今天说晚安～": {
+    "en": "Say good night to today",
+    "source": "arb:homeDrawerLateNightSub2"
+  },
+  "好，我来帮你完成": {
+    "en": "OK, I'll help you complete it",
+    "source": "legacy_text_localizer"
+  },
+  "如历史未释放，请重新进入页面执行「重新分析」": {
+    "en": "If history is not released, re-enter the page and run \"Reanalyze\"",
+    "source": "arb:storageHintConversation"
+  },
+  "子任务": {
+    "en": "Subtask",
+    "source": "legacy_text_localizer"
+  },
+  "字号": {
+    "en": "Font size",
+    "source": "app:quick_log_font_size"
+  },
+  "存储分析失败，请重试": {
+    "en": "Storage analysis failed, please try again",
+    "source": "arb:storageAnalyzeFailed"
+  },
+  "存储占用": {
+    "en": "Storage Usage",
+    "source": "arb:storageUsageTitle"
+  },
+  "存入 workspace 并发送路径": {
+    "en": "Save to workspace and send path",
+    "source": "legacy_text_localizer"
+  },
+  "安全快速清理": {
+    "en": "Safe Quick Cleanup",
+    "source": "arb:storageStrategySafeQuick"
+  },
+  "安卓高级动作": {
+    "en": "Android Privileged Action",
+    "source": "app:tool_privileged_action"
+  },
+  "安装": {
+    "en": "Install",
+    "source": "arb:pluginInstall"
+  },
+  "安装/更新官方 Skills": {
+    "en": "Install/update official skills",
+    "source": "arb:skillSyncOfficialTooltip"
+  },
+  "安装包下载源": {
+    "en": "APK Download Source",
+    "source": "arb:aboutApkSourceTitle"
+  },
+  "安装包下载源切换失败": {
+    "en": "Failed to switch APK download source",
+    "source": "arb:aboutApkSourceSwitchFailed"
+  },
+  "安装失败": {
+    "en": "Failed to install",
+    "source": "arb:skillInstallFailed"
+  },
+  "安装已完成，但助手未能启动": {
+    "en": "Installed, but the assistant could not start",
+    "source": "ui/lib/features/home/pages/agent/agent_mode_setting_page.dart:_text"
+  },
+  "安装未完成": {
+    "en": "Installation did not finish",
+    "source": "ui/lib/features/home/pages/agent/agent_mode_setting_page.dart:_text"
+  },
+  "安装未完成，请检查网络后重新安装。": {
+    "en": "Installation did not finish. Check your connection and try again.",
+    "source": "ui/lib/features/home/pages/agent/agent_mode_setting_page.dart:_text"
+  },
+  "安装终端环境运行资源失败。": {
+    "en": "Failed to install terminal runtime resources.",
+    "source": "legacy_text_localizer"
+  },
+  "完成": {
+    "en": "Done",
+    "source": "app:quick_log_settings_done"
+  },
+  "完成记忆初始化后，这里会展示跨会话沉淀的偏好与事实。": {
+    "en": "After memory initialization, cross-session preferences and facts will appear here.",
+    "source": "legacy_text_localizer"
+  },
+  "完成连接信息后即可从服务商获取模型列表，也可直接手动添加已知模型 ID。": {
+    "en": "Complete the connection settings to fetch models from the provider, or add known model IDs manually.",
+    "source": "ui/lib/features/home/pages/model_provider_setting/provider_models_tab.dart:_text"
+  },
+  "官方": {
+    "en": "Official",
+    "source": "arb:skillOfficial"
+  },
+  "官方 Release": {
+    "en": "Official release source",
+    "source": "arb:aboutApkSourceOptionGithubDescription"
+  },
+  "官方 Skills 已同步（{count} 个）": {
+    "en": "Official skills synced ({count})",
+    "source": "arb:skillSyncOfficialSuccess"
+  },
+  "官方插件接入后会显示在这里": {
+    "en": "Official plugins will appear here once connected",
+    "source": "arb:pluginMarketEmptyDesc"
+  },
+  "官方模型": {
+    "en": "Official model",
+    "source": "ui/lib/features/my/pages/account/account_lifecycle_sheets.dart:_text"
+  },
+  "定时": {
+    "en": "Scheduled",
+    "source": "arb:homeDrawerScheduled"
+  },
+  "定时任务": {
+    "en": "Scheduled tasks",
+    "source": "arb:homeDrawerScheduledTasks"
+  },
+  "宠物": {
+    "en": "Pet",
+    "source": "legacy_text_localizer"
+  },
+  "宠物列表已刷新": {
+    "en": "Pet list refreshed",
+    "source": "legacy_text_localizer"
+  },
+  "宠物已导入并选中": {
+    "en": "Pet imported and selected",
+    "source": "legacy_text_localizer"
+  },
+  "密码": {
+    "en": "Password",
+    "source": "ui/lib/features/my/pages/account/account_page.dart:_text"
+  },
+  "密码已修改": {
+    "en": "Password changed",
+    "source": "ui/lib/features/my/pages/account/account_page.dart:_text"
+  },
+  "密码已重置，请重新登录": {
+    "en": "Password reset. Sign in again.",
+    "source": "ui/lib/features/my/pages/account/account_page.dart:_text"
+  },
+  "密码格式不正确，请使用 8 到 16 个字符": {
+    "en": "Use an 8 to 16 character password",
+    "source": "ui/lib/features/my/pages/account/account_page.dart:_text"
+  },
+  "对比上次分析：总计 {total}，可清理 {cleanable}": {
+    "en": "Vs last analysis: total {total}, cleanable {cleanable}",
+    "source": "arb:storageTrendVsLast"
+  },
+  "对话与工具执行历史（估算）": {
+    "en": "Chat and tool execution history (estimated)",
+    "source": "arb:storageCatConversationDesc"
+  },
+  "导入 Codex 宠物包": {
+    "en": "Import Codex Pet Package",
+    "source": "legacy_text_localizer"
+  },
+  "导入宠物失败": {
+    "en": "Failed to import pet",
+    "source": "legacy_text_localizer"
+  },
+  "导入本地 .user.js": {
+    "en": "Import local .user.js",
+    "source": "ui/lib/features/home/pages/chat/widgets/chat_browser_overlay.dart:_text"
+  },
+  "导出运行日志": {
+    "en": "Export runtime logs",
+    "source": "legacy_text_localizer"
+  },
+  "导出运行日志失败": {
+    "en": "Failed to export runtime logs",
+    "source": "legacy_text_localizer"
+  },
+  "将删除“${agent.name}”的配置，不会卸载对应命令。": {
+    "en": "This removes “${agent.name}” without uninstalling its command.",
+    "source": "ui/lib/features/home/pages/agent/agent_config_page.dart:_text"
+  },
+  "小": {
+    "en": "Small",
+    "source": "app:quick_log_font_small"
+  },
+  "小万官网": {
+    "en": "Omnibot website",
+    "source": "arb:aboutApkSourceOptionCnb"
+  },
+  "小万忙不过来了，等会儿再试试吧": {
+    "en": "Omnibot is busy right now. Please try again in a moment.",
+    "source": "arb:rateLimitErrorMessage"
+  },
+  "小万正在思考...": {
+    "en": "Omnibot is thinking...",
+    "source": "legacy_text_localizer"
+  },
+  "小万（OmniAi）": {
+    "en": "OmniAi",
+    "source": "legacy_text_localizer"
+  },
+  "小万（OmniAi）、Agent 和纯聊天完成后推送提醒": {
+    "en": "Notify when OmniAi, Agent, or chat responses finish",
+    "source": "legacy_text_localizer"
+  },
+  "小万，是一款以智能对话为核心的手机AI助\n手，通过语义理解与持续学习能力，协助用户\n完成信息处理、决策辅助和日常管理。": {
+    "en": "Omnibot is an AI assistant app centered on\nintelligent conversation, using semantic understanding\nand continuous learning to help with information\nprocessing, decision support, and daily management.",
+    "source": "arb:aboutDescription"
+  },
+  "小组件设置": {
+    "en": "Widget settings",
+    "source": "app:quick_log_settings_title"
+  },
+  "尚未取得有效的云服务版本策略，请联网检查更新。": {
+    "en": "A valid cloud-service version policy is not available. Check for updates while online.",
+    "source": "ui/lib/features/my/pages/account/account_page.dart:_text"
+  },
+  "尚未授权使用 ChatGPT 套餐，请重新授权并允许套餐访问。": {
+    "en": "ChatGPT plan access is not enabled. Re-authorize and allow plan access.",
+    "source": "ui/lib/features/home/pages/model_provider_setting/chatgpt_account_section.dart:_text"
+  },
+  "尚未检查更新": {
+    "en": "Updates not checked",
+    "source": "ui/lib/features/home/pages/agent/agent_mode_setting_page.dart:_text"
+  },
+  "尚未检测到目标版本，请检查网络后重试。": {
+    "en": "The target version was not detected. Check your connection and try again.",
+    "source": "ui/lib/features/home/pages/agent/agent_mode_setting_page.dart:_text"
+  },
+  "尚未添加模型服务商": {
+    "en": "No Model Providers Configured",
+    "source": "ui/lib/features/home/pages/model_provider_setting/model_provider_setting_page.dart:_text"
+  },
+  "尚未选择本地图片": {
+    "en": "No local image selected yet",
+    "source": "arb:appearanceNoLocalImage"
+  },
+  "尚未配置统一模型": {
+    "en": "No shared model configured",
+    "source": "ui/lib/features/home/pages/agent/agent_mode_setting_page.dart:_text"
+  },
+  "尚未配置远程 MCP 服务。": {
+    "en": "No remote MCP servers configured.",
+    "source": "ui/lib/features/home/pages/tools/tools_page.dart:_text"
+  },
+  "展开全部日期": {
+    "en": "Expand all dates",
+    "source": "arb:chatHistoryExpandAll"
+  },
+  "展开技术详情": {
+    "en": "Technical Details",
+    "source": "ui/lib/features/home/pages/model_provider_setting/provider_models_tab.dart:_text"
+  },
+  "崩溃": {
+    "en": "Crash",
+    "source": "legacy_text_localizer"
+  },
+  "工作区": {
+    "en": "Workspace",
+    "source": "arb:appearancePreviewWorkspace"
+  },
+  "工作方式": {
+    "en": "How it works",
+    "source": "ui/lib/features/home/pages/plugin_market/plugin_detail_page.dart:_text"
+  },
+  "工作目录": {
+    "en": "Working Directory",
+    "source": "arb:alpineWorkDir"
+  },
+  "工作目录：{dir}": {
+    "en": "Working directory: {dir}",
+    "source": "arb:alpineWorkDirValue"
+  },
+  "工作间隙看看窗外": {
+    "en": "Look away for a bit",
+    "source": "arb:homeDrawerAfternoonGreeting2"
+  },
+  "工具": {
+    "en": "Tool",
+    "source": "legacy_text_localizer"
+  },
+  "工具由 Agent 在对话中调用。已注册或已发现表示目录中存在此工具，不代表权限、模型或运行环境已就绪；具体要求见工具说明。远程结果可能来自最近的发现缓存。": {
+    "en": "Tools are invoked by agents in a conversation. Registered or discovered tools may still require permissions, a model or runtime setup; see the description for requirements. Remote results may use the recent discovery cache.",
+    "source": "ui/lib/features/home/pages/tools/tools_page.dart:_text"
+  },
+  "工具离线输出与临时文件": {
+    "en": "Tool offline outputs and temporary files",
+    "source": "arb:storageCatWorkspaceOffloadsDesc"
+  },
+  "工具调用": {
+    "en": "Tool call",
+    "source": "legacy_text_localizer"
+  },
+  "左手": {
+    "en": "Left",
+    "source": "arb:settingsHabitualHandLeft"
+  },
+  "左滑对话即可归档": {
+    "en": "Swipe left on a conversation to archive it",
+    "source": "arb:chatHistoryArchiveHint"
+  },
+  "已保存": {
+    "en": "Saved",
+    "source": "ui/lib/features/home/pages/settings/web_tools_setting_page.dart:_text"
+  },
+  "已停止": {
+    "en": "Stopped",
+    "source": "app:music_state_stopped"
+  },
+  "已停用": {
+    "en": "Disabled",
+    "source": "ui/lib/features/home/pages/agent/agent_mode_setting_page.dart:_text"
+  },
+  "已停用 {name}": {
+    "en": "Disabled {name}",
+    "source": "arb:pluginDisabledMsg"
+  },
+  "已关联 DeepSeek 提供商（$_providerDeepSeekBaseUrl）": {
+    "en": "Linked to DeepSeek provider ($_providerDeepSeekBaseUrl)",
+    "source": "ui/lib/features/home/pages/settings/web_tools_setting_page.dart:_text"
+  },
+  "已关联 DeepSeek 模型提供商": {
+    "en": "Linked to DeepSeek model provider",
+    "source": "ui/lib/features/home/pages/settings/web_tools_setting_page.dart:_text"
+  },
+  "已关闭思考": {
+    "en": "Thinking disabled",
+    "source": "legacy_text_localizer"
+  },
+  "已关闭所选模型": {
+    "en": "Disabled selected models",
+    "source": "ui/lib/features/home/pages/model_provider_setting/model_provider_detail_page.dart:_text"
+  },
+  "已关闭模型": {
+    "en": "Model disabled",
+    "source": "ui/lib/features/home/pages/model_provider_setting/model_provider_detail_page.dart:_text"
+  },
+  "已关闭自动启动": {
+    "en": "Disabled auto-start",
+    "source": "arb:alpineBootDisabled"
+  },
+  "已关闭（点击启用）": {
+    "en": "Disabled (tap to enable)",
+    "source": "ui/lib/features/home/pages/model_provider_setting/provider_models_tab.dart:_text"
+  },
+  "已切换为自定义模型": {
+    "en": "Switched to custom model",
+    "source": "legacy_text_localizer"
+  },
+  "已删除": {
+    "en": "Deleted",
+    "source": "arb:skillDeleted"
+  },
+  "已删除 Provider": {
+    "en": "Provider deleted",
+    "source": "arb:modelProviderDeleted"
+  },
+  "已删除模型": {
+    "en": "Model deleted",
+    "source": "arb:modelDeleted"
+  },
+  "已删除自启动任务": {
+    "en": "Boot task deleted",
+    "source": "arb:alpineBootTaskDeleted"
+  },
+  "已刷新 Token": {
+    "en": "Token refreshed",
+    "source": "arb:settingsTokenRefreshed"
+  },
+  "已卸载 {name}": {
+    "en": "Uninstalled {name}",
+    "source": "arb:pluginUninstalledMsg"
+  },
+  "已发现": {
+    "en": "Discovered",
+    "source": "ui/lib/features/home/pages/tools/tools_page.dart:_text"
+  },
+  "已取消": {
+    "en": "Cancelled",
+    "source": "legacy_text_localizer"
+  },
+  "已启用": {
+    "en": "Enabled",
+    "source": "arb:pluginStatusEnabled"
+  },
+  "已启用 workspace 记忆（嵌入检索可用）": {
+    "en": "Workspace memory enabled (embedding retrieval available)",
+    "source": "arb:settingsWorkspaceMemoryEnabled"
+  },
+  "已启用 {name}": {
+    "en": "Enabled {name}",
+    "source": "arb:pluginEnabledMsg"
+  },
+  "已启用内置模型服务": {
+    "en": "Built-in model service enabled",
+    "source": "legacy_text_localizer"
+  },
+  "已启用所选模型": {
+    "en": "Enabled selected models",
+    "source": "ui/lib/features/home/pages/model_provider_setting/model_provider_detail_page.dart:_text"
+  },
+  "已启用模型": {
+    "en": "Model enabled",
+    "source": "ui/lib/features/home/pages/model_provider_setting/model_provider_detail_page.dart:_text"
+  },
+  "已启用（点击关闭）": {
+    "en": "Enabled (tap to disable)",
+    "source": "ui/lib/features/home/pages/model_provider_setting/provider_models_tab.dart:_text"
+  },
+  "已在运行": {
+    "en": "Running",
+    "source": "arb:alpineRunning"
+  },
+  "已复制": {
+    "en": "Copied",
+    "source": "legacy_text_localizer"
+  },
+  "已复制 Token": {
+    "en": "Token copied",
+    "source": "arb:settingsCopiedToken"
+  },
+  "已复制全部运行日志": {
+    "en": "All runtime logs copied",
+    "source": "legacy_text_localizer"
+  },
+  "已复制模型 ID": {
+    "en": "Copied model ID",
+    "source": "ui/lib/features/home/pages/model_provider_setting/provider_models_tab.dart:_text"
+  },
+  "已复制访问地址": {
+    "en": "Address copied",
+    "source": "arb:settingsCopiedAddress"
+  },
+  "已安装": {
+    "en": "Installed",
+    "source": "arb:pluginStatusInstalled"
+  },
+  "已安装 ${version!.installedVersion}。已运行的助手将在下次启动时使用新版本。": {
+    "en": "Installed ${version.installedVersion}. Running assistants will use it on their next launch.",
+    "source": "ui/lib/features/home/pages/agent/agent_mode_setting_page.dart:_text"
+  },
+  "已安装 {name}": {
+    "en": "Installed {name}",
+    "source": "arb:pluginInstalledMsg"
+  },
+  "已安装模型": {
+    "en": "Installed Models",
+    "source": "legacy_text_localizer"
+  },
+  "已安装脚本": {
+    "en": "Installed scripts",
+    "source": "ui/lib/features/home/pages/chat/widgets/chat_browser_overlay.dart:_text"
+  },
+  "已完成": {
+    "en": "Completed",
+    "source": "app:music_state_completed"
+  },
+  "已将 {scene} 绑定到 {model}": {
+    "en": "{scene} is now using {model}",
+    "source": "arb:sceneModelBoundToast"
+  },
+  "已开启": {
+    "en": "Enabled",
+    "source": "legacy_text_localizer"
+  },
+  "已开启应用启动时自启动": {
+    "en": "Enabled auto-start on app launch",
+    "source": "arb:alpineBootEnabled"
+  },
+  "已归档": {
+    "en": "Archived",
+    "source": "arb:chatHistoryArchivedToast"
+  },
+  "已找到可用的 Ubuntu 运行资源。": {
+    "en": "Found verified Ubuntu runtime archive.",
+    "source": "legacy_text_localizer"
+  },
+  "已挂载": {
+    "en": "mounted",
+    "source": "legacy_text_localizer"
+  },
+  "已授权使用 ChatGPT 套餐。": {
+    "en": "ChatGPT plan access enabled.",
+    "source": "ui/lib/features/home/pages/model_provider_setting/chatgpt_account_section.dart:_text"
+  },
+  "已新增 Provider": {
+    "en": "Provider added",
+    "source": "arb:modelProviderAdded"
+  },
+  "已新增自启动任务": {
+    "en": "Boot task added",
+    "source": "arb:alpineBootTaskAdded"
+  },
+  "已是最新版": {
+    "en": "Already up to date",
+    "source": "legacy_text_localizer"
+  },
+  "已暂停": {
+    "en": "Paused",
+    "source": "app:music_state_paused"
+  },
+  "已更新 {count} 个模型": {
+    "en": "Updated {count} models",
+    "source": "arb:sceneModelUpdatedModels"
+  },
+  "已更新 {name}": {
+    "en": "Updated {name}",
+    "source": "arb:pluginUpdatedMsg"
+  },
+  "已更新自启动任务": {
+    "en": "Boot task updated",
+    "source": "arb:alpineBootTaskUpdated"
+  },
+  "已检测到可用版本": {
+    "en": "Version detected",
+    "source": "arb:alpineVersionDetected"
+  },
+  "已注册": {
+    "en": "Registered",
+    "source": "ui/lib/features/home/pages/tools/tools_page.dart:_text"
+  },
+  "已添加模型": {
+    "en": "Model added",
+    "source": "arb:modelAdded"
+  },
+  "已清理{name}，释放 {size}": {
+    "en": "Cleaned {name}, freed {size}",
+    "source": "arb:storageCategoryCleaned"
+  },
+  "已清除 {scene} 的绑定": {
+    "en": "Cleared the binding for {scene}",
+    "source": "arb:sceneModelBindingCleared"
+  },
+  "已登录。首次连接会自动领取已授权的空间；重新打开 App 无需填写访问令牌。": {
+    "en": "Signed in. Your authorized workspace is allocated automatically. No token entry is needed after restarting the App.",
+    "source": "ui/lib/features/home/pages/agent/agent_config_page.dart:_text"
+  },
+  "已禁用": {
+    "en": "Disabled",
+    "source": "arb:skillDisabled"
+  },
+  "已禁用 {name}": {
+    "en": "Disabled {name}",
+    "source": "arb:skillDisabledMsg"
+  },
+  "已移出归档": {
+    "en": "Moved out of archive",
+    "source": "arb:chatHistoryUnarchivedToast"
+  },
+  "已自动保存。": {
+    "en": "Autosaved.",
+    "source": "ui/lib/features/home/pages/agent/remote_codex_setting_page.dart:_text"
+  },
+  "已自动关联「模型提供商」中的 DeepSeek API Key；也可在此填写独立密钥覆盖。": {
+    "en": "Automatically linked to the DeepSeek API Key in Model Providers; you can still override it here.",
+    "source": "ui/lib/features/home/pages/settings/web_tools_setting_page.dart:_text"
+  },
+  "已获取 {count} 个模型": {
+    "en": "Fetched {count} models",
+    "source": "arb:modelProviderFetchedModels"
+  },
+  "已过期": {
+    "en": "Expired",
+    "source": "legacy_text_localizer"
+  },
+  "已进入仅聊天模式": {
+    "en": "Entered chat-only mode",
+    "source": "legacy_text_localizer"
+  },
+  "已连接": {
+    "en": "Connected",
+    "source": "legacy_text_localizer"
+  },
+  "已连接你的云端空间。": {
+    "en": "Connected to your cloud workspace.",
+    "source": "ui/lib/features/home/pages/agent/agent_config_page.dart:_text"
+  },
+  "已连接账号可用于小万，也可供已适配 Responses 的 Agent 复用。": {
+    "en": "Connected accounts support Xiaowan and Agents with a compatible Responses integration.",
+    "source": "ui/lib/features/home/pages/model_provider_setting/chatgpt_account_section.dart:_text"
+  },
+  "已退出 $revoked 个其他设备": {
+    "en": "Signed out $revoked other device(s)",
+    "source": "ui/lib/features/my/pages/account/account_lifecycle_sheets.dart:_text"
+  },
+  "已退出仅聊天模式": {
+    "en": "Exited chat-only mode",
+    "source": "legacy_text_localizer"
+  },
+  "已退出本机账号，但无法确认远程授权已撤销。可在 ChatGPT 设置中断开连接。": {
+    "en": "Signed out on this device. Remote revocation could not be confirmed; you can disconnect this app in ChatGPT Settings.",
+    "source": "ui/lib/features/home/pages/model_provider_setting/chatgpt_account_section.dart:_text"
+  },
+  "已退出该设备": {
+    "en": "Device signed out",
+    "source": "ui/lib/features/my/pages/account/account_lifecycle_sheets.dart:_text"
+  },
+  "已选": {
+    "en": "Selected",
+    "source": "legacy_text_localizer"
+  },
+  "已选择 ${_selectedModelIds.length} 个模型": {
+    "en": "${_selectedModelIds.length} models selected",
+    "source": "ui/lib/features/home/pages/model_provider_setting/provider_models_tab.dart:_text"
+  },
+  "已选择{n}项": {
+    "en": "{n} selected",
+    "source": "arb:memorySelectedCount"
+  },
+  "已配置服务商 (${filteredProfiles.length})": {
+    "en": "Configured Providers (${filteredProfiles.length})",
+    "source": "ui/lib/features/home/pages/model_provider_setting/model_provider_setting_page.dart:_text"
+  },
+  "已配置，可使用向量检索": {
+    "en": "Configured, vector retrieval available",
+    "source": "arb:workspaceEmbeddingReady"
+  },
+  "已重命名": {
+    "en": "Renamed",
+    "source": "ui/lib/features/home/pages/model_provider_setting/model_provider_setting_page.dart:_text"
+  },
+  "已验证 · 当前设备已登录": {
+    "en": "Verified · signed in on this device",
+    "source": "ui/lib/features/my/pages/account/account_page.dart:_text"
+  },
+  "常规": {
+    "en": "Regular",
+    "source": "app:quick_log_font_regular"
+  },
+  "平台额度": {
+    "en": "Platform quota",
+    "source": "ui/lib/features/my/pages/account/account_page.dart:_text"
+  },
+  "平台额度当前未启用": {
+    "en": "Platform quota is currently disabled",
+    "source": "ui/lib/features/my/pages/account/account_page.dart:_text"
+  },
+  "平衡深度清理": {
+    "en": "Balanced Deep Cleanup",
+    "source": "arb:storageStrategyBalanceDeep"
+  },
+  "应用列表读取": {
+    "en": "Installed apps access",
+    "source": "legacy_text_localizer"
+  },
+  "应用列表读取权限": {
+    "en": "Installed Apps Access",
+    "source": "arb:permissionInstalledApps"
+  },
+  "应用图标": {
+    "en": "App Icon",
+    "source": "arb:appearanceAppIconTitle"
+  },
+  "应用大小": {
+    "en": "App Size",
+    "source": "arb:storageAppSize"
+  },
+  "应用安装包": {
+    "en": "App Binary",
+    "source": "arb:storageCatAppBinary"
+  },
+  "应用安装文件占用（APK/AAB split）": {
+    "en": "Installed app files (APK/AAB split)",
+    "source": "arb:storageCatAppBinaryDesc"
+  },
+  "应用权限授权": {
+    "en": "App Permission Authorization",
+    "source": "arb:authorizePageTitle"
+  },
+  "建议确认无用后再清理": {
+    "en": "Confirm it is no longer needed before cleanup",
+    "source": "arb:storageCatLegacyWorkspaceHint"
+  },
+  "开发环境": {
+    "en": "Dev Environment",
+    "source": "arb:alpineDevEnv"
+  },
+  "开发环境配置完成": {
+    "en": "Development environment setup complete",
+    "source": "legacy_text_localizer"
+  },
+  "开发者": {
+    "en": "Developer",
+    "source": "arb:pluginPublisherLabel"
+  },
+  "开启元气一天": {
+    "en": "Start your day with energy",
+    "source": "arb:homeDrawerMorningSub"
+  },
+  "开启后应用将从最近任务列表中隐藏": {
+    "en": "Hide the app from the recent tasks list when enabled",
+    "source": "arb:settingsHideRecentsSubtitle"
+  },
+  "开启后，聊天页键盘回车为换行；关闭后，回车直接发送": {
+    "en": "When enabled, Enter creates a new line; when disabled, Enter sends the message directly",
+    "source": "arb:settingsIndependentSendButtonSubtitle"
+  },
+  "开启后，该模型可在对话与各场景模型配置中选择使用": {
+    "en": "When enabled, this model can be selected in chat and scene model settings",
+    "source": "ui/lib/features/home/pages/model_provider_setting/provider_models_tab.dart:_text"
+  },
+  "开始一个新的对话吧": {
+    "en": "Start a new conversation",
+    "source": "arb:webchatNoChats"
+  },
+  "开始下载...": {
+    "en": "Download started...",
+    "source": "arb:webviewDownloadStarted"
+  },
+  "开始体验": {
+    "en": "Get Started",
+    "source": "legacy_text_localizer"
+  },
+  "开始使用": {
+    "en": "Get started",
+    "source": "ui/lib/features/home/pages/plugin_market/plugin_detail_page.dart:_text"
+  },
+  "开始准备内嵌终端环境": {
+    "en": "Preparing embedded terminal environment",
+    "source": "legacy_text_localizer"
+  },
+  "开始对话": {
+    "en": "Start a conversation",
+    "source": "arb:chatHistoryStartConversation"
+  },
+  "开始配置（{count} 项）": {
+    "en": "Start configuration ({count} items)",
+    "source": "arb:alpineStartConfig"
+  },
+  "开机打开 app 后启动": {
+    "en": "Start after app opens on boot",
+    "source": "arb:alpineBootOnAppOpen"
+  },
+  "异常": {
+    "en": "broken",
+    "source": "legacy_text_localizer"
+  },
+  "归档对话失败": {
+    "en": "Couldn't archive the conversation",
+    "source": "arb:chatHistoryArchiveFailed"
+  },
+  "当 Agent 主动写入长期偏好后，这里会逐渐丰富起来。": {
+    "en": "After the Agent writes long-term preferences, this section will gradually fill up.",
+    "source": "legacy_text_localizer"
+  },
+  "当前 v$currentVersion · 最低 v$minimumVersion": {
+    "en": "Current v$currentVersion · Minimum v$minimumVersion",
+    "source": "ui/lib/features/my/pages/account/account_page.dart:_text"
+  },
+  "当前会话还没有可用的浏览器会话": {
+    "en": "No browser session available",
+    "source": "legacy_text_localizer"
+  },
+  "当前包名：{name}": {
+    "en": "Current package: {name}",
+    "source": "arb:storagePackageName"
+  },
+  "当前安装包没有设置 OMNIBOT_BASE_URL。配置品牌域名并重新构建后即可登录。": {
+    "en": "This build has no OMNIBOT_BASE_URL. Configure the public service domain and rebuild.",
+    "source": "ui/lib/features/my/pages/account/account_page.dart:_text"
+  },
+  "当前密码": {
+    "en": "Current password",
+    "source": "ui/lib/features/my/pages/account/account_page.dart:_text"
+  },
+  "当前密码不正确": {
+    "en": "The current password is incorrect",
+    "source": "ui/lib/features/my/pages/account/account_page.dart:_text"
+  },
+  "当前平台暂不支持浏览器工具视图": {
+    "en": "Browser tool view is not supported on this platform yet",
+    "source": "arb:browserOverlayUnsupported"
+  },
+  "当前没有可安装的新版本。": {
+    "en": "No new version available to install.",
+    "source": "app:update_no_version_available"
+  },
+  "当前没有可安装的新版本，请稍后重试": {
+    "en": "No installable update is available. Try again later.",
+    "source": "ui/lib/features/my/pages/account/account_page.dart:_text"
+  },
+  "当前版本过旧，请升级后使用账号与官方云服务": {
+    "en": "Update the app before using account and official cloud services",
+    "source": "ui/lib/features/my/pages/account/account_page.dart:_text"
+  },
+  "当前版本过旧，请升级后继续使用账号与官方云服务。": {
+    "en": "This version is too old for account and official cloud services.",
+    "source": "ui/lib/features/my/pages/account/account_page.dart:_text"
+  },
+  "当前版本过旧，请升级至 v%s 或更高版本后使用账号与官方云服务": {
+    "en": "Current version is too old, please upgrade to v%s or higher to use account and official cloud services",
+    "source": "app:update_version_too_old"
+  },
+  "当前筛选下还没有短期记忆": {
+    "en": "No short-term memory under current filter",
+    "source": "arb:memoryFilteredNoShortTerm"
+  },
+  "当前终端系统已就绪 {ready}/{total} 项，可直接勾选缺失项并进入 ReTerminal 自动配置。": {
+    "en": "{ready}/{total} items ready in the selected terminal system. Check missing items and auto-configure in ReTerminal.",
+    "source": "arb:alpineReadyCount"
+  },
+  "当前设备": {
+    "en": "Current device",
+    "source": "ui/lib/features/my/pages/account/account_lifecycle_sheets.dart:_text"
+  },
+  "当前设备 ABI 不受支持，内嵌终端环境仅支持 arm64-v8a。": {
+    "en": "Unsupported device ABI. The embedded terminal environment requires arm64-v8a.",
+    "source": "legacy_text_localizer"
+  },
+  "当前设备会保持登录，其他设备都需要重新登录。": {
+    "en": "This device stays signed in. Other devices must sign in again.",
+    "source": "ui/lib/features/my/pages/account/account_lifecycle_sheets.dart:_text"
+  },
+  "当前账号已登录": {
+    "en": "You are signed in",
+    "source": "ui/lib/features/my/pages/account/account_page.dart:_text"
+  },
+  "当前账号服务版本不支持注册，请稍后重试": {
+    "en": "This account service does not support registration yet.",
+    "source": "ui/lib/features/my/pages/account/account_page.dart:_text"
+  },
+  "当前页菜单命令": {
+    "en": "Current page menu",
+    "source": "ui/lib/features/home/pages/chat/widgets/chat_browser_overlay.dart:_text"
+  },
+  "影响聊天历史记录的侧滑菜单方向": {
+    "en": "Changes the swipe direction for chat history menus",
+    "source": "arb:settingsHabitualHandSubtitle"
+  },
+  "待安装脚本": {
+    "en": "Pending script install",
+    "source": "ui/lib/features/home/pages/chat/widgets/chat_browser_overlay.dart:_text"
+  },
+  "待更新脚本": {
+    "en": "Pending script update",
+    "source": "ui/lib/features/home/pages/chat/widgets/chat_browser_overlay.dart:_text"
+  },
+  "微信": {
+    "en": "WeChat",
+    "source": "legacy_text_localizer"
+  },
+  "忘记密码？": {
+    "en": "Forgot password?",
+    "source": "ui/lib/features/my/pages/account/account_page.dart:_text"
+  },
+  "忙了一天": {
+    "en": "Long day today",
+    "source": "arb:homeDrawerEveningGreeting3"
+  },
+  "快去探索，添加喜欢的内容吧": {
+    "en": "Start exploring and add content you like",
+    "source": "arb:memoryNoMemoriesDesc"
+  },
+  "快捷指令": {
+    "en": "Quick Prompts",
+    "source": "legacy_text_localizer"
+  },
+  "思考完成": {
+    "en": "Thinking complete",
+    "source": "legacy_text_localizer"
+  },
+  "总占用": {
+    "en": "Total Usage",
+    "source": "arb:storageTotalUsage"
+  },
+  "总数": {
+    "en": "Total",
+    "source": "legacy_text_localizer"
+  },
+  "总结": {
+    "en": "Summary",
+    "source": "legacy_text_localizer"
+  },
+  "总结中": {
+    "en": "Summarizing",
+    "source": "legacy_text_localizer"
+  },
+  "总结如下": {
+    "en": "Summary",
+    "source": "legacy_text_localizer"
+  },
+  "总计": {
+    "en": "Total",
+    "source": "ui/lib/features/my/pages/account/account_lifecycle_sheets.dart:_text"
+  },
+  "恢复上次关闭对话": {
+    "en": "Resume Last Chat",
+    "source": "legacy_text_localizer"
+  },
+  "恢复默认": {
+    "en": "Restore default",
+    "source": "legacy_text_localizer"
+  },
+  "悬浮窗权限": {
+    "en": "Overlay",
+    "source": "app:permission_overlay"
+  },
+  "惯用手": {
+    "en": "Dominant Hand",
+    "source": "arb:settingsHabitualHandTitle"
+  },
+  "感谢你的反馈，请保存反馈编号，方便后续联系。": {
+    "en": "Thank you. Save the reference number for future contact.",
+    "source": "ui/lib/features/my/pages/feedback/feedback_page.dart:_text"
+  },
+  "成功": {
+    "en": "Success",
+    "source": "legacy_text_localizer"
+  },
+  "我要反馈": {
+    "en": "Send feedback",
+    "source": "legacy_text_localizer"
+  },
+  "或直接选择常用服务商快速添加": {
+    "en": "Or start with a popular provider",
+    "source": "ui/lib/features/home/pages/model_provider_setting/model_provider_setting_page.dart:_text"
+  },
+  "所选开发工具已就绪": {
+    "en": "Selected development tools are ready",
+    "source": "legacy_text_localizer"
+  },
+  "所选组件均已安装。": {
+    "en": "All selected components are already installed.",
+    "source": "legacy_text_localizer"
+  },
+  "手动": {
+    "en": "Manual",
+    "source": "legacy_text_localizer"
+  },
+  "手动添加模型": {
+    "en": "Add Manually",
+    "source": "ui/lib/features/home/pages/model_provider_setting/provider_models_tab.dart:_text"
+  },
+  "打开": {
+    "en": "Open",
+    "source": "ui/lib/features/home/pages/agent/agent_mode_setting_page.dart:_text"
+  },
+  "打开 Omnibot 时会在后台检查已启用的任务，并在对应 ReTerminal 会话内启动命令，适合常驻服务。": {
+    "en": "When Omnibot opens, enabled tasks are checked in the background and commands are started in the corresponding ReTerminal session. Suitable for persistent services.",
+    "source": "arb:alpineBootTasksDesc"
+  },
+  "打开后可以及时了解任务进展": {
+    "en": "Enable this to get task progress updates in time",
+    "source": "arb:authorizeNotificationsDesc"
+  },
+  "打开小万时自动启动": {
+    "en": "Auto-start when Omnibot opens",
+    "source": "arb:alpineBootAutoStart"
+  },
+  "打开当前会话浏览器": {
+    "en": "Open browser for current session",
+    "source": "legacy_text_localizer"
+  },
+  "打开文件": {
+    "en": "Open file",
+    "source": "ui/lib/features/home/pages/chat/widgets/chat_browser_overlay.dart:_text"
+  },
+  "打开目录": {
+    "en": "Open folder",
+    "source": "ui/lib/features/home/pages/chat/widgets/chat_browser_overlay.dart:_text"
+  },
+  "打开终端环境配置失败": {
+    "en": "Failed to open terminal environment config",
+    "source": "arb:alpineConfigOpenFailed"
+  },
+  "执行": {
+    "en": "Execute",
+    "source": "arb:storageExecute"
+  },
+  "执行中": {
+    "en": "Executing",
+    "source": "legacy_text_localizer"
+  },
+  "执行任务前需要先开启权限": {
+    "en": "Permissions must be enabled before running tasks",
+    "source": "arb:chatPermissionRequired"
+  },
+  "执行任务前，请先开启：{names}": {
+    "en": "Enable these permissions before running tasks: {names}",
+    "source": "arb:chatPermissionRequiredWithNames"
+  },
+  "执行任务时，通过振动进行操作提醒": {
+    "en": "Use vibration to signal task progress while executing",
+    "source": "arb:settingsVibrationSubtitle"
+  },
+  "执行失败": {
+    "en": "Failed",
+    "source": "legacy_text_localizer"
+  },
+  "执行成功": {
+    "en": "Succeeded",
+    "source": "legacy_text_localizer"
+  },
+  "执行界面操作": {
+    "en": "Execute GUI Operation",
+    "source": "app:tool_vlm_task"
+  },
+  "执行策略：{name}": {
+    "en": "Strategy: {name}",
+    "source": "arb:storageStrategyName"
+  },
+  "执行终端命令": {
+    "en": "Execute Terminal Command",
+    "source": "app:tool_terminal_execute"
+  },
+  "执行高权限命令": {
+    "en": "Execute Privileged Command",
+    "source": "app:tool_privileged_session_exec"
+  },
+  "扫码连接": {
+    "en": "Scan QR",
+    "source": "ui/lib/features/home/pages/agent/remote_codex_setting_page.dart:_text"
+  },
+  "批量管理": {
+    "en": "Batch Manage",
+    "source": "ui/lib/features/home/pages/model_provider_setting/provider_models_tab.dart:_text"
+  },
+  "技能仓库": {
+    "en": "Skill Store",
+    "source": "arb:skillStoreTitle"
+  },
+  "把设备目录连接到工作区，终端和聊天可直接访问。移除挂载不会删除原文件。": {
+    "en": "Link device directories to the workspace for direct access in terminal and chat. Unmounting does not delete files.",
+    "source": "legacy_text_localizer"
+  },
+  "折叠全部日期": {
+    "en": "Collapse all dates",
+    "source": "arb:chatHistoryCollapseAll"
+  },
+  "抱歉，刚刚网络开小差了。再发一次试试？": {
+    "en": "Sorry, the network stumbled just now. Please try sending it again.",
+    "source": "arb:networkErrorMessage"
+  },
+  "拉取模型列表失败：{error}": {
+    "en": "Failed to fetch the model list: {error}",
+    "source": "arb:modelProviderFetchFailed"
+  },
+  "拒绝": {
+    "en": "Deny",
+    "source": "ui/lib/features/home/pages/chat/widgets/chat_browser_overlay.dart:_text"
+  },
+  "挂载": {
+    "en": "Mount",
+    "source": "legacy_text_localizer"
+  },
+  "挂载名称": {
+    "en": "Mount name",
+    "source": "legacy_text_localizer"
+  },
+  "指令名称": {
+    "en": "Prompt Name",
+    "source": "legacy_text_localizer"
+  },
+  "按场景绑定 Provider 与模型，未绑定的场景会继续使用默认模型。": {
+    "en": "Bind Providers and models by scene. Unbound scenes will continue using the default model.",
+    "source": "arb:sceneModelMappingDesc"
+  },
+  "按场景绑定模型，未绑定场景使用默认模型": {
+    "en": "Bind models by scene and use the default model for unbound scenes",
+    "source": "arb:settingsSceneModelSubtitle"
+  },
+  "按高收益顺序清理，尽量达到 1GB 释放目标": {
+    "en": "Clean in high-value order, aiming for 1GB release target",
+    "source": "arb:storageStrategyFree1gbDesc"
+  },
+  "振动反馈": {
+    "en": "Vibration Feedback",
+    "source": "arb:settingsVibrationTitle"
+  },
+  "换一换": {
+    "en": "Shuffle",
+    "source": "legacy_text_localizer"
+  },
+  "换个关键词或筛选条件试试": {
+    "en": "Try a different keyword or filter",
+    "source": "ui/lib/features/home/pages/agent/agent_mode_setting_page.dart:_text"
+  },
+  "授权应用": {
+    "en": "Authorized Apps",
+    "source": "legacy_text_localizer"
+  },
+  "接口地址 (Base URL)": {
+    "en": "Base URL",
+    "source": "ui/lib/features/home/pages/settings/web_tools_setting_page.dart:_text"
+  },
+  "接口地址 (URL)": {
+    "en": "Endpoint URL",
+    "source": "ui/lib/features/home/pages/settings/web_tools_setting_page.dart:_text"
+  },
+  "接口版本": {
+    "en": "Interface version",
+    "source": "arb:pluginInterfaceVersionLabel"
+  },
+  "接收更快的四段版更新。": {
+    "en": "Get faster four-part beta updates.",
+    "source": "arb:aboutBetaProgramDescription"
+  },
+  "接收消息通知": {
+    "en": "Receive message notifications",
+    "source": "arb:authorizeReceiveNotifications"
+  },
+  "推荐": {
+    "en": "Recommended",
+    "source": "legacy_text_localizer"
+  },
+  "提交反馈": {
+    "en": "Submit feedback",
+    "source": "ui/lib/features/my/pages/feedback/feedback_page.dart:_text"
+  },
+  "提交失败，请检查网络后重试。填写的内容已保留。": {
+    "en": "Submission failed. Check your connection and try again. Your entries are preserved.",
+    "source": "ui/lib/features/my/pages/feedback/feedback_page.dart:_text"
+  },
+  "提交次数较多，请稍后再试。": {
+    "en": "Too many submissions. Try again later.",
+    "source": "ui/lib/features/my/pages/feedback/feedback_page.dart:_text"
+  },
+  "提亮或压暗蒙版，不会直接修改原图": {
+    "en": "Brighten or darken the overlay without modifying the image itself",
+    "source": "arb:appearanceOverlayBrightnessSubtitle"
+  },
+  "提示：远端获取的模型来自服务商目录；若暂不使用，关闭上方“启用模型”即可，关闭后在对话和场景配置中均不会出现。": {
+    "en": "Tip: Fetched models come from the provider catalog. Turn off \"Enable Model\" above to disable a model across chat and scene settings without deleting your configuration.",
+    "source": "ui/lib/features/home/pages/model_provider_setting/provider_models_tab.dart:_text"
+  },
+  "提醒": {
+    "en": "Reminder",
+    "source": "legacy_text_localizer"
+  },
+  "插件卸载失败": {
+    "en": "Failed to uninstall plugin",
+    "source": "arb:pluginUninstallFailed"
+  },
+  "插件启停失败": {
+    "en": "Failed to toggle plugin",
+    "source": "arb:pluginToggleFailed"
+  },
+  "插件安装失败": {
+    "en": "Failed to install plugin",
+    "source": "arb:pluginInstallFailed"
+  },
+  "插件工具": {
+    "en": "Plugin tools",
+    "source": "ui/lib/features/home/pages/tools/tools_page.dart:_text"
+  },
+  "插件市场": {
+    "en": "Plugin Market",
+    "source": "arb:pluginMarketTitle"
+  },
+  "插件更新失败": {
+    "en": "Failed to update plugin",
+    "source": "arb:pluginUpdateFailed"
+  },
+  "插件能力已安装；在线执行前请先在模型场景中配置 GUI Agent Provider。": {
+    "en": "Plugin capabilities are installed. Configure a GUI Agent provider before online execution.",
+    "source": "ui/lib/features/home/pages/plugin_market/plugin_detail_page.dart:_text"
+  },
+  "插件详情": {
+    "en": "Plugin Details",
+    "source": "arb:pluginDetailTitle"
+  },
+  "插件颜色": {
+    "en": "Widget color",
+    "source": "app:quick_log_widget_color"
+  },
+  "搜索 Agent": {
+    "en": "Search Agents",
+    "source": "ui/lib/features/home/pages/agent/agent_mode_setting_page.dart:_text"
+  },
+  "搜索全部对话": {
+    "en": "Search",
+    "source": "arb:homeDrawerSearchHint"
+  },
+  "搜索名称、用途或来源": {
+    "en": "Search name, purpose or source",
+    "source": "ui/lib/features/home/pages/tools/tools_page.dart:_text"
+  },
+  "搜索技能名称或描述": {
+    "en": "Search skill name or description",
+    "source": "legacy_text_localizer"
+  },
+  "搜索插件名称、描述或能力": {
+    "en": "Search plugins, descriptions, or capabilities",
+    "source": "arb:pluginSearchHint"
+  },
+  "搜索文件": {
+    "en": "Search Files",
+    "source": "app:tool_file_search"
+  },
+  "搜索服务商名称、域名或协议": {
+    "en": "Search provider name, domain, or protocol",
+    "source": "ui/lib/features/home/pages/model_provider_setting/model_provider_setting_page.dart:_text"
+  },
+  "搜索模型 ID": {
+    "en": "Search model ID",
+    "source": "legacy_text_localizer"
+  },
+  "搜索模型名称或 ID": {
+    "en": "Search model name or ID",
+    "source": "ui/lib/features/home/pages/model_provider_setting/provider_models_tab.dart:_text"
+  },
+  "搜索模型或服务商": {
+    "en": "Search models or providers",
+    "source": "legacy_text_localizer"
+  },
+  "搜索结果": {
+    "en": "Search results",
+    "source": "arb:homeDrawerSearchResults"
+  },
+  "搜索网页": {
+    "en": "Web Search",
+    "source": "app:tool_web_search"
+  },
+  "摘要字段": {
+    "en": "Snippet Field",
+    "source": "ui/lib/features/home/pages/settings/web_tools_setting_page.dart:_text"
+  },
+  "播放中": {
+    "en": "Playing",
+    "source": "app:music_state_playing"
+  },
+  "播放失败": {
+    "en": "Playback Failed",
+    "source": "app:music_state_error"
+  },
+  "操作太频繁，请稍后再试": {
+    "en": "Too many attempts. Try again later.",
+    "source": "ui/lib/features/my/pages/account/account_page.dart:_text"
+  },
+  "支持": {
+    "en": "Supported",
+    "source": "ui/lib/features/home/pages/model_provider_setting/provider_models_tab.dart:_text"
+  },
+  "支持 .codex-pet.zip（pet.json + spritesheet.webp）": {
+    "en": "Supports .codex-pet.zip (pet.json + spritesheet.webp)",
+    "source": "legacy_text_localizer"
+  },
+  "支持 Gemini、DeepSeek、Kimi、ChatGPT 及自定义 OpenAI / Anthropic 接口": {
+    "en": "Supports Gemini, DeepSeek, Kimi, ChatGPT, and custom OpenAI / Anthropic endpoints",
+    "source": "ui/lib/features/home/pages/model_provider_setting/model_provider_setting_page.dart:_text"
+  },
+  "支持 {{query}}、{{query_json}} 与 {{count}} 占位符；填写 API Key 时默认附加 Bearer 鉴权头。": {
+    "en": "Supports {{query}}, {{query_json}}, and {{count}} placeholders. Sends Bearer Auth when API Key is provided.",
+    "source": "ui/lib/features/home/pages/settings/web_tools_setting_page.dart:_text"
+  },
+  "支持 {{url}}、{{raw_url}} 与 {{url_json}} 占位符；远端读取失败时自动回退到本地静态抓取。": {
+    "en": "Supports {{url}}, {{raw_url}}, and {{url_json}} placeholders. Falls back to static fetch on failure.",
+    "source": "ui/lib/features/home/pages/settings/web_tools_setting_page.dart:_text"
+  },
+  "支持手动补充模型，也可从当前 Provider 拉取远端模型清单。": {
+    "en": "Supports manually adding models or fetching the remote model list from the current Provider.",
+    "source": "arb:modelListDesc"
+  },
+  "支持（档位：${model.supportedReasoningLevels.join(', ')}）": {
+    "en": "Supported (${model.supportedReasoningLevels.join(', ')})",
+    "source": "ui/lib/features/home/pages/model_provider_setting/provider_models_tab.dart:_text"
+  },
+  "收藏夹": {
+    "en": "Bookmarks",
+    "source": "ui/lib/features/home/pages/chat/widgets/chat_browser_overlay.dart:_text"
+  },
+  "收起宠物": {
+    "en": "Hide Pet",
+    "source": "legacy_text_localizer"
+  },
+  "收起宠物失败": {
+    "en": "Failed to hide pet",
+    "source": "legacy_text_localizer"
+  },
+  "收起技术详情": {
+    "en": "Hide Details",
+    "source": "ui/lib/features/home/pages/model_provider_setting/provider_models_tab.dart:_text"
+  },
+  "放下手机早点睡": {
+    "en": "Put the phone down and sleep earlier",
+    "source": "arb:homeDrawerLateNightGreeting"
+  },
+  "效果调整": {
+    "en": "Adjustments",
+    "source": "arb:appearanceAdjustments"
+  },
+  "效果预览": {
+    "en": "Preview",
+    "source": "arb:appearancePreview"
+  },
+  "数据库其他占用": {
+    "en": "Other Database",
+    "source": "arb:storageCatDatabaseOther"
+  },
+  "整理完成": {
+    "en": "Rollup completed",
+    "source": "arb:workspaceRollupDone"
+  },
+  "文件": {
+    "en": "Files",
+    "source": "legacy_text_localizer"
+  },
+  "文件已下载：{fileName}": {
+    "en": "File downloaded: {fileName}",
+    "source": "arb:webviewFileSaved"
+  },
+  "文件已保存到下载目录": {
+    "en": "File saved to Downloads",
+    "source": "arb:webviewFileSavedDownloads"
+  },
+  "文件路径无效，请重新选择": {
+    "en": "Invalid file path, please select again",
+    "source": "arb:alarmInvalidFilePath"
+  },
+  "文件附件": {
+    "en": "Attachments",
+    "source": "ui/lib/features/home/pages/model_provider_setting/provider_models_tab.dart:_text"
+  },
+  "文本（默认）": {
+    "en": "Text (default)",
+    "source": "ui/lib/features/home/pages/model_provider_setting/provider_models_tab.dart:_text"
+  },
+  "文档内容": {
+    "en": "Document Content",
+    "source": "legacy_text_localizer"
+  },
+  "新增": {
+    "en": "Add",
+    "source": "app:quick_log_widget_add"
+  },
+  "新增 Provider": {
+    "en": "Add Provider",
+    "source": "arb:modelAddProviderTitle"
+  },
+  "新增 Provider 失败：{error}": {
+    "en": "Failed to add Provider: {error}",
+    "source": "arb:modelProviderAddFailed"
+  },
+  "新增、切换并维护模型服务提供商的名称、地址与密钥。": {
+    "en": "Add, switch, and maintain model service provider names, addresses, and keys.",
+    "source": "arb:modelProviderConfigDesc"
+  },
+  "新增任务": {
+    "en": "Add Task",
+    "source": "arb:alpineAddTask"
+  },
+  "新增快捷指令": {
+    "en": "Add Quick Prompt",
+    "source": "legacy_text_localizer"
+  },
+  "新增挂载": {
+    "en": "Add mount",
+    "source": "legacy_text_localizer"
+  },
+  "新增自启动任务": {
+    "en": "Add Boot Task",
+    "source": "arb:alpineAddBootTask"
+  },
+  "新密码": {
+    "en": "New password",
+    "source": "ui/lib/features/my/pages/account/account_page.dart:_text"
+  },
+  "新密码不能与当前密码相同": {
+    "en": "Choose a different password",
+    "source": "ui/lib/features/my/pages/account/account_page.dart:_text"
+  },
+  "新建标签页": {
+    "en": "New tab",
+    "source": "ui/lib/features/home/pages/chat/widgets/chat_browser_overlay.dart:_text"
+  },
+  "新标签页": {
+    "en": "New tab",
+    "source": "ui/lib/features/home/pages/chat/widgets/chat_browser_overlay.dart:_text"
+  },
+  "新的一天开始啦": {
+    "en": "A new day has begun",
+    "source": "arb:homeDrawerMorningSub2"
+  },
+  "无可用更新": {
+    "en": "No updates",
+    "source": "ui/lib/features/home/pages/agent/agent_mode_setting_page.dart:_text"
+  },
+  "无对话": {
+    "en": "No conversations",
+    "source": "legacy_text_localizer"
+  },
+  "无法卸载": {
+    "en": "Could not uninstall",
+    "source": "ui/lib/features/home/pages/agent/agent_mode_setting_page.dart:_text"
+  },
+  "无法定位终端 rootfs 目录。": {
+    "en": "Unable to locate terminal rootfs directory.",
+    "source": "legacy_text_localizer"
+  },
+  "无法打开反馈页面": {
+    "en": "Unable to open the feedback page",
+    "source": "legacy_text_localizer"
+  },
+  "无法更换应用图标，请重试。": {
+    "en": "Couldn’t change the app icon. Try again.",
+    "source": "arb:appearanceAppIconUpdateFailed"
+  },
+  "无法读取已保存的请求头，请重试": {
+    "en": "Could not load saved headers. Try again.",
+    "source": "ui/lib/features/home/pages/model_provider_setting/model_provider_setting_page.dart:_text"
+  },
+  "无法读取本地版本": {
+    "en": "Could not read installed version",
+    "source": "ui/lib/features/home/pages/agent/agent_mode_setting_page.dart:_text"
+  },
+  "无法读取网页工具设置": {
+    "en": "Failed to load web tools settings",
+    "source": "ui/lib/features/home/pages/settings/web_tools_setting_page.dart:_text"
+  },
+  "无法读取附件，请重新选择。": {
+    "en": "Unable to read the attachment. Choose it again.",
+    "source": "ui/lib/features/my/pages/feedback/feedback_page.dart:_text"
+  },
+  "无法验证云服务最低版本，请联网检查更新": {
+    "en": "Unable to verify cloud service minimum version, please connect to the network and check for updates",
+    "source": "app:update_cloud_service_check_failed"
+  },
+  "无消耗": {
+    "en": "No usage",
+    "source": "legacy_text_localizer"
+  },
+  "无需额外配置，兼容性最好": {
+    "en": "No extra configuration needed, best compatibility",
+    "source": "arb:alarmSystemDefaultDesc"
+  },
+  "日历": {
+    "en": "Calendar",
+    "source": "legacy_text_localizer"
+  },
+  "日期": {
+    "en": "Date",
+    "source": "legacy_text_localizer"
+  },
+  "旧版遗留数据": {
+    "en": "Legacy Data",
+    "source": "arb:storageCatLegacyWorkspace"
+  },
+  "早呀！": {
+    "en": "Morning!",
+    "source": "arb:homeDrawerMorningGreeting2"
+  },
+  "早安！": {
+    "en": "Good morning!",
+    "source": "arb:homeDrawerMorningGreeting"
+  },
+  "早起的你辛苦啦～": {
+    "en": "Early bird, take care!",
+    "source": "arb:homeDrawerDawnSub2"
+  },
+  "时间": {
+    "en": "Time",
+    "source": "legacy_text_localizer"
+  },
+  "明天才能元气满满～": {
+    "en": "Recharge for tomorrow",
+    "source": "arb:homeDrawerLateNightSub"
+  },
+  "昨天": {
+    "en": "Yesterday",
+    "source": "legacy_text_localizer"
+  },
+  "是否打开外部链接？": {
+    "en": "Open external link?",
+    "source": "ui/lib/features/home/pages/chat/widgets/chat_browser_overlay.dart:_text"
+  },
+  "显示": {
+    "en": "Show",
+    "source": "legacy_text_localizer"
+  },
+  "显示 Token": {
+    "en": "Show token",
+    "source": "ui/lib/features/home/pages/agent/remote_codex_setting_page.dart:_text"
+  },
+  "显示后台系统与基础工具的安装进度": {
+    "en": "Background system and base tools installation progress",
+    "source": "app:system_install_notification_channel_description"
+  },
+  "显示密码": {
+    "en": "Show passwords",
+    "source": "ui/lib/features/my/pages/account/account_page.dart:_text"
+  },
+  "显示问候语": {
+    "en": "Show Greeting",
+    "source": "legacy_text_localizer"
+  },
+  "晚上好！": {
+    "en": "Good evening!",
+    "source": "arb:homeDrawerNightGreeting"
+  },
+  "普通": {
+    "en": "Normal",
+    "source": "legacy_text_localizer"
+  },
+  "智能清理策略": {
+    "en": "Smart Cleanup",
+    "source": "arb:storageSmartCleanup"
+  },
+  "暂停": {
+    "en": "Pause",
+    "source": "legacy_text_localizer"
+  },
+  "暂无": {
+    "en": "None",
+    "source": "arb:workspaceNone"
+  },
+  "暂无 Token 消耗数据": {
+    "en": "No token usage data yet",
+    "source": "legacy_text_localizer"
+  },
+  "暂无下载任务": {
+    "en": "No downloads yet",
+    "source": "ui/lib/features/home/pages/chat/widgets/chat_browser_overlay.dart:_text"
+  },
+  "暂无任务。你可以添加例如 `python app.py`、`node server.js`、`./start.sh` 之类的常驻命令。": {
+    "en": "No tasks. You can add persistent commands like `python app.py`, `node server.js`, or `./start.sh`.",
+    "source": "arb:alpineNoTasksDesc"
+  },
+  "暂无历史记录": {
+    "en": "No history yet",
+    "source": "ui/lib/features/home/pages/chat/widgets/chat_browser_overlay.dart:_text"
+  },
+  "暂无可用插件": {
+    "en": "No plugins available",
+    "source": "arb:pluginMarketEmpty"
+  },
+  "暂无可用模型": {
+    "en": "No models available",
+    "source": "arb:modelsNoAvailableModels"
+  },
+  "暂无可配置场景": {
+    "en": "No configurable scenes",
+    "source": "arb:sceneModelNoScenes"
+  },
+  "暂无工具说明": {
+    "en": "No description provided",
+    "source": "ui/lib/features/home/pages/tools/tools_page.dart:_text"
+  },
+  "暂无已接入的技能": {
+    "en": "No skills available",
+    "source": "arb:skillEmpty"
+  },
+  "暂无归档对话": {
+    "en": "No archived conversations",
+    "source": "arb:chatHistoryNoArchived"
+  },
+  "暂无快捷指令": {
+    "en": "No quick prompts",
+    "source": "legacy_text_localizer"
+  },
+  "暂无总结内容": {
+    "en": "No summary content",
+    "source": "legacy_text_localizer"
+  },
+  "暂无描述": {
+    "en": "No description",
+    "source": "arb:pluginNoDescription"
+  },
+  "暂无收藏": {
+    "en": "No bookmarks yet",
+    "source": "ui/lib/features/home/pages/chat/widgets/chat_browser_overlay.dart:_text"
+  },
+  "暂无聊天记录": {
+    "en": "No conversations yet",
+    "source": "arb:chatHistoryEmpty"
+  },
+  "暂无脚本": {
+    "en": "No scripts installed",
+    "source": "ui/lib/features/home/pages/chat/widgets/chat_browser_overlay.dart:_text"
+  },
+  "暂无记忆": {
+    "en": "No memories",
+    "source": "arb:memoryNoMemories"
+  },
+  "暂无运行日志": {
+    "en": "No runtime logs yet",
+    "source": "legacy_text_localizer"
+  },
+  "暂时无法生成回复，请重试。": {
+    "en": "I can't generate a reply right now. Please try again.",
+    "source": "arb:chatFallbackReply"
+  },
+  "暂时无法读取用量，请稍后重试": {
+    "en": "Usage is temporarily unavailable. Try again later.",
+    "source": "ui/lib/features/my/pages/account/account_lifecycle_sheets.dart:_text"
+  },
+  "暂时无法读取登录设备，请稍后重试": {
+    "en": "Signed-in devices are temporarily unavailable. Try again later.",
+    "source": "ui/lib/features/my/pages/account/account_lifecycle_sheets.dart:_text"
+  },
+  "暂时无法连接云端。": {
+    "en": "Cloud is unavailable.",
+    "source": "ui/lib/features/home/pages/agent/agent_config_page.dart:_text"
+  },
+  "暂未获取模型": {
+    "en": "No models yet",
+    "source": "ui/lib/features/home/pages/model_provider_setting/provider_models_tab.dart:_text"
+  },
+  "暖黄": {
+    "en": "Warm Yellow",
+    "source": "arb:appearanceColorWarmYellow"
+  },
+  "更多操作": {
+    "en": "More actions",
+    "source": "ui/lib/features/home/pages/model_provider_setting/model_provider_detail_page.dart:_text"
+  },
+  "更多模型操作": {
+    "en": "More model actions",
+    "source": "ui/lib/features/home/pages/model_provider_setting/provider_models_tab.dart:_text"
+  },
+  "更改会自动保存": {
+    "en": "Changes are saved automatically",
+    "source": "arb:appearanceAutosaveHint"
+  },
+  "更新": {
+    "en": "Update",
+    "source": "app:quick_log_update"
+  },
+  "更新与测试": {
+    "en": "Update & Testing",
+    "source": "arb:aboutPreferencesSectionTitle"
+  },
+  "更新任务失败": {
+    "en": "Failed to update task",
+    "source": "arb:alpineBootTaskUpdateFailed"
+  },
+  "更新失败，请重试": {
+    "en": "Update failed. Please try again.",
+    "source": "app:quick_log_update_failed"
+  },
+  "更新模型启用状态失败": {
+    "en": "Failed to update model status",
+    "source": "ui/lib/features/home/pages/model_provider_setting/model_provider_detail_page.dart:_text"
+  },
+  "最后确认": {
+    "en": "Final confirmation",
+    "source": "ui/lib/features/my/pages/account/account_page.dart:_text"
+  },
+  "最多固定两个快捷指令": {
+    "en": "Pin up to two quick prompts",
+    "source": "legacy_text_localizer"
+  },
+  "最多添加 5 个附件。": {
+    "en": "Add up to 5 attachments.",
+    "source": "ui/lib/features/my/pages/feedback/feedback_page.dart:_text"
+  },
+  "最新版本": {
+    "en": "Latest",
+    "source": "ui/lib/features/home/pages/agent/agent_mode_setting_page.dart:_text"
+  },
+  "最近 10 条 AI 请求，按时间倒序展示。": {
+    "en": "The latest 10 AI requests are shown in reverse chronological order.",
+    "source": "legacy_text_localizer"
+  },
+  "最近 200 条错误和崩溃日志，按时间倒序展示。": {
+    "en": "The latest 200 error and crash logs are shown in reverse chronological order.",
+    "source": "legacy_text_localizer"
+  },
+  "最近一条": {
+    "en": "Latest entry",
+    "source": "legacy_text_localizer"
+  },
+  "最近平台用量": {
+    "en": "Recent platform usage",
+    "source": "ui/lib/features/my/pages/account/account_lifecycle_sheets.dart:_text"
+  },
+  "最近执行": {
+    "en": "Last executed",
+    "source": "legacy_text_localizer"
+  },
+  "最近活动": {
+    "en": "Last active",
+    "source": "ui/lib/features/my/pages/account/account_lifecycle_sheets.dart:_text"
+  },
+  "最近记录": {
+    "en": "Recent logs",
+    "source": "legacy_text_localizer"
+  },
+  "最近运行：{time}": {
+    "en": "Last run: {time}",
+    "source": "arb:workspaceLastRun"
+  },
+  "最近还没有 AI 请求日志": {
+    "en": "No AI request logs yet",
+    "source": "legacy_text_localizer"
+  },
+  "有新版本": {
+    "en": "Update available",
+    "source": "ui/lib/features/home/pages/agent/agent_mode_setting_page.dart:_text"
+  },
+  "服务": {
+    "en": "Services",
+    "source": "ui/lib/features/home/pages/settings/web_tools_setting_page.dart:_text"
+  },
+  "服务与环境": {
+    "en": "Services & Environment",
+    "source": "arb:settingsSectionServiceEnvironment"
+  },
+  "服务商远端目录": {
+    "en": "Provider remote catalog",
+    "source": "ui/lib/features/home/pages/model_provider_setting/provider_models_tab.dart:_text"
+  },
+  "服务器中的账号、登录会话和平台额度信息会永久删除，无法恢复。本机聊天和文件不会自动清理。": {
+    "en": "Your server-side account, sessions, and platform quota data will be permanently deleted. Local chats and files are not removed automatically.",
+    "source": "ui/lib/features/my/pages/account/account_page.dart:_text"
+  },
+  "服务地址": {
+    "en": "Service address",
+    "source": "ui/lib/features/home/pages/agent/agent_config_page.dart:_text"
+  },
+  "服务目前仅记录登录时间，暂不读取设备名称。": {
+    "en": "The service records sign-in times without reading device names.",
+    "source": "ui/lib/features/my/pages/account/account_lifecycle_sheets.dart:_text"
+  },
+  "未启用": {
+    "en": "Not enabled",
+    "source": "arb:alpineNotEnabled"
+  },
+  "未命中分类规则的数据": {
+    "en": "Data not matched to any category rule",
+    "source": "arb:storageCatOtherUserDataDesc"
+  },
+  "未命名对话": {
+    "en": "Untitled conversation",
+    "source": "arb:chatHistoryUntitled"
+  },
+  "未填写 API Key 时，会以无鉴权方式请求 Provider。": {
+    "en": "Requests will be made without authentication when API Key is not filled in.",
+    "source": "arb:modelProviderApiKeyHint"
+  },
+  "未声明": {
+    "en": "Not declared",
+    "source": "ui/lib/features/home/pages/model_provider_setting/provider_models_tab.dart:_text"
+  },
+  "未声明 / 默认关闭": {
+    "en": "Not declared",
+    "source": "ui/lib/features/home/pages/model_provider_setting/provider_models_tab.dart:_text"
+  },
+  "未安装": {
+    "en": "Not installed",
+    "source": "arb:pluginStatusNotInstalled"
+  },
+  "未实现的 grants：": {
+    "en": "Unsupported grants: ",
+    "source": "ui/lib/features/home/pages/chat/widgets/chat_browser_overlay.dart:_text"
+  },
+  "未找到匹配的技能": {
+    "en": "No matching skills found",
+    "source": "legacy_text_localizer"
+  },
+  "未找到匹配的插件": {
+    "en": "No matching plugins",
+    "source": "arb:pluginSearchEmpty"
+  },
+  "未找到匹配的服务商": {
+    "en": "No matching providers found",
+    "source": "ui/lib/features/home/pages/model_provider_setting/model_provider_setting_page.dart:_text"
+  },
+  "未找到匹配的模型": {
+    "en": "No matching models found",
+    "source": "ui/lib/features/home/pages/model_provider_setting/provider_models_tab.dart:_text"
+  },
+  "未提供工具": {
+    "en": "No tools exposed",
+    "source": "ui/lib/features/home/pages/tools/tools_page.dart:_text"
+  },
+  "未检测到": {
+    "en": "Not detected",
+    "source": "arb:alpineVersionNotFound"
+  },
+  "未生成": {
+    "en": "Not generated",
+    "source": "arb:settingsNotGenerated"
+  },
+  "未知": {
+    "en": "Unknown",
+    "source": "legacy_text_localizer"
+  },
+  "未知类型": {
+    "en": "Unknown type",
+    "source": "legacy_text_localizer"
+  },
+  "未知错误": {
+    "en": "Unknown error",
+    "source": "arb:webviewUnknownError"
+  },
+  "未确认": {
+    "en": "Not confirmed",
+    "source": "legacy_text_localizer"
+  },
+  "未绑定": {
+    "en": "Unbound",
+    "source": "legacy_text_localizer"
+  },
+  "未设置": {
+    "en": "Not set",
+    "source": "legacy_text_localizer"
+  },
+  "未设置模型": {
+    "en": "No model set",
+    "source": "legacy_text_localizer"
+  },
+  "未连接": {
+    "en": "Disconnected",
+    "source": "legacy_text_localizer"
+  },
+  "未选择文件": {
+    "en": "No file selected",
+    "source": "legacy_text_localizer"
+  },
+  "未配置，将自动降级为词法检索": {
+    "en": "Not configured, will fall back to lexical retrieval",
+    "source": "arb:workspaceEmbeddingNotReady"
+  },
+  "末尾加 # 可禁用自动补全请求路径": {
+    "en": "Append # to disable auto-complete request path",
+    "source": "arb:modelProviderBaseUrlHint"
+  },
+  "本地": {
+    "en": "Local",
+    "source": "legacy_text_localizer"
+  },
+  "本地 Alpine 与远程 PC Bridge": {
+    "en": "Local terminal environment and remote PC Bridge",
+    "source": "legacy_text_localizer"
+  },
+  "本地 mp3": {
+    "en": "Local MP3",
+    "source": "arb:alarmLocalMp3"
+  },
+  "本地图片": {
+    "en": "Local Image",
+    "source": "arb:appearanceSourceLocal"
+  },
+  "本地图片不存在，请重新选择": {
+    "en": "The local image no longer exists. Please choose it again",
+    "source": "arb:appearanceLocalImageMissing"
+  },
+  "本地工具加载失败": {
+    "en": "Could not load local tools",
+    "source": "ui/lib/features/home/pages/tools/tools_page.dart:_text"
+  },
+  "本地文件": {
+    "en": "Local File",
+    "source": "arb:alarmLocalFile"
+  },
+  "本地终端环境与远程 PC Bridge": {
+    "en": "Local terminal environment and remote PC Bridge",
+    "source": "legacy_text_localizer"
+  },
+  "本机服务": {
+    "en": "Local Service",
+    "source": "arb:settingsLocalServiceTitle"
+  },
+  "杂项": {
+    "en": "Misc",
+    "source": "legacy_text_localizer"
+  },
+  "权限与信息": {
+    "en": "Permissions & Info",
+    "source": "arb:settingsSectionPermissionInfo"
+  },
+  "权限检查中...": {
+    "en": "Checking permissions...",
+    "source": "arb:authCheckingPermissions"
+  },
+  "权限设置": {
+    "en": "Permissions",
+    "source": "ui/lib/features/home/pages/tools/tools_page.dart:_text"
+  },
+  "权限说明": {
+    "en": "Permission Notes",
+    "source": "legacy_text_localizer"
+  },
+  "条": {
+    "en": "results",
+    "source": "arb:homeDrawerResultCount"
+  },
+  "来源": {
+    "en": "Source",
+    "source": "ui/lib/features/home/pages/model_provider_setting/provider_models_tab.dart:_text"
+  },
+  "查看内置 Agent 与已配置扩展的工具目录。实际调用取决于 Agent、会话配置、权限及运行环境。": {
+    "en": "Explore the built-in agent and configured extensions. Actual access depends on the agent, session, permissions and runtime.",
+    "source": "ui/lib/features/home/pages/tools/tools_page.dart:_text"
+  },
+  "查看并配置悬浮窗、后台运行、Shizuku 等权限": {
+    "en": "Review overlay, background operation, Shizuku, and related permissions",
+    "source": "legacy_text_localizer"
+  },
+  "查看技术详情": {
+    "en": "Technical Details",
+    "source": "ui/lib/features/home/pages/model_provider_setting/provider_models_tab.dart:_text"
+  },
+  "查看新版本": {
+    "en": "View new version",
+    "source": "legacy_text_localizer"
+  },
+  "查看空间占用明细，支持分项清理": {
+    "en": "View storage usage details and clean up by category",
+    "source": "arb:storageUsageSubtitle"
+  },
+  "标题字段": {
+    "en": "Title Field",
+    "source": "ui/lib/features/home/pages/settings/web_tools_setting_page.dart:_text"
+  },
+  "核心功能": {
+    "en": "Core capabilities",
+    "source": "ui/lib/features/home/pages/plugin_market/plugin_detail_page.dart:_text"
+  },
+  "桌面": {
+    "en": "Desktop",
+    "source": "legacy_text_localizer"
+  },
+  "检查 GitHub Release 获取最新版本": {
+    "en": "Checking GitHub Release for the latest version",
+    "source": "legacy_text_localizer"
+  },
+  "检查中...": {
+    "en": "Checking...",
+    "source": "legacy_text_localizer"
+  },
+  "检查内嵌终端环境失败": {
+    "en": "Failed to check the embedded terminal environment.",
+    "source": "legacy_text_localizer"
+  },
+  "检查更新": {
+    "en": "Check for updates",
+    "source": "legacy_text_localizer"
+  },
+  "检查更新失败": {
+    "en": "Failed to check for updates",
+    "source": "legacy_text_localizer"
+  },
+  "检查更新失败，点击重试": {
+    "en": "Update check failed; try again",
+    "source": "ui/lib/features/home/pages/agent/agent_mode_setting_page.dart:_text"
+  },
+  "检查更新失败，请稍后重试。": {
+    "en": "Update check failed. Try again later.",
+    "source": "ui/lib/features/home/pages/agent/agent_mode_setting_page.dart:_text"
+  },
+  "检查更新获取最新版本": {
+    "en": "Check for updates to get the latest version",
+    "source": "arb:aboutUpdateHintDefault"
+  },
+  "检查连接设置": {
+    "en": "Check Connection",
+    "source": "ui/lib/features/home/pages/model_provider_setting/provider_models_tab.dart:_text"
+  },
+  "检测到验证码或风控验证，已暂停自动操作，请手动处理后继续": {
+    "en": "Verification challenge detected. Automation is paused; complete it manually to continue.",
+    "source": "ui/lib/features/home/pages/chat/widgets/chat_browser_overlay.dart:_text"
+  },
+  "检测未完成，请重新检测以确认组件状态。": {
+    "en": "Detection incomplete, please retest to confirm component status.",
+    "source": "legacy_text_localizer"
+  },
+  "检测终端环境失败": {
+    "en": "Failed to detect terminal environment",
+    "source": "arb:alpineDetectFailed"
+  },
+  "概览": {
+    "en": "Overview",
+    "source": "legacy_text_localizer"
+  },
+  "模型": {
+    "en": "Models",
+    "source": "ui/lib/features/home/pages/model_provider_setting/model_provider_detail_page.dart:_text"
+  },
+  "模型 ($modelCount)": {
+    "en": "Models ($modelCount)",
+    "source": "ui/lib/features/home/pages/model_provider_setting/model_provider_detail_page.dart:_text"
+  },
+  "模型 ID 不能为空且不能以 scene. 开头": {
+    "en": "Model ID cannot be empty and cannot start with 'scene.'",
+    "source": "arb:modelIdEmpty"
+  },
+  "模型 ID 不能以 scene. 开头": {
+    "en": "Model ID can't start with scene.",
+    "source": "arb:sceneModelInvalidModelId"
+  },
+  "模型与记忆": {
+    "en": "Models & Memory",
+    "source": "arb:settingsSectionModelMemory"
+  },
+  "模型列表": {
+    "en": "Model List",
+    "source": "arb:modelListTitle"
+  },
+  "模型参数与能力": {
+    "en": "Parameters & Capabilities",
+    "source": "ui/lib/features/home/pages/model_provider_setting/provider_models_tab.dart:_text"
+  },
+  "模型已存在": {
+    "en": "Model already exists",
+    "source": "arb:modelAlreadyExists"
+  },
+  "模型提供商": {
+    "en": "Model Providers",
+    "source": "arb:settingsModelProviderTitle"
+  },
+  "模型未通过可用性检测": {
+    "en": "Model failed availability check",
+    "source": "ui/lib/features/home/pages/model_provider_setting/model_provider_detail_page.dart:_text"
+  },
+  "次对话": {
+    "en": "conversations",
+    "source": "legacy_text_localizer"
+  },
+  "欢迎使用小万": {
+    "en": "Welcome to Omnibot",
+    "source": "arb:homeDrawerWelcome"
+  },
+  "正在下载中，请稍候...": {
+    "en": "Downloading, please wait...",
+    "source": "arb:webviewDownloading"
+  },
+  "正在修复终端环境…": {
+    "en": "Repairing terminal environment…",
+    "source": "legacy_text_localizer"
+  },
+  "正在停止工具": {
+    "en": "Stopping tool",
+    "source": "legacy_text_localizer"
+  },
+  "正在准备 Ubuntu 官方下载": {
+    "en": "Preparing official Ubuntu download",
+    "source": "legacy_text_localizer"
+  },
+  "正在准备 workspace 和运行目录": {
+    "en": "Preparing workspace and runtime directories",
+    "source": "legacy_text_localizer"
+  },
+  "正在准备系统与基础工具": {
+    "en": "Preparing the system and base tools",
+    "source": "app:system_install_notification_preparing"
+  },
+  "正在准备终端系统…": {
+    "en": "Preparing terminal system…",
+    "source": "legacy_text_localizer"
+  },
+  "正在初始化...": {
+    "en": "Initializing...",
+    "source": "app:launcher_initializing"
+  },
+  "正在初始化宿主终端运行时": {
+    "en": "Initializing host terminal runtime",
+    "source": "legacy_text_localizer"
+  },
+  "正在加载 Provider…": {
+    "en": "Loading Providers…",
+    "source": "ui/lib/features/home/pages/agent/agent_config_page.dart:_text"
+  },
+  "正在取消下载…": {
+    "en": "Canceling download…",
+    "source": "legacy_text_localizer"
+  },
+  "正在后台检测当前终端系统内常见开发环境的版本信息。": {
+    "en": "Detecting version info of common development tools in the selected terminal system.",
+    "source": "arb:alpineDetectingDesc"
+  },
+  "正在回复...": {
+    "en": "Replying...",
+    "source": "legacy_text_localizer"
+  },
+  "正在安装 Alpine 离线运行资源": {
+    "en": "Installing offline Alpine runtime resources",
+    "source": "legacy_text_localizer"
+  },
+  "正在安装基础 Agent CLI 包（git、python、node 等）": {
+    "en": "Installing base Agent CLI packages (git, python, node, etc.)",
+    "source": "legacy_text_localizer"
+  },
+  "正在安装系统": {
+    "en": "Installing system",
+    "source": "app:system_install_notification_running"
+  },
+  "正在思考": {
+    "en": "Thinking",
+    "source": "legacy_text_localizer"
+  },
+  "正在执行内嵌 Alpine 终端命令": {
+    "en": "Executing a command in the embedded terminal environment",
+    "source": "legacy_text_localizer"
+  },
+  "正在搜索对话内容…": {
+    "en": "Searching conversations...",
+    "source": "arb:homeDrawerSearching"
+  },
+  "正在校验终端环境运行资源": {
+    "en": "Checking terminal runtime resources",
+    "source": "legacy_text_localizer"
+  },
+  "正在检查": {
+    "en": "Checking",
+    "source": "ui/lib/features/home/pages/agent/agent_mode_setting_page.dart:_text"
+  },
+  "正在检查基础 Agent CLI 包": {
+    "en": "Checking base Agent CLI packages",
+    "source": "legacy_text_localizer"
+  },
+  "正在检查所选开发工具": {
+    "en": "Checking selected development tools",
+    "source": "legacy_text_localizer"
+  },
+  "正在检测环境": {
+    "en": "Detecting environment",
+    "source": "arb:alpineDetecting"
+  },
+  "正在自动保存…": {
+    "en": "Saving changes…",
+    "source": "arb:appearanceAutoSaving"
+  },
+  "正在获取 Ubuntu 下载信息": {
+    "en": "Fetching Ubuntu download metadata",
+    "source": "legacy_text_localizer"
+  },
+  "正在解压 Alpine 离线运行资源": {
+    "en": "Extracting offline Alpine runtime resources",
+    "source": "legacy_text_localizer"
+  },
+  "正在解压 Ubuntu 运行资源": {
+    "en": "Extracting Ubuntu runtime resources",
+    "source": "legacy_text_localizer"
+  },
+  "正在读取账号信息…": {
+    "en": "Loading account details…",
+    "source": "ui/lib/features/my/pages/feedback/feedback_page.dart:_text"
+  },
+  "正在调用内嵌 Alpine 终端执行命令": {
+    "en": "Running a command in the embedded terminal environment",
+    "source": "legacy_text_localizer"
+  },
+  "正在调用工具": {
+    "en": "Calling tool",
+    "source": "arb:chatToolCalling"
+  },
+  "正在验证所选开发工具": {
+    "en": "Verifying selected development tools",
+    "source": "legacy_text_localizer"
+  },
+  "正文字段路径（留空则直接取响应文本）": {
+    "en": "Content Field Path (blank = raw response text)",
+    "source": "ui/lib/features/home/pages/settings/web_tools_setting_page.dart:_text"
+  },
+  "此插件与当前版本不兼容": {
+    "en": "This plugin is incompatible with the current version",
+    "source": "arb:pluginIncompatible"
+  },
+  "此插件未声明额外能力": {
+    "en": "This plugin declares no additional capabilities",
+    "source": "arb:pluginNoCapabilities"
+  },
+  "此页面存在 SSL 错误，请谨慎操作": {
+    "en": "This page has an SSL error",
+    "source": "ui/lib/features/home/pages/chat/widgets/chat_browser_overlay.dart:_text"
+  },
+  "每个附件不能超过 10 MB。": {
+    "en": "Each attachment must be 10 MB or smaller.",
+    "source": "ui/lib/features/my/pages/feedback/feedback_page.dart:_text"
+  },
+  "每周": {
+    "en": "Weekly",
+    "source": "legacy_text_localizer"
+  },
+  "每年": {
+    "en": "Yearly",
+    "source": "legacy_text_localizer"
+  },
+  "每日": {
+    "en": "Daily",
+    "source": "legacy_text_localizer"
+  },
+  "每月": {
+    "en": "Monthly",
+    "source": "legacy_text_localizer"
+  },
+  "永不": {
+    "en": "Never",
+    "source": "legacy_text_localizer"
+  },
+  "永久删除": {
+    "en": "Delete permanently",
+    "source": "ui/lib/features/my/pages/account/account_page.dart:_text"
+  },
+  "永久删除账号？": {
+    "en": "Permanently delete account?",
+    "source": "ui/lib/features/my/pages/account/account_page.dart:_text"
+  },
+  "没有匹配的 Agent": {
+    "en": "No matching Agents",
+    "source": "ui/lib/features/home/pages/agent/agent_mode_setting_page.dart:_text"
+  },
+  "没有匹配的模型": {
+    "en": "No matching models",
+    "source": "legacy_text_localizer"
+  },
+  "没有匹配的选项": {
+    "en": "No matching options",
+    "source": "legacy_text_localizer"
+  },
+  "没有可显示的登录设备": {
+    "en": "No sessions to display",
+    "source": "ui/lib/features/my/pages/account/account_lifecycle_sheets.dart:_text"
+  },
+  "没有可编辑的配置。": {
+    "en": "No editable configuration.",
+    "source": "ui/lib/features/home/pages/agent/agent_config_page.dart:_text"
+  },
+  "没有找到匹配的工具，试试其他关键词。": {
+    "en": "No matching tools. Try another keyword.",
+    "source": "ui/lib/features/home/pages/tools/tools_page.dart:_text"
+  },
+  "没有找到相关对话": {
+    "en": "No matching conversations found",
+    "source": "arb:homeDrawerNoResults"
+  },
+  "注册": {
+    "en": "Register",
+    "source": "ui/lib/features/my/pages/account/account_page.dart:_text"
+  },
+  "注册并登录": {
+    "en": "Create account & sign in",
+    "source": "ui/lib/features/my/pages/account/account_page.dart:_text"
+  },
+  "注册并登录成功": {
+    "en": "Account created and signed in",
+    "source": "ui/lib/features/my/pages/account/account_page.dart:_text"
+  },
+  "流式": {
+    "en": "Streaming",
+    "source": "legacy_text_localizer"
+  },
+  "浅色": {
+    "en": "Light",
+    "source": "arb:themeModeLight"
+  },
+  "浅蓝": {
+    "en": "Light Blue",
+    "source": "arb:appearanceColorLightBlue"
+  },
+  "测试中…": {
+    "en": "Testing…",
+    "source": "ui/lib/features/home/pages/agent/remote_codex_setting_page.dart:_text"
+  },
+  "测试模型": {
+    "en": "Test Model",
+    "source": "ui/lib/features/home/pages/model_provider_setting/provider_models_tab.dart:_text"
+  },
+  "测试连接": {
+    "en": "Test Connection",
+    "source": "legacy_text_localizer"
+  },
+  "测试通过：模型可正常响应": {
+    "en": "Verified: Model responded normally",
+    "source": "ui/lib/features/home/pages/model_provider_setting/model_provider_detail_page.dart:_text"
+  },
+  "浏览中": {
+    "en": "Browsing",
+    "source": "legacy_text_localizer"
+  },
+  "浏览器": {
+    "en": "Browser",
+    "source": "legacy_text_localizer"
+  },
+  "浏览器截图、下载文件和中间产物": {
+    "en": "Browser screenshots, downloads, and intermediate files",
+    "source": "arb:storageCatWorkspaceBrowserDesc"
+  },
+  "浏览器操作": {
+    "en": "Browser Operation",
+    "source": "app:tool_browser_use"
+  },
+  "消耗": {
+    "en": "Used",
+    "source": "ui/lib/features/my/pages/account/account_lifecycle_sheets.dart:_text"
+  },
+  "深夜了": {
+    "en": "It is late",
+    "source": "arb:homeDrawerLateNightGreeting2"
+  },
+  "深夜的时光很静": {
+    "en": "Quiet midnight",
+    "source": "arb:homeDrawerDawnGreeting3"
+  },
+  "深度思考": {
+    "en": "Reasoning",
+    "source": "ui/lib/features/home/pages/model_provider_setting/provider_models_tab.dart:_text"
+  },
+  "深灰": {
+    "en": "Dark Gray",
+    "source": "arb:appearanceColorDarkGray"
+  },
+  "深色": {
+    "en": "Dark",
+    "source": "arb:themeModeDark"
+  },
+  "添加、启停和管理远端 MCP 服务": {
+    "en": "Add, enable, and manage remote MCP services",
+    "source": "arb:settingsMcpToolsSubtitle"
+  },
+  "添加到 workspace，附加到对话，并在提示词中发送文件路径": {
+    "en": "Add to workspace, attach to chat, and send the file path in the prompt",
+    "source": "legacy_text_localizer"
+  },
+  "添加服务商": {
+    "en": "Add Provider",
+    "source": "ui/lib/features/home/pages/model_provider_setting/model_provider_detail_page.dart:_text"
+  },
+  "添加服务商并填写连接信息后，即可获取模型并选择哪些出现在聊天模型选择器中。": {
+    "en": "Add a provider and fill in its connection details to fetch models and choose which ones appear in chat.",
+    "source": "ui/lib/features/home/pages/model_provider_setting/model_provider_setting_page.dart:_text"
+  },
+  "添加自定义 ACP Agent": {
+    "en": "Add custom ACP Agent",
+    "source": "ui/lib/features/home/pages/agent/agent_mode_setting_page.dart:_text"
+  },
+  "添加附件": {
+    "en": "Add files",
+    "source": "ui/lib/features/my/pages/feedback/feedback_page.dart:_text"
+  },
+  "清理": {
+    "en": "Clean",
+    "source": "arb:storageClean"
+  },
+  "清理{name}": {
+    "en": "Clean {name}",
+    "source": "arb:storageCleanCategory"
+  },
+  "清理后会在使用中自动重新生成": {
+    "en": "Will regenerate automatically during use after cleanup",
+    "source": "arb:storageCatCacheHint"
+  },
+  "清理失败，请稍后重试": {
+    "en": "Cleanup failed, please try again later",
+    "source": "arb:storageCleanFailed"
+  },
+  "清理范围": {
+    "en": "Cleanup Scope",
+    "source": "arb:storageCleanScope"
+  },
+  "清空历史记录": {
+    "en": "Clear history",
+    "source": "ui/lib/features/home/pages/chat/widgets/chat_browser_overlay.dart:_text"
+  },
+  "清空搜索": {
+    "en": "Clear search",
+    "source": "arb:homeDrawerClearSearch"
+  },
+  "清除": {
+    "en": "Clear",
+    "source": "legacy_text_localizer"
+  },
+  "清除 {scene} 配置失败：{error}": {
+    "en": "Failed to clear {scene}: {error}",
+    "source": "arb:sceneModelClearFailed"
+  },
+  "清除失败": {
+    "en": "Failed to clear",
+    "source": "legacy_text_localizer"
+  },
+  "清除缓存": {
+    "en": "Clear cache",
+    "source": "legacy_text_localizer"
+  },
+  "灵光星芒": {
+    "en": "AI Sparkle",
+    "source": "arb:appearanceAppIconSparkle"
+  },
+  "点击右侧按钮后，可按 Provider 搜索、折叠并选择模型；顶部搜索框固定不随列表滚动。": {
+    "en": "Click the button on the right to search, collapse, and select models by Provider; the top search bar stays fixed.",
+    "source": "arb:sceneModelSearchHint"
+  },
+  "点击右侧按钮选择模型，也可按模型名称、ID 或服务商搜索。": {
+    "en": "Tap the button on the right to select a model, or search by model name, ID, or provider.",
+    "source": "legacy_text_localizer"
+  },
+  "点击服务商管理连接与模型；编辑服务商不会改变当前对话正在使用的模型。": {
+    "en": "Tap a provider to manage its connection and models. Editing a provider does not switch the active model in chat.",
+    "source": "ui/lib/features/home/pages/model_provider_setting/model_provider_setting_page.dart:_text"
+  },
+  "点击条目展开查看请求与响应正文。": {
+    "en": "Tap an entry to expand the request and response payloads.",
+    "source": "legacy_text_localizer"
+  },
+  "点击重试": {
+    "en": "Tap to retry",
+    "source": "app:system_install_notification_retry_hint"
+  },
+  "照片等文件会直接附加到对话输入框": {
+    "en": "Photos and similar files are attached directly to the chat input",
+    "source": "legacy_text_localizer"
+  },
+  "版本": {
+    "en": "Version",
+    "source": "arb:pluginVersionLabel"
+  },
+  "版本与能力": {
+    "en": "Versions & capabilities",
+    "source": "ui/lib/features/home/pages/agent/agent_mode_setting_page.dart:_text"
+  },
+  "版本已升级，助手未能启动": {
+    "en": "Updated, but the assistant could not start",
+    "source": "ui/lib/features/home/pages/agent/agent_mode_setting_page.dart:_text"
+  },
+  "版本未检测": {
+    "en": "Version not checked",
+    "source": "ui/lib/features/home/pages/agent/agent_mode_setting_page.dart:_text"
+  },
+  "版本由应用管理": {
+    "en": "Version managed by the app",
+    "source": "ui/lib/features/home/pages/agent/agent_mode_setting_page.dart:_text"
+  },
+  "特性": {
+    "en": "Features",
+    "source": "legacy_text_localizer"
+  },
+  "特性支持": {
+    "en": "Features",
+    "source": "ui/lib/features/home/pages/model_provider_setting/provider_models_tab.dart:_text"
+  },
+  "环境变量": {
+    "en": "Environment variables",
+    "source": "ui/lib/features/home/pages/agent/agent_config_page.dart:_text"
+  },
+  "环境检测失败，无法确认组件状态。": {
+    "en": "Environment check failed; unable to confirm component status.",
+    "source": "legacy_text_localizer"
+  },
+  "环境配置": {
+    "en": "Environment Config",
+    "source": "arb:alpineEnvConfig"
+  },
+  "环境配置失败，请稍后重试。": {
+    "en": "Environment setup failed. Please try again later.",
+    "source": "legacy_text_localizer"
+  },
+  "生成局域网文件链接": {
+    "en": "Create a LAN file link",
+    "source": "legacy_text_localizer"
+  },
+  "用户": {
+    "en": "User",
+    "source": "arb:skillUser"
+  },
+  "用户: {text}\n": {
+    "en": "User: {text}\n",
+    "source": "arb:chatUserPrefix"
+  },
+  "用户主动保存到 workspace 的文件": {
+    "en": "Files manually saved to workspace by user",
+    "source": "arb:storageCatWorkspaceUserFilesDesc"
+  },
+  "用户操作": {
+    "en": "User action",
+    "source": "legacy_text_localizer"
+  },
+  "用户数据": {
+    "en": "User Data",
+    "source": "arb:storageUserData"
+  },
+  "用时": {
+    "en": "Elapsed",
+    "source": "legacy_text_localizer"
+  },
+  "留空则复用 DeepSeek 提供商密钥": {
+    "en": "Leave blank to reuse provider key",
+    "source": "ui/lib/features/home/pages/settings/web_tools_setting_page.dart:_text"
+  },
+  "登录": {
+    "en": "Sign in",
+    "source": "ui/lib/features/my/pages/account/account_page.dart:_text"
+  },
+  "登录凭证暂时无法读取": {
+    "en": "Sign-in credentials are temporarily unavailable",
+    "source": "ui/lib/features/my/pages/account/account_page.dart:_text"
+  },
+  "登录小万账号": {
+    "en": "Sign in to OmniBot",
+    "source": "ui/lib/features/my/pages/account/account_page.dart:_text"
+  },
+  "登录成功": {
+    "en": "Signed in",
+    "source": "ui/lib/features/my/pages/account/account_page.dart:_text"
+  },
+  "登录设备": {
+    "en": "Signed-in devices",
+    "source": "ui/lib/features/my/pages/account/account_lifecycle_sheets.dart:_text"
+  },
+  "登录账号": {
+    "en": "Sign in",
+    "source": "ui/lib/features/home/pages/agent/agent_config_page.dart:_text"
+  },
+  "白": {
+    "en": "White",
+    "source": "arb:appearanceColorWhite"
+  },
+  "目录扫描估算": {
+    "en": "Directory scan estimate",
+    "source": "arb:storageDirectoryScan"
+  },
+  "目标释放 1GB": {
+    "en": "Target Free 1GB",
+    "source": "arb:storageStrategyFree1gb"
+  },
+  "直接编辑 $_configPath。这里显示的就是配置文件当前内容。": {
+    "en": "Edit $_configPath directly. This is the current file content.",
+    "source": "ui/lib/features/home/pages/agent/agent_config_page.dart:_text"
+  },
+  "直接编辑 $_configPath；OpenCode 支持 JSON 和 JSONC。": {
+    "en": "Edit $_configPath directly. OpenCode supports JSON and JSONC.",
+    "source": "ui/lib/features/home/pages/agent/agent_config_page.dart:_text"
+  },
+  "短期记忆": {
+    "en": "Short-term Memory",
+    "source": "arb:memoryShortTermTitle"
+  },
+  "短期记忆已删除": {
+    "en": "Short-term memories deleted",
+    "source": "arb:memoryShortDeleted"
+  },
+  "短期记忆持续保存在本地，不会自动过期。长按条目可删除单条或多选删除。": {
+    "en": "Short-term memories stay on this device without automatic expiry. Long-press an entry to delete it or select several to delete.",
+    "source": "arb:memoryShortRetention"
+  },
+  "短期记忆暂不支持删除": {
+    "en": "Deleting short-term memory is not supported",
+    "source": "arb:memoryDeleteDisabled"
+  },
+  "短期记忆暂不支持编辑": {
+    "en": "Editing short-term memory is not supported",
+    "source": "arb:memoryEditDisabled"
+  },
+  "确定": {
+    "en": "OK",
+    "source": "arb:dialogOk"
+  },
+  "确定删除\"{name}\"吗？场景绑定会保留，但需要重新选择可用 Provider。": {
+    "en": "Delete \"{name}\"? Scene bindings will be preserved, but you need to reselect an available Provider.",
+    "source": "arb:modelDeleteProviderMsg"
+  },
+  "确定删除吗？": {
+    "en": "Are you sure you want to delete?",
+    "source": "arb:memoryDeleteConfirmTitle"
+  },
+  "确定要删除手动添加的模型“${manualIds.first}”吗？如果只是暂时不用，可改为关闭该模型。": {
+    "en": "Delete manually added model \"${manualIds.first}\"? If you only want to disable it across scenes and chat, turn off its switch instead.",
+    "source": "ui/lib/features/home/pages/model_provider_setting/provider_models_tab.dart:_text"
+  },
+  "确定要删除选中的 ${manualIds.length} 个手动模型吗？远端获取的模型不会被删除。": {
+    "en": "Delete ${manualIds.length} selected manual models? Fetched remote models will not be deleted.",
+    "source": "ui/lib/features/home/pages/model_provider_setting/provider_models_tab.dart:_text"
+  },
+  "确认": {
+    "en": "Confirm",
+    "source": "arb:dialogConfirm"
+  },
+  "确认修改": {
+    "en": "Change password",
+    "source": "ui/lib/features/my/pages/account/account_page.dart:_text"
+  },
+  "确认删除\"{name}\"吗？": {
+    "en": "Delete \"{name}\"?",
+    "source": "arb:alpineDeleteBootTaskMsg"
+  },
+  "确认删除\"{name}\"？": {
+    "en": "Delete \"{name}\"?",
+    "source": "arb:skillDeleteConfirmMsg"
+  },
+  "确认卸载\"{name}\"？": {
+    "en": "Uninstall \"{name}\"?",
+    "source": "arb:pluginUninstallConfirmMsg"
+  },
+  "确认安装": {
+    "en": "Confirm",
+    "source": "ui/lib/features/home/pages/chat/widgets/chat_browser_overlay.dart:_text"
+  },
+  "确认密码": {
+    "en": "Confirm password",
+    "source": "ui/lib/features/my/pages/account/account_page.dart:_text"
+  },
+  "确认新密码": {
+    "en": "Confirm new password",
+    "source": "ui/lib/features/my/pages/account/account_page.dart:_text"
+  },
+  "确认清理该分类数据吗？": {
+    "en": "Confirm cleanup of this category?",
+    "source": "arb:storageCleanConfirmMsg"
+  },
+  "确认退出": {
+    "en": "Sign out",
+    "source": "ui/lib/features/my/pages/account/account_lifecycle_sheets.dart:_text"
+  },
+  "确认重置": {
+    "en": "Confirm reset",
+    "source": "ui/lib/features/my/pages/account/account_page.dart:_text"
+  },
+  "移出归档失败": {
+    "en": "Couldn't restore the conversation",
+    "source": "arb:chatHistoryUnarchiveFailed"
+  },
+  "移除附件": {
+    "en": "Remove attachment",
+    "source": "ui/lib/features/my/pages/feedback/feedback_page.dart:_text"
+  },
+  "稍后再来看看，新的短期记忆会逐步出现。": {
+    "en": "Check back later, new short-term memories will appear gradually.",
+    "source": "arb:memoryFilteredNoShortTermDesc"
+  },
+  "空闲": {
+    "en": "Idle",
+    "source": "legacy_text_localizer"
+  },
+  "立即升级": {
+    "en": "Update now",
+    "source": "ui/lib/features/my/pages/account/account_page.dart:_text"
+  },
+  "立即启动": {
+    "en": "Start Now",
+    "source": "arb:alpineStartNow"
+  },
+  "立即整理一次": {
+    "en": "Rollup now",
+    "source": "arb:workspaceRollupNow"
+  },
+  "立即整理失败": {
+    "en": "Rollup failed",
+    "source": "arb:workspaceRollupFailed"
+  },
+  "等待卸载": {
+    "en": "Queued for uninstall",
+    "source": "ui/lib/features/home/pages/agent/agent_mode_setting_page.dart:_text"
+  },
+  "等待安装 / 升级": {
+    "en": "Queued",
+    "source": "ui/lib/features/home/pages/agent/agent_mode_setting_page.dart:_text"
+  },
+  "等待执行": {
+    "en": "Pending",
+    "source": "legacy_text_localizer"
+  },
+  "等待龙虾烹饪": {
+    "en": "Waiting for OpenClaw processing",
+    "source": "legacy_text_localizer"
+  },
+  "策略完成，释放 {size}，{count} 项未完全成功": {
+    "en": "Strategy completed, freed {size}, {count} items not fully successful",
+    "source": "arb:storageStrategyPartialDone"
+  },
+  "策略执行失败，请稍后重试": {
+    "en": "Strategy failed, please try again later",
+    "source": "arb:storageStrategyFailed"
+  },
+  "策略执行完成，释放 {size}": {
+    "en": "Strategy completed, freed {size}",
+    "source": "arb:storageStrategyDone"
+  },
+  "简要描述你遇到的问题": {
+    "en": "Briefly describe the issue",
+    "source": "ui/lib/features/my/pages/feedback/feedback_page.dart:_text"
+  },
+  "管理": {
+    "en": "Manage",
+    "source": "ui/lib/features/home/pages/tools/tools_page.dart:_text"
+  },
+  "管理 ACP Agent、可用状态与统一模型绑定": {
+    "en": "Manage ACP Agents, availability, and unified model bindings",
+    "source": "legacy_text_localizer"
+  },
+  "管理来源": {
+    "en": "Manage source",
+    "source": "ui/lib/features/home/pages/tools/tools_page.dart:_text"
+  },
+  "管理模型": {
+    "en": "Manage Models",
+    "source": "ui/lib/features/home/pages/model_provider_setting/model_provider_setting_page.dart:_text"
+  },
+  "管理用量": {
+    "en": "Manage usage",
+    "source": "ui/lib/features/home/pages/model_provider_setting/chatgpt_account_section.dart:_text"
+  },
+  "管理终端环境变量": {
+    "en": "Manage terminal environment variables",
+    "source": "legacy_text_localizer"
+  },
+  "管理聊天首页问候语和快捷指令": {
+    "en": "Manage the chat home greeting and quick prompts",
+    "source": "legacy_text_localizer"
+  },
+  "管理账号": {
+    "en": "Manage account",
+    "source": "ui/lib/features/home/pages/agent/agent_config_page.dart:_text"
+  },
+  "类型": {
+    "en": "Type",
+    "source": "arb:pluginTypeLabel"
+  },
+  "系统": {
+    "en": "System",
+    "source": "arb:themeModeSystem"
+  },
+  "系统安全存储正在恢复，当前不会把你当作已退出登录。请稍后重试，必要时重启应用。": {
+    "en": "The secure storage is recovering. You are not being signed out. Try again shortly, or restart the app if needed.",
+    "source": "ui/lib/features/my/pages/account/account_page.dart:_text"
+  },
+  "系统安装": {
+    "en": "System installation",
+    "source": "app:system_install_notification_channel"
+  },
+  "系统安装失败": {
+    "en": "System installation failed",
+    "source": "legacy_text_localizer"
+  },
+  "系统安装未完成": {
+    "en": "System installation incomplete",
+    "source": "app:system_install_notification_failed"
+  },
+  "系统统计（与系统设置更接近）": {
+    "en": "System statistics (closer to system settings)",
+    "source": "arb:storageSystemStats"
+  },
+  "系统默认铃声": {
+    "en": "System Default",
+    "source": "arb:alarmSystemDefault"
+  },
+  "索引与系统表等数据库占用": {
+    "en": "Indexes and system tables",
+    "source": "arb:storageCatDatabaseOtherDesc"
+  },
+  "纯净断口": {
+    "en": "Open Ring",
+    "source": "arb:appearanceAppIconOpen"
+  },
+  "纯聊天系统提示词": {
+    "en": "Chat-only system prompt",
+    "source": "arb:chatPromptSetting"
+  },
+  "纯聊天系统提示词保存失败": {
+    "en": "Failed to save chat-only system prompt",
+    "source": "arb:chatPromptSaveFailed"
+  },
+  "纯聊天系统提示词已保存": {
+    "en": "Chat-only system prompt saved",
+    "source": "arb:chatPromptSaved"
+  },
+  "终端": {
+    "en": "Terminal",
+    "source": "legacy_text_localizer"
+  },
+  "终端光标": {
+    "en": "Terminal Cursor",
+    "source": "arb:appearanceAppIconCursor"
+  },
+  "终端环境": {
+    "en": "Terminal Environment",
+    "source": "arb:settingsAlpineTitle"
+  },
+  "终端环境准备已取消，已保留下载进度。": {
+    "en": "Terminal environment setup was canceled. Download progress has been kept.",
+    "source": "legacy_text_localizer"
+  },
+  "终端环境已修复": {
+    "en": "Terminal environment repaired",
+    "source": "legacy_text_localizer"
+  },
+  "终端环境运行资源已就绪。": {
+    "en": "Terminal runtime resources are ready.",
+    "source": "legacy_text_localizer"
+  },
+  "终端系统": {
+    "en": "Terminal system",
+    "source": "legacy_text_localizer"
+  },
+  "终端输出更新中": {
+    "en": "Updating terminal output",
+    "source": "legacy_text_localizer"
+  },
+  "终端运行时被清理后，可在终端环境页重新初始化": {
+    "en": "After terminal runtime is cleaned, you can re-initialize it from the Terminal Environment page",
+    "source": "arb:storageHintTerminal"
+  },
+  "终端运行时（local）": {
+    "en": "Terminal Runtime (local)",
+    "source": "arb:storageCatTerminalLocal"
+  },
+  "终端运行时（引导文件）": {
+    "en": "Terminal Runtime (bootstrap)",
+    "source": "arb:storageCatTerminalBootstrap"
+  },
+  "经典侧耳": {
+    "en": "Classic Ear",
+    "source": "arb:appearanceAppIconClassic"
+  },
+  "结束高权限会话": {
+    "en": "Stop Privileged Session",
+    "source": "app:tool_privileged_session_stop"
+  },
+  "结构化输出": {
+    "en": "Structured Output",
+    "source": "ui/lib/features/home/pages/model_provider_setting/provider_models_tab.dart:_text"
+  },
+  "结果数组路径": {
+    "en": "Results Array Path",
+    "source": "ui/lib/features/home/pages/settings/web_tools_setting_page.dart:_text"
+  },
+  "统一 Agent Provider / 模型": {
+    "en": "Shared Agent Provider / model",
+    "source": "ui/lib/features/home/pages/agent/agent_config_page.dart:_text"
+  },
+  "统计口径：{source}": {
+    "en": "Statistics source: {source}",
+    "source": "arb:storageStatsSource"
+  },
+  "继续": {
+    "en": "Continue",
+    "source": "legacy_text_localizer"
+  },
+  "继续下载": {
+    "en": "Resume",
+    "source": "legacy_text_localizer"
+  },
+  "继续任务仅要求": {
+    "en": "Continue requires only",
+    "source": "legacy_text_localizer"
+  },
+  "继续任务仅要求：{permissions}": {
+    "en": "Continue task only requires: {permissions}",
+    "source": "arb:authContinueTaskRequires"
+  },
+  "继续加油": {
+    "en": "Keep it going",
+    "source": "arb:homeDrawerForenoonSub2"
+  },
+  "继续验证": {
+    "en": "Continue",
+    "source": "ui/lib/features/my/pages/account/account_page.dart:_text"
+  },
+  "维护": {
+    "en": "Maintenance",
+    "source": "ui/lib/features/home/pages/agent/agent_mode_setting_page.dart:_text"
+  },
+  "缓存": {
+    "en": "Cache",
+    "source": "arb:storageCatCache"
+  },
+  "编辑": {
+    "en": "Edit",
+    "source": "app:quick_log_widget_edit"
+  },
+  "编辑你的消息": {
+    "en": "Edit your message",
+    "source": "legacy_text_localizer"
+  },
+  "编辑快捷指令": {
+    "en": "Edit Quick Prompt",
+    "source": "legacy_text_localizer"
+  },
+  "编辑文件": {
+    "en": "Edit File",
+    "source": "app:tool_file_edit"
+  },
+  "编辑自启动任务": {
+    "en": "Edit Boot Task",
+    "source": "arb:alpineEditBootTask"
+  },
+  "编辑长期记忆": {
+    "en": "Edit Long-term Memory",
+    "source": "arb:memoryEditLongTerm"
+  },
+  "缺少无障碍权限": {
+    "en": "Accessibility permission missing",
+    "source": "app:permission_accessibility_missing"
+  },
+  "网页搜索 (web_search)": {
+    "en": "Web search (web_search)",
+    "source": "ui/lib/features/home/pages/settings/web_tools_setting_page.dart:_text"
+  },
+  "网页搜索与读取": {
+    "en": "Web Search & Fetch",
+    "source": "ui/lib/features/home/pages/settings/web_tools_setting_page.dart:_text"
+  },
+  "网页浏览": {
+    "en": "Web Browser",
+    "source": "arb:webviewBrowse"
+  },
+  "网页读取 (web_fetch)": {
+    "en": "Web fetch (web_fetch)",
+    "source": "ui/lib/features/home/pages/settings/web_tools_setting_page.dart:_text"
+  },
+  "置顶会话": {
+    "en": "Pinned conversations",
+    "source": "arb:homeDrawerPinnedConversations"
+  },
+  "聊天": {
+    "en": "Chat",
+    "source": "arb:appearancePreviewChat"
+  },
+  "聊天文本大小": {
+    "en": "Chat Text Size",
+    "source": "arb:appearanceChatTextSize"
+  },
+  "聊天文本颜色": {
+    "en": "Chat Text Color",
+    "source": "arb:appearanceTextColorTitle"
+  },
+  "聊天记录": {
+    "en": "Chat History",
+    "source": "arb:chatHistoryTitle"
+  },
+  "联系方式（选填）": {
+    "en": "Contact details (optional)",
+    "source": "ui/lib/features/my/pages/feedback/feedback_page.dart:_text"
+  },
+  "背景来源": {
+    "en": "Background Source",
+    "source": "arb:appearanceBackgroundSource"
+  },
+  "背景柔化": {
+    "en": "Background Blur",
+    "source": "arb:appearanceBackgroundBlur"
+  },
+  "能力": {
+    "en": "Capabilities",
+    "source": "arb:pluginCapabilitiesTitle"
+  },
+  "自动": {
+    "en": "Auto",
+    "source": "arb:appearanceTextColorAuto"
+  },
+  "自动保存失败：{error}": {
+    "en": "Auto-save failed: {error}",
+    "source": "arb:appearanceAutosaveFailed"
+  },
+  "自动归档超过 7 天未更新的会话，减少侧边栏加载卡顿": {
+    "en": "Automatically archive conversations not updated for over 7 days to speed up the sidebar",
+    "source": "arb:settingsRecentConversationsOnlySubtitle"
+  },
+  "自启动任务": {
+    "en": "Boot Tasks",
+    "source": "arb:alpineBootTasks"
+  },
+  "自定义 Agent": {
+    "en": "Custom Agents",
+    "source": "ui/lib/features/home/pages/agent/agent_mode_setting_page.dart:_text"
+  },
+  "自定义宠物": {
+    "en": "Custom Pet",
+    "source": "legacy_text_localizer"
+  },
+  "自定义接口": {
+    "en": "Custom API",
+    "source": "ui/lib/features/home/pages/settings/web_tools_setting_page.dart:_text"
+  },
+  "自定义搜索": {
+    "en": "Custom Search",
+    "source": "ui/lib/features/home/pages/settings/web_tools_setting_page.dart:_text"
+  },
+  "自定义模型已启用": {
+    "en": "Custom model enabled",
+    "source": "legacy_text_localizer"
+  },
+  "自定义色号": {
+    "en": "Custom Color",
+    "source": "arb:appearanceCustomColorLabel"
+  },
+  "自定义请求头配置无效": {
+    "en": "Custom headers are invalid",
+    "source": "ui/lib/features/home/pages/model_provider_setting/model_provider_detail_page.dart:_text"
+  },
+  "自定义请求头（选填，每行 Header: Value）": {
+    "en": "Custom Headers (optional, Header: Value per line)",
+    "source": "ui/lib/features/home/pages/settings/web_tools_setting_page.dart:_text"
+  },
+  "自定义读取": {
+    "en": "Custom Fetch",
+    "source": "ui/lib/features/home/pages/settings/web_tools_setting_page.dart:_text"
+  },
+  "色号格式不正确": {
+    "en": "Invalid color code",
+    "source": "arb:appearanceInvalidHexColorFormat"
+  },
+  "若清理失败，可稍后重试或重启应用后再次清理": {
+    "en": "If cleanup fails, try again later or restart the app",
+    "source": "arb:storageHintGeneral"
+  },
+  "获取中…": {
+    "en": "Fetching…",
+    "source": "ui/lib/features/home/pages/model_provider_setting/provider_models_tab.dart:_text"
+  },
+  "获取列表成功不代表每个模型都具备调用权限；可发送测试请求验证该模型是否可正常响应。": {
+    "en": "Fetching the model list does not guarantee every model is callable. Run a test request to verify.",
+    "source": "ui/lib/features/home/pages/model_provider_setting/provider_models_tab.dart:_text"
+  },
+  "获取模型": {
+    "en": "Fetch Models",
+    "source": "ui/lib/features/home/pages/model_provider_setting/provider_models_tab.dart:_text"
+  },
+  "菜单": {
+    "en": "Menu",
+    "source": "ui/lib/features/home/pages/chat/widgets/chat_browser_overlay.dart:_text"
+  },
+  "蒙版强度": {
+    "en": "Overlay Strength",
+    "source": "arb:appearanceOverlayIntensity"
+  },
+  "蒙版明暗": {
+    "en": "Overlay Brightness",
+    "source": "arb:appearanceOverlayBrightness"
+  },
+  "藏蓝": {
+    "en": "Navy",
+    "source": "arb:appearanceColorNavy"
+  },
+  "让小万带你执行一次任务吧！": {
+    "en": "Let Omnibot walk you through one task!",
+    "source": "legacy_text_localizer"
+  },
+  "让小万帮你定个闹钟吧！": {
+    "en": "Let Omnibot set an alarm for you",
+    "source": "arb:homeDrawerNightSub3"
+  },
+  "让小万帮你推荐吧！": {
+    "en": "Let Omnibot recommend for you",
+    "source": "arb:homeDrawerLunchSub3"
+  },
+  "让眼睛歇一歇～": {
+    "en": "Refresh your eyes for a moment",
+    "source": "arb:homeDrawerAfternoonSub2"
+  },
+  "记忆 ID": {
+    "en": "Memory ID",
+    "source": "arb:memoryIdLabel"
+  },
+  "记忆中心": {
+    "en": "Memory Center",
+    "source": "arb:memoryCenterTitle"
+  },
+  "记忆嵌入开关更新失败": {
+    "en": "Failed to update memory embedding toggle",
+    "source": "arb:workspaceEmbeddingToggleFailed"
+  },
+  "记忆嵌入检索": {
+    "en": "Memory Embedding Retrieval",
+    "source": "arb:workspaceEmbeddingRetrieval"
+  },
+  "记忆已保存": {
+    "en": "Memory saved",
+    "source": "app:quick_log_save_success"
+  },
+  "记忆已删除": {
+    "en": "Memory deleted",
+    "source": "app:quick_log_delete_success"
+  },
+  "记忆已更新": {
+    "en": "Memory updated",
+    "source": "app:quick_log_update_success"
+  },
+  "记忆能力": {
+    "en": "Memory Capability",
+    "source": "arb:workspaceMemoryCapability"
+  },
+  "记忆能力启用后，你的跨会话长期记忆会在这里持续沉淀。": {
+    "en": "Once memory capability is enabled, your cross-session long-term memories will accumulate here.",
+    "source": "arb:memoryNoLongTermDesc"
+  },
+  "设置": {
+    "en": "Settings",
+    "source": "arb:settingsTitle"
+  },
+  "设置后台隐藏失败": {
+    "en": "Failed to update hide-from-recents",
+    "source": "arb:settingsHideRecentsFailed"
+  },
+  "设置失败": {
+    "en": "Failed to save settings",
+    "source": "arb:settingsSaveFailed"
+  },
+  "设置应用界面、Agent 提示词与工具文案的显示语言": {
+    "en": "Choose the display language for the app UI, agent prompts, and tool text",
+    "source": "arb:languageSubtitle"
+  },
+  "设置权限": {
+    "en": "Set Permissions",
+    "source": "arb:authSetPermissions"
+  },
+  "识图": {
+    "en": "Image Recognition",
+    "source": "legacy_text_localizer"
+  },
+  "试试更短的关键词，或换一种说法": {
+    "en": "Try shorter keywords or rephrase your search",
+    "source": "arb:homeDrawerSearchHint2"
+  },
+  "该 Agent 没有可编辑的本地配置。": {
+    "en": "This Agent has no editable local configuration.",
+    "source": "ui/lib/features/home/pages/agent/agent_config_page.dart:_text"
+  },
+  "该 Provider 暂无可选模型": {
+    "en": "No selectable models for this provider",
+    "source": "legacy_text_localizer"
+  },
+  "该休息了": {
+    "en": "Time to rest",
+    "source": "arb:homeDrawerNightGreeting3"
+  },
+  "该内置技能已从工作区移除，可随时重新安装。": {
+    "en": "This built-in skill has been removed from the workspace. You can reinstall it anytime.",
+    "source": "arb:skillBuiltinRemovedDesc"
+  },
+  "该分类已跳过（可选项）": {
+    "en": "This category was skipped (optional)",
+    "source": "arb:storageHintSkipped"
+  },
+  "该分类当前不可清理": {
+    "en": "This category is currently not cleanable",
+    "source": "arb:storageHintNotCleanable"
+  },
+  "该登录设备已经退出": {
+    "en": "That device is already signed out",
+    "source": "ui/lib/features/my/pages/account/account_page.dart:_text"
+  },
+  "语言": {
+    "en": "Language",
+    "source": "arb:languageTitle"
+  },
+  "请为当前邮箱重新发送验证码": {
+    "en": "Request a verification code for this email first",
+    "source": "ui/lib/features/my/pages/account/account_page.dart:_text"
+  },
+  "请先为当前邮箱发送验证码": {
+    "en": "Send a code to this email first.",
+    "source": "ui/lib/features/my/pages/account/account_page.dart:_text"
+  },
+  "请先保存连接配置": {
+    "en": "Save connection settings first",
+    "source": "ui/lib/features/home/pages/model_provider_setting/model_provider_detail_page.dart:_text"
+  },
+  "请先在模型提供商页配置 Provider": {
+    "en": "Please configure a provider in Model Providers first",
+    "source": "legacy_text_localizer"
+  },
+  "请先填写 Base URL": {
+    "en": "Enter a Base URL first",
+    "source": "arb:modelProviderBaseUrlRequired"
+  },
+  "请先填写 Bridge URL 和远程工作目录。": {
+    "en": "Enter the Bridge URL and remote cwd first.",
+    "source": "ui/lib/features/home/pages/agent/remote_codex_setting_page.dart:_text"
+  },
+  "请先填写 Bridge URL。": {
+    "en": "Enter the Bridge URL first.",
+    "source": "ui/lib/features/home/pages/agent/remote_codex_setting_page.dart:_text"
+  },
+  "请先填写正确的邮箱": {
+    "en": "Enter a valid email first",
+    "source": "ui/lib/features/my/pages/account/account_page.dart:_text"
+  },
+  "请先开启悬浮窗权限，视觉执行才能显示任务控制条。": {
+    "en": "Please enable overlay permission first. Visual execution needs it to display the task control bar.",
+    "source": "app:permission_automation_overlay_required"
+  },
+  "请先开启无障碍权限和悬浮窗权限，视觉执行才能操作界面并显示任务控制条。": {
+    "en": "Please enable accessibility and overlay permissions first. Visual execution needs them to interact with the UI and display the task control bar.",
+    "source": "app:permission_automation_both_required"
+  },
+  "请先开启无障碍权限，视觉执行才能点击、滑动和输入。": {
+    "en": "Please enable accessibility permission first. Visual execution needs it to tap, swipe, and type.",
+    "source": "app:permission_automation_accessibility_required"
+  },
+  "请先登录已开通 Na 权限的账号。": {
+    "en": "Sign in with an account that has Na access.",
+    "source": "ui/lib/features/home/pages/agent/agent_config_page.dart:_text"
+  },
+  "请先选择本地 mp3 文件": {
+    "en": "Please select a local MP3 file first",
+    "source": "arb:alarmSelectLocalFirst"
+  },
+  "请先选择本地图片": {
+    "en": "Select a local image first",
+    "source": "arb:appearancePickLocalImageFirst"
+  },
+  "请先配置ai服务商和模型": {
+    "en": "Please configure an AI provider and model first",
+    "source": "legacy_text_localizer"
+  },
+  "请刷新 Agent 列表后重试。": {
+    "en": "Refresh the Agent list and try again.",
+    "source": "ui/lib/features/home/pages/agent/agent_mode_setting_page.dart:_text"
+  },
+  "请在同一局域网内使用 Authorization: Bearer <Token> 调用本机 MCP 服务，避免将地址或 Token 暴露到公网。": {
+    "en": "Use the local MCP service on the same LAN with Authorization: Bearer <Token>, and avoid exposing the address or token to the public internet.",
+    "source": "arb:settingsMcpSecurityNotice"
+  },
+  "请在浏览器中完成登录。": {
+    "en": "Complete sign-in in your browser.",
+    "source": "ui/lib/features/home/pages/model_provider_setting/chatgpt_account_section.dart:_text"
+  },
+  "请填写具体描述": {
+    "en": "Enter a description",
+    "source": "ui/lib/features/my/pages/feedback/feedback_page.dart:_text"
+  },
+  "请填写完整信息": {
+    "en": "Please fill in all fields",
+    "source": "legacy_text_localizer"
+  },
+  "请填写问题标题": {
+    "en": "Enter a title",
+    "source": "ui/lib/features/my/pages/feedback/feedback_page.dart:_text"
+  },
+  "请填写问题标题和具体描述，并检查内容长度。": {
+    "en": "Enter a title and description, and check the text lengths.",
+    "source": "ui/lib/features/my/pages/feedback/feedback_page.dart:_text"
+  },
+  "请展开“高级设置”修正自定义请求头后再保存。": {
+    "en": "Expand Advanced Settings to fix custom headers before saving.",
+    "source": "ui/lib/features/home/pages/model_provider_setting/model_provider_detail_page.dart:_text"
+  },
+  "请放心，这些权限你随时可以收回": {
+    "en": "Don't worry, you can revoke these permissions anytime",
+    "source": "arb:authPermissionsSafe"
+  },
+  "请求 JSON": {
+    "en": "Request JSON",
+    "source": "legacy_text_localizer"
+  },
+  "请求体模板 (JSON)": {
+    "en": "Request Body Template (JSON)",
+    "source": "ui/lib/features/home/pages/settings/web_tools_setting_page.dart:_text"
+  },
+  "请求参数不正确，请检查后重试": {
+    "en": "The request is invalid. Check the fields and try again",
+    "source": "ui/lib/features/my/pages/account/account_page.dart:_text"
+  },
+  "请求地址": {
+    "en": "Request URL",
+    "source": "legacy_text_localizer"
+  },
+  "请求头名称不能为空": {
+    "en": "Header name cannot be empty",
+    "source": "ui/lib/features/home/pages/model_provider_setting/model_provider_detail_page.dart:_text"
+  },
+  "请求头名称不能重复（大小写不敏感）": {
+    "en": "Header names must be unique, ignoring case.",
+    "source": "ui/lib/features/home/pages/model_provider_setting/model_provider_detail_page.dart:_text"
+  },
+  "请求头配置有误": {
+    "en": "Invalid Custom Headers",
+    "source": "ui/lib/features/home/pages/model_provider_setting/model_provider_detail_page.dart:_text"
+  },
+  "请求应用列表权限失败": {
+    "en": "Failed to request installed apps permission",
+    "source": "arb:settingsInstalledAppsPermissionFailed"
+  },
+  "请求方式": {
+    "en": "HTTP Method",
+    "source": "ui/lib/features/home/pages/settings/web_tools_setting_page.dart:_text"
+  },
+  "请求方法": {
+    "en": "Request Method",
+    "source": "legacy_text_localizer"
+  },
+  "请求日志": {
+    "en": "Request logs",
+    "source": "legacy_text_localizer"
+  },
+  "请求模板与响应字段": {
+    "en": "Request Template & Field Mapping",
+    "source": "ui/lib/features/home/pages/settings/web_tools_setting_page.dart:_text"
+  },
+  "请添加模型！": {
+    "en": "Please add a model!",
+    "source": "arb:modelAddPrompt"
+  },
+  "请稍候...": {
+    "en": "Please wait...",
+    "source": "arb:dialogPleaseWait"
+  },
+  "请联网检查更新后再使用账号服务": {
+    "en": "Connect to the internet and check for updates before using account services",
+    "source": "ui/lib/features/my/pages/account/account_page.dart:_text"
+  },
+  "请输入 #RRGGBB 或 #AARRGGBB": {
+    "en": "Enter #RRGGBB or #AARRGGBB",
+    "source": "arb:appearanceInvalidHexColor"
+  },
+  "请输入 6 位验证码": {
+    "en": "Enter the 6-digit code",
+    "source": "ui/lib/features/my/pages/account/account_page.dart:_text"
+  },
+  "请输入 http(s) 开头的 mp3 直链": {
+    "en": "Please enter an HTTP(S) MP3 URL",
+    "source": "arb:alarmEnterHttpsUrl"
+  },
+  "请输入任务名称": {
+    "en": "Enter task name",
+    "source": "arb:alpineTaskNameHint"
+  },
+  "请输入启动命令": {
+    "en": "Enter start command",
+    "source": "arb:alpineCommandHint"
+  },
+  "请输入密码": {
+    "en": "Enter your password",
+    "source": "ui/lib/features/my/pages/account/account_page.dart:_text"
+  },
+  "请输入当前密码": {
+    "en": "Enter your current password",
+    "source": "ui/lib/features/my/pages/account/account_page.dart:_text"
+  },
+  "请输入当前账号的完整邮箱": {
+    "en": "Enter the full email for this account.",
+    "source": "ui/lib/features/my/pages/account/account_page.dart:_text"
+  },
+  "请输入有效的 http(s) Base URL": {
+    "en": "Enter a valid http(s) Base URL",
+    "source": "arb:modelProviderInvalidBaseUrl"
+  },
+  "请输入有效的 http(s) 图片直链": {
+    "en": "Enter a valid http(s) image URL",
+    "source": "arb:appearanceInvalidHttpUrl"
+  },
+  "请输入模型 ID": {
+    "en": "Enter model ID",
+    "source": "arb:modelIdHint"
+  },
+  "请输入正确的邮箱": {
+    "en": "Enter a valid email",
+    "source": "ui/lib/features/my/pages/account/account_page.dart:_text"
+  },
+  "请选择 Provider / 模型": {
+    "en": "Select Provider / model",
+    "source": "ui/lib/features/home/pages/agent/agent_config_page.dart:_text"
+  },
+  "请选择一个任务": {
+    "en": "Please select a task",
+    "source": "legacy_text_localizer"
+  },
+  "请选择一个应用程序": {
+    "en": "Please select an application",
+    "source": "legacy_text_localizer"
+  },
+  "请选择你想执行的任务": {
+    "en": "Please select a task to execute",
+    "source": "legacy_text_localizer"
+  },
+  "请重新发送验证码": {
+    "en": "Request a new verification code",
+    "source": "ui/lib/features/my/pages/account/account_page.dart:_text"
+  },
+  "请重新登录以连接账号。": {
+    "en": "Sign in again to reconnect this account.",
+    "source": "ui/lib/features/home/pages/model_provider_setting/chatgpt_account_section.dart:_text"
+  },
+  "读取工具目录…": {
+    "en": "Loading tools…",
+    "source": "ui/lib/features/home/pages/tools/tools_page.dart:_text"
+  },
+  "读取文件": {
+    "en": "Read File",
+    "source": "app:tool_file_read"
+  },
+  "读取网页": {
+    "en": "Fetch Web Page",
+    "source": "app:tool_web_fetch"
+  },
+  "读取自启动任务失败": {
+    "en": "Failed to load boot tasks",
+    "source": "arb:alpineBootTasksLoadFailed"
+  },
+  "读取音频权限未授予": {
+    "en": "Audio read permission not granted",
+    "source": "arb:alarmAudioPermissionDenied"
+  },
+  "读取高权限输出": {
+    "en": "Read Privileged Output",
+    "source": "app:tool_privileged_session_read"
+  },
+  "调用 DeepSeek /v1/tools/search 与 /v1/tools/fetch 接口；留空时将尝试复用 DeepSeek 模型提供商的密钥。": {
+    "en": "Calls DeepSeek /v1/tools/search and /v1/tools/fetch. Leave API Key blank to reuse your DeepSeek provider key.",
+    "source": "ui/lib/features/home/pages/settings/web_tools_setting_page.dart:_text"
+  },
+  "调节图片上方蒙版的柔化程度": {
+    "en": "Adjust the blur of the overlay above the image",
+    "source": "arb:appearanceBackgroundBlurSubtitle"
+  },
+  "谨慎": {
+    "en": "Caution",
+    "source": "arb:storageRiskCaution"
+  },
+  "账号": {
+    "en": "Account",
+    "source": "ui/lib/features/my/pages/account/account_page.dart:_text"
+  },
+  "账号与 AI 服务": {
+    "en": "Account & AI service",
+    "source": "ui/lib/features/my/pages/account/account_page.dart:_text"
+  },
+  "账号功能暂时不可用，请稍后重试": {
+    "en": "Account is temporarily unavailable",
+    "source": "ui/lib/features/my/pages/account/account_page.dart:_text"
+  },
+  "账号已删除": {
+    "en": "Account deleted",
+    "source": "ui/lib/features/my/pages/account/account_page.dart:_text"
+  },
+  "账号服务尚未配置": {
+    "en": "Account service is not configured",
+    "source": "ui/lib/features/my/pages/account/account_page.dart:_text"
+  },
+  "账号服务暂时不可用，请稍后重试": {
+    "en": "Account service is temporarily unavailable.",
+    "source": "ui/lib/features/my/pages/account/account_page.dart:_text"
+  },
+  "账号注册、登录与官方 AI 已停用；返回后仍可继续使用自己的 API Key（BYOK）。": {
+    "en": "Account sign-up, sign-in, and official AI are disabled. You can go back and keep using your own API key (BYOK).",
+    "source": "ui/lib/features/my/pages/account/account_page.dart:_text"
+  },
+  "账号用于同步登录状态和平台额度；登录后官方 AI 会作为可选渠道提供。": {
+    "en": "Your account syncs sessions and platform quota; official AI becomes an optional provider after sign-in.",
+    "source": "ui/lib/features/my/pages/account/account_page.dart:_text"
+  },
+  "账号管理": {
+    "en": "Account management",
+    "source": "ui/lib/features/my/pages/account/account_page.dart:_text"
+  },
+  "账号邮箱": {
+    "en": "Account email",
+    "source": "ui/lib/features/my/pages/account/account_page.dart:_text"
+  },
+  "账户访问令牌": {
+    "en": "Account access token",
+    "source": "ui/lib/features/home/pages/agent/agent_config_page.dart:_text"
+  },
+  "超时": {
+    "en": "Timeout",
+    "source": "legacy_text_localizer"
+  },
+  "距离重置 ${formatWeeklyQuotaResetCountdown(DateTime.now(), english: false)}": {
+    "en": "Resets in ${formatWeeklyQuotaResetCountdown(DateTime.now(), english: true)}",
+    "source": "ui/lib/features/my/pages/account/account_page.dart:_text"
+  },
+  "跟随系统": {
+    "en": "System",
+    "source": "arb:languageFollowSystem"
+  },
+  "跨任务共享的工作区文件": {
+    "en": "Shared workspace files across tasks",
+    "source": "arb:storageCatWorkspaceSharedDesc"
+  },
+  "跳过，稍后在设置中配置": {
+    "en": "Skip, configure later in Settings",
+    "source": "legacy_text_localizer"
+  },
+  "轨迹": {
+    "en": "Trajectory",
+    "source": "legacy_text_localizer"
+  },
+  "载荷": {
+    "en": "Payloads",
+    "source": "legacy_text_localizer"
+  },
+  "输入": {
+    "en": "Input",
+    "source": "ui/lib/features/my/pages/account/account_lifecycle_sheets.dart:_text"
+  },
+  "输入 ${formatCompactTokenLimit(model.inputLimit)}": {
+    "en": "In ${formatCompactTokenLimit(model.inputLimit)}",
+    "source": "ui/lib/features/home/pages/model_provider_setting/provider_models_tab.dart:_text"
+  },
+  "输入/输出上限": {
+    "en": "Input/Output",
+    "source": "ui/lib/features/home/pages/model_provider_setting/provider_models_tab.dart:_text"
+  },
+  "输入内容": {
+    "en": "Enter value",
+    "source": "ui/lib/features/home/pages/chat/widgets/chat_browser_overlay.dart:_text"
+  },
+  "输入模态": {
+    "en": "Input Modalities",
+    "source": "ui/lib/features/home/pages/model_provider_setting/provider_models_tab.dart:_text"
+  },
+  "输出": {
+    "en": "Output",
+    "source": "ui/lib/features/my/pages/account/account_lifecycle_sheets.dart:_text"
+  },
+  "输出 ${formatCompactTokenLimit(model.outputLimit)}": {
+    "en": "Out ${formatCompactTokenLimit(model.outputLimit)}",
+    "source": "ui/lib/features/home/pages/model_provider_setting/provider_models_tab.dart:_text"
+  },
+  "输出模态": {
+    "en": "Output Modalities",
+    "source": "ui/lib/features/home/pages/model_provider_setting/provider_models_tab.dart:_text"
+  },
+  "运行中": {
+    "en": "Running",
+    "source": "legacy_text_localizer"
+  },
+  "运行日志": {
+    "en": "Runtime logs",
+    "source": "legacy_text_localizer"
+  },
+  "运行时包": {
+    "en": "Runtime bundle",
+    "source": "arb:pluginKindRuntimeBundle"
+  },
+  "返回": {
+    "en": "Back",
+    "source": "legacy_text_localizer"
+  },
+  "还没休息吗？": {
+    "en": "Still awake?",
+    "source": "arb:homeDrawerDawnSub"
+  },
+  "还没有平台用量记录。使用官方 AI 后会显示在这里。": {
+    "en": "No platform usage yet. Official AI calls will appear here.",
+    "source": "ui/lib/features/my/pages/account/account_lifecycle_sheets.dart:_text"
+  },
+  "还没有挂载任何宿主目录。": {
+    "en": "No mounted directories yet.",
+    "source": "legacy_text_localizer"
+  },
+  "还没有短期记忆": {
+    "en": "No short-term memory yet",
+    "source": "arb:memoryNoShortTerm"
+  },
+  "还没有记忆，点 + 写下一条。": {
+    "en": "No memories yet. Tap + to write one.",
+    "source": "app:quick_log_widget_empty_hint"
+  },
+  "这个设备需要重新输入邮箱和密码才能使用账号。": {
+    "en": "This device must sign in again with the email and password.",
+    "source": "ui/lib/features/my/pages/account/account_lifecycle_sheets.dart:_text"
+  },
+  "这个邮箱已经注册": {
+    "en": "This email is already registered",
+    "source": "ui/lib/features/my/pages/account/account_page.dart:_text"
+  },
+  "这是首次分析，后续将展示占用变化趋势": {
+    "en": "This is the first analysis. Usage trends will be shown in future analyses.",
+    "source": "arb:storageTrendFirst"
+  },
+  "这条记忆已经不存在了": {
+    "en": "This memory no longer exists.",
+    "source": "app:quick_log_not_found"
+  },
+  "这里只保留远程 PC Bridge。本地 Agent 的 API、账号与默认模型请在“Agent 模式”中分别配置。": {
+    "en": "This page only manages Remote PC Bridge. Configure each local Agent API, account, and default model in Agent mode.",
+    "source": "ui/lib/features/home/pages/agent/remote_codex_setting_page.dart:_text"
+  },
+  "这里的修改会同步回短期记忆。": {
+    "en": "Changes here will sync back into short memories.",
+    "source": "app:quick_log_entry_edit_subtitle"
+  },
+  "进行中 ${snapshot.downloadSummary.activeCount} · 失败 ${snapshot.downloadSummary.failedCount}": {
+    "en": "Active ${snapshot.downloadSummary.activeCount} · Failed ${snapshot.downloadSummary.failedCount}",
+    "source": "ui/lib/features/home/pages/chat/widgets/chat_browser_overlay.dart:_text"
+  },
+  "远程 MCP": {
+    "en": "Remote MCP",
+    "source": "ui/lib/features/home/pages/tools/tools_page.dart:_text"
+  },
+  "远程 PC Bridge": {
+    "en": "Remote PC Bridge",
+    "source": "legacy_text_localizer"
+  },
+  "远程 PC Bridge 可用。": {
+    "en": "Remote PC Bridge is ready.",
+    "source": "ui/lib/features/home/pages/agent/remote_codex_setting_page.dart:_text"
+  },
+  "远程 PC Bridge 配置保存失败：$error": {
+    "en": "Failed to save Remote PC Bridge settings: $error",
+    "source": "ui/lib/features/home/pages/agent/remote_codex_setting_page.dart:_text"
+  },
+  "远程 PC Bridge 配置读取失败：$error": {
+    "en": "Failed to read Remote PC Bridge settings: $error",
+    "source": "ui/lib/features/home/pages/agent/remote_codex_setting_page.dart:_text"
+  },
+  "远程地址": {
+    "en": "Remote URL",
+    "source": "legacy_text_localizer"
+  },
+  "远程工作目录": {
+    "en": "Remote cwd",
+    "source": "ui/lib/features/home/pages/agent/remote_codex_setting_page.dart:_text"
+  },
+  "远程工具加载失败": {
+    "en": "Could not load remote tools",
+    "source": "ui/lib/features/home/pages/tools/tools_page.dart:_text"
+  },
+  "远程连接已关闭，本地聊天使用所选 ACP Agent。": {
+    "en": "Remote is off; local chat uses the selected ACP Agent.",
+    "source": "ui/lib/features/home/pages/agent/remote_codex_setting_page.dart:_text"
+  },
+  "远端网页读取失败时会自动回退到本地静态抓取；同一网页翻页复用当前运行缓存，不重复请求。": {
+    "en": "Remote fetch automatically falls back to local static fetching on failure. Pagination reuses the in-run snapshot.",
+    "source": "ui/lib/features/home/pages/settings/web_tools_setting_page.dart:_text"
+  },
+  "连接": {
+    "en": "Connection",
+    "source": "ui/lib/features/home/pages/model_provider_setting/model_provider_detail_page.dart:_text"
+  },
+  "连接 OpenAI、Anthropic 或兼容的 API 服务": {
+    "en": "Connect to OpenAI, Anthropic, or compatible APIs",
+    "source": "legacy_text_localizer"
+  },
+  "连接与认证由所选 Provider 管理，ChatGPT 登录无需另填 API Key。官方配置文件：$_configPath；认证文件：$_authPath": {
+    "en": "The selected Provider manages the connection and authentication. ChatGPT sign-in requires no separate API key. Official config: $_configPath; auth: $_authPath",
+    "source": "ui/lib/features/home/pages/agent/agent_config_page.dart:_text"
+  },
+  "连接中": {
+    "en": "Connecting",
+    "source": "legacy_text_localizer"
+  },
+  "连接失败": {
+    "en": "Connection failed",
+    "source": "legacy_text_localizer"
+  },
+  "连接失败：$error": {
+    "en": "Connection failed: $error",
+    "source": "ui/lib/features/home/pages/agent/remote_codex_setting_page.dart:_text"
+  },
+  "连接失败：${result['error'] ?? 'unknown'}": {
+    "en": "Connection failed: ${result['error'] ?? 'unknown'}",
+    "source": "ui/lib/features/home/pages/agent/remote_codex_setting_page.dart:_text"
+  },
+  "连接成功": {
+    "en": "Connected",
+    "source": "legacy_text_localizer"
+  },
+  "连接我的云端空间": {
+    "en": "Connect my workspace",
+    "source": "ui/lib/features/home/pages/agent/agent_config_page.dart:_text"
+  },
+  "连接设置": {
+    "en": "Connection Settings",
+    "source": "ui/lib/features/home/pages/model_provider_setting/model_provider_setting_page.dart:_text"
+  },
+  "连接配置尚未完成（$missingConfig）": {
+    "en": "Connection incomplete ($missingConfig)",
+    "source": "ui/lib/features/home/pages/model_provider_setting/provider_models_tab.dart:_text"
+  },
+  "连接配置已保存": {
+    "en": "Connection settings saved",
+    "source": "ui/lib/features/home/pages/model_provider_setting/model_provider_detail_page.dart:_text"
+  },
+  "退出": {
+    "en": "Sign out",
+    "source": "ui/lib/features/my/pages/account/account_lifecycle_sheets.dart:_text"
+  },
+  "退出全部其他设备": {
+    "en": "Sign out all other devices",
+    "source": "ui/lib/features/my/pages/account/account_lifecycle_sheets.dart:_text"
+  },
+  "退出全部其他设备？": {
+    "en": "Sign out all other devices?",
+    "source": "ui/lib/features/my/pages/account/account_lifecycle_sheets.dart:_text"
+  },
+  "退出其他设备失败，请稍后重试": {
+    "en": "Could not sign out other devices. Try again later.",
+    "source": "ui/lib/features/my/pages/account/account_lifecycle_sheets.dart:_text"
+  },
+  "退出当前设备": {
+    "en": "Sign out on this device",
+    "source": "ui/lib/features/my/pages/account/account_page.dart:_text"
+  },
+  "退出登录": {
+    "en": "Sign out",
+    "source": "ui/lib/features/home/pages/model_provider_setting/chatgpt_account_section.dart:_text"
+  },
+  "退出设备失败，请稍后重试": {
+    "en": "Could not sign out the device. Try again later.",
+    "source": "ui/lib/features/my/pages/account/account_lifecycle_sheets.dart:_text"
+  },
+  "退出这个设备？": {
+    "en": "Sign out this device?",
+    "source": "ui/lib/features/my/pages/account/account_lifecycle_sheets.dart:_text"
+  },
+  "选择": {
+    "en": "Select",
+    "source": "legacy_text_localizer"
+  },
+  "选择 mp3 文件": {
+    "en": "Select MP3 File",
+    "source": "arb:alarmSelectMp3"
+  },
+  "选择一种方式开始使用小万": {
+    "en": "Choose a way to start using the assistant",
+    "source": "legacy_text_localizer"
+  },
+  "选择图片": {
+    "en": "Choose Image",
+    "source": "arb:appearancePickImage"
+  },
+  "选择图片失败：{error}": {
+    "en": "Failed to pick image: {error}",
+    "source": "arb:appearancePickImageFailed"
+  },
+  "选择安装更新时使用的下载源。": {
+    "en": "Choose the source used for update installs.",
+    "source": "arb:aboutApkSourceDescription"
+  },
+  "选择宠物失败": {
+    "en": "Failed to select pet",
+    "source": "legacy_text_localizer"
+  },
+  "选择宿主目录": {
+    "en": "Select a host directory",
+    "source": "legacy_text_localizer"
+  },
+  "选择并管理应用内 Alpine 或 Ubuntu 终端系统": {
+    "en": "Choose and manage the built-in Alpine or Ubuntu terminal system",
+    "source": "arb:settingsAlpineSubtitle"
+  },
+  "选择应用启动后打开的对话": {
+    "en": "Choose which chat opens when the app starts",
+    "source": "legacy_text_localizer"
+  },
+  "选择手机内 mp3 作为闹钟铃声": {
+    "en": "Select an MP3 file on your phone as the alarm ringtone",
+    "source": "arb:alarmLocalMp3Desc"
+  },
+  "选择方式": {
+    "en": "Choose Method",
+    "source": "legacy_text_localizer"
+  },
+  "选择目录": {
+    "en": "Choose directory",
+    "source": "ui/lib/features/home/pages/agent/remote_codex_setting_page.dart:_text"
+  },
+  "选择终端与 Agent 共用的 Linux 系统。": {
+    "en": "Choose the Linux system shared by terminal and Agent.",
+    "source": "legacy_text_localizer"
+  },
+  "通用配置": {
+    "en": "General",
+    "source": "ui/lib/features/home/pages/agent/agent_mode_setting_page.dart:_text"
+  },
+  "通过 OpenAI 登录，并授权使用你的 ChatGPT 套餐。": {
+    "en": "Sign in with OpenAI and authorize access to your ChatGPT plan.",
+    "source": "ui/lib/features/home/pages/model_provider_setting/chatgpt_account_section.dart:_text"
+  },
+  "通过小万官网分发": {
+    "en": "Served by the Omnibot website",
+    "source": "arb:aboutApkSourceOptionCnbDescription"
+  },
+  "遇到问题或有改进建议？告诉我们。": {
+    "en": "Tell us about a problem or an improvement you would like.",
+    "source": "ui/lib/features/my/pages/feedback/feedback_page.dart:_text"
+  },
+  "邮箱": {
+    "en": "Email",
+    "source": "ui/lib/features/my/pages/account/account_page.dart:_text"
+  },
+  "邮箱、微信或其他联系方式": {
+    "en": "Email or another way to contact you",
+    "source": "ui/lib/features/my/pages/feedback/feedback_page.dart:_text"
+  },
+  "邮箱或密码不正确": {
+    "en": "Incorrect email or password",
+    "source": "ui/lib/features/my/pages/account/account_page.dart:_text"
+  },
+  "邮箱格式不正确": {
+    "en": "Enter a valid email address",
+    "source": "ui/lib/features/my/pages/account/account_page.dart:_text"
+  },
+  "邮箱验证码": {
+    "en": "Email verification code",
+    "source": "ui/lib/features/my/pages/account/account_page.dart:_text"
+  },
+  "部分文件清理失败，请稍后重试": {
+    "en": "Some files failed to clean up, please try again later",
+    "source": "arb:storageCleanPartialFailedGeneric"
+  },
+  "部分模型已更新，但这些 Provider 刷新失败：{profiles}": {
+    "en": "Updated some models, but these providers failed: {profiles}",
+    "source": "arb:sceneModelPartialUpdateFailed"
+  },
+  "部分清理失败：{hint}": {
+    "en": "Some cleanup failed: {hint}",
+    "source": "arb:storageCleanPartialFailed"
+  },
+  "配置": {
+    "en": "Configure",
+    "source": "ui/lib/features/home/pages/agent/agent_mode_setting_page.dart:_text"
+  },
+  "配置主题模式、语言、共享背景图、聊天字号和文本颜色": {
+    "en": "Configure theme mode, language, shared background, chat font size, and text color",
+    "source": "arb:settingsAppearanceSubtitle"
+  },
+  "配置云端 AI 服务商，使用更强大的模型能力": {
+    "en": "Configure a cloud AI provider for more powerful models",
+    "source": "legacy_text_localizer"
+  },
+  "配置你的 AI 助手": {
+    "en": "Configure Your AI Assistant",
+    "source": "legacy_text_localizer"
+  },
+  "配置已保存。": {
+    "en": "Configuration saved.",
+    "source": "ui/lib/features/home/pages/agent/agent_config_page.dart:_text"
+  },
+  "配置服务": {
+    "en": "Configure",
+    "source": "ui/lib/features/home/pages/tools/tools_page.dart:_text"
+  },
+  "配置模型地址、密钥与模型列表": {
+    "en": "Configure model endpoints, API keys, and model lists",
+    "source": "arb:settingsModelProviderSubtitle"
+  },
+  "配置默认铃声、本地 mp3 或 mp3 直链": {
+    "en": "Configure the default ringtone, a local mp3, or an mp3 URL",
+    "source": "arb:settingsAlarmSubtitle"
+  },
+  "释放更多空间，保留核心用户数据与文件": {
+    "en": "Free more space while keeping core user data and files",
+    "source": "arb:storageStrategyBalanceDeepDesc"
+  },
+  "重命名": {
+    "en": "Rename",
+    "source": "ui/lib/features/home/pages/model_provider_setting/model_provider_detail_page.dart:_text"
+  },
+  "重命名失败": {
+    "en": "Failed to rename provider",
+    "source": "ui/lib/features/home/pages/model_provider_setting/model_provider_setting_page.dart:_text"
+  },
+  "重命名服务商": {
+    "en": "Rename Provider",
+    "source": "ui/lib/features/home/pages/model_provider_setting/model_provider_detail_page.dart:_text"
+  },
+  "重复": {
+    "en": "Repeat",
+    "source": "legacy_text_localizer"
+  },
+  "重新分析": {
+    "en": "Reanalyze",
+    "source": "arb:storageReanalyze"
+  },
+  "重新加载": {
+    "en": "Reload",
+    "source": "arb:webviewReload"
+  },
+  "重新发送": {
+    "en": "Resend",
+    "source": "ui/lib/features/my/pages/account/account_page.dart:_text"
+  },
+  "重新安装": {
+    "en": "Reinstall",
+    "source": "ui/lib/features/home/pages/agent/agent_mode_setting_page.dart:_text"
+  },
+  "重新授权": {
+    "en": "Re-authorize",
+    "source": "ui/lib/features/home/pages/model_provider_setting/chatgpt_account_section.dart:_text"
+  },
+  "重新查看应用首次启动时的引导页面": {
+    "en": "Replay the first-launch onboarding page",
+    "source": "legacy_text_localizer"
+  },
+  "重新检测": {
+    "en": "Check again",
+    "source": "ui/lib/features/home/pages/agent/agent_mode_setting_page.dart:_text"
+  },
+  "重新选择": {
+    "en": "Choose Again",
+    "source": "arb:appearanceRepickImage"
+  },
+  "重置失败，请稍后重试": {
+    "en": "Could not reset the password. Try again later.",
+    "source": "ui/lib/features/my/pages/account/account_page.dart:_text"
+  },
+  "重置密码": {
+    "en": "Reset password",
+    "source": "ui/lib/features/my/pages/account/account_page.dart:_text"
+  },
+  "重试": {
+    "en": "Retry",
+    "source": "arb:pluginRetry"
+  },
+  "重试读取账号": {
+    "en": "Retry account check",
+    "source": "ui/lib/features/home/pages/model_provider_setting/chatgpt_account_section.dart:_text"
+  },
+  "铃声来源": {
+    "en": "Ringtone Source",
+    "source": "arb:alarmRingtoneSource"
+  },
+  "链接字段": {
+    "en": "URL Field",
+    "source": "ui/lib/features/home/pages/settings/web_tools_setting_page.dart:_text"
+  },
+  "错误信息": {
+    "en": "Error",
+    "source": "legacy_text_localizer"
+  },
+  "长期/短期记忆与索引数据": {
+    "en": "Long/short-term memory and index data",
+    "source": "arb:storageCatWorkspaceMemoryDesc"
+  },
+  "长期记忆": {
+    "en": "Long-term Memory",
+    "source": "arb:memoryLongTermTitle"
+  },
+  "长期记忆已删除": {
+    "en": "Long-term memory deleted",
+    "source": "arb:memoryLongTermDeleted"
+  },
+  "长期记忆已新增": {
+    "en": "Long-term memory added",
+    "source": "arb:memoryLongTermAdded"
+  },
+  "长期记忆操作失败：{error}": {
+    "en": "Long-term memory operation failed: {error}",
+    "source": "arb:memoryLongTermFailed"
+  },
+  "长期记忆暂时不可用": {
+    "en": "Long-term memory is temporarily unavailable",
+    "source": "legacy_text_localizer"
+  },
+  "长期记忆未就绪": {
+    "en": "Long-term memory is not ready",
+    "source": "legacy_text_localizer"
+  },
+  "长期记忆还是空的": {
+    "en": "Long-term memory is still empty",
+    "source": "legacy_text_localizer"
+  },
+  "长期记忆还未初始化": {
+    "en": "Long-term memory not yet initialized",
+    "source": "arb:memoryNoLongTerm"
+  },
+  "问题标题": {
+    "en": "Title",
+    "source": "ui/lib/features/my/pages/feedback/feedback_page.dart:_text"
+  },
+  "闹钟设置": {
+    "en": "Alarm Settings",
+    "source": "arb:settingsAlarmTitle"
+  },
+  "闹钟设置已保存": {
+    "en": "Alarm settings saved",
+    "source": "arb:alarmSaved"
+  },
+  "防止任务运行时屏幕休眠": {
+    "en": "Prevent Screen Sleep During Tasks",
+    "source": "legacy_text_localizer"
+  },
+  "附件总大小不能超过 25 MB。": {
+    "en": "Attachments must total 25 MB or smaller.",
+    "source": "ui/lib/features/my/pages/feedback/feedback_page.dart:_text"
+  },
+  "附件（选填）": {
+    "en": "Attachments (optional)",
+    "source": "ui/lib/features/my/pages/feedback/feedback_page.dart:_text"
+  },
+  "附加信息": {
+    "en": "Additional Info",
+    "source": "arb:memoryAdditionalInfo"
+  },
+  "附加到对话输入框": {
+    "en": "Attach to chat input",
+    "source": "legacy_text_localizer"
+  },
+  "隐藏": {
+    "en": "Hide",
+    "source": "legacy_text_localizer"
+  },
+  "隐藏 Token": {
+    "en": "Hide token",
+    "source": "ui/lib/features/home/pages/agent/remote_codex_setting_page.dart:_text"
+  },
+  "需要升级": {
+    "en": "Update required",
+    "source": "ui/lib/features/my/pages/account/account_page.dart:_text"
+  },
+  "需要开启通知权限": {
+    "en": "Notification permission is required",
+    "source": "legacy_text_localizer"
+  },
+  "需要检查更新": {
+    "en": "Update check required",
+    "source": "ui/lib/features/my/pages/account/account_page.dart:_text"
+  },
+  "青绿": {
+    "en": "Teal",
+    "source": "arb:appearanceColorTeal"
+  },
+  "非流式": {
+    "en": "Non-streaming",
+    "source": "legacy_text_localizer"
+  },
+  "非照片文件会启动文件服务器并生成局域网链接": {
+    "en": "Non-photo files start the file server and create a LAN link",
+    "source": "legacy_text_localizer"
+  },
+  "页面加载失败": {
+    "en": "Page load failed",
+    "source": "arb:webviewLoadFailed"
+  },
+  "页面对话框": {
+    "en": "Page dialog",
+    "source": "ui/lib/features/home/pages/chat/widgets/chat_browser_overlay.dart:_text"
+  },
+  "页面拒绝自动访问，已暂停操作，请手动处理后继续": {
+    "en": "Access was denied. Automation is paused; continue manually.",
+    "source": "ui/lib/features/home/pages/chat/widgets/chat_browser_overlay.dart:_text"
+  },
+  "页面提醒": {
+    "en": "Page alert",
+    "source": "ui/lib/features/home/pages/chat/widgets/chat_browser_overlay.dart:_text"
+  },
+  "页面确认": {
+    "en": "Page confirmation",
+    "source": "ui/lib/features/home/pages/chat/widgets/chat_browser_overlay.dart:_text"
+  },
+  "页面触发频率限制，已暂停自动操作，请稍后再继续": {
+    "en": "Rate limit detected. Automation is paused; wait before continuing.",
+    "source": "ui/lib/features/home/pages/chat/widgets/chat_browser_overlay.dart:_text"
+  },
+  "页面请求权限": {
+    "en": "Page requests permission",
+    "source": "ui/lib/features/home/pages/chat/widgets/chat_browser_overlay.dart:_text"
+  },
+  "页面输入": {
+    "en": "Page prompt",
+    "source": "ui/lib/features/home/pages/chat/widgets/chat_browser_overlay.dart:_text"
+  },
+  "预置 Agent": {
+    "en": "Built-in Agents",
+    "source": "ui/lib/features/home/pages/agent/agent_mode_setting_page.dart:_text"
+  },
+  "首页、后台隐藏、闹钟、振动与打开方式": {
+    "en": "Home, Hide from Recents, alarms, vibration, and open behavior",
+    "source": "legacy_text_localizer"
+  },
+  "首页设置": {
+    "en": "Home Settings",
+    "source": "legacy_text_localizer"
+  },
+  "首页问候": {
+    "en": "Home Greeting",
+    "source": "legacy_text_localizer"
+  },
+  "验证码会发送到注册邮箱。重置成功后，其他设备需要重新登录。": {
+    "en": "A code will be sent to your registered email. Other devices must sign in again after reset.",
+    "source": "ui/lib/features/my/pages/account/account_page.dart:_text"
+  },
+  "验证码发送失败，请稍后重试": {
+    "en": "Could not send the code. Try again later.",
+    "source": "ui/lib/features/my/pages/account/account_page.dart:_text"
+  },
+  "验证码已发送，${request.expiresInSeconds ~/ 60} 分钟内有效": {
+    "en": "Code sent and valid for ${request.expiresInSeconds ~/ 60} minutes",
+    "source": "ui/lib/features/my/pages/account/account_page.dart:_text"
+  },
+  "验证码无效或已经过期": {
+    "en": "The code is invalid or expired",
+    "source": "ui/lib/features/my/pages/account/account_page.dart:_text"
+  },
+  "验证码服务暂时不可用，请稍后重试": {
+    "en": "Verification service is temporarily unavailable.",
+    "source": "ui/lib/features/my/pages/account/account_page.dart:_text"
+  },
+  "验证码请求已失效，请重新发送": {
+    "en": "Request a new verification code",
+    "source": "ui/lib/features/my/pages/account/account_page.dart:_text"
+  },
+  "高级设置": {
+    "en": "Advanced Settings",
+    "source": "legacy_text_localizer"
+  },
+  "高级配置：$_configPath": {
+    "en": "Advanced: $_configPath",
+    "source": "ui/lib/features/home/pages/agent/agent_config_page.dart:_text"
+  },
+  "高风险": {
+    "en": "High Risk",
+    "source": "arb:storageRiskHigh"
+  },
+  "默认": {
+    "en": "Default",
+    "source": "arb:appearanceAppIconDefault"
+  },
+  "默认会自动跟随背景明暗，也可以改成固定颜色": {
+    "en": "By default it adapts to the background, or you can pin a custom color",
+    "source": "arb:appearanceTextColorSubtitle"
+  },
+  "默认模型": {
+    "en": "Default model",
+    "source": "ui/lib/features/home/pages/agent/agent_mode_setting_page.dart:_text"
+  },
+  "默认的桌面悬浮窗宠物": {
+    "en": "Default desktop floating pet",
+    "source": "legacy_text_localizer"
+  },
+  "默认直接复用统一 Provider；这里仅查看或覆盖官方 Codex 文件，保存后下一次启动 ACP 时生效。": {
+    "en": "The shared Provider is used by default. This page only views or overrides the official Codex files; changes apply on the next ACP start.",
+    "source": "ui/lib/features/home/pages/agent/agent_config_page.dart:_text"
+  },
+  "🎉Hi，我是小万，我会做很多事，让我展示给你下！": {
+    "en": "🎉Hi, I'm Omnibot. I can do many things, let me show you!",
+    "source": "legacy_text_localizer"
+  }
+}

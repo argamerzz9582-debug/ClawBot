@@ -3,11 +3,11 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ui/features/home/pages/agent/agent_sessions_page.dart';
 import 'package:ui/l10n/generated/app_localizations.dart';
-import 'package:ui/widgets/omni_menu.dart';
+import 'package:ui/widgets/clawbot_menu.dart';
 
 void main() {
-  const runtime = MethodChannel('cn.com.omnimind.bot/AgentRuntime');
-  const events = MethodChannel('cn.com.omnimind.bot/AgentRuntimeEvents');
+  const runtime = MethodChannel('com.clawbot.ai/AgentRuntime');
+  const events = MethodChannel('com.clawbot.ai/AgentRuntimeEvents');
 
   testWidgets(
     'session more menu returns before archiving the selected session',
@@ -52,7 +52,7 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(find.byTooltip('Session actions'));
       await tester.pumpAndSettle();
-      expect(find.byType(OmniMenuSurface), findsOneWidget);
+      expect(find.byType(ClawBotMenuSurface), findsOneWidget);
       expect(find.byType(BottomSheet), findsNothing);
       expect(find.text('Archive').hitTestable(), findsOneWidget);
       await tester.tap(find.text('Archive'));
@@ -62,7 +62,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(writes, hasLength(1));
       expect(writes.single.arguments, {'sessionId': 'chosen-session', 'agentId': 'codex-remote'});
-      expect(find.byType(OmniMenuSurface), findsNothing);
+      expect(find.byType(ClawBotMenuSurface), findsNothing);
       expect(tester.takeException(), isNull);
       await tester.pumpWidget(const SizedBox());
     },

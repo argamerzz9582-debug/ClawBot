@@ -35,7 +35,7 @@ import kotlin.math.roundToInt
 @Composable
 fun DividerColumn(
     modifier: Modifier = Modifier,
-    color: Color = LocalOmniPaletteExtras.current.rowDivider,
+    color: Color = LocalClawBotPaletteExtras.current.rowDivider,
     thickness: Dp = 1.dp,
     startIndent: Dp = 0.dp,
     endIndent: Dp = 0.dp,

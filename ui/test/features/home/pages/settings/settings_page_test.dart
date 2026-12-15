@@ -9,7 +9,7 @@ import 'package:go_router/go_router.dart';
 import 'package:ui/constants/storage_keys.dart';
 import 'package:ui/core/router/go_router_manager.dart';
 import 'package:ui/features/home/pages/settings/experience_misc_setting_page.dart';
-import 'package:ui/widgets/omni_root_toolbar.dart';
+import 'package:ui/widgets/clawbot_root_toolbar.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -42,8 +42,8 @@ class _SvgTestAssetBundle extends CachingAssetBundle {
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  const mcpChannel = MethodChannel('cn.com.omnimind.bot/McpServer');
-  const assistChannel = MethodChannel('cn.com.omnimind.bot/AssistCoreEvent');
+  const mcpChannel = MethodChannel('com.clawbot.ai/McpServer');
+  const assistChannel = MethodChannel('com.clawbot.ai/AssistCoreEvent');
 
   setUp(() async {
     SharedPreferences.setMockInitialValues(<String, Object>{});
@@ -90,7 +90,7 @@ void main() {
 
     await tester.pumpWidget(
       MaterialApp(
-        locale: const Locale('zh'),
+        locale: const Locale('en'),
         theme: AppTheme.lightTheme,
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
@@ -119,12 +119,12 @@ void main() {
       );
     }
 
-    expect(find.text('账号与 AI 服务'), findsOneWidget);
+    expect(find.text('Account & AI service'), findsOneWidget);
 
     await expectEntryIcon('模型提供商', LucideIcons.box);
     await expectEntryIcon('场景模型配置', LucideIcons.fileBox);
     await expectEntryIcon('Workspace 记忆配置', LucideIcons.database);
-    expect(find.text('Agent 模式'), findsNothing);
+    expect(find.text('Agent Mode'), findsNothing);
     await expectEntryIcon('本机服务', LucideIcons.monitorSmartphone);
     await expectEntryIcon('MCP 工具', LucideIcons.hammer);
     await expectEntryIcon('外观设置', LucideIcons.palette);
@@ -182,7 +182,7 @@ void main() {
 
     await tester.pumpWidget(
       MaterialApp(
-        locale: const Locale('zh'),
+        locale: const Locale('en'),
         theme: AppTheme.lightTheme,
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
@@ -209,10 +209,10 @@ void main() {
           .alignment,
       WrapAlignment.start,
     );
-    expect(find.text('复制地址'), findsOneWidget);
-    expect(find.text('复制 Token'), findsOneWidget);
-    expect(find.text('刷新 Token'), findsOneWidget);
-    expect(find.textContaining('此地址仅能在当前设备访问'), findsOneWidget);
+    expect(find.text('Copy Address'), findsOneWidget);
+    expect(find.text('Copy Token'), findsOneWidget);
+    expect(find.text('Refresh Token'), findsOneWidget);
+    expect(find.textContaining('This address works only on this device'), findsOneWidget);
     final enableLan = find.byKey(const ValueKey('local-service-enable-lan'));
     await tester.tap(enableLan);
     await tester.pumpAndSettle();
@@ -226,7 +226,7 @@ void main() {
     await tester.tap(enableLan);
     await tester.pumpAndSettle();
     expect(enableCalls.length, 2);
-    expect(find.textContaining('当前仅本机可用'), findsNothing);
+    expect(find.textContaining('Available on this device only'), findsNothing);
   });
 
   testWidgets(
@@ -235,7 +235,7 @@ void main() {
       await tester.pumpWidget(
         MaterialApp(
           theme: AppTheme.lightTheme,
-          locale: const Locale('zh'),
+          locale: const Locale('en'),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           home: const SettingsPage(embedded: true),
@@ -244,11 +244,11 @@ void main() {
       await tester.pumpAndSettle();
       expect(
         tester
-            .widget<OmniRootToolbar>(find.byType(OmniRootToolbar))
+            .widget<ClawBotRootToolbar>(find.byType(ClawBotRootToolbar))
             .showBackButton,
         isFalse,
       );
-      expect(find.text('Agent 模式'), findsNothing);
+      expect(find.text('Agent Mode'), findsNothing);
     },
   );
 
@@ -270,7 +270,7 @@ void main() {
             return MaterialApp.router(
               routerConfig: router,
               theme: AppTheme.lightTheme,
-              locale: const Locale('zh'),
+              locale: const Locale('en'),
               localizationsDelegates: AppLocalizations.localizationsDelegates,
               supportedLocales: AppLocalizations.supportedLocales,
             );
@@ -280,19 +280,19 @@ void main() {
     );
     await tester.pumpAndSettle();
     await tester.scrollUntilVisible(
-      find.text('杂项'),
+      find.text('Misc'),
       300,
       scrollable: find.byType(Scrollable).first,
     );
-    await tester.ensureVisible(find.text('杂项'));
+    await tester.ensureVisible(find.text('Misc'));
     await tester.pumpAndSettle();
     final sourceRect = tester.getRect(
       find.ancestor(
-        of: find.text('杂项'),
-        matching: find.byType(OmniOpenContainer),
+        of: find.text('Misc'),
+        matching: find.byType(ClawBotOpenContainer),
       ),
     );
-    await tester.tap(find.text('杂项'));
+    await tester.tap(find.text('Misc'));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 100));
     final detail = find.byType(ExperienceMiscSettingPage);
@@ -348,7 +348,7 @@ void main() {
     expect(tester.getTopLeft(detail).dy, closeTo(returning.top, 0.01));
     await tester.pumpAndSettle();
     expect(detail, findsNothing);
-    expect(find.text('杂项'), findsOneWidget);
+    expect(find.text('Misc'), findsOneWidget);
     expect(router!.canPop(), isFalse);
     expect(tester.takeException(), isNull);
     await tester.pumpWidget(const SizedBox.shrink());
@@ -378,7 +378,7 @@ void main() {
             GoRoute(
               path: path,
               pageBuilder: (_, state) =>
-                  (state.extra! as Map)[omniContainerExtraKey]
+                  (state.extra! as Map)[clawbotContainerExtraKey]
                       .createPage<Object?>(
                         key: state.pageKey,
                         child: const Scaffold(body: Text('Row destination')),
@@ -391,7 +391,7 @@ void main() {
         MaterialApp.router(
           routerConfig: router,
           theme: AppTheme.lightTheme,
-          locale: const Locale('zh'),
+          locale: const Locale('en'),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           builder: (_, child) =>

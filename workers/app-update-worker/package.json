@@ -1,5 +1,5 @@
 {
-  "name": "omnibot-app-update-worker",
+  "name": "clawbot-app-update-worker",
   "private": true,
   "type": "module",
   "scripts": {

@@ -5,7 +5,7 @@ import 'package:ui/features/home/pages/settings/home_setting_page.dart';
 import 'package:ui/services/storage_service.dart';
 import 'package:ui/theme/app_theme.dart';
 import 'package:ui/widgets/flclash/liquid_glass.dart';
-import 'package:ui/widgets/omni_glass.dart';
+import 'package:ui/widgets/clawbot_glass.dart';
 
 void main() {
   setUp(() async {
@@ -38,17 +38,17 @@ void main() {
           ),
         );
         await tester.pumpAndSettle();
-        await tester.scrollUntilVisible(find.text('新增快捷指令'), 300);
-        await tester.tap(find.text('新增快捷指令'));
+        await tester.scrollUntilVisible(find.text('Add Quick Prompt'), 300);
+        await tester.tap(find.text('Add Quick Prompt'));
         await tester.pumpAndSettle();
-        final sheet = find.byType(OmniGlassSheet);
+        final sheet = find.byType(ClawBotGlassSheet);
         final scroll = find.descendant(
           of: sheet,
           matching: find.byType(SingleChildScrollView),
         );
         expect(tester.getRect(sheet).bottom, 844);
         expect(tester.getRect(scroll).bottom, 820);
-        expect(tester.getRect(find.text('保存')).bottom, lessThan(820));
+        expect(tester.getRect(find.text('Save')).bottom, lessThan(820));
 
         tester.view.viewInsets = const FakeViewPadding(bottom: 360);
         tester.view.padding = FakeViewPadding.zero;
@@ -57,11 +57,11 @@ void main() {
         expect(tester.takeException(), isNull);
         await tester.enterText(find.byType(TextField).first, '测试');
         await tester.enterText(find.byType(TextField).last, '验证底部按钮可滚动到达');
-        await tester.ensureVisible(find.text('取消'));
+        await tester.ensureVisible(find.text('Cancel'));
         await tester.pumpAndSettle();
-        expect(find.text('取消').hitTestable(), findsOneWidget);
-        expect(tester.getRect(find.text('保存')).bottom, lessThan(484));
-        await tester.tap(find.text('取消'));
+        expect(find.text('Cancel').hitTestable(), findsOneWidget);
+        expect(tester.getRect(find.text('Save')).bottom, lessThan(484));
+        await tester.tap(find.text('Cancel'));
         await tester.pumpAndSettle();
         expect(sheet, findsNothing);
         expect(tester.takeException(), isNull);

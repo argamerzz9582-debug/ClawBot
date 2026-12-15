@@ -5,7 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:ui/theme/app_theme.dart';
 import 'package:ui/widgets/flclash/popup.dart';
 import 'package:ui/widgets/flclash/liquid_glass.dart';
-import 'package:ui/widgets/omni_menu.dart';
+import 'package:ui/widgets/clawbot_menu.dart';
 import 'package:ui/widgets/glass_popup.dart';
 
 const _group = ValueKey('complete source group');
@@ -123,7 +123,7 @@ class _Harness {
           height: 160,
           child: Material(
             type: MaterialType.transparency,
-            child: OmniMenuSurface(
+            child: ClawBotMenuSurface(
               padding: EdgeInsets.zero,
               child: TextButton(
                 onPressed: () => select(7),
@@ -237,13 +237,13 @@ void main() {
       expect(LiquidGlassHost.debugLastCapture!.panes, hasLength(1));
       expect(
         LiquidGlassSurfaceScope.of(
-          tester.element(find.byType(OmniMenuSurface)),
+          tester.element(find.byType(ClawBotMenuSurface)),
         ),
         isTrue,
       );
       expect(
         find.descendant(
-          of: find.byType(OmniMenuSurface),
+          of: find.byType(ClawBotMenuSurface),
           matching: find.byType(DecoratedBox),
         ),
         findsNothing,

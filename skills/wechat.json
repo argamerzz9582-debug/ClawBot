@@ -11,9 +11,9 @@
   },
   "skills": [
     {
-      "id": "open_with_xiaowan",
-      "name": "使用小万打开微信文件",
-      "description": "在微信聊天中将文件使用小万打开",
+      "id": "open_with_clawbot",
+      "name": "Open WeChat files with ClawBot",
+      "description": "Open a file from a WeChat chat with ClawBot",
       "tags": [
         "file",
         "open_with",
@@ -21,30 +21,30 @@
         "wechat"
       ],
       "scenarios": [
-        "聊天",
-        "文件预览",
-        "文件转发"
+        "Chat",
+        "File preview",
+        "File forwarding"
       ],
       "instructions": {
-        "goal": "从微信内打开目标文件，并选择小万作为打开方式",
+        "goal": "Open the target file from WeChat and choose ClawBot as the handler",
         "steps": [
-          "在目标聊天页面定位到目标文件",
-          "点击文件条目进入预览页",
-          "点击右上角菜单或更多按钮",
-          "选择“用其他应用打开”或“用其他应用”",
-          "在应用选择面板中选择“小万”并允许离开微信"
+          "Locate the target file in the target chat",
+          "Tap the file entry to open its preview",
+          "Tap the top-right menu or More button",
+          "Choose “用其他应用打开” or “用其他应用”",
+          "Choose “ClawBot” in the app chooser and allow leaving WeChat"
         ],
         "success_criteria": [
-          "小万应用已启动",
-          "目标文件已在小万中打开"
+          "ClawBot has launched",
+          "The target file is open in ClawBot"
         ],
         "fallbacks": [
-          "若未看到“用其他应用打开”，先点击“更多”或“分享”入口",
-          "若弹出权限提示，点击“允许”继续"
+          "If “用其他应用打开” is not visible, tap “更多” or “分享” first",
+          "If a permission prompt appears, tap “允许” to continue"
         ],
         "constraints": [
-          "尽量保持在当前聊天会话中，不要误触发送或转发",
-          "避免退出微信导致文件预览状态丢失"
+          "Stay in the current chat where possible; do not accidentally send or forward the file",
+          "Avoid leaving WeChat in a way that loses the file preview state"
         ]
       }
     }

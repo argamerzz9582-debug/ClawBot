@@ -20,11 +20,11 @@ const bridgeStartedAt = Date.now();
 let activeConnections = 0;
 
 function printHelp() {
-  console.log(`Omnibot Codex Bridge
+  console.log(`ClawBot Codex Bridge
 
 Usage:
   codex-bridge [project-dir] [options]
-  omnibot-codex-bridge [project-dir] [options]
+  clawbot-codex-bridge [project-dir] [options]
   npx @thuocean/codex-bridge --cwd /path/to/project --token auto
 
 Options:
@@ -43,9 +43,9 @@ Options:
   -h, --help              Show this help.
 
 Environment variables with the same meaning are also supported:
-  OMNIBOT_BRIDGE_CWD, OMNIBOT_BRIDGE_TOKEN, OMNIBOT_BRIDGE_HOST,
-  OMNIBOT_BRIDGE_PORT, OMNIBOT_BRIDGE_PUBLIC_HOST, CODEX_ACP_BIN, CODEX_HOME,
-  OMNIBOT_BRIDGE_INTERACTIVE, OMNIBOT_BRIDGE_CONFIG`);
+  CLAWBOT_BRIDGE_CWD, CLAWBOT_BRIDGE_TOKEN, CLAWBOT_BRIDGE_HOST,
+  CLAWBOT_BRIDGE_PORT, CLAWBOT_BRIDGE_PUBLIC_HOST, CODEX_ACP_BIN, CODEX_HOME,
+  CLAWBOT_BRIDGE_INTERACTIVE, CLAWBOT_BRIDGE_CONFIG`);
 }
 
 function readOptionValue(args, index, option) {
@@ -117,7 +117,7 @@ function parseCliArgs(args) {
 }
 
 function resolveToken(cliToken, rememberedToken = '') {
-  const envToken = envOption('OMNIBOT_BRIDGE_TOKEN');
+  const envToken = envOption('CLAWBOT_BRIDGE_TOKEN');
   const rawToken =
     cliToken === undefined
       ? envToken === undefined
@@ -150,15 +150,15 @@ function hasExplicitNetworkConfig(options) {
   return (
     hasText(options.host) ||
     hasText(options.publicHost) ||
-    hasText(envOption('OMNIBOT_BRIDGE_HOST')) ||
-    hasText(envOption('OMNIBOT_BRIDGE_PUBLIC_HOST'))
+    hasText(envOption('CLAWBOT_BRIDGE_HOST')) ||
+    hasText(envOption('CLAWBOT_BRIDGE_PUBLIC_HOST'))
   );
 }
 
 function hasCommandTokenConfig(options) {
   return (
     Object.prototype.hasOwnProperty.call(options, 'token') ||
-    envOption('OMNIBOT_BRIDGE_TOKEN') !== undefined
+    envOption('CLAWBOT_BRIDGE_TOKEN') !== undefined
   );
 }
 
@@ -170,7 +170,7 @@ function hasExplicitTokenConfig(options) {
 }
 
 function envInteractiveEnabled() {
-  const raw = envOption('OMNIBOT_BRIDGE_INTERACTIVE');
+  const raw = envOption('CLAWBOT_BRIDGE_INTERACTIVE');
   if (raw === undefined) return null;
   const normalized = String(raw).trim().toLowerCase();
   if (['0', 'false', 'no', 'off'].includes(normalized)) return false;
@@ -190,7 +190,7 @@ function shouldRunInteractiveSetup(options) {
 
 function setupCancelledError() {
   const error = new Error('Setup cancelled.');
-  error.code = 'OMNIBOT_BRIDGE_SETUP_CANCELLED';
+  error.code = 'CLAWBOT_BRIDGE_SETUP_CANCELLED';
   return error;
 }
 
@@ -300,13 +300,13 @@ function logField(label, value, valueStyle = color.value) {
 }
 
 function defaultBridgeConfigPath() {
-  return path.join(os.homedir(), '.omnibot', 'codex-bridge.json');
+  return path.join(os.homedir(), '.clawbot', 'codex-bridge.json');
 }
 
 function resolveBridgeConfigPath(options) {
   return expandHomePath(
     options.configPath ||
-      process.env.OMNIBOT_BRIDGE_CONFIG ||
+      process.env.CLAWBOT_BRIDGE_CONFIG ||
       defaultBridgeConfigPath()
   );
 }
@@ -738,7 +738,7 @@ async function interactiveSetup(options) {
   if (!shouldRunInteractiveSetup(options)) {
     return {};
   }
-  console.log(`\n${color.heading('Omnibot Codex Bridge setup')}`);
+  console.log(`\n${color.heading('ClawBot Codex Bridge setup')}`);
   console.log(
     `${color.dim('Press')} ${color.key('Enter')} ${color.dim('to accept the highlighted choice.')}\n`
   );
@@ -782,7 +782,7 @@ let interactiveOptions;
 try {
   interactiveOptions = await interactiveSetup(cliOptions);
 } catch (error) {
-  if (error?.code === 'OMNIBOT_BRIDGE_SETUP_CANCELLED') {
+  if (error?.code === 'CLAWBOT_BRIDGE_SETUP_CANCELLED') {
     console.error(color.warn('Setup cancelled.'));
     process.exit(130);
   }
@@ -801,22 +801,22 @@ if (interactiveOptions.rememberToken && hasText(interactiveOptions.token)) {
   console.log(color.green(`Manual bridge token saved: ${bridgeConfigPath}`));
 }
 const port = Number.parseInt(
-  cliOptions.port || process.env.OMNIBOT_BRIDGE_PORT || '17321',
+  cliOptions.port || process.env.CLAWBOT_BRIDGE_PORT || '17321',
   10
 );
 if (!Number.isFinite(port) || port <= 0 || port > 65535) {
-  console.error(color.error(`Invalid bridge port: ${cliOptions.port || process.env.OMNIBOT_BRIDGE_PORT}`));
+  console.error(color.error(`Invalid bridge port: ${cliOptions.port || process.env.CLAWBOT_BRIDGE_PORT}`));
   process.exit(1);
 }
 const host =
   interactiveOptions.host ||
   cliOptions.host ||
-  process.env.OMNIBOT_BRIDGE_HOST ||
+  process.env.CLAWBOT_BRIDGE_HOST ||
   '0.0.0.0';
 const publicHost =
   interactiveOptions.publicHost ||
   cliOptions.publicHost ||
-  process.env.OMNIBOT_BRIDGE_PUBLIC_HOST ||
+  process.env.CLAWBOT_BRIDGE_PUBLIC_HOST ||
   '';
 const token = resolveToken(
   Object.prototype.hasOwnProperty.call(interactiveOptions, 'token')
@@ -827,7 +827,7 @@ const token = resolveToken(
 const codexBin = cliOptions.codexBin || process.env.CODEX_ACP_BIN || 'codex-acp';
 const bridgeCwd = path.resolve(
   expandHomePath(
-    cliOptions.cwd || process.env.OMNIBOT_BRIDGE_CWD || process.cwd()
+    cliOptions.cwd || process.env.CLAWBOT_BRIDGE_CWD || process.cwd()
   )
 );
 const codexHome = expandHomePath(
@@ -835,11 +835,11 @@ const codexHome = expandHomePath(
 );
 const homeDir = os.homedir();
 const maxReadBytes = Number.parseInt(
-  process.env.OMNIBOT_BRIDGE_MAX_READ_BYTES || `${12 * 1024 * 1024}`,
+  process.env.CLAWBOT_BRIDGE_MAX_READ_BYTES || `${12 * 1024 * 1024}`,
   10
 );
 const maxUploadBytes = Number.parseInt(
-  process.env.OMNIBOT_BRIDGE_MAX_UPLOAD_BYTES || `${24 * 1024 * 1024}`,
+  process.env.CLAWBOT_BRIDGE_MAX_UPLOAD_BYTES || `${24 * 1024 * 1024}`,
   10
 );
 const jsonContentType = 'application/json; charset=utf-8';
@@ -924,7 +924,7 @@ function isAuthorized(req, payloadToken = '') {
   if (!token) return true;
   const header = req.headers.authorization || '';
   const bearer = header.startsWith('Bearer ') ? header.slice('Bearer '.length) : '';
-  const custom = req.headers['x-omnibot-bridge-token'] || '';
+  const custom = req.headers['x-clawbot-bridge-token'] || '';
   return token === bearer || token === custom || token === payloadToken;
 }
 
@@ -995,9 +995,9 @@ function listAdvertisableIpv4Addresses() {
 
 function advertisedHosts() {
   const explicit = publicHost.trim();
-  if (explicit) return [{ address: explicit, name: 'OMNIBOT_BRIDGE_PUBLIC_HOST' }];
+  if (explicit) return [{ address: explicit, name: 'CLAWBOT_BRIDGE_PUBLIC_HOST' }];
   if (!isWildcardHost(host)) {
-    return [{ address: host, name: 'OMNIBOT_BRIDGE_HOST' }];
+    return [{ address: host, name: 'CLAWBOT_BRIDGE_HOST' }];
   }
   const addresses = listAdvertisableIpv4Addresses();
   if (addresses.length > 0) return addresses;
@@ -1014,7 +1014,7 @@ function bridgeWebSocketUrl(advertisedHost) {
 }
 
 function quickConnectPayload(bridgeUrl) {
-  const payload = new URL('omnibot://codex-bridge');
+  const payload = new URL('clawbot://codex-bridge');
   payload.searchParams.set('bridgeUrl', bridgeUrl);
   payload.searchParams.set('cwd', bridgeCwd);
   if (token) payload.searchParams.set('token', token);
@@ -1238,7 +1238,7 @@ async function readFilePayload(rawPath = '') {
       mimeType,
       previewKind: previewKindForPath(realPath, mimeType),
       truncated: true,
-      error: `file is larger than OMNIBOT_BRIDGE_MAX_READ_BYTES (${maxReadBytes})`,
+      error: `file is larger than CLAWBOT_BRIDGE_MAX_READ_BYTES (${maxReadBytes})`,
     };
   }
   const bytes = await fs.readFile(realPath);
@@ -1290,12 +1290,12 @@ async function uploadAttachment(rawName = '', rawDataBase64 = '') {
   const bytes = Buffer.from(dataBase64, 'base64');
   if (Number.isFinite(maxUploadBytes) && bytes.length > maxUploadBytes) {
     const error = new Error(
-      `attachment is larger than OMNIBOT_BRIDGE_MAX_UPLOAD_BYTES (${maxUploadBytes})`
+      `attachment is larger than CLAWBOT_BRIDGE_MAX_UPLOAD_BYTES (${maxUploadBytes})`
     );
     error.status = 413;
     throw error;
   }
-  const attachmentDir = path.join(bridgeCwd, '.omnibot', 'attachments');
+  const attachmentDir = path.join(bridgeCwd, '.clawbot', 'attachments');
   await fs.mkdir(attachmentDir, { recursive: true });
   const targetPath = path.join(
     attachmentDir,
@@ -1633,7 +1633,7 @@ await once(server, 'listening');
 const advertised = advertisedHosts();
 const primaryBridgeUrl = bridgeWebSocketUrl(advertised[0].address);
 const payload = quickConnectPayload(primaryBridgeUrl);
-console.log(`\n${color.heading('Omnibot Codex bridge')}`);
+console.log(`\n${color.heading('ClawBot Codex bridge')}`);
 logField('Bridge version', bridgePackage.version || 'unknown', color.accent);
 logField('Listening', `ws://${host}:${port}/codex`, color.green);
 logField('Health check', `http://${host}:${port}/health`, color.prompt);
@@ -1663,10 +1663,10 @@ if (advertised.length > 1) {
   );
 }
 if (!publicHost.trim() && isWildcardHost(host)) {
-  console.log(color.warn('Set OMNIBOT_BRIDGE_PUBLIC_HOST to override the QR address if this IP is not reachable from your phone.'));
+  console.log(color.warn('Set CLAWBOT_BRIDGE_PUBLIC_HOST to override the QR address if this IP is not reachable from your phone.'));
 }
 if (!publicHost.trim() && isLoopbackHost(host)) {
-  console.log(color.warn('OMNIBOT_BRIDGE_HOST is loopback; phones can only connect through adb reverse, a tunnel, or another forwarded network path.'));
+  console.log(color.warn('CLAWBOT_BRIDGE_HOST is loopback; phones can only connect through adb reverse, a tunnel, or another forwarded network path.'));
 }
 logField('Quick connect payload', payload, color.dim);
 qrcode.generate(payload, { small: true }, (qr) => {

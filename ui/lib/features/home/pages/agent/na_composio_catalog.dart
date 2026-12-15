@@ -7,8 +7,8 @@ import 'package:url_launcher/url_launcher.dart';
 import 'package:ui/services/agent_runtime_service.dart';
 import 'package:ui/theme/theme_context.dart';
 import 'package:ui/widgets/common_app_bar.dart';
-import 'package:ui/widgets/omni_adaptive_layout.dart';
-import 'package:ui/widgets/omni_circle_button.dart';
+import 'package:ui/widgets/clawbot_adaptive_layout.dart';
+import 'package:ui/widgets/clawbot_circle_button.dart';
 
 typedef NaComposioRequest = Future<Map<String, dynamic>> Function(
   String operation,
@@ -79,7 +79,7 @@ class _NaComposioCatalogPageState extends State<NaComposioCatalogPage>
         error.message?.trim().isNotEmpty == true) {
       return error.message!.trim();
     }
-    return formatAgentRuntimeErrorForUser(error, fallback: '暂时无法完成操作，请刷新后重试。');
+    return formatAgentRuntimeErrorForUser(error, fallback: 'The action could not be completed. Refresh and try again.');
   }
 
   Future<void> _reload() async {
@@ -104,7 +104,7 @@ class _NaComposioCatalogPageState extends State<NaComposioCatalogPage>
       } catch (_) {
         // Provider inventory failure is separate from a changed Na owner.
         await widget.request('status', {});
-        inventoryError = '账号状态暂不可用，仍可浏览应用目录。';
+        inventoryError = 'The account status is temporarily unavailable and you can still browse the app directory.';
       }
       final response = await widget.request('composio.catalog', {
         'query': _search.text.trim(),
@@ -222,7 +222,7 @@ class _NaComposioCatalogPageState extends State<NaComposioCatalogPage>
           'toolkit': slug,
           'accountId': choice.disconnectAccount,
         });
-        if (mounted) _notice(result['warning']?.toString() ?? '账号已断开。');
+        if (mounted) _notice(result['warning']?.toString() ?? 'The account has been broken.');
         return;
       }
       final enabled = _enabled;
@@ -253,11 +253,11 @@ class _NaComposioCatalogPageState extends State<NaComposioCatalogPage>
         _settings = _map(response['settings']);
       }
       if (choice.disable) {
-        _notice('已停止 Na 使用此应用，已有账号授权未被移除。');
+        _notice('Na has stopped using this application, and the account license has not been removed.');
         return;
       }
       if (card['noAuth'] == true) {
-        _notice('应用已启用，无需账号授权。');
+        _notice('The application is enabled and does not require an account authorization.');
         return;
       }
       final result = await widget.request('composio.authorize', {
@@ -266,7 +266,7 @@ class _NaComposioCatalogPageState extends State<NaComposioCatalogPage>
       });
       if (!mounted) return;
       if (result['noAuth'] == true) {
-        _notice('此应用无需账号授权。');
+        _notice('This application does not require an account authorization.');
         return;
       }
       final url = Uri.tryParse(result['url']?.toString() ?? '');
@@ -278,12 +278,12 @@ class _NaComposioCatalogPageState extends State<NaComposioCatalogPage>
           url.hasQuery ||
           url.hasFragment ||
           !RegExp(r'^/link/[A-Za-z0-9_-]+/?$').hasMatch(url.path)) {
-        throw StateError('服务返回了不受支持的授权地址。');
+        throw StateError('The service returned an unsupported authorization address.');
       }
       if (!await launchUrl(url, mode: LaunchMode.externalApplication)) {
-        throw StateError('无法打开授权页，请稍后重试。');
+        throw StateError('Unable to open the authorization page, please try again later.');
       }
-      if (mounted) _notice('完成授权后返回，账号状态会自动刷新。');
+      if (mounted) _notice('After completing the authorization, the account status will be refreshed automatically.');
     } catch (error) {
       if (mounted) {
         setState(() {
@@ -313,16 +313,16 @@ class _NaComposioCatalogPageState extends State<NaComposioCatalogPage>
         ...(card['categories'] as List? ?? []).whereType<String>(),
     }.toList()..sort();
     return Scaffold(
-      backgroundColor: context.omniPalette.pageBackground,
+      backgroundColor: context.clawbotPalette.pageBackground,
       appBar: CommonAppBar(
         primary: true,
-        title: '所有应用',
+        title: 'All applications',
         onBackPressed: () => Navigator.of(context).pop(),
         actions: [
           Padding(
             padding: const EdgeInsets.only(right: 12),
-            child: OmniCircleButton(
-              tooltip: '刷新应用目录',
+            child: ClawBotCircleButton(
+              tooltip: 'Refresh the application directory',
               onPressed: _busy != null || _loading ? null : _reload,
               icon: LucideIcons.refreshCw,
             ),
@@ -331,7 +331,7 @@ class _NaComposioCatalogPageState extends State<NaComposioCatalogPage>
       ),
       body: SafeArea(
         top: false,
-        child: OmniContentWidth(
+        child: ClawBotContentWidth(
           child: Column(
             children: [
               Padding(
@@ -342,7 +342,7 @@ class _NaComposioCatalogPageState extends State<NaComposioCatalogPage>
                   enabled: _busy == null,
                   onChanged: _searchChanged,
                   decoration: const InputDecoration(
-                    hintText: '搜索应用名称或用途',
+                    hintText: 'Search for application name or use',
                     prefixIcon: Icon(LucideIcons.search, size: 19),
                   ),
                 ),
@@ -353,7 +353,7 @@ class _NaComposioCatalogPageState extends State<NaComposioCatalogPage>
                   children: [
                     Expanded(
                       child: Text(
-                        _source == 'curated' ? '常用应用 · 目录暂不可用' : '$_total 个应用',
+                        _source == 'curated' ? 'Commonly used applications · The directory is temporarily unavailable' : '$_total One application',
                         style: Theme.of(context).textTheme.bodySmall,
                       ),
                     ),
@@ -362,7 +362,7 @@ class _NaComposioCatalogPageState extends State<NaComposioCatalogPage>
                       value: _category,
                       underline: const SizedBox.shrink(),
                       items: [
-                        const DropdownMenuItem(value: '', child: Text('全部分类')),
+                        const DropdownMenuItem(value: '', child: Text('All categories')),
                         for (final category in categories)
                           DropdownMenuItem(
                             value: category,
@@ -388,10 +388,10 @@ class _NaComposioCatalogPageState extends State<NaComposioCatalogPage>
                 Padding(
                   padding: const EdgeInsets.fromLTRB(18, 8, 18, 8),
                   child: Text(
-                    _error ?? _inventoryError ?? '目录尚未完整加载，可稍后刷新。',
+                    _error ?? _inventoryError ?? 'The directory is not yet fully loaded and can be refreshed later.',
                     style: TextStyle(
                       color: _error == null
-                          ? context.omniPalette.textSecondary
+                          ? context.clawbotPalette.textSecondary
                           : Theme.of(context).colorScheme.error,
                     ),
                   ),
@@ -415,12 +415,12 @@ class _NaComposioCatalogPageState extends State<NaComposioCatalogPage>
                                   onPressed: _loading || _busy != null
                                       ? null
                                       : () => _loadPage(append: true),
-                                  child: const Text('加载更多应用'),
+                                  child: const Text('Load more applications'),
                                 )
                               : Text(
                                   _cards.isEmpty && !_loading
-                                      ? '没有找到匹配的应用。'
-                                      : '启用应用后再连接账号；每次操作仍遵循 Na 的授权设置。',
+                                      ? 'No matching applications have been found.'
+                                      : 'Enable the application and then connect to the account; each operation still follows Na\'s authorization settings.',
                                   style: Theme.of(context).textTheme.bodySmall,
                                 ),
                         );
@@ -435,13 +435,13 @@ class _NaComposioCatalogPageState extends State<NaComposioCatalogPage>
                           .length;
                       final enabled = _enabled.contains(slug);
                       final status = card['noAuth'] == true
-                          ? (enabled ? '已启用 · 无需授权' : '无需账号授权')
+                          ? (enabled ? 'Enabled · No authorization required' : 'No account authorization required')
                           : active > 0
-                          ? '$active 个账号已连接'
+                          ? '$active One account is connected.'
                           : accounts.isNotEmpty
-                          ? '账号需要重新授权'
+                          ? 'The account needs to be reauthorized.'
                           : enabled
-                          ? '已启用 · 尚未连接'
+                          ? 'Enabled · Not yet connected'
                           : '';
                       return ListTile(
                         key: Key('na-composio-card-$slug'),
@@ -467,8 +467,8 @@ class _NaComposioCatalogPageState extends State<NaComposioCatalogPage>
                                     color:
                                         active > 0 ||
                                             enabled && card['noAuth'] == true
-                                        ? context.omniPalette.textPrimary
-                                        : context.omniPalette.textSecondary,
+                                        ? context.clawbotPalette.textPrimary
+                                        : context.clawbotPalette.textSecondary,
                                   ),
                                 ),
                               ),
@@ -605,21 +605,21 @@ class _ConnectionDialogState extends State<_ConnectionDialog> {
             Text(widget.card['description']?.toString() ?? ''),
             const SizedBox(height: 16),
             if (noAuth)
-              const Text('此应用无需连接账号。启用后，操作仍遵循 Na 的授权设置。')
+              const Text('This application does not require an account connection. After activation, the operation still follows Na\'s authorization settings.')
             else ...[
               DropdownButtonFormField<String>(
                 key: const Key('na-composio-auth-config'),
                 initialValue: _config,
-                decoration: const InputDecoration(labelText: '授权配置'),
+                decoration: const InputDecoration(labelText: 'Authorized configuration'),
                 isExpanded: true,
                 items: [
-                  const DropdownMenuItem(value: '', child: Text('自动选择（推荐）')),
+                  const DropdownMenuItem(value: '', child: Text('Automatic selection (recommended)')),
                   if (_config.isNotEmpty &&
                       !configs.any((value) => value['id'] == _config))
                     DropdownMenuItem(
                       value: _config,
                       child: Text(
-                        '当前配置 · $_config',
+                        'Current configuration · $_config',
                         overflow: TextOverflow.ellipsis,
                       ),
                     ),
@@ -645,8 +645,8 @@ class _ConnectionDialogState extends State<_ConnectionDialog> {
                 controller: _alias,
                 maxLength: 80,
                 decoration: InputDecoration(
-                  labelText: widget.accounts.isEmpty ? '账号名称（可选）' : '新账号名称',
-                  hintText: '例如：工作账号',
+                  labelText: widget.accounts.isEmpty ? 'Account name (optional)' : 'Name of new account',
+                  hintText: 'For example, the work account',
                 ),
               ),
               for (final account in widget.accounts)
@@ -668,7 +668,7 @@ class _ConnectionDialogState extends State<_ConnectionDialog> {
                             disconnectAccount: account['id'].toString(),
                           ),
                         ),
-                        child: const Text('断开此账号'),
+                        child: const Text('Disconnect this account'),
                       ),
                     ],
                   ),
@@ -681,9 +681,9 @@ class _ConnectionDialogState extends State<_ConnectionDialog> {
         if (widget.enabled)
           TextButton(
             onPressed: () => _finish(const _ConnectionChoice(disable: true)),
-            child: const Text('停用应用'),
+            child: const Text('Disable the application'),
           ),
-        TextButton(onPressed: () => _finish(null), child: const Text('取消')),
+        TextButton(onPressed: () => _finish(null), child: const Text('Cancel')),
         FilledButton(
           onPressed: () => _finish(
             _ConnectionChoice(
@@ -693,10 +693,10 @@ class _ConnectionDialogState extends State<_ConnectionDialog> {
           ),
           child: Text(
             noAuth
-                ? '启用应用'
+                ? 'Enable the application'
                 : widget.accounts.isEmpty
-                ? '启用并连接'
-                : '连接另一个账号',
+                ? 'Enabled and connected'
+                : 'Connect to another account.',
           ),
         ),
       ],

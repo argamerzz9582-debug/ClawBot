@@ -29,7 +29,7 @@ void main() {
     final messenger =
         TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
     messenger.setMockMethodCallHandler(
-      const MethodChannel('cn.com.omnimind.bot/AssistCoreEvent'),
+      const MethodChannel('com.clawbot.ai/AssistCoreEvent'),
       (call) async =>
           call.method == 'getSceneModelBindings' ? [] : <String, dynamic>{},
     );
@@ -40,7 +40,7 @@ void main() {
       'VoicePlayback',
     ]) {
       messenger.setMockMethodCallHandler(
-        MethodChannel('cn.com.omnimind.bot/$name'),
+        MethodChannel('com.clawbot.ai/$name'),
         (_) async => <String, dynamic>{},
       );
     }

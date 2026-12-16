@@ -242,7 +242,7 @@ jobs:
         if: ${{ always() && !cancelled() && steps.gradle.outcome != 'skipped' }}
         run: |
           set +e
-          ReTerminal/gradlew --no-daemon --continue \
+          ReTerminal/gradlew -p ReTerminal --no-daemon --continue \
             :core:main:testDebugUnitTest \
             :core:resources:testDebugUnitTest \
             :core:terminal-emulator:testDebugUnitTest \

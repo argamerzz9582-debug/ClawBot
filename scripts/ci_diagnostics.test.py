@@ -216,6 +216,45 @@ class CiDiagnosticsTest(unittest.TestCase):
         self.assertEqual(calls[1][2]["output"]["title"], "ClawBot release APK verified")
         self.assertNotIn("text", calls[1][2]["output"])
 
+    def test_check_run_summary_labels_failure_log(self):
+        calls = []
+
+        def fake_api(token, method, url, payload=None):
+            calls.append((method, url, payload))
+            if method == "GET":
+                return {
+                    "jobs": [
+                        {"name": "build", "run_attempt": 1, "check_run_url": "https://api.github.com/repos/o/r/check-runs/7"},
+                    ]
+                }, {}
+            return None, {}
+
+        original = diag.api_request
+        diag.api_request = fake_api
+        saved = {k: diag.os.environ.get(k) for k in ("GITHUB_TOKEN", "GITHUB_RUN_ATTEMPT")}
+        diag.os.environ["GITHUB_TOKEN"] = "test-token"
+        diag.os.environ["GITHUB_RUN_ATTEMPT"] = "1"
+        try:
+            diag.publish_check_run_summary(
+                "o/r",
+                "99",
+                "build",
+                "ClawBot release verification failed",
+                "verification failed",
+                "Unexpected applicationId 'x'",
+                log_label="APK verification log",
+            )
+        finally:
+            diag.api_request = original
+            for key, value in saved.items():
+                if value is None:
+                    diag.os.environ.pop(key, None)
+                else:
+                    diag.os.environ[key] = value
+        text = calls[1][2]["output"]["text"]
+        self.assertTrue(text.startswith("### APK verification log\n"))
+        self.assertIn("Unexpected applicationId 'x'", text)
+
 
 
 

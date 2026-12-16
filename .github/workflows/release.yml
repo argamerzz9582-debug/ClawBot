@@ -307,76 +307,111 @@ jobs:
           EXPECTED_APPLICATION_ID: com.clawbot.ai
           SIGNING_SOURCE: ${{ steps.signing.outputs.source }}
         run: |
-          set -euo pipefail
+          set -uo pipefail
+          verify_log="${RUNNER_TEMP}/release-verify.log"
+          (
+            set -euo pipefail
 
-          apk="${RELEASE_ASSET_DIR}/ClawBot-${SAFE_REF_NAME}-standard.apk"
-          sha_file="${apk}.sha256"
-          manifest="${RELEASE_ASSET_DIR}/manifest.txt"
-          test -s "${apk}"
-          test -f "${sha_file}"
-          test -f "${manifest}"
+            apk="${RELEASE_ASSET_DIR}/ClawBot-${SAFE_REF_NAME}-standard.apk"
+            sha_file="${apk}.sha256"
+            manifest="${RELEASE_ASSET_DIR}/manifest.txt"
+            test -s "${apk}"
+            test -f "${sha_file}"
+            test -f "${manifest}"
 
-          size_bytes="$(wc -c < "${apk}" | tr -d ' ')"
-          if [[ "${size_bytes}" -le 0 ]]; then
-            echo "Release APK is empty: ${apk}" >&2
-            exit 1
-          fi
+            size_bytes="$(wc -c < "${apk}" | tr -d ' ')"
+            if [[ "${size_bytes}" -le 0 ]]; then
+              echo "Release APK is empty: ${apk}" >&2
+              exit 1
+            fi
 
-          expected_sha="$(awk '{print $1}' "${sha_file}")"
-          actual_sha="$(sha256sum "${apk}" | awk '{print $1}')"
-          if [[ "${expected_sha}" != "${actual_sha}" ]]; then
-            echo "SHA-256 mismatch for ${apk}: ${expected_sha} != ${actual_sha}" >&2
-            exit 1
-          fi
+            expected_sha="$(awk '{print $1}' "${sha_file}")"
+            actual_sha="$(sha256sum "${apk}" | awk '{print $1}')"
+            if [[ "${expected_sha}" != "${actual_sha}" ]]; then
+              echo "SHA-256 mismatch for ${apk}: ${expected_sha} != ${actual_sha}" >&2
+              exit 1
+            fi
 
-          aapt2="${ANDROID_SDK_ROOT}/build-tools/${ANDROID_BUILD_TOOLS_VERSION}/aapt2"
-          apksigner="${ANDROID_SDK_ROOT}/build-tools/${ANDROID_BUILD_TOOLS_VERSION}/apksigner"
-          badging="$("${aapt2}" dump badging "${apk}" | head -n 1)"
-          echo "Badging: ${badging}"
-          application_id="$(printf '%s' "${badging}" | sed -n "s/.*name='\([^']*\)'.*/\1/p")"
-          version_code="$(printf '%s' "${badging}" | sed -n "s/.*versionCode='\([^']*\)'.*/\1/p")"
-          version_name="$(printf '%s' "${badging}" | sed -n "s/.*versionName='\([^']*\)'.*/\1/p")"
-          if [[ "${application_id}" != "${EXPECTED_APPLICATION_ID}" ]]; then
-            echo "Unexpected applicationId '${application_id}' (expected ${EXPECTED_APPLICATION_ID})." >&2
-            exit 1
-          fi
+            aapt2="${ANDROID_SDK_ROOT}/build-tools/${ANDROID_BUILD_TOOLS_VERSION}/aapt2"
+            apksigner="${ANDROID_SDK_ROOT}/build-tools/${ANDROID_BUILD_TOOLS_VERSION}/apksigner"
+            for tool in "${aapt2}" "${apksigner}"; do
+              if [[ ! -x "${tool}" ]]; then
+                echo "Required Android build tool is not executable: ${tool}" >&2
+                exit 1
+              fi
+            done
 
-          cert_sha="$("${apksigner}" verify --print-certs "${apk}" | sed -n 's/.*SHA-256 digest: *\([0-9a-fA-F]*\).*/\1/p' | head -n 1)"
-          "${apksigner}" verify "${apk}"
+            # Never pipe aapt2/apksigner into `head` under `pipefail`: `head` exits after
+            # the first line, the producer dies with SIGPIPE (141), and verification
+            # aborts before printing any diagnostics. Capture full output to a file first.
+            badging_file="${RUNNER_TEMP}/release-badging.txt"
+            "${aapt2}" dump badging "${apk}" > "${badging_file}"
+            badging="$(sed -n '1p' "${badging_file}")"
+            echo "Badging: ${badging}"
+            application_id="$(printf '%s' "${badging}" | sed -n "s/.*name='\([^']*\)'.*/\1/p")"
+            version_code="$(printf '%s' "${badging}" | sed -n "s/.*versionCode='\([^']*\)'.*/\1/p")"
+            version_name="$(printf '%s' "${badging}" | sed -n "s/.*versionName='\([^']*\)'.*/\1/p")"
+            if [[ "${application_id}" != "${EXPECTED_APPLICATION_ID}" ]]; then
+              echo "Unexpected applicationId '${application_id}' (expected ${EXPECTED_APPLICATION_ID})." >&2
+              exit 1
+            fi
+            if [[ -z "${version_code}" || -z "${version_name}" ]]; then
+              echo "Could not read versionCode/versionName from APK badging." >&2
+              exit 1
+            fi
+            expected_version_name="${SAFE_REF_NAME#v}"
+            if [[ "${expected_version_name}" =~ ^[0-9]+\.[0-9]+\.[0-9]+(\.[0-9]+)?$ ]] && \
+               [[ "${version_name}" != "${expected_version_name}" ]]; then
+              echo "Unexpected versionName '${version_name}' (expected ${expected_version_name} for ${SAFE_REF_NAME})." >&2
+              exit 1
+            fi
 
-          {
-            printf 'application_id=%s\n' "${application_id}"
-            printf 'version_code=%s\n' "${version_code}"
-            printf 'version_name=%s\n' "${version_name}"
-            printf 'signing_source=%s\n' "${SIGNING_SOURCE}"
-            printf 'signer_cert_sha256=%s\n' "${cert_sha}"
-          } >> "${manifest}"
+            certs_file="${RUNNER_TEMP}/release-apksigner-certs.txt"
+            "${apksigner}" verify --print-certs "${apk}" > "${certs_file}"
+            cert_sha="$(awk '/SHA-256 digest:/ { sub(/.*SHA-256 digest: */, ""); print; exit }' "${certs_file}")"
+            "${apksigner}" verify "${apk}"
+            if [[ -z "${cert_sha}" ]]; then
+              echo "Could not read the signer certificate SHA-256 digest from apksigner." >&2
+              exit 1
+            fi
 
-          {
-            echo "application_id=${application_id}"
-            echo "version_name=${version_name}"
-            echo "version_code=${version_code}"
-            echo "size_bytes=${size_bytes}"
-            echo "sha256=${actual_sha}"
-            echo "cert_sha256=${cert_sha}"
-          } >> "$GITHUB_OUTPUT"
+            {
+              printf 'application_id=%s\n' "${application_id}"
+              printf 'version_code=%s\n' "${version_code}"
+              printf 'version_name=%s\n' "${version_name}"
+              printf 'signing_source=%s\n' "${SIGNING_SOURCE}"
+              printf 'signer_cert_sha256=%s\n' "${cert_sha}"
+            } >> "${manifest}"
 
-          summary="${RUNNER_TEMP/release-verification.md}"
-          {
-            echo "## Release APK verification"
-            echo
-            echo "| Property | Value |"
-            echo "| --- | --- |"
-            echo "| APK | \`$(basename "${apk}")\` |"
-            echo "| applicationId | \`${application_id}\` |"
-            echo "| versionName / versionCode | \`${version_name}\` / \`${version_code}\` |"
-            echo "| Size | ${size_bytes} bytes |"
-            echo "| SHA-256 | \`${actual_sha}\` |"
-            echo "| Signing source | \`${SIGNING_SOURCE}\` |"
-            echo "| Signer certificate SHA-256 | \`${cert_sha}\` |"
-          } > "${summary}"
-          cat "${summary}"
-          find "${RELEASE_ASSET_DIR}" -maxdepth 1 -type f -print | sort
+            {
+              echo "application_id=${application_id}"
+              echo "version_name=${version_name}"
+              echo "version_code=${version_code}"
+              echo "size_bytes=${size_bytes}"
+              echo "sha256=${actual_sha}"
+              echo "cert_sha256=${cert_sha}"
+            } >> "$GITHUB_OUTPUT"
+
+            summary="${RUNNER_TEMP}/release-verification.md"
+            {
+              echo "## Release APK verification"
+              echo
+              echo "| Property | Value |"
+              echo "| --- | --- |"
+              echo "| APK | \`$(basename "${apk}")\` |"
+              echo "| applicationId | \`${application_id}\` |"
+              echo "| versionName / versionCode | \`${version_name}\` / \`${version_code}\` |"
+              echo "| Size | ${size_bytes} bytes |"
+              echo "| SHA-256 | \`${actual_sha}\` |"
+              echo "| Signing source | \`${SIGNING_SOURCE}\` |"
+              echo "| Signer certificate SHA-256 | \`${cert_sha}\` |"
+            } > "${summary}"
+            cat "${summary}"
+            find "${RELEASE_ASSET_DIR}" -maxdepth 1 -type f -print | sort
+          ) > "${verify_log}" 2>&1
+          status=$?
+          cat "${verify_log}"
+          exit "${status}"
 
       # A tagged/manual release already uploads the same files to the GitHub
       # Release below. Keep the artifact-only manual mode, but do not pay for
@@ -598,6 +633,8 @@ jobs:
         run: |
           set -uo pipefail
           summary_file="${RUNNER_TEMP}/check-run-summary.md"
+          log_file="${RUNNER_TEMP}/release-build.log"
+          log_label="Build log tail"
           if [[ -f "${RUNNER_TEMP}/release-verification.md" ]]; then
             cp "${RUNNER_TEMP}/release-verification.md" "${summary_file}"
             {
@@ -613,10 +650,16 @@ jobs:
           else
             if [[ -f "${RUNNER_TEMP}/ci-release-build.md" ]]; then
               cp "${RUNNER_TEMP}/ci-release-build.md" "${summary_file}"
+              title="ClawBot release build failed"
+            elif [[ -s "${RUNNER_TEMP}/release-verify.log" ]]; then
+              echo "Release APK built, but APK verification failed. The verification output is attached below." > "${summary_file}"
+              log_file="${RUNNER_TEMP}/release-verify.log"
+              log_label="APK verification log"
+              title="ClawBot release verification failed"
             else
               echo "Release workflow failed before APK verification completed." > "${summary_file}"
+              title="ClawBot release build failed"
             fi
-            title="ClawBot release build failed"
           fi
           python3 scripts/ci_diagnostics.py check-run-summary \
             --repo "$GITHUB_REPOSITORY" \
@@ -624,4 +667,5 @@ jobs:
             --job "$GITHUB_JOB" \
             --title "$title" \
             --md "${summary_file}" \
-            --log "$RUNNER_TEMP/release-build.log"
+            --log "${log_file}" \
+            --log-label "${log_label}"

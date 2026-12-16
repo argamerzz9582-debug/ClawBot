@@ -769,7 +769,13 @@ def upsert_comments(repo: str, pr: int, bodies: list[str]) -> None:
 
 
 def publish_check_run_summary(
-    repo: str, run_id: str, job_name: str, title: str, md: str, log_tail: str
+    repo: str,
+    run_id: str,
+    job_name: str,
+    title: str,
+    md: str,
+    log_tail: str,
+    log_label: str = "Build log tail",
 ) -> None:
     token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
     if not token:
@@ -793,7 +799,7 @@ def publish_check_run_summary(
     output: dict[str, str] = {"title": title, "summary": summary}
     if log_tail.strip():
         tail = log_tail[-55_000:]
-        output["text"] = f"### Build log tail\n\n```text\n{tail}\n```"
+        output["text"] = f"### {log_label}\n\n```text\n{tail}\n```"
     api_request(token, "PATCH", target["check_run_url"], {"output": output})
     print(f"Published check-run summary to {target['check_run_url']}.")
 
@@ -840,6 +846,7 @@ def main(argv: list[str] | None = None) -> int:
     cs.add_argument("--title", required=True)
     cs.add_argument("--md", type=Path, required=True)
     cs.add_argument("--log", type=Path)
+    cs.add_argument("--log-label", default="Build log tail")
 
     args = parser.parse_args(argv)
     if args.command == "flutter-test":
@@ -902,6 +909,7 @@ def main(argv: list[str] | None = None) -> int:
             args.title,
             args.md.read_text(encoding="utf-8"),
             log_tail,
+            log_label=args.log_label,
         )
         return 0
     return 2

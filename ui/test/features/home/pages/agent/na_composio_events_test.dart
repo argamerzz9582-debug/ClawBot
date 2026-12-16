@@ -64,11 +64,10 @@ void main() {
 
   void expectNoTestException(WidgetTester tester) {
     final exception = tester.takeException();
-    expect(
-      exception,
-      isNull,
-      reason: exception is FlutterError ? exception.toStringDeep() : null,
-    );
+    if (exception is FlutterError) {
+      debugPrint('Composio rendering error:\n${exception.toStringDeep()}');
+    }
+    expect(exception, isNull);
   }
 
   Future<void> tap(WidgetTester tester, Finder target) async {

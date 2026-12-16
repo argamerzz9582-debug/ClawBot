@@ -259,6 +259,18 @@ class CiDiagnosticsRenderFlexTest(unittest.TestCase):
         self.assertIn("na_composio_page.dart:412:12", focused)
         self.assertLessEqual(len(focused), 1100)
 
+    def test_headline_only_overflow_preserves_assertion_context(self):
+        out = (
+            "Expected: null\n"
+            "Actual: FlutterError:<A RenderFlex overflowed by 51 pixels on the right.>\n"
+            "Which: is not null\n"
+        )
+        self.assertEqual(diag.renderflex_creator(out), [])
+        focused = diag.focus_output(out)
+        self.assertIn("Expected: null", focused)
+        self.assertIn("Actual: FlutterError", focused)
+        self.assertIn("Which: is not null", focused)
+
 
 class CiDiagnosticsOverflowSitesTest(unittest.TestCase):
     def test_renderflex_locations_from_stderr(self):

@@ -1460,7 +1460,9 @@ void main() {
       );
       await tester.pump();
 
-      expect(find.textContaining('Writing file'), findsOneWidget);
+      final acpLabel = find.byKey(const ValueKey('acp-processing-label'));
+      expect(acpLabel, findsOneWidget);
+      expect(tester.widget<Text>(acpLabel).data, startsWith('Writing file'));
       expect(find.text('draft.md'), findsOneWidget);
     },
   );

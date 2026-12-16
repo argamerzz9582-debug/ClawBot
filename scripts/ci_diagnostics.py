@@ -112,13 +112,14 @@ def renderflex_creator(out: str) -> list[str]:
 
     Uncaught rendering errors are forwarded through JSONL print events and
     stderr with the full creator tree. Tests that consume the error through
-    ``tester.takeException()`` must include ``FlutterError.toStringDeep()`` in
-    their assertion reason if they want the same diagnostics.
+    ``tester.takeException()`` should ``debugPrint`` the deep error if they
+    want the same diagnostics.
     """
     if "RenderFlex overflowed" not in out and "relevant error-causing widget" not in out:
         return []
     lines = out.splitlines()
     kept: list[str] = []
+    saw_creator = False
     for i, ln in enumerate(lines):
         stripped = ln.strip()
         if "RenderFlex overflowed" in ln:
@@ -133,14 +134,19 @@ def renderflex_creator(out: str) -> list[str]:
         ):
             kept.append(stripped[:200])
         if "relevant error-causing widget" in ln:
+            saw_creator = True
             for follow in lines[i : i + 4]:
                 s = follow.strip()
                 if s and not s.startswith("╞") and not s.startswith("═"):
                     kept.append(s[:220])
-    for frame in repo_source_frames(out, limit=4):
-        if "ui/lib/" in frame and frame not in kept:
+    product_frames = [frame for frame in repo_source_frames(out, limit=4) if "ui/lib/" in frame]
+    for frame in product_frames:
+        if frame not in kept:
             kept.append(frame[:220])
-    return kept
+    # A one-line takeException() summary is not a creator dump. Let the normal
+    # output focuser preserve Expected/Actual/context instead of replacing it
+    # with just the RenderFlex headline.
+    return kept if saw_creator or product_frames else []
 
 
 def renderflex_locations(*texts: str) -> list[str]:

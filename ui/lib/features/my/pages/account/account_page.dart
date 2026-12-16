@@ -1293,15 +1293,21 @@ class _AccountPageState extends State<AccountPage> {
               ),
             ],
           );
-          if (!widget.fitAuthContent &&
-              constraints.hasBoundedHeight &&
-              constraints.maxHeight < 120) {
-            // A keyboard opening in an embedded tutorial pane can briefly
-            // leave less height than the fixed mode selector. Keep the whole
-            // auth surface scrollable instead of overflowing that short frame.
+          if (!widget.fitAuthContent && constraints.hasBoundedHeight) {
+            final compact = constraints.maxHeight < 120;
+            // Keep this wrapper in the tree at every height: conditionally
+            // adding it when the keyboard opens detaches PageView and resets
+            // its controller to the login page. Only the viewport height and
+            // outer scroll physics change during a short keyboard frame.
             return SingleChildScrollView(
-              key: const Key('account-auth-compact-scroll'),
-              child: SizedBox(height: 240, child: form),
+              key: const Key('account-auth-viewport-scroll'),
+              physics: compact
+                  ? const ClampingScrollPhysics()
+                  : const NeverScrollableScrollPhysics(),
+              child: SizedBox(
+                height: compact ? 240 : constraints.maxHeight,
+                child: form,
+              ),
             );
           }
           return form;

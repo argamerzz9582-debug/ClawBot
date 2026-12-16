@@ -99,7 +99,7 @@ object PrivilegedActionPolicy {
         ),
         CommandBlockRule(
             Regex(
-                """(^|[;&|()\s])am\s+force-stop\s+cn\.com\.clawbot\.bot(?:\.[A-Za-z0-9._-]+)?(?=($|[;&|()\s]))""",
+                """(^|[;&|()\s])am\s+force-stop\s+com\.clawbot\.ai(?:\.[A-Za-z0-9._-]+)?(?=($|[;&|()\s]))""",
                 RegexOption.IGNORE_CASE
             ),
             "Force-stopping the host app would disable its accessibility service."

@@ -199,7 +199,7 @@ jobs:
         if: ${{ always() && !cancelled() && steps.flutter-test.outcome != 'skipped' }}
         run: |
           set +e
-          ./gradlew --no-daemon --parallel --build-cache --max-workers=2 \
+          ./gradlew --no-daemon --parallel --build-cache --max-workers=2 --continue \
             -Dorg.gradle.jvmargs="-Xmx4g -Dfile.encoding=UTF-8 --enable-native-access=ALL-UNNAMED" \
             :app:testDevelopStandardDebugUnitTest \
             :app:lintDevelopStandardDebug \
@@ -227,7 +227,10 @@ jobs:
         if: ${{ always() && !cancelled() && steps.gradle.outcome != 'skipped' }}
         run: |
           set +e
-          ./gradlew -p ReTerminal --no-daemon testFdroidDebugUnitTest \
+          ./gradlew -p ReTerminal --no-daemon --continue \
+            :core:main:testDebugUnitTest \
+            :core:resources:testDebugUnitTest \
+            :core:terminal-emulator:testDebugUnitTest \
             > "$RUNNER_TEMP/reterminal.log" 2>&1
           status=$?
           set -e

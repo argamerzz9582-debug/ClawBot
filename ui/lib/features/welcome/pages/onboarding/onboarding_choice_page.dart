@@ -302,7 +302,10 @@ class _OnboardingChoicePageState extends State<OnboardingChoicePage> {
                       TickerMode(
                         enabled: _flow.page == TutorialPage.provider,
                         child: _flow.isVisited(TutorialPage.provider)
-                            ? const OnboardingProviderPage()
+                            ? OnboardingProviderPage(
+                                keyboardVisible:
+                                    MediaQuery.viewInsetsOf(context).bottom > 0,
+                              )
                             : const SizedBox.shrink(),
                       ),
                       AnimatedSwitcher(

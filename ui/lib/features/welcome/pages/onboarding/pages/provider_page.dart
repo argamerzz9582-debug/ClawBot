@@ -7,11 +7,17 @@ import '../widgets/onboarding_page_scaffold.dart';
 
 /// Sign in or register directly inside the tutorial, using the shared auth form.
 class OnboardingProviderPage extends StatelessWidget {
-  const OnboardingProviderPage({super.key});
+  const OnboardingProviderPage({super.key, this.keyboardVisible = false});
+
+  /// Keyboard state read above the enclosing [Scaffold]. A resizing Scaffold
+  /// strips the bottom view inset from its body's MediaQuery, so reading
+  /// `MediaQuery.viewInsetsOf` inside this page always reports zero.
+  final bool keyboardVisible;
 
   @override
   Widget build(BuildContext context) {
-    final keyboardVisible = MediaQuery.viewInsetsOf(context).bottom > 0;
+    final hideIntro =
+        keyboardVisible || MediaQuery.viewInsetsOf(context).bottom > 0;
     return Align(
       alignment: Alignment.topCenter,
       child: ConstrainedBox(
@@ -19,7 +25,7 @@ class OnboardingProviderPage extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            if (!keyboardVisible)
+            if (!hideIntro)
               Padding(
                 padding: const EdgeInsets.fromLTRB(20, 20, 20, 12),
                 child: Column(

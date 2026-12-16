@@ -608,21 +608,31 @@ class _NaComposioEventsPageState extends State<NaComposioEventsPage> {
                   ],
                 ),
                 const Divider(height: 32),
-                Row(
-                  children: [
-                    Expanded(
-                      child: Text(
-                        'Event Subscriptions',
-                        style: Theme.of(context).textTheme.titleMedium,
-                      ),
-                    ),
-                    TextButton(
+                LayoutBuilder(
+                  builder: (context, constraints) {
+                    final title = Text(
+                      'Event Subscriptions',
+                      style: Theme.of(context).textTheme.titleMedium,
+                    );
+                    final syncButton = TextButton(
                       onPressed: _disabled
                           ? null
                           : () => _mutate('composio.events.reconcile'),
                       child: const Text('Synchronized upstream state'),
-                    ),
-                  ],
+                    );
+                    // The sync label alone is wider than a phone's content
+                    // column; stacking keeps the title readable and lets the
+                    // button label wrap instead of overflowing the row.
+                    if (constraints.maxWidth < 560) {
+                      return Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [title, syncButton],
+                      );
+                    }
+                    return Row(
+                      children: [Expanded(child: title), syncButton],
+                    );
+                  },
                 ),
                 if (_triggers.isEmpty)
                   const Padding(

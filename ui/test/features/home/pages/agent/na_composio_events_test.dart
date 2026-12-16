@@ -50,6 +50,27 @@ void main() {
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
+    // takeException() returns only the stripped summary for rendering errors;
+    // capture the first full diagnostic (creator and constraints) at report
+    // time so CI overflow failures name the exact offending widget.
+    var reportedRenderingError = false;
+    final previousOnError = FlutterError.onError;
+    FlutterError.onError = (details) {
+      if (!reportedRenderingError) {
+        reportedRenderingError = true;
+        final diagnostics = details.informationCollector
+            ?.call()
+            .map((node) => node.toStringDeep())
+            .join('\n');
+        debugPrint(
+          'Composio rendering error:\n'
+          '${details.exceptionAsString()}\n'
+          '${diagnostics ?? ''}',
+        );
+      }
+      previousOnError?.call(details);
+    };
+    addTearDown(() => FlutterError.onError = previousOnError);
     await tester.pumpWidget(
       MaterialApp(
         theme: AppTheme.lightTheme,
@@ -63,11 +84,7 @@ void main() {
   }
 
   void expectNoTestException(WidgetTester tester) {
-    final exception = tester.takeException();
-    if (exception is FlutterError) {
-      debugPrint('Composio rendering error:\n${exception.toStringDeep()}');
-    }
-    expect(exception, isNull);
+    expect(tester.takeException(), isNull);
   }
 
   Future<void> tap(WidgetTester tester, Finder target) async {

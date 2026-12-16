@@ -64,9 +64,8 @@ if [[ "${needs_kotlin_check}" == true ]]; then
     gradle_cmd=("./gradlew.bat")
   fi
 
-  echo "[pre-commit] kotlin compile check (:app:compileDevelopStandardDebugKotlin, :app:compileDevelopStandardDebugKotlin)..."
+  echo "[pre-commit] kotlin compile check (:app:compileDevelopStandardDebugKotlin)..."
   "${gradle_cmd[@]}" --no-daemon \
-    :app:compileDevelopStandardDebugKotlin \
     :app:compileDevelopStandardDebugKotlin \
     -x :flutter:compileFlutterBuildDebug
 fi

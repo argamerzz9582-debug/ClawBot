@@ -13,6 +13,9 @@ on:
 
 permissions:
   contents: write
+  # Publish build/APK verification results to the check run so they are readable
+  # through api.github.com without downloading raw Actions logs.
+  checks: write
 
 concurrency:
   group: release-${{ github.workflow }}-${{ github.ref }}
@@ -232,52 +235,147 @@ jobs:
           echo "ANDROID_NDK_HOME=$ANDROID_SDK_ROOT/ndk/${{ env.NDK_VERSION }}" >> "$GITHUB_ENV"
           echo "ANDROID_NDK_ROOT=$ANDROID_SDK_ROOT/ndk/${{ env.NDK_VERSION }}" >> "$GITHUB_ENV"
 
-      - name: Decode release keystore
+      - name: Prepare release signing
+        id: signing
         shell: bash
         env:
           RELEASE_KEYSTORE_B64: ${{ secrets.RELEASE_KEYSTORE }}
+          RELEASE_PASSWORD: ${{ secrets.RELEASE_PASSWORD }}
+          RELEASE_KEY_ALIAS: ${{ secrets.RELEASE_KEY_ALIAS }}
         run: |
           set -euo pipefail
 
-          if [[ -z "${RELEASE_KEYSTORE_B64}" ]]; then
-            echo "Missing RELEASE_KEYSTORE secret." >&2
-            exit 1
+          keystore_path="${RUNNER_TEMP}/release.jks"
+          if [[ -n "${RELEASE_KEYSTORE_B64}" && -n "${RELEASE_PASSWORD}" && -n "${RELEASE_KEY_ALIAS}" ]]; then
+            printf '%s' "${RELEASE_KEYSTORE_B64}" | base64 --decode > "${keystore_path}"
+            signing_source="repository-secrets"
+            key_alias="${RELEASE_KEY_ALIAS}"
+          else
+            echo "::notice::RELEASE_KEYSTORE/RELEASE_PASSWORD/RELEASE_KEY_ALIAS are not all configured; generating a per-build CI signing key. Provision all three secrets for upgrade-compatible production signing."
+            RELEASE_PASSWORD="$(openssl rand -hex 24)"
+            key_alias="clawbot-ci"
+            keytool -genkeypair -noprompt \
+              -keystore "${keystore_path}" \
+              -storepass "${RELEASE_PASSWORD}" \
+              -keypass "${RELEASE_PASSWORD}" \
+              -alias "${key_alias}" \
+              -keyalg RSA -keysize 2048 -validity 10000 \
+              -dname "CN=ClawBot CI, OU=CI, O=ClawBot, C=US" >/dev/null 2>&1
+            signing_source="ephemeral-ci-key"
           fi
-
-          printf '%s' "${RELEASE_KEYSTORE_B64}" | base64 --decode > "${RUNNER_TEMP}/release.jks"
-          chmod 600 "${RUNNER_TEMP}/release.jks"
+          chmod 600 "${keystore_path}"
+          echo "source=${signing_source}" >> "$GITHUB_OUTPUT"
+          {
+            echo "CLAWBOT_RELEASE_STORE_FILE=${keystore_path}"
+            echo "CLAWBOT_RELEASE_STORE_PWD=${RELEASE_PASSWORD}"
+            echo "CLAWBOT_RELEASE_KEY_ALIAS=${key_alias}"
+            echo "CLAWBOT_RELEASE_KEY_PWD=${RELEASE_PASSWORD}"
+          } >> "$GITHUB_ENV"
 
       - name: Build production release APKs
+        id: build
         shell: bash
         env:
           RELEASE_REF_NAME: ${{ steps.release_ref.outputs.artifact_ref_name }}
           RELEASE_ASSET_DIR: ${{ steps.artifacts.outputs.dir }}
           GRADLE_OPTS: >-
             -Dorg.gradle.jvmargs=-Xmx5g -XX:MaxMetaspaceSize=1g -Dfile.encoding=UTF-8 --enable-native-access=ALL-UNNAMED
-          CLAWBOT_RELEASE_STORE_FILE: ${{ runner.temp }}/release.jks
-          CLAWBOT_RELEASE_STORE_PWD: ${{ secrets.RELEASE_PASSWORD }}
-          CLAWBOT_RELEASE_KEY_ALIAS: ${{ secrets.RELEASE_KEY_ALIAS }}
-          CLAWBOT_RELEASE_KEY_PWD: ${{ secrets.RELEASE_PASSWORD }}
         run: |
-          set -euo pipefail
+          set -uo pipefail
 
           bash scripts/build-local-release.sh \
             --edition standard \
             --tag "${RELEASE_REF_NAME}" \
             --out-dir "${RELEASE_ASSET_DIR}" \
-            --non-interactive
+            --non-interactive > "$RUNNER_TEMP/release-build.log" 2>&1
+          status=$?
+          cat "$RUNNER_TEMP/release-build.log"
+          if [[ "$status" -ne 0 ]]; then
+            python3 scripts/ci_diagnostics.py gradle \
+              --log "$RUNNER_TEMP/release-build.log" \
+              --workspace "$GITHUB_WORKSPACE" \
+              --md-out "$RUNNER_TEMP/ci-release-build.md" || true
+          fi
+          exit "$status"
 
-      - name: Verify release artifacts
+      - name: Verify release artifacts and APK identity
+        id: verify
         shell: bash
         env:
           RELEASE_ASSET_DIR: ${{ steps.artifacts.outputs.dir }}
           SAFE_REF_NAME: ${{ steps.release_ref.outputs.safe_ref_name }}
+          EXPECTED_APPLICATION_ID: com.clawbot.ai
+          SIGNING_SOURCE: ${{ steps.signing.outputs.source }}
         run: |
           set -euo pipefail
 
-          test -f "${RELEASE_ASSET_DIR}/ClawBot-${SAFE_REF_NAME}-standard.apk"
-          test -f "${RELEASE_ASSET_DIR}/ClawBot-${SAFE_REF_NAME}-standard.apk.sha256"
-          test -f "${RELEASE_ASSET_DIR}/manifest.txt"
+          apk="${RELEASE_ASSET_DIR}/ClawBot-${SAFE_REF_NAME}-standard.apk"
+          sha_file="${apk}.sha256"
+          manifest="${RELEASE_ASSET_DIR}/manifest.txt"
+          test -s "${apk}"
+          test -f "${sha_file}"
+          test -f "${manifest}"
+
+          size_bytes="$(wc -c < "${apk}" | tr -d ' ')"
+          if [[ "${size_bytes}" -le 0 ]]; then
+            echo "Release APK is empty: ${apk}" >&2
+            exit 1
+          fi
+
+          expected_sha="$(awk '{print $1}' "${sha_file}")"
+          actual_sha="$(sha256sum "${apk}" | awk '{print $1}')"
+          if [[ "${expected_sha}" != "${actual_sha}" ]]; then
+            echo "SHA-256 mismatch for ${apk}: ${expected_sha} != ${actual_sha}" >&2
+            exit 1
+          fi
+
+          aapt2="${ANDROID_SDK_ROOT}/build-tools/${ANDROID_BUILD_TOOLS_VERSION}/aapt2"
+          apksigner="${ANDROID_SDK_ROOT}/build-tools/${ANDROID_BUILD_TOOLS_VERSION}/apksigner"
+          badging="$("${aapt2}" dump badging "${apk}" | head -n 1)"
+          echo "Badging: ${badging}"
+          application_id="$(printf '%s' "${badging}" | sed -n "s/.*name='\([^']*\)'.*/\1/p")"
+          version_code="$(printf '%s' "${badging}" | sed -n "s/.*versionCode='\([^']*\)'.*/\1/p")"
+          version_name="$(printf '%s' "${badging}" | sed -n "s/.*versionName='\([^']*\)'.*/\1/p")"
+          if [[ "${application_id}" != "${EXPECTED_APPLICATION_ID}" ]]; then
+            echo "Unexpected applicationId '${application_id}' (expected ${EXPECTED_APPLICATION_ID})." >&2
+            exit 1
+          fi
+
+          cert_sha="$("${apksigner}" verify --print-certs "${apk}" | sed -n 's/.*SHA-256 digest: *\([0-9a-fA-F]*\).*/\1/p' | head -n 1)"
+          "${apksigner}" verify "${apk}"
+
+          {
+            printf 'application_id=%s\n' "${application_id}"
+            printf 'version_code=%s\n' "${version_code}"
+            printf 'version_name=%s\n' "${version_name}"
+            printf 'signing_source=%s\n' "${SIGNING_SOURCE}"
+            printf 'signer_cert_sha256=%s\n' "${cert_sha}"
+          } >> "${manifest}"
+
+          {
+            echo "application_id=${application_id}"
+            echo "version_name=${version_name}"
+            echo "version_code=${version_code}"
+            echo "size_bytes=${size_bytes}"
+            echo "sha256=${actual_sha}"
+            echo "cert_sha256=${cert_sha}"
+          } >> "$GITHUB_OUTPUT"
+
+          summary="${RUNNER_TEMP/release-verification.md}"
+          {
+            echo "## Release APK verification"
+            echo
+            echo "| Property | Value |"
+            echo "| --- | --- |"
+            echo "| APK | \`$(basename "${apk}")\` |"
+            echo "| applicationId | \`${application_id}\` |"
+            echo "| versionName / versionCode | \`${version_name}\` / \`${version_code}\` |"
+            echo "| Size | ${size_bytes} bytes |"
+            echo "| SHA-256 | \`${actual_sha}\` |"
+            echo "| Signing source | \`${SIGNING_SOURCE}\` |"
+            echo "| Signer certificate SHA-256 | \`${cert_sha}\` |"
+          } > "${summary}"
+          cat "${summary}"
           find "${RELEASE_ASSET_DIR}" -maxdepth 1 -type f -print | sort
 
       # A tagged/manual release already uploads the same files to the GitHub
@@ -294,12 +392,64 @@ jobs:
             ${{ steps.artifacts.outputs.dir }}/*.sha256
             ${{ steps.artifacts.outputs.dir }}/manifest.txt
 
+      - name: Prepare release notes
+        if: steps.release_ref.outputs.publish_release == 'true'
+        shell: bash
+        env:
+          RELEASE_TAG_NAME: ${{ steps.release_ref.outputs.release_tag_name }}
+          APK_NAME: ClawBot-${{ steps.release_ref.outputs.safe_ref_name }}-standard.apk
+          APK_SIZE: ${{ steps.verify.outputs.size_bytes }}
+          APK_SHA256: ${{ steps.verify.outputs.sha256 }}
+          APK_VERSION: ${{ steps.verify.outputs.version_name }}
+          APK_VERSION_CODE: ${{ steps.verify.outputs.version_code }}
+          APK_APPLICATION_ID: ${{ steps.verify.outputs.application_id }}
+          APK_CERT_SHA256: ${{ steps.verify.outputs.cert_sha256 }}
+          SIGNING_SOURCE: ${{ steps.signing.outputs.source }}
+        run: |
+          set -euo pipefail
+          notes="${RUNNER_TEMP}/release-notes.md"
+          {
+            echo "## ClawBot ${APK_VERSION} — rebrand & English localization"
+            echo
+            echo "This release completes the **OpenOmniBot → ClawBot** rebrand and the English-first localization of the Android and Flutter apps."
+            echo
+            echo "### Highlights"
+            echo "- **New identity & package:** applicationId/namespace migrated from \`cn.com.omnimind.bot\` to \`${APK_APPLICATION_ID}\`, with ClawBot naming across the app, Flutter UI, update Worker, scripts, and documentation."
+            echo "- **English-first UI:** user-visible Flutter and Android screens, dialogs, status messages, runtime/agent errors, and notifications localized to English (with Portuguese and Arabic ARB catalogs retained)."
+            echo "- **Verified build:** Flutter widget/unit tests, \`flutter analyze\`, Android unit tests, lint, debug APK, and release-signing regression checks run in GitHub Actions."
+            echo
+            echo "### Upgrade note"
+            echo "Because the applicationId changed from \`cn.com.omnimind.bot\` to \`${APK_APPLICATION_ID}\`, Android installs ClawBot as a **separate app** rather than an in-place upgrade of OmniMind/OpenOmniBot. Export any settings/data you need before uninstalling the old app."
+            if [[ "${SIGNING_SOURCE}" == "ephemeral-ci-key" ]]; then
+              echo
+              echo "> **Signing:** this build was signed with a per-build CI key because \`RELEASE_KEYSTORE\`/\`RELEASE_PASSWORD\`/\`RELEASE_KEY_ALIAS\` are not provisioned. Future builds signed with a different key must be uninstalled before reinstalling."
+            fi
+            echo
+            echo "### APK"
+            echo
+            echo "| Property | Value |"
+            echo "| --- | --- |"
+            echo "| File | \`${APK_NAME}\` |"
+            echo "| applicationId | \`${APK_APPLICATION_ID}\` |"
+            echo "| versionName / versionCode | \`${APK_VERSION}\` / \`${APK_VERSION_CODE}\` |"
+            echo "| Size | ${APK_SIZE} bytes |"
+            echo "| SHA-256 | \`${APK_SHA256}\` |"
+            echo "| Signer certificate SHA-256 | \`${APK_CERT_SHA256}\` |"
+            echo "| Source commit | \`${GITHUB_SHA}\` |"
+            echo
+            echo "Verify the download with: \`sha256sum ${APK_NAME}\` (or use the attached \`.apk.sha256\` and \`manifest.txt\`)."
+          } > "${notes}"
+          cat "${notes}"
+
       - name: Create GitHub Release
+        id: github_release
         if: steps.release_ref.outputs.publish_release == 'true'
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ steps.release_ref.outputs.release_tag_name }}
           target_commitish: ${{ github.sha }}
+          name: ClawBot ${{ steps.release_ref.outputs.artifact_ref_name }}
+          body_path: ${{ runner.temp }}/release-notes.md
           draft: ${{ steps.release_mode.outputs.draft == 'true' }}
           prerelease: ${{ steps.release_mode.outputs.prerelease == 'true' }}
           generate_release_notes: true
@@ -309,11 +459,18 @@ jobs:
             ${{ steps.artifacts.outputs.dir }}/ClawBot-${{ steps.release_ref.outputs.safe_ref_name }}-standard.apk.sha256
             ${{ steps.artifacts.outputs.dir }}/manifest.txt
 
+      # Backend publishing is explicit opt-in: never default to the legacy
+      # OmniMind backend, and never fail an already-published GitHub Release
+      # when no ClawBot backend is configured for this repository.
+      - name: Note skipped website backend publishing
+        if: steps.release_ref.outputs.publish_release == 'true' && vars.CLAWBOT_BACKEND_URL == ''
+        run: echo "::notice::CLAWBOT_BACKEND_URL is not set; skipping website backend asset/metadata publishing. The GitHub Release and APK are published."
+
       - name: Upload APKs to ClawBot website backend
-        if: steps.release_ref.outputs.publish_release == 'true'
+        if: steps.release_ref.outputs.publish_release == 'true' && vars.CLAWBOT_BACKEND_URL != ''
         shell: bash
         env:
-          APP_UPDATE_WORKER_URL: ${{ vars.CLAWBOT_BACKEND_URL || 'https://omnibot.omnimind.com.cn' }}
+          APP_UPDATE_WORKER_URL: ${{ vars.CLAWBOT_BACKEND_URL }}
           APP_UPDATE_WORKER_TOKEN: ${{ secrets.APP_UPDATE_WORKER_TOKEN }}
           RELEASE_TAG_NAME: ${{ steps.release_ref.outputs.release_tag_name }}
           RELEASE_ASSET_DIR: ${{ steps.artifacts.outputs.dir }}
@@ -355,10 +512,10 @@ jobs:
           done
 
       - name: Publish release tag to ClawBot website backend
-        if: steps.release_ref.outputs.publish_release == 'true'
+        if: steps.release_ref.outputs.publish_release == 'true' && vars.CLAWBOT_BACKEND_URL != ''
         shell: bash
         env:
-          APP_UPDATE_WORKER_URL: ${{ vars.CLAWBOT_BACKEND_URL || 'https://omnibot.omnimind.com.cn' }}
+          APP_UPDATE_WORKER_URL: ${{ vars.CLAWBOT_BACKEND_URL }}
           APP_UPDATE_WORKER_TOKEN: ${{ secrets.APP_UPDATE_WORKER_TOKEN }}
           RELEASE_TAG_NAME: ${{ steps.release_ref.outputs.release_tag_name }}
           RELEASE_TRACK: ${{ steps.release_mode.outputs.track }}
@@ -430,3 +587,41 @@ jobs:
             --header "Authorization: Bearer ${APP_UPDATE_WORKER_TOKEN}" \
             --header "Content-Type: application/json" \
             --data-binary @"${payload_file}"
+
+      - name: Publish build and APK verification summary to check run
+        if: ${{ always() && !cancelled() }}
+        shell: bash
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RELEASE_URL: ${{ steps.github_release.outputs.url }}
+          SAFE_REF_NAME: ${{ steps.release_ref.outputs.safe_ref_name }}
+        run: |
+          set -uo pipefail
+          summary_file="${RUNNER_TEMP}/check-run-summary.md"
+          if [[ -f "${RUNNER_TEMP}/release-verification.md" ]]; then
+            cp "${RUNNER_TEMP}/release-verification.md" "${summary_file}"
+            {
+              echo
+              echo "- Ref: \`${SAFE_REF_NAME}\` · commit \`${GITHUB_SHA}\`"
+              if [[ -n "${RELEASE_URL}" ]]; then
+                echo "- GitHub Release: ${RELEASE_URL}"
+              else
+                echo "- Artifact-only run: download \`release-apk-${SAFE_REF_NAME}\` from this workflow run."
+              fi
+            } >> "${summary_file}"
+            title="ClawBot release APK verified"
+          else
+            if [[ -f "${RUNNER_TEMP}/ci-release-build.md" ]]; then
+              cp "${RUNNER_TEMP}/ci-release-build.md" "${summary_file}"
+            else
+              echo "Release workflow failed before APK verification completed." > "${summary_file}"
+            fi
+            title="ClawBot release build failed"
+          fi
+          python3 scripts/ci_diagnostics.py check-run-summary \
+            --repo "$GITHUB_REPOSITORY" \
+            --run-id "$GITHUB_RUN_ID" \
+            --job "$GITHUB_JOB" \
+            --title "$title" \
+            --md "${summary_file}" \
+            --log "$RUNNER_TEMP/release-build.log"

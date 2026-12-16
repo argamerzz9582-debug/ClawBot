@@ -1,0 +1,187 @@
+#!/usr/bin/env python3
+import json
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import ci_diagnostics as diag
+
+
+class CiDiagnosticsTest(unittest.TestCase):
+    def test_flutter_machine_parsing_and_comment(self):
+        events = [
+            {"type": "suite", "suite": {"id": 0, "path": "/ws/ui/test/settings_test.dart"}},
+            {
+                "type": "testStart",
+                "test": {
+                    "id": 1,
+                    "name": "settings save shows confirmation",
+                    "suiteID": 0,
+                    "line": 42,
+                    "root_url": "file:///ws/ui/test/settings_test.dart",
+                },
+            },
+            {
+                "type": "testStart",
+                "test": {"id": 2, "name": "passing case", "suiteID": 0, "line": 10},
+            },
+            {"type": "testDone", "testID": 2, "result": "success", "hidden": False},
+            {
+                "type": "error",
+                "testID": 1,
+                "error": "Expected: exactly one matching candidate\n  Actual: _TextFinder:<zero>\n"
+                + "\n".join(f"frame {i} package:test internal" for i in range(50)),
+                "stackTrace": "test/settings_test.dart 44:9 main.<fn>\npackage:test runner frame\n",
+            },
+            {"type": "testDone", "testID": 1, "result": "failure", "hidden": False},
+            {"type": "done", "success": False},
+        ]
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+            jsonl = tmp_path / "events.jsonl"
+            jsonl.write_text("\n".join(json.dumps(e) for e in events), encoding="utf-8")
+            result = diag.parse_flutter_machine(jsonl, Path("/ws"))
+            self.assertEqual(result["passed"], 1)
+            self.assertEqual(len(result["failed"]), 1)
+            row = result["failed"][0]
+            self.assertEqual(row["path"], "ui/test/settings_test.dart")
+            self.assertEqual(row["line"], 42)
+            self.assertFalse(result["success"])
+
+            md = tmp_path / "report.md"
+            proc = subprocess.run(
+                [
+                    sys.executable,
+                    str(Path(diag.__file__)),
+                    "flutter-test",
+                    "--jsonl",
+                    str(jsonl),
+                    "--workspace",
+                    "/ws",
+                    "--md-out",
+                    str(md),
+                ],
+                capture_output=True,
+                text=True,
+                check=True,
+            )
+            self.assertIn("::error file=ui/test/settings_test.dart,line=42::", proc.stdout)
+            report = md.read_text(encoding="utf-8")
+            self.assertIn("1 passed, 1 failed", report)
+            self.assertIn("settings save shows confirmation", report)
+            self.assertIn("zero", report)
+            self.assertNotIn("frame 49", report)
+
+            comments = diag.compose_comments(
+                [("ci-flutter-test", report)],
+                "https://github.com/o/r/actions/runs/1",
+                ["**Flutter test:** 1 passed, 1 failed."],
+            )
+            self.assertEqual(len(comments), 1)
+            self.assertTrue(comments[0].startswith(diag.MARKER_PREFIX + ":1 -->"))
+            self.assertIn("actions/runs/1", comments[0])
+            self.assertIn("settings save shows confirmation", comments[0])
+            self.assertLess(len(comments[0]), diag.MAX_COMMENT_CHARS)
+
+    def test_multi_part_packing_never_splits_entries_or_fences(self):
+        blocks = []
+        for index in range(200):
+            blocks.append(
+                f"\n### `test/file_{index // 5}_test.dart` (5 failed)\n\n"
+                f"- **case number {index}** (`file_test.dart:{index}`)\n\n"
+                "  ```text\nExpected: ### not a heading\n  Actual: - **not an entry**\n  ```\n"
+                + ("padding\n" * 40)
+            )
+        report = "## Flutter test\n\n**Flutter test: 0 passed, 200 failed.**\n" + "".join(blocks)
+        comments = diag.compose_comments(
+            [("ci-flutter-test", report)], "https://example.invalid/run"
+        )
+        self.assertGreater(len(comments), 1)
+        rejoined = "\n".join(comments)
+        for index in range(200):
+            self.assertIn(f"case number {index}", rejoined)
+        for number, comment in enumerate(comments, start=1):
+            self.assertTrue(comment.startswith(f"{diag.MARKER_PREFIX}:{number} -->"))
+            self.assertLessEqual(len(comment), 65_536)
+            # Fences must remain balanced within each comment part.
+            self.assertEqual(comment.count("```") % 2, 0)
+
+    def test_gradle_diagnostics(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+            log = tmp_path / "gradle.log"
+            log.write_text(
+                "\n".join(
+                    [
+                        "> Task :app:compileProductionStandardReleaseKotlin FAILED",
+                        "e: file:///ws/app/src/main/java/com/clawbot/ai/Foo.kt:12:5 Unresolved reference: bar",
+                        "* What went wrong:",
+                        "Execution failed for task ':app:compileProductionStandardReleaseKotlin'.",
+                        "> A failure occurred while executing compile",
+                    ]
+                ),
+                encoding="utf-8",
+            )
+            md = tmp_path / "gradle.md"
+            proc = subprocess.run(
+                [
+                    sys.executable,
+                    str(Path(diag.__file__)),
+                    "gradle",
+                    "--log",
+                    str(log),
+                    "--workspace",
+                    "/ws",
+                    "--md-out",
+                    str(md),
+                ],
+                capture_output=True,
+                text=True,
+                check=True,
+            )
+            self.assertIn("Unresolved reference: bar", proc.stdout)
+            report = md.read_text(encoding="utf-8")
+            self.assertIn("app/src/main/java/com/clawbot/ai/Foo.kt:12:", report)
+            self.assertIn("What went wrong", report)
+
+
+    def test_check_run_summary_targets_matching_job(self):
+        calls = []
+
+        def fake_api(token, method, url, payload=None):
+            calls.append((method, url, payload))
+            if method == "GET":
+                return {
+                    "jobs": [
+                        {"name": "other", "run_attempt": 1, "check_run_url": "https://api.github.com/repos/o/r/check-runs/1"},
+                        {"name": "build", "run_attempt": 2, "check_run_url": "https://api.github.com/repos/o/r/check-runs/2"},
+                        {"name": "build", "run_attempt": 1, "check_run_url": "https://api.github.com/repos/o/r/check-runs/3"},
+                    ]
+                }, {}
+            return None, {}
+
+        original = diag.api_request
+        diag.api_request = fake_api
+        saved = {k: diag.os.environ.get(k) for k in ("GITHUB_TOKEN", "GITHUB_RUN_ATTEMPT")}
+        diag.os.environ["GITHUB_TOKEN"] = "test-token"
+        diag.os.environ["GITHUB_RUN_ATTEMPT"] = "2"
+        try:
+            diag.publish_check_run_summary("o/r", "99", "build", "ClawBot release APK verified", "| a | b |", "")
+        finally:
+            diag.api_request = original
+            for key, value in saved.items():
+                if value is None:
+                    diag.os.environ.pop(key, None)
+                else:
+                    diag.os.environ[key] = value
+        self.assertEqual(calls[1][0], "PATCH")
+        self.assertTrue(calls[1][1].endswith("/check-runs/2"))
+        self.assertEqual(calls[1][2]["output"]["title"], "ClawBot release APK verified")
+        self.assertNotIn("text", calls[1][2]["output"])
+
+
+if __name__ == "__main__":
+    unittest.main()

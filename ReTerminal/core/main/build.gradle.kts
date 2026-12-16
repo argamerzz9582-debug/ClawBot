@@ -4,9 +4,9 @@ import java.io.RandomAccessFile
 import java.security.MessageDigest
 
 plugins {
-    alias(libs.plugins.androidLibrary)
-    alias(libs.plugins.compose.compiler)
-    alias(libs.plugins.kotlinSerialization)
+    alias(libs.plugins.android.library)
+    alias(libs.plugins.kotlin.compose)
+    alias(libs.plugins.kotlin.serialization)
 }
 
 val gitCommitHash: Provider<String> =

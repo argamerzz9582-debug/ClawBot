@@ -471,10 +471,7 @@ object ManualTouchRecordLoader {
                     lockTouchLocked()
                 }
                 ManualRecordingControlOverlay.showTransientStatus(
-                    ManualRecordingControlOverlay.localizedText(
-                        "Use the automatic input bar, or click \"Action\" to record",
-                        "Use the assisted input bar or tap Action",
-                    ),
+                    "Use the assisted input bar or tap Action",
                     1_800L,
                 )
             }

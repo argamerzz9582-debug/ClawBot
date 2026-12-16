@@ -217,5 +217,32 @@ class CiDiagnosticsTest(unittest.TestCase):
         self.assertNotIn("text", calls[1][2]["output"])
 
 
+
+
+class CiDiagnosticsFocusTest(unittest.TestCase):
+    def test_repo_frame_survives_framework_frames_and_long_output(self):
+        error = "Bad state: No element"
+        stack = (
+            "#0      Iterable.last (dart:core/iterable.dart:679:7)\n"
+            "#1      _LastFinderMixin.filter (package:flutter_test/src/finders.dart:1410:28)\n"
+            "#2      _FinderBase.apply (package:flutter_test/src/finders.dart:100:5)\n"
+            "#3      main.<anonymous closure> (file:///w/ClawBot/ui/test/features/x/foo_test.dart:812:9)\n"
+            + "\n".join(f"#{i} package:test internal" for i in range(4, 40))
+        )
+        excerpt = diag.block_excerpt(error, stack, max_lines=8, max_chars=700)
+        self.assertIn("foo_test.dart:812:9", excerpt)
+
+        out = "\n".join(
+            ["══╡ EXCEPTION ╞═", "The following StateError was thrown:", "Bad state: No element"]
+            + [f"noise {i} " + "x" * 120 for i in range(30)]
+            + ["#1 package:flutter_test/src/controller.dart:887:30",
+               "#3 tapVisible (file:///w/ClawBot/ui/test/features/x/foo_test.dart:77:5)"]
+        )
+        focused = diag.focus_output(out)
+        self.assertLessEqual(len(focused), 900)
+        self.assertIn("Bad state: No element", focused)
+        self.assertIn("foo_test.dart:77:5", focused)
+
+
 if __name__ == "__main__":
     unittest.main()

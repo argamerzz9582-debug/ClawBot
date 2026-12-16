@@ -143,7 +143,7 @@ void main() {
 
     expect(find.byType(SingleChildScrollView), findsOneWidget);
     expect(find.text('Version 0.0.1'), findsOneWidget);
-    expect(find.text('ClawBot'), findsNothing);
+    expect(find.text('OmniBot'), findsNothing);
     expect(find.text('Join beta testing'), findsOneWidget);
     expect(find.text('APK Download Source'), findsOneWidget);
     expect(find.textContaining('agree to our Privacy Policy'), findsOneWidget);

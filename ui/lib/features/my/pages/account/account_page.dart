@@ -1542,7 +1542,8 @@ class _AccountPageState extends State<AccountPage> {
     final settings = overview.settings;
     final platformQuota = settings.platform;
     final String? quotaSubtitle = !settings.platformAvailable
-        ? 'Platform AI is not available yet; quota can be used after launch'
+        ? settings.platformUnavailableReason ??
+              'Platform AI is not available yet; quota can be used after launch'
         : settings.platform.enabled
         ? platformQuota.weeklyLimit > 0
               ? 'Resets in ${formatWeeklyQuotaResetCountdown(DateTime.now())}'

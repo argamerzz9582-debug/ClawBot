@@ -309,15 +309,15 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Plugin Details'), findsOneWidget);
-    expect(find.textContaining('ClawBot原生手机操作能力随 APK 提供'), findsOneWidget);
+    expect(find.textContaining("ClawBot's native phone controls ship with the APK"), findsOneWidget);
     expect(find.text('Core capabilities'), findsOneWidget);
     await tester.scrollUntilVisible(
-      find.text('录下你的手机操作'),
+      find.text('Record your phone actions'),
       120,
       scrollable: find.byType(Scrollable).first,
     );
-    expect(find.text('录下你的手机操作'), findsOneWidget);
-    expect(find.text('把成功操作保存下来重复使用'), findsOneWidget);
+    expect(find.text('Record your phone actions'), findsOneWidget);
+    expect(find.text('Save successful actions for reuse'), findsOneWidget);
     expect(find.text('Download size'), findsNothing);
     await tester.scrollUntilVisible(
       find.text('How it works'),
@@ -325,8 +325,8 @@ void main() {
       scrollable: find.byType(Scrollable).first,
     );
     expect(find.text('How it works'), findsOneWidget);
-    expect(find.textContaining('自动准备 ClawBotFlow 运行环境'), findsOneWidget);
-    expect(find.textContaining('即使不安装插件，也可以直接让ClawBot在线操作手机'), findsOneWidget);
+    expect(find.textContaining('The ClawBotFlow runtime is prepared automatically after installation'), findsOneWidget);
+    expect(find.textContaining("The APK uses ClawBot's accessibility runtime directly for Kotlin online vlm_task"), findsOneWidget);
     expect(find.text('Install'), findsOneWidget);
   });
 
@@ -532,7 +532,7 @@ void main() {
 
     await tester.pumpWidget(_app());
     await tester.pumpAndSettle();
-    expect(find.text('来自插件 manifest 的示例说明'), findsOneWidget);
+    expect(find.text('Sample description from the plugin manifest'), findsOneWidget);
     expect(calls.any((call) => call.method == 'getVlmReadiness'), isFalse);
   });
 
@@ -559,12 +559,12 @@ void main() {
     expect(find.text('Unloading'), findsNothing);
     expect(find.byType(Switch), findsNothing);
     expect(calls.any((call) => call.method == 'setEnabled'), isFalse);
-    expect(find.text('ClawBotFlow 自动化增强已启用'), findsOneWidget);
+    expect(find.text('ClawBotFlow automation is enabled'), findsOneWidget);
     expect(find.textContaining('ClawBot GPT Luna (Debug)'), findsOneWidget);
-    expect(find.text('去聊天试用'), findsOneWidget);
-    expect(find.text('查看已保存操作'), findsOneWidget);
-    expect(find.text('已保存操作与执行记录'), findsOneWidget);
-    await tester.tap(find.text('已保存操作与执行记录'));
+    expect(find.text('Try in chat'), findsOneWidget);
+    expect(find.text('View saved actions'), findsOneWidget);
+    expect(find.text('Saved actions & history'), findsOneWidget);
+    await tester.tap(find.text('Saved actions & history'));
     await tester.pumpAndSettle();
     expect(find.text('Execution center route'), findsOneWidget);
   });
@@ -586,11 +586,11 @@ void main() {
     await tester.pumpAndSettle();
 
     await tester.scrollUntilVisible(
-      find.text('去聊天试用'),
+      find.text('Try in chat'),
       600,
       scrollable: find.byType(Scrollable).first,
     );
-    await tester.tap(find.text('去聊天试用'));
+    await tester.tap(find.text('Try in chat'));
     await tester.pumpAndSettle();
     expect(find.text('Chat route'), findsOneWidget);
   });

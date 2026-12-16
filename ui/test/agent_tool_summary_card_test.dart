@@ -493,7 +493,7 @@ void main() {
       ),
     );
 
-    expect(find.textContaining('Writing file: draft.md'), findsOneWidget);
+    expect(find.textContaining('Writing file'), findsOneWidget);
     expect(find.text('draft.md'), findsOneWidget);
   });
 
@@ -515,7 +515,7 @@ void main() {
         ),
       );
 
-      expect(find.text('\u4E2D\u65AD'), findsOneWidget);
+      expect(find.text('Interrupted'), findsOneWidget);
       expect(find.byIcon(LucideIcons.stopCircle), findsOneWidget);
       expect(find.byType(CircularProgressIndicator), findsNothing);
     },

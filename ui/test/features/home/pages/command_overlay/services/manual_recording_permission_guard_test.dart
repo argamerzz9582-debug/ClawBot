@@ -118,14 +118,14 @@ void main() {
     expect(find.byType(ClawBotGlassPanel), findsOneWidget);
     expect(find.text('Please check the permissions below'), findsOneWidget);
     expect(find.text('Accessibility Permission'), findsOneWidget);
-    expect(find.text('Overlay'), findsOneWidget);
+    expect(find.text('Overlay Permission'), findsOneWidget);
     expect(tester.widget<GestureDetector>(continueButton).onTap, isNull);
 
     await tester.tap(find.text('Accessibility Permission'));
     await tester.pumpAndSettle();
     expect(tester.widget<GestureDetector>(continueButton).onTap, isNull);
 
-    await tester.tap(find.text('Overlay'));
+    await tester.tap(find.text('Overlay Permission'));
     await tester.pumpAndSettle();
     expect(tester.widget<GestureDetector>(continueButton).onTap, isNotNull);
 

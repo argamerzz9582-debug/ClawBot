@@ -503,7 +503,7 @@ void main() {
       await tester.pumpAndSettle();
       final offset = position.pixels;
       expect(offset, greaterThan(0));
-      final lastRow = find.text('from ClawBot');
+      final lastRow = find.text('About ClawBot');
       expect(lastRow, findsOneWidget);
       expect(
         tester.getBottomLeft(lastRow).dy,

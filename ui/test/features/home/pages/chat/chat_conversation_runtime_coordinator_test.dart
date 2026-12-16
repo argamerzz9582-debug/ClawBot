@@ -1910,7 +1910,7 @@ void main() {
           expect(result.handled, isTrue);
           expect(runtime.isAiResponding, isFalse);
           final failures = runtime.messages.where(
-            (message) => message.cardData?['title'] == '本轮执行失败',
+            (message) => message.cardData?['title'] == 'Execution failed',
           );
           expect(failures, hasLength(stopReason == 'error' ? 1 : 0));
           final messageCount = runtime.messages.length;

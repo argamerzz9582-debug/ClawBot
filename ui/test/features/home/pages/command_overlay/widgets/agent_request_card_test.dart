@@ -399,7 +399,7 @@ void main() {
 
     expect(find.text('插件详情'), findsOneWidget);
     expect(find.textContaining('请提供插件名称和用途'), findsOneWidget);
-    expect(find.textContaining('可选：Android 插件'), findsOneWidget);
+    expect(find.textContaining('Options: Android 插件'), findsOneWidget);
     expect(find.text('The agent needs your input.'), findsNothing);
     expect(find.byType(TextField), findsNothing);
   });

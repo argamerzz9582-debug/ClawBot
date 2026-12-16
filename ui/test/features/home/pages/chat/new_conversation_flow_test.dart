@@ -2307,7 +2307,7 @@ void main() {
       const ConversationThreadTarget.newConversation(agentId: 'clawbot-acp'),
     );
     expect(find.byType(ChatEmptyGreeting), findsOneWidget);
-    expect(find.text('ClawBot'), findsNothing);
+    expect(find.text('ClawBot'), findsOneWidget);
     expect(find.byType(ChatInputArea), findsOneWidget);
     expectNoSessionAdmission();
     await disposeChat(tester);
@@ -3078,7 +3078,7 @@ void main() {
     );
     await tester.tapAt(const Offset(8, 400));
     await tester.pumpAndSettle();
-    expect(find.text('Dialogue Title and Model'), findsOneWidget);
+    expect(find.text('Conversation title and mode'), findsOneWidget);
     expect(
       spotlight(1).contains(
         tester.getCenter(find.byKey(const ValueKey('chat-app-bar-title'))),
@@ -3087,7 +3087,7 @@ void main() {
     );
     await tester.tapAt(const Offset(8, 400));
     await tester.pumpAndSettle();
-    expect(find.text('Dialogue options'), findsOneWidget);
+    expect(find.text('Conversation options'), findsOneWidget);
     expect(
       spotlight(2),
       tester
@@ -3105,7 +3105,7 @@ void main() {
     );
     await tester.tapAt(const Offset(8, 400));
     await tester.pumpAndSettle();
-    expect(find.text('Input, attachments and send'), findsOneWidget);
+    expect(find.text('Messages, attachments, and send'), findsOneWidget);
     expect(
       spotlight(4).contains(
         tester.getCenter(find.byKey(const ValueKey('chat-minimal-composer'))),
@@ -3114,10 +3114,10 @@ void main() {
     );
     await tester.binding.handlePopRoute();
     await tester.pumpAndSettle();
-    expect(find.text('Models and Parameters'), findsOneWidget);
+    expect(find.text('Model and settings'), findsOneWidget);
     await tester.binding.handlePopRoute();
     await tester.pumpAndSettle();
-    expect(find.text('Dialogue options'), findsOneWidget);
+    expect(find.text('Conversation options'), findsOneWidget);
     expect(composer(tester).focusNode.hasFocus, isFalse);
     expectNoSessionAdmission();
     await disposeChat(tester);

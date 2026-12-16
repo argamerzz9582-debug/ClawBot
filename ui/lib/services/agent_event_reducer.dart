@@ -3669,7 +3669,7 @@ class AgentEventReducer {
       cardId: cardId,
       taskId: taskId,
       toolType: 'status',
-      title: 'Failure of this round',
+      title: 'Execution failed',
       status: 'error',
       summary: detail,
       progress: detail,

@@ -720,7 +720,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey('acp-config-vendor_thought')));
     await tester.pumpAndSettle();
-    expect(find.text('Reasoning effort'), findsOneWidget);
+    expect(find.text('Vendor thought'), findsOneWidget);
     await tester.tap(find.text('high').last);
     await tester.pumpAndSettle();
     expect(find.text('low'), findsOneWidget);

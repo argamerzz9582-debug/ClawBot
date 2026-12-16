@@ -925,7 +925,7 @@ void main() {
       expect(tester.takeException(), isNull);
       expect(find.byType(Table), findsOneWidget);
       expect(find.text('A'), findsOneWidget);
-      expect(find.text('Adopted'), findsOneWidget);
+      expect(find.text('通过'), findsOneWidget);
       expect(
         find.byKey(const ValueKey('clawbot-streaming-table-tail')),
         findsNothing,

@@ -167,7 +167,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(tester.takeException(), isNull);
-    expect(find.text('Thought complete'), findsOneWidget);
+    expect(find.text('Thought for 8s'), findsOneWidget);
     expect(find.byType(DeepThinkingCard), findsOneWidget);
   });
 

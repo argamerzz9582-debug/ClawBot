@@ -545,8 +545,8 @@ void main() {
 
     expect(find.text('Enable app permissions'), findsOneWidget);
     expect(find.text('0 of 3 core permissions ready'), findsOneWidget);
-    expect(find.text('Core Permissions'), findsOneWidget);
-    expect(find.text('Advanced Access'), findsOneWidget);
+    expect(find.text('Core permissions'), findsOneWidget);
+    expect(find.text('Advanced access'), findsOneWidget);
     expect(find.text('Notifications'), findsOneWidget);
     for (final key in <String>[
       'tutorial-permission-battery',

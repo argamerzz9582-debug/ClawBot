@@ -1045,7 +1045,7 @@ void main() {
       <String, String>{
         'sourceType': 'bailian',
         'baseUrl': 'https://dashscope.aliyuncs.com/compatible-mode/v1',
-        'label': '阿里百炼',
+        'label': 'Alibaba',
       },
       <String, String>{
         'sourceType': 'custom',

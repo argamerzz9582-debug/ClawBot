@@ -160,7 +160,7 @@ void main() {
     );
     expect(find.byKey(const ValueKey('chat-spotlight-tour')), findsOneWidget);
     expect(find.byKey(const ValueKey('chat-spotlight-card-0')), findsOneWidget);
-    expect(find.text('Back to Session List'), findsOneWidget);
+    expect(find.text('Back to conversations'), findsOneWidget);
 
     expect(
       find.byKey(const ValueKey('chat-spotlight-navigation')),

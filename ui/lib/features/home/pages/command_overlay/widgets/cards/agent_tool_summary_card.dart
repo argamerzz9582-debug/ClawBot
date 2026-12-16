@@ -1969,26 +1969,28 @@ class _SubagentTimelineRow extends StatelessWidget {
 
     switch (event.kind) {
       case 'subagent_started':
-        return stripLabel(const ['Start', 'started']);
+        return stripLabel(const ['开始', 'Start', 'started']);
       case 'thinking':
-        return stripLabel(const ['Thinking', 'thinking', 'Thinking']);
+        return stripLabel(const ['思考', 'Thinking', 'thinking']);
       case 'tool_started':
         return stripLabel(const [
+          '调用工具',
+          '工具调用',
           'Calling tools',
           'Tool call',
           'called tool',
           'called tools',
         ]);
       case 'tool_progress':
-        return stripLabel(const ['Progress of tools', 'tool progress']);
+        return stripLabel(const ['工具进度', 'Progress of tools', 'tool progress']);
       case 'tool_completed':
-        return stripLabel(const ['Completed the tool.', 'completed tool']);
+        return stripLabel(const ['工具完成', 'Completed the tool.', 'completed tool']);
       case 'message':
-        return stripLabel(const ['Output', 'output']);
+        return stripLabel(const ['输出', 'Output', 'output']);
       case 'subagent_completed':
-        return stripLabel(const ['Get results', 'result']);
+        return stripLabel(const ['得到结果', 'Get results', 'result']);
       case 'subagent_failed':
-        return stripLabel(const ['Failed', 'failed']);
+        return stripLabel(const ['失败', 'Failed', 'failed']);
       default:
         return text;
     }

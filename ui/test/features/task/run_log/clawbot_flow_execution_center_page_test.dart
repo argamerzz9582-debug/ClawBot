@@ -447,7 +447,7 @@ void main() {
     expect(toolCalls.any((call) => call['name'] == 'get_function'), isTrue);
   });
 
-  testWidgets('uses consistent Chinese labels across the execution center', (
+  testWidgets('runs a Function from the execution center with consistent labels', (
     tester,
   ) async {
     tester.view.physicalSize = const Size(360, 800);
@@ -470,7 +470,7 @@ void main() {
     expect(find.text('Trajectory'), findsNothing);
     expect(find.text('Run Logs'), findsOneWidget);
     expect(find.text('RunLog'), findsNothing);
-    await tester.tap(find.text('Execute'));
+    await tester.tap(find.text('Run'));
     await tester.pumpAndSettle();
     expect(find.text('Run arguments'), findsOneWidget);
     await tester.enterText(find.byType(TextFormField), 'replay acceptance');
@@ -535,7 +535,7 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Execute'));
+    await tester.tap(find.text('Run'));
     await tester.pumpAndSettle();
     await tester.enterText(find.byType(TextFormField), 'replay failure');
     await tester.tap(find.text('Run'));
@@ -577,7 +577,7 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    expect(find.text('View the Reuse Instructions'), findsOneWidget);
+    expect(find.text('View Function'), findsOneWidget);
     await tester.tap(find.byKey(const ValueKey('run-log-function-run-1')));
     await tester.pumpAndSettle();
 
@@ -633,7 +633,7 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      await tester.tap(find.text('Registration as a Reuse Instruction'));
+      await tester.tap(find.text('Register Function'));
       await tester.pumpAndSettle();
 
       expect(
@@ -714,7 +714,7 @@ void main() {
     expect(find.text('Functions'), findsOneWidget);
     expect(find.text('Run Logs'), findsOneWidget);
     expect(find.text('Run'), findsOneWidget);
-    expect(find.text('Functions'), findsNothing);
+    expect(find.text('复用指令'), findsNothing);
 
     await tester.tap(find.text('Run Logs'));
     await tester.pumpAndSettle();

@@ -2117,7 +2117,7 @@ void main() {
       await pumpSelectionHome(tester);
       final update = find.byKey(const ValueKey('home-app-update-button'));
       expect(update, findsOneWidget);
-      expect(find.byTooltip('New version available v1.0.1'), findsOneWidget);
+      expect(find.byTooltip('New version v1.0.1 available'), findsOneWidget);
       expect(
         tester.getRect(update).right,
         lessThanOrEqualTo(
@@ -2151,7 +2151,7 @@ void main() {
       await tester.tap(find.byKey(const ValueKey('home-close-search')));
       await tester.pumpAndSettle();
       expect(update, findsOneWidget);
-      expect(find.byTooltip('New version available v1.0.2'), findsOneWidget);
+      expect(find.byTooltip('New version v1.0.2 available'), findsOneWidget);
       expect(tester.takeException(), isNull);
     },
   );
@@ -2934,7 +2934,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(tester.state(find.byType(HomeDrawer)), same(home));
       expect(find.byType(TextField), findsNothing);
-      expect(find.text('Purely talking.'), findsOneWidget);
+      expect(find.text('Pure chat'), findsOneWidget);
       expect(find.text('聊天记录'), findsOneWidget);
       expect(find.text('Agent记录'), findsNothing);
       await tester.tap(find.byKey(const ValueKey('home-new-conversation')));
@@ -2948,7 +2948,7 @@ void main() {
       );
       await tester.tap(find.byKey(const ValueKey('home-close-search')));
       await tester.pumpAndSettle();
-      expect(find.text('Purely talking.'), findsOneWidget);
+      expect(find.text('Pure chat'), findsOneWidget);
       expect(tester.takeException(), isNull);
     },
   );
@@ -3578,7 +3578,7 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    expect(find.text('定时任务'), findsOneWidget);
+    expect(find.text('Scheduled tasks'), findsOneWidget);
     expect(find.text('主会话'), findsOneWidget);
     expect(find.text('子运行会话'), findsOneWidget);
     expect(find.text('Pinned conversations'), findsOneWidget);
@@ -3848,7 +3848,7 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    final sectionHeaderLeft = tester.getTopLeft(find.text('定时任务')).dx;
+    final sectionHeaderLeft = tester.getTopLeft(find.text('Scheduled tasks')).dx;
 
     // The top-level block heading (timed task/top session) is left aligned; the top entry shares indentation with the title.
     expect(tester.getTopLeft(find.text('Pinned conversations')).dx, sectionHeaderLeft);
@@ -3859,7 +3859,7 @@ void main() {
     await tester.drag(find.text('普通会话 0'), const Offset(0, -320));
     await tester.pumpAndSettle();
 
-    expect(find.text('定时任务').hitTestable(), findsNothing);
+    expect(find.text('Scheduled tasks').hitTestable(), findsNothing);
     expect(find.text('Pinned conversations').hitTestable(), findsNothing);
   });
 
@@ -4014,14 +4014,14 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    expect(find.text('定时任务'), findsOneWidget);
+    expect(find.text('Scheduled tasks'), findsOneWidget);
     expect(find.text('主会话'), findsOneWidget);
     expect(find.text('子运行会话'), findsOneWidget);
 
     await ScheduledTaskStorageService.deleteScheduledTask('schedule-1');
     await tester.pumpAndSettle();
 
-    expect(find.text('定时任务'), findsNothing);
+    expect(find.text('Scheduled tasks'), findsNothing);
     expect(find.text('主会话'), findsOneWidget);
     expect(find.text('子运行会话'), findsOneWidget);
   });
@@ -4230,7 +4230,7 @@ void main() {
       Offset(parentTitleRect.left - 14, parentTitleRect.center.dy),
     );
     await tester.pumpAndSettle();
-    await tester.tap(find.text('定时任务'));
+    await tester.tap(find.text('Scheduled tasks'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Pinned conversations'));
     await tester.pumpAndSettle();
@@ -4250,7 +4250,7 @@ void main() {
     await tester.pumpWidget(drawerWidget());
     await tester.pumpAndSettle();
 
-    expect(find.text('定时任务'), findsOneWidget);
+    expect(find.text('Scheduled tasks'), findsOneWidget);
     expect(find.text('Pinned conversations'), findsOneWidget);
     expect(find.text(todayLabel), findsOneWidget);
     expect(find.text('主会话').hitTestable(), findsNothing);
@@ -4349,7 +4349,7 @@ void main() {
     // redundant ClawBot section header is rendered.
     expect(find.text('Agent'), findsNothing);
     expect(find.text('ClawBot'), findsNothing);
-    expect(find.text('Purely talking.'), findsOneWidget);
+    expect(find.text('Pure chat'), findsOneWidget);
 
     // Each Agent session displays specific Harness directly and no longer shows the Workspace grouping.
     expect(find.text('blog'), findsNothing);
@@ -4367,7 +4367,7 @@ void main() {
     expect(find.text('闲聊会话'), findsOneWidget);
 
     // Folding pure chat blocks only affects the history of pure chat.
-    await tester.tap(find.text('Purely talking.'));
+    await tester.tap(find.text('Pure chat'));
     await tester.pumpAndSettle();
     expect(find.text('闲聊会话').hitTestable(), findsNothing);
     expect(find.text('Agent 会话').hitTestable(), findsOneWidget);

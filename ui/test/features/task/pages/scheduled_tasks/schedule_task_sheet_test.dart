@@ -121,7 +121,7 @@ void main() {
     );
     await tester.tap(find.text('Open'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('30 minutes.'));
+    await tester.tap(find.text('30m'));
     await tester.pumpAndSettle();
     await tester.dragFrom(
       tester.getTopLeft(find.byType(ClawBotGlassPanel)) + const Offset(100, 24),
@@ -132,7 +132,7 @@ void main() {
     expect(find.byType(ScheduleTaskSheet), findsOneWidget);
     expect(result, isNull);
 
-    await tester.tap(find.text('30 minutes.'));
+    await tester.tap(find.text('30m'));
     await tester.pumpAndSettle();
     tester.view.viewInsets = const FakeViewPadding(bottom: 320);
     await tester.pumpAndSettle();

@@ -173,7 +173,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(attempts, 1);
-    expect(find.text('Couldn\'t change the app icon. Try again.'), findsOneWidget);
+    expect(find.text('Couldn’t change the app icon. Try again.'), findsOneWidget);
     expect(tester.widget<Semantics>(dot).properties.selected, isFalse);
     expect(StorageService.getAppIconVariant(), AppIconVariant.sparkle);
     expect(AppIconController.currentNotifier.value, AppIconVariant.sparkle);

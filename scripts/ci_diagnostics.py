@@ -79,20 +79,81 @@ def short_error(error: str, limit: int = 300) -> str:
     return text if len(text) <= limit else text[: limit - 1] + "…"
 
 
+REPO_FRAME = re.compile(
+    r"(?:[\w./-]*ui/test/[\w./-]+\.dart:\d+(?::\d+)?|package:ui/[\w./-]+\.dart:\d+(?::\d+)?)"
+)
+SIGNAL_LINE = re.compile(
+    r"^(?:Expected:|Actual:|Which:|The finder|Bad state:|StateError|"
+    r".*RenderFlex overflowed|A call to (?:tap|ensureVisible)|Warning: A call to tap)",
+)
+
+
+def repo_source_frames(*texts: str, limit: int = 2) -> list[str]:
+    """Return the first stack frames that point into this repository.
+
+    Flutter/test-runner stacks list many package:flutter_test/package:test
+    frames before the frame inside ui/test or package:ui; a naive head cut (or
+    stopping at the first framework frame) discards the only actionable line.
+    """
+    found: list[str] = []
+    for text in texts:
+        for ln in (text or "").splitlines():
+            stripped = ln.strip()
+            if REPO_FRAME.search(stripped) and stripped not in found:
+                found.append(stripped)
+                if len(found) >= limit:
+                    return found
+    return found
+
+
+def focus_output(out: str, max_chars: int = 900) -> str:
+    """Keep a long Flutter test-output dump actionable within a small budget."""
+    if len(out) <= max_chars:
+        return out
+    lines = [ln.rstrip() for ln in out.splitlines()]
+    head: list[str] = []
+    for ln in lines:
+        stripped = ln.strip()
+        if not stripped:
+            continue
+        if stripped.startswith("══╡") or stripped.startswith("The following"):
+            continue
+        head.append(stripped)
+        if len(head) >= 6:
+            break
+    kept = list(head)
+    for ln in lines:
+        stripped = ln.strip()
+        if SIGNAL_LINE.match(stripped) and stripped not in kept:
+            kept.append(stripped[:220])
+    for frame in repo_source_frames(out):
+        if frame not in kept:
+            kept.append(frame)
+    text = "\n".join(kept)
+    return text if len(text) <= max_chars else text[: max_chars - 1] + "…"
+
+
 def block_excerpt(error: str, stack: str = "", max_lines: int = 10, max_chars: int = 900) -> str:
     lines = [ln.rstrip() for ln in (error or "").strip().splitlines() if ln.strip()]
+    repo_frames = repo_source_frames(stack, error)
     for ln in (stack or "").strip().splitlines():
         stripped = ln.strip()
         if not stripped:
             continue
         # Keep the first few stack frames for context; package:test stacks can
-        # be hundreds of frames of test-runner internals.
+        # be hundreds of frames of test-runner internals. Always retain any
+        # repo-local frame even when it appears below those internals.
         if "package:test" in stripped or "package:flutter_test" in stripped:
-            break
+            if REPO_FRAME.search(stripped):
+                lines.append(stripped)
+            continue
         lines.append(stripped)
         if len(lines) >= max_lines:
             break
-    text = "\n".join(lines[:max_lines])
+    for frame in repo_frames:
+        if frame not in lines:
+            lines.append(frame)
+    text = "\n".join(lines[: max_lines + len(repo_frames)])
     return text if len(text) <= max_chars else text[: max_chars - 1] + "…"
 
 
@@ -170,7 +231,7 @@ def parse_flutter_machine(jsonl: Path, workspace: Path) -> dict:
             name = f"{name} (setUpAll/tearDownAll)"
         err_list = errors.get(tid) or [("", "")]
         error, stack = err_list[0]
-        output = "\n".join(prints.get(tid, [])[:12])
+        output = "\n".join(prints.get(tid, [])[:40])
         rows.append(
             {
                 "id": tid,
@@ -252,8 +313,7 @@ def flutter_report_parts(result: dict) -> tuple[str, list[str]]:
                 if excerpt:
                     entry += f"\n  ```text\n{excerpt}\n  ```\n"
                 if row.get("output"):
-                    out = row["output"]
-                    out = out if len(out) <= 500 else out[:499] + "…"
+                    out = focus_output(row["output"])
                     entry += f"\n  <details><summary>Test output</summary>\n\n  ```text\n{out}\n  ```\n\n  </details>\n"
                 blocks.append(entry)
     non_json = [ln for ln in result.get("non_json", []) if ln.strip()]

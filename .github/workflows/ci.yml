@@ -215,6 +215,13 @@ jobs:
           set -e
           cat "$RUNNER_TEMP/gradle.log"
           if [[ "$status" -ne 0 ]]; then
+            lint_report=$(find app/build -name 'lint-results-*.txt' -type f 2>/dev/null | head -1)
+            if [[ -n "$lint_report" ]]; then
+              {
+                echo "=== Full lint text report ==="
+                cat "$lint_report"
+              } >> "$RUNNER_TEMP/gradle.log"
+            fi
             python3 scripts/ci_diagnostics.py gradle \
               --log "$RUNNER_TEMP/gradle.log" \
               --workspace "$GITHUB_WORKSPACE" \
@@ -235,6 +242,12 @@ jobs:
           status=$?
           set -e
           cat "$RUNNER_TEMP/reterminal.log"
+          if [[ "$status" -ne 0 ]]; then
+            grep -E 'FAILED$|^e: |error:|There were failing tests|Execution failed for task' \
+              "$RUNNER_TEMP/reterminal.log" | head -60 | while IFS= read -r line; do
+              echo "::error::$line"
+            done
+          fi
           exit "$status"
 
       - name: Publish CI diagnostics to pull request

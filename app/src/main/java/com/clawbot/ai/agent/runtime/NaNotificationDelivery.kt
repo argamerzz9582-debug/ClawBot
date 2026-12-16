@@ -1,5 +1,6 @@
 package com.clawbot.ai.agent.runtime
 
+import android.annotation.SuppressLint
 import android.Manifest
 import android.app.NotificationChannel
 import android.app.NotificationManager
@@ -156,6 +157,9 @@ internal object NaNotificationDelivery {
             })
     }
 
+    // The post callback checks canPost() (POST_NOTIFICATIONS) immediately before
+    // notify(); lint cannot see through check() into the lambda, so suppress here.
+    @SuppressLint("MissingPermission")
     suspend fun consume(context: Context, expected: NaNotificationState, batch: NaNotificationBatch,
         assertConnection: () -> Unit, bindConversation: suspend (NaDeliveredNotification) -> Long?): Boolean {
         val store = NaNotificationStore(context)

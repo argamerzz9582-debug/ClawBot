@@ -411,6 +411,8 @@ void main() {
       expect(find.text('Connection services'), findsOneWidget);
       expect(tester.widget<TextField>(key).enabled, isTrue);
       expect(key.hitTestable(), findsOneWidget);
+      await tester.ensureVisible(button);
+      await tester.pumpAndSettle();
       expect(button.hitTestable(), findsOneWidget);
       await tester.enterText(key, 'fixture-managed-project-key');
       await tester.tap(button);

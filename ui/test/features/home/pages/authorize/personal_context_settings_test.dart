@@ -109,6 +109,8 @@ void main() {
       await tester.pumpAndSettle();
       expect(requests, isEmpty);
       await tester.scrollUntilVisible(find.text('Read calendars'), 400);
+      await tester.ensureVisible(find.text('Read calendars'));
+      await tester.pumpAndSettle();
       await tester.tap(find.text('Read calendars'));
       await tester.pumpAndSettle();
       expect(requests, hasLength(1));

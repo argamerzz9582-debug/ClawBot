@@ -474,7 +474,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Run arguments'), findsOneWidget);
     await tester.enterText(find.byType(TextFormField), 'replay acceptance');
-    await tester.tap(find.text('Run'));
+    await tester.tap(find.text('Run').last);
     await tester.pumpAndSettle();
     expect(
       toolCalls.any(
@@ -538,7 +538,7 @@ void main() {
     await tester.tap(find.text('Run'));
     await tester.pumpAndSettle();
     await tester.enterText(find.byType(TextFormField), 'replay failure');
-    await tester.tap(find.text('Run'));
+    await tester.tap(find.text('Run').last);
     await tester.pumpAndSettle();
 
     expect(find.text('android_gui_accessibility_not_ready'), findsOneWidget);

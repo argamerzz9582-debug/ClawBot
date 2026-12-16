@@ -590,6 +590,8 @@ void main() {
       600,
       scrollable: find.byType(Scrollable).first,
     );
+    await tester.ensureVisible(find.text('Try in chat'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Try in chat'));
     await tester.pumpAndSettle();
     expect(find.text('Chat route'), findsOneWidget);

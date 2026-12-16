@@ -149,12 +149,7 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('account-error-logout-action')));
     await tester.pumpAndSettle();
     expect(find.byKey(const ValueKey('sign-out-sheet')), findsOneWidget);
-    await tester.tap(
-      find.descendant(
-        of: find.byKey(const ValueKey('sign-out-sheet')),
-        matching: find.text('Sign out'),
-      ),
-    );
+    await tester.tap(find.byKey(const ValueKey('confirm-revoke-session')));
     await tester.pumpAndSettle();
 
     expect(logoutCalls, 1);

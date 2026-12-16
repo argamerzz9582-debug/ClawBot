@@ -514,16 +514,23 @@ void main() {
       );
       expect(find.byType(ChatPage), findsNothing);
       final submit = find.byKey(const ValueKey('account-register-submit'));
-      await tester.scrollUntilVisible(
-        submit,
-        120,
-        scrollable: find
-            .descendant(
-              of: find.byKey(const PageStorageKey('account-register-page')),
-              matching: find.byType(Scrollable),
-            )
-            .first,
-      );
+      final registerScrollable = find
+          .descendant(
+            of: find.byKey(const PageStorageKey('account-register-page')),
+            matching: find.byType(Scrollable),
+          )
+          .first;
+      // scrollUntilVisible drags from the Scrollable's center, which the
+      // keyboard inset and the fixed auth CTA obscure on a 320dp phone once
+      // localized copy grows taller. Drag from the visible top area instead.
+      for (var i = 0; i < 12 && submit.evaluate().isEmpty; i++) {
+        await tester.dragFrom(
+          tester.getTopLeft(registerScrollable) + const Offset(160, 120),
+          const Offset(0, -140),
+        );
+        await tester.pumpAndSettle();
+      }
+      await tester.ensureVisible(submit);
       await tester.pumpAndSettle();
       expect(submit.hitTestable(), findsOneWidget);
       expect(tester.takeException(), isNull);

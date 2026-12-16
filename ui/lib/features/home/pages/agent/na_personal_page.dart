@@ -774,7 +774,7 @@ class _NaPersonalPageState extends State<NaPersonalPage>
           key: const Key('na-composio-browse'),
           onPressed: _disabled || _openingCatalog ? null : _openCatalog,
           icon: const Icon(LucideIcons.layoutGrid, size: 16),
-          label: const Text('Browse all applications'),
+          label: const Text('Browse all'),
         ),
       ),
       if (_capabilities.contains('composio_events'))

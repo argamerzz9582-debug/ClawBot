@@ -48,9 +48,21 @@ const addKey = ValueKey('feedback-add-attachment');
 const submitKey = ValueKey('feedback-submit');
 
 Future<void> tapVisible(WidgetTester tester, Key key) async {
-  await tester.ensureVisible(find.byKey(key));
+  final finder = find.byKey(key);
+  if (finder.evaluate().isEmpty) {
+    // Longer localized copy can push the submit/attachment controls below the
+    // fold of the form's lazy ListView, where they are not mounted yet.
+    await tester.scrollUntilVisible(
+      finder,
+      160,
+      scrollable: find.byType(Scrollable).first,
+    );
+  }
+  // scrollUntilVisible may stop in the ListView cacheExtent just below the
+  // fold; ensureVisible brings the control fully into the visible viewport.
+  await tester.ensureVisible(finder);
   await tester.pumpAndSettle();
-  await tester.tap(find.byKey(key));
+  await tester.tap(finder);
   await tester.pumpAndSettle();
 }
 

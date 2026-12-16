@@ -2934,7 +2934,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(tester.state(find.byType(HomeDrawer)), same(home));
       expect(find.byType(TextField), findsNothing);
-      expect(find.text('Pure chat'), findsOneWidget);
+      expect(find.text('Chat'), findsOneWidget);
       expect(find.text('聊天记录'), findsOneWidget);
       expect(find.text('Agent记录'), findsNothing);
       await tester.tap(find.byKey(const ValueKey('home-new-conversation')));
@@ -2948,7 +2948,7 @@ void main() {
       );
       await tester.tap(find.byKey(const ValueKey('home-close-search')));
       await tester.pumpAndSettle();
-      expect(find.text('Pure chat'), findsOneWidget);
+      expect(find.text('Chat'), findsOneWidget);
       expect(tester.takeException(), isNull);
     },
   );
@@ -4349,7 +4349,7 @@ void main() {
     // redundant ClawBot section header is rendered.
     expect(find.text('Agent'), findsNothing);
     expect(find.text('ClawBot'), findsNothing);
-    expect(find.text('Pure chat'), findsOneWidget);
+    expect(find.text('Chat'), findsOneWidget);
 
     // Each Agent session displays specific Harness directly and no longer shows the Workspace grouping.
     expect(find.text('blog'), findsNothing);
@@ -4367,7 +4367,7 @@ void main() {
     expect(find.text('闲聊会话'), findsOneWidget);
 
     // Folding pure chat blocks only affects the history of pure chat.
-    await tester.tap(find.text('Pure chat'));
+    await tester.tap(find.text('Chat'));
     await tester.pumpAndSettle();
     expect(find.text('闲聊会话').hitTestable(), findsNothing);
     expect(find.text('Agent 会话').hitTestable(), findsOneWidget);

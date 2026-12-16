@@ -34,6 +34,12 @@ internal fun defaultLongMemoryTemplateText(@Suppress("UNUSED_PARAMETER") locale:
     return defaultLongMemoryTemplate + "\n"
 }
 
+private fun sha256(text: String): String {
+    return MessageDigest.getInstance("SHA-256")
+        .digest(text.toByteArray(Charsets.UTF_8))
+        .joinToString("") { byte -> "%02x".format(byte) }
+}
+
 private fun syncManagedDefaultFile(
     file: File,
     targetText: String,
@@ -701,12 +707,6 @@ class AgentWorkspaceManager(
         val fileName =
             "${normalizedPrefix}_${System.currentTimeMillis()}_${UUID.randomUUID().toString().take(8)}.$normalizedExt"
         return File(parent, fileName)
-    }
-
-    private fun sha256(text: String): String {
-        return MessageDigest.getInstance("SHA-256")
-            .digest(text.toByteArray(Charsets.UTF_8))
-            .joinToString("") { byte -> "%02x".format(byte) }
     }
 
     private fun stableIdForPath(path: String): String = sha256(path).take(16)

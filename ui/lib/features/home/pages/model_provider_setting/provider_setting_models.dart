@@ -236,10 +236,10 @@ const List<ProviderPresetOption> kProviderPresets = <ProviderPresetOption>[
   ),
   ProviderPresetOption(
     value: 'bailian',
-    label: 'Ali Baishing',
+    label: 'Alibaba Bailian',
     sourceType: 'bailian',
     baseUrl: 'https://dashscope.aliyuncs.com/compatible-mode/v1',
-    defaultName: 'Ali Baishing',
+    defaultName: 'Alibaba Bailian',
     protocolType: 'openai_compatible',
     wireApi: 'chat_completions',
     vendorKey: 'alibaba',

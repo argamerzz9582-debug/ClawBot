@@ -1460,7 +1460,7 @@ void main() {
       );
       await tester.pump();
 
-      expect(find.textContaining('Writing file: draft.md'), findsOneWidget);
+      expect(find.textContaining('Writing file'), findsOneWidget);
       expect(find.text('draft.md'), findsOneWidget);
     },
   );

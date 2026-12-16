@@ -243,6 +243,38 @@ class CiDiagnosticsFocusTest(unittest.TestCase):
         self.assertIn("Bad state: No element", focused)
         self.assertIn("foo_test.dart:77:5", focused)
 
+class CiDiagnosticsRenderFlexTest(unittest.TestCase):
+    def test_renderflex_creator_surfaces_product_row(self):
+        out = (
+            "══╡ EXCEPTION CAUGHT BY RENDERING LIBRARY ╞════\n"
+            "The following assertion was thrown during layout:\n"
+            "A RenderFlex overflowed by 51 pixels on the right.\n"
+            + "\n".join(f"diagnostic noise {i} " + "y" * 140 for i in range(40))
+            + "\nThe relevant error-causing widget was:\n"
+            "  Row file:///w/ClawBot/ui/lib/features/home/pages/agent/na_composio_page.dart:412:12\n"
+            "  more context\n"
+        )
+        focused = diag.focus_output(out)
+        self.assertIn("RenderFlex overflowed by 51 pixels", focused)
+        self.assertIn("na_composio_page.dart:412:12", focused)
+        self.assertLessEqual(len(focused), 1100)
+
+
+class CiDiagnosticsOverflowSitesTest(unittest.TestCase):
+    def test_renderflex_locations_from_stderr(self):
+        stderr = (
+            "The following assertion was thrown during layout:\n"
+            "A RenderFlex overflowed by 51 pixels on the right.\n"
+            "The relevant error-causing widget was:\n"
+            "  Row\n"
+            "  Row:file:///w/ClawBot/ui/lib/features/home/pages/agent/na_events.dart:210:14\n"
+            "#4 main.<fn> (file:///w/ClawBot/ui/test/foo_test.dart:136:7)\n"
+        )
+        sites = diag.renderflex_locations(stderr, stderr)
+        self.assertEqual(len(sites), 1)
+        self.assertIn("na_events.dart:210:14", sites[0])
+        self.assertIn("51 pixels", sites[0])
+
 
 if __name__ == "__main__":
     unittest.main()

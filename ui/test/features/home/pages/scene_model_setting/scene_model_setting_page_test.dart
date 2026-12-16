@@ -379,7 +379,7 @@ void main() {
       expect(voiceRect.top - synthRect.bottom, greaterThanOrEqualTo(16));
       await tester.tap(voice);
       await tester.pumpAndSettle();
-      await tester.tap(find.text('暗潮').last);
+      await tester.tap(find.text('Tide').last);
       await tester.pumpAndSettle();
       expect(voiceConfig['speechSynthesisVoiceId'], 'tide');
       expect(voiceConfig['speechRecognitionProviderId'], 'deepseek');

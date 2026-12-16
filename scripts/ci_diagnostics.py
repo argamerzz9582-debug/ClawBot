@@ -80,7 +80,7 @@ def short_error(error: str, limit: int = 300) -> str:
 
 
 REPO_FRAME = re.compile(
-    r"(?:[\w./-]*ui/test/[\w./-]+\.dart:\d+(?::\d+)?|package:ui/[\w./-]+\.dart:\d+(?::\d+)?)"
+    r"(?:[\w./-]*ui/(?:test|lib)/[\w./-]+\.dart:\d+(?::\d+)?|package:ui/[\w./-]+\.dart:\d+(?::\d+)?)"
 )
 SIGNAL_LINE = re.compile(
     r"^(?:Expected:|Actual:|Which:|The finder|Bad state:|StateError|"
@@ -106,8 +106,62 @@ def repo_source_frames(*texts: str, limit: int = 2) -> list[str]:
     return found
 
 
+def renderflex_creator(out: str) -> list[str]:
+    """Extract the offending widget + product file:line from a RenderFlex dump.
+
+    Tests that swallow layout errors via tester.takeException() only assert on
+    the one-line FlutterError summary, but the full rendering-library dump is
+    still forwarded through debugPrint/print events and names the exact Row.
+    """
+    if "RenderFlex overflowed" not in out and "relevant error-causing widget" not in out:
+        return []
+    lines = out.splitlines()
+    kept: list[str] = []
+    for i, ln in enumerate(lines):
+        if "RenderFlex overflowed" in ln:
+            kept.append(ln.strip()[:200])
+        if "relevant error-causing widget" in ln:
+            for follow in lines[i : i + 4]:
+                s = follow.strip()
+                if s and not s.startswith("╞") and not s.startswith("═"):
+                    kept.append(s[:220])
+    for frame in repo_source_frames(out, limit=4):
+        if "ui/lib/" in frame and frame not in kept:
+            kept.append(frame[:220])
+    return kept
+
+
+def renderflex_locations(*texts: str) -> list[str]:
+    """Deduplicated offending-widget locations for every RenderFlex overflow.
+
+    tester.takeException() suppresses the per-test error event, but Flutter
+    still writes the full rendering dump (with the creator's file:line) to
+    stderr, which the workflow captures via --stderr.
+    """
+    locations: list[str] = []
+    for text in texts:
+        if not text or ("RenderFlex overflowed" not in text and "relevant error-causing widget" not in text):
+            continue
+        amount = ""
+        m = re.search(r"A RenderFlex overflowed by ([^\n]+)", text)
+        if m:
+            amount = m.group(1).strip()
+        for ln in text.splitlines():
+            s = ln.strip()
+            if s.startswith("#") or "ui/lib/" not in s or not REPO_FRAME.search(s):
+                continue
+            entry = f"{s[:200]} — overflowed by {amount}" if amount else s[:200]
+            if entry not in locations:
+                locations.append(entry)
+    return locations
+
+
 def focus_output(out: str, max_chars: int = 900) -> str:
     """Keep a long Flutter test-output dump actionable within a small budget."""
+    creator = renderflex_creator(out)
+    if creator:
+        text = "\n".join(creator)
+        return text if len(text) <= 1100 else text[:1099] + "…"
     if len(out) <= max_chars:
         return out
     lines = [ln.rstrip() for ln in out.splitlines()]
@@ -231,7 +285,7 @@ def parse_flutter_machine(jsonl: Path, workspace: Path) -> dict:
             name = f"{name} (setUpAll/tearDownAll)"
         err_list = errors.get(tid) or [("", "")]
         error, stack = err_list[0]
-        output = "\n".join(prints.get(tid, [])[:40])
+        output = "\n".join(prints.get(tid, [])[:80])
         rows.append(
             {
                 "id": tid,
@@ -316,6 +370,14 @@ def flutter_report_parts(result: dict) -> tuple[str, list[str]]:
                     out = focus_output(row["output"])
                     entry += f"\n  <details><summary>Test output</summary>\n\n  ```text\n{out}\n  ```\n\n  </details>\n"
                 blocks.append(entry)
+    overflow_sites = renderflex_locations(
+        result.get("stderr", ""), *(r.get("error", "") for r in rows)
+    )
+    if overflow_sites:
+        section = ["\n### RenderFlex overflow locations\n\n```text\n"]
+        section.extend(site + "\n" for site in overflow_sites[:20])
+        section.append("```\n")
+        blocks.append("".join(section))
     non_json = [ln for ln in result.get("non_json", []) if ln.strip()]
     if non_json and (not rows or result["total_done"] == 0):
         tail = "\n".join(non_json[-50:])
@@ -620,9 +682,11 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     if args.command == "flutter-test":
         result = parse_flutter_machine(args.jsonl, args.workspace)
+        result["stderr"] = ""
         if args.stderr and args.stderr.exists() and args.stderr.stat().st_size:
             stderr_text = args.stderr.read_text(encoding="utf-8", errors="replace").strip()
             if stderr_text:
+                result["stderr"] = stderr_text
                 print(stderr_text[-4000:], file=sys.stderr)
         write_flutter_report(result, args.md_out, annotate=not args.no_annotate)
         if not result["failed"] and result["total_done"] == 0 and args.stderr:

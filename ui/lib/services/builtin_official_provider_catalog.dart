@@ -64,7 +64,7 @@ class BuiltinOfficialProviderCatalog {
         ),
         BuiltinOfficialProviderDefinition(
           key: 'bailian',
-          label: 'Ali Baishing',
+          label: 'Alibaba Bailian',
           baseUrl: 'https://dashscope.aliyuncs.com/compatible-mode/v1',
           protocolType: 'openai_compatible',
           wireApi: 'chat_completions',

@@ -418,18 +418,18 @@ void main() {
       await tester.pump();
       expect(
         tester
-            .widget<OmniSettingsSwitch>(find.byType(OmniSettingsSwitch))
+            .widget<ClawBotSettingsSwitch>(find.byType(ClawBotSettingsSwitch))
             .enabled,
         isFalse,
       );
-      await tester.tap(find.byType(OmniSettingsSwitch));
+      await tester.tap(find.byType(ClawBotSettingsSwitch));
       await tester.pump();
       expect(writes, 0);
       refresh.complete(response);
       await tester.pumpAndSettle();
       expect(
         tester
-            .widget<OmniSettingsSwitch>(find.byType(OmniSettingsSwitch))
+            .widget<ClawBotSettingsSwitch>(find.byType(ClawBotSettingsSwitch))
             .enabled,
         isTrue,
       );
@@ -455,11 +455,11 @@ void main() {
       );
       await tester.pumpAndSettle();
       expect(loads, 1);
-      expect(find.text('助手暂时无法完成操作，请重试。'), findsOneWidget);
+      expect(find.text('The assistant could not complete this action. Please try again.'), findsOneWidget);
       await tester.tap(find.text('Reload'));
       await tester.pumpAndSettle();
       expect(loads, 2);
-      expect(find.text('助手暂时无法完成操作，请重试。'), findsNothing);
+      expect(find.text('The assistant could not complete this action. Please try again.'), findsNothing);
       expect(
         find.text('This Agent exposes no configurable options'),
         findsOneWidget,
@@ -533,10 +533,9 @@ void main() {
   test(
     'friendly labels preserve unknown names and original option identities',
     () {
-      expect(acpConfigLabel(effort), '思考强度');
+      expect(acpConfigLabel(effort), 'Vendor thought');
       expect(acpConfigLabel(toggle), 'Experimental setting');
       expect(effort['id'], 'vendor_thought');
-      expect(acpConfigLabel(effort, english: true), 'Vendor thought');
     },
   );
   testWidgets(
@@ -576,7 +575,7 @@ void main() {
       ]);
       expect(
         tester
-            .widget<OmniSettingsSwitch>(find.byType(OmniSettingsSwitch))
+            .widget<ClawBotSettingsSwitch>(find.byType(ClawBotSettingsSwitch))
             .value,
         false,
       );
@@ -700,8 +699,8 @@ void main() {
   testWidgets('select rejection restores the official value', (tester) async {
     await tester.pumpWidget(
       MaterialApp(
-        locale: const Locale('zh'),
-        supportedLocales: const [Locale('en'), Locale('zh')],
+        locale: const Locale('en'),
+        supportedLocales: const [Locale('en'), Locale('en')],
         localizationsDelegates: GlobalMaterialLocalizations.delegates,
         home: Scaffold(
           body: AcpConfigPanel(
@@ -721,11 +720,11 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey('acp-config-vendor_thought')));
     await tester.pumpAndSettle();
-    expect(find.text('思考强度'), findsOneWidget);
+    expect(find.text('Vendor thought'), findsOneWidget);
     await tester.tap(find.text('high').last);
     await tester.pumpAndSettle();
     expect(find.text('low'), findsOneWidget);
-    expect(find.text('助手暂时无法完成操作，请重试。'), findsOneWidget);
+    expect(find.text('The assistant could not complete this action. Please try again.'), findsOneWidget);
   });
 
   testWidgets('failed writes retain server value and do not claim success', (
@@ -746,13 +745,13 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    await tester.tap(find.byType(OmniSettingsSwitch));
+    await tester.tap(find.byType(ClawBotSettingsSwitch));
     await tester.pumpAndSettle();
     expect(
-      tester.widget<OmniSettingsSwitch>(find.byType(OmniSettingsSwitch)).value,
+      tester.widget<ClawBotSettingsSwitch>(find.byType(ClawBotSettingsSwitch)).value,
       true,
     );
-    expect(find.text('助手暂时无法完成操作，请重试。'), findsOneWidget);
+    expect(find.text('The assistant could not complete this action. Please try again.'), findsOneWidget);
   });
   testWidgets('active turns expose options without allowing mutation', (
     tester,
@@ -774,7 +773,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(
       tester
-          .widget<OmniSettingsSwitch>(find.byType(OmniSettingsSwitch))
+          .widget<ClawBotSettingsSwitch>(find.byType(ClawBotSettingsSwitch))
           .enabled,
       isFalse,
     );

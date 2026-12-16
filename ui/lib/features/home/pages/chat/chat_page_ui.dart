@@ -63,7 +63,7 @@ mixin _ChatPageUiMixin on _ChatPageStateBase {
       refresh: () => read(refreshConfig: true),
       write: (sessionId, configId, value) async {
         if (!isCurrent()) throw StateError('Conversation changed');
-        if (_isAiResponding) throw StateError('本轮结束后可修改运行参数');
+        if (_isAiResponding) throw StateError('The operating parameters can be modified after the end of this round');
         return AgentRuntimeService.setSessionConfigOption(
           sessionId: sessionId,
           conversationId:
@@ -92,24 +92,23 @@ mixin _ChatPageUiMixin on _ChatPageStateBase {
   }
 
   List<ChatAppBarAction> _chatHeaderActions() {
-    final english = LegacyTextLocalizer.isEnglish;
     return [
       if (_isInputAreaVisible) ...[
         if (_activeMode == ChatPageMode.agent &&
             _activeAcpAgentId == 'na-cloud')
           ChatAppBarAction(
-            label: english ? 'Personal assistant' : '个人助理',
+            label: 'Personal assistant',
             icon: LucideIcons.userRound,
             onSelected: (_) => GoRouterManager.push('/home/na/personal'),
           ),
         ChatAppBarAction(
-          label: english ? 'Commands' : '命令',
+          label: 'Commands',
           icon: LucideIcons.command,
           onSelected: (_) => _triggerSlashCommandPanel(),
         ),
         if (_activeMode != ChatPageMode.openclaw)
           ChatAppBarAction(
-            label: english ? 'Context usage & limit' : '上下文用量与阈值',
+            label: 'Context usage & limit',
             icon: LucideIcons.chartPie,
             onSelected: (_) => this._handleContextUsageRingLongPress(),
           ),
@@ -169,7 +168,7 @@ mixin _ChatPageUiMixin on _ChatPageStateBase {
 
   void _applyHomeQuickPrompt(HomeQuickPrompt prompt) {
     _suppressNextOutsideTapKeyboardHide = true;
-    final text = prompt.resolvePrompt(context).trim();
+    final text = prompt.resolvePrompt().trim();
     if (text.isEmpty) {
       return;
     }
@@ -287,15 +286,11 @@ mixin _ChatPageUiMixin on _ChatPageStateBase {
         'toolTitle': '/record',
         'displayName': '/record',
         'toolType': 'command',
-        'toolTypeLabel': LegacyTextLocalizer.isEnglish ? 'Recording' : '录制',
+        'toolTypeLabel': 'Recording',
         'status': 'running',
-        'statusLabel': LegacyTextLocalizer.isEnglish ? 'Action' : '操作',
-        'summary': LegacyTextLocalizer.isEnglish
-            ? 'Manually record a reusable operation flow'
-            : '手动录制可复用的操作流程',
-        'progress': LegacyTextLocalizer.isEnglish
-            ? 'Start recording from the floating control'
-            : '通过悬浮控件开始录制',
+        'statusLabel': 'Action',
+        'summary': 'Manually record a reusable operation flow',
+        'progress': 'Start recording from the floating control',
       },
     ];
     if (_supportsManualContextCompaction) {
@@ -305,15 +300,11 @@ mixin _ChatPageUiMixin on _ChatPageStateBase {
         'toolTitle': '/compact',
         'displayName': '/compact',
         'toolType': 'command',
-        'toolTypeLabel': LegacyTextLocalizer.isEnglish ? 'Context' : '上下文',
+        'toolTypeLabel': 'Context',
         'status': 'running',
-        'statusLabel': LegacyTextLocalizer.isEnglish ? 'Command' : '命令',
-        'summary': LegacyTextLocalizer.isEnglish
-            ? 'Manually compress conversation context'
-            : '手动压缩当前对话上下文',
-        'progress': LegacyTextLocalizer.isEnglish
-            ? 'Compress current session history into a replacement summary'
-            : '把当前会话历史压缩成 replacement summary',
+        'statusLabel': 'Command',
+        'summary': 'Manually compress conversation context',
+        'progress': 'Compress current session history into a replacement summary',
       });
     }
     if (_supportsReasoningEffortCommand) {
@@ -326,15 +317,11 @@ mixin _ChatPageUiMixin on _ChatPageStateBase {
         'toolTitle': '/openclaw',
         'displayName': '/openclaw',
         'toolType': 'command',
-        'toolTypeLabel': LegacyTextLocalizer.isEnglish ? 'Gateway' : '网关',
+        'toolTypeLabel': 'Gateway',
         'status': 'running',
-        'statusLabel': LegacyTextLocalizer.isEnglish ? 'Command' : '命令',
-        'summary': LegacyTextLocalizer.isEnglish
-            ? 'Manually configure a remote or custom OpenClaw gateway'
-            : '手动配置远端或自定义 OpenClaw 网关',
-        'progress': LegacyTextLocalizer.isEnglish
-            ? 'Enter Base URL, Token, and User ID'
-            : '填写 Base URL、Token 与 User ID',
+        'statusLabel': 'Command',
+        'summary': 'Manually configure a remote or custom OpenClaw gateway',
+        'progress': 'Enter Base URL, Token, and User ID',
       });
     }
     return commands;
@@ -349,10 +336,10 @@ mixin _ChatPageUiMixin on _ChatPageStateBase {
       'toolTitle': '/effort',
       'displayName': '/effort',
       'toolType': 'command',
-      'toolTypeLabel': LegacyTextLocalizer.isEnglish ? 'Thinking' : '思考',
+      'toolTypeLabel': 'Thinking',
       'status': hasSelectedEffort ? 'success' : 'running',
       'statusLabel':
-          activeEffort ?? (LegacyTextLocalizer.isEnglish ? 'Default' : '默认'),
+          activeEffort ?? 'Default',
       'summary': '',
       'progress': '',
       'controlType': 'effortSlider',
@@ -379,26 +366,20 @@ mixin _ChatPageUiMixin on _ChatPageStateBase {
           cardId: 'slash-command-agent-model',
           toolTitle: '/model',
           displayName: '/model',
-          toolTypeLabel: LegacyTextLocalizer.isEnglish ? 'Model' : '模型',
+          toolTypeLabel: 'Model',
           status: _activeAgentModelId == null ? 'running' : 'success',
           statusLabel: _activeAgentModelId == null
-              ? (LegacyTextLocalizer.isEnglish ? 'Select' : '选择')
+              ? 'Select'
               : (_activeAgentModelId!),
           summary: _activeAgentModelId == null
-              ? (LegacyTextLocalizer.isEnglish
-                    ? 'Choose a model for $_activeAcpAgentDisplayName'
-                    : '选择 $_activeAcpAgentDisplayName 的模型')
-              : (LegacyTextLocalizer.isEnglish
-                    ? 'Current model: $_activeAgentModelId'
-                    : '当前模型：$_activeAgentModelId'),
+              ? 'Choose a model for $_activeAcpAgentDisplayName'
+              : 'Current model: $_activeAgentModelId',
           progress: _agentModelListError != null
               ? _agentModelListError!
               : _isAgentModelListLoading
-              ? (LegacyTextLocalizer.isEnglish ? 'Loading models' : '加载模型中')
+              ? 'Loading models'
               : (_agentModelOptions.isEmpty
-                    ? (LegacyTextLocalizer.isEnglish
-                          ? 'Tap to load models'
-                          : '点击加载模型')
+                    ? 'Tap to load models'
                     : (_agentModelOptions.length == 1
                           ? '1 model'
                           : '${_agentModelOptions.length} models')),
@@ -408,56 +389,42 @@ mixin _ChatPageUiMixin on _ChatPageStateBase {
           cardId: 'slash-command-agent-review',
           toolTitle: '/review',
           displayName: '/review',
-          toolTypeLabel: LegacyTextLocalizer.isEnglish ? 'Review' : '审查',
+          toolTypeLabel: 'Review',
           status: 'running',
-          statusLabel: LegacyTextLocalizer.isEnglish ? 'Command' : '命令',
-          summary: LegacyTextLocalizer.isEnglish
-              ? 'Review changes in the current workspace'
-              : '审查当前工作区改动',
-          progress: LegacyTextLocalizer.isEnglish
-              ? 'Runs an Agent review on the active thread'
-              : '在当前线程中启动 Agent review',
+          statusLabel: 'Command',
+          summary: 'Review changes in the current workspace',
+          progress: 'Runs an Agent review on the active thread',
         ),
       if (_activeAcpAgentId != 'na-cloud')
         _buildAgentCommandCard(
           cardId: 'slash-command-agent-init',
           toolTitle: '/init',
           displayName: '/init',
-          toolTypeLabel: LegacyTextLocalizer.isEnglish ? 'Init' : '初始化',
+          toolTypeLabel: 'Init',
           status: 'running',
-          statusLabel: LegacyTextLocalizer.isEnglish ? 'Command' : '命令',
-          summary: LegacyTextLocalizer.isEnglish
-              ? 'Generate or update AGENTS.md'
-              : '生成或更新 AGENTS.md',
-          progress: LegacyTextLocalizer.isEnglish
-              ? 'Prompt shortcut: asks the Agent to write workspace guidance'
-              : '提示词快捷操作：请求 Agent 编写工作区指引',
+          statusLabel: 'Command',
+          summary: 'Generate or update AGENTS.md',
+          progress: 'Prompt shortcut: asks the Agent to write workspace guidance',
         ),
       if (_resolveAgentPlanMode(_agentCollaborationModes) != null)
         _buildAgentCommandCard(
           cardId: 'slash-command-agent-plan',
           toolTitle: '/plan',
           displayName: '/plan',
-          toolTypeLabel: LegacyTextLocalizer.isEnglish ? 'Plan' : '计划',
+          toolTypeLabel: 'Plan',
           status: planModeEnabled ? 'success' : 'running',
           statusLabel: planModeEnabled
-              ? (LegacyTextLocalizer.isEnglish ? 'Selected' : '已选')
-              : (LegacyTextLocalizer.isEnglish ? 'Off' : '关闭'),
+              ? 'Selected'
+              : 'Off',
           summary: planModeEnabled
-              ? (LegacyTextLocalizer.isEnglish
-                    ? 'Plan mode is active'
-                    : '当前已启用 Plan 模式')
-              : (LegacyTextLocalizer.isEnglish
-                    ? 'Plan mode is off'
-                    : '当前未启用 Plan 模式'),
+              ? 'Plan mode is active'
+              : 'Plan mode is off',
           progress: _agentCollaborationModeListError != null
               ? _agentCollaborationModeListError!
               : _isAgentCollaborationModeListLoading
-              ? (LegacyTextLocalizer.isEnglish ? 'Loading modes' : '加载模式中')
+              ? 'Loading modes'
               : (_agentCollaborationModes.isEmpty
-                    ? (LegacyTextLocalizer.isEnglish
-                          ? 'Tap to load modes'
-                          : '点击加载模式')
+                    ? 'Tap to load modes'
                     : (_agentCollaborationModes.length == 1
                           ? '1 mode'
                           : '${_agentCollaborationModes.length} modes')),
@@ -494,19 +461,13 @@ mixin _ChatPageUiMixin on _ChatPageStateBase {
                 'slash-command-acp-${name.replaceAll(RegExp(r'[^a-zA-Z0-9_-]'), '_')}',
             toolTitle: slashName,
             displayName: slashName,
-            toolTypeLabel: LegacyTextLocalizer.isEnglish
-                ? 'ACP command'
-                : 'ACP 命令',
+            toolTypeLabel: 'ACP command',
             status: 'running',
-            statusLabel: LegacyTextLocalizer.isEnglish ? 'Available' : '可用',
+            statusLabel: 'Available',
             summary: description.isEmpty
-                ? (LegacyTextLocalizer.isEnglish
-                      ? 'Run $slashName through the active ACP session'
-                      : '通过当前 ACP 会话运行 $slashName')
+                ? 'Run $slashName through the active ACP session'
                 : description,
-            progress: LegacyTextLocalizer.isEnglish
-                ? 'Tap to enter the command, then add arguments if needed'
-                : '点击填入命令，可继续输入参数',
+            progress: 'Tap to enter the command, then add arguments if needed',
           );
           card['acpCommand'] = true;
           return card;
@@ -539,27 +500,23 @@ mixin _ChatPageUiMixin on _ChatPageStateBase {
     ];
     if (orderedModels.isEmpty) {
       final statusLabel = _agentModelListError != null
-          ? (LegacyTextLocalizer.isEnglish ? 'Error' : '错误')
+          ? 'Error'
           : _isAgentModelListLoading
-          ? (LegacyTextLocalizer.isEnglish ? 'Loading' : '加载中')
-          : (LegacyTextLocalizer.isEnglish ? 'No models' : '暂无模型');
+          ? 'Loading'
+          : 'No models';
       return <Map<String, dynamic>>[
         _buildAgentCommandCard(
           cardId: 'slash-command-agent-model-placeholder',
           toolTitle: '/model',
           displayName: '/model',
-          toolTypeLabel: LegacyTextLocalizer.isEnglish ? 'Model' : '模型',
+          toolTypeLabel: 'Model',
           status: _agentModelListError != null ? 'failed' : 'running',
           statusLabel: statusLabel,
           summary:
               _agentModelListError ??
               (_isAgentModelListLoading
-                  ? (LegacyTextLocalizer.isEnglish
-                        ? 'Loading available models'
-                        : '正在加载可用模型')
-                  : (LegacyTextLocalizer.isEnglish
-                        ? 'Open /model to load $_activeAcpAgentDisplayName models'
-                        : '输入 /model 加载 $_activeAcpAgentDisplayName 模型')),
+                  ? 'Loading available models'
+                  : 'Open /model to load $_activeAcpAgentDisplayName models'),
           progress: query.isEmpty ? '/model' : query,
         ),
       ];
@@ -570,16 +527,14 @@ mixin _ChatPageUiMixin on _ChatPageStateBase {
             cardId: 'slash-command-agent-model-$modelId',
             toolTitle: modelId,
             displayName: modelId,
-            toolTypeLabel: LegacyTextLocalizer.isEnglish ? 'Model' : '模型',
+            toolTypeLabel: 'Model',
             status: modelId == selectedModel ? 'success' : 'running',
             statusLabel: modelId == selectedModel
-                ? (LegacyTextLocalizer.isEnglish ? 'Selected' : '已选')
-                : (LegacyTextLocalizer.isEnglish ? 'Available' : '可选'),
+                ? 'Selected'
+                : 'Available',
             summary: modelId == selectedModel
-                ? (LegacyTextLocalizer.isEnglish ? 'Current model' : '当前模型')
-                : (LegacyTextLocalizer.isEnglish
-                      ? 'Switch to $modelId'
-                      : '切换到 $modelId'),
+                ? 'Current model'
+                : 'Switch to $modelId',
             progress: modelId,
           ),
         )
@@ -655,7 +610,7 @@ mixin _ChatPageUiMixin on _ChatPageStateBase {
     required Widget child,
     bool bodyHasOwnPadding = false,
   }) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     final isDark = context.isDarkTheme;
     final surfaceColor = isDark
         ? palette.surfacePrimary
@@ -838,8 +793,8 @@ mixin _ChatPageUiMixin on _ChatPageStateBase {
             opacity: Curves.easeOutCubic.transform(visibility),
             child: Transform.translate(
               offset: Offset(horizontalOffset, 0),
-              // 翻页拖拽期间 opacity/offset 每帧变化；RepaintBoundary 让子树
-              // 图层只录制一次，逐帧仅更新透明度与位移，不重绘内容。
+              // During the page-tugging period opacity/offset changes per frame; repaintBoundary Jean-Son Tree
+              // Layers are recorded only once, and only the transparency and displacement are updated frame by frame, and the content is not redrawn.
               child: RepaintBoundary(child: child),
             ),
           ),
@@ -850,7 +805,7 @@ mixin _ChatPageUiMixin on _ChatPageStateBase {
 
   @override
   Widget _buildSlashCommandPanel() {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     final visible = _showModelMentionPanel || _openClawPanelExpanded;
     _scheduleSlashCommandPanelInsetSync(visible);
     return AnimatedSwitcher(
@@ -907,9 +862,7 @@ mixin _ChatPageUiMixin on _ChatPageStateBase {
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   Text(
-                                    LegacyTextLocalizer.isEnglish
-                                        ? 'OpenClaw Configuration'
-                                        : 'OpenClaw 配置',
+                                    'OpenClaw Configuration',
                                     style: TextStyle(
                                       fontSize: 13,
                                       fontWeight: FontWeight.w600,
@@ -929,12 +882,8 @@ mixin _ChatPageUiMixin on _ChatPageStateBase {
                                   TextField(
                                     controller: _openClawTokenController,
                                     decoration: InputDecoration(
-                                      labelText: LegacyTextLocalizer.isEnglish
-                                          ? 'Token (optional)'
-                                          : 'Token（可选）',
-                                      hintText: LegacyTextLocalizer.isEnglish
-                                          ? 'Leave empty if no token needed'
-                                          : '为空表示无需 token',
+                                      labelText: 'Token (optional)',
+                                      hintText: 'Leave empty if no token needed',
                                       isDense: true,
                                     ),
                                   ),
@@ -942,9 +891,7 @@ mixin _ChatPageUiMixin on _ChatPageStateBase {
                                   TextField(
                                     controller: _openClawUserIdController,
                                     decoration: InputDecoration(
-                                      labelText: LegacyTextLocalizer.isEnglish
-                                          ? 'User ID (optional)'
-                                          : 'User ID（可选）',
+                                      labelText: 'User ID (optional)',
                                       isDense: true,
                                     ),
                                   ),
@@ -992,7 +939,7 @@ mixin _ChatPageUiMixin on _ChatPageStateBase {
     final homeGreetingSettings = HomeGreetingSettingsService.notifier.value;
     final activeAcpAgentId = _activeAcpAgentId;
     // Normal chat is ACP-backed at the transport/session layer, but it keeps
-    // the Xiaowan conversation layout for compatibility with the previous
+    // the ClawBot conversation layout for compatibility with the previous
     // release: no run header, fold wrapper, or Agent tool capsules. The ACP
     // All chat modes now use the same ACP run presentation. The selected
     // Harness changes the provider identity and capabilities, not the event
@@ -1024,7 +971,7 @@ mixin _ChatPageUiMixin on _ChatPageStateBase {
             !appearanceConfig.isActive &&
                 appearanceConfig.chatTextColorMode !=
                     AppBackgroundTextColorMode.custom
-            ? context.omniPalette.textSecondary
+            ? context.clawbotPalette.textSecondary
             : visualProfile.secondaryTextColor,
         child: ChatMessageList(
           messages: resolvedMessages,
@@ -1087,8 +1034,8 @@ mixin _ChatPageUiMixin on _ChatPageStateBase {
       );
     }
     final workspacePathsFuture = _workspacePathsLoadFuture ??=
-        OmnibotResourceService.ensureWorkspacePathsLoaded();
-    return FutureBuilder<OmnibotWorkspacePaths>(
+        ClawBotResourceService.ensureWorkspacePathsLoaded();
+    return FutureBuilder<ClawBotWorkspacePaths>(
       future: workspacePathsFuture,
       builder: (context, snapshot) {
         if (snapshot.connectionState != ConnectionState.done) {
@@ -1096,13 +1043,13 @@ mixin _ChatPageUiMixin on _ChatPageStateBase {
         }
         final paths =
             snapshot.data ??
-            const OmnibotWorkspacePaths(
-              rootPath: '/data/user/0/cn.com.omnimind.bot/workspace',
+            const ClawBotWorkspacePaths(
+              rootPath: '/data/user/0/com.clawbot.ai/workspace',
               shellRootPath: '/workspace',
               internalRootPath:
-                  '/data/user/0/cn.com.omnimind.bot/workspace/.omnibot',
+                  '/data/user/0/com.clawbot.ai/workspace/.clawbot',
             );
-        return OmnibotWorkspaceBrowser(
+        return ClawBotWorkspaceBrowser(
           workspacePath: paths.rootPath,
           workspaceShellPath: paths.shellRootPath,
           translucentSurfaces: AppBackgroundService.current.isActive,
@@ -1167,7 +1114,7 @@ mixin _ChatPageUiMixin on _ChatPageStateBase {
         _workspaceBrowserCanGoUp = false;
       });
     });
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     return Center(
       child: Padding(
         padding: const EdgeInsets.all(28),
@@ -1181,9 +1128,7 @@ mixin _ChatPageUiMixin on _ChatPageStateBase {
             ),
             const SizedBox(height: 12),
             Text(
-              LegacyTextLocalizer.isEnglish
-                  ? 'Remote Agent workspace is not configured'
-                  : '远程 Agent 工作目录尚未配置',
+              'Remote Agent workspace is not configured',
               textAlign: TextAlign.center,
               style: TextStyle(
                 color: palette.textPrimary,
@@ -1193,9 +1138,7 @@ mixin _ChatPageUiMixin on _ChatPageStateBase {
             ),
             const SizedBox(height: 8),
             Text(
-              LegacyTextLocalizer.isEnglish
-                  ? 'Open Agent settings and set a remote cwd, or scan the PC Bridge QR code.'
-                  : '请在 Agent 配置中设置远程工作目录，或扫描 PC Bridge 二维码。',
+              'Open Agent settings and set a remote cwd, or scan the PC Bridge QR code.',
               textAlign: TextAlign.center,
               style: TextStyle(
                 color: palette.textSecondary,
@@ -1208,7 +1151,7 @@ mixin _ChatPageUiMixin on _ChatPageStateBase {
               onPressed: () =>
                   GoRouterManager.push('/home/remote_codex_setting'),
               icon: const Icon(Icons.settings_outlined, size: 18),
-              label: Text(LegacyTextLocalizer.localize('Agent 配置')),
+              label: Text(LegacyTextLocalizer.localize('Agent configuration')),
             ),
           ],
         ),
@@ -1238,7 +1181,7 @@ mixin _ChatPageUiMixin on _ChatPageStateBase {
     bool conversationPaneVisible = false,
     bool workspacePaneVisible = false,
   }) {
-    return OmniContentWidth(
+    return ClawBotContentWidth(
       maxWidth: 840,
       child: LayoutBuilder(
         builder: (context, contentConstraints) => _buildChatPaneContent(
@@ -1300,22 +1243,20 @@ mixin _ChatPageUiMixin on _ChatPageStateBase {
         !hideWorkspaceOverlays &&
         AppUpdateService.shouldShowBanner(_appUpdateStatus);
     final appUpdateTooltip = _appUpdateStatus == null
-        ? (LegacyTextLocalizer.isEnglish ? 'New version available' : '发现新版本')
-        : (LegacyTextLocalizer.isEnglish
-              ? 'New version ${_appUpdateStatus!.latestVersionLabel} available'
-              : '发现新版本 ${_appUpdateStatus!.latestVersionLabel}');
+        ? 'New version available'
+        : 'New version ${_appUpdateStatus!.latestVersionLabel} available';
     final appBarMode = showSurfaceSwitcher
         ? _activeSurfaceMode
         : ChatSurfaceMode.normal;
     final bottomRegionBackgroundColor = !backgroundActive && context.isDarkTheme
-        ? context.omniPalette.pageBackground
+        ? context.clawbotPalette.pageBackground
         : Colors.transparent;
     return Stack(
       clipBehavior: Clip.hardEdge,
       children: [
-        OmniHeaderBody(
+        ClawBotHeaderBody(
           header: ChatAppBar(
-            usePadLayout: constraints.maxWidth >= OmniLayoutBreakpoints.medium,
+            usePadLayout: constraints.maxWidth >= ClawBotLayoutBreakpoints.medium,
             onMenuTap: _returnToConversationHome,
             title: _currentConversation?.title,
             actions: _chatHeaderActions(),
@@ -1344,7 +1285,7 @@ mixin _ChatPageUiMixin on _ChatPageStateBase {
             activeAcpAgentId: switch (_activeMode) {
               ChatPageMode.agent => _appBarActiveAcpAgentId,
               ChatPageMode.openclaw => 'openclaw',
-              ChatPageMode.normal => _kXiaowanAcpAgentId,
+              ChatPageMode.normal => _kClawBotAcpAgentId,
             },
             showAppUpdateIndicator: showAppUpdateIndicator,
             appUpdateTooltip: appUpdateTooltip,
@@ -1587,8 +1528,8 @@ mixin _ChatPageUiMixin on _ChatPageStateBase {
     );
   }
 
-  /// 消息锚点导航：悬浮在输入框右上角的 gallery-vertical-end 按钮 +
-  /// 向左展开的锚点条。始终跟随 composer 顶部（含其上方条带）定位。
+  /// Message anchor navigation: loung in the upper right corner of the input box gallery-vertical-end button +
+  /// An anchor bar that opens to the left. Always follow the composer's top (including the top band) positioning.
   Widget _buildMessageAnchorBarOverlay({
     required double composerReservedInset,
   }) {
@@ -1602,8 +1543,8 @@ mixin _ChatPageUiMixin on _ChatPageStateBase {
           : _modeState(mode).isAiResponding,
     );
     final activeTaskIds = runtime?.activeAgentTurnIds ?? const <String>{};
-    // composerReservedInset 已含 composer 顶部上方 12px 的安全间距，
-    // 回收 6px 让按钮更贴近输入框右上角。
+    // composerReservedInset has a safe spacing of 12px above the top of the composer,
+    // Recycle 6px to bring the button closer to the top right corner of the input box.
     final bottomInset = math.max(
       0.0,
       composerReservedInset -
@@ -1646,8 +1587,8 @@ mixin _ChatPageUiMixin on _ChatPageStateBase {
       );
     }
     final workspacePathsFuture = _workspacePathsLoadFuture ??=
-        OmnibotResourceService.ensureWorkspacePathsLoaded();
-    return FutureBuilder<OmnibotWorkspacePaths>(
+        ClawBotResourceService.ensureWorkspacePathsLoaded();
+    return FutureBuilder<ClawBotWorkspacePaths>(
       future: workspacePathsFuture,
       builder: (context, snapshot) {
         if (snapshot.connectionState != ConnectionState.done) {
@@ -1655,13 +1596,13 @@ mixin _ChatPageUiMixin on _ChatPageStateBase {
         }
         final paths =
             snapshot.data ??
-            const OmnibotWorkspacePaths(
-              rootPath: '/data/user/0/cn.com.omnimind.bot/workspace',
+            const ClawBotWorkspacePaths(
+              rootPath: '/data/user/0/com.clawbot.ai/workspace',
               shellRootPath: '/workspace',
               internalRootPath:
-                  '/data/user/0/cn.com.omnimind.bot/workspace/.omnibot',
+                  '/data/user/0/com.clawbot.ai/workspace/.clawbot',
             );
-        return OmnibotWorkspaceBrowser(
+        return ClawBotWorkspaceBrowser(
           key: _hdPadWorkspaceBrowserKey,
           workspacePath: paths.rootPath,
           workspaceShellPath: paths.shellRootPath,
@@ -1752,10 +1693,10 @@ mixin _ChatPageUiMixin on _ChatPageStateBase {
           color: backgroundActive
               ? backgroundSurfaceColor(
                   translucent: true,
-                  baseColor: context.omniPalette.surfacePrimary,
+                  baseColor: context.clawbotPalette.surfacePrimary,
                   opacity: 0.72,
                 )
-              : context.omniPalette.pageBackground,
+              : context.clawbotPalette.pageBackground,
           child: Padding(
             padding: shellPadding,
             child: Row(
@@ -1825,12 +1766,8 @@ mixin _ChatPageUiMixin on _ChatPageStateBase {
                           key: const ValueKey(
                             'chat-conversation-resize-handle',
                           ),
-                          label: LegacyTextLocalizer.isEnglish
-                              ? 'Conversation sidebar width'
-                              : '会话侧栏宽度',
-                          hint: LegacyTextLocalizer.isEnglish
-                              ? 'Drag or use arrow keys to resize. Double-tap or press Enter to collapse.'
-                              : '拖动或按左右方向键调整，双击或按回车收起',
+                          label: 'Conversation sidebar width',
+                          hint: 'Drag or use arrow keys to resize. Double-tap or press Enter to collapse.',
                           width: HdPadPaneLayoutResolver.dividerHitWidth,
                           paneWidth: layout.leftWidth,
                           viewportWidth: availableWidth,
@@ -1909,12 +1846,8 @@ mixin _ChatPageUiMixin on _ChatPageStateBase {
                       ? const SizedBox.shrink()
                       : ChatPaneResizeHandle(
                           key: const ValueKey('chat-workspace-resize-handle'),
-                          label: LegacyTextLocalizer.isEnglish
-                              ? 'Workspace width'
-                              : '工作区宽度',
-                          hint: LegacyTextLocalizer.isEnglish
-                              ? 'Drag or use arrow keys to resize. Double-tap or press Enter to collapse.'
-                              : '拖动或按左右方向键调整，双击或按回车收起',
+                          label: 'Workspace width',
+                          hint: 'Drag or use arrow keys to resize. Double-tap or press Enter to collapse.',
                           width: HdPadPaneLayoutResolver.dividerHitWidth,
                           paneWidth: layout.rightWidth,
                           viewportWidth: availableWidth,
@@ -2093,7 +2026,7 @@ mixin _ChatPageUiMixin on _ChatPageStateBase {
                     _handleFirstUseTourBack();
                     return;
                   }
-                  // 模型选择器是 OverlayEntry，不在 Navigator 栈里，由页面先关闭。
+                  // The model selector is OverlayEntry, which is not in the Navigator stack and is closed by the page first.
                   if (_conversationModelSelectorHandle != null) {
                     unawaited(_conversationModelSelectorHandle?.dismiss());
                     return;
@@ -2131,13 +2064,13 @@ mixin _ChatPageUiMixin on _ChatPageStateBase {
                             ? AppBackgroundLayer(
                                 config: backgroundConfig,
                                 fallbackColor:
-                                    context.omniPalette.previewFallback,
+                                    context.clawbotPalette.previewFallback,
                                 layerKey: const ValueKey(
                                   'chat-page-background',
                                 ),
                               )
                             : ColoredBox(
-                                color: context.omniPalette.pageBackground,
+                                color: context.clawbotPalette.pageBackground,
                               ),
                       ),
                       SafeArea(
@@ -2245,15 +2178,13 @@ mixin _ChatPageUiMixin on _ChatPageStateBase {
       return null;
     }
     if (conversation.promptTokenThreshold <= 0) {
-      return LegacyTextLocalizer.isEnglish
-          ? 'No context threshold set\nLong press to adjust threshold'
-          : '上下文阈值未设置\n长按可调整阈值';
+      return 'No context threshold set\nLong press to adjust threshold';
     }
     final usedTokens = conversation.latestPromptTokens;
     final thresholdTokens = conversation.promptTokenThreshold;
     return '${_formatTokenCount(usedTokens)} / '
         '${_formatTokenCount(thresholdTokens)} tokens'
-        '\n${LegacyTextLocalizer.isEnglish ? 'Long press to adjust threshold' : '长按可调整阈值'}';
+        '\nLong press to adjust threshold';
   }
 
   String _formatTokenCount(int value) {

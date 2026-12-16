@@ -2,7 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
-import 'package:ui/widgets/omni_menu.dart';
+import 'package:ui/widgets/clawbot_menu.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -17,7 +17,7 @@ import 'package:ui/widgets/provider_vendor_icon.dart';
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  const speechChannel = MethodChannel('cn.com.omnimind.bot/SpeechRecognition');
+  const speechChannel = MethodChannel('com.clawbot.ai/SpeechRecognition');
   final messenger =
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
 
@@ -478,8 +478,8 @@ void main() {
     final selectedPermissionRow = find.byKey(
       const ValueKey('chat-input-agent-permission-option-fullAccess'),
     );
-    expect(tester.widget<OmniMenuItem>(selectedPermissionRow).selected, isTrue);
-    expect(tester.widget<OmniMenuItem>(selectedPermissionRow).enabled, isTrue);
+    expect(tester.widget<ClawBotMenuItem>(selectedPermissionRow).selected, isTrue);
+    expect(tester.widget<ClawBotMenuItem>(selectedPermissionRow).enabled, isTrue);
     expect(
       find.descendant(
         of: selectedPermissionRow,
@@ -620,7 +620,7 @@ void main() {
       find.byKey(const ValueKey('conversation-model-selector-search')),
       findsNothing,
     );
-    expect(find.text('Agent 模式'), findsNothing);
+    expect(find.text('Agent Mode'), findsNothing);
     expect(
       find.byKey(
         const ValueKey(
@@ -796,7 +796,7 @@ void main() {
     );
     await tester.pump();
 
-    expect(find.text('推理强度'), findsNothing);
+    expect(find.text('Reasoning'), findsNothing);
     expect(
       find.byKey(
         const ValueKey('chat-input-agent-run-settings-group-reasoning'),
@@ -1261,7 +1261,7 @@ void main() {
       await tester.longPress(find.byType(TextField));
       await tester.pump(const Duration(milliseconds: 300));
       expect(editable.selectionOverlay?.handlesAreVisible, isTrue);
-      expect(find.textContaining(RegExp(r'^(Copy|复制)$')), findsOneWidget);
+      expect(find.textContaining(RegExp(r'^Copy$')), findsOneWidget);
     }
   });
 

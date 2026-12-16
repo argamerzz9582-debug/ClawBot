@@ -11,6 +11,9 @@ fun prop(name: String): String = (project.findProperty(name) as String?)?.trim()
     ?: System.getenv(name)?.trim()
     ?: ""
 
+fun optionalPropWithAlias(name: String, legacyName: String): String? =
+    prop(name).ifBlank { prop(legacyName) }.ifEmpty { null }
+
 fun buildConfigString(value: String): String {
     val escaped = value
         .replace("\\", "\\\\")
@@ -18,14 +21,14 @@ fun buildConfigString(value: String): String {
     return "\"$escaped\""
 }
 
-val omnibotImageBaseUrl = prop("OMNIBOT_IMAGE_BASE_URL")
+val clawbotImageBaseUrl = prop("CLAWBOT_IMAGE_BASE_URL")
     .ifBlank { "https://cloud.omnimind.com.cn" }
-val omnibotImageModel = prop("OMNIBOT_IMAGE_MODEL")
+val clawbotImageModel = prop("CLAWBOT_IMAGE_MODEL")
     .ifBlank { "gpt-image-2" }
-val omnibotImageApiKey = prop("OMNIBOT_IMAGE_API_KEY")
-val omnibotBaseUrl = prop("OMNIBOT_BASE_URL")
-val omnibotCloudUrl = prop("OMNIBOT_CLOUD_URL").ifBlank { "https://na.omnimind.com.cn" }
-val appUpdateWorkerUrl = prop("OMNIBOT_UPDATE_WORKER_URL")
+val clawbotImageApiKey = prop("CLAWBOT_IMAGE_API_KEY")
+val clawbotBaseUrl = prop("CLAWBOT_BASE_URL")
+val clawbotCloudUrl = prop("CLAWBOT_CLOUD_URL").ifBlank { "https://na.omnimind.com.cn" }
+val appUpdateWorkerUrl = prop("CLAWBOT_UPDATE_WORKER_URL")
     .ifBlank { "https://omnibot.omnimind.com.cn" }
 val llmThuApiBase = prop("LLMTHU_API_BASE")
     .ifBlank { "https://llmapi.paratera.com" }
@@ -33,22 +36,22 @@ val llmThuApiKey = prop("LLMTHU_API_KEY")
 val llmThuModel = prop("LLMTHU_MODEL")
     .ifBlank { "GLM-5.1" }
 val bundleLlmThuProvider = prop("OOB_BUNDLE_LLMTHU_PROVIDER") == "1"
-val omnibotProfile = prop("OMNIBOT_PROFILE").ifBlank { "main" }
-require(omnibotProfile in setOf("main", "investor")) {
-    "OMNIBOT_PROFILE must be main or investor: $omnibotProfile"
+val clawbotProfile = prop("CLAWBOT_PROFILE").ifBlank { "main" }
+require(clawbotProfile in setOf("main", "investor")) {
+    "CLAWBOT_PROFILE must be main or investor: $clawbotProfile"
 }
-val isInvestorProfile = omnibotProfile == "investor"
-val preferPackagedOmniFlowRuntime =
-    prop("OOB_PREFER_PACKAGED_OMNIFLOW_RUNTIME") == "1"
-val omnibotAiGatewayUrl = prop("OMNIBOT_AI_GATEWAY_URL")
-val resolvedOmnibotBaseUrl = omnibotBaseUrl
+val isInvestorProfile = clawbotProfile == "investor"
+val preferPackagedClawBotFlowRuntime =
+    prop("OOB_PREFER_PACKAGED_CLAWBOT_FLOW_RUNTIME") == "1"
+val clawbotAiGatewayUrl = prop("CLAWBOT_AI_GATEWAY_URL")
+val resolvedClawBotBaseUrl = clawbotBaseUrl
     .ifBlank { "https://account.omnimind.com.cn" }
-val resolvedOmnibotAiGatewayUrl = omnibotAiGatewayUrl
+val resolvedClawBotAiGatewayUrl = clawbotAiGatewayUrl
     .ifBlank { "https://model-api.omnimind.com.cn" }
 
 val webChatSourceDir = rootProject.file("webchat")
 val webChatDistDir = File(webChatSourceDir, "dist")
-val webChatAssetsRootDir = layout.buildDirectory.dir("generated/omnibot_assets").get().asFile
+val webChatAssetsRootDir = layout.buildDirectory.dir("generated/clawbot_assets").get().asFile
 val webChatAssetsDir = File(webChatAssetsRootDir, "webchat")
 val pluginSourceDir = rootProject.file("plugins")
 val pluginCatalogFile = File(pluginSourceDir, "catalog.v1.json")
@@ -56,19 +59,19 @@ val pluginCatalogFile = File(pluginSourceDir, "catalog.v1.json")
 val pluginCatalog = JsonSlurper().parse(pluginCatalogFile) as Map<String, Any?>
 @Suppress("UNCHECKED_CAST")
 val pluginCatalogEntries = pluginCatalog.getValue("plugins") as List<Map<String, Any?>>
-val omniFlowCatalogEntry = pluginCatalogEntries.first {
-    it["id"] == "com.omnimind.omni-vlm-lite"
+val clawbotFlowCatalogEntry = pluginCatalogEntries.first {
+    it["id"] == "com.clawbot.ai.flow"
 }
 @Suppress("UNCHECKED_CAST")
-val omniFlowRuntimeSkill = omniFlowCatalogEntry.getValue("runtimeSkill") as Map<String, Any?>
-val omniFlowPackagedArchivePath = omniFlowRuntimeSkill.getValue("packagedArchivePath").toString()
-require(omniFlowPackagedArchivePath.startsWith("runtime-components/")) {
-    "OmniFlow packagedArchivePath must be under runtime-components: $omniFlowPackagedArchivePath"
+val clawbotFlowRuntimeSkill = clawbotFlowCatalogEntry.getValue("runtimeSkill") as Map<String, Any?>
+val clawbotFlowPackagedArchivePath = clawbotFlowRuntimeSkill.getValue("packagedArchivePath").toString()
+require(clawbotFlowPackagedArchivePath.startsWith("runtime-components/")) {
+    "ClawBotFlow packagedArchivePath must be under runtime-components: $clawbotFlowPackagedArchivePath"
 }
-val omniFlowBaselineArchive = rootProject.file(
-    "artifacts/${File(omniFlowPackagedArchivePath).name}",
+val clawbotFlowBaselineArchive = rootProject.file(
+    "artifacts/${File(clawbotFlowPackagedArchivePath).name}",
 )
-val pluginAssetsRootDir = layout.buildDirectory.dir("generated/plugin_assets/$omnibotProfile")
+val pluginAssetsRootDir = layout.buildDirectory.dir("generated/plugin_assets/$clawbotProfile")
     .get().asFile
 val webChatPackageJson = File(webChatSourceDir, "package.json")
 val webChatLockFile = File(webChatSourceDir, "pnpm-lock.yaml")
@@ -159,16 +162,16 @@ val syncPluginAssets = tasks.register<Sync>("syncPluginAssets") {
     group = "plugin packaging"
     description = "Generate the packaged plugin catalog for the selected build profile."
     inputs.file(pluginCatalogFile)
-    inputs.file(omniFlowBaselineArchive)
-    inputs.property("omnibotProfile", omnibotProfile)
+    inputs.file(clawbotFlowBaselineArchive)
+    inputs.property("clawbotProfile", clawbotProfile)
     from(pluginSourceDir)
-    from(omniFlowBaselineArchive) {
+    from(clawbotFlowBaselineArchive) {
         into("runtime-components")
     }
     into(pluginAssetsRootDir)
     exclude("catalog.v1.json")
     if (!isInvestorProfile) {
-        exclude("omni-vlm-lite/**", "vibe-project/**", "omnilink-agent/**")
+        exclude("clawbot-flow/**", "vibe-project/**", "clawbot-link-agent/**")
     }
     doFirst {
         delete(pluginAssetsRootDir)
@@ -183,7 +186,7 @@ val syncPluginAssets = tasks.register<Sync>("syncPluginAssets") {
             @Suppress("UNCHECKED_CAST")
             val profiles = plugin["profiles"] as? List<String>
                 ?: listOf("main", "investor")
-            omnibotProfile in profiles
+            clawbotProfile in profiles
         }
         val profileCatalog = LinkedHashMap(source).apply {
             this["plugins"] = filteredPlugins
@@ -195,54 +198,54 @@ val syncPluginAssets = tasks.register<Sync>("syncPluginAssets") {
 }
 
 android {
-    namespace = "cn.com.omnimind.bot"
+    namespace = "com.clawbot.ai"
     compileSdk = 37
 
     defaultConfig {
-        applicationId = "cn.com.omnimind.bot"
+        applicationId = "com.clawbot.ai"
         minSdk = 29
         targetSdk = 37
         // Keep the Android version code monotonic for installable updates.
         versionCode = 22
         versionName = "0.7.0.6"
-        buildConfigField("String", "IMAGE_BASE_URL", buildConfigString(omnibotImageBaseUrl))
-        buildConfigField("String", "CLOUD_URL", buildConfigString(omnibotCloudUrl))
-        buildConfigField("String", "IMAGE_MODEL", buildConfigString(omnibotImageModel))
-        buildConfigField("String", "IMAGE_API_KEY", buildConfigString(omnibotImageApiKey))
-        buildConfigField("String", "DEBUG_OMNIMIND_API_BASE", buildConfigString(""))
-        buildConfigField("String", "DEBUG_OMNIMIND_API_KEY", buildConfigString(""))
-        buildConfigField("String", "DEBUG_OMNIMIND_MODEL", buildConfigString(""))
+        buildConfigField("String", "IMAGE_BASE_URL", buildConfigString(clawbotImageBaseUrl))
+        buildConfigField("String", "CLOUD_URL", buildConfigString(clawbotCloudUrl))
+        buildConfigField("String", "IMAGE_MODEL", buildConfigString(clawbotImageModel))
+        buildConfigField("String", "IMAGE_API_KEY", buildConfigString(clawbotImageApiKey))
+        buildConfigField("String", "DEBUG_CLAWBOT_API_BASE", buildConfigString(""))
+        buildConfigField("String", "DEBUG_CLAWBOT_API_KEY", buildConfigString(""))
+        buildConfigField("String", "DEBUG_CLAWBOT_MODEL", buildConfigString(""))
         buildConfigField("String", "DEBUG_LLMTHU_API_BASE", buildConfigString(""))
         buildConfigField("String", "DEBUG_LLMTHU_API_KEY", buildConfigString(""))
         buildConfigField("String", "DEBUG_LLMTHU_MODEL", buildConfigString(""))
         buildConfigField("boolean", "ENABLE_LLMTHU_BOOTSTRAP", "false")
-        buildConfigField("String", "OMNIBOT_PROFILE", buildConfigString(omnibotProfile))
+        buildConfigField("String", "CLAWBOT_PROFILE", buildConfigString(clawbotProfile))
         buildConfigField("boolean", "ALLOW_PACKAGED_PLUGIN_FALLBACK", "true")
         buildConfigField(
             "boolean",
-            "PREFER_PACKAGED_OMNIFLOW_RUNTIME",
-            preferPackagedOmniFlowRuntime.toString(),
+            "PREFER_PACKAGED_CLAWBOT_FLOW_RUNTIME",
+            preferPackagedClawBotFlowRuntime.toString(),
         )
         ndk {
             abiFilters.add("arm64-v8a")
         }
 
     }
-    // 添加 flavor 维度
+    // Add the flavor dimension
     flavorDimensions += listOf("version", "edition")
 
     productFlavors {
         create("develop") {
             dimension = "version"
-            buildConfigField("String", "BASE_URL", buildConfigString(resolvedOmnibotBaseUrl))
-            buildConfigField("String", "AI_GATEWAY_URL", buildConfigString(resolvedOmnibotAiGatewayUrl))
+            buildConfigField("String", "BASE_URL", buildConfigString(resolvedClawBotBaseUrl))
+            buildConfigField("String", "AI_GATEWAY_URL", buildConfigString(resolvedClawBotAiGatewayUrl))
             buildConfigField("String", "APP_UPDATE_WORKER_URL", buildConfigString(appUpdateWorkerUrl))
         }
 
         create("production") {
             dimension = "version"
-            buildConfigField("String", "BASE_URL", buildConfigString(resolvedOmnibotBaseUrl))
-            buildConfigField("String", "AI_GATEWAY_URL", buildConfigString(resolvedOmnibotAiGatewayUrl))
+            buildConfigField("String", "BASE_URL", buildConfigString(resolvedClawBotBaseUrl))
+            buildConfigField("String", "AI_GATEWAY_URL", buildConfigString(resolvedClawBotAiGatewayUrl))
             buildConfigField("String", "APP_UPDATE_WORKER_URL", buildConfigString(appUpdateWorkerUrl))
         }
 
@@ -253,13 +256,25 @@ android {
     }
     signingConfigs {
         create("release") {
-            // 引用全局gradle.properties中的变量
-            storeFile = project.findProperty("OMNI_RELEASE_STORE_FILE")?.let { file(it) }
-            storePassword = project.findProperty("OMNI_RELEASE_STORE_PWD") as String?
-            keyAlias = project.findProperty("OMNI_RELEASE_KEY_ALIAS") as String?
-            keyPassword = project.findProperty("OMNI_RELEASE_KEY_PWD") as String?
+            // References to variables in global gradle.properties
+            storeFile = optionalPropWithAlias(
+                "CLAWBOT_RELEASE_STORE_FILE",
+                "OMNI_RELEASE_STORE_FILE"
+            )?.let { file(it) }
+            storePassword = optionalPropWithAlias(
+                "CLAWBOT_RELEASE_STORE_PWD",
+                "OMNI_RELEASE_STORE_PWD"
+            )
+            keyAlias = optionalPropWithAlias(
+                "CLAWBOT_RELEASE_KEY_ALIAS",
+                "OMNI_RELEASE_KEY_ALIAS"
+            )
+            keyPassword = optionalPropWithAlias(
+                "CLAWBOT_RELEASE_KEY_PWD",
+                "OMNI_RELEASE_KEY_PWD"
+            )
 
-            // V2/V3签名配置（minSdk=30）
+            // V2/V3 Signature of the configuration (minSdk=30)
             enableV1Signing = false
             enableV2Signing = true
             enableV3Signing = true
@@ -345,8 +360,8 @@ android {
     packaging {
         dex {
             // Favor a small APK after Release R8 shrinking. Opt out for a
-            // directly mappable DEX comparison with -POMNIBOT_COMPRESS_DEX=false.
-            useLegacyPackaging = providers.gradleProperty("OMNIBOT_COMPRESS_DEX")
+            // directly mappable DEX comparison with -PCLAWBOT_COMPRESS_DEX=false.
+            useLegacyPackaging = providers.gradleProperty("CLAWBOT_COMPRESS_DEX")
                 .map { it.toBooleanStrict() }
                 .getOrElse(true)
         }
@@ -380,9 +395,9 @@ android {
     }
 
     lint {
-        // 使用项目根目录的 lint.xml 配置
+        // Using the lint.xml configuration of the project root directory
         lintConfig = file("../lint.xml")
-        // 将错误视为警告继续构建
+        // Think of errors as warnings to continue building
         abortOnError = false
     }
 }
@@ -396,7 +411,7 @@ dependencies {
     implementation(project(":uikit"))
     implementation(project(":baselib"))
     implementation(project(":androidgui"))
-    implementation(project(":omniflow-android"))
+    implementation(project(":clawbot-flow-android"))
     implementation(project(":core:main"))
     implementation(project(":core:terminal-view"))
     implementation(project(":core:terminal-emulator"))

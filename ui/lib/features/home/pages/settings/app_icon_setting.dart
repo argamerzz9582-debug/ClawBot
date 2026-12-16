@@ -16,7 +16,7 @@ class AppIconSetting extends ConsumerWidget {
     final l10n = context.l10n;
     return Column(
       children: [
-        OmniSettingsTile(
+        ClawBotSettingsTile(
           icon: LucideIcons.layoutGrid,
           title: l10n.appearanceAppIconTitle,
           subtitle: l10n.appearanceAppIconSubtitle,
@@ -85,7 +85,7 @@ class _AppIconChoice extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     final label = switch (variant) {
       AppIconVariant.sparkle => l10n.appearanceAppIconSparkle,
       AppIconVariant.dot => l10n.appearanceAppIconDot,

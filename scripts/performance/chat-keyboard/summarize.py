@@ -21,7 +21,7 @@ def main():
     results = []
     for name in args.results:
         raw = json.loads(Path(name).read_text())
-        if raw.get("package") != "cn.com.omnimind.bot.keyboardperf" or not raw.get("complete"):
+        if raw.get("package") != "com.clawbot.ai.keyboardperf" or not raw.get("complete"):
             raise SystemExit(f"Incomplete/unrecognized measurement: {name}")
         installed = raw.get("installedApk")
         companion = Path(name).parent / f"{raw['label']}-installed-apk.json"

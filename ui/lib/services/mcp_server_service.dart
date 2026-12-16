@@ -35,7 +35,7 @@ class McpServerInfo {
 
 class McpServerService {
   static const MethodChannel _channel = MethodChannel(
-    'cn.com.omnimind.bot/McpServer',
+    'com.clawbot.ai/McpServer',
   );
 
   static Future<McpServerInfo?> getState() async {

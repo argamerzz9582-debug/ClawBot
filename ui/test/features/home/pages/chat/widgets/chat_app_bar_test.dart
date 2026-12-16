@@ -9,7 +9,7 @@ import 'package:ui/widgets/agent_brand_icon.dart';
 import 'package:ui/features/home/pages/chat/widgets/chat_widgets.dart';
 import 'package:ui/theme/theme_context.dart';
 import 'package:ui/services/app_background_service.dart';
-import 'package:ui/widgets/omni_circle_button.dart';
+import 'package:ui/widgets/clawbot_circle_button.dart';
 import 'package:ui/widgets/flclash/popup.dart';
 import 'package:ui/widgets/flclash/search_header.dart';
 
@@ -31,9 +31,9 @@ class _SvgTestAssetBundle extends CachingAssetBundle {
 
 Widget _app({
   String title = 'Inspect the current workspace',
-  String? selectedAgent = 'xiaowan-acp',
+  String? selectedAgent = 'clawbot-acp',
   List<ChatAcpAgentModeOption> agents = const [
-    ChatAcpAgentModeOption(id: 'xiaowan-acp', name: 'OmniBot Agent'),
+    ChatAcpAgentModeOption(id: 'clawbot-acp', name: 'ClawBot Agent'),
     ChatAcpAgentModeOption(id: 'codex-acp', name: 'Codex'),
     ChatAcpAgentModeOption(id: 'na-cloud', name: 'Na'),
   ],
@@ -140,7 +140,7 @@ void main() {
         findsNothing,
       );
       expect(tester.getRect(more).left - tester.getRect(subtitle).right, 12);
-      expect(find.byType(OmniCircleButton), findsNothing);
+      expect(find.byType(ClawBotCircleButton), findsNothing);
       expect(find.byType(FlClashToolbarButtonGroup), findsNWidgets(2));
       for (final side in ['leading', 'trailing']) {
         expect(
@@ -175,7 +175,7 @@ void main() {
       find.byKey(const ValueKey('chat-app-bar-layout-button')),
       findsNothing,
     );
-    expect(find.byType(OmniCircleButton), findsNWidgets(2));
+    expect(find.byType(ClawBotCircleButton), findsNWidgets(2));
     expect(find.byType(FlClashToolbarButtonGroup), findsNothing);
     expect(tester.takeException(), isNull);
   });
@@ -266,7 +266,7 @@ void main() {
     );
     await tester.pumpAndSettle();
     final appBar = tester.element(find.byType(ChatAppBar));
-    expect(find.byType(OmniCircleButton), findsNothing);
+    expect(find.byType(ClawBotCircleButton), findsNothing);
     expect(find.byType(FlClashToolbarButtonGroup), findsNWidgets(2));
     for (final pair in const [
       ('leading', 'menu', 'sidebar'),
@@ -583,7 +583,7 @@ void main() {
     final title = find.byKey(const ValueKey('chat-app-bar-title'));
     final mark = find.byKey(const ValueKey('chat-app-bar-mode-icon'));
     expect(find.text('Inspect the current workspace'), findsOneWidget);
-    expect(find.text('OmniBot Agent'), findsNothing);
+    expect(find.text('ClawBot Agent'), findsNothing);
     expect(
       find.byKey(const ValueKey('chat-app-bar-pure-chat-button')),
       findsNothing,
@@ -603,7 +603,7 @@ void main() {
             find.byKey(const ValueKey('chat-app-bar-background')),
           )
           .color,
-      context.omniPalette.pageBackground,
+      context.clawbotPalette.pageBackground,
     );
     await tester.tap(find.byKey(const ValueKey('chat-app-bar-menu-button')));
     expect(backs, 1);
@@ -623,11 +623,11 @@ void main() {
       ),
     );
     final context = tester.element(find.byType(ChatAppBar));
-    for (final circle in tester.widgetList<OmniCircleButton>(
-      find.byType(OmniCircleButton),
+    for (final circle in tester.widgetList<ClawBotCircleButton>(
+      find.byType(ClawBotCircleButton),
     )) {
-      expect(circle.foregroundColor, context.omniPalette.textPrimary);
-      expect(circle.foregroundColor, isNot(context.omniPalette.surfacePrimary));
+      expect(circle.foregroundColor, context.clawbotPalette.textPrimary);
+      expect(circle.foregroundColor, isNot(context.clawbotPalette.surfacePrimary));
       expect(circle.size, 40);
       expect(circle.tapTargetSize, MaterialTapTargetSize.padded);
       final button = find.byWidget(circle);
@@ -687,7 +687,7 @@ void main() {
     'history selection updates the actual Agent mark without a selector',
     (tester) async {
       for (final agent in [
-        'xiaowan-acp',
+        'clawbot-acp',
         'na-cloud',
         'codex-acp',
         'custom-harness',
@@ -732,7 +732,7 @@ void main() {
       await _openActions(tester);
       expect(find.text('Pure chat'), findsNothing);
       expect(find.text('Na'), findsNothing);
-      expect(find.text('OmniBot Agent'), findsNothing);
+      expect(find.text('ClawBot Agent'), findsNothing);
     },
   );
 

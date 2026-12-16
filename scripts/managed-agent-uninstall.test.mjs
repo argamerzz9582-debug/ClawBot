@@ -24,7 +24,7 @@ const definitions = {
 };
 
 function fixture(t, distribution = 'alpine') {
-  const root = realpathSync(mkdtempSync(join(tmpdir(), 'omnibot uninstall ')));
+  const root = realpathSync(mkdtempSync(join(tmpdir(), 'clawbot uninstall ')));
   t.after(() => rmSync(root, { recursive: true, force: true }));
   const layout = layoutFor(root);
   const external = join(root, 'external/bin');
@@ -39,12 +39,12 @@ function fixture(t, distribution = 'alpine') {
     'root/.codex/auth.json', 'root/.codex/sessions/history.jsonl',
     'root/.config/opencode/opencode.json', 'root/.config/opencode/opencode.json.pre-v2.bak',
     'root/.local/share/opencode/storage/session.json',
-    'root/.dsh/omnibot-acp/profiles/acp/package.json', 'root/.dsh/omnibot-acp/profiles/acp/node_modules/user-plugin/index.js',
-    'root/.dsh/omnibot-acp/profiles/acp/node_modules/@openma/deepseek-harness-acp/package.json',
-    'root/.dsh/omnibot-acp/omnibot-acp-headless.patch.yml', 'root/.dsh/settings.json', 'root/.dsh/sessions/history.jsonl',
-    'root/.dsh/omnibot-acp/sessions/session.json', 'root/.pi/omnibot-acp/models.json',
-    'root/.pi/omnibot-acp/sessions/session.jsonl', 'root/.kimi-code/omnibot/config.toml',
-    'root/.kimi-code/sessions/session.jsonl', 'workspace/.omnibot/history.jsonl',
+    'root/.dsh/clawbot-acp/profiles/acp/package.json', 'root/.dsh/clawbot-acp/profiles/acp/node_modules/user-plugin/index.js',
+    'root/.dsh/clawbot-acp/profiles/acp/node_modules/@openma/deepseek-harness-acp/package.json',
+    'root/.dsh/clawbot-acp/clawbot-acp-headless.patch.yml', 'root/.dsh/settings.json', 'root/.dsh/sessions/history.jsonl',
+    'root/.dsh/clawbot-acp/sessions/session.json', 'root/.pi/clawbot-acp/models.json',
+    'root/.pi/clawbot-acp/sessions/session.jsonl', 'root/.kimi-code/clawbot/config.toml',
+    'root/.kimi-code/sessions/session.jsonl', 'workspace/.clawbot/history.jsonl',
     'usr/bin/node', 'usr/bin/npm', 'usr/bin/python3', 'usr/bin/bash', 'usr/bin/rg',
     'other-distribution/root/.npm-global/lib/node_modules/@openai/codex/package.json',
   ].map((file) => join(root, file));
@@ -67,13 +67,13 @@ function fixture(t, distribution = 'alpine') {
     for (const [name, command] of definitions[strategy]) addPackage(name, command);
     if (strategy === 'pi') {
       for (const digest of ['a'.repeat(20), 'b'.repeat(20)]) write(join(layout.piVersions, digest, 'dist/index.js'), 'SDK runtime', true);
-      write(join(layout.bin, 'omnibot-pi-acp'), `#!/bin/sh\nexec node '${join(layout.piVersions, 'b'.repeat(20), 'dist/index.js')}' "$@"\n`, true);
-      symlinkSync(join(layout.bin, 'omnibot-pi-acp'), join(layout.systemBin, 'omnibot-pi-acp'));
+      write(join(layout.bin, 'clawbot-pi-acp'), `#!/bin/sh\nexec node '${join(layout.piVersions, 'b'.repeat(20), 'dist/index.js')}' "$@"\n`, true);
+      symlinkSync(join(layout.bin, 'clawbot-pi-acp'), join(layout.systemBin, 'clawbot-pi-acp'));
       write(layout.piInstaller, `#!/bin/sh\n${piInstaller}`);
     }
     if (strategy === 'deepseek-harness') {
       write(join(layout.bin, 'dsh-acp-android'), '#!/bin/sh\n' +
-        'export DSH_BUNDLED_SKILL_DIR="${DSH_BUNDLED_SKILL_DIR:-$DSH_HOME/omnibot-bundled-skills}"\n' +
+        'export DSH_BUNDLED_SKILL_DIR="${DSH_BUNDLED_SKILL_DIR:-$DSH_HOME/clawbot-bundled-skills}"\n' +
         `exec node --expose-internals ${join(layout.modules, '@deepseek-ai/dsh/lib/bin.js')} "$@"\n`, true);
     }
   };
@@ -168,7 +168,7 @@ for (const strategy of ['codex', 'deepseek-harness']) {
 
 function legacyDeepSeekWrapper(layout) {
   const entry = join(layout.modules, '@deepseek-ai/dsh/lib/bin.js');
-  const patch = join(layout.root, 'root/.dsh/omnibot-acp/omnibot-acp-headless.patch.yml');
+  const patch = join(layout.root, 'root/.dsh/clawbot-acp/clawbot-acp-headless.patch.yml');
   return `#!/bin/sh\nexec node --expose-internals ${entry} --patch "${patch}" "$@"\n`;
 }
 
@@ -234,7 +234,7 @@ for (const change of ['external entry', 'different patch', 'appended command']) 
     const wrapper = join(f.layout.bin, 'dsh-acp-android');
     let source = legacyDeepSeekWrapper(f.layout);
     if (change === 'external entry') source = source.replace(join(f.layout.modules, '@deepseek-ai/dsh/lib/bin.js'), '/custom/dsh/lib/bin.js');
-    if (change === 'different patch') source = source.replace('omnibot-acp-headless.patch.yml', 'user.patch.yml');
+    if (change === 'different patch') source = source.replace('clawbot-acp-headless.patch.yml', 'user.patch.yml');
     if (change === 'appended command') source += 'echo user customization\n';
     f.write(wrapper, source, true);
     const alias = join(f.layout.systemBin, 'dsh-acp-android');
@@ -367,14 +367,14 @@ for (const replacement of ['symlink', 'file']) {
 test('an unknown Pi wrapper is retained while its managed version directories are removed', (t) => {
   const f = fixture(t);
   f.install('pi');
-  const command = join(f.layout.bin, 'omnibot-pi-acp');
+  const command = join(f.layout.bin, 'clawbot-pi-acp');
   f.write(command, '#!/bin/sh\nexec node /custom/pi/index.js "$@"\n', true);
   const result = uninstallAgent('pi', f.options);
   assert.equal(result.ok, false);
   assert.equal(result.managedFilesRemain, false);
   assert.equal(result.commandPresent, true);
   assert.ok(result.externalCommands.includes(command));
-  assert.ok(lstatSync(join(f.layout.systemBin, 'omnibot-pi-acp')).isSymbolicLink());
+  assert.ok(lstatSync(join(f.layout.systemBin, 'clawbot-pi-acp')).isSymbolicLink());
   assert.equal(readFileSync(command, 'utf8'), '#!/bin/sh\nexec node /custom/pi/index.js "$@"\n');
   f.assertRetained();
 });
@@ -447,7 +447,7 @@ test('unknown strategies and unexpected CLI arguments fail without selecting ano
     assert.equal(result.status, 1, result.stderr);
     const lines = result.stdout.trim().split('\n');
     assert.equal(lines.length, 1);
-    assert.ok(lines[0].startsWith('__OMNI_AGENT_UNINSTALL__'));
-    assert.equal(JSON.parse(lines[0].slice('__OMNI_AGENT_UNINSTALL__'.length)).ok, false);
+    assert.ok(lines[0].startsWith('__CLAWBOT_AGENT_UNINSTALL__'));
+    assert.equal(JSON.parse(lines[0].slice('__CLAWBOT_AGENT_UNINSTALL__'.length)).ok, false);
   }
 });

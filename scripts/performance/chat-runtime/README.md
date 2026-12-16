@@ -1,12 +1,8 @@
-# 聊天与 ACP reducer 真机性能复现
+# Chat with ACP reducer Real machine performance reproduction
 
-固定独立包 `cn.com.omnimind.bot.runtimeperf`，不覆盖正式包，不读取正式数据库，不发送模型请求。
-Profile 为 Flutter ARM64 AOT + native debug，不能将数值当作完整 release 包性能。
-所有控制都通过 opt-in VM Service 扩展，入口不会注册到正式应用。
+Fixed independent package `com.clawbot.ai.runtimeperf`, does not cover the official package, does not read the official database, does not send model requests. Profile is Flutter ARM64 AOT + native debug, and the value cannot be used as a complete release package performance. All controls are extended through opt-in VM Service, and the entry does not register for the official application.
 
-`prepare.py` 从指定 Git commit 导出 baseline `ui/lib`，从当前工作区复制 after，两者加入完全相同探针。
-只导出 Flutter 源码；native、依赖、assets 共用当前 checkout，不能把它用于比较 native 修改。
-manifest 保存每个 lib 文件及探针 SHA-256。已生成 APK/结果不覆盖，需要重冻结时使用新输出目录。
+`prepare.py` Exports baseline `ui/lib` from the specified Git commit to copy after from the current workspace, adding exactly the same probe. Export only the Flutter source code; native, dependent, and assets share the current checkout and cannot be used to compare native changes. manifest Save each lib file and probe SHA-256. The result of APK/ is generated without overwriting and the new output directory needs to be refrozen.
 
 ```sh
 BENCH=scripts/performance/chat-runtime
@@ -18,78 +14,58 @@ python3 "$BENCH/build.py" --output "$OUT" --variant baseline
 python3 "$BENCH/build.py" --output "$OUT" --variant after
 ```
 
-构建不访问设备；下列操作只在已授权设备上执行。安装器核验 APK application ID、native debuggable、
-AOT `libapp.so` 并拒绝 JIT `kernel_blob.bin`。可以显式用 `--mode debug` 构建/安装 JIT，必须单独报告。
+Build non-access equipment; the following actions are performed only on authorized devices. The installer checks APK application ID, native debuggable, AOT `libapp.so` and rejects JIT `kernel_blob.bin`. It can be explicitly built/installed with `--mode debug`, which must be reported separately.
 
 ```sh
 python3 "$BENCH/install.py" --device "$DEVICE" --output "$OUT" \
   --apk "$OUT/baseline/runtimeperf.apk" --apkanalyzer "$ANDROID_SDK_ROOT/cmdline-tools/latest/bin/apkanalyzer"
-adb -s "$DEVICE" shell am force-stop cn.com.omnimind.bot.runtimeperf
-adb -s "$DEVICE" shell am start -W -n cn.com.omnimind.bot.runtimeperf/cn.com.omnimind.bot.activity.MainActivity --ez enable-dart-profiling true
+adb -s "$DEVICE" shell am force-stop com.clawbot.ai.runtimeperf
+adb -s "$DEVICE" shell am start -W -n com.clawbot.ai.runtimeperf/com.clawbot.ai.activity.MainActivity --ez enable-dart-profiling true
 python3 "$BENCH/connect.py" --device "$DEVICE" --output "$OUT"
 "$DART" --packages=ui/.dart_tool/package_config.json "$BENCH/driver.dart" \
   --device "$DEVICE" --output "$OUT" --label baseline --samples 5 --warmups 1
 ```
 
-替换为 after APK 后重启独立包、重新 connect，再用 `--label after` 测量。建议最后再装 baseline 用
-`--label baseline_repeat` 交叉复核。记录温度/thermal status/刷新率，保持相同设备条件，测量时不要同时操作手机。
+Replace after APK to restart the separate package, reconnect, and then use `--label after` to measure. It is recommended to finally reinstall the baseline with `--label baseline_repeat` cross-reexamination. Record the temperature/thermal status/refresh rate, maintain the same equipment conditions, and do not operate the phone at the same time when measuring.
 
-默认 suite 对生产 `AgentEventReducer` 和生产 `ChatConversationRuntimeState` 执行 1000 个合成官方
-`session/update`，四个 child、一个 parent tool。最终 tool completed 以及官方 PromptResponse 分别投影到同一 reducer。
-没有私有 Agent 协议或第二 reducer。每批计时仅包括同步 reducer 调用；fixture 分批生成与夹在各批之间的 event-loop yield 计入 wall 时间。
-不包含事件生成、平台通道、持久化、真实页面布局或网络，因此不能把 isolated reducer 提速称为整体 App 提速。
+The default suite performs 1000 synthetic `session/update`, four children, and one parent tool for production `AgentEventReducer` and production `ChatConversationRuntimeState`. The final tool completed and the official PromptResponse were projected into the same reducer. There is no private agent protocol or second reducer. Each batch of timing includes only synchronized reducer calls; event-loop yield between batches and clamps is counted in wall time. Does not include event generation, platform channels, persistence, real page layout, or network, so isolated reducer speed cannot be called the overall app speed.
 
-- `short`：短内容累计快照；`long`：每 child 不断增长的累计文本；`tools`：需要保留的工具进度事件持续增长。
-- `--events`（1..10000）、`--batch`（1..1000）、`--workers`（1..8）、`--history-rows`（0..10000）可控制负载。
-- 每批 `workUs` / `reductionWorkUs` 是同步调用的墙钟耗时，**不是采样 CPU 时间**。
-- `semanticSha256` 比较最终 status/tool identity/subagentEvents，排除了运行时间戳等非确定信息；前后必须一致。
-- `timerGapsUs` 是主 isolate 10ms Timer 的实际间隔，**不是帧耗时或输入延迟**。
-- `FrameTiming` 为 Flutter build/raster/total span，不是 SurfaceFlinger 呈现 FPS。不要根据静止页面帧数判断卡顿。
+- `short`: A cumulative snapshot of short content; `long`: The growing cumulative text of each child; `tools`: The progress of the tool that needs to be retained continues to grow.
+- `--events`(1..10000), `--batch`(1.1000), `--workers` (1..8), `--history-rows` (0.10000) can control the load.
+- Each batch of `workUs` / `reductionWorkUs` is a clock time-consuming, **Not sampling CPU time**. for simultaneous calls.
+- `semanticSha256` Compare the final status/tool identity/subagentEvents, excluding non-determined information such as running timestamps; it must be consistent before and after.
+- `timerGapsUs` is the actual interval between the main isolate 10ms Timer, **Not frame time or input delay**.
+- `FrameTiming` is Flutter build/raster/total span, not SurfaceFlinger renders FPS. Do not judge Caton based on the number of frames on the still page.
 
-长对话使用生产 ConversationService/HistoryService 生成固定 1000 / 10000 条合成消息。创建的 ID 仅记录在本独立包，
-以 `runtime_perf_history_v1_` 为键；种子写入可重复恢复，不改变真实数据。open 走真实 GoRouter/ChatPage，默认只加载首屏，
-`loadMore` 调用当前真实列表的分页回调。不要为了测1万条存储历史，误将全部1万条预加载视为普通打开场景。
+Long conversations use production ConversationService/HistoryService to generate fixed 1000/10000 synthetic messages. The created ID is recorded only in this separate package, with the `runtime_perf_history_v1_` key; the seed is written to be re-recoverable without changing the real data. Open Go to real GoRouter/ChatPage, by default only load the first screen, `loadMore` calls the paging callback of the current real list. Do not measure 10,000 storage history, mistakenly think of all 10,000 pre-loaded as ordinary open scenes.
 
 ```sh
-# --params 的所有值为字符串；--variant 必须与当前已安装的 APK 一致。
+# Every --params value is a string; --variant must match the installed APK.
 "$DART" --packages=ui/.dart_tool/package_config.json "$BENCH/driver.dart" \
   --device "$DEVICE" --output "$OUT" --variant baseline --params '{"op":"seed","count":"10000"}'
-# 将 params 依次替换为：
+# Replace params in sequence with:
 # {"op":"open","count":"10000"}
 # {"op":"startCapture"}
-# 在已观察到的列表区域执行真实 ADB swipe，或单独调用 {"op":"loadMore"}
-# {"op":"result"}   （--label scroll_baseline --save true 可保留 JSON）
+# Perform a real ADB swipe over the observed list area, or invoke {"op":"loadMore"} separately
+# {"op":"result"}   (--label scroll_baseline --save true retains the JSON)
 # {"op":"state"}
 # {"op":"home"}
-# {"op":"cleanup"}  （只删除该探针记录的两个合成会话）
+# {"op":"cleanup"}  (deletes only the two synthetic conversations recorded by this probe)
 ```
 
-result 会等待 1100ms 接收 Profile 批量 FrameTiming，因此包含尾部静止窗口，原始时间戳保留供按实际操作窗口裁剪。
-长对话加载结果可结合 Perfetto 的 scheduling/frame timeline 和 Dart CPU samples 解释；P95 不能掩盖翻页最大帧。
-VM token 仅保存在 mode 0600 的 `vm-connection-private.json`，不应提交或展示。完成后：
+result waits for 1100ms to receive Profile batch FrameTiming, so it contains a tail still window, and the original timestamp is reserved for cropping according to the actual operating window. The long-diable loading results can be interpreted in conjunction with Perfetto's scheduling/frame timeline and Dart CPU samples; P95 cannot cover the maximum frame of the page. VM tokens are only saved in `vm-connection-private.json` of mode 0600 and should not be submitted or displayed. Upon completion:
 
 ```sh
 python3 "$BENCH/connect.py" --device "$DEVICE" --output "$OUT" --disconnect
 ```
 
-可以卸载本次创建的独立包来清理合成数据；不要卸载正式包。
+The created separate package can be uninstalled to clean up the synthetic data; do not unload the official package.
 
-## 真实 ChatPage 流式负载
+## Real ChatPage Stream Load
 
-`streamStart` 在独立包中为 `text` / `tools` 分别新建并记住专用合成 Agent 会话，不复用或改写上面的长历史种子。
-通过现有 coordinator 的 `beginAcpTurn` / `bindAcpSession` 预留身份，然后输入官方 `session/update`。
-文本场景传增量 `agent_message_chunk`；工具场景传一个 parent tool、四个 child 的 started/progress/completed 事件。
-每轮使用新的 session/turn/item ID，避免恢复进程或切换 APK 后碰撞已有历史。末尾统一调用
-`applyAcpPromptResponse(end_turn)`，通过现有保存 owner 等待提交。最终 SHA 只包含确定的文本/卡片语义。
-此路径包含生产 coordinator、持久化、真实 ChatPage 与布局绘制；不包含 native EventChannel、真实 Agent 进程和网络。
+`streamStart` in an independent package. `text` / `tools` Create and remember dedicated synthetic agent sessions separately, without reusing or rewriting the long historical seeds above. Reserve the identity via `beginAcpTurn`/`bindAcpSession` of the existing coordinator, and then enter the official `session/update`. Text scene transmission increment `agent_message_chunk`; the tool scene transmits a parent tool, four child started/progress/completed events. Each round uses the new session/turn/item ID to avoid recovery of the process or toggle APK after the collision is historic. The end uniform call `applyAcpPromptResponse(end_turn)`, which waits for the commit by saving the owner via the existing. Ultimately SHA contains only defined text/card semantics. This path includes production coordinator, persistence, real ChatPage, and layout drawing; does not include native EventChannel, real agent processes, and networks.
 
-本地 fixture 没有 provider 的 turn admission，host 更新必须使用 `beginAcpTurn` 预留的同一个 turn 身份；
-另造未被正式 admission 接受的 provider turn 会被 reducer 正确隔离，`handled=true` 本身不能证明发生了消息投影。
-探针从生产 Agent catalog 校验内置助手，并在打开/启动前通过 ChatPage 公开的 ConversationManager getters 和
-可见 ChatMessageList 核对 conversation/mode/agent、以及它们是否引用同一 runtime.messages。
-首个更新后的真实 frame 必须在可见列表找到对应文本或 toolCallId，否则抛错；最终还需找到结果消息并通过 PromptResponse。
-`streamStatus.visibleProjectionVerified` 为 true 后才适合切回 home 测后台。结果 `valid` 必须为 true，驱动拒绝无效 stream 结果。
-`state.visibleOwner` 只输出 route path、身份、数量和源对象匹配标志，不输出消息正文。
+The local fixture does not have a turn admission for the provider, and the host update must use the same turn identity reserved for `beginAcpTurn`; The other provider turn that is not accepted by the formal admission is properly isolated by the reducer, and `handled=true` does not prove that a message projection has occurred. The probe checks conversation/mode/agent from the production Agent catalog to the built-in assistant, and the ConversationManager getters and visible ChatMessageList that are exposed through ChatPage before opening/starting, and whether they reference the same runtime.messages. The first updated real frame must find the corresponding text or toolCallId in the visible list, otherwise it is wrong to throw it; in the end, you need to find the result message and pass the PromptResponse. `streamStatus.visibleProjectionVerified` is true before it is suitable for cutting back to the home test background. The result `valid` must be true, driving the rejection of invalid stream results. `state.visibleOwner` only outputs the route path, identity, quantity, and source object matching flag, and does not output the message text.
 
 ```sh
 "$DART" --packages=ui/.dart_tool/package_config.json "$BENCH/driver.dart" \
@@ -98,88 +74,59 @@ python3 "$BENCH/connect.py" --device "$DEVICE" --output "$OUT" --disconnect
   --wait-stream true --save true
 ```
 
-改为 `kind=tools` 测工具进度；支持 `workers=1..8`，两个场景默认 500 events，20ms 间隔、128 字符 payload。
-间隔从一次投影完成后开始等待，因此这是受主 isolate 处理能力影响的实际事件节奏，不能声称固定频率的后台生产者。
-结果保留每次开始时刻及同步 apply 调用耗时；`emittedEvents` 仅计请求的文本/进度次数，工具生命周期事件另计。
-参数上限为 events 10000、payloadChars 32768，且 events×payloadChars 不超过8Mi字符，避免无界 fixture 分配。
-`--wait-stream true` 会等待生成完成，再获取 FrameTiming/Timer capture；结果中 `startUs..projectionEndUs`
-界定流式窗口，`throughPersistenceUs` 还包括官方完成与历史保存，不应混作纯渲染时间。
+Instead of `kind=tools` to measure the progress of the tool; supports `workers=1..8`, the default 500 events for two scenarios, the 20ms interval, and the 128-character payload. The interval waits from the completion of a projection, so this is the actual event rhythm affected by the main isolate processing power, and cannot be claimed by the fixed frequency of the background producer. The result is reserved for each start time and synchronized apply call time-consuming; `emittedEvents` Only the number of text/degressions requested, the tool life cycle event is counted separately. The parameter limit is events 10000, payloadChars 32768, and events ×payloadChars do not exceed 8Mi characters, avoiding unbounded fixture allocation. `--wait-stream true` will wait for the generation to complete, and then get FrameTiming/Timer capture; in the result, `startUs..projectionEndUs` defines the flow window, and `throughPersistenceUs` also includes official completion and historical preservation, which should not be mixed with pure rendering time.
 
-不带 `--wait-stream` 时，start 立即返回。之后可以调用：
+When `--wait-stream` is not taken, start returns immediately. After that, you can call:
 
-- `{"op":"streamStatus"}`：读取 fixture 发送数量和 owning runtime 的 responding 状态。
-- `{"op":"home"}`：离开聊天页；fixture 继续输入，验证后台投影与持久化。
-- `{"op":"streamOpen"}`：重新打开当前 fixture 会话；可指定 kind。
-- `{"op":"streamStop"}`：打断 fixture 等待、停止合成输入，通过 `PromptResponse(cancelled)` 官方投影收尾。
-- `{"op":"result"}`：等待 FrameTiming 批量交付并返回当前 capture。
+- `{"op":"streamStatus"}`: Read the number of fixtures sent and the responding state of the owning runtime.
+- `{"op":"home"}`: Leave the chat page; the fixture continues to enter, verify background projection and persistence.
+- `{"op":"streamOpen"}`: Reopen the current fixture session; it can be specified kind.
+- `{"op":"streamStop"}`: Interrupts the fixture Wait, stops the synthetic input, and ends with the official projection of `PromptResponse(cancelled)`.
+- `{"op":"result"}`: Waits for FrameTiming to be delivered in batch and return the current capture.
 
-这是无真实 Agent 进程的 fixture，VM stop 验证的是取消结果投影；真实 UI Stop → native `session/cancel`
-仍应在正式 Agent 场景验证，不能声称这里已测通 native 取消传输。cleanup 会先停止 fixture，再删除本探针记录的专用会话。
+This is a factorless agent process, and VM stop is verified by unresulting projection; true UI Stop → native `session/cancel` should still be verified in the official Agent scenario, and cannot be claimed to have the native untransmission. Cleanup will first stop the dedicated session of the fixture and then delete the probe record.
 
-## CPU 栈与 VM timeline
+## CPU stack and VM timeline
 
-驱动支持 `--cpu-profile true` / `--timeline true`，可与上面的 `--wait-stream`、普通 reducer suite 或
-`--observe-ms 20000` 组合。observe 会记录20秒 FrameTiming/Timer，同时允许另一个终端执行已观察坐标的真实ADB操作。
-计时窗口使用 `getVMTimelineMicros` 的时钟；需要导出已知历史窗口时可显式传 `--time-origin-us` 和 `--time-extent-us`。
-每个 label 文件只写一次：
+Driven support `--cpu-profile true` / `--timeline true` with above. `--wait-stream` The regular reducer suite or `--observe-ms 20000` The combination. observe records 20 seconds FrameTiming/Timer, while allowing another terminal to perform the real ADB operation of the observed coordinates. The timer window uses the clock of `getVMTimelineMicros`; it is necessary to export a known history window to transmit `--time-origin-us` and `--time-extent-us`. Each label file is written only once:
 
-- `LABEL-cpu-samples.json`：完整 VM `getCpuSamples` 返回，含函数表和原始采样栈。
-- `LABEL-cpuprofile.json`：同一批样本转换的 Chrome CPU profile（栈方向已转成 root→leaf，行列未知时为-1）。
-- `LABEL-timeline.json`：选定窗口的 VM timeline。
-- `LABEL-diagnostics.json`：采样状态、样本数、period 与窗口；无凭据。
+- `LABEL-cpu-samples.json`: The full VM `getCpuSamples` returns, including the function table and the original sampling stack.
+- `LABEL-cpuprofile.json`: The same batch of samples converted to the Chrome CPU profile (the stack direction has been converted to root→leaf, the rank is -1 when the line is unknown).
+- `LABEL-timeline.json`: VM timeline for selected window.
+- `LABEL-diagnostics.json`: sample state, number of samples, period and window; without evidence.
 
-timeline 默认仅开启 Dart/Embedder/GC，可用 `--timeline-streams Dart,Embedder,GC` 指定，并在结束后恢复此前流设置。
-不要将启用时间线与未启用时间线的数据混为同一A/B条件。CPU profiler 若 disabled/unavailable，只记录诊断状态，
-不自动改 VM flags、不写出假 CPU 栈或声称采样成功。`getFlagList` 仅保存 profiler/profile_period 两项。
-若需要重新启动独立包启用采样，可使用当前 Flutter Android 启动参数（先结束旧独立进程）：
+The timeline only opens Dart/Embedder/GC by default, can be specified with `--timeline-streams Dart,Embedder,GC`, and restore the previous stream setting after the end. Do not mix the enabled timeline with data that does not have a timeline of the same A/B condition. CPU profiler If disabled/unavailable only records the diagnostic status, does not automatically change VM flags, does not write fake CPU stacks, or claims that the sampling is successful. `getFlagList` only saves two items, profiler/profile_period. If you need to restart the standalone package to enable sampling, you can start the parameter using the current Flutter Android (end the old independent process first):
 
 ```sh
-adb -s "$DEVICE" shell am force-stop cn.com.omnimind.bot.runtimeperf
+adb -s "$DEVICE" shell am force-stop com.clawbot.ai.runtimeperf
 adb -s "$DEVICE" shell am start -W \
-  -n cn.com.omnimind.bot.runtimeperf/cn.com.omnimind.bot.activity.MainActivity \
+  -n com.clawbot.ai.runtimeperf/com.clawbot.ai.activity.MainActivity \
   --ez enable-dart-profiling true
 ```
 
-之后重新 connect；最终仍以 RPC 是否实际返回样本判断可用性。该参数来自当前 Flutter SDK 的 Android 启动实现，
-不是把 Debug 测量替代成 Profile，也不会修改正式包。采样包含 main isolate；native/kernel CPU 仍需 Perfetto 独立证据。
+Then reconnect; in the end, the availability is still judged by whether the RPC actually returns the sample. This parameter is from the present. Flutter SDK's Android The startup implementation does not replace the Debug measurement with a profile, nor does it modify the official package. The sample contains the main isolate; the native/kernel CPU still needs independent evidence from Perfetto.
 
-若应用预建 FlutterEngine 而忽略 Activity profiling extras，可显式传
-`--cpu-profile true --enable-profiler true`。驱动先读取并保留原 `profiler` 值，仅在能可靠读取时调用官方
-`vm.setFlag('profiler', 'true')`；在 finally 中恢复原值。开启和恢复的 RPC 结果均保存到 diagnostics。
-没有这个显式选项时绝不改 profiler flag；不会修改 `profile_period`。此选项仅修改独立进程当前测量期间的 VM 设置，
-无需重建 APK。若服务拒绝开启，仍只报告 unavailable/disabled，不宣称已取得 CPU 栈。
+If the application pre-built FlutterEngine ignores the activity profiling extras, it can be explicitly transmitted to `--cpu-profile true --enable-profiler true`. The driver first reads and retains the original `profiler` value, and only calls the official `vm.setFlag('profiler', 'true')` when it can be reliably read; restore the original value in final. The RPC results that are turned on and restored are saved to diagnostics. Never change the profiler flag without this explicit option; it does not change `profile_period`. This option modifies only the VM settings during the current measurement period of the independent process, without rebuilding APK. If the service refuses to open, it still only reports unavailable/disabled and does not claim to have obtained the CPU stack.
 
-## 汇总有效 A/B 测量
+## Aggregate effective A/B measurement
 
 ```sh
 python3 "$BENCH/summarize.py" --output "$OUT"
-# 仅汇总已完整采集的 baseline，不要求 after 文件：
+# Summarize only a fully captured baseline; no after file is required:
 python3 "$BENCH/summarize.py" --output "$OUT" --before-only --summary-file baseline-only-summary.json
 python3 -m unittest discover -s scripts/performance/chat-runtime -p 'test_summarize.py' -v
 ```
 
-默认读取 `baseline_clean-results.json` / `after_clean-results.json`，要求 isolated suite 的 complete=true，
-丢弃 warmup，再按 short/long/tools 分组。各组参数、最终语义 SHA 和保留事件数必须前后一致。
-`--before-label` / `--after-label` 可指定其他 label。
-UI 默认读取 `baseline_stream_{tools,text}_{1,2,3}-results.json` 与对应 after 文件；可用
-`--before-stream-prefix` / `--after-stream-prefix` 和 `--stream-samples` 调整前缀与轮数。
-所有需要的输入必须完整且有效，缺失/无效时退出，不会发布部分 A/B 数字。
+By default, read `baseline_clean-results.json` / `after_clean-results.json`, require complete=true of isolated suite, discard warmup, and then group by short/long/tools. The number of set parameters, final semantic SHA, and reserved events must be consistent. `--before-label` / `--after-label` can specify other labels. UI Default read `baseline_stream_{tools,text}_{1,2,3}-results.json` with the corresponding after file; available `--before-stream-prefix` / `--after-stream-prefix` and `--stream-samples` Adjust the prefix and number of wheels. All required inputs must be complete and valid, exit when missing/invalid, and no partial A/B numbers will be released.
 
-UI 必须通过 visibleProjectionVerified、valid、最终消息、官方 PromptResponse、页面/runtime/list 同源与完成状态检查；
-工具保留事件数须等于进度事件数+每 worker 的两条生命周期事件。updateWorkUs 与 updateTimesUs 必须覆盖每次 emitted event。
-按 `[stream.startUs, stream.projectionEndUs)` 过滤 FrameTiming 的 buildStart，排除开流前与保存后静止帧。
-逐轮先计算工作合计、wall、帧 P95/P99/max，再对各轮取中位数；JSON 同时保留按帧合并的分布与每轮指标，
-两种统计权重不同。百分位使用排序后 `floor((n-1)*p)`，无插值。
-Timer 间隔只能按完整 capture 汇总（包含尾部），不是输入延迟或帧耗时。
-summary JSON 默认新建 `summary.json`，已有文件不会覆盖；stdout 输出简短 Markdown 表。
-汇总器只读取指定结果和 workspace manifest，不读取 VM 私有连接文件，也不修改原始结果。
+UI must pass visibleProjectionVerified, valid, final message, official PromptResponse, page/runtime/list cohabitation and completion of the status check; The number of events that the tool retains must be equal to the number of progress events + two life-cycle events per worker. updateWorkUs and updateTimesUs must be covered for each isile event. Press `[stream.startUs, stream.projectionEndUs)` to filter buildStart for FrameTiming, excluding the standing frame before and after the inflow. Calculate the total work, wall, frame P95/P99/max, and then the median of each round; JSON also retains the distribution by frame and the indicator by frame, and the two statistical weights are different. The percentage uses sorted `floor((n-1)*p)` without interpolation. The Timer interval can only be aggregated by full capture (including the tail), not input delay or frame time. summary JSON By default, new `summary.json` is created, and the existing file is not overwritten; stdout outputs a short Markdown table. The aggregator reads only the specified results and workspace manifests, does not read the VM private connection file, and does not modify the original result.
 
-## 本轮固定 A/B 输入
+## Fixed A/B input
 
-2026-11-17 的正式对照关闭 CPU profiler/timeline，各 isolated 场景 1 次预热 + 5 次采样；真实页面每组 3 次，轮间先调用 `cleanup` 清理本探针的合成会话。
+The official control of 2026-11-17 closes the CPU profiler/timeline, and each isolated scene is preheated + 5 samples; the real page is set 3 times, and the round calls first the synthetic session of `cleanup` to clean up the probe.
 
-- tools：`streamStart kind=tools events=1000 intervalMs=5 payloadChars=256 workers=4`，最终必须保留 1008 条事件。
-- text：`streamStart kind=text events=200 intervalMs=10 payloadChars=256 workers=4`，共 51,400 UTF-16 字符（含换行）。
-- 每轮 `--wait-stream true --save true`，前后必须使用同一 probe 与 fixture 参数，再由 `summarize.py` 校验完整数据和可见 owner。
-- `wallUs` 到官方 PromptResponse 和本轮持久化结束，包含生产者间隔；它不等同于文字动画全部结束。文字透出完整性和停止 ticker 由独立 widget 回归及真机尾部检查验证。
-- CPU samples/timeline 另开诊断轮，不混入上述无 profiler 的耗时表。新一轮修改必须重新冻结 after；保留 baseline APK 时应核对 baseline/probe/shared-native 的 SHA，不能覆盖旧结果冒充同版。
+- tools: `streamStart kind=tools events=1000 intervalMs=5 payloadChars=256 workers=4`, which must eventually retain 1008 events.
+- text:`streamStart kind=text events=200 intervalMs=10 payloadChars=256 workers=4`, a total of 51,400 UTF-16 characters (including newline).
+- Each round of `--wait-stream true --save true` must use the same probe and fixture parameters before and after, and then verify the complete data and visible owner by `summarize.py`.
+- `wallUs` to the official PromptResponse and the end of this round of persistence, including producer intervals; it is not the same as the end of the text animation. Text out integrity and stop ticker is verified by independent widget regression and real machine tail check.
+- CPU samples/timeline Another open diagnostic wheel, do not mix the above no profiler time-consuming table. A new round of changes must be refrozen after; when retaining baseline APK, you should check the SHA of baseline/probe/shared-native, and cannot override the old result as posing as the same version.

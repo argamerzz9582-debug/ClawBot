@@ -21,7 +21,7 @@ import 'package:ui/services/office_preview_service.dart' as current;
 
 import 'legacy_office_preview.dart' as original;
 
-const channel = MethodChannel('cn.com.omnimind.bot/AssistCoreEvent');
+const channel = MethodChannel('com.clawbot.ai/AssistCoreEvent');
 Map<String, dynamic> officeJson(dynamic data) => {
   'kindLabel': data.kindLabel,
   'summary': data.summary,
@@ -152,7 +152,7 @@ dynamic canonical(dynamic x) {
 }
 
 Future<void> main(List<String> args) async {
-  const testPackage = 'cn.com.omnimind.bot.boundaryperf';
+  const testPackage = 'com.clawbot.ai.boundaryperf';
   if (!Platform.isAndroid ||
       File('/proc/self/cmdline').readAsStringSync().split('\u0000').first !=
           testPackage) {
@@ -177,7 +177,7 @@ Future<void> main(List<String> args) async {
       });
     }
   });
-  registerExtension('ext.omnibot.boundary', (method, params) async {
+  registerExtension('ext.clawbot.boundary', (method, params) async {
     try {
       final op = params['op'];
       dynamic value;
@@ -251,11 +251,11 @@ Future<void> main(List<String> args) async {
               final path = '/data/user/0/$testPackage/files/$name';
               last = officeJson(
                 native
-                    ? await current.OmnibotOfficePreviewService.loadPreview(
+                    ? await current.ClawBotOfficePreviewService.loadPreview(
                         path: path,
                         previewKind: kind,
                       )
-                    : await original.OmnibotOfficePreviewService.loadPreview(
+                    : await original.ClawBotOfficePreviewService.loadPreview(
                         path: path,
                         previewKind: kind,
                       ),

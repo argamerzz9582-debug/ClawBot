@@ -8,8 +8,8 @@ import 'package:ui/theme/app_theme.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
-  const channel = MethodChannel('cn.com.omnimind.bot/AgentRuntime');
-  const events = MethodChannel('cn.com.omnimind.bot/AgentRuntimeEvents');
+  const channel = MethodChannel('com.clawbot.ai/AgentRuntime');
+  const events = MethodChannel('com.clawbot.ai/AgentRuntimeEvents');
   final messenger = TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
   Widget page({String agentId = 'codex-remote'}) => MaterialApp(
     theme: AppTheme.lightTheme,
@@ -26,7 +26,7 @@ void main() {
     var active = true;
     var reads = 0;
     messenger.setMockMethodCallHandler(channel, (call) async {
-      expect((call.arguments as Map)['agentId'], 'xiaowan-acp');
+      expect((call.arguments as Map)['agentId'], 'clawbot-acp');
       if (call.method == 'status') return {'ready':true,'connected':true,'runtime':'local'};
       if (call.method == 'session/list') {
         reads++;
@@ -34,7 +34,7 @@ void main() {
       }
       return <String,dynamic>{};
     });
-    await tester.pumpWidget(page(agentId: 'xiaowan-acp'));
+    await tester.pumpWidget(page(agentId: 'clawbot-acp'));
     await tester.pumpAndSettle();
     expect(find.text('Still running'), findsOneWidget);
     for (var cycle = 0; cycle < 20; cycle++) {

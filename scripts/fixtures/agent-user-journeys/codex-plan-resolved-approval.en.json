@@ -3,7 +3,7 @@
   "steps":[
     {"action":"restart"},
     {"action":"expect","text":"Implement this plan?","timeoutMs":30000},
-    {"action":"assertAbsent","label":"允许"},
-    {"action":"assertAbsent","label":"拒绝"}
+    {"action":"assertAbsent","label":"Allow"},
+    {"action":"assertAbsent","label":"Deny"}
   ]
 }

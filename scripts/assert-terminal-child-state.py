@@ -51,10 +51,10 @@ def main():
     assert re.fullmatch(r'OOB_LIVE_TERMINAL_CHILD_\d+', marker)
     assert mode in ('started', 'stopped')
     def read(path, missing_ok=False):
-        result = subprocess.run(['adb','-s',serial,'exec-out','run-as','cn.com.omnimind.bot','cat',path], capture_output=True, timeout=10)
+        result = subprocess.run(['adb','-s',serial,'exec-out','run-as','com.clawbot.ai','cat',path], capture_output=True, timeout=10)
         return decode_read(result.returncode, result.stdout, result.stderr, missing_ok)
     def app_pid():
-        return subprocess.check_output(['adb','-s',serial,'shell','pidof','cn.com.omnimind.bot'],timeout=10).decode().strip()
+        return subprocess.check_output(['adb','-s',serial,'shell','pidof','com.clawbot.ai'],timeout=10).decode().strip()
     reference = json.loads(Path(record).read_text()) if mode == 'stopped' else None
     if reference:
         assert reference['marker'] == marker

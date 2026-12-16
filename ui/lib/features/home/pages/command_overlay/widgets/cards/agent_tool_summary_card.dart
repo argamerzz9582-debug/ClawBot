@@ -64,7 +64,6 @@ class _AgentToolSummaryCardState extends State<AgentToolSummaryCard> {
     final status = (cardData['status'] ?? 'running').toString();
     final title = resolveAgentToolProgressTitle(
       cardData,
-      isEnglish: LegacyTextLocalizer.isEnglish,
     );
     final statusLabel = resolveAgentToolStatusLabel(cardData);
     final preview = resolveAgentToolPreview(cardData);
@@ -78,7 +77,7 @@ class _AgentToolSummaryCardState extends State<AgentToolSummaryCard> {
         ? _resolveSubagentStatusGroups(cardData, subagentEvents)
         : const <_SubagentStatusGroup>[];
     final statusColor = resolveAgentToolStatusColor(status);
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     final cardBackgroundColor = context.isDarkTheme
         ? Color.alphaBlend(
             statusColor.withValues(
@@ -295,7 +294,7 @@ class _PlanEntriesBlock extends StatelessWidget {
   Widget build(BuildContext context) {
     final entries = _planEntries(cardData);
     if (entries.isEmpty) return const SizedBox.shrink();
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     return Padding(
       padding: const EdgeInsets.only(left: 12, top: 4, right: 8),
       child: Column(
@@ -371,7 +370,7 @@ String _planEntryText(Map<String, dynamic> entry, int index) {
   final text = (entry['content'] ?? entry['title'] ?? entry['text'] ?? '')
       .toString()
       .trim();
-  return text.isEmpty ? '任务 ${index + 1}' : text;
+  return text.isEmpty ? 'Tasks ${index + 1}' : text;
 }
 
 IconData _planEntryIcon(Object? rawStatus) {
@@ -573,7 +572,7 @@ class _VlmTaskResultCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     final status = (cardData['status'] ?? 'success').toString();
     final success = status == 'success';
     final payload = _vlmResultPayload(cardData);
@@ -595,7 +594,7 @@ class _VlmTaskResultCard extends StatelessWidget {
         .toString()
         .trim();
     final title = LegacyTextLocalizer.localize(
-      success ? 'GUI 任务已完成' : 'GUI 任务未完成',
+      success ? 'GUI The task is completed' : 'GUI The task is not completed',
     );
     final stateColor = success
         ? const Color(0xFF2F8F4E)
@@ -677,7 +676,7 @@ class _VlmTaskResultCard extends StatelessWidget {
                       key: const ValueKey('vlm-task-open-run-log'),
                       onPressed: () => context.push('/task/run_log/$runId'),
                       icon: const Icon(LucideIcons.logs, size: 15),
-                      label: Text(LegacyTextLocalizer.localize('查看 RunLog')),
+                      label: Text(LegacyTextLocalizer.localize('View RunLog')),
                     ),
                   if (success)
                     TextButton.icon(
@@ -685,7 +684,7 @@ class _VlmTaskResultCard extends StatelessWidget {
                       onPressed: () => context.push(
                         autoRegistered || runId.isEmpty
                             ? Uri(
-                                path: '/task/omniflow',
+                                path: '/task/clawbot_flow',
                                 queryParameters: registeredFunctionId.isEmpty
                                     ? null
                                     : {'functionId': registeredFunctionId},
@@ -695,7 +694,7 @@ class _VlmTaskResultCard extends StatelessWidget {
                       icon: const Icon(LucideIcons.workflow, size: 15),
                       label: Text(
                         LegacyTextLocalizer.localize(
-                          autoRegistered ? '查看复用指令' : '注册为复用指令',
+                          autoRegistered ? 'View the Reuse Instructions' : 'Registration as a Reuse Instruction',
                         ),
                       ),
                     ),
@@ -768,7 +767,7 @@ class _DiffStatBadge extends StatelessWidget {
       child: Text(
         label,
         style: TextStyle(
-          color: context.omniPalette.textSecondary,
+          color: context.clawbotPalette.textSecondary,
           fontSize: 9.5,
           fontWeight: FontWeight.w700,
           height: 1,
@@ -832,10 +831,9 @@ class _InlineToolCallCardState extends State<_InlineToolCallCard> {
   @override
   Widget build(BuildContext context) {
     final cardData = widget.cardData;
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     final title = resolveAgentToolProgressTitle(
       cardData,
-      isEnglish: LegacyTextLocalizer.isEnglish,
     );
     final status = (cardData['status'] ?? 'running').toString();
     final toolType = (cardData['toolType'] ?? '').toString().trim();
@@ -1101,7 +1099,7 @@ class _InlineFileTitleText extends StatelessWidget {
       return titleRow;
     }
     return _FlowingInlineToolTitle(
-      baseColor: baseStyle.color ?? context.omniPalette.textSecondary,
+      baseColor: baseStyle.color ?? context.clawbotPalette.textSecondary,
       child: titleRow,
     );
   }
@@ -1480,7 +1478,7 @@ String _resolveSubagentStatusText(
     (cardData['reasoning_content'] ?? '').toString(),
   );
   if (reasoning.isNotEmpty) {
-    return '${_isEnglish ? 'Thinking' : '思考'}：$reasoning';
+    return 'Thinking: $reasoning';
   }
   final progress = _compactInline((cardData['progress'] ?? '').toString());
   if (progress.isNotEmpty) {
@@ -1520,10 +1518,10 @@ String _decodeSubagentResultStatusText(String rawJson) {
   final result = _compactInline((last['result'] ?? '').toString());
   final error = _compactInline((last['error'] ?? '').toString());
   if (status == 'completed' && result.isNotEmpty) {
-    return 'SubAgent$displayIndex ${_isEnglish ? 'result' : '得到结果'}：$result';
+    return 'SubAgent$displayIndex result: $result';
   }
   if (error.isNotEmpty) {
-    return 'SubAgent$displayIndex ${_isEnglish ? 'failed' : '失败'}：$error';
+    return 'SubAgent$displayIndex failed: $error';
   }
   return '';
 }
@@ -1552,7 +1550,7 @@ List<_SubagentTimelineEvent> _resolveSubagentTimelineEvents(
           sequence: 0,
           createdAt: 0,
           kind: 'thinking',
-          summary: '${_isEnglish ? 'Thinking' : '思考'}：$reasoning',
+          summary: 'Thinking: $reasoning',
           status: 'running',
         ),
       );
@@ -1606,7 +1604,7 @@ List<_SubagentTimelineEvent> _synthesizeSubagentResultEvents(
           createdAt: sequence,
           kind: 'tool_started',
           summary:
-              '$label ${_isEnglish ? 'called tools' : '调用工具'}：${toolCalls.join(', ')}',
+              '$label called tools: ${toolCalls.join(', ')}',
           status: 'completed',
           taskIndex: taskIndex,
         ),
@@ -1621,7 +1619,7 @@ List<_SubagentTimelineEvent> _synthesizeSubagentResultEvents(
           sequence: sequence++,
           createdAt: sequence,
           kind: 'subagent_completed',
-          summary: '$label ${_isEnglish ? 'result' : '得到结果'}：$output',
+          summary: '$label result: $output',
           status: 'completed',
           taskIndex: taskIndex,
         ),
@@ -1632,7 +1630,7 @@ List<_SubagentTimelineEvent> _synthesizeSubagentResultEvents(
           sequence: sequence++,
           createdAt: sequence,
           kind: 'subagent_failed',
-          summary: '$label ${_isEnglish ? 'failed' : '失败'}：$error',
+          summary: '$label failed: $error',
           status: 'failed',
           taskIndex: taskIndex,
         ),
@@ -1681,7 +1679,6 @@ int _asInt(dynamic value) {
   return _asNullableInt(value) ?? 0;
 }
 
-bool get _isEnglish => LegacyTextLocalizer.isEnglish;
 
 class _SubagentStatusGroup {
   const _SubagentStatusGroup({
@@ -1789,7 +1786,7 @@ class _SubagentStatusLine extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     final color = context.isDarkTheme
         ? Color.lerp(palette.textSecondary, palette.accentPrimary, 0.32)!
         : const Color(0xFF51657E);
@@ -1891,7 +1888,7 @@ class _SubagentTimelineRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     final normalizedStatus = event.status == 'failed'
         ? 'error'
         : event.status == 'completed'
@@ -1972,26 +1969,28 @@ class _SubagentTimelineRow extends StatelessWidget {
 
     switch (event.kind) {
       case 'subagent_started':
-        return stripLabel(const ['开始', 'started']);
+        return stripLabel(const ['开始', 'Start', 'started']);
       case 'thinking':
-        return stripLabel(const ['思考', 'thinking', 'Thinking']);
+        return stripLabel(const ['思考', 'Thinking', 'thinking']);
       case 'tool_started':
         return stripLabel(const [
           '调用工具',
           '工具调用',
+          'Calling tools',
+          'Tool call',
           'called tool',
           'called tools',
         ]);
       case 'tool_progress':
-        return stripLabel(const ['工具进度', 'tool progress']);
+        return stripLabel(const ['工具进度', 'Progress of tools', 'tool progress']);
       case 'tool_completed':
-        return stripLabel(const ['工具完成', 'completed tool']);
+        return stripLabel(const ['工具完成', 'Completed the tool.', 'completed tool']);
       case 'message':
-        return stripLabel(const ['输出', 'output']);
+        return stripLabel(const ['输出', 'Output', 'output']);
       case 'subagent_completed':
-        return stripLabel(const ['得到结果', 'result']);
+        return stripLabel(const ['得到结果', 'Get results', 'result']);
       case 'subagent_failed':
-        return stripLabel(const ['失败', 'failed']);
+        return stripLabel(const ['失败', 'Failed', 'failed']);
       default:
         return text;
     }
@@ -2051,7 +2050,7 @@ class _FlowingToolTitleTextState extends State<_FlowingToolTitleText>
       return child;
     }
 
-    final baseColor = widget.style.color ?? context.omniPalette.textPrimary;
+    final baseColor = widget.style.color ?? context.clawbotPalette.textPrimary;
     // Motion remains visible for running calls without washing the title out.
     final highlightColor = context.isDarkTheme
         ? Colors.white.withValues(alpha: 0.42)
@@ -2102,7 +2101,7 @@ class _StatusIcon extends StatelessWidget {
   Widget build(BuildContext context) {
     final color = resolveAgentToolStatusColor(status);
     final iconColor = context.isDarkTheme
-        ? Color.lerp(context.omniPalette.textSecondary, color, 0.38)!
+        ? Color.lerp(context.clawbotPalette.textSecondary, color, 0.38)!
         : color;
     return DecoratedBox(
       key: const ValueKey('agent-tool-summary-leading-icon'),

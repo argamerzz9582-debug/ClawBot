@@ -21,12 +21,12 @@ class _UserMessageQuickMenuContent extends StatelessWidget {
     required String label,
     required VoidCallback onTap,
   }) {
-    return OmniMenuItem(onTap: onTap, label: label, leading: Icon(icon));
+    return ClawBotMenuItem(onTap: onTap, label: label, leading: Icon(icon));
   }
 
   @override
   Widget build(BuildContext context) {
-    return OmniMenuSurface(
+    return ClawBotMenuSurface(
       width: width,
       child: Column(
         mainAxisSize: MainAxisSize.min,
@@ -34,21 +34,21 @@ class _UserMessageQuickMenuContent extends StatelessWidget {
           _buildAction(
             context,
             icon: LucideIcons.copy,
-            label: LegacyTextLocalizer.isEnglish ? 'Copy' : '复制',
+            label: 'Copy',
             onTap: () => _select(context, _UserMessageQuickAction.copy),
           ),
           if (showEditAction)
             _buildAction(
               context,
               icon: LucideIcons.pencil,
-              label: LegacyTextLocalizer.isEnglish ? 'Edit' : '编辑',
+              label: 'Edit',
               onTap: () => _select(context, _UserMessageQuickAction.edit),
             ),
           if (showRetryAction)
             _buildAction(
               context,
               icon: LucideIcons.rotateCw,
-              label: LegacyTextLocalizer.isEnglish ? 'Retry' : '重试这条消息',
+              label: 'Retry',
               onTap: () => _select(context, _UserMessageQuickAction.retry),
             ),
         ],

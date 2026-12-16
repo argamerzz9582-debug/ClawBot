@@ -12,7 +12,7 @@ import 'package:ui/services/conversation_history_service.dart';
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  const channel = MethodChannel('cn.com.omnimind.bot/AssistCoreEvent');
+  const channel = MethodChannel('com.clawbot.ai/AssistCoreEvent');
   final messenger =
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
   late Map<String, List<Map<String, dynamic>>> nativeMessages;

@@ -49,7 +49,7 @@ class SummaryValidationTest(unittest.TestCase):
             "chatPageVisible": True, "routePath": "/home/chat", "runtimeMode": "agent",
             "conversationMode": "agent", "pageUsesOwningRuntime": True, "listUsesOwningRuntime": True,
             "conversationId": 42, "runtimeConversationId": 42,
-            "agentId": "xiaowan-acp", "listAgentId": "xiaowan-acp", "listHidesToolCards": False,
+            "agentId": "clawbot-acp", "listAgentId": "clawbot-acp", "listHidesToolCards": False,
             "runtimeMessageCount": 1, "pageMessageCount": 1, "listMessageCount": 1,
         }
         result = {

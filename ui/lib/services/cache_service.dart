@@ -2,21 +2,21 @@ import 'dart:convert';
 
 import '../utils/cache_util.dart';
 
-/// MMKV 缓存统一管理类
-/// OSS 版本统一使用全局缓存，不再区分登录用户作用域。
+/// MMKV Cache Unified Management Class
+//The OSS version uses a unified global cache and no longer distinguishes between logged-in user scopes.
 class CacheService {
-  // ==================== String 类型 ====================
+  // ==================== String Type ====================
 
-  /// 缓存 String 值到MMKV
-  /// [key] 缓存的key
-  /// [value] 要缓存的值
+  /// Cache String value to MMKV
+  /// [key] Cache key
+  /// [value] The value to be cached
   static Future<void> setString(String key, String value) async {
     await CacheUtil.cacheString(key, value);
   }
 
-  /// 从MMKV读取 String 值
-  /// [key] 缓存的key
-  /// [defaultValue] 默认值，当key不存在时返回
+  /// Read String values from MMKV
+  /// [key] Cache key
+  /// [defaultValue] The default value, returned when the key does not exist
   static Future<String> getString(
     String key, {
     String defaultValue = "",
@@ -24,56 +24,56 @@ class CacheService {
     return await CacheUtil.getString(key, defaultValue: defaultValue);
   }
 
-  // ==================== bool 类型 ====================
+  // ==================== bool type ====================
 
-  /// 缓存 bool 值到MMKV
+  /// Cache bool value to MMKV
   static Future<void> setBool(String key, bool value) async {
     await CacheUtil.cacheBool(key, value);
   }
 
-  /// 从MMKV读取 bool 值
+  //Read bool values from MMKV
   static Future<bool> getBool(String key, {bool defaultValue = false}) async {
     return await CacheUtil.getBool(key, defaultValue: defaultValue);
   }
 
-  // ==================== int 类型 ====================
+  // ==================== int Type ====================
 
-  /// 缓存 int 值到MMKV
+  /// Cache int value to MMKV
   static Future<void> setInt(String key, int value) async {
     await CacheUtil.cacheInt(key, value);
   }
 
-  /// 从MMKV读取 int 值
+  //Read the int value from MMKV
   static Future<int> getInt(String key, {int defaultValue = 0}) async {
     return await CacheUtil.getInt(key, defaultValue: defaultValue);
   }
 
-  // ==================== double 类型 ====================
+  // ==================== double type ====================
 
-  /// 缓存 double 值到MMKV
+  /// Cache double value to MMKV
   static Future<void> setDouble(String key, double value) async {
     await CacheUtil.cacheDouble(key, value);
   }
 
-  /// 从MMKV读取 double 值
+  //Read double values from MMKV
   static Future<double> getDouble(
     String key, {
     double defaultValue = 0.0,
   }) async {
     final result = await CacheUtil.getDouble(key, defaultValue: defaultValue);
-    // CacheUtil.getDouble 返回 String，需要转换
+    // CacheUtil.getDouble Returns String, needs to convert
     return double.tryParse(result) ?? defaultValue;
   }
 
-  // ==================== `List<String>` 类型 ====================
+  // ==================== `List<String>` Type =======================================================
 
-  /// 缓存 `List<String>` 值到MMKV（使用JSON格式存储）
+  /// Cache `List<String>` value to MMKV (stored in JSON format)
   static Future<void> setStringList(String key, List<String> value) async {
     final jsonString = jsonEncode(value);
     await CacheUtil.cacheString(key, jsonString);
   }
 
-  /// 从MMKV读取 `List<String>` 值
+  /// Read the value from MMKV `List<String>`
   static Future<List<String>> getStringList(
     String key, {
     List<String> defaultValue = const [],
@@ -89,16 +89,16 @@ class CacheService {
       }
       return defaultValue;
     } catch (e) {
-      print('CacheService: getStringList 解析JSON失败 - $e');
+      print('CacheService: getStringList parses JSON failure - $e');
       return defaultValue;
     }
   }
 
-  // ==================== JSON 对象 ====================
+  // ==================== JSON Object =======================================================================================
 
-  /// 缓存 JSON 对象到MMKV（自动序列化为字符串）
-  /// [key] 缓存的key
-  /// [value] 要缓存的对象，需要实现 toJson() 方法或是 Map/List
+  /// Cache JSON object to MMKV (automatic serialization into strings)
+  /// [key] Cache key
+  /// [value] To cache an object, you need to implement the toJson() method or Map/List
   static Future<void> setJson(String key, dynamic value) async {
     try {
       String jsonString;
@@ -111,20 +111,20 @@ class CacheService {
       }
       await setString(key, jsonString);
     } catch (e) {
-      print('CacheService: setJson 失败 - $e');
+      print('CacheService: setJson failure - $e');
     }
   }
 
-  /// 从MMKV读取 JSON 对象（自动反序列化）
-  /// [key] 缓存的key
-  /// [fromJson] 可选的反序列化函数，用于将 Map 转换为具体对象
+  /// Read JSON object from MMKV (automatic de-sequentialization)
+  /// [key] Cache key
+  /// [fromJson] Optional deserialization function for converting Map to specific objects
   ///
-  /// 使用示例：
+  /// Use examples:
   /// ```dart
-  /// // 读取数据为 Map
+  /// // Read the data as a map
   /// final map = CacheService.getJson('user_data');
   ///
-  /// // 读取数据为具体对象
+  /// // Read the data for specific objects
   /// final settings = CacheService.getJson(
   ///   'settings',
   ///   fromJson: (json) => Settings.fromJson(json),
@@ -148,17 +148,17 @@ class CacheService {
 
       return decoded as T?;
     } catch (e) {
-      print('CacheService: getJson 失败 - $e');
+      print('CacheService: getJson failure - $e');
       return null;
     }
   }
 
-  // ==================== 便捷方法 ====================
+  // ==================== Convenient method ====================
 
-  /// 递增整数值
-  /// [key] 缓存的key
-  /// [increment] 递增的值，默认为1
-  /// 返回递增后的值
+  //Incremental integer value
+  /// [key] Cache key
+  /// [increment] Incremented value, defaulted to 1
+  //Returns the incremented value
   static Future<int> incrementInt(String key, {int increment = 1}) async {
     final currentValue = await getInt(key, defaultValue: 0);
     final newValue = currentValue + increment;
@@ -166,9 +166,9 @@ class CacheService {
     return newValue;
   }
 
-  /// 切换布尔值
-  /// [key] 缓存的key
-  /// 返回切换后的值
+  /// Switching Boolean values
+  /// [key] Cache key
+  //Returns the value after the switch
   static Future<bool> toggleBool(String key) async {
     final currentValue = await getBool(key, defaultValue: false);
     final newValue = !currentValue;
@@ -176,9 +176,9 @@ class CacheService {
     return newValue;
   }
 
-  /// 添加到字符串列表（如果不存在）
-  /// [key] 缓存的key
-  /// [value] 要添加的值
+  /// Add to list of strings (if not)
+  /// [key] Cache key
+  /// [value] to add
   static Future<void> addToStringList(String key, String value) async {
     final list = await getStringList(key, defaultValue: []);
     if (!list.contains(value)) {
@@ -187,9 +187,9 @@ class CacheService {
     }
   }
 
-  /// 从字符串列表中移除
-  /// [key] 缓存的key
-  /// [value] 要移除的值
+  //Removed from the list of strings
+  /// [key] Cache key
+  /// [value] The value to be removed
   static Future<void> removeFromStringList(String key, String value) async {
     final list = await getStringList(key, defaultValue: []);
     if (list.contains(value)) {

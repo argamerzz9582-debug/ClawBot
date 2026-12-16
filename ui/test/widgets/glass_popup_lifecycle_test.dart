@@ -5,7 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:ui/widgets/flclash/liquid_glass.dart';
 import 'package:ui/widgets/flclash/popup.dart';
 import 'package:ui/widgets/glass_popup.dart';
-import 'package:ui/widgets/omni_menu.dart';
+import 'package:ui/widgets/clawbot_menu.dart';
 
 enum _Owner { route, overlay }
 
@@ -53,7 +53,7 @@ class _Harness {
         context: sourceContext,
         sourceContext: sourceContext,
         anchor: anchor,
-        builder: (handle) => OmniMenuSurface(
+        builder: (handle) => ClawBotMenuSurface(
           width: 220,
           child: TextButton(
             key: const ValueKey('selection'),
@@ -69,12 +69,12 @@ class _Harness {
       }();
     } else {
       selection =
-          showOmniMenu<int>(
+          showClawBotMenu<int>(
             context: sourceContext,
             sourceContext: sourceContext,
             anchor: anchor,
             items: [
-              OmniPopupMenuItem<int>(
+              ClawBotPopupMenuItem<int>(
                 value: 7,
                 child: Builder(
                   builder: (context) {

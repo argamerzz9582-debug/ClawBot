@@ -32,7 +32,7 @@ class HomeConversationTileContent extends StatelessWidget {
 
   static final _whitespace = RegExp(r'\s+');
 
-  String _preview(bool english) {
+  String _preview() {
     for (final candidate in [previewOverride, conversation.lastMessage]) {
       final text = candidate?.replaceAll(_whitespace, ' ').trim() ?? '';
       if (text.isNotEmpty) return text;
@@ -40,9 +40,9 @@ class HomeConversationTileContent extends StatelessWidget {
     // summary is a short conversation title; contextSummary is internal model
     // context. Neither represents the latest message shown in this row.
     if (conversation.messageCount > 0) {
-      return english ? 'No preview available' : '暂无预览';
+      return 'No preview available';
     }
-    return english ? 'No messages yet' : '暂无消息';
+    return 'No messages yet';
   }
 
   String _date(Locale locale) {
@@ -52,9 +52,7 @@ class HomeConversationTileContent extends StatelessWidget {
       // metadata column. The Text semantics still expose the complete date.
       return DateFormat('yyyy/M/d', locale.toLanguageTag()).format(updated);
     }
-    return locale.languageCode == 'zh'
-        ? DateFormat('M月d日', 'zh').format(updated)
-        : DateFormat.MMMd(locale.toLanguageTag()).format(updated);
+    return DateFormat.MMMd(locale.toLanguageTag()).format(updated);
   }
 
   Widget _avatar(Color backgroundColor) {
@@ -86,7 +84,7 @@ class HomeConversationTileContent extends StatelessWidget {
       );
     }
     return AgentBrandIcon(
-      agentId: 'xiaowan-acp',
+      agentId: 'clawbot-acp',
       size: 28,
       avatarBackgroundColor: backgroundColor,
     );
@@ -94,14 +92,13 @@ class HomeConversationTileContent extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     final avatarColor = HomeConversationAvatarColors.colorAt(
       avatarColorIndex ??
           HomeConversationAvatarColors.indexFor(conversation.threadKey),
       Theme.of(context).brightness,
     );
     final locale = Localizations.localeOf(context);
-    final english = locale.languageCode != 'zh';
     final titleStyle = TextStyle(
       fontSize: 16,
       height: 1.25,
@@ -139,7 +136,7 @@ class HomeConversationTileContent extends StatelessWidget {
                           end: 1,
                           bottom: 1,
                           child: Semantics(
-                            label: english ? 'Running' : '进行中',
+                            label: 'Running',
                             child: Container(
                               key: const ValueKey(
                                 'home-conversation-executing-dot',
@@ -177,7 +174,7 @@ class HomeConversationTileContent extends StatelessWidget {
                     children: [
                       Expanded(
                         child: Text(
-                          _preview(english),
+                          _preview(),
                           key: const ValueKey('home-conversation-preview'),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,

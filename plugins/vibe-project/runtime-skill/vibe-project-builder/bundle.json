@@ -4,7 +4,7 @@
     {
       "name": "project_contract",
       "displayName": "Read Project Connector Contract",
-      "description": "Return the exact supported Connector and shared Dashboard Tool Link contract. executor.connector MUST reference connectors[].id, never a connector type. Dashboard reads and writes use window.omni.tools.call with the same toolkit.json tools as Xiaowan. Supported types: sqlite (insert/query/update/delete), xiaowan (invoke), and public HTTPS http_json (get). Call once when uncertain; do not search source code or guess names.",
+      "description": "Return the exact supported Connector and shared Dashboard Tool Link contract. executor.connector MUST reference connectors[].id, never a connector type. Dashboard reads and writes use window.clawbot.tools.call with the same toolkit.json tools as ClawBot. Supported types: sqlite (insert/query/update/delete), clawbot (invoke), and public HTTPS http_json (get). Call once when uncertain; do not search source code or guess names.",
       "executor": "plugin.pool.contract",
       "parameters": {
         "type": "object",
@@ -15,7 +15,7 @@
     {
       "name": "project_check",
       "displayName": "Check Project Link",
-      "description": "Verify a completed project before publishing. Dashboard reads and writes must use window.omni.tools.call with a local tool declared in toolkit.json; direct window.omni.db calls are rejected. toolkit.json rule: executor.connector references connectors[].id, not a type. Supported types/actions: sqlite insert/query/update/delete; xiaowan invoke; http_json get. If uncertain, call project_contract once instead of guessing or searching source code.",
+      "description": "Verify a completed project before publishing. Dashboard reads and writes must use window.clawbot.tools.call with a local tool declared in toolkit.json; direct window.clawbot.db calls are rejected. toolkit.json rule: executor.connector references connectors[].id, not a type. Supported types/actions: sqlite insert/query/update/delete; clawbot invoke; http_json get. If uncertain, call project_contract once instead of guessing or searching source code.",
       "executor": "plugin.pool.check",
       "parameters": {
         "type": "object",
@@ -23,7 +23,7 @@
         "properties": {
           "path": {
             "type": "string",
-            "description": "Workspace-relative, /workspace, or omnibot workspace directory containing the completed project."
+            "description": "Workspace-relative, /workspace, or clawbot workspace directory containing the completed project."
           },
           "manifest": {
             "type": "object",
@@ -62,7 +62,7 @@
               "skill_path": {
                 "type": "string",
                 "default": "skill/SKILL.md",
-                "description": "Xiaowan SKILL.md relative to the project directory."
+                "description": "ClawBot SKILL.md relative to the project directory."
               },
               "toolkit_path": {
                 "type": "string",
@@ -73,10 +73,10 @@
                 "type": "array",
                 "items": {
                   "type": "string",
-                  "enum": ["xiaowan", "database", "ai", "network"]
+                  "enum": ["clawbot", "database", "ai", "network"]
                 },
                 "uniqueItems": true,
-                "default": ["xiaowan"]
+                "default": ["clawbot"]
               }
             },
             "additionalProperties": false
@@ -88,7 +88,7 @@
     {
       "name": "project_publish",
       "displayName": "Publish Linked Project",
-      "description": "Publish or update a checked project as an enabled plugin. Dashboard and Xiaowan must share the toolkit.json Tool Link through window.omni.tools.call; publication re-runs this check. toolkit.json rule: executor.connector references connectors[].id, not a type. Supported types/actions: sqlite insert/query/update/delete; xiaowan invoke; http_json get. Re-publishing preserves connector-owned data.",
+      "description": "Publish or update a checked project as an enabled plugin. Dashboard and ClawBot must share the toolkit.json Tool Link through window.clawbot.tools.call; publication re-runs this check. toolkit.json rule: executor.connector references connectors[].id, not a type. Supported types/actions: sqlite insert/query/update/delete; clawbot invoke; http_json get. Re-publishing preserves connector-owned data.",
       "executor": "plugin.pool.publish",
       "parameters": {
         "type": "object",
@@ -96,7 +96,7 @@
         "properties": {
           "path": {
             "type": "string",
-            "description": "Workspace-relative, /workspace, or omnibot workspace directory containing the completed project."
+            "description": "Workspace-relative, /workspace, or clawbot workspace directory containing the completed project."
           },
           "manifest": {
             "type": "object",
@@ -135,7 +135,7 @@
               "skill_path": {
                 "type": "string",
                 "default": "skill/SKILL.md",
-                "description": "Xiaowan SKILL.md relative to the project directory."
+                "description": "ClawBot SKILL.md relative to the project directory."
               },
               "toolkit_path": {
                 "type": "string",
@@ -146,10 +146,10 @@
                 "type": "array",
                 "items": {
                   "type": "string",
-                  "enum": ["xiaowan", "database", "ai", "network"]
+                  "enum": ["clawbot", "database", "ai", "network"]
                 },
                 "uniqueItems": true,
-                "default": ["xiaowan"]
+                "default": ["clawbot"]
               }
             },
             "additionalProperties": false

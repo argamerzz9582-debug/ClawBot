@@ -4,13 +4,13 @@ import 'package:ui/models/conversation_model.dart';
 import '../../../../../models/chat_message_model.dart';
 import '../../../../../services/storage_service.dart';
 
-/// 聊天上下文存储的key
+/// Chat context stored key
 const String kChatContextStorageKey = 'chat_context_for_summary';
 
-/// 聊天调度支持 Mixin
-/// 负责处理可执行任务、发送消息等功能
+/// Chat scheduling support Mixin
+/// Responsible for tasks that can be performed, messages sent, etc.
 mixin ChatDispatchSupport<T extends StatefulWidget> on State<T> {
-  // ===================== 抽象属性/方法（需要在主类中实现）=====================
+  // ===================== Abstract properties/methods (required in the main class) =====================
 
   List<ChatMessageModel> get messages;
   ConversationModel? get currentConversation;
@@ -43,9 +43,9 @@ mixin ChatDispatchSupport<T extends StatefulWidget> on State<T> {
     bool rethrowOnFailure = false,
   });
 
-  // ===================== 上下文保存 =====================
+  // ===================== context save =====================
 
-  /// 保存当前聊天上下文到本地存储
+  /// Save the current chat context to local storage
   Future<void> saveChatContext() async {
     try {
       final List<Map<String, dynamic>> contextList = messages
@@ -54,17 +54,17 @@ mixin ChatDispatchSupport<T extends StatefulWidget> on State<T> {
           .toList();
       await StorageService.setJson(kChatContextStorageKey, contextList);
     } catch (e) {
-      debugPrint('保存聊天上下文失败: $e');
+      debugPrint('Save Chat Context Failure: $e');
     }
   }
 
-  /// 任务执行前的处理
+  /// Processing before the execution of the task
   Future<void> handleBeforeTaskExecute() async {
     await saveChatContext();
     await persistConversationSnapshot();
   }
 
-  /// 获取最新的用户输入
+  //Get the latest user input
   String latestUserUtterance() {
     for (final message in messages) {
       if (message.user == 1) {
@@ -96,7 +96,7 @@ mixin ChatDispatchSupport<T extends StatefulWidget> on State<T> {
         .toList();
     if (names.isEmpty) return text;
 
-    final attachmentHint = '已附加附件：${names.join('、')}';
+    final attachmentHint = 'Added attachment: ${names.join(', ')}';
     if (text.trim().isEmpty) return attachmentHint;
     return '$text\n$attachmentHint';
   }
@@ -129,7 +129,7 @@ mixin ChatDispatchSupport<T extends StatefulWidget> on State<T> {
         .where((line) => line.isNotEmpty)
         .toList();
     if (lines.isEmpty) return '';
-    return '已添加到 workspace，可通过以下路径读取：\n${lines.join('\n')}';
+    return 'Added to workspace, it can be read via the following path: \n${lines.join('\n')}';
   }
 
   String _resolveAttachmentPromptPath(Map<String, dynamic> attachment) {
@@ -177,7 +177,7 @@ mixin ChatDispatchSupport<T extends StatefulWidget> on State<T> {
     return normalized.split('/').last;
   }
 
-  /// 添加用户消息
+  /// Add user messages
   ({String userMessageId, String aiMessageId, int userCreatedAtMillis})
   addUserMessage(
     String text, {

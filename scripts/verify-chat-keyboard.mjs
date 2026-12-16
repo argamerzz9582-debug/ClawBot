@@ -12,7 +12,7 @@ const path = '/data/local/tmp/oob-chat-keyboard.xml';
 assert.match(adb('shell', 'uiautomator', 'dump', path), /dumped to:/);
 const xml = adb('shell', 'cat', path);
 const inputs = [...xml.matchAll(/<node\b[^>]*>/g)].filter(([node]) =>
-  node.includes('package="cn.com.omnimind.bot"') &&
+  node.includes('package="com.clawbot.ai"') &&
   node.includes('class="android.widget.EditText"') && node.includes('focused="true"'));
 assert.equal(inputs.length, 1, 'Focused chat input must remain visible above keyboard');
 assert(xml.includes('content-desc="Model &amp; settings"'),

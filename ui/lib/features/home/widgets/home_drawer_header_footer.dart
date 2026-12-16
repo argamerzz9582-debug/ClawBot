@@ -2,21 +2,21 @@ part of 'home_drawer.dart';
 
 extension _HomeDrawerHeaderFooter on HomeDrawerState {
   Color get _drawerBackgroundColor {
-    return context.omniPalette.pageBackground;
+    return context.clawbotPalette.pageBackground;
   }
 
   Color get _drawerTextColor {
     if (!context.isDarkTheme) {
       return AppColors.text;
     }
-    return context.omniPalette.textPrimary;
+    return context.clawbotPalette.textPrimary;
   }
 
   Color get _drawerSecondaryTextColor {
     if (!context.isDarkTheme) {
       return AppColors.text.withValues(alpha: 0.4);
     }
-    return context.omniPalette.textSecondary;
+    return context.clawbotPalette.textSecondary;
   }
 
   AgentWebStatus get _aggregateWebQuickStatus {
@@ -81,7 +81,7 @@ extension _HomeDrawerHeaderFooter on HomeDrawerState {
 
   Future<void> _showWebQuickLaunchPopover(BuildContext anchorContext) async {
     if (_webQuickActions.isEmpty) return;
-    performOmniSelectionHaptic();
+    performClawBotSelectionHaptic();
 
     final anchor = glassPopupAnchorFromContext(anchorContext);
     if (anchor == null) return;
@@ -93,14 +93,12 @@ extension _HomeDrawerHeaderFooter on HomeDrawerState {
       preferBelow: false,
       child: Builder(
         builder: (dialogContext) {
-          final palette = dialogContext.omniPalette;
-          final english =
-              Localizations.localeOf(dialogContext).languageCode != 'zh';
+          final palette = dialogContext.clawbotPalette;
           final surface = palette.surfacePrimary;
 
           return Material(
             color: Colors.transparent,
-            child: OmniMenuSurface(
+            child: ClawBotMenuSurface(
               width: 320,
               child: SingleChildScrollView(
                 child: Column(
@@ -125,7 +123,6 @@ extension _HomeDrawerHeaderFooter on HomeDrawerState {
                         dialogContext,
                         _webQuickActions[i],
                         surface: surface,
-                        english: english,
                       ),
                     ],
                   ],
@@ -140,12 +137,11 @@ extension _HomeDrawerHeaderFooter on HomeDrawerState {
 
   Widget _buildWebPopoverOptionTile(
     BuildContext dialogContext,
-    OmniPluginActionItem action, {
+    ClawBotPluginActionItem action, {
     required Color surface,
-    required bool english,
     AgentWebStatus? statusOverride,
   }) {
-    final palette = dialogContext.omniPalette;
+    final palette = dialogContext.clawbotPalette;
     final key = '${action.pluginId}/${action.id}';
     final busy = _busyWebQuickActionKey == key;
     final disabled = _busyWebQuickActionKey != null;
@@ -158,16 +154,14 @@ extension _HomeDrawerHeaderFooter on HomeDrawerState {
         status.active && AgentWebStatusService.supportsLifecycle(action);
     final shortLabel = action.localizedPresentationValue(
       'shortLabel',
-      english: english,
       fallback: action.displayName,
     );
     final fullLabel = action.localizedPresentationValue(
       'label',
-      english: english,
       fallback: action.displayName,
     );
 
-    return OmniMenuItem(
+    return ClawBotMenuItem(
       key: ValueKey('home-drawer-web-$agentId'),
       enabled: !disabled,
       onTap: disabled
@@ -189,7 +183,7 @@ extension _HomeDrawerHeaderFooter on HomeDrawerState {
             )
           else
             _buildWebQuickBrandIcon(agentId, status: status, surface: surface),
-          const SizedBox(width: OmniMenuStyle.iconGap),
+          const SizedBox(width: ClawBotMenuStyle.iconGap),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -209,7 +203,7 @@ extension _HomeDrawerHeaderFooter on HomeDrawerState {
                 const SizedBox(height: 2),
                 Text(
                   status.active
-                      ? '$fullLabel · ${english ? 'Running' : '运行中'}'
+                      ? '$fullLabel · Running'
                       : fullLabel,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
@@ -251,7 +245,7 @@ extension _HomeDrawerHeaderFooter on HomeDrawerState {
                       },
                 icon: const Icon(LucideIcons.circleStop, size: 13),
                 label: Text(
-                  english ? 'Stop' : '停止',
+                  'Stop',
                   style: const TextStyle(
                     fontSize: 12,
                     fontWeight: FontWeight.w500,
@@ -296,7 +290,7 @@ extension _HomeDrawerHeaderFooter on HomeDrawerState {
     ),
     if (!widget.homePage)
       _DrawerShortcutAction(
-        label: context.trLegacy('轨迹'),
+        label: context.trLegacy('Trajectory'),
         svgString: _kDrawerUsageStatisticsIconSvg,
         onTap: () => _navigateTo('/task/execution_history'),
       ),
@@ -308,7 +302,7 @@ extension _HomeDrawerHeaderFooter on HomeDrawerState {
   ];
 
   Widget _buildFooterShortcutBar() {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     final isDark = context.isDarkTheme;
     final items = _shortcutActions;
     const barHeight = 44.0;
@@ -352,7 +346,7 @@ extension _HomeDrawerHeaderFooter on HomeDrawerState {
     required double height,
     required Color surfaceColor,
   }) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     final iconColor = context.isDarkTheme
         ? palette.textPrimary
         : AppColors.text;
@@ -417,7 +411,7 @@ extension _HomeDrawerHeaderFooter on HomeDrawerState {
       message: item.label,
       child: InkWell(
         onTap: () {
-          performOmniSelectionHaptic();
+          performClawBotSelectionHaptic();
           item.onTap();
         },
         borderRadius: BorderRadius.circular(10),
@@ -430,7 +424,7 @@ extension _HomeDrawerHeaderFooter on HomeDrawerState {
   }
 
   Widget _shortcutIcon(_DrawerShortcutAction item, {double size = 17}) {
-    final color = context.omniPalette.textPrimary;
+    final color = context.clawbotPalette.textPrimary;
     if (item.icon != null) return Icon(item.icon, size: size, color: color);
     return item.assetPath != null
         ? SvgPicture.asset(

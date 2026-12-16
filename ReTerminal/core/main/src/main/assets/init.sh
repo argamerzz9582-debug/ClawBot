@@ -2,8 +2,8 @@ set -e  # Exit immediately on Failure
 
 export PATH=/root/.npm-global/bin:/root/.local/bin:/bin:/sbin:/usr/bin:/usr/sbin:/usr/share/bin:/usr/share/sbin:/usr/local/bin:/usr/local/sbin:/system/bin:/system/xbin
 export HOME=/root
-HEADLESS_MODE="${OMNIBOT_HEADLESS:-0}"
-TERMINAL_DISTRIBUTION="${OMNIBOT_TERMINAL_DISTRIBUTION:-alpine}"
+HEADLESS_MODE="${CLAWBOT_HEADLESS:-0}"
+TERMINAL_DISTRIBUTION="${CLAWBOT_TERMINAL_DISTRIBUTION:-alpine}"
 case "$TERMINAL_DISTRIBUTION" in
     ubuntu)
         INTERACTIVE_SHELL=/bin/bash
@@ -17,8 +17,8 @@ case "$TERMINAL_DISTRIBUTION" in
 esac
 [ -x "$INTERACTIVE_SHELL" ] || INTERACTIVE_SHELL=/bin/sh
 
-if [ -n "$OMNIBOT_USER_ENV_FILE" ] && [ -r "$OMNIBOT_USER_ENV_FILE" ]; then
-    . "$OMNIBOT_USER_ENV_FILE"
+if [ -n "$CLAWBOT_USER_ENV_FILE" ] && [ -r "$CLAWBOT_USER_ENV_FILE" ]; then
+    . "$CLAWBOT_USER_ENV_FILE"
 fi
 
 if [ ! -s /etc/resolv.conf ]; then
@@ -26,11 +26,11 @@ if [ ! -s /etc/resolv.conf ]; then
 fi
 
 configure_apk_repositories() {
-    if [ -z "$OMNIBOT_ALPINE_APK_REPOSITORY_BASE" ]; then
+    if [ -z "$CLAWBOT_ALPINE_APK_REPOSITORY_BASE" ]; then
         return 0
     fi
 
-    branch="$OMNIBOT_ALPINE_APK_BRANCH"
+    branch="$CLAWBOT_ALPINE_APK_BRANCH"
     if [ -z "$branch" ] && [ -r /etc/alpine-release ]; then
         branch="v$(cut -d. -f1,2 /etc/alpine-release)"
     fi
@@ -40,15 +40,15 @@ configure_apk_repositories() {
 
     mkdir -p /etc/apk
     printf '%s/%s/main\n%s/%s/community\n' \
-        "$OMNIBOT_ALPINE_APK_REPOSITORY_BASE" "$branch" \
-        "$OMNIBOT_ALPINE_APK_REPOSITORY_BASE" "$branch" \
+        "$CLAWBOT_ALPINE_APK_REPOSITORY_BASE" "$branch" \
+        "$CLAWBOT_ALPINE_APK_REPOSITORY_BASE" "$branch" \
         > /etc/apk/repositories
 }
 
 if [ "$TERMINAL_DISTRIBUTION" = "alpine" ]; then
     configure_apk_repositories || true
 elif [ "$TERMINAL_DISTRIBUTION" = "ubuntu" ]; then
-    /bin/sh "$BIN/ubuntu-repositories" "$OMNIBOT_UBUNTU_APT_REPOSITORY_BASE"
+    /bin/sh "$BIN/ubuntu-repositories" "$CLAWBOT_UBUNTU_APT_REPOSITORY_BASE"
 fi
 
 suppress_ubuntu_sudo_group_probe() {
@@ -121,7 +121,7 @@ if [ "$HEADLESS_MODE" != "1" ] && [ "$#" -eq 0 ]; then
             if apk --wait 300 add --no-cache $missing_packages; then
                 alpine_installed=1
             else
-                alpine_branch="${OMNIBOT_ALPINE_APK_BRANCH:-}"
+                alpine_branch="${CLAWBOT_ALPINE_APK_BRANCH:-}"
                 if [ -z "$alpine_branch" ] && [ -r /etc/alpine-release ]; then
                     alpine_branch="v$(cut -d. -f1,2 /etc/alpine-release)"
                 fi
@@ -157,7 +157,7 @@ fi
 if [ "$#" -eq 0 ]; then
     if [ "$HEADLESS_MODE" = "1" ]; then
         stty -echo -echoctl 2>/dev/null || true
-        cd "${OMNIBOT_SESSION_CWD:-$HOME}"
+        cd "${CLAWBOT_SESSION_CWD:-$HOME}"
         exec "$INTERACTIVE_SHELL"
     fi
     [ -r /etc/profile ] && . /etc/profile

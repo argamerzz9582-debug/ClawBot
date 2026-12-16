@@ -16,7 +16,7 @@ class PetOverlayPermissionSheet extends StatelessWidget {
     return PermissionPromptSheet.show(
       context,
       permissions: <PermissionData>[permission],
-      actionLabel: LegacyTextLocalizer.localize('唤起宠物'),
+      actionLabel: LegacyTextLocalizer.localize('Show Pet'),
       actionKey: const ValueKey('pet-overlay-permission-continue-button'),
     );
   }
@@ -25,7 +25,7 @@ class PetOverlayPermissionSheet extends StatelessWidget {
   Widget build(BuildContext context) {
     return PermissionPromptSheet(
       permissions: <PermissionData>[permission],
-      actionLabel: LegacyTextLocalizer.localize('唤起宠物'),
+      actionLabel: LegacyTextLocalizer.localize('Show Pet'),
       actionKey: const ValueKey('pet-overlay-permission-continue-button'),
     );
   }

@@ -3,8 +3,8 @@ from pathlib import Path
 import json
 import subprocess
 
-PACKAGE = "cn.com.omnimind.bot.runtimeperf"
-ACTIVITY = f"{PACKAGE}/cn.com.omnimind.bot.activity.MainActivity"
+PACKAGE = "com.clawbot.ai.runtimeperf"
+ACTIVITY = f"{PACKAGE}/com.clawbot.ai.activity.MainActivity"
 ROOT = Path(__file__).resolve().parents[3]
 
 

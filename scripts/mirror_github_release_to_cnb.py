@@ -18,7 +18,7 @@ def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
         description="Mirror GitHub-built release assets to a CNB release."
     )
-    parser.add_argument("--repo", required=True, help="CNB repo slug, e.g. o.a/OpenOmniBot")
+    parser.add_argument("--repo", required=True, help="CNB repo slug, e.g. o.a/ClawBot")
     parser.add_argument("--tag", required=True, help="Release tag to mirror")
     parser.add_argument(
         "--target-commitish",

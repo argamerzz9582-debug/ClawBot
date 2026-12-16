@@ -1,25 +1,25 @@
-# ACP 命令失败详情丢失
+# ACP Order failure details are lost
 
-## 后续实际历史验收（最终实现）
+## Follow-up practical historical acceptance (final realization)
 
-安装后重开原有失败记录，先后发现旧事件及直接保存的卡片绕过实时投影。两次实际界面观察均未显示退出码，不能用前述 206 项通过替代设备结论。
+After installation, the original failure record was reopened, and old events and directly saved cards were found to bypass real-time projection. The two actual interface observations did not show the exit code, and the above 206 items cannot be used to replace the device's conclusion.
 
-最终将提取退出码和 formatted_output 收敛到既有 `normalizeAgentToolCall`：同时读取实时 rawOutput 与保存的 rawResultJson，仅用于详情，不改变当前状态或身份。撤回上轮 reducer 专属字段映射，避免两套解析。旧卡片详情缺少输出与说明时也复用该解析器，不迁移或重写数据库。
+Finally extract the exit code and formatted_output converge to the existing `normalizeAgentToolCall`: simultaneously read real-time rawOutput with saved rawResultJson, only for details, without changing the current status or identity. Retract the last round reducer-specific field mapping to avoid two sets of parsing. The old card details also reuse the parser when the output and description are missing, and the database is not migrated or rewritten.
 
-新增历史事件 4 项及旧卡片 transcript 1 项，历史与 transcript 均保留修复前实际失败日志。连同实时 reducer 共 **217 项通过**；既有 Node 合约及 journey **48 项通过**。新 APK `d1dc4920e1bb93a9dad8b4daa88d0cd5854fd12dc764c7d834bf398f56eb80a7` 构建并保留数据安装成功。
+Added 4 historical events and 1 of the old card transcript, and both history and transcript keep the actual failure log before the repair. Together with real-time reducer total **217 to pass**.; both the Node contract and the journey **48 by**. The new APK `d1dc4920e1bb93a9dad8b4daa88d0cd5854fd12dc764c7d834bf398f56eb80a7` builds and retains the data to install successfully.
 
-使用既有 runner 运行 `scripts/fixtures/agent-user-journeys/codex-existing-exit-detail.en.json`，两次重启后依次展开同一条既有合成记录并打开详情，**10/10 步实际通过**，都读到 `Command exited with code 182`。fixture 明确要求选择含合成运行 1788953461021 的 conversation 7；不是跨任意历史的通用用例，也没有重发该命令。该 runner 只新增透传既有 tap helper 的 parentLabel，沿用新鲜坐标和唯一控件断言。
+Run `scripts/fixtures/agent-user-journeys/codex-existing-exit-detail.en.json` with existing runner, and after two restarts, the same existing synthetic record is expanded and the details are opened, **10/10 Step by step to actually pass**, all read `Command exited with code 182`. The fixture explicitly requires the choice of conversation 7 with a synthetic run 1788953461021; not a generic use case across arbitrary history, and no re-serveted command. The runner only adds a transmission of parentLabel with both tap helper, followed by fresh coordinates and unique control assertions.
 
-最终结果及两次详情截图归档于同目录，已关闭详情返回对话。**待真机验证**；本次没有重新发送命令，新增消息的实际设备显示仍待验证。沙箱执行故障仍未解决。
+The final result and two screenshots of the details are archived in the same directory and the details have been turned off to return to the conversation. **Authentication of the standby machine**;No command was sent this time, and the actual device display of the new message is still to be verified. The sandbox execution failure has not yet been resolved.
 
-以下保留上轮实时修复与中间包的检查记录，不代表最终实现或最终设备结果。
+The following is a check record of the last round of real-time repair and the middle package, which does not represent the final implementation or final device result.
 
-Codex 实际失败结果包含 `rawOutput: {formatted_output: "", exit_code: 182}`，工具官方状态为 failed，但共享卡片 summary 为空。共享 ACP 投影只接受 camelCase 退出码及 terminalOutput，漏掉这两个结果字段。
+The actual failure result of Codex contains `rawOutput: {formatted_output: "", exit_code: 182}`, the official status of the tool is failed, but the shared card summary is empty. The shared ACP projection only accepts the camelCase exit code and terminalOutput, missing the two result fields.
 
-修复在现有 `_acpStructuredToolOutput` 规范化字段名称，原始 rawOutput 保留；现有工具解析器仅在终端工具已成功/失败且未提供 summary/message/description 时显示实际退出码。不合成 ACP 完成事件、不按退出码覆盖官方运行状态，不指定任何 sandbox 错误原因。没有布局变化。
+Fix the existing `_acpStructuredToolOutput` normalized field name, original rawOutput reserved; the existing tool parser displays the actual exit code only when the terminal tool has been successful/failed and summary/message/description is not available. Do not synthesize ACP to complete events, do not override the official operating status by the exit code, and do not specify any sandbox error cause. No layout changes.
 
-六项新增 reducer 回归覆盖空输出、有输出、运行中带退出码、完成且零退出码、优先保留具体错误说明、缺退出码不猜测。前两项在修复前实际失败；修复后 `flutter test test/services/agent_event_reducer_test.dart` 共 **206 项通过**。一次中间命令误用了不存在的 parser 测试文件，已改为实际存在的 reducer 测试入口，未把中间命令算作通过。
+Six new reducer regression overrides the empty output, has the output, runs with the exit code, completes and zero exit code, prioritizes the retention of specific error instructions, and the lack of exit code is not guessed. The first two actually failed before the restoration; after repair `flutter test test/services/agent_event_reducer_test.dart` total **206 to pass**.. A single intermediate command misused the parser test file that does not exist, changed to the actual reducer test entry, and did not count the intermediate command as passing.
 
-`dart analyze` 三个相关文件退出 2：无 error，3 warning、61 info，详见归档日志；不能称静态检查全绿。APK 构建成功，SHA-256 `4e9b797680059fb48019b6f77fc38f76715e9af85e20834cc8368c6124413de5`，v0.6.2.2 develop debug，保留数据安装到 emulator-45562 成功。
+`dart analyze` Three related files exit 2: no error, 3 warning, 61 info, see the archive log; it cannot be called static inspection of full green. APK was successfully built, SHA-256 `4e9b797680059fb48019b6f77fc38f76715e9af85e20834cc8368c6124413de5`, v0.6.2.2 develop debug, and the data was retained to be installed on emulator-45562 successfully.
 
-证据在 `artifacts/acp-command-exit-detail-20260909/`。**本次尚未完成安装后的实际失败卡片操作及历史恢复验收，待模拟器操作验证、待真机验证。** 此修复只恢复错误事实的显示，Codex/DSH sandbox 执行故障仍未解决。
+The evidence is in `artifacts/acp-command-exit-detail-20260909/`. **The actual failed card operation and historical recovery acceptance after the installation has not yet been completed, and the simulator operation verification and the real machine verification are required.** This fix only restores the error fact that the Codex/DSH sandbox execution failure remains unresolved.

@@ -5,7 +5,7 @@ import 'dart:io';
 import 'package:vm_service/vm_service.dart' show RPCError, VmService;
 import 'package:vm_service/vm_service_io.dart';
 
-const _package = 'cn.com.omnimind.bot.runtimeperf';
+const _package = 'com.clawbot.ai.runtimeperf';
 
 // Chrome CPU profile tree; raw VM samples are also retained without conversion.
 Map<String, dynamic> cpuProfileJson(Map<String, dynamic> raw) {
@@ -307,13 +307,13 @@ Future<void> main(List<String> args) async {
         (i) => i.name == 'main',
       );
       final details = await vm.getIsolate(isolate.id!);
-      if (!(details.extensionRPCs ?? []).contains('ext.omnibot.runtimePerf')) {
+      if (!(details.extensionRPCs ?? []).contains('ext.clawbot.runtimePerf')) {
         throw StateError('Independent app is missing the runtime probe');
       }
       Future<Map<String, dynamic>> call(Map<String, String> parameters) async {
         final response = await vm
             .callServiceExtension(
-              'ext.omnibot.runtimePerf',
+              'ext.clawbot.runtimePerf',
               isolateId: isolate.id,
               args: parameters,
             )

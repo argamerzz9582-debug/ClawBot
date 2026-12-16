@@ -4,7 +4,7 @@ import 'dart:convert';
 import 'package:ui/models/scheduled_task.dart';
 import 'package:ui/services/storage_service.dart';
 
-/// 定时任务存储服务
+//Timed Task Storage Service
 class ScheduledTaskStorageService {
   static const String _scheduledTasksKey = 'scheduled_tasks';
   static final StreamController<List<ScheduledTask>>
@@ -14,7 +14,7 @@ class ScheduledTaskStorageService {
   static Stream<List<ScheduledTask>> get scheduledTasksChangedStream =>
       _scheduledTasksChangedController.stream;
 
-  /// 保存所有定时任务
+  //Save all timed tasks
   static Future<bool> saveScheduledTasks(List<ScheduledTask> tasks) async {
     try {
       final jsonList = tasks.map((task) => jsonEncode(task.toJson())).toList();
@@ -27,17 +27,17 @@ class ScheduledTaskStorageService {
       }
       return saved;
     } catch (e) {
-      print('保存定时任务失败: $e');
+      print('Save timed task failure: $e');
       return false;
     }
   }
 
-  /// 加载所有定时任务
+  //Load all timed tasks
   static Future<List<ScheduledTask>> loadScheduledTasks() async {
     return loadScheduledTasksSync();
   }
 
-  /// 同步读取已缓存的定时任务，用于页面首帧恢复。
+  /// Sync read cached timed tasks for page first frame recovery.
   static List<ScheduledTask> loadScheduledTasksSync() {
     try {
       final jsonList = StorageService.getStringList(_scheduledTasksKey);
@@ -58,17 +58,17 @@ class ScheduledTaskStorageService {
           )
           .toList();
     } catch (e) {
-      print('加载定时任务失败: $e');
+      print('Loading timed task failure: $e');
       return [];
     }
   }
 
-  /// 添加定时任务
+  //Add a timed task
   static Future<bool> addScheduledTask(ScheduledTask task) async {
     try {
       final tasks = await loadScheduledTasks();
 
-      // 检查是否已存在相同的任务
+      // Check if the same task exists
       final existingIndex = tasks.indexWhere((t) => t.id == task.id);
       if (existingIndex != -1) {
         tasks[existingIndex] = task;
@@ -78,12 +78,12 @@ class ScheduledTaskStorageService {
 
       return await saveScheduledTasks(tasks);
     } catch (e) {
-      print('添加定时任务失败: $e');
+      print('Add a timed task failure: $e');
       return false;
     }
   }
 
-  /// 更新定时任务
+  /// Update the timed task
   static Future<bool> updateScheduledTask(ScheduledTask task) async {
     try {
       final tasks = await loadScheduledTasks();
@@ -96,24 +96,24 @@ class ScheduledTaskStorageService {
       tasks[index] = task;
       return await saveScheduledTasks(tasks);
     } catch (e) {
-      print('更新定时任务失败: $e');
+      print('Update timed task failure: $e');
       return false;
     }
   }
 
-  /// 删除定时任务
+  //Delete timed tasks
   static Future<bool> deleteScheduledTask(String taskId) async {
     try {
       final tasks = await loadScheduledTasks();
       tasks.removeWhere((task) => task.id == taskId);
       return await saveScheduledTasks(tasks);
     } catch (e) {
-      print('删除定时任务失败: $e');
+      print('Delete timed task failure: $e');
       return false;
     }
   }
 
-  /// 根据ID获取定时任务
+  /// Get timed tasks based on ID
   static Future<ScheduledTask?> getScheduledTaskById(String taskId) async {
     try {
       final tasks = await loadScheduledTasks();
@@ -126,13 +126,13 @@ class ScheduledTaskStorageService {
     }
   }
 
-  /// 获取启用的定时任务
+  /// Get the timed task enabled
   static Future<List<ScheduledTask>> getEnabledScheduledTasks() async {
     final tasks = await loadScheduledTasks();
     return tasks.where((task) => task.isEnabled).toList();
   }
 
-  /// 清空所有定时任务
+  /// Empty all timed tasks
   static Future<bool> clearScheduledTasks() async {
     try {
       final cleared = await StorageService.remove(_scheduledTasksKey);
@@ -141,7 +141,7 @@ class ScheduledTaskStorageService {
       }
       return cleared;
     } catch (e) {
-      print('清空定时任务失败: $e');
+      print('Empty timed task failure: $e');
       return false;
     }
   }

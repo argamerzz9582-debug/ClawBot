@@ -5,14 +5,14 @@ import 'tag_chip.dart';
 import 'package:ui/theme/app_colors.dart';
 
 class AppTag {
-  final String id;              // 唯一标识，例如 'all' / 包名 / 自定义 key
-  final String label;           // 展示名称，例如 '全部'、'支付宝'
-  final int count;              // 计数
-  final IconData? icon;         // 可选：内置图标
-  final String? svgPath;        // 可选：SVG 图标路径
-  final Color? iconBgColor;     // 图标圆底颜色
-  final Color? iconColor;       // 图标颜色（用于 IconData）
-  final ImageProvider? appIconProvider; // 可选：应用图标的 ImageProvider
+  final String id;              // Unique identifiers such as 'all' / package name / Custom key
+  final String label;           // Show names such as 'All', 'Aid'
+  final int count;              // Counting
+  final IconData? icon;         // Optional: Built-in icon
+  final String? svgPath;        // Optional: SVG icon path
+  final Color? iconBgColor;     // Icon round color
+  final Color? iconColor;       // Icon color (for IconData)
+  final ImageProvider? appIconProvider; // Optional: ImageProvider for application icons
 
   const AppTag({
     required this.id,
@@ -52,14 +52,14 @@ class TagSection extends StatefulWidget {
   final List<AppTag> items;
   final String? selectedId;
   final ValueChanged<String>? onSelected;
-  // 多选模式：提供 selectedIds + onSelectionChanged 即可启用，保留单选兼容
+  // Multi-selection mode: selectedIds + onSelectionChanged is available for enablement, reserved for medial compatibility
   final Set<String>? selectedIds;
   final void Function(Set<String>, String)? onSelectionChanged;
 
-  // 折叠模式下显示的最大行数
+  // Maximum number of rows shown in folding mode
   final int maxCollapsedRows;
 
-  // 单个胶囊高度（用于计算折叠高度）
+  // Individual capsule height (for calculating folding height)
   final double chipHeight;
 
   const TagSection({
@@ -78,8 +78,8 @@ class TagSection extends StatefulWidget {
 }
 
 class _TagSectionState extends State<TagSection> with TickerProviderStateMixin {
-  final GlobalKey _measuredWrapKey = GlobalKey(); // 用于测量
-  bool _showToggle = false;                      // 是否需要展开按钮
+  final GlobalKey _measuredWrapKey = GlobalKey(); // For measurement
+  bool _showToggle = false;                      // Do you need to open the button?
   bool _expanded = false;
 
   @override
@@ -101,7 +101,7 @@ class _TagSectionState extends State<TagSection> with TickerProviderStateMixin {
       final fullH = render.size.height;
       final collapsedH = widget.chipHeight * widget.maxCollapsedRows
           + runSpacing * (widget.maxCollapsedRows - 1);
-      final needsToggle = fullH > collapsedH + 2;// 2px容差
+      final needsToggle = fullH > collapsedH + 2;// 2px tolerance
       if (needsToggle != _showToggle) {
         setState(() { _showToggle = needsToggle; });
       }
@@ -121,7 +121,7 @@ class _TagSectionState extends State<TagSection> with TickerProviderStateMixin {
           : t.id == widget.selectedId;
       return GestureDetector(
         onTap: () {
-          // 多选优先，其次单选
+          // Multiple-choice priorities, second-choice
           if (widget.selectedIds != null && widget.onSelectionChanged != null) {
             final next = Set<String>.from(widget.selectedIds!);
             if (next.contains(t.id)) {
@@ -146,7 +146,7 @@ class _TagSectionState extends State<TagSection> with TickerProviderStateMixin {
 
     return Stack(
       children: [
-        // 离线测量完整 Wrap 高度
+        // Offline measurement of full Wrap height
         Offstage(
           child: Wrap(
             key: _measuredWrapKey,
@@ -155,13 +155,13 @@ class _TagSectionState extends State<TagSection> with TickerProviderStateMixin {
             children: chips,
           ),
         ),
-        // 真正可见区域
+        // Really visible area.
         Container(
           padding: EdgeInsets.zero,
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Expanded( // 改为 Expanded 让标签区域占据剩余空间
+              Expanded( // Replace Expanded to allow the tag area to occupy the remaining space
                 child: AnimatedSize(
                   duration: const Duration(milliseconds: 200),
                   curve: Curves.easeInOut,
@@ -180,13 +180,13 @@ class _TagSectionState extends State<TagSection> with TickerProviderStateMixin {
                   ),
                 ),
               ),
-              // 展开按钮固定在右侧
+              // The expansion button is fixed to the right.
               if (_showToggle) ...[
                 GestureDetector(
                   behavior: HitTestBehavior.opaque,
                   onTap: () => setState(() => _expanded = !_expanded),
                   child: Container(
-                    height: widget.chipHeight, // 与 chip 高度对齐
+                    height: widget.chipHeight, // Highly aligned with the chip
                     alignment: Alignment.center,
                     padding: const EdgeInsets.only(left: 2),
                     child: SizedBox(

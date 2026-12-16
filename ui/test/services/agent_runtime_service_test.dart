@@ -7,7 +7,7 @@ import 'package:ui/services/agent_runtime_service.dart';
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  const channel = MethodChannel('cn.com.omnimind.bot/AgentRuntime');
+  const channel = MethodChannel('com.clawbot.ai/AgentRuntime');
   final messenger =
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
 
@@ -375,10 +375,10 @@ void main() {
       return <String, dynamic>{'protocolVersion': 1};
     });
 
-    await AgentRuntimeService.initialize(agentId: 'xiaowan-acp');
+    await AgentRuntimeService.initialize(agentId: 'clawbot-acp');
 
     expect(capturedCall?.method, 'initialize');
-    expect(capturedCall?.arguments, {'agentId': 'xiaowan-acp'});
+    expect(capturedCall?.arguments, {'agentId': 'clawbot-acp'});
   });
 
   test(
@@ -403,12 +403,12 @@ void main() {
       calls.add(call);
       return {'ready': true, 'connected': false};
     });
-    await AgentRuntimeService.status(agentId: 'xiaowan-acp');
+    await AgentRuntimeService.status(agentId: 'clawbot-acp');
     await AgentRuntimeService.status(agentId: 'codex-remote');
     await AgentRuntimeService.initialize(agentId: 'na-cloud');
     await AgentRuntimeService.disconnect(agentId: 'custom-agent');
     expect(calls.map((call) => (call.arguments as Map)['agentId']), [
-      'xiaowan-acp', 'codex-remote', 'na-cloud', 'custom-agent',
+      'clawbot-acp', 'codex-remote', 'na-cloud', 'custom-agent',
     ]);
     expect(calls.map((call) => call.method), ['status', 'status', 'initialize', 'disconnect']);
     await expectLater(AgentRuntimeService.status(agentId: '  '), throwsArgumentError);
@@ -478,7 +478,7 @@ void main() {
 
     final sessionId = await AgentRuntimeService.ensureSession(
       conversationId: 42,
-      agentId: 'xiaowan-acp',
+      agentId: 'clawbot-acp',
       model: 'model-1',
       conversationMode: 'agent',
     );
@@ -487,7 +487,7 @@ void main() {
     expect(calls.map((call) => call.method), ['session/new']);
     expect((calls.single.arguments as Map)['conversationId'], 42);
     expect((calls.single.arguments as Map)['model'], 'model-1');
-    expect((calls.single.arguments as Map)['agentId'], 'xiaowan-acp');
+    expect((calls.single.arguments as Map)['agentId'], 'clawbot-acp');
   });
 
   test(
@@ -519,19 +519,19 @@ void main() {
     await AgentRuntimeService.cancelRequest(
       requestId: 'request-1',
       sessionId: 'session-1',
-      agentId: 'xiaowan-acp',
+      agentId: 'clawbot-acp',
     );
 
     expect(capturedCall?.method, '\$/cancel_request');
     expect(capturedCall?.arguments, {
       'requestId': 'request-1',
       'sessionId': 'session-1',
-      'agentId': 'xiaowan-acp',
+      'agentId': 'clawbot-acp',
     });
   });
 
   test('Harness compatibility failures point to Agent maintenance', () {
-    const expected = '当前助手运行环境需要升级，请在助手设置中升级或重新安装。';
+    const expected = 'This assistant runtime needs an upgrade. Update or reinstall it in Agent settings.';
     final errors = [
       PlatformException(
         code: 'runtime_error',
@@ -543,9 +543,12 @@ void main() {
     ];
     for (final error in errors) {
       expect(formatAgentRuntimeErrorForUser(error), expected);
-      expect(formatAgentRuntimeErrorForUser(error, english: true), contains('Agent settings'));
     }
     expect(formatAgentRuntimeErrorForUser(expected), expected);
+    expect(
+      formatAgentRuntimeErrorForUser('\u5f53\u524d\u52a9\u624b\u8fd0\u884c\u73af\u5883\u9700\u8981\u5347\u7ea7\uff0c\u8bf7\u5728\u52a9\u624b\u8bbe\u7f6e\u4e2d\u5347\u7ea7\u6216\u91cd\u65b0\u5b89\u88c5\u3002'),
+      expected,
+    );
   });
 
   test('retired catalog identities cannot become selectable custom agents', () {
@@ -567,30 +570,23 @@ void main() {
     expect(catalog.agents.first.id, 'codex-acp');
   });
 
-  test(
-    'retired agent errors preserve history guidance without model retries',
-    () {
-      const message = '此助手已停止支持。历史记录仍可查看，请新建其他助手的对话。';
-      for (final error in [
-        'agent_retired: deepseek-harness-acp',
-        PlatformException(
-          code: 'runtime_error',
-          message: 'agent_retired: old-agent',
-        ),
-        PlatformException(
-          code: 'runtime_error',
-          details: {'failureKind': 'agent_retired'},
-        ),
-      ]) {
-        expect(formatAgentRuntimeErrorForUser(error), message);
-      }
-      expect(formatAgentRuntimeErrorForUser(message), message);
-      expect(
-        formatAgentRuntimeErrorForUser(message, english: true),
-        contains('view its history'),
-      );
-    },
-  );
+  test('retired agent errors preserve history guidance without model retries', () {
+    const message = 'This assistant is no longer supported. You can view its history or start a new conversation with another assistant.';
+    for (final error in [
+      'agent_retired: deepseek-harness-acp',
+      PlatformException(
+        code: 'runtime_error',
+        message: 'agent_retired: old-agent',
+      ),
+      PlatformException(
+        code: 'runtime_error',
+        details: {'failureKind': 'agent_retired'},
+      ),
+    ]) {
+      expect(formatAgentRuntimeErrorForUser(error), message);
+    }
+    expect(formatAgentRuntimeErrorForUser(message), message);
+  });
 
   test('catalog ignores obsolete selected runtime fields and preserves directory order', () {
     final catalog = AcpAgentCatalog.fromMap(<String, dynamic>{
@@ -613,7 +609,7 @@ void main() {
   });
 
   test(
-    'cancelPrompt forwards the OmniFlow run id when stopping a GUI task',
+    'cancelPrompt forwards the ClawBotFlow run id when stopping a GUI task',
     () async {
       MethodCall? capturedCall;
       messenger.setMockMethodCallHandler(channel, (call) async {
@@ -639,11 +635,11 @@ void main() {
   test('prompt failures retain structured classification across the shared service', () async {
     messenger.setMockMethodCallHandler(channel, (call) async => <String, dynamic>{
       'status': 'error', 'stopReason': 'error', 'completed': true,
-      'error': '测试失败', 'failureKind': 'provider_authentication_failed',
+      'error': '\u6d4b\u8bd5\u5931\u8d25', 'failureKind': 'provider_authentication_failed',
       'sessionId': 'session-1', 'turnId': 'turn-1',
     });
     final response = await AgentRuntimeService.promptSession(sessionId: 'session-1', text: 'test');
-    expect(response['error'], '模型连接验证失败，请在模型设置中检查接口地址和密钥。');
+    expect(response['error'], 'Could not verify the model connection. Check its address and key in model settings.');
     expect(response['status'], 'error');
     expect(response['turnId'], 'turn-1');
     expect(response['completed'], true);
@@ -768,14 +764,14 @@ void main() {
       messenger.setMockMethodCallHandler(channel, (call) async {
         capturedCall = call;
         return <String, dynamic>{
-          'sessionId': 'xiaowan-chat-session',
+          'sessionId': 'clawbot-chat-session',
           'promptId': 'turn-1',
         };
       });
 
       await AgentRuntimeService.promptSession(
         conversationId: 42,
-        agentId: 'xiaowan-acp',
+        agentId: 'clawbot-acp',
         text: 'hello',
         conversationMode: 'chat_only',
         model: 'selected-provider-model',
@@ -787,7 +783,7 @@ void main() {
       );
       expect(args['conversationMode'], 'chat_only');
       expect(args['model'], 'selected-provider-model');
-      expect(args['agentId'], 'xiaowan-acp');
+      expect(args['agentId'], 'clawbot-acp');
     },
   );
 
@@ -1096,7 +1092,7 @@ void main() {
     await AgentRuntimeService.respondToUserInput(
       requestId: 'request-1',
       questionId: 'answer',
-      answers: <String>['继续'],
+      answers: <String>['\u7ee7\u7eed'],
       sessionId: 'kimi-session-1',
       agentId: 'kimi-code-acp',
       conversationId: 42,
@@ -1110,7 +1106,7 @@ void main() {
       'response': {
         'answers': {
           'answer': {
-            'answers': <String>['继续'],
+            'answers': <String>['\u7ee7\u7eed'],
           },
         },
       },
@@ -1126,7 +1122,7 @@ void main() {
       AgentRuntimeService.respondToUserInput(
         requestId: 'request-1',
         questionId: 'answer',
-        answers: <String>['继续'],
+        answers: <String>['\u7ee7\u7eed'],
       ),
       throwsStateError,
     );
@@ -1303,19 +1299,19 @@ void main() {
     expect(otherAgent.configurationAvailable, isTrue);
   });
 
-  test('deduplicates legacy Xiaowan Bot entries in the ACP catalog', () {
+  test('deduplicates legacy ClawBot Bot entries in the ACP catalog', () {
     final catalog = AcpAgentCatalog.fromMap(<String, dynamic>{
       'agents': <Map<String, dynamic>>[
         <String, dynamic>{
-          'id': 'xiaowan-acp',
-          'name': '小万',
-          'command': 'omnibot-xiaowan-acp',
+          'id': 'clawbot-acp',
+          'name': 'ClawBot',
+          'command': 'clawbot-clawbot-acp',
           'builtIn': true,
         },
         <String, dynamic>{
           'id': 'legacy-xiaowan-bot',
-          'name': '小万 Bot',
-          'command': 'legacy-xiaowan',
+          'name': 'ClawBot Bot',
+          'command': 'legacy-clawbot',
         },
         <String, dynamic>{
           'id': 'codex-acp',
@@ -1326,41 +1322,41 @@ void main() {
     });
 
     expect(catalog.agents.map((agent) => agent.id), [
-      'xiaowan-acp',
+      'clawbot-acp',
       'codex-acp',
     ]);
-    expect(catalog.agents.first.name, '小万');
+    expect(catalog.agents.first.name, 'ClawBot');
   });
 
   for (final custom in <Map<String, dynamic>>[
-    {'id': 'user-adapter', 'name': '小万', 'command': 'my-acp'},
-    {'id': 'user-adapter', 'name': '小万 Bot', 'command': 'my-bot-acp'},
-    {'id': 'user-adapter', 'name': 'Xiaowan_Bot', 'command': 'my-other-acp'},
+    {'id': 'user-adapter', 'name': 'ClawBot', 'command': 'my-acp'},
+    {'id': 'user-adapter', 'name': 'ClawBot Bot', 'command': 'my-bot-acp'},
+    {'id': 'user-adapter', 'name': 'ClawBot_Bot', 'command': 'my-other-acp'},
     {
       'id': 'user-adapter',
       'name': 'My Agent',
-      'command': '/workspace/xiaowan-next/acp',
+      'command': '/workspace/clawbot-next/acp',
     },
     {
       'id': 'user-adapter',
       'name': 'My configuration',
-      'command': 'omnibot-xiaowan-acp',
+      'command': 'clawbot-clawbot-acp',
     },
   ]) {
     test('custom ACP profile remains selectable: ${custom['command']}', () {
       final catalog = AcpAgentCatalog.fromMap(<String, dynamic>{
         'agents': <Map<String, dynamic>>[
           {
-            'id': 'xiaowan-acp',
-            'name': '小万',
-            'command': 'omnibot-xiaowan-acp',
+            'id': 'clawbot-acp',
+            'name': 'ClawBot',
+            'command': 'clawbot-clawbot-acp',
             'builtIn': true,
           },
           custom,
         ],
       });
       expect(catalog.agents.map((agent) => agent.id), [
-        'xiaowan-acp',
+        'clawbot-acp',
         'user-adapter',
       ]);
       expect(catalog.agents.last.id, 'user-adapter');
@@ -1425,18 +1421,18 @@ void main() {
 
   test('Na failures retain their service category through durable formatting', () {
     const cases = {
-      'na_connection_failed': '无法连接 Na 服务',
-      'na_request_timeout': '连接 Na 服务超时',
-      'na_tls_certificate_failure': 'Na 安全连接验证失败',
-      'na_authentication_required': 'Na 连接验证已失效',
-      'na_permission_denied': '当前账号没有此 Na 操作的权限',
-      'na_connection_changed': 'Na 连接已变化',
-      'na_owner_conflict': '此 Na 对话属于其他账号或连接',
-      'na_service_unavailable': 'Na 服务暂时不可用',
-      'na_rate_limited': 'Na 请求过于频繁',
-      'na_request_rejected': 'Na 未接受此请求',
-      'na_response_invalid': 'Na 返回了无法识别的响应',
-      'na_admission_unconfirmed': '尚未确认 Na 是否已受理',
+      'na_connection_failed': 'Could not connect to Na. Check your connection and try again.',
+      'na_request_timeout': 'The connection to Na timed out. Try again shortly.',
+      'na_tls_certificate_failure': 'Could not verify the secure connection to Na. Check your network and device time.',
+      'na_authentication_required': 'The Na connection is no longer authenticated. Sign in again or check the connection settings.',
+      'na_permission_denied': 'Your account does not have permission for this Na action. Check its authorization.',
+      'na_connection_changed': 'The Na connection changed. Reopen this conversation.',
+      'na_owner_conflict': 'This Na conversation belongs to another account or connection. Switch back or start a new conversation.',
+      'na_service_unavailable': 'Na is temporarily unavailable. Try again later.',
+      'na_rate_limited': 'Na is rate limiting requests. Try again later.',
+      'na_request_rejected': 'Na did not accept this request. Reopen the conversation and try again.',
+      'na_response_invalid': 'Na returned an invalid response. Try again later.',
+      'na_admission_unconfirmed': 'It is not yet confirmed whether Na accepted this request. Reopen the conversation to check its status.',
     };
     for (final entry in cases.entries) {
       final error = PlatformException(
@@ -1445,78 +1441,80 @@ void main() {
         details: {'failureKind': entry.key, 'phase': 'message_admission'},
       );
       final message = formatAgentRuntimeErrorForUser(error);
-      final english = formatAgentRuntimeErrorForUser(error, english: true);
-      expect(message, contains(entry.value));
-      expect(message, isNot(contains('模型')));
+      expect(message, entry.value);
+      expect(message, contains('Na'));
       expect(message, isNot(contains('secret-payload')));
-      expect(english, contains('Na'));
-      expect(english, isNot(contains('secret-payload')));
       expect(formatAgentRuntimeErrorForUser(message), message);
-      expect(formatAgentRuntimeErrorForUser(english), message);
-      expect(formatAgentRuntimeErrorForUser(message, english: true), english);
     }
   });
 
   test('structured provider limit kinds remain distinct without raw payloads', () {
     const cases = {
-      'provider_quota_exceeded': '额度不足',
-      'provider_rate_limited': '请求频率',
-      'provider_request_limited': '检查额度和请求频率',
+      'provider_quota_exceeded': 'The model provider quota is exhausted. Check your balance or quota before retrying.',
+      'provider_rate_limited': 'The model provider is rate limiting requests. Try again later.',
+      'provider_request_limited': 'The model provider limited this request. Check your quota and request rate before retrying.',
     };
     for (final entry in cases.entries) {
-      final error = PlatformException(code: 'agent_error', message: 'opaque diagnostic', details: {'failureKind': entry.key});
+      final error = PlatformException(
+        code: 'agent_error',
+        message: 'opaque diagnostic',
+        details: {'failureKind': entry.key},
+      );
       final message = formatAgentRuntimeErrorForUser(error);
-      expect(message, contains(entry.value));
+      expect(message, entry.value);
       expect(message, isNot(contains('opaque')));
       expect(formatAgentRuntimeErrorForUser(message), message);
-      expect(formatAgentRuntimeErrorForUser(error, english: true), isNot(message));
     }
   });
 
   test('ACP provider HTTP failures retain actionable categories without payloads', () {
-    const cases = {
-      '401': '验证失败',
-      '429): insufficient_quota': '额度不足',
-      '429): 平台额度不足，请充值或切换 BYOK': '额度不足',
-      '429': '检查额度和请求频率',
-      '429): rate_limit_exceeded': '限制了请求频率',
-      '503': '暂时不可用',
-      '400': '拒绝了本次请求',
+    final cases = <String, String>{
+      '401': 'Could not verify the model connection. Check its address and key in model settings.',
+      '429): insufficient_quota': 'The model provider quota is exhausted. Check your balance or quota before retrying.',
+      '429): \u5e73\u53f0\u989d\u5ea6\u4e0d\u8db3\uff0c\u8bf7\u5145\u503c\u6216\u5207\u6362 BYOK': 'The model provider quota is exhausted. Check your balance or quota before retrying.',
+      '429': 'The model provider limited this request. Check your quota and request rate before retrying.',
+      '429): rate_limit_exceeded': 'The model provider is rate limiting requests. Try again later.',
+      '503': 'The model provider is temporarily unavailable. Try later or choose another connection.',
+      '400': 'The model provider rejected this request. Check the model and request configuration.',
     };
     for (final entry in cases.entries) {
       final raw = 'chat completion stream request failed(${entry.key}): secret';
       final message = formatAgentRuntimeErrorForUser(raw);
-      expect(message, contains(entry.value));
+      expect(message, entry.value);
       expect(message, isNot(contains('secret')));
       expect(formatAgentRuntimeErrorForUser(message), message);
     }
-    expect(formatAgentRuntimeErrorForUser('command exit 401'),
-        '助手暂时无法完成操作，请重试。');
+    expect(
+      formatAgentRuntimeErrorForUser('command exit 401'),
+      'The assistant could not complete this action. Please try again.',
+    );
   });
 
-  test('error projection is idempotent and can change language', () {
+  test('error projection preserves canonical English messages', () {
     final raw = PlatformException(code: 'FAILED', message: 'Request timed out');
     final once = formatAgentRuntimeErrorForUser(raw);
+    expect(once, 'The reply timed out. Check your connection and try again, or choose another model.');
     expect(formatAgentRuntimeErrorForUser(once), once);
-    final english = formatAgentRuntimeErrorForUser(once, english: true);
-    expect(english, contains('timed out'));
-    expect(formatAgentRuntimeErrorForUser(english), once);
+    expect(
+      formatAgentRuntimeErrorForUser('\u7b49\u5f85\u56de\u590d\u8d85\u65f6\uff0c\u8bf7\u68c0\u67e5\u7f51\u7edc\u540e\u91cd\u8bd5\uff1b\u82e5\u4ecd\u5931\u8d25\uff0c\u8bf7\u66f4\u6362\u6a21\u578b\u3002'),
+      once,
+    );
   });
 
   test('installer certificate failure gives a network sign-in action', () {
     final message = formatAgentRuntimeErrorForUser(
       'Failed to prepare adapter: npm error DEPTH_ZERO_SELF_SIGNED_CERT',
     );
-    expect(message, contains('网络是否需要登录'));
+    expect(message, 'Could not verify the secure connection. Check whether your network requires sign-in and whether the device time is correct.');
+    expect(message, contains('network requires sign-in'));
     expect(message, isNot(contains('SELF_SIGNED_CERT')));
-    expect(message, isNot(contains('关闭')));
   });
 
   test('structured Codex transport failure hides the endpoint', () {
     final message = formatAgentRuntimeErrorForUser(
       'stream disconnected before completion: error sending request for url (https://private.invalid/v1/responses)',
     );
-    expect(message, contains('连接已中断'));
+    expect(message, 'The reply was interrupted. Check your connection and try again. Incomplete tool calls will not run.');
     expect(message, isNot(contains('private.invalid')));
     expect(message, isNot(contains('responses')));
   });
@@ -1532,9 +1530,8 @@ void main() {
         details: {'token': 'secret'},
       ),
     ]) {
-      expect(formatAgentRuntimeErrorForUser(error), '助手暂时无法完成操作，请重试。');
       expect(
-        formatAgentRuntimeErrorForUser(error, english: true),
+        formatAgentRuntimeErrorForUser(error),
         'The assistant could not complete this action. Please try again.',
       );
     }
@@ -1545,22 +1542,18 @@ void main() {
       code: 'AGENT_RUNTIME_CALL_FAILED',
       message: 'Internal error: Request timed out',
     );
-    expect(formatAgentRuntimeErrorForUser(error), contains('等待回复超时'));
+    expect(formatAgentRuntimeErrorForUser(error), 'The reply timed out. Check your connection and try again, or choose another model.');
     expect(formatAgentRuntimeErrorForUser(error), isNot(contains('Internal')));
   });
 
-  test(
-    'Claude protocol mismatch explains configuration without guessing an endpoint',
-    () {
-      final message = formatAgentRuntimeErrorForUser(
-        'Failed to initialize ACP agent Claude Code: Claude Code requires an Anthropic-compatible Provider endpoint.',
-      );
-      expect(message, contains('请更换模型连接或助手'));
-      expect(message, isNot(contains('OpenAI')));
-      expect(message, isNot(contains('/anthropic')));
-      expect(message, isNot(contains('断联')));
-    },
-  );
+  test('Claude protocol mismatch explains configuration without guessing an endpoint', () {
+    final message = formatAgentRuntimeErrorForUser(
+      'Failed to initialize ACP agent Claude Code: Claude Code requires an Anthropic-compatible Provider endpoint.',
+    );
+    expect(message, 'This model connection is incompatible with the assistant. Choose another connection or assistant.');
+    expect(message, isNot(contains('OpenAI')));
+    expect(message, isNot(contains('/anthropic')));
+  });
 
   test('namespace tool incompatibility has an actionable error', () {
     final message = formatAgentRuntimeErrorForUser(
@@ -1568,26 +1561,23 @@ void main() {
       'expected one of function, web_search_preview, code_interpreter, mcp"}}',
     );
 
-    expect(message, contains('不支持这个助手的工具'));
+    expect(message, 'This model connection does not support the assistant’s tools. Choose another connection or assistant.');
     expect(message, isNot(contains('MCP')));
     expect(message, isNot(contains('{"error"')));
   });
 
-  test(
-    'provider abort reports an interrupted response without claiming a retry',
-    () {
-      final message = formatAgentRuntimeErrorForUser(
-        PlatformException(
-          code: 'AGENT_RUNTIME_CALL_FAILED',
-          message: 'Software caused connection abort',
-          details: {'failureKind': 'provider_stream_interrupted'},
-        ),
-      );
-      expect(message, contains('连接已中断'));
-      expect(message, contains('未完成的工具调用不会执行'));
-      expect(message, isNot(contains('已自动重试')));
-    },
-  );
+  test('provider abort reports an interrupted response without claiming a retry', () {
+    final message = formatAgentRuntimeErrorForUser(
+      PlatformException(
+        code: 'AGENT_RUNTIME_CALL_FAILED',
+        message: 'Software caused connection abort',
+        details: {'failureKind': 'provider_stream_interrupted'},
+      ),
+    );
+    expect(message, 'The reply was interrupted. Check your connection and try again. Incomplete tool calls will not run.');
+    expect(message, contains('Incomplete tool calls will not run'));
+    expect(message, isNot(contains('retry automatically')));
+  });
 
   test('incomplete tool calls are mapped to an actionable user error', () {
     final message = formatAgentRuntimeErrorForUser(
@@ -1600,39 +1590,36 @@ void main() {
       ),
     );
 
-    expect(message, contains('不完整的工具调用'));
+    expect(message, 'The model returned an incomplete tool call. Try again, or choose another model.');
     expect(message, isNot(contains('missing function.name')));
   });
 
-  test(
-    'provider stream idle timeout is mapped to an actionable user error',
-    () {
-      final message = formatAgentRuntimeErrorForUser(
-        PlatformException(
-          code: 'AGENT_RUNTIME_CALL_FAILED',
-          message: 'chat completion stream idle timeout after 90000ms',
-          details: <String, dynamic>{
-            'failureKind': 'provider_stream_idle_timeout',
-          },
-        ),
-      );
+  test('provider stream idle timeout is mapped to an actionable user error', () {
+    final message = formatAgentRuntimeErrorForUser(
+      PlatformException(
+        code: 'AGENT_RUNTIME_CALL_FAILED',
+        message: 'chat completion stream idle timeout after 90000ms',
+        details: <String, dynamic>{
+          'failureKind': 'provider_stream_idle_timeout',
+        },
+      ),
+    );
 
-      expect(message, contains('等待回复超时'));
-      expect(message, isNot(contains('90000ms')));
-    },
-  );
+    expect(message, 'The reply timed out. Check your connection and try again, or choose another model.');
+    expect(message, isNot(contains('90000ms')));
+  });
 
   test('model fetch timeout is shown instead of generic configuration failure', () {
     final message = formatAgentRuntimeErrorForUser(
       PlatformException(
         code: 'FETCH_PROVIDER_MODELS_ERROR',
-        message: '服务商请求超时',
+        message: 'Provider request timed out',
         details: <String, dynamic>{'failureKind': 'provider_request_timeout'},
       ),
-      fallback: '模型列表刷新失败，请检查配置后重试',
+      fallback: 'Could not refresh models. Check the configuration and try again.',
     );
-    expect(message, contains('等待回复超时'));
-    expect(message, isNot(contains('检查配置')));
+    expect(message, 'The reply timed out. Check your connection and try again, or choose another model.');
+    expect(message, isNot(contains('configuration')));
   });
 
   test('Harness preparation contention is actionable and non-blocking', () {
@@ -1646,36 +1633,18 @@ void main() {
       ),
     );
 
-    expect(message, contains('请等待完成后再试'));
+    expect(message, 'Another assistant is being installed. Try again when it finishes.');
     expect(message, isNot(contains('Harness preparation is already running')));
   });
 
   test('uninstall failure kinds override model diagnostics without exposing them', () {
-    const cases = <String, ({String zh, String en})>{
-      'agent_uninstall_failed': (
-        zh: '卸载未完成，请重试。',
-        en: 'Uninstall did not finish. Try again.',
-      ),
-      'agent_uninstall_external_installation': (
-        zh: '检测到其他安装或无法安全移除的文件，请在终端中检查该助手的安装位置。',
-        en: 'Another installation or files that could not be safely removed remain. Check the assistant\'s installation in the terminal.',
-      ),
-      'agent_uninstall_invalid_request': (
-        zh: '卸载请求无效，请刷新助手列表后重试。',
-        en: 'The uninstall request is invalid. Refresh the assistant list and try again.',
-      ),
-      'agent_uninstall_distribution_changed': (
-        zh: '终端环境已切换，请刷新助手列表后重试。',
-        en: 'The terminal environment changed. Refresh the assistant list and try again.',
-      ),
-      'agent_uninstall_terminal_unavailable': (
-        zh: '终端环境不可用，请恢复终端环境后重试卸载。',
-        en: 'The terminal environment is unavailable. Restore it before trying to uninstall again.',
-      ),
-      'agent_package_operation_in_progress': (
-        zh: '助手正在安装或卸载，请等待完成后再试。',
-        en: 'An assistant is being installed or uninstalled. Try again when it finishes.',
-      ),
+    const cases = <String, String>{
+      'agent_uninstall_failed': 'Uninstall did not finish. Try again.',
+      'agent_uninstall_external_installation': 'Another installation or files that could not be safely removed remain. Check the assistant\'s installation in the terminal.',
+      'agent_uninstall_invalid_request': 'The uninstall request is invalid. Refresh the assistant list and try again.',
+      'agent_uninstall_distribution_changed': 'The terminal environment changed. Refresh the assistant list and try again.',
+      'agent_uninstall_terminal_unavailable': 'The terminal environment is unavailable. Restore it before trying to uninstall again.',
+      'agent_package_operation_in_progress': 'An assistant is being installed or uninstalled. Try again when it finishes.',
     };
     for (final entry in cases.entries) {
       final error = PlatformException(
@@ -1684,18 +1653,9 @@ void main() {
         details: {'failureKind': entry.key},
       );
       final message = formatAgentRuntimeErrorForUser(error);
-      expect(message, entry.value.zh);
-      expect(
-        formatAgentRuntimeErrorForUser(error, english: true),
-        entry.value.en,
-      );
+      expect(message, entry.value);
       expect(formatAgentRuntimeErrorForUser(message), message);
-      expect(
-        formatAgentRuntimeErrorForUser(entry.value.en),
-        entry.value.zh,
-      );
       expect(message, isNot(contains('secret-path')));
-      expect(message, isNot(contains('更换模型')));
     }
   });
 

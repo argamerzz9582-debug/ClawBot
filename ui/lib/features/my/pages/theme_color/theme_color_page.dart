@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:ui/widgets/omni_adaptive_layout.dart';
+import 'package:ui/widgets/clawbot_adaptive_layout.dart';
 import 'package:ui/l10n/l10n.dart';
 import 'package:ui/theme/theme_context.dart';
 import 'package:ui/utils/ui.dart';
@@ -11,12 +11,12 @@ class ThemeColorPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
 
     return Scaffold(
       backgroundColor: palette.pageBackground,
       appBar: CommonAppBar(title: context.l10n.themeModeTitle, primary: true),
-      body: OmniContentWidth(
+      body: ClawBotContentWidth(
         child: ListView(
           padding: edgeToEdgeScrollPadding(
             context,

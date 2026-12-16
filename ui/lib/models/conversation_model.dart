@@ -40,8 +40,8 @@ enum ConversationMode {
   }
 
   String get displayLabel => switch (this) {
-    ConversationMode.normal => LegacyTextLocalizer.localize('小万'),
-    ConversationMode.chatOnly => LegacyTextLocalizer.localize('纯聊天'),
+    ConversationMode.normal => LegacyTextLocalizer.localize('ClawBot'),
+    ConversationMode.chatOnly => LegacyTextLocalizer.localize('Purely talking.'),
     ConversationMode.openclaw => 'OpenClaw',
     ConversationMode.subagent => 'SubAgent',
     ConversationMode.agent => 'Agent',
@@ -52,12 +52,12 @@ class ConversationModel {
   final int id;
   final ConversationMode mode;
 
-  /// Agent 模式会话绑定的工作目录。
-  /// 其余模式恒为 null。
+  //The agent mode session binds to the working directory.
+  //The rest of the pattern is constant null.
   final String? agentCwd;
 
-  /// Agent 模式会话绑定的 ACP Agent。
-  /// 用于在切换会话时立即恢复正确的品牌和运行时。
+  /// Agent mode session binding ACP Agent.
+  /// Used to restore the correct brand and runtime immediately when switching sessions.
   final String? agentId;
   final bool isArchived;
   final bool isPinned;
@@ -69,7 +69,7 @@ class ConversationModel {
   final String? contextSummary;
   final int? contextSummaryCutoffEntryDbId;
   final int contextSummaryUpdatedAt;
-  final int status; // 0: 进行中, 1: 已完成
+  final int status; // 0: ongoing, 1: Completed
   final String? lastMessage;
   final int messageCount;
   final int latestPromptTokens;
@@ -227,7 +227,7 @@ class ConversationModel {
     );
   }
 
-  // 获取格式化的时间显示（今天/昨天/日期）
+  // Get the formatted time display (today/yesterday/date)
   String get timeDisplay {
     final now = DateTime.now();
     updatedDate;
@@ -241,26 +241,22 @@ class ConversationModel {
     final difference = today.difference(updatedDay).inDays;
 
     if (difference == 0) {
-      return LegacyTextLocalizer.localize('今天');
+      return 'Today';
     } else if (difference == 1) {
-      return LegacyTextLocalizer.localize('昨天');
+      return 'Yesterday';
     } else if (difference < 7) {
-      // 显示星期几
-      final weekdays = LegacyTextLocalizer.isEnglish
-          ? ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
-          : ['一', '二', '三', '四', '五', '六', '日'];
-      return LegacyTextLocalizer.isEnglish
-          ? weekdays[updatedDate.weekday - 1]
-          : '周${weekdays[updatedDate.weekday - 1]}';
+      // Show what day of the week.
+      const weekdays = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+      return weekdays[updatedDate.weekday - 1];
     } else {
-      // 显示月-日
+      // Show month-day
       return '${updatedDate.month}-${updatedDate.day}';
     }
   }
 
   DateTime get updatedDate => DateTime.fromMillisecondsSinceEpoch(updatedAt);
 
-  /// Agent 会话所属项目名：工作目录的最后一段路径（如 /root/blog → blog）。
+  /// Agent The project name to which the session belongs: The last section of the work directory (e.g. /root/blog → blog).
   String? get agentProjectName {
     final normalized = (agentCwd ?? '').trim().replaceAll(RegExp(r'/+$'), '');
     if (normalized.isEmpty) {

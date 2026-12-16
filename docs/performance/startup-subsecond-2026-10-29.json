@@ -54,7 +54,7 @@
       "device": "PJD110",
       "android_sdk": "36",
       "build_fingerprint": "OnePlus/PJD110/OP5929L1:16/BP2A.250605.015/U.fb5f63_156f6fc_156f378:user/release-keys",
-      "component": "cn.com.omnimind.bot/.activity.LauncherActivity",
+      "component": "com.clawbot.ai/.activity.LauncherActivity",
       "metric": "am start -W TotalTime; process cold, existing app data and OS disk caches retained",
       "started_at": "2026-10-29T01:41:22+0800",
       "environment_before": {
@@ -70,10 +70,10 @@
           "index": 0,
           "warmup": true,
           "launch": {
-            "Starting": "Intent { cmp=cn.com.omnimind.bot/.activity.LauncherActivity }",
+            "Starting": "Intent { cmp=com.clawbot.ai/.activity.LauncherActivity }",
             "Status": "ok",
             "LaunchState": "COLD",
-            "Activity": "cn.com.omnimind.bot/.activity.MainActivity",
+            "Activity": "com.clawbot.ai/.activity.MainActivity",
             "TotalTime": "1317",
             "WaitTime": "1323"
           },
@@ -91,10 +91,10 @@
           "index": 1,
           "warmup": false,
           "launch": {
-            "Starting": "Intent { cmp=cn.com.omnimind.bot/.activity.LauncherActivity }",
+            "Starting": "Intent { cmp=com.clawbot.ai/.activity.LauncherActivity }",
             "Status": "ok",
             "LaunchState": "COLD",
-            "Activity": "cn.com.omnimind.bot/.activity.MainActivity",
+            "Activity": "com.clawbot.ai/.activity.MainActivity",
             "TotalTime": "1252",
             "WaitTime": "1256"
           },
@@ -112,10 +112,10 @@
           "index": 2,
           "warmup": false,
           "launch": {
-            "Starting": "Intent { cmp=cn.com.omnimind.bot/.activity.LauncherActivity }",
+            "Starting": "Intent { cmp=com.clawbot.ai/.activity.LauncherActivity }",
             "Status": "ok",
             "LaunchState": "COLD",
-            "Activity": "cn.com.omnimind.bot/.activity.MainActivity",
+            "Activity": "com.clawbot.ai/.activity.MainActivity",
             "TotalTime": "1258",
             "WaitTime": "1266"
           },
@@ -133,10 +133,10 @@
           "index": 3,
           "warmup": false,
           "launch": {
-            "Starting": "Intent { cmp=cn.com.omnimind.bot/.activity.LauncherActivity }",
+            "Starting": "Intent { cmp=com.clawbot.ai/.activity.LauncherActivity }",
             "Status": "ok",
             "LaunchState": "COLD",
-            "Activity": "cn.com.omnimind.bot/.activity.MainActivity",
+            "Activity": "com.clawbot.ai/.activity.MainActivity",
             "TotalTime": "1293",
             "WaitTime": "1301"
           },
@@ -154,10 +154,10 @@
           "index": 4,
           "warmup": false,
           "launch": {
-            "Starting": "Intent { cmp=cn.com.omnimind.bot/.activity.LauncherActivity }",
+            "Starting": "Intent { cmp=com.clawbot.ai/.activity.LauncherActivity }",
             "Status": "ok",
             "LaunchState": "COLD",
-            "Activity": "cn.com.omnimind.bot/.activity.MainActivity",
+            "Activity": "com.clawbot.ai/.activity.MainActivity",
             "TotalTime": "1275",
             "WaitTime": "1279"
           },
@@ -175,10 +175,10 @@
           "index": 5,
           "warmup": false,
           "launch": {
-            "Starting": "Intent { cmp=cn.com.omnimind.bot/.activity.LauncherActivity }",
+            "Starting": "Intent { cmp=com.clawbot.ai/.activity.LauncherActivity }",
             "Status": "ok",
             "LaunchState": "COLD",
-            "Activity": "cn.com.omnimind.bot/.activity.MainActivity",
+            "Activity": "com.clawbot.ai/.activity.MainActivity",
             "TotalTime": "1319",
             "WaitTime": "1337"
           },
@@ -223,7 +223,7 @@
       "device": "PJD110",
       "android_sdk": "36",
       "build_fingerprint": "OnePlus/PJD110/OP5929L1:16/BP2A.250605.015/U.fb5f63_156f6fc_156f378:user/release-keys",
-      "component": "cn.com.omnimind.bot/.activity.LauncherActivity",
+      "component": "com.clawbot.ai/.activity.LauncherActivity",
       "metric": "am start -W TotalTime; process cold, existing app data and OS disk caches retained",
       "started_at": "2026-10-29T01:48:15+0800",
       "environment_before": {
@@ -239,10 +239,10 @@
           "index": 0,
           "warmup": true,
           "launch": {
-            "Starting": "Intent { cmp=cn.com.omnimind.bot/.activity.LauncherActivity }",
+            "Starting": "Intent { cmp=com.clawbot.ai/.activity.LauncherActivity }",
             "Status": "ok",
             "LaunchState": "COLD",
-            "Activity": "cn.com.omnimind.bot/.activity.MainActivity",
+            "Activity": "com.clawbot.ai/.activity.MainActivity",
             "TotalTime": "1065",
             "WaitTime": "1071"
           },
@@ -260,10 +260,10 @@
           "index": 1,
           "warmup": false,
           "launch": {
-            "Starting": "Intent { cmp=cn.com.omnimind.bot/.activity.LauncherActivity }",
+            "Starting": "Intent { cmp=com.clawbot.ai/.activity.LauncherActivity }",
             "Status": "ok",
             "LaunchState": "COLD",
-            "Activity": "cn.com.omnimind.bot/.activity.MainActivity",
+            "Activity": "com.clawbot.ai/.activity.MainActivity",
             "TotalTime": "1017",
             "WaitTime": "1025"
           },
@@ -280,10 +280,10 @@
           "index": 2,
           "warmup": false,
           "launch": {
-            "Starting": "Intent { cmp=cn.com.omnimind.bot/.activity.LauncherActivity }",
+            "Starting": "Intent { cmp=com.clawbot.ai/.activity.LauncherActivity }",
             "Status": "ok",
             "LaunchState": "COLD",
-            "Activity": "cn.com.omnimind.bot/.activity.MainActivity",
+            "Activity": "com.clawbot.ai/.activity.MainActivity",
             "TotalTime": "1055",
             "WaitTime": "1058"
           },
@@ -301,10 +301,10 @@
           "index": 3,
           "warmup": false,
           "launch": {
-            "Starting": "Intent { cmp=cn.com.omnimind.bot/.activity.LauncherActivity }",
+            "Starting": "Intent { cmp=com.clawbot.ai/.activity.LauncherActivity }",
             "Status": "ok",
             "LaunchState": "COLD",
-            "Activity": "cn.com.omnimind.bot/.activity.MainActivity",
+            "Activity": "com.clawbot.ai/.activity.MainActivity",
             "TotalTime": "1018",
             "WaitTime": "1029"
           },
@@ -321,10 +321,10 @@
           "index": 4,
           "warmup": false,
           "launch": {
-            "Starting": "Intent { cmp=cn.com.omnimind.bot/.activity.LauncherActivity }",
+            "Starting": "Intent { cmp=com.clawbot.ai/.activity.LauncherActivity }",
             "Status": "ok",
             "LaunchState": "COLD",
-            "Activity": "cn.com.omnimind.bot/.activity.MainActivity",
+            "Activity": "com.clawbot.ai/.activity.MainActivity",
             "TotalTime": "1028",
             "WaitTime": "1032"
           },
@@ -341,10 +341,10 @@
           "index": 5,
           "warmup": false,
           "launch": {
-            "Starting": "Intent { cmp=cn.com.omnimind.bot/.activity.LauncherActivity }",
+            "Starting": "Intent { cmp=com.clawbot.ai/.activity.LauncherActivity }",
             "Status": "ok",
             "LaunchState": "COLD",
-            "Activity": "cn.com.omnimind.bot/.activity.MainActivity",
+            "Activity": "com.clawbot.ai/.activity.MainActivity",
             "TotalTime": "1052",
             "WaitTime": "1061"
           },
@@ -389,7 +389,7 @@
       "device": "PJD110",
       "android_sdk": "36",
       "build_fingerprint": "OnePlus/PJD110/OP5929L1:16/BP2A.250605.015/U.fb5f63_156f6fc_156f378:user/release-keys",
-      "component": "cn.com.omnimind.bot/.activity.LauncherActivity",
+      "component": "com.clawbot.ai/.activity.LauncherActivity",
       "metric": "am start -W TotalTime; process cold, existing app data and OS disk caches retained",
       "started_at": "2026-10-29T01:49:57+0800",
       "environment_before": {
@@ -405,10 +405,10 @@
           "index": 0,
           "warmup": true,
           "launch": {
-            "Starting": "Intent { cmp=cn.com.omnimind.bot/.activity.LauncherActivity }",
+            "Starting": "Intent { cmp=com.clawbot.ai/.activity.LauncherActivity }",
             "Status": "ok",
             "LaunchState": "COLD",
-            "Activity": "cn.com.omnimind.bot/.activity.MainActivity",
+            "Activity": "com.clawbot.ai/.activity.MainActivity",
             "TotalTime": "1290",
             "WaitTime": "1297"
           },
@@ -426,10 +426,10 @@
           "index": 1,
           "warmup": false,
           "launch": {
-            "Starting": "Intent { cmp=cn.com.omnimind.bot/.activity.LauncherActivity }",
+            "Starting": "Intent { cmp=com.clawbot.ai/.activity.LauncherActivity }",
             "Status": "ok",
             "LaunchState": "COLD",
-            "Activity": "cn.com.omnimind.bot/.activity.MainActivity",
+            "Activity": "com.clawbot.ai/.activity.MainActivity",
             "TotalTime": "1292",
             "WaitTime": "1301"
           },
@@ -447,10 +447,10 @@
           "index": 2,
           "warmup": false,
           "launch": {
-            "Starting": "Intent { cmp=cn.com.omnimind.bot/.activity.LauncherActivity }",
+            "Starting": "Intent { cmp=com.clawbot.ai/.activity.LauncherActivity }",
             "Status": "ok",
             "LaunchState": "COLD",
-            "Activity": "cn.com.omnimind.bot/.activity.MainActivity",
+            "Activity": "com.clawbot.ai/.activity.MainActivity",
             "TotalTime": "1229",
             "WaitTime": "1234"
           },
@@ -468,10 +468,10 @@
           "index": 3,
           "warmup": false,
           "launch": {
-            "Starting": "Intent { cmp=cn.com.omnimind.bot/.activity.LauncherActivity }",
+            "Starting": "Intent { cmp=com.clawbot.ai/.activity.LauncherActivity }",
             "Status": "ok",
             "LaunchState": "COLD",
-            "Activity": "cn.com.omnimind.bot/.activity.MainActivity",
+            "Activity": "com.clawbot.ai/.activity.MainActivity",
             "TotalTime": "1254",
             "WaitTime": "1261"
           },
@@ -489,10 +489,10 @@
           "index": 4,
           "warmup": false,
           "launch": {
-            "Starting": "Intent { cmp=cn.com.omnimind.bot/.activity.LauncherActivity }",
+            "Starting": "Intent { cmp=com.clawbot.ai/.activity.LauncherActivity }",
             "Status": "ok",
             "LaunchState": "COLD",
-            "Activity": "cn.com.omnimind.bot/.activity.MainActivity",
+            "Activity": "com.clawbot.ai/.activity.MainActivity",
             "TotalTime": "1355",
             "WaitTime": "1371"
           },
@@ -510,10 +510,10 @@
           "index": 5,
           "warmup": false,
           "launch": {
-            "Starting": "Intent { cmp=cn.com.omnimind.bot/.activity.LauncherActivity }",
+            "Starting": "Intent { cmp=com.clawbot.ai/.activity.LauncherActivity }",
             "Status": "ok",
             "LaunchState": "COLD",
-            "Activity": "cn.com.omnimind.bot/.activity.MainActivity",
+            "Activity": "com.clawbot.ai/.activity.MainActivity",
             "TotalTime": "1250",
             "WaitTime": "1257"
           },
@@ -558,7 +558,7 @@
       "device": "PJD110",
       "android_sdk": "36",
       "build_fingerprint": "OnePlus/PJD110/OP5929L1:16/BP2A.250605.015/U.fb5f63_156f6fc_156f378:user/release-keys",
-      "component": "cn.com.omnimind.bot/.activity.LauncherActivity",
+      "component": "com.clawbot.ai/.activity.LauncherActivity",
       "metric": "am start -W TotalTime; process cold, existing app data and OS disk caches retained",
       "started_at": "2026-10-29T01:50:53+0800",
       "environment_before": {
@@ -574,10 +574,10 @@
           "index": 0,
           "warmup": true,
           "launch": {
-            "Starting": "Intent { cmp=cn.com.omnimind.bot/.activity.LauncherActivity }",
+            "Starting": "Intent { cmp=com.clawbot.ai/.activity.LauncherActivity }",
             "Status": "ok",
             "LaunchState": "COLD",
-            "Activity": "cn.com.omnimind.bot/.activity.MainActivity",
+            "Activity": "com.clawbot.ai/.activity.MainActivity",
             "TotalTime": "1068",
             "WaitTime": "1072"
           },
@@ -595,10 +595,10 @@
           "index": 1,
           "warmup": false,
           "launch": {
-            "Starting": "Intent { cmp=cn.com.omnimind.bot/.activity.LauncherActivity }",
+            "Starting": "Intent { cmp=com.clawbot.ai/.activity.LauncherActivity }",
             "Status": "ok",
             "LaunchState": "COLD",
-            "Activity": "cn.com.omnimind.bot/.activity.MainActivity",
+            "Activity": "com.clawbot.ai/.activity.MainActivity",
             "TotalTime": "1039",
             "WaitTime": "1049"
           },
@@ -616,10 +616,10 @@
           "index": 2,
           "warmup": false,
           "launch": {
-            "Starting": "Intent { cmp=cn.com.omnimind.bot/.activity.LauncherActivity }",
+            "Starting": "Intent { cmp=com.clawbot.ai/.activity.LauncherActivity }",
             "Status": "ok",
             "LaunchState": "COLD",
-            "Activity": "cn.com.omnimind.bot/.activity.MainActivity",
+            "Activity": "com.clawbot.ai/.activity.MainActivity",
             "TotalTime": "991",
             "WaitTime": "998"
           },
@@ -637,10 +637,10 @@
           "index": 3,
           "warmup": false,
           "launch": {
-            "Starting": "Intent { cmp=cn.com.omnimind.bot/.activity.LauncherActivity }",
+            "Starting": "Intent { cmp=com.clawbot.ai/.activity.LauncherActivity }",
             "Status": "ok",
             "LaunchState": "COLD",
-            "Activity": "cn.com.omnimind.bot/.activity.MainActivity",
+            "Activity": "com.clawbot.ai/.activity.MainActivity",
             "TotalTime": "977",
             "WaitTime": "981"
           },
@@ -658,10 +658,10 @@
           "index": 4,
           "warmup": false,
           "launch": {
-            "Starting": "Intent { cmp=cn.com.omnimind.bot/.activity.LauncherActivity }",
+            "Starting": "Intent { cmp=com.clawbot.ai/.activity.LauncherActivity }",
             "Status": "ok",
             "LaunchState": "COLD",
-            "Activity": "cn.com.omnimind.bot/.activity.MainActivity",
+            "Activity": "com.clawbot.ai/.activity.MainActivity",
             "TotalTime": "991",
             "WaitTime": "1002"
           },
@@ -679,10 +679,10 @@
           "index": 5,
           "warmup": false,
           "launch": {
-            "Starting": "Intent { cmp=cn.com.omnimind.bot/.activity.LauncherActivity }",
+            "Starting": "Intent { cmp=com.clawbot.ai/.activity.LauncherActivity }",
             "Status": "ok",
             "LaunchState": "COLD",
-            "Activity": "cn.com.omnimind.bot/.activity.MainActivity",
+            "Activity": "com.clawbot.ai/.activity.MainActivity",
             "TotalTime": "989",
             "WaitTime": "1005"
           },
@@ -700,10 +700,10 @@
           "index": 6,
           "warmup": false,
           "launch": {
-            "Starting": "Intent { cmp=cn.com.omnimind.bot/.activity.LauncherActivity }",
+            "Starting": "Intent { cmp=com.clawbot.ai/.activity.LauncherActivity }",
             "Status": "ok",
             "LaunchState": "COLD",
-            "Activity": "cn.com.omnimind.bot/.activity.MainActivity",
+            "Activity": "com.clawbot.ai/.activity.MainActivity",
             "TotalTime": "987",
             "WaitTime": "996"
           },
@@ -721,10 +721,10 @@
           "index": 7,
           "warmup": false,
           "launch": {
-            "Starting": "Intent { cmp=cn.com.omnimind.bot/.activity.LauncherActivity }",
+            "Starting": "Intent { cmp=com.clawbot.ai/.activity.LauncherActivity }",
             "Status": "ok",
             "LaunchState": "COLD",
-            "Activity": "cn.com.omnimind.bot/.activity.MainActivity",
+            "Activity": "com.clawbot.ai/.activity.MainActivity",
             "TotalTime": "1007",
             "WaitTime": "1021"
           },
@@ -742,10 +742,10 @@
           "index": 8,
           "warmup": false,
           "launch": {
-            "Starting": "Intent { cmp=cn.com.omnimind.bot/.activity.LauncherActivity }",
+            "Starting": "Intent { cmp=com.clawbot.ai/.activity.LauncherActivity }",
             "Status": "ok",
             "LaunchState": "COLD",
-            "Activity": "cn.com.omnimind.bot/.activity.MainActivity",
+            "Activity": "com.clawbot.ai/.activity.MainActivity",
             "TotalTime": "974",
             "WaitTime": "978"
           },
@@ -763,10 +763,10 @@
           "index": 9,
           "warmup": false,
           "launch": {
-            "Starting": "Intent { cmp=cn.com.omnimind.bot/.activity.LauncherActivity }",
+            "Starting": "Intent { cmp=com.clawbot.ai/.activity.LauncherActivity }",
             "Status": "ok",
             "LaunchState": "COLD",
-            "Activity": "cn.com.omnimind.bot/.activity.MainActivity",
+            "Activity": "com.clawbot.ai/.activity.MainActivity",
             "TotalTime": "958",
             "WaitTime": "967"
           },
@@ -784,10 +784,10 @@
           "index": 10,
           "warmup": false,
           "launch": {
-            "Starting": "Intent { cmp=cn.com.omnimind.bot/.activity.LauncherActivity }",
+            "Starting": "Intent { cmp=com.clawbot.ai/.activity.LauncherActivity }",
             "Status": "ok",
             "LaunchState": "COLD",
-            "Activity": "cn.com.omnimind.bot/.activity.MainActivity",
+            "Activity": "com.clawbot.ai/.activity.MainActivity",
             "TotalTime": "1037",
             "WaitTime": "1040"
           },
@@ -837,7 +837,7 @@
       "device": "PJD110",
       "android_sdk": "36",
       "build_fingerprint": "OnePlus/PJD110/OP5929L1:16/BP2A.250605.015/U.fb5f63_156f6fc_156f378:user/release-keys",
-      "component": "cn.com.omnimind.bot/.activity.LauncherActivity",
+      "component": "com.clawbot.ai/.activity.LauncherActivity",
       "metric": "am start -W TotalTime; process cold, existing app data and OS disk caches retained",
       "started_at": "2026-10-29T01:52:57+0800",
       "environment_before": {
@@ -853,10 +853,10 @@
           "index": 0,
           "warmup": true,
           "launch": {
-            "Starting": "Intent { cmp=cn.com.omnimind.bot/.activity.LauncherActivity }",
+            "Starting": "Intent { cmp=com.clawbot.ai/.activity.LauncherActivity }",
             "Status": "ok",
             "LaunchState": "COLD",
-            "Activity": "cn.com.omnimind.bot/.activity.MainActivity",
+            "Activity": "com.clawbot.ai/.activity.MainActivity",
             "TotalTime": "1040",
             "WaitTime": "1057"
           },
@@ -874,10 +874,10 @@
           "index": 1,
           "warmup": false,
           "launch": {
-            "Starting": "Intent { cmp=cn.com.omnimind.bot/.activity.LauncherActivity }",
+            "Starting": "Intent { cmp=com.clawbot.ai/.activity.LauncherActivity }",
             "Status": "ok",
             "LaunchState": "COLD",
-            "Activity": "cn.com.omnimind.bot/.activity.MainActivity",
+            "Activity": "com.clawbot.ai/.activity.MainActivity",
             "TotalTime": "1071",
             "WaitTime": "1075"
           },
@@ -895,10 +895,10 @@
           "index": 2,
           "warmup": false,
           "launch": {
-            "Starting": "Intent { cmp=cn.com.omnimind.bot/.activity.LauncherActivity }",
+            "Starting": "Intent { cmp=com.clawbot.ai/.activity.LauncherActivity }",
             "Status": "ok",
             "LaunchState": "COLD",
-            "Activity": "cn.com.omnimind.bot/.activity.MainActivity",
+            "Activity": "com.clawbot.ai/.activity.MainActivity",
             "TotalTime": "1047",
             "WaitTime": "1051"
           },
@@ -916,10 +916,10 @@
           "index": 3,
           "warmup": false,
           "launch": {
-            "Starting": "Intent { cmp=cn.com.omnimind.bot/.activity.LauncherActivity }",
+            "Starting": "Intent { cmp=com.clawbot.ai/.activity.LauncherActivity }",
             "Status": "ok",
             "LaunchState": "COLD",
-            "Activity": "cn.com.omnimind.bot/.activity.MainActivity",
+            "Activity": "com.clawbot.ai/.activity.MainActivity",
             "TotalTime": "1026",
             "WaitTime": "1041"
           },
@@ -937,10 +937,10 @@
           "index": 4,
           "warmup": false,
           "launch": {
-            "Starting": "Intent { cmp=cn.com.omnimind.bot/.activity.LauncherActivity }",
+            "Starting": "Intent { cmp=com.clawbot.ai/.activity.LauncherActivity }",
             "Status": "ok",
             "LaunchState": "COLD",
-            "Activity": "cn.com.omnimind.bot/.activity.MainActivity",
+            "Activity": "com.clawbot.ai/.activity.MainActivity",
             "TotalTime": "1006",
             "WaitTime": "1010"
           },
@@ -958,10 +958,10 @@
           "index": 5,
           "warmup": false,
           "launch": {
-            "Starting": "Intent { cmp=cn.com.omnimind.bot/.activity.LauncherActivity }",
+            "Starting": "Intent { cmp=com.clawbot.ai/.activity.LauncherActivity }",
             "Status": "ok",
             "LaunchState": "COLD",
-            "Activity": "cn.com.omnimind.bot/.activity.MainActivity",
+            "Activity": "com.clawbot.ai/.activity.MainActivity",
             "TotalTime": "1063",
             "WaitTime": "1076"
           },
@@ -979,10 +979,10 @@
           "index": 6,
           "warmup": false,
           "launch": {
-            "Starting": "Intent { cmp=cn.com.omnimind.bot/.activity.LauncherActivity }",
+            "Starting": "Intent { cmp=com.clawbot.ai/.activity.LauncherActivity }",
             "Status": "ok",
             "LaunchState": "COLD",
-            "Activity": "cn.com.omnimind.bot/.activity.MainActivity",
+            "Activity": "com.clawbot.ai/.activity.MainActivity",
             "TotalTime": "1022",
             "WaitTime": "1030"
           },
@@ -1000,10 +1000,10 @@
           "index": 7,
           "warmup": false,
           "launch": {
-            "Starting": "Intent { cmp=cn.com.omnimind.bot/.activity.LauncherActivity }",
+            "Starting": "Intent { cmp=com.clawbot.ai/.activity.LauncherActivity }",
             "Status": "ok",
             "LaunchState": "COLD",
-            "Activity": "cn.com.omnimind.bot/.activity.MainActivity",
+            "Activity": "com.clawbot.ai/.activity.MainActivity",
             "TotalTime": "1014",
             "WaitTime": "1033"
           },
@@ -1021,10 +1021,10 @@
           "index": 8,
           "warmup": false,
           "launch": {
-            "Starting": "Intent { cmp=cn.com.omnimind.bot/.activity.LauncherActivity }",
+            "Starting": "Intent { cmp=com.clawbot.ai/.activity.LauncherActivity }",
             "Status": "ok",
             "LaunchState": "COLD",
-            "Activity": "cn.com.omnimind.bot/.activity.MainActivity",
+            "Activity": "com.clawbot.ai/.activity.MainActivity",
             "TotalTime": "1012",
             "WaitTime": "1022"
           },
@@ -1042,10 +1042,10 @@
           "index": 9,
           "warmup": false,
           "launch": {
-            "Starting": "Intent { cmp=cn.com.omnimind.bot/.activity.LauncherActivity }",
+            "Starting": "Intent { cmp=com.clawbot.ai/.activity.LauncherActivity }",
             "Status": "ok",
             "LaunchState": "COLD",
-            "Activity": "cn.com.omnimind.bot/.activity.MainActivity",
+            "Activity": "com.clawbot.ai/.activity.MainActivity",
             "TotalTime": "996",
             "WaitTime": "1001"
           },
@@ -1063,10 +1063,10 @@
           "index": 10,
           "warmup": false,
           "launch": {
-            "Starting": "Intent { cmp=cn.com.omnimind.bot/.activity.LauncherActivity }",
+            "Starting": "Intent { cmp=com.clawbot.ai/.activity.LauncherActivity }",
             "Status": "ok",
             "LaunchState": "COLD",
-            "Activity": "cn.com.omnimind.bot/.activity.MainActivity",
+            "Activity": "com.clawbot.ai/.activity.MainActivity",
             "TotalTime": "1013",
             "WaitTime": "1041"
           },
@@ -1116,7 +1116,7 @@
       "device": "PJD110",
       "android_sdk": "36",
       "build_fingerprint": "OnePlus/PJD110/OP5929L1:16/BP2A.250605.015/U.fb5f63_156f6fc_156f378:user/release-keys",
-      "component": "cn.com.omnimind.bot/.activity.LauncherActivity",
+      "component": "com.clawbot.ai/.activity.LauncherActivity",
       "metric": "am start -W TotalTime; process cold, existing app data and OS disk caches retained",
       "started_at": "2026-10-29T01:54:47+0800",
       "environment_before": {
@@ -1132,10 +1132,10 @@
           "index": 0,
           "warmup": true,
           "launch": {
-            "Starting": "Intent { cmp=cn.com.omnimind.bot/.activity.LauncherActivity }",
+            "Starting": "Intent { cmp=com.clawbot.ai/.activity.LauncherActivity }",
             "Status": "ok",
             "LaunchState": "COLD",
-            "Activity": "cn.com.omnimind.bot/.activity.MainActivity",
+            "Activity": "com.clawbot.ai/.activity.MainActivity",
             "TotalTime": "1001",
             "WaitTime": "1010"
           },
@@ -1153,10 +1153,10 @@
           "index": 1,
           "warmup": false,
           "launch": {
-            "Starting": "Intent { cmp=cn.com.omnimind.bot/.activity.LauncherActivity }",
+            "Starting": "Intent { cmp=com.clawbot.ai/.activity.LauncherActivity }",
             "Status": "ok",
             "LaunchState": "COLD",
-            "Activity": "cn.com.omnimind.bot/.activity.MainActivity",
+            "Activity": "com.clawbot.ai/.activity.MainActivity",
             "TotalTime": "998",
             "WaitTime": "1005"
           },
@@ -1174,10 +1174,10 @@
           "index": 2,
           "warmup": false,
           "launch": {
-            "Starting": "Intent { cmp=cn.com.omnimind.bot/.activity.LauncherActivity }",
+            "Starting": "Intent { cmp=com.clawbot.ai/.activity.LauncherActivity }",
             "Status": "ok",
             "LaunchState": "COLD",
-            "Activity": "cn.com.omnimind.bot/.activity.MainActivity",
+            "Activity": "com.clawbot.ai/.activity.MainActivity",
             "TotalTime": "1027",
             "WaitTime": "1038"
           },
@@ -1195,10 +1195,10 @@
           "index": 3,
           "warmup": false,
           "launch": {
-            "Starting": "Intent { cmp=cn.com.omnimind.bot/.activity.LauncherActivity }",
+            "Starting": "Intent { cmp=com.clawbot.ai/.activity.LauncherActivity }",
             "Status": "ok",
             "LaunchState": "COLD",
-            "Activity": "cn.com.omnimind.bot/.activity.MainActivity",
+            "Activity": "com.clawbot.ai/.activity.MainActivity",
             "TotalTime": "1019",
             "WaitTime": "1037"
           },
@@ -1216,10 +1216,10 @@
           "index": 4,
           "warmup": false,
           "launch": {
-            "Starting": "Intent { cmp=cn.com.omnimind.bot/.activity.LauncherActivity }",
+            "Starting": "Intent { cmp=com.clawbot.ai/.activity.LauncherActivity }",
             "Status": "ok",
             "LaunchState": "COLD",
-            "Activity": "cn.com.omnimind.bot/.activity.MainActivity",
+            "Activity": "com.clawbot.ai/.activity.MainActivity",
             "TotalTime": "1017",
             "WaitTime": "1026"
           },
@@ -1237,10 +1237,10 @@
           "index": 5,
           "warmup": false,
           "launch": {
-            "Starting": "Intent { cmp=cn.com.omnimind.bot/.activity.LauncherActivity }",
+            "Starting": "Intent { cmp=com.clawbot.ai/.activity.LauncherActivity }",
             "Status": "ok",
             "LaunchState": "COLD",
-            "Activity": "cn.com.omnimind.bot/.activity.MainActivity",
+            "Activity": "com.clawbot.ai/.activity.MainActivity",
             "TotalTime": "1019",
             "WaitTime": "1031"
           },
@@ -1285,7 +1285,7 @@
       "device": "PJD110",
       "android_sdk": "36",
       "build_fingerprint": "OnePlus/PJD110/OP5929L1:16/BP2A.250605.015/U.fb5f63_156f6fc_156f378:user/release-keys",
-      "component": "cn.com.omnimind.bot/.activity.LauncherActivity",
+      "component": "com.clawbot.ai/.activity.LauncherActivity",
       "metric": "am start -W TotalTime; process cold, existing app data and OS disk caches retained",
       "started_at": "2026-10-29T01:56:30+0800",
       "environment_before": {
@@ -1301,10 +1301,10 @@
           "index": 0,
           "warmup": true,
           "launch": {
-            "Starting": "Intent { cmp=cn.com.omnimind.bot/.activity.LauncherActivity }",
+            "Starting": "Intent { cmp=com.clawbot.ai/.activity.LauncherActivity }",
             "Status": "ok",
             "LaunchState": "COLD",
-            "Activity": "cn.com.omnimind.bot/.activity.MainActivity",
+            "Activity": "com.clawbot.ai/.activity.MainActivity",
             "TotalTime": "1056",
             "WaitTime": "1067"
           },
@@ -1322,10 +1322,10 @@
           "index": 1,
           "warmup": false,
           "launch": {
-            "Starting": "Intent { cmp=cn.com.omnimind.bot/.activity.LauncherActivity }",
+            "Starting": "Intent { cmp=com.clawbot.ai/.activity.LauncherActivity }",
             "Status": "ok",
             "LaunchState": "COLD",
-            "Activity": "cn.com.omnimind.bot/.activity.MainActivity",
+            "Activity": "com.clawbot.ai/.activity.MainActivity",
             "TotalTime": "1002",
             "WaitTime": "1013"
           },
@@ -1343,10 +1343,10 @@
           "index": 2,
           "warmup": false,
           "launch": {
-            "Starting": "Intent { cmp=cn.com.omnimind.bot/.activity.LauncherActivity }",
+            "Starting": "Intent { cmp=com.clawbot.ai/.activity.LauncherActivity }",
             "Status": "ok",
             "LaunchState": "COLD",
-            "Activity": "cn.com.omnimind.bot/.activity.MainActivity",
+            "Activity": "com.clawbot.ai/.activity.MainActivity",
             "TotalTime": "1023",
             "WaitTime": "1030"
           },
@@ -1364,10 +1364,10 @@
           "index": 3,
           "warmup": false,
           "launch": {
-            "Starting": "Intent { cmp=cn.com.omnimind.bot/.activity.LauncherActivity }",
+            "Starting": "Intent { cmp=com.clawbot.ai/.activity.LauncherActivity }",
             "Status": "ok",
             "LaunchState": "COLD",
-            "Activity": "cn.com.omnimind.bot/.activity.MainActivity",
+            "Activity": "com.clawbot.ai/.activity.MainActivity",
             "TotalTime": "1019",
             "WaitTime": "1030"
           },
@@ -1385,10 +1385,10 @@
           "index": 4,
           "warmup": false,
           "launch": {
-            "Starting": "Intent { cmp=cn.com.omnimind.bot/.activity.LauncherActivity }",
+            "Starting": "Intent { cmp=com.clawbot.ai/.activity.LauncherActivity }",
             "Status": "ok",
             "LaunchState": "COLD",
-            "Activity": "cn.com.omnimind.bot/.activity.MainActivity",
+            "Activity": "com.clawbot.ai/.activity.MainActivity",
             "TotalTime": "995",
             "WaitTime": "1003"
           },
@@ -1406,10 +1406,10 @@
           "index": 5,
           "warmup": false,
           "launch": {
-            "Starting": "Intent { cmp=cn.com.omnimind.bot/.activity.LauncherActivity }",
+            "Starting": "Intent { cmp=com.clawbot.ai/.activity.LauncherActivity }",
             "Status": "ok",
             "LaunchState": "COLD",
-            "Activity": "cn.com.omnimind.bot/.activity.MainActivity",
+            "Activity": "com.clawbot.ai/.activity.MainActivity",
             "TotalTime": "1016",
             "WaitTime": "1035"
           },
@@ -1427,10 +1427,10 @@
           "index": 6,
           "warmup": false,
           "launch": {
-            "Starting": "Intent { cmp=cn.com.omnimind.bot/.activity.LauncherActivity }",
+            "Starting": "Intent { cmp=com.clawbot.ai/.activity.LauncherActivity }",
             "Status": "ok",
             "LaunchState": "COLD",
-            "Activity": "cn.com.omnimind.bot/.activity.MainActivity",
+            "Activity": "com.clawbot.ai/.activity.MainActivity",
             "TotalTime": "997",
             "WaitTime": "1010"
           },
@@ -1448,10 +1448,10 @@
           "index": 7,
           "warmup": false,
           "launch": {
-            "Starting": "Intent { cmp=cn.com.omnimind.bot/.activity.LauncherActivity }",
+            "Starting": "Intent { cmp=com.clawbot.ai/.activity.LauncherActivity }",
             "Status": "ok",
             "LaunchState": "COLD",
-            "Activity": "cn.com.omnimind.bot/.activity.MainActivity",
+            "Activity": "com.clawbot.ai/.activity.MainActivity",
             "TotalTime": "1077",
             "WaitTime": "1083"
           },
@@ -1469,10 +1469,10 @@
           "index": 8,
           "warmup": false,
           "launch": {
-            "Starting": "Intent { cmp=cn.com.omnimind.bot/.activity.LauncherActivity }",
+            "Starting": "Intent { cmp=com.clawbot.ai/.activity.LauncherActivity }",
             "Status": "ok",
             "LaunchState": "COLD",
-            "Activity": "cn.com.omnimind.bot/.activity.MainActivity",
+            "Activity": "com.clawbot.ai/.activity.MainActivity",
             "TotalTime": "1020",
             "WaitTime": "1050"
           },
@@ -1490,10 +1490,10 @@
           "index": 9,
           "warmup": false,
           "launch": {
-            "Starting": "Intent { cmp=cn.com.omnimind.bot/.activity.LauncherActivity }",
+            "Starting": "Intent { cmp=com.clawbot.ai/.activity.LauncherActivity }",
             "Status": "ok",
             "LaunchState": "COLD",
-            "Activity": "cn.com.omnimind.bot/.activity.MainActivity",
+            "Activity": "com.clawbot.ai/.activity.MainActivity",
             "TotalTime": "1037",
             "WaitTime": "1049"
           },
@@ -1511,10 +1511,10 @@
           "index": 10,
           "warmup": false,
           "launch": {
-            "Starting": "Intent { cmp=cn.com.omnimind.bot/.activity.LauncherActivity }",
+            "Starting": "Intent { cmp=com.clawbot.ai/.activity.LauncherActivity }",
             "Status": "ok",
             "LaunchState": "COLD",
-            "Activity": "cn.com.omnimind.bot/.activity.MainActivity",
+            "Activity": "com.clawbot.ai/.activity.MainActivity",
             "TotalTime": "1007",
             "WaitTime": "1013"
           },
@@ -3230,7 +3230,7 @@
         "trace_event_count": 43,
         "first_to_last_event_ms": 347.149
       },
-      "traced_launch_output": "capturing trace...\nStarting: Intent { cmp=cn.com.omnimind.bot/.activity.LauncherActivity }\nStatus: ok\nLaunchState: COLD\nActivity: cn.com.omnimind.bot/.activity.MainActivity\nTotalTime: 1355\nWaitTime: 1361\nComplete"
+      "traced_launch_output": "capturing trace...\nStarting: Intent { cmp=com.clawbot.ai/.activity.LauncherActivity }\nStatus: ok\nLaunchState: COLD\nActivity: com.clawbot.ai/.activity.MainActivity\nTotalTime: 1355\nWaitTime: 1361\nComplete"
     },
     "after-profile": {
       "Extract dex file": {
@@ -3253,7 +3253,7 @@
         "trace_event_count": 43,
         "first_to_last_event_ms": 347.217
       },
-      "traced_launch_output": "capturing trace...\nStarting: Intent { cmp=cn.com.omnimind.bot/.activity.LauncherActivity }\nStatus: ok\nLaunchState: COLD\nActivity: cn.com.omnimind.bot/.activity.MainActivity\nTotalTime: 1066\nWaitTime: 1075\nComplete"
+      "traced_launch_output": "capturing trace...\nStarting: Intent { cmp=com.clawbot.ai/.activity.LauncherActivity }\nStatus: ok\nLaunchState: COLD\nActivity: com.clawbot.ai/.activity.MainActivity\nTotalTime: 1066\nWaitTime: 1075\nComplete"
     },
     "final-profile": {
       "Extract dex file": {
@@ -3276,7 +3276,7 @@
         "trace_event_count": 43,
         "first_to_last_event_ms": 346.996
       },
-      "traced_launch_output": "capturing trace...\nStarting: Intent { cmp=cn.com.omnimind.bot/.activity.LauncherActivity }\nStatus: ok\nLaunchState: COLD\nActivity: cn.com.omnimind.bot/.activity.MainActivity\nTotalTime: 1022\nWaitTime: 1029\nComplete"
+      "traced_launch_output": "capturing trace...\nStarting: Intent { cmp=com.clawbot.ai/.activity.LauncherActivity }\nStatus: ok\nLaunchState: COLD\nActivity: com.clawbot.ai/.activity.MainActivity\nTotalTime: 1022\nWaitTime: 1029\nComplete"
     },
     "delivered-profile": {
       "Extract dex file": {
@@ -3299,10 +3299,10 @@
         "trace_event_count": 0,
         "first_to_last_event_ms": 0
       },
-      "traced_launch_output": "capturing trace...\nStarting: Intent { cmp=cn.com.omnimind.bot/.activity.LauncherActivity }\nStatus: ok\nLaunchState: COLD\nActivity: cn.com.omnimind.bot/.activity.MainActivity\nTotalTime: 1081\nWaitTime: 1097\nComplete"
+      "traced_launch_output": "capturing trace...\nStarting: Intent { cmp=com.clawbot.ai/.activity.LauncherActivity }\nStatus: ok\nLaunchState: COLD\nActivity: com.clawbot.ai/.activity.MainActivity\nTotalTime: 1081\nWaitTime: 1097\nComplete"
     }
   },
-  "production_patch": "diff --git a/app/build.gradle.kts b/app/build.gradle.kts\nindex 375447c19..32490d2a9 100644\n--- a/app/build.gradle.kts\n+++ b/app/build.gradle.kts\n@@ -346,7 +346,8 @@ android {\n \n     packaging {\n         dex {\n-            useLegacyPackaging = true\n+            // Keep DEX directly mappable on API 29+ instead of inflating it during cold starts.\n+            useLegacyPackaging = false\n         }\n         jniLibs {\n             useLegacyPackaging = true\ndiff --git a/app/src/main/java/cn/com/omnimind/bot/activity/LauncherActivity.kt b/app/src/main/java/cn/com/omnimind/bot/activity/LauncherActivity.kt\nindex f25800aa5..081e1dbd4 100644\n--- a/app/src/main/java/cn/com/omnimind/bot/activity/LauncherActivity.kt\n+++ b/app/src/main/java/cn/com/omnimind/bot/activity/LauncherActivity.kt\n@@ -62,16 +62,9 @@ class LauncherActivity : ComponentActivity() {\n         }\n         OmniLog.d(TAG, \"startMainActivity\")\n         startActivity(intent)\n-        // 不调用 finish()，让 MainActivity 的 Flutter 页面自然覆盖 Loading\n-        // LauncherActivity 会在 MainActivity 渲染完成后被系统回收\n-    }\n-\n-    override fun onStop() {\n-        super.onStop()\n-        // 当 MainActivity 覆盖 LauncherActivity 后，finish 自己\n-        if (!isFinishing) {\n-            OmniLog.d(TAG, \"LauncherActivity onStop, finishing\")\n-            finish()\n-        }\n+        // This activity only routes intents and never draws content. Finish\n+        // before onResume so the starting window can transfer to MainActivity\n+        // without displaying an intermediate launcher window.\n+        finish()\n     }\n }\ndiff --git a/app/src/main/java/cn/com/omnimind/bot/activity/MainActivity.kt b/app/src/main/java/cn/com/omnimind/bot/activity/MainActivity.kt\nindex 13f0b98cb..21963c714 100644\n--- a/app/src/main/java/cn/com/omnimind/bot/activity/MainActivity.kt\n+++ b/app/src/main/java/cn/com/omnimind/bot/activity/MainActivity.kt\n@@ -57,6 +57,11 @@ class MainActivity : FlutterActivity() {\n         applyResponsiveOrientation()\n         applySoftInputResizeMode()\n         super.onCreate(savedInstanceState)\n+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {\n+            // Flutter's pre-draw gate keeps the splash until its first frame.\n+            // Reveal that frame immediately instead of playing another exit animation.\n+            splashScreen.setOnExitAnimationListener { splashView -> splashView.remove() }\n+        }\n         applyEdgeToEdgeWindow()\n         TaskRuntimeSettings.attachActivity(this)\n         TaskRuntimeSettings.consumeTaskCompletionNotificationIntent(this, intent)\n",
+  "production_patch": "diff --git a/app/build.gradle.kts b/app/build.gradle.kts\nindex 375447c19..32490d2a9 100644\n--- a/app/build.gradle.kts\n+++ b/app/build.gradle.kts\n@@ -346,7 +346,8 @@ android {\n \n     packaging {\n         dex {\n-            useLegacyPackaging = true\n+            // Keep DEX directly mappable on API 29+ instead of inflating it during cold starts.\n+            useLegacyPackaging = false\n         }\n         jniLibs {\n             useLegacyPackaging = true\ndiff --git a/app/src/main/java/com/clawbot/ai/activity/LauncherActivity.kt b/app/src/main/java/com/clawbot/ai/activity/LauncherActivity.kt\nindex f25800aa5..081e1dbd4 100644\n--- a/app/src/main/java/com/clawbot/ai/activity/LauncherActivity.kt\n+++ b/app/src/main/java/com/clawbot/ai/activity/LauncherActivity.kt\n@@ -62,16 +62,9 @@ class LauncherActivity : ComponentActivity() {\n         }\n         ClawBotLog.d(TAG, \"startMainActivity\")\n         startActivity(intent)\n-        // 不调用 finish()，让 MainActivity 的 Flutter 页面自然覆盖 Loading\n-        // LauncherActivity 会在 MainActivity 渲染完成后被系统回收\n-    }\n-\n-    override fun onStop() {\n-        super.onStop()\n-        // 当 MainActivity 覆盖 LauncherActivity 后，finish 自己\n-        if (!isFinishing) {\n-            ClawBotLog.d(TAG, \"LauncherActivity onStop, finishing\")\n-            finish()\n-        }\n+        // This activity only routes intents and never draws content. Finish\n+        // before onResume so the starting window can transfer to MainActivity\n+        // without displaying an intermediate launcher window.\n+        finish()\n     }\n }\ndiff --git a/app/src/main/java/com/clawbot/ai/activity/MainActivity.kt b/app/src/main/java/com/clawbot/ai/activity/MainActivity.kt\nindex 13f0b98cb..21963c714 100644\n--- a/app/src/main/java/com/clawbot/ai/activity/MainActivity.kt\n+++ b/app/src/main/java/com/clawbot/ai/activity/MainActivity.kt\n@@ -57,6 +57,11 @@ class MainActivity : FlutterActivity() {\n         applyResponsiveOrientation()\n         applySoftInputResizeMode()\n         super.onCreate(savedInstanceState)\n+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {\n+            // Flutter's pre-draw gate keeps the splash until its first frame.\n+            // Reveal that frame immediately instead of playing another exit animation.\n+            splashScreen.setOnExitAnimationListener { splashView -> splashView.remove() }\n+        }\n         applyEdgeToEdgeWindow()\n         TaskRuntimeSettings.attachActivity(this)\n         TaskRuntimeSettings.consumeTaskCompletionNotificationIntent(this, intent)\n",
   "benchmark_init_script": "// Measurement only. Keep the production release signing configuration untouched.\ngradle.beforeProject { p ->\n    p.plugins.withId('com.android.application') {\n        if (p.path == ':app') {\n            p.extensions.getByName('androidComponents').finalizeDsl { android ->\n                def profile = android.buildTypes.maybeCreate('profile')\n                profile.initWith(android.buildTypes.getByName('debug'))\n                profile.matchingFallbacks = ['debug']\n                profile.debuggable = true\n                profile.minifyEnabled = false\n                profile.shrinkResources = false\n                android.buildTypes.getByName('release').signingConfig = android.signingConfigs.getByName('debug')\n            }\n        }\n    }\n}\n",
   "verification": {
     "apksigner_verify": true,

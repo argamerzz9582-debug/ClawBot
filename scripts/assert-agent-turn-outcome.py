@@ -92,7 +92,7 @@ def verify(db, marker, expected, summary=None):
             elif '_ARGS_' in marker:
                 assert tool.get('toolName')=='file_read' and '{bad json' in diagnostic, 'Wrong malformed-arguments failure'
             elif '_MISSING_' in marker:
-                assert tool.get('toolName')=='file_read' and marker+'-missing.txt' in diagnostic and re.search(r'does not exist|not found|不存在',diagnostic,re.I), 'Permission or another failure is not missing-file coverage'
+                assert tool.get('toolName')=='file_read' and marker+'-missing.txt' in diagnostic and re.search(r'does not exist|not found|Non-existent',diagnostic,re.I), 'Permission or another failure is not missing-file coverage'
 
     return {'marker':marker,'expected':expected,'passed':True,'entries':len(rows)}
 

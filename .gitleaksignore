@@ -4,5 +4,5 @@ a6aebf900488107126b24f1d9eda333cd832efc2:docs/reference/openclaw-deploy.md:gener
 
 # Public endpoint URLs with explicit ports in historical test fixtures, not credentials.
 # The fixtures now construct the port through URI; these fingerprints cover the original commit only.
-364a8f9385effce44eaadff4940eac980ad837da:baselib/src/test/java/cn/com/omnimind/baselib/llm/ProviderModelCapabilitiesTest.kt:generic-api-key:31
-364a8f9385effce44eaadff4940eac980ad837da:baselib/src/test/java/cn/com/omnimind/baselib/llm/ProviderModelCapabilitiesTest.kt:generic-api-key:61
+364a8f9385effce44eaadff4940eac980ad837da:baselib/src/test/java/com/clawbot/ai/baselib/llm/ProviderModelCapabilitiesTest.kt:generic-api-key:31
+364a8f9385effce44eaadff4940eac980ad837da:baselib/src/test/java/com/clawbot/ai/baselib/llm/ProviderModelCapabilitiesTest.kt:generic-api-key:61

@@ -10,8 +10,8 @@ extension _HomeDrawerImagePreviews on HomeDrawerState {
   static final RegExp _markdownImageLocationPattern = RegExp(
     r'!\[[^\]]*\]\(\s*([^\s)]+)(?:\s+"[^"]*")?\s*\)',
   );
-  static final RegExp _omnibotLinkLocationPattern = RegExp(
-    r'\[[^\]]+\]\(\s*(omnibot://[^)\s]+)(?:\s+"[^"]*")?\s*\)',
+  static final RegExp _clawbotLinkLocationPattern = RegExp(
+    r'\[[^\]]+\]\(\s*(clawbot://[^)\s]+)(?:\s+"[^"]*")?\s*\)',
   );
 
   void _pruneConversationImagePreviewState(Set<String> visibleThreadKeys) {
@@ -358,7 +358,7 @@ extension _HomeDrawerImagePreviews on HomeDrawerState {
   }) async {
     final threadKey = conversation.threadKey;
     try {
-      await OmnibotResourceService.ensureWorkspacePathsLoaded();
+      await ClawBotResourceService.ensureWorkspacePathsLoaded();
       final messages = await ConversationHistoryService.getConversationMessages(
         conversation.id,
         mode: conversation.mode,
@@ -472,7 +472,7 @@ extension _HomeDrawerImagePreviews on HomeDrawerState {
       );
     }
 
-    for (final match in _omnibotLinkLocationPattern.allMatches(text)) {
+    for (final match in _clawbotLinkLocationPattern.allMatches(text)) {
       addPreview(
         _previewFromImageLocation(
           _sanitizeImageLocation(match.group(1) ?? ''),
@@ -483,7 +483,7 @@ extension _HomeDrawerImagePreviews on HomeDrawerState {
 
     for (final line in text.split('\n')) {
       final trimmed = line.trim();
-      if (trimmed.startsWith('omnibot://') &&
+      if (trimmed.startsWith('clawbot://') &&
           !trimmed.contains(' ') &&
           !trimmed.contains('[') &&
           !trimmed.contains(']')) {
@@ -606,8 +606,8 @@ extension _HomeDrawerImagePreviews on HomeDrawerState {
     if (value.startsWith('data:image/')) {
       return _previewFromDataUrl(value);
     }
-    if (value.startsWith('omnibot://')) {
-      return _previewFromOmnibotUri(value);
+    if (value.startsWith('clawbot://')) {
+      return _previewFromClawBotUri(value);
     }
     if (value.startsWith('http://') || value.startsWith('https://')) {
       return trustImage || _looksLikeConversationImage(value)
@@ -632,8 +632,8 @@ extension _HomeDrawerImagePreviews on HomeDrawerState {
     return File(path).existsSync();
   }
 
-  _ConversationImagePreview? _previewFromOmnibotUri(String uri) {
-    final metadata = OmnibotResourceService.resolveUri(uri);
+  _ConversationImagePreview? _previewFromClawBotUri(String uri) {
+    final metadata = ClawBotResourceService.resolveUri(uri);
     if (metadata == null || !_metadataLooksLikeConversationImage(metadata)) {
       return null;
     }
@@ -643,7 +643,7 @@ extension _HomeDrawerImagePreviews on HomeDrawerState {
     return _ConversationImagePreview.file(metadata.path);
   }
 
-  bool _metadataLooksLikeConversationImage(OmnibotResourceMetadata metadata) {
+  bool _metadataLooksLikeConversationImage(ClawBotResourceMetadata metadata) {
     return metadata.previewKind == 'image' ||
         metadata.embedKind == 'image' ||
         metadata.mimeType.toLowerCase().startsWith('image/') ||
@@ -854,11 +854,11 @@ class _ConversationImageThumbnailState
       return const SizedBox.shrink();
     }
 
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     final fallbackColor = context.isDarkTheme
         ? palette.surfaceSecondary
         : palette.previewFallback;
-    // 34dp 缩略图按显示像素解码，避免原图全分辨率解码占用图像缓存。
+    // The 34dp thumbnail is decoded by the display pixel, avoiding the full resolution decoding of the original image taking up the image cache.
     final cacheWidth = (widget.size * MediaQuery.devicePixelRatioOf(context))
         .ceil();
     final image = switch (widget.preview) {

@@ -18,7 +18,7 @@ void main() {
           children: [
             AgentRunHeader(
               taskId: 'reasoning',
-              agentId: 'xiaowan-acp',
+              agentId: 'clawbot-acp',
               status: AgentRunStatus.finished,
               startedAt: start,
               finishedAt: start.add(const Duration(seconds: 12)),
@@ -30,7 +30,7 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    final control = find.bySemanticsLabel('已处理  12s');
+    final control = find.bySemanticsLabel('Processed  12s');
     expect(control, findsOneWidget);
     expect(
       tester.getSemantics(control).getSemanticsData().label,
@@ -42,8 +42,8 @@ void main() {
   });
 
   for (final outcome in {
-    AgentRunStatus.cancelled: '已取消',
-    AgentRunStatus.failed: '执行失败',
+    AgentRunStatus.cancelled: 'Cancelled',
+    AgentRunStatus.failed: 'Failed',
   }.entries) {
     testWidgets('terminal header preserves ${outcome.key}', (tester) async {
       final end = DateTime.now();
@@ -51,7 +51,7 @@ void main() {
         _wrap(
           AgentRunHeader(
             taskId: 'terminal',
-            agentId: 'xiaowan-acp',
+            agentId: 'clawbot-acp',
             status: outcome.key,
             startedAt: end.subtract(const Duration(seconds: 2)),
             finishedAt: end,
@@ -60,7 +60,7 @@ void main() {
       );
       await tester.pumpAndSettle();
       expect(find.textContaining(outcome.value), findsOneWidget);
-      expect(find.textContaining('已处理'), findsNothing);
+      expect(find.textContaining('Processed'), findsNothing);
     });
   }
 
@@ -81,14 +81,14 @@ void main() {
     );
     await tester.pump();
 
-    expect(find.textContaining('正在处理 5s'), findsOneWidget);
+    expect(find.textContaining('Processing 5s'), findsOneWidget);
     expect(find.byKey(const ValueKey('acp-processed-label')), findsNothing);
     // No fold affordance while running — that is what makes the run
     // auto-collapse when it finishes rather than needing an explicit trigger.
     expect(find.byType(Icon), findsNothing);
 
     await tester.pump(const Duration(seconds: 1));
-    expect(find.textContaining('正在处理 6s'), findsOneWidget);
+    expect(find.textContaining('Processing 6s'), findsOneWidget);
   });
 
   testWidgets('running header identifies the active ACP tool', (tester) async {
@@ -96,7 +96,7 @@ void main() {
       _wrap(
         AgentRunHeader(
           taskId: 'turn-file-write',
-          agentId: 'xiaowan-acp',
+          agentId: 'clawbot-acp',
           status: AgentRunStatus.running,
           startedAt: DateTime.now(),
           activeToolLabel: '正在写入文件：draft.md',
@@ -106,7 +106,7 @@ void main() {
     await tester.pump();
 
     expect(find.textContaining('正在写入文件：draft.md'), findsOneWidget);
-    expect(find.textContaining('正在处理'), findsNothing);
+    expect(find.textContaining('Processing'), findsNothing);
   });
 
   testWidgets(
@@ -128,7 +128,7 @@ void main() {
       );
       await tester.pump();
 
-      expect(find.textContaining('已处理'), findsOneWidget);
+      expect(find.textContaining('Processed'), findsOneWidget);
       expect(find.textContaining('1m 23s'), findsOneWidget);
       expect(find.byKey(const ValueKey('acp-processing-label')), findsNothing);
       expect(
@@ -184,7 +184,7 @@ void main() {
   });
 
   for (final agentId in const <String>[
-    'xiaowan-acp',
+    'clawbot-acp',
     'codex-acp',
     'claude-code-acp',
     'opencode-acp',
@@ -285,19 +285,19 @@ void main() {
     );
     await tester.pump();
 
-    expect(find.text('已处理'), findsOneWidget);
+    expect(find.text('Processed'), findsOneWidget);
   });
 }
 
 Widget _wrap(Widget child) {
   return MaterialApp(
-    locale: const Locale('zh'),
+    locale: const Locale('en'),
     localizationsDelegates: const <LocalizationsDelegate<dynamic>>[
       GlobalMaterialLocalizations.delegate,
       GlobalWidgetsLocalizations.delegate,
       GlobalCupertinoLocalizations.delegate,
     ],
-    supportedLocales: const <Locale>[Locale('zh'), Locale('en')],
+    supportedLocales: const <Locale>[Locale('en'), Locale('en')],
     home: Scaffold(
       body: Align(alignment: Alignment.topLeft, child: child),
     ),

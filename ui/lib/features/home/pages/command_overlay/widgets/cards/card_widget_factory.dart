@@ -12,14 +12,14 @@ import 'openclaw_attachment_card.dart';
 import 'acp_audio_card.dart';
 import 'package:ui/services/agent_acp_card_normalizer.dart';
 
-/// 任务执行前的回调类型
+/// Type of callback before task execution
 typedef OnBeforeTaskExecute = Future<void> Function();
 typedef OnRequestAuthorize = void Function(List<String> requiredPermissionIds);
 
-/// 卡片组件工厂
+/// Card Component Factory
 ///
-/// 根据卡片类型返回对应的Widget
-/// 支持扩展新的卡片类型
+//Returns the corresponding widget according to the card type
+//Supports the expansion of new card types
 class CardWidgetFactory {
   static Widget createCard(
     Map<String, dynamic> cardData, {
@@ -185,8 +185,8 @@ class _HistoryOmittedCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final summary = (cardData['summary'] ?? '').toString().trim();
     final originalType = (cardData['originalType'] ?? '').toString().trim();
-    final title = summary.isEmpty ? '历史过程卡片已折叠' : summary;
-    final subtitle = originalType.isEmpty ? '历史过程' : originalType;
+    final title = summary.isEmpty ? 'Historical process cards are folded.' : summary;
+    final subtitle = originalType.isEmpty ? 'Historical process' : originalType;
     final colorScheme = Theme.of(context).colorScheme;
 
     return Align(
@@ -251,9 +251,9 @@ class _HistoryOmittedCard extends StatelessWidget {
   }
 }
 
-/// 未知类型卡片
+//Unknown type of card
 ///
-/// 当卡片类型不被识别时显示的默认组件
+//The default component displayed when the card type is not recognized
 class _UnknownCard extends StatelessWidget {
   final String type;
 
@@ -272,7 +272,7 @@ class _UnknownCard extends StatelessWidget {
         children: [
           Icon(Icons.help_outline, size: 40, color: Colors.grey[400]),
           const SizedBox(height: 8),
-          Text('未知卡片类型：$type', style: TextStyle(color: Colors.grey[600])),
+          Text('Unknown card type: $type', style: TextStyle(color: Colors.grey[600])),
         ],
       ),
     );

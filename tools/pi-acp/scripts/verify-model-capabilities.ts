@@ -98,7 +98,7 @@ async function verify(fixture: Fixture): Promise<number> {
   const requests: any[] = [];
   const attempts: string[] = [];
   try {
-    const provider = fixture.document.providers.omnibot;
+    const provider = fixture.document.providers.clawbot;
     const suffix = { "openai-completions": "chat/completions", "openai-responses": "responses", "anthropic-messages": "v1/messages" }[provider.api as string];
     assert.ok(suffix, `${fixture.name}: fixture must use an implemented API`);
     const expectedUrl = new URL(`${provider.baseUrl.replace(/\/+$/, "")}/${suffix}`);
@@ -118,14 +118,14 @@ async function verify(fixture: Fixture): Promise<number> {
     };
     const path = join(root, "models.json");
     writeFileSync(path, JSON.stringify(fixture.document));
-    const metadata = fixture.document._meta?.omnibot;
+    const metadata = fixture.document._meta?.clawbot;
     const config = readLaunchConfig({
-      PI_CODING_AGENT_DIR: root, OMNIBOT_PI_MODELS_PATH: path,
-      OMNIBOT_PI_MODEL: fixture.modelId, OMNIBOT_PI_API_KEY: "capability-fixture-key", OMNIBOT_PI_HEADERS: "{}",
+      PI_CODING_AGENT_DIR: root, CLAWBOT_PI_MODELS_PATH: path,
+      CLAWBOT_PI_MODEL: fixture.modelId, CLAWBOT_PI_API_KEY: "capability-fixture-key", CLAWBOT_PI_HEADERS: "{}",
       ...(metadata ? {
-        OMNIBOT_PI_PROVIDER_ID: metadata.providerProfileId,
-        OMNIBOT_PI_PROVIDER_REVISION: String(metadata.providerRevision),
-        OMNIBOT_PI_PROVIDER_API: provider.api, OMNIBOT_PI_PROVIDER_BASE_URL: provider.baseUrl,
+        CLAWBOT_PI_PROVIDER_ID: metadata.providerProfileId,
+        CLAWBOT_PI_PROVIDER_REVISION: String(metadata.providerRevision),
+        CLAWBOT_PI_PROVIDER_API: provider.api, CLAWBOT_PI_PROVIDER_BASE_URL: provider.baseUrl,
       } : {}),
     });
     runtime = createPiAgent(config);

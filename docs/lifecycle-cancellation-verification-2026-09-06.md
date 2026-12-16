@@ -1,32 +1,32 @@
-# 原有 ACP 生命周期：取消结果持久化
+# Original ACP Life cycle: Cancellation of the persistence of results
 
-## 责任边界
+## The Responsibility Border
 
 Conversation → ACP Session → prompt reservation / Turn → Item。
 
-取消结果由原 session/prompt 返回值进入 ChatConversationRuntimeCoordinator 和 AgentEventReducer；不是根据文本、停止按钮点击或网络静默推断。既有请求归属检查拒绝迟到的重复 PromptResponse，不增加状态机、定时器、重试、轮数或 Token 上限。
+Cancelled result by original session/prompt Returns the value into ChatConversationRuntimeCoordinator and AgentEventReducer; not based on text, stop button clicks, or network silence inference. Repeated PromptResponse, which has requested a check to refuse to be late, does not increase the state machine, timer, retry, number of rounds, or Token upper limit.
 
-## 修改
+## Modifications
 
-- 原 reducer 在完成既有消息时，保存官方 stopReason 到原消息的 streamMeta；同一消息保留正文、工具记录及身份。
-- 原时间线据此展示 Cancelled/已取消，支持已经输出正文与只有工具记录两种情况。普通工具失败不等于整轮失败。
-- 既有失败卡片优先保持失败展示；没有以取消覆盖错误卡片或修改 ACP wire。
+- The original reducer saves the official message when completing the existing message stopReason to the original news. streamMeta;The same message preserves the body, tool record, and identity.
+- The original timeline shows that Cancelled/ has been cancelled, and supports both the text that has been output and only the tool records. Failure of ordinary tools does not mean that the whole round of failure.
+- Existing failure cards are prioritized to maintain a failure display; no to uncover the error card or modify ACP wire.
 
-## 自动化
+## Automation
 
-137 项 Coordinator、Timeline、Header 测试通过（/tmp/oob-lifecycle-tests-final.log）。新增覆盖：输出一半后取消、序列化恢复、重复成功响应不能改写取消、工具-only 取消不被隐藏、取消和失败标题。
+137 Coordinator, Timeline, and Header test passed (/tmp/oob-lifecycle-tests-final.log). Add-on coverage: Cancellation after half output, serialization recovery, repeated successful response not rewriting cancellation, tool-only cancel without hiding, canceling, and failing headings.
 
-Dart 分析无错误；AgentEventReducer 的两处既有 nullable 提示仍在（/tmp/oob-lifecycle-analyze.log），本轮没有借机重构。
+Dart analysis without error; agentEventReducer's two existing nullable prompts are still there (/tmp/oob-lifecycle-analyze.log), and this round is not refactored.
 
-## 模拟器实际 App 操作
+## Emulator Practical App Actions
 
-emulator-5556，专用测试对话。scripts/role-protection-provider-fixture.mjs 使用本地测试 Provider，输出 OOB_PARTIAL_BEFORE_CANCEL 后保持连接；通过真实输入框发送 Reply OOB_CANCEL_BASELINE，再点击真实 Stop 按钮。
+emulator-5556, dedicated test dialogue. scripts/role-protection-provider-fixture.mjs Use the local test provider to maintain the connection after outputting OOB_PARTIAL_BEFORE_CANCEL; send Reply OOB_CANCEL_BASELINE via the real input box and click the Real Stop button.
 
-- UI 显示 Cancelled，部分正文及耗时保留。
-- 服务端观察连接关闭，只有 1 个请求，没有自动重放。
-- 强制停止/重开 App，重新进入专用对话并滚动到该轮，仍显示 Cancelled 和原部分正文。
-- 截图在 docs/verification/lifecycle-cancel-e2e-20260906/。
+- UI shows Cancelled, some body and time-consuming reservations.
+- The server-side observation connection is closed with only 1 request and no automatic replay.
+- Force the stop/reopening of the app, re-enter the dedicated conversation and scroll to the wheel, still showing the Cancelled and the original text.
+- Screenshot in docs/verification/lifecycle-cancel-e2e-20260906/.
 
-这是代理操作真实 App + 可控 Provider 的故障注入，不是人类用户试用，不验证真实模型质量。
+This is a failure injection of the agent operating real App + Controlled Provider, not a human user trial, and not validating the quality of the real model.
 
-最终整合 APK 构建成功（/tmp/oob-lifecycle-apk.log，3m11s），adb install -r 返回 Success。安装后重新打开仍显示已取消与部分正文，当前模型已恢复 GLM-5.1；final-installed.png 记录该状态。没有清除应用数据。
+Final integration APK build success (/tmp/oob-lifecycle-apk.log, 3m11s), adb install -r returns Success. After installation, the re-opening still shows that the part of the body has been canceled, and the current model has been restored GLM-5.1; final-installed.png records this state. No application data was cleared.

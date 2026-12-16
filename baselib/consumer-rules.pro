@@ -1,3 +1,3 @@
--keepclassmembers class cn.com.omnimind.baselib.shizuku.OmnibotPrivilegedUserService {
+-keepclassmembers class com.clawbot.ai.baselib.shizuku.ClawBotPrivilegedUserService {
     public <init>(...);
 }

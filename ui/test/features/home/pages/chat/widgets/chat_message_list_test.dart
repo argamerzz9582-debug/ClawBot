@@ -37,11 +37,11 @@ void main() {
     )));
     await tester.pump(const Duration(milliseconds: 100));
     expect(tester.widget<AgentRunGroupMessage>(find.byType(AgentRunGroupMessage)).group.status, AgentRunStatus.running);
-    expect(find.textContaining('已处理'), findsNothing);
+    expect(find.textContaining('Processed'), findsNothing);
     messages[0] = messages[0].copyWith(streamMeta: {...?messages[0].streamMeta, 'naRunStatus': 'completed'});
     await tester.pump();
     expect(tester.widget<AgentRunGroupMessage>(find.byType(AgentRunGroupMessage)).group.status, AgentRunStatus.finished);
-    expect(find.textContaining('已处理'), findsWidgets);
+    expect(find.textContaining('Processed'), findsWidgets);
     await tester.pumpWidget(const SizedBox());
   });
   testWidgets('Claude Code ACP answers survive completion and history reload', (tester) async {
@@ -104,7 +104,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.textContaining('PARTIAL_ANSWER_TEST', findRichText: true), findsOneWidget);
       expect(find.textContaining('本轮执行失败'), findsWidgets);
-      expect(find.textContaining('已处理'), findsNothing);
+      expect(find.textContaining('Processed'), findsNothing);
     }
   });
 
@@ -867,7 +867,7 @@ void main() {
     expect(find.byType(RefreshIndicator), findsNothing);
   });
 
-  testWidgets('completed Xiaowan run keeps Xiaowan presentation', (
+  testWidgets('completed ClawBot run keeps ClawBot presentation', (
     tester,
   ) async {
     final controller = ScrollController();
@@ -889,7 +889,7 @@ void main() {
     await tester.pumpAndSettle();
 
     // The completed transcript keeps its answer and opens history in a sheet.
-    expect(find.text('已处理'), findsOneWidget);
+    expect(find.text('Processed'), findsOneWidget);
     expect(find.text('已运行 1 条命令'), findsNothing);
     expect(find.textContaining('最终回答', findRichText: true), findsOneWidget);
     expect(
@@ -922,7 +922,7 @@ void main() {
   });
 
   testWidgets(
-    'stale Xiaowan tool timestamp does not inflate the processed duration',
+    'stale ClawBot tool timestamp does not inflate the processed duration',
     (tester) async {
       final controller = ScrollController();
       final runStartedAt = DateTime(2026, 8, 22, 14, 29, 24, 493);
@@ -963,12 +963,12 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      expect(find.textContaining('已处理  4s'), findsOneWidget);
+      expect(find.textContaining('Processed  4s'), findsOneWidget);
       expect(find.textContaining('2m'), findsNothing);
     },
   );
 
-  testWidgets('collapsed Xiaowan run shows only its final prose segment', (
+  testWidgets('collapsed ClawBot run shows only its final prose segment', (
     tester,
   ) async {
     final controller = ScrollController();
@@ -979,7 +979,7 @@ void main() {
           width: 400,
           height: 520,
           child: ChatMessageList(
-            messages: _buildCompletedInterleavedXiaowanRunMessages(),
+            messages: _buildCompletedInterleavedClawBotRunMessages(),
             scrollController: controller,
             onBeforeTaskExecute: () async {},
           ),
@@ -1028,11 +1028,11 @@ void main() {
     expect(find.textContaining('第二段过程正文', findRichText: true), findsNothing);
   });
 
-  testWidgets('text-only Xiaowan history opens prose details outside chat', (
+  testWidgets('text-only ClawBot history opens prose details outside chat', (
     tester,
   ) async {
     final controller = ScrollController();
-    final messages = _buildCompletedInterleavedXiaowanRunMessages()
+    final messages = _buildCompletedInterleavedClawBotRunMessages()
         .where((message) => message.cardData == null)
         .toList(growable: false);
 
@@ -1106,11 +1106,11 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('running Xiaowan run finalizes every historical prose segment', (
+  testWidgets('running ClawBot run finalizes every historical prose segment', (
     tester,
   ) async {
     final controller = ScrollController();
-    final messages = _buildCompletedInterleavedXiaowanRunMessages();
+    final messages = _buildCompletedInterleavedClawBotRunMessages();
     final latest = messages.first;
     messages[0] = latest.copyWith(
       streamMeta: <String, dynamic>{...?latest.streamMeta, 'isFinal': false},
@@ -1232,7 +1232,7 @@ void main() {
           active: <String>{},
         ),
         (
-          messages: _buildCompletedInterleavedXiaowanRunMessages(),
+          messages: _buildCompletedInterleavedClawBotRunMessages(),
           active: <String>{'task-fold'},
         ),
       ];
@@ -1272,9 +1272,9 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    // Collapsed: header reads "已处理 …" (possibly suffixed with an
-    // elapsed-time string), NEVER "已探索 N 次搜索 …".
-    expect(find.textContaining('已处理'), findsOneWidget);
+    // Collapsed: header reads "Possibly suffixed with an"
+    // elapsed-time string, NEVER "Explored N searches...".
+    expect(find.textContaining('Processed'), findsOneWidget);
     expect(find.text('已探索 2 次搜索'), findsNothing);
     final acpAvatar = find.byKey(const ValueKey('agent-run-acp-avatar-task-1'));
     expect(acpAvatar, findsOneWidget);
@@ -1341,7 +1341,7 @@ void main() {
     await tester.pumpAndSettle();
 
     setState(() {
-      activeAgentId = 'xiaowan-acp';
+      activeAgentId = 'clawbot-acp';
     });
     await tester.pumpAndSettle();
 
@@ -1351,7 +1351,7 @@ void main() {
         matching: find.byType(AgentBrandIcon),
       ),
     );
-    expect(brandIcon.agentId, 'xiaowan-acp');
+    expect(brandIcon.agentId, 'clawbot-acp');
   });
 
   testWidgets(
@@ -1391,7 +1391,7 @@ void main() {
         ValueKey('agent-run-summary-$taskId'),
       );
       expect(processingHeader, findsOneWidget);
-      expect(find.textContaining('正在处理 3s'), findsOneWidget);
+      expect(find.textContaining('Processing 3s'), findsOneWidget);
       expect(
         tester.getTopLeft(find.text('请检查项目')).dy,
         lessThan(tester.getTopLeft(processingHeader).dy),
@@ -1412,7 +1412,7 @@ void main() {
       expect(brandIcon.agentId, 'codex-acp');
 
       await tester.pump(const Duration(seconds: 1));
-      expect(find.textContaining('正在处理 4s'), findsOneWidget);
+      expect(find.textContaining('Processing 4s'), findsOneWidget);
     },
   );
 
@@ -1451,7 +1451,7 @@ void main() {
               ],
               activeAgentTurnIds: const <String>{taskId},
               useAcpPresentation: true,
-              activeAcpAgentId: 'xiaowan-acp',
+              activeAcpAgentId: 'clawbot-acp',
               scrollController: controller,
               onBeforeTaskExecute: () async {},
             ),
@@ -1460,7 +1460,9 @@ void main() {
       );
       await tester.pump();
 
-      expect(find.textContaining('正在写入文件：draft.md'), findsOneWidget);
+      final acpLabel = find.byKey(const ValueKey('acp-processing-label'));
+      expect(acpLabel, findsOneWidget);
+      expect(tester.widget<Text>(acpLabel).data, startsWith('Writing file'));
       expect(find.text('draft.md'), findsOneWidget);
     },
   );
@@ -1541,7 +1543,7 @@ void main() {
         findsOneWidget,
       );
       expect(find.byType(AgentBrandIcon), findsOneWidget);
-      expect(find.textContaining('正在处理'), findsOneWidget);
+      expect(find.textContaining('Processing'), findsOneWidget);
 
       setState(() {
         activeTaskIds = <String>{};
@@ -1555,7 +1557,7 @@ void main() {
         find.byKey(const ValueKey('agent-run-summary-task-1')),
         findsOneWidget,
       );
-      expect(find.textContaining('已处理'), findsOneWidget);
+      expect(find.textContaining('Processed'), findsOneWidget);
       expect(
         find.textContaining('工具完成后的正文', findRichText: true),
         findsOneWidget,
@@ -1585,7 +1587,7 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      expect(find.textContaining('已处理'), findsOneWidget);
+      expect(find.textContaining('Processed'), findsOneWidget);
       expect(
         find.byKey(const ValueKey('agent-run-acp-avatar-task-1')),
         findsOneWidget,
@@ -1660,7 +1662,7 @@ void main() {
 
       final labelFinder = find.descendant(
         of: summaryToggle,
-        matching: find.textContaining('已处理'),
+        matching: find.textContaining('Processed'),
       );
       final chevronFinder = find.byKey(
         const ValueKey('agent-run-summary-chevron-task-1'),
@@ -1680,7 +1682,7 @@ void main() {
     },
   );
 
-  testWidgets('adjacent Xiaowan tool calls remain independent detail rows', (
+  testWidgets('adjacent ClawBot tool calls remain independent detail rows', (
     tester,
   ) async {
     final controller = ScrollController();
@@ -2006,13 +2008,13 @@ void main() {
       await tester.pumpWidget(
         MaterialApp(
           navigatorKey: navigator,
-          locale: const Locale('zh'),
+          locale: const Locale('en'),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           home: const Scaffold(body: Text('Home route')),
         ),
       );
-      final chatRoute = OmniPageRoute<void>(
+      final chatRoute = ClawBotPageRoute<void>(
         builder: (_) => Scaffold(
           body: ChatMessageList(
             messages: _buildCompletedAgentRunMessages(),
@@ -2167,7 +2169,7 @@ void main() {
         find.byKey(const ValueKey('agent-run-summary-task-1')),
         findsOneWidget,
       );
-      expect(find.text('已处理'), findsOneWidget);
+      expect(find.text('Processed'), findsOneWidget);
       expect(find.byType(DeepThinkingCard), findsNothing);
       expect(find.text('详细思考过程'), findsNothing);
       expect(find.text('运行 git status'), findsNothing);
@@ -2523,7 +2525,7 @@ Widget _buildChatMessageListHarness({
 
 Widget _buildLocalizedApp({required Widget child}) {
   return MaterialApp(
-    locale: const Locale('zh'),
+    locale: const Locale('en'),
     localizationsDelegates: AppLocalizations.localizationsDelegates,
     supportedLocales: AppLocalizations.supportedLocales,
     home: Scaffold(body: child),
@@ -2682,8 +2684,8 @@ List<ChatMessageModel> _buildCompletedAgentRunMessages({bool isFinal = true}) {
     ChatMessageModel.cardMessage(
       <String, dynamic>{
         'type': 'agent_tool_summary',
-        // 原生历史恢复层会给小万工具卡补上这个通用渲染样式；
-        // 它不能被当成 ACP Agent 身份标记。
+        // The native historical restoration layer will add this universal rendering style to the ClawBot tool card;
+        // It cannot be labeled as a ACP agent.
         'uiStyle': 'agent_tool',
         'status': 'success',
         'toolType': 'terminal',
@@ -2722,7 +2724,7 @@ List<ChatMessageModel> _buildCompletedAgentRunMessages({bool isFinal = true}) {
   ];
 }
 
-List<ChatMessageModel> _buildCompletedInterleavedXiaowanRunMessages() {
+List<ChatMessageModel> _buildCompletedInterleavedClawBotRunMessages() {
   const taskId = 'task-fold';
   return <ChatMessageModel>[
     ChatMessageModel(

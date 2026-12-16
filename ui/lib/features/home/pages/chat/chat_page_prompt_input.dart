@@ -2,7 +2,7 @@ part of 'chat_page.dart';
 
 extension _ChatPagePromptInput on _ChatPageStateBase {
   bool get _canAcceptActivePromptInput =>
-      _activeAcpAgentId == _kXiaowanAcpAgentId &&
+      _activeAcpAgentId == _kClawBotAcpAgentId &&
       _activeMode != ChatPageMode.openclaw &&
       _isAiResponding &&
       _editingUserMessageId == null &&
@@ -75,7 +75,7 @@ extension _ChatPagePromptInput on _ChatPageStateBase {
       });
       if (steer && !injected) {
         showToast(
-          LegacyTextLocalizer.isEnglish ? 'Follow-up queued.' : '已加入队列',
+          'Follow-up queued.',
         );
       }
     } catch (error) {
@@ -92,8 +92,7 @@ extension _ChatPagePromptInput on _ChatPageStateBase {
         ? null
         : runtime.unconfirmedSteeringText;
     if (runtime.pendingPrompts.isEmpty && unconfirmed == null) return null;
-    final english = Localizations.localeOf(context).languageCode == 'en';
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     return Padding(
       key: const ValueKey('chat-prompt-queue'),
       padding: const EdgeInsets.fromLTRB(4, 0, 4, 4),
@@ -105,7 +104,7 @@ extension _ChatPagePromptInput on _ChatPageStateBase {
               children: [
                 Expanded(
                   child: Text(
-                    english ? 'Follow-up awaiting confirmation' : '补充状态待确认',
+                    'Follow-up awaiting confirmation',
                     style: TextStyle(
                       fontSize: 12,
                       color: palette.textSecondary,
@@ -128,7 +127,7 @@ extension _ChatPagePromptInput on _ChatPageStateBase {
                         );
                     }
                   },
-                  child: Text(english ? 'Reviewed' : '已查看'),
+                  child: Text('Reviewed'),
                 ),
               ],
             ),
@@ -144,9 +143,7 @@ extension _ChatPagePromptInput on _ChatPageStateBase {
             Align(
               alignment: Alignment.centerLeft,
               child: Text(
-                english
-                    ? 'Check the conversation before sending it again.'
-                    : '请先查看对话记录，再决定是否重发',
+                'Check the conversation before sending it again.',
                 style: TextStyle(fontSize: 12, color: palette.textSecondary),
               ),
             ),
@@ -163,10 +160,8 @@ extension _ChatPagePromptInput on _ChatPageStateBase {
                 Expanded(
                   child: Text(
                     runtime.promptQueuePaused
-                        ? (english ? 'Queue paused' : '队列已暂停')
-                        : (english
-                              ? '${runtime.pendingPrompts.length} queued'
-                              : '${runtime.pendingPrompts.length} 条待发送'),
+                        ? 'Queue paused'
+                        : '${runtime.pendingPrompts.length} queued',
                     style: TextStyle(
                       fontSize: 12,
                       color: palette.textSecondary,
@@ -180,7 +175,7 @@ extension _ChatPagePromptInput on _ChatPageStateBase {
                       conversationId: runtime.conversationId,
                       mode: runtime.mode,
                     ),
-                    child: Text(english ? 'Resume' : '继续发送'),
+                    child: Text('Resume'),
                   ),
               ],
             ),
@@ -199,7 +194,7 @@ extension _ChatPagePromptInput on _ChatPageStateBase {
                       child: Text(
                         prompt.text.isNotEmpty
                             ? prompt.text
-                            : (english ? 'Attachment' : '附件'),
+                            : 'Attachment',
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
@@ -210,7 +205,7 @@ extension _ChatPagePromptInput on _ChatPageStateBase {
                     ),
                     IconButton(
                       visualDensity: VisualDensity.compact,
-                      tooltip: english ? 'Remove from queue' : '移出队列',
+                      tooltip: 'Remove from queue',
                       icon: const Icon(LucideIcons.x, size: 15),
                       onPressed: () => _runtimeCoordinator.removeQueuedPrompt(
                         conversationId: runtime.conversationId,

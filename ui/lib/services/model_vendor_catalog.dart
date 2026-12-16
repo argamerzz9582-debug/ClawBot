@@ -1,47 +1,39 @@
-/// 模型厂商识别目录。
+/// Model manufacturer identification directory.
 ///
-/// 参考 DEEIX-Chat 的 model-identity 方案：每个厂商定义「别名（精确/前缀匹配）+
-/// 正则模式（模型 ID 文本匹配）」，识别优先级为：
-/// 模型 ID 正则匹配 → ownedBy 字段 → providerId 字段。
-/// 目录顺序即分组展示顺序；openrouter / copilot 等聚合方排在最后，
-/// 避免抢占具体厂商的匹配。
+/// Refer to DEEIX-Chat's model-identity scheme: each vendor defines "almane" (precreciate/prefix matching)+
+/// Regular mode (model ID text matching), identifying the priority as:
+/// Model ID regular matches → ownedBy field → providerId field.
+/// Directory order is group display order; aggregation parties such as openrouter / copilot are at the bottom.
+/// Avoid grabbing specific manufacturers.
 class ModelVendorInfo {
   const ModelVendorInfo({
     required this.key,
     required this.label,
-    this.labelZh,
     this.iconIsMonochrome = false,
     required this.aliases,
     required this.patterns,
   });
 
-  /// 厂商唯一标识，同时作为分组 key 与图标文件名。
+  /// Vendor unique identifier, as the group key and icon file name.
   final String key;
 
-  /// 分组标题展示名（英文/品牌名）。
+  /// Group title display name (English / brand name).
   final String label;
 
-  /// 中文展示名；为空时使用 [label]。
-  final String? labelZh;
+  /// Chinese display name; use [label] for empty time.
 
-  /// 图标是否为单色（单色图标渲染时按主题文字色着色）。
+  /// Whether the icon is monochrome (colored by the subject text color when rendered).
   final bool iconIsMonochrome;
 
-  /// 精确/前缀匹配的别名（用于 ownedBy、providerId 等声明字段）。
+  /// Precise/presuppose matching aliases (for declaration fields such as ownedBy, providerId, etc.).
   final List<String> aliases;
 
-  /// 模型 ID 文本匹配的正则。
+  /// The regular of the model ID text matching.
   final List<RegExp> patterns;
 
   String get iconAsset => 'assets/provider_icons/$key.svg';
 
-  /// 按语言返回展示名。
-  String labelForLanguage(String languageCode) {
-    if (languageCode == 'zh' && labelZh != null && labelZh!.isNotEmpty) {
-      return labelZh!;
-    }
-    return label;
-  }
+  //Return the display name by language.
 }
 
 RegExp _re(String source) => RegExp(source, caseSensitive: false);
@@ -49,7 +41,7 @@ RegExp _re(String source) => RegExp(source, caseSensitive: false);
 class ModelVendorCatalog {
   ModelVendorCatalog._();
 
-  /// 未识别厂商的分组 key。
+  /// Group key of unrecognized manufacturer.
   static const String otherGroupKey = 'other';
 
   static final List<ModelVendorInfo> vendors = [
@@ -134,7 +126,6 @@ class ModelVendorCatalog {
     ModelVendorInfo(
       key: 'zhipu',
       label: 'Zhipu',
-      labelZh: '智谱',
       aliases: const ['zhipu', 'zhipuai', 'glm', 'chatglm', 'bigmodel'],
       patterns: [
         _re(r'\bglm(?:-[a-z0-9.]+)?\b'),
@@ -153,7 +144,6 @@ class ModelVendorCatalog {
     ModelVendorInfo(
       key: 'bytedance',
       label: 'ByteDance',
-      labelZh: '字节跳动',
       aliases: const ['bytedance', 'volcengine', 'doubao', 'seed'],
       patterns: [
         _re(r'\bdoubao\b'),
@@ -167,7 +157,6 @@ class ModelVendorCatalog {
     ModelVendorInfo(
       key: 'tencent',
       label: 'Tencent',
-      labelZh: '腾讯',
       aliases: const ['tencent', 'hunyuan'],
       patterns: [_re(r'\bhunyuan\b'), _re(r'\btencent[/-]')],
     ),
@@ -194,7 +183,6 @@ class ModelVendorCatalog {
     ModelVendorInfo(
       key: 'alibaba',
       label: 'Alibaba',
-      labelZh: '阿里巴巴',
       aliases: const [
         'alibaba',
         'dashscope',
@@ -222,7 +210,6 @@ class ModelVendorCatalog {
     ModelVendorInfo(
       key: 'xiaomi',
       label: 'Xiaomi',
-      labelZh: '小米',
       iconIsMonochrome: true,
       aliases: const ['xiaomi', 'mimo', 'xiaomimimo'],
       patterns: [_re(r'\bmimo\b'), _re(r'\bxiaomi\b')],
@@ -230,38 +217,34 @@ class ModelVendorCatalog {
     ModelVendorInfo(
       key: 'iflytek',
       label: 'iFlytek',
-      labelZh: '讯飞',
       aliases: const ['iflytek', 'iflytekcloud', 'spark'],
-      patterns: [_re(r'\bspark\b'), _re(r'\biflytek\b'), _re(r'讯飞|星火')],
+      patterns: [_re(r'\bspark\b'), _re(r'\biflytek\b'), _re('\u{8baf}\u{98de}|\u{661f}\u{706b}')],
     ),
     ModelVendorInfo(
       key: 'stepfun',
       label: 'StepFun',
-      labelZh: '阶跃星辰',
       aliases: const ['stepfun', 'step'],
       patterns: [
         _re(r'\bstep(?:-[a-z0-9.]+)?\b'),
         _re(r'\bstepfun\b'),
-        _re(r'阶跃星辰'),
+        _re('\u{9636}\u{8dc3}\u{661f}\u{8fb0}'),
       ],
     ),
     ModelVendorInfo(
       key: 'baichuan',
       label: 'Baichuan',
-      labelZh: '百川',
       aliases: const ['baichuan'],
-      patterns: [_re(r'baichuan'), _re(r'百川')],
+      patterns: [_re(r'baichuan'), _re('\u{767e}\u{5ddd}')],
     ),
     ModelVendorInfo(
       key: 'baidu',
       label: 'Baidu',
-      labelZh: '百度',
       aliases: const ['baidu', 'ernie', 'wenxin', 'qianfan'],
       patterns: [
         _re(r'\bernie\b'),
         _re(r'\bwenxin\b'),
         _re(r'\bbaidu[/-]'),
-        _re(r'文心|百度'),
+        _re('\u{6587}\u{5fc3}|\u{767e}\u{5ea6}'),
       ],
     ),
     ModelVendorInfo(
@@ -283,9 +266,8 @@ class ModelVendorCatalog {
     ModelVendorInfo(
       key: 'yi',
       label: '01.AI',
-      labelZh: '零一万物',
       aliases: const ['yi', '01-ai', '01ai', 'zeroone', 'lingyiwanwu'],
-      patterns: [_re(r'\byi-'), _re(r'零一万物')],
+      patterns: [_re(r'\byi-'), _re('\u{96f6}\u{4e00}\u{4e07}\u{7269}')],
     ),
     ModelVendorInfo(
       key: 'internlm',
@@ -293,7 +275,7 @@ class ModelVendorCatalog {
       aliases: const ['internlm', 'intern'],
       patterns: [_re(r'\binternlm'), _re(r'\binternvl\b')],
     ),
-    // 聚合方排在最后，避免抢占具体厂商的匹配。
+    // The aggregator ranks last, avoiding the matching of specific manufacturers.
     ModelVendorInfo(
       key: 'openrouter',
       label: 'OpenRouter',
@@ -323,15 +305,15 @@ class ModelVendorCatalog {
     return _byKey[normalized];
   }
 
-  /// 分组排序权重：目录顺序优先，未识别（other）排最后。
+  /// Group sorting weights: The directory order is preferred, and the unrecognized (other) is final.
   static int orderOf(String key) {
     return _orderByKey[key.trim().toLowerCase()] ?? vendors.length;
   }
 
-  /// 识别模型所属厂商。
+  /// Identify the manufacturer of the model.
   ///
-  /// 优先级：模型 ID 正则匹配 → [ownedBy] → [providerId] → [providerName]，
-  /// 声明字段先按别名精确/前缀匹配，再按正则匹配。
+  /// Priority: Model ID regular matching → [ownedBy] → [providerId] → [providerName],
+  /// Declare that the field is matched by alias exact/presuppix, and then by regular match.
   static ModelVendorInfo? resolve(
     String modelId, {
     String? ownedBy,
@@ -356,7 +338,7 @@ class ModelVendorCatalog {
     return null;
   }
 
-  /// [resolve] 的分组包装：未识别返回 [otherGroupKey]。
+  /// [resolve] packet packaging: Unrecognized return [otherGroupKey].
   static String groupKeyFor(
     String modelId, {
     String? ownedBy,

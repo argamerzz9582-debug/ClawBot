@@ -3,7 +3,7 @@ import 'package:ui/l10n/l10n.dart';
 import 'package:ui/theme/app_text_styles.dart';
 import 'package:ui/theme/app_colors.dart';
 import 'package:flutter_svg/svg.dart';
-// 单行项
+// Single-entry
 class SettingTile extends StatelessWidget {
   final String title;
   final VoidCallback? onTap;
@@ -43,7 +43,7 @@ class SettingTile extends StatelessWidget {
               ),
             ),
             if (trailing != null) trailing!,
-            if (showChevron)      //无尾部组件，有箭头
+            if (showChevron)      //No tail components, arrows
               SizedBox(
                 width: 16,
                 height: 16,

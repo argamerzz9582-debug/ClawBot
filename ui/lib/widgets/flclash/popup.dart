@@ -19,7 +19,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/physics.dart';
 import 'package:flutter/rendering.dart';
 import 'package:ui/theme/theme_context.dart';
-import 'package:ui/widgets/omni_menu.dart';
+import 'package:ui/widgets/clawbot_menu.dart';
 
 import 'liquid_glass.dart';
 import 'elastic_press.dart';
@@ -291,7 +291,7 @@ class _FlClashPopupSourceState extends State<FlClashPopupSource> {
     final lease = FlClashPopupSourceLease._(
       this,
       widget.color ??
-          (glass ? Colors.transparent : context.omniPalette.surfacePrimary),
+          (glass ? Colors.transparent : context.clawbotPalette.surfacePrimary),
       _visibleSourceShape(widget.shape ?? _shape(1000), rect, glass),
       glass,
       _localCaptureRect(box),
@@ -508,7 +508,7 @@ class _FlClashPopupTransitionState extends State<FlClashPopupTransition> {
       sourceColor:
           widget.source?.color ??
           widget.sourceColor ??
-          (glass ? Colors.transparent : context.omniPalette.surfacePrimary),
+          (glass ? Colors.transparent : context.clawbotPalette.surfacePrimary),
       sourceImage: widget.source?.image ?? widget.sourceImage,
       sourceShape:
           widget.source?.shape ??
@@ -522,7 +522,7 @@ class _FlClashPopupTransitionState extends State<FlClashPopupTransition> {
           : widget.source!.captureOverflow
                 .map((rect) => rect.shift(-widget.source!.captureRect.topLeft))
                 .toList(growable: false),
-      surfaceColor: context.omniPalette.surfacePrimary,
+      surfaceColor: context.clawbotPalette.surfacePrimary,
       shadows: _menuShadows(scheme),
       glass: glass
           ? (
@@ -694,8 +694,8 @@ class _FlClashPopupRoute<T> extends PopupRoute<T> {
 }
 
 /// Flat entries use the same row tracking, keyboard activation and visuals as
-/// menus opened by showOmniMenu or the focus-preserving overlay owner.
-class FlClashPopupMenuItem<T> extends OmniPopupMenuItem<T> {
+/// menus opened by showClawBotMenu or the focus-preserving overlay owner.
+class FlClashPopupMenuItem<T> extends ClawBotPopupMenuItem<T> {
   const FlClashPopupMenuItem({
     super.key,
     super.value,
@@ -1805,7 +1805,7 @@ class _FlClashPopupBoxState<T> extends State<FlClashPopupBox<T>> {
     }
     return LiquidGlassScope.of(context)
         ? Colors.transparent
-        : context.omniPalette.surfacePrimary;
+        : context.clawbotPalette.surfacePrimary;
   }
 
   void _captureSource(

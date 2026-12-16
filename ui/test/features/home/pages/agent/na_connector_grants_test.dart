@@ -132,11 +132,11 @@ void main() {
 
       final ordinary = action()..remove('routineId');
       await pumpButton(tester, request, value: ordinary);
-      expect(find.text('保存重复授权'), findsNothing);
+      expect(find.text('Save repeat grant'), findsNothing);
       final legacy = action();
       (legacy['connector'] as Map).remove('authConfigId');
       await pumpButton(tester, request, value: legacy);
-      expect(find.text('保存重复授权'), findsNothing);
+      expect(find.text('Save repeat grant'), findsNothing);
     },
   );
 
@@ -154,11 +154,11 @@ void main() {
       }
 
       await pumpButton(tester, request);
-      await tap(tester, '保存重复授权');
+      await tap(tester, 'Save repeat grant');
       expect(find.textContaining('Exact reviewed subject'), findsOneWidget);
-      expect(find.textContaining('默认有效 30 天'), findsOneWidget);
-      expect(find.textContaining('保存不会执行本次操作'), findsOneWidget);
-      await tap(tester, '取消');
+      expect(find.textContaining('Valid for 30 days by default'), findsOneWidget);
+      expect(find.textContaining('Saving this grant will not run the pending action.'), findsOneWidget);
+      await tap(tester, 'Cancel');
       expect(calls, isEmpty);
     },
   );
@@ -185,8 +185,8 @@ void main() {
           changed++;
         },
       );
-      await tap(tester, '保存重复授权');
-      await tap(tester, '确认保存重复授权');
+      await tap(tester, 'Save repeat grant');
+      await tap(tester, 'Confirm repeat grant');
       expect(calls, [
         {
           'operation': 'connectors.grants.create',
@@ -204,7 +204,7 @@ void main() {
       );
       pending.complete({'grant': grant()});
       await tester.pumpAndSettle();
-      expect(find.text('重复授权已保存'), findsOneWidget);
+      expect(find.text('Repeat grant saved'), findsOneWidget);
       expect(changed, 1);
       expect(
         calls.any((entry) => entry['operation'].toString().contains('approve')),
@@ -235,8 +235,8 @@ void main() {
           changed++;
         },
       );
-      await tap(tester, '保存重复授权');
-      await tap(tester, '确认保存重复授权');
+      await tap(tester, 'Save repeat grant');
+      await tap(tester, 'Confirm repeat grant');
       await pumpButton(
         tester,
         current,
@@ -247,8 +247,8 @@ void main() {
       );
       pending.complete({'grant': grant()});
       await tester.pumpAndSettle();
-      expect(find.text('重复授权已保存'), findsNothing);
-      expect(find.text('保存重复授权'), findsOneWidget);
+      expect(find.text('Repeat grant saved'), findsNothing);
+      expect(find.text('Save repeat grant'), findsOneWidget);
       expect(changed, 0);
       expect(tester.takeException(), isNull);
     },
@@ -268,9 +268,9 @@ void main() {
       }
 
       await pumpButton(tester, request);
-      await tap(tester, '保存重复授权');
+      await tap(tester, 'Save repeat grant');
       await pumpButton(tester, request, owner: 'owner-two');
-      expect(find.text('确认保存重复授权'), findsNothing);
+      expect(find.text('Confirm repeat grant'), findsNothing);
       expect(count, 0);
       expect(tester.takeException(), isNull);
     },
@@ -297,16 +297,16 @@ void main() {
     }
 
     await pumpList(tester, request);
-    expect(find.textContaining('操作：'), findsOneWidget);
-    expect(find.textContaining('到期：'), findsOneWidget);
-    await tap(tester, '撤销授权');
-    await tap(tester, '取消');
+    expect(find.textContaining('Operation:'), findsOneWidget);
+    expect(find.textContaining('Expires:'), findsOneWidget);
+    await tap(tester, 'Revoke');
+    await tap(tester, 'Cancel');
     expect(calls, ['connectors.grants.list']);
-    await tap(tester, '撤销授权');
-    await tap(tester, '确认撤销');
+    await tap(tester, 'Revoke');
+    await tap(tester, 'Confirm revocation');
     expect(calls, ['connectors.grants.list', 'connectors.grants.revoke']);
-    expect(find.text('你已撤销这项授权。'), findsOneWidget);
-    expect(find.text('撤销授权'), findsNothing);
+    expect(find.text('You revoked this grant.'), findsOneWidget);
+    expect(find.text('Revoke'), findsNothing);
   });
 
   testWidgets('late list response cannot show an old owner grant', (

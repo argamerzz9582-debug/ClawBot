@@ -245,22 +245,22 @@ def summarize_workspace(workspace, before_label="baseline_clean", after_label="a
 
 
 def markdown(summary):
-    rows = ["| 测量（中位数，ms） | Before | After |", "| --- | ---: | ---: |"]
+    rows = ["| measurement (median, ms) | Before | After |", "| --- | ---: | ---: |"]
     before, after = summary["isolated"]["before"], summary["isolated"]["after"]
     def cell(value):
         return "—" if value is None else f"{value / 1000:.2f}"
     for scenario, left in before["scenarios"].items():
         right = None if after is None else after["scenarios"][scenario]
-        rows.append(f"| reducer {scenario} 同步工作 | {cell(left['reductionWorkUsMedian'])} | {cell(None if right is None else right['reductionWorkUsMedian'])} |")
+        rows.append(f"| reducer {scenario} sync work | {cell(left['reductionWorkUsMedian'])} | {cell(None if right is None else right['reductionWorkUsMedian'])} |")
         rows.append(f"| reducer {scenario} wall | {cell(left['wallUsMedian'])} | {cell(None if right is None else right['wallUsMedian'])} |")
     for kind, group in summary["streams"].items():
         left = group["before"]["perRunMedians"]
         right = None if group["after"] is None else group["after"]["perRunMedians"]
-        for name, key in (("投影同步工作合计", "updateWorkUsSum"), ("wall（含间隔/保存）", "wallUs")):
+        for name, key in (("Total projection synchronization work", "updateWorkUsSum"), ("wall (with interval/spave)", "wallUs")):
             rows.append(f"| UI {kind} {name} | {cell(left[key])} | {cell(None if right is None else right[key])} |")
         for phase in ("buildUs", "rasterUs"):
-            rows.append(f"| UI {kind} 每轮 {phase[:-2]} P95 | {cell(left[phase]['p95'])} | {cell(None if right is None else right[phase]['p95'])} |")
-    return "\n".join(rows) + "\n\n帧 P99/最大值、合并帧分布和完整 capture Timer 间隔见 JSON；Timer 间隔不是输入延迟。"
+            rows.append(f"| UI {kind} per-frame {phase[:-2]} P95 | {cell(left[phase]['p95'])} | {cell(None if right is None else right[phase]['p95'])} |")
+    return "\n".join(rows) + "\n\nframe P99/Max, merge frame distribution, and full capture timer interval are shown in JSON; the timer interval is not an input delay."
 
 
 def main():

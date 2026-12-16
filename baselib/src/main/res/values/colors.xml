@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- 权限请求自定义卡片 -->
+    <!-- Permissions request custom card -->
     <color name="permission_overlay_bg">#80000000</color>
     <color name="permission_card_bg">#FFFFFF</color>
     <color name="permission_purpose_box_bg">#F5F5F5</color>

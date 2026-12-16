@@ -30,7 +30,7 @@ if (process.argv.includes("--version") && !healthCheck) {
   ]);
   if (healthCheck) {
     if (installedPiVersion() !== PI_VERSION) throw new Error(`Pi SDK version mismatch: expected ${PI_VERSION}.`);
-    process.stdout.write(`omnibot-pi-acp ${VERSION} (Pi ${PI_VERSION})\n`);
+    process.stdout.write(`clawbot-pi-acp ${VERSION} (Pi ${PI_VERSION})\n`);
   } else {
     const runtime = createPiAgent(readLaunchConfig());
     const connection = runtime.app.connect(ndJsonStream(

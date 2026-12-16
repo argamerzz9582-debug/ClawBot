@@ -11,7 +11,7 @@ void main() {
 
   setUp(() async {
     tempDirectory = await Directory.systemTemp.createTemp(
-      'omnibot-pet-package-test-',
+      'clawbot-pet-package-test-',
     );
   });
 

@@ -10,19 +10,19 @@ const repositoryRoot = path.resolve(
 );
 const memoryServicePath = path.join(
   repositoryRoot,
-  "app/src/main/java/cn/com/omnimind/bot/agent/workspace/memory/WorkspaceMemoryService.kt",
+  "app/src/main/java/com/clawbot/ai/agent/WorkspaceMemoryService.kt",
 );
 const orchestratorPath = path.join(
   repositoryRoot,
-  "app/src/main/java/cn/com/omnimind/bot/agent/runtime/AgentOrchestrator.kt",
+  "app/src/main/java/com/clawbot/ai/agent/AgentOrchestrator.kt",
 );
 const memoryIndexPath = path.join(
   repositoryRoot,
-  "app/src/main/java/cn/com/omnimind/bot/agent/workspace/memory/MemoryIndex.kt",
+  "app/src/main/java/com/clawbot/ai/agent/workspace/memory/MemoryIndex.kt",
 );
 const memoryToolHandlerPath = path.join(
   repositoryRoot,
-  "app/src/main/java/cn/com/omnimind/bot/agent/tool/handlers/MemoryToolHandler.kt",
+  "app/src/main/java/com/clawbot/ai/agent/tool/handlers/MemoryToolHandler.kt",
 );
 
 async function memoryServiceSource() {

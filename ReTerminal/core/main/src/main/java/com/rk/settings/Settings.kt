@@ -17,7 +17,7 @@ object Settings {
         get() = Preference.getBoolean(
             key = "monet",
             // Dynamic color is off by default to match the fixed brand
-            // palette of the main OmnibotApp.
+            // palette of the main ClawBotApp.
             default = false
         )
         set(value) = Preference.setBoolean(key = "monet",value)

@@ -6,11 +6,11 @@ import 'package:ui/features/task/pages/usage_statistics/usage_statistics_page.da
 import 'package:ui/features/task/pages/usage_statistics/widgets/activity_dashboard_card.dart';
 import 'package:ui/l10n/legacy_text_localizer.dart';
 import 'package:ui/services/storage_service.dart';
-import 'package:ui/widgets/omni_root_toolbar.dart';
+import 'package:ui/widgets/clawbot_root_toolbar.dart';
 
 void main() {
   const assistCoreChannel = MethodChannel(
-    'cn.com.omnimind.bot/AssistCoreEvent',
+    'com.clawbot.ai/AssistCoreEvent',
   );
 
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -18,7 +18,7 @@ void main() {
   setUp(() async {
     SharedPreferences.setMockInitialValues(<String, Object>{});
     await StorageService.init();
-    LegacyTextLocalizer.setResolvedLocale(const Locale('zh'));
+    LegacyTextLocalizer.setResolvedLocale(const Locale('en'));
   });
 
   tearDown(() {
@@ -85,7 +85,7 @@ void main() {
       expect(find.text('900'), findsOneWidget);
       expect(find.text('tokens'), findsOneWidget);
       expect(find.text('400'), findsOneWidget);
-      expect(find.text('缓存'), findsOneWidget);
+      expect(find.text('Cache'), findsOneWidget);
       final content = tester.widget<Padding>(
         find.byKey(const ValueKey('usage-statistics-content')),
       );
@@ -126,15 +126,15 @@ void main() {
       expect(find.text('13'), findsOneWidget);
       expect(find.text('—'), findsOneWidget);
       expect(find.text('0'), findsNothing);
-      expect(find.text('暂无 Token 消耗数据'), findsNothing);
+      expect(find.text('No token usage data yet'), findsNothing);
 
       await tester.tap(find.text('Token'));
       await tester.pumpAndSettle();
-      await tester.tap(find.text('Token 统计加载失败，点击重试'));
+      await tester.tap(find.text('Could not load token usage. Tap to retry.'));
       await tester.pumpAndSettle();
 
       expect(tokenReads, 2);
-      expect(find.text('Token 统计加载失败，点击重试'), findsNothing);
+      expect(find.text('Could not load token usage. Tap to retry.'), findsNothing);
       expect(find.text('725'), findsOneWidget);
       expect(find.text('model'), findsOneWidget);
       expect(find.text('13'), findsOneWidget);
@@ -165,11 +165,11 @@ void main() {
       expect(find.text('—'), findsNWidgets(2));
       expect(find.text('0'), findsNothing);
 
-      await tester.tap(find.text('对话统计加载失败，点击重试'));
+      await tester.tap(find.text('Could not load conversations. Tap to retry.'));
       await tester.pumpAndSettle();
 
       expect(conversationReads, 2);
-      expect(find.text('对话统计加载失败，点击重试'), findsNothing);
+      expect(find.text('Could not load conversations. Tap to retry.'), findsNothing);
       expect(find.text('13'), findsOneWidget);
       expect(find.text('725'), findsOneWidget);
     },
@@ -241,7 +241,7 @@ void main() {
       );
       expect(content.width, 840);
       expect(
-        tester.getRect(find.byKey(OmniRootToolbar.titleKey)).left,
+        tester.getRect(find.byKey(ClawBotRootToolbar.titleKey)).left,
         closeTo(content.left + 22, .01),
       );
       final plot = tester.getRect(

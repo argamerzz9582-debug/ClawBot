@@ -71,7 +71,7 @@ void main() {
       );
       expect(key.obscureText, isTrue);
       expect(key.controller!.text, isEmpty);
-      expect(find.text('获取密钥'), findsOneWidget);
+      expect(find.text('Get the key'), findsOneWidget);
       await save(tester);
       expect(calls.single, {
         'expectedRevision': 7,
@@ -94,7 +94,7 @@ void main() {
           'configured': false,
         };
       });
-      await tester.tap(find.text('清除服务端密钥'));
+      await tester.tap(find.text('Clear the server key'));
       await tester.pumpAndSettle();
       await save(tester);
       expect(calls.single['clearApiKey'], isTrue);
@@ -136,11 +136,11 @@ void main() {
       }, settings: settings);
       final key = find.byKey(const Key('na-composio-api-key'));
       final button = find.byKey(const Key('na-composio-settings-save'));
-      expect(find.text('连接服务'), findsOneWidget);
+      expect(find.text('Connection services'), findsOneWidget);
       expect(key.hitTestable(), findsOneWidget);
       expect(button.hitTestable(), findsOneWidget);
       expect(
-        find.widgetWithText(TextField, '应用标识').hitTestable(),
+        find.widgetWithText(TextField, 'Application of the logo').hitTestable(),
         findsNothing,
       );
       expect(
@@ -158,9 +158,9 @@ void main() {
         'apiKey': 'fixture-replacement-project-key',
       });
       expect(tester.widget<TextField>(key).controller!.text, isEmpty);
-      await tester.tap(find.text('应用与授权配置'));
+      await tester.tap(find.text('Application and Authorization Configuration'));
       await tester.pumpAndSettle();
-      expect(find.widgetWithText(TextField, '应用标识'), findsNWidgets(7));
+      expect(find.widgetWithText(TextField, 'Application of the logo'), findsNWidgets(7));
       expect(tester.takeException(), isNull);
     },
   );
@@ -179,7 +179,7 @@ void main() {
       );
       await save(tester);
       expect(count, 0);
-      expect(find.textContaining('ck_ 是消费者密钥'), findsOneWidget);
+      expect(find.textContaining('ck_ is a consumer key'), findsOneWidget);
     },
   );
 }

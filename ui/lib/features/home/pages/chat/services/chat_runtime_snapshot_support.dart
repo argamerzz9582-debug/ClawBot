@@ -99,7 +99,7 @@ extension ChatRuntimeSnapshotSupport on ChatConversationRuntimeCoordinator {
     // events are still actively streaming into this runtime, we MUST NOT
     // blow away the push-driven streaming state. Otherwise the chat list
     // collapses for a single frame between each poll tick — the symptom
-    // the user calls "codex 输出时自动折叠了一下又展开"。
+    // The user calls "codex output automatically folds and unfolds again".
     //
     // In that mode we only refresh the visible message list and conversation
     // metadata; everything else (isAiResponding, currentAiMessages,

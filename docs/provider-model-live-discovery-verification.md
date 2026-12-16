@@ -1,20 +1,20 @@
-# Provider 模型选择：实时查询验证
+# Provider Model Selection: Real-time Query Verification
 
-## 用户行为
+## User behavior
 
-- 普通聊天和 Agent 输入栏均提供独立的服务商／模型入口，ACP 会话参数仍使用原入口。
-- 选择器立即显示；读取已配置 Provider 后，各自并行请求模型目录。失败可以单独重试。
-- 弹层销毁后释放查询结果；重新打开重新请求。请求的晚到结果不更新已关闭弹层。
-- Flutter 不再持久化远端模型目录，也不以旧目录作为失败回退。
-- 服务商配置、手工模型和用户已选绑定仍持久保存。目录缺少模型不再清除会话覆盖配置。
-- Agent 配置页复用同一实时选择器。Provider 设置页显示配置后拉取目录，并保留原刷新按钮。
+- The regular chat and Agent input bars provide a separate service provider/model entry, and the ACP session parameters still use the original entry.
+- The selector is displayed immediately; after reading the configured Provider, each requests the model directory in parallel. Failure can be retryed separately.
+- Release search results after the destruction of the bomb layer; re-open the request. The requested late result does not update the bullet layer that has been closed.
+- Flutter No longer persists in the remote model directory, nor does it fall back on the old directory as a failure.
+- The service provider configuration, manual model and user selection bindings are still persistent. The missing model in the directory no longer clears the session overwriting configuration.
+- Agent configures the page to use the same real-time selector. The Provider settings page displays the configuration and pulls the directory, and retains the original refresh button.
 
-## 验证（2026-09-06）
+## Verification (2026-09-06)
 
-- 116 个相关 Flutter 测试通过，覆盖模型服务、实时选择器、Provider／场景／Agent 设置页、ACP 参数和输入栏。
-- 新回归覆盖：不持久化远端目录、旧目录不会复活、手填配置保留；一家请求挂起时仍可选择另一家；单独重试；重开重新请求；关闭后的晚到响应。
-- `:app:assembleDevelopStandardDebug -Ptarget=lib/main_standard.dart` 构建成功。
-- APK 安装到 `emulator-5556` 成功。Agent 输入栏能直接打开多个 Provider 的列表；此次设备目录请求失败时显示逐 Provider 重试，原选中模型 GLM-5.1 保持。
-- 此记录不声称已验证设备上所有服务商的认证和实际模型回复；网络成功路径由带独立响应的组件测试验证。
+- 116 related Flutter tests passed, covering model services, real-time selectors, Provider/Scenario/Agent settings, ACP parameters, and input bar.
+- New regression coverage: does not persist in the remote directory, the old directory will not be resurrected, hand-filled configuration reserved; one can still choose another when the request is pending; retry alone; reopening the re-request; late after closing in response.
+- `:app:assembleDevelopStandardDebug -Ptarget=lib/main_standard.dart` was successfully constructed.
+- APK was installed to `emulator-5556` successfully. The Agent input bar can open a list of multiple providers directly. When the device directory request fails, the provider-by-price is displayed, and the original model GLM-5.1 is maintained.
+- This record does not claim to have verified authentication and actual model responses from all service providers on the verified device; the network success path is tested and validated by components with an independent response.
 
-远端目录的旧缓存测试随契约变更被替换；用户配置、模型元数据、编辑保存、请求版本绑定等适用测试继续保留或按实时请求更新。
+The old cache test of the remote directory is replaced with a contract change; applicable tests such as user configuration, model metadata, editing save, request version binding, etc., continue to be retained or updated as real-time requests.

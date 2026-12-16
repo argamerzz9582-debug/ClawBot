@@ -1,15 +1,15 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 
-/// Overlay服务，用于与原生OverlayChannel通信
-/// !!暂不使用!!
+//Overlay services for communicating with native OverlayChannel
+///!! Not used yet!!
 class OverlayService {
   static const MethodChannel _channel = MethodChannel(
-    'cn.com.omnimind.bot/overlay',
+    'com.clawbot.ai/overlay',
   );
 
-  /// 显示消息提示（在MessageView中显示）
-  /// [message] 要显示的消息内容
+  /// Display message prompt (shand in MessageView)
+  /// [message] The content of the message to be displayed
   static Future<bool> showMessage(String message) async {
     try {
       final result = await _channel.invokeMethod('showMessage', {
@@ -18,7 +18,7 @@ class OverlayService {
       return result == true;
     } on PlatformException catch (e) {
       if (kDebugMode) {
-        print('显示消息失败: ${e.message}');
+        print('Showing a failed message: ${e.message}');
       }
       return false;
     }

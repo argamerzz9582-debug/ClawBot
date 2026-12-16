@@ -1,7 +1,6 @@
 import 'dart:convert';
 
 import 'package:ui/features/memory/models/mem0_memory_item.dart';
-import 'package:ui/l10n/legacy_text_localizer.dart';
 import 'package:ui/services/workspace_memory_service.dart';
 
 class Mem0MemoryService {
@@ -26,9 +25,7 @@ class Mem0MemoryService {
         fromCache: false,
         isStale: false,
         infoMessage: items.isEmpty
-            ? (LegacyTextLocalizer.isEnglish
-                  ? 'Workspace long-term memory is empty'
-                  : 'workspace 长期记忆为空')
+            ? 'Workspace long-term memory is empty'
             : null,
       );
     } catch (e) {
@@ -47,9 +44,7 @@ class Mem0MemoryService {
     final trimmed = memory.trim();
     if (trimmed.isEmpty) {
       throw Exception(
-        LegacyTextLocalizer.isEnglish
-            ? 'Memory content cannot be empty'
-            : '记忆内容不能为空',
+        'Memory content cannot be empty',
       );
     }
     final content = await WorkspaceMemoryService.getLongMemory();
@@ -67,16 +62,14 @@ class Mem0MemoryService {
     final trimmed = memory.trim();
     if (trimmed.isEmpty) {
       throw Exception(
-        LegacyTextLocalizer.isEnglish
-            ? 'Memory content cannot be empty'
-            : '记忆内容不能为空',
+        'Memory content cannot be empty',
       );
     }
     final content = await WorkspaceMemoryService.getLongMemory();
     final updated = _replaceById(content, memoryId, trimmed);
     if (updated == null) {
       throw Exception(
-        LegacyTextLocalizer.isEnglish ? 'Memory not found' : '未找到对应记忆',
+        'Memory not found',
       );
     }
     await WorkspaceMemoryService.saveLongMemory(updated);
@@ -87,7 +80,7 @@ class Mem0MemoryService {
     final deleted = _deleteById(content, memoryId);
     if (deleted == null) {
       throw Exception(
-        LegacyTextLocalizer.isEnglish ? 'Memory not found' : '未找到对应记忆',
+        'Memory not found',
       );
     }
     await WorkspaceMemoryService.saveLongMemory(deleted);
@@ -115,7 +108,7 @@ class Mem0MemoryService {
         topLevelCategories: const [],
         metadata: const {},
         userId: 'workspace',
-        agentId: 'omnibot-workspace-memory',
+        agentId: 'clawbot-workspace-memory',
       );
     }).toList();
   }

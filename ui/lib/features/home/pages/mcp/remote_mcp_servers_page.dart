@@ -1,7 +1,7 @@
-import 'package:ui/widgets/omni_adaptive_layout.dart';
+import 'package:ui/widgets/clawbot_adaptive_layout.dart';
 import 'package:ui/widgets/flclash/page_activity.dart';
 import 'package:flutter/material.dart';
-import 'package:ui/widgets/omni_glass.dart';
+import 'package:ui/widgets/clawbot_glass.dart';
 import 'package:flutter/services.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:ui/models/remote_mcp_server.dart';
@@ -10,7 +10,7 @@ import 'package:ui/theme/app_colors.dart';
 import 'package:ui/theme/theme_context.dart';
 import 'package:ui/utils/ui.dart';
 import 'package:ui/widgets/common_app_bar.dart';
-import 'package:ui/widgets/omni_glass_floating_action_button.dart';
+import 'package:ui/widgets/clawbot_glass_floating_action_button.dart';
 import 'package:ui/widgets/settings_detail_sheet.dart';
 import 'package:ui/widgets/settings_section_title.dart';
 import 'package:ui/widgets/settings_ui.dart';
@@ -49,18 +49,14 @@ class _RemoteMcpServersPageState extends State<RemoteMcpServersPage>
       setState(() => _loading = false);
       showToast(
         e.message ??
-            (Localizations.localeOf(context).languageCode == 'en'
-                ? 'Failed to load MCP tools'
-                : '加载 MCP 工具失败'),
+            ('Failed to load MCP tools'),
         type: ToastType.error,
       );
     } catch (e) {
       if (!await waitForPageReady() || !mounted) return;
       setState(() => _loading = false);
       showToast(
-        Localizations.localeOf(context).languageCode == 'en'
-            ? 'Failed to load MCP tools'
-            : '加载 MCP 工具失败',
+        'Failed to load MCP tools',
         type: ToastType.error,
       );
     }
@@ -82,9 +78,7 @@ class _RemoteMcpServersPageState extends State<RemoteMcpServersPage>
       });
     } catch (e) {
       showToast(
-        Localizations.localeOf(context).languageCode == 'en'
-            ? 'Toggle failed'
-            : '切换失败',
+        'Toggle failed',
         type: ToastType.error,
       );
     } finally {
@@ -106,24 +100,18 @@ class _RemoteMcpServersPageState extends State<RemoteMcpServersPage>
         }).toList();
       });
       showToast(
-        Localizations.localeOf(context).languageCode == 'en'
-            ? 'Tool list refreshed'
-            : '工具列表已刷新',
+        'Tool list refreshed',
       );
     } on PlatformException catch (e) {
       await _reloadServersSilently();
       showToast(
         e.message ??
-            (Localizations.localeOf(context).languageCode == 'en'
-                ? 'Refresh failed'
-                : '刷新失败'),
+            ('Refresh failed'),
         type: ToastType.error,
       );
     } catch (_) {
       showToast(
-        Localizations.localeOf(context).languageCode == 'en'
-            ? 'Refresh failed'
-            : '刷新失败',
+        'Refresh failed',
         type: ToastType.error,
       );
     } finally {
@@ -142,19 +130,18 @@ class _RemoteMcpServersPageState extends State<RemoteMcpServersPage>
   }
 
   Future<void> _deleteServer(RemoteMcpServer server) async {
-    final isEn = Localizations.localeOf(context).languageCode == 'en';
     final confirmed = await showSettingsDetailSheet<bool>(
       context: context,
       builder: (sheetContext) => SettingsDetailSheet(
-        title: isEn ? 'Delete MCP Service' : '删除 MCP 服务',
+        title: 'Delete MCP Service',
         body: Text(
-          isEn ? 'Confirm deleting "${server.name}"?' : '确认删除“${server.name}”？',
+          'Confirm deleting "${server.name}"?',
         ),
         actions: [
           TextButton(
             style: settingsDetailSheetActionStyle(sheetContext),
             onPressed: () => Navigator.of(sheetContext).pop(false),
-            child: Text(isEn ? 'Cancel' : '取消'),
+            child: Text('Cancel'),
           ),
           TextButton(
             style: settingsDetailSheetActionStyle(
@@ -162,7 +149,7 @@ class _RemoteMcpServersPageState extends State<RemoteMcpServersPage>
               foregroundColor: AppColors.alertRed,
             ),
             onPressed: () => Navigator.of(sheetContext).pop(true),
-            child: Text(isEn ? 'Delete' : '删除'),
+            child: Text('Delete'),
           ),
         ],
       ),
@@ -177,15 +164,11 @@ class _RemoteMcpServersPageState extends State<RemoteMcpServersPage>
         _servers.removeWhere((item) => item.id == server.id);
       });
       showToast(
-        Localizations.localeOf(context).languageCode == 'en'
-            ? 'Deleted'
-            : '已删除',
+        'Deleted',
       );
     } catch (e) {
       showToast(
-        Localizations.localeOf(context).languageCode == 'en'
-            ? 'Delete failed'
-            : '删除失败',
+        'Delete failed',
         type: ToastType.error,
       );
     } finally {
@@ -194,7 +177,7 @@ class _RemoteMcpServersPageState extends State<RemoteMcpServersPage>
   }
 
   Future<void> _showServerEditor({RemoteMcpServer? server}) async {
-    final saved = await showOmniGlassBottomSheet<RemoteMcpServer>(
+    final saved = await showClawBotGlassBottomSheet<RemoteMcpServer>(
       context: context,
       isScrollControlled: true,
       backgroundColor: Colors.transparent,
@@ -218,13 +201,11 @@ class _RemoteMcpServersPageState extends State<RemoteMcpServersPage>
         }
       });
       showToast(
-        Localizations.localeOf(context).languageCode == 'en' ? 'Saved' : '已保存',
+        'Saved',
       );
     } catch (e) {
       showToast(
-        Localizations.localeOf(context).languageCode == 'en'
-            ? 'Save failed'
-            : '保存失败',
+        'Save failed',
         type: ToastType.error,
       );
     }
@@ -243,16 +224,14 @@ class _RemoteMcpServersPageState extends State<RemoteMcpServersPage>
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     return Scaffold(
       backgroundColor: palette.pageBackground,
       appBar: CommonAppBar(
-        title: Localizations.localeOf(context).languageCode == 'en'
-            ? 'MCP Tools'
-            : 'MCP 工具',
+        title: 'MCP Tools',
         primary: true,
       ),
-      floatingActionButton: OmniGlassFloatingActionButton(
+      floatingActionButton: ClawBotGlassFloatingActionButton(
         builder: (context, glass) => FloatingActionButton(
           backgroundColor: glass ? Colors.transparent : palette.accentPrimary,
           foregroundColor: glass
@@ -267,7 +246,7 @@ class _RemoteMcpServersPageState extends State<RemoteMcpServersPage>
           child: const Icon(LucideIcons.plus),
         ),
       ),
-      body: OmniContentWidth(
+      body: ClawBotContentWidth(
         child: _loading
             ? const Center(child: CircularProgressIndicator())
             : _servers.isEmpty
@@ -282,9 +261,7 @@ class _RemoteMcpServersPageState extends State<RemoteMcpServersPage>
                   children: [
                     SettingsSectionTitle(
                       label:
-                          Localizations.localeOf(context).languageCode == 'en'
-                          ? 'Remote Services'
-                          : '远端服务',
+                          'Remote Services',
                     ),
                     for (int index = 0; index < _servers.length; index++) ...[
                       _buildServerCard(_servers[index]),
@@ -299,7 +276,7 @@ class _RemoteMcpServersPageState extends State<RemoteMcpServersPage>
   }
 
   Widget _buildEmpty() {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     return ListView(
       padding: edgeToEdgeScrollPadding(context, const EdgeInsets.all(24)),
       children: [
@@ -308,9 +285,7 @@ class _RemoteMcpServersPageState extends State<RemoteMcpServersPage>
         const SizedBox(height: 12),
         Center(
           child: Text(
-            Localizations.localeOf(context).languageCode == 'en'
-                ? 'No remote MCP services'
-                : '暂无远端 MCP 服务',
+            'No remote MCP services',
             style: TextStyle(fontSize: 15, color: palette.textSecondary),
           ),
         ),
@@ -319,9 +294,9 @@ class _RemoteMcpServersPageState extends State<RemoteMcpServersPage>
   }
 
   Widget _buildServerCard(RemoteMcpServer server) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     final busy = _busyIds.contains(server.id);
-    return OmniSettingsCard(
+    return ClawBotSettingsCard(
       padding: const EdgeInsets.all(16),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -351,7 +326,7 @@ class _RemoteMcpServersPageState extends State<RemoteMcpServersPage>
                   ],
                 ),
               ),
-              OmniSettingsSwitch(
+              ClawBotSettingsSwitch(
                 value: server.enabled,
                 enabled: !busy,
                 onToggle: (value) => _toggleServer(server, value),
@@ -365,9 +340,7 @@ class _RemoteMcpServersPageState extends State<RemoteMcpServersPage>
             children: [
               _MetaChip(label: _healthLabel(server.lastHealth)),
               _MetaChip(
-                label: Localizations.localeOf(context).languageCode == 'en'
-                    ? 'Tools ${server.toolCount}'
-                    : '工具 ${server.toolCount}',
+                label: 'Tools ${server.toolCount}',
               ),
               if ((server.lastError ?? '').isNotEmpty)
                 _MetaChip(
@@ -388,9 +361,7 @@ class _RemoteMcpServersPageState extends State<RemoteMcpServersPage>
                 ),
                 onPressed: busy ? null : () => _refreshTools(server),
                 child: Text(
-                  Localizations.localeOf(context).languageCode == 'en'
-                      ? 'Refresh tools'
-                      : '刷新工具',
+                  'Refresh tools',
                 ),
               ),
               TextButton(
@@ -403,9 +374,7 @@ class _RemoteMcpServersPageState extends State<RemoteMcpServersPage>
                     ? null
                     : () => _showServerEditor(server: server),
                 child: Text(
-                  Localizations.localeOf(context).languageCode == 'en'
-                      ? 'Edit'
-                      : '编辑',
+                  'Edit',
                 ),
               ),
               const Spacer(),
@@ -418,9 +387,7 @@ class _RemoteMcpServersPageState extends State<RemoteMcpServersPage>
                 ),
                 onPressed: busy ? null : () => _deleteServer(server),
                 child: Text(
-                  Localizations.localeOf(context).languageCode == 'en'
-                      ? 'Delete'
-                      : '删除',
+                  'Delete',
                 ),
               ),
             ],
@@ -433,17 +400,11 @@ class _RemoteMcpServersPageState extends State<RemoteMcpServersPage>
   String _healthLabel(String health) {
     switch (health) {
       case 'healthy':
-        return Localizations.localeOf(context).languageCode == 'en'
-            ? 'Connected'
-            : '连接正常';
+        return 'Connected';
       case 'error':
-        return Localizations.localeOf(context).languageCode == 'en'
-            ? 'Connection error'
-            : '连接异常';
+        return 'Connection error';
       default:
-        return Localizations.localeOf(context).languageCode == 'en'
-            ? 'Unknown'
-            : '状态未知';
+        return 'Unknown';
     }
   }
 }
@@ -463,12 +424,12 @@ class _InputField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     return TextField(
       controller: controller,
       focusNode: focusNode,
       style: TextStyle(fontSize: 15, color: palette.textPrimary),
-      decoration: omniSettingsInputDecoration(
+      decoration: clawbotSettingsInputDecoration(
         context,
         labelText: label,
         hintText: hint,
@@ -532,9 +493,7 @@ class _RemoteMcpServerEditorSheetState
     final endpoint = _endpointController.text.trim();
     if (name.isEmpty || endpoint.isEmpty) {
       showToast(
-        Localizations.localeOf(context).languageCode == 'en'
-            ? 'Please enter both name and address'
-            : '请填写名称和地址',
+        'Please enter both name and address',
         type: ToastType.error,
       );
       return;
@@ -563,7 +522,7 @@ class _RemoteMcpServerEditorSheetState
   Widget build(BuildContext context) {
     return Padding(
       padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
-      child: OmniGlassSheet(
+      child: ClawBotGlassSheet(
         child: SafeArea(
           top: false,
           child: SingleChildScrollView(
@@ -574,12 +533,8 @@ class _RemoteMcpServerEditorSheetState
               children: [
                 Text(
                   widget.server == null
-                      ? (Localizations.localeOf(context).languageCode == 'en'
-                            ? 'Add MCP Service'
-                            : '添加 MCP 服务')
-                      : (Localizations.localeOf(context).languageCode == 'en'
-                            ? 'Edit MCP Service'
-                            : '编辑 MCP 服务'),
+                      ? 'Add MCP Service'
+                      : 'Edit MCP Service',
                   style: const TextStyle(
                     fontSize: 17,
                     fontWeight: FontWeight.w600,
@@ -589,9 +544,7 @@ class _RemoteMcpServerEditorSheetState
                 _InputField(
                   controller: _nameController,
                   focusNode: _nameFocusNode,
-                  label: Localizations.localeOf(context).languageCode == 'en'
-                      ? 'Name'
-                      : '名称',
+                  label: 'Name',
                 ),
                 const SizedBox(height: 12),
                 _InputField(
@@ -602,26 +555,22 @@ class _RemoteMcpServerEditorSheetState
                 const SizedBox(height: 12),
                 _InputField(
                   controller: _tokenController,
-                  label: Localizations.localeOf(context).languageCode == 'en'
-                      ? 'Bearer Token (Optional)'
-                      : 'Bearer Token（可选）',
+                  label: 'Bearer Token (Optional)',
                 ),
                 const SizedBox(height: 14),
                 Row(
                   children: [
                     Expanded(
                       child: Text(
-                        Localizations.localeOf(context).languageCode == 'en'
-                            ? 'Enabled'
-                            : '启用',
+                        'Enabled',
                         style: TextStyle(
                           fontSize: 15,
                           fontWeight: FontWeight.w500,
-                          color: context.omniPalette.textPrimary,
+                          color: context.clawbotPalette.textPrimary,
                         ),
                       ),
                     ),
-                    OmniSettingsSwitch(
+                    ClawBotSettingsSwitch(
                       value: _enabled,
                       onToggle: (value) => setState(() => _enabled = value),
                     ),
@@ -633,9 +582,7 @@ class _RemoteMcpServerEditorSheetState
                   child: ElevatedButton(
                     onPressed: _submit,
                     child: Text(
-                      Localizations.localeOf(context).languageCode == 'en'
-                          ? 'Save'
-                          : '保存',
+                      'Save',
                     ),
                   ),
                 ),
@@ -657,7 +604,7 @@ class _MetaChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
       decoration: BoxDecoration(

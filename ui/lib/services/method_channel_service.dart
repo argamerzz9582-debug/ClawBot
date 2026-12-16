@@ -1,16 +1,16 @@
 import 'package:flutter/services.dart';
 import 'package:ui/core/router/go_router_manager.dart';
 
-/// Method Channel服务，用于原生与Flutter之间的路由通信
+/// Method Channel service for routing communication between native and Flutter
 class MethodChannelService {
   static const MethodChannel _channel = MethodChannel('ui_router_channel');
   
-  /// 初始化Method Channel服务
+  //Initialization of the Method Channel service
   static void initialize() {
     _channel.setMethodCallHandler(_handleMethodCall);
   }
   
-  /// 处理来自原生的方法调用
+  /// Dealing with method calls from native
   static Future<dynamic> _handleMethodCall(MethodCall call) async {
     try {
       switch (call.method) {
@@ -134,7 +134,7 @@ class MethodChannelService {
     };
   }
   
-  /// 处理返回上一页的方法调用
+  /// Deal with method calls that return to the previous page
   static Map<String, dynamic> _handlePop(dynamic arguments) {
     final result = arguments;
     final canPop = GoRouterManager.canPop();
@@ -153,7 +153,7 @@ class MethodChannelService {
     }
   }
   
-  /// 处理检查是否可以返回的方法调用
+  /// Handles the method call that checks for whether it can be returned
   static Map<String, dynamic> _handleCanPop() {
     final canPop = GoRouterManager.canPop();
     return {

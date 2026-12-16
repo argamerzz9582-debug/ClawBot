@@ -1,0 +1,572 @@
+{
+  "schema_version": "clawbot_flow.runtime-provenance.v1",
+  "adaptation_version": "clawbot-flow-namespace-en-v1",
+  "tree_digest_algorithm": "sha256(path-utf8 + NUL + lowercase-file-sha256-ascii + LF), paths sorted by UTF-8",
+  "archive": {
+    "format": "zip-deflate-level-9",
+    "timestamp_utc": "1980-01-01T00:00:00Z",
+    "entry_order": "utf-8-path-sort",
+    "unix_mode": "100644"
+  },
+  "clawbot_flow": {
+    "repository": "https://github.com/wuzw21/omniflow-exp.git",
+    "commit": "d453a47e55b6a2c30c99b54b56bbea9c4578de44",
+    "source_mode": "pinned-git-blobs",
+    "upstream_declared_sha256": "dc2017983a88cec51563804210a51fd25b47cf4d8a6f3c716401d0eef5c1a06f",
+    "source_package_tree_sha256": "7799917e09bf823c00d81b486482d2b1700696c38d38797b250f7999758202b8",
+    "source_tree_algorithm": "sha256(path-utf8 + NUL + lowercase-file-sha256-ascii + LF), paths sorted by UTF-8",
+    "adapted_package_tree_sha256": "09f43750b273aa1f394f62dcab0837cc6cc07200bad8c656be8c7431a979fda3",
+    "recognition_policy": "Preserve Han overlay vocabulary, action search arguments, and UI snapshots; localize only exact reviewed catalog metadata fields.",
+    "catalog_metadata_localization": {
+      "2026.08.06.1": [
+        {
+          "source": "order me a beverage / 帮我点一杯饮品",
+          "english": "Order a beverage"
+        },
+        {
+          "source": "Exact beverage to search, for example 拿铁、美式 or matcha latte.",
+          "english": "Exact beverage name to search for, such as latte, Americano, or matcha latte."
+        }
+      ],
+      "2026.08.06.2": [
+        {
+          "source": "order me a beverage / 帮我点一杯饮品",
+          "english": "Order a beverage"
+        },
+        {
+          "source": "Exact beverage to search, for example 拿铁、美式 or matcha latte.",
+          "english": "Exact beverage name to search for, such as latte, Americano, or matcha latte."
+        },
+        {
+          "source": "手动录制：美式到提交订单页",
+          "english": "Manually recorded: Americano to order review"
+        },
+        {
+          "source": "真机手动录制的美式咖啡流程；只导航到提交订单页，不提交、不支付。",
+          "english": "Real-device manually recorded Americano flow; navigates only to the order review page without submitting or paying."
+        }
+      ]
+    },
+    "files": [
+      {
+        "source": "config/paper_androidworld.json",
+        "packaged": "scripts/runtime/python/config/paper_androidworld.json",
+        "source_sha256": "137a8221c92d0a99ef04804350db9f6915de6789462300352a06933ee2ecd8c2",
+        "packaged_sha256": "86b34d53551d22124f8dc9035abb8d6e1f9bac939863f58f9fbdf35d1b930b45",
+        "transform": "clawbot-flow-namespace-en-v1"
+      },
+      {
+        "source": "omniflow/__init__.py",
+        "packaged": "scripts/runtime/python/clawbot_flow/__init__.py",
+        "source_sha256": "2e0893f460a6a8e52cf2f188db85db5606a0e4c18f72e481257b0c408880a591",
+        "packaged_sha256": "87d72283efd6366064540e1a4374bb61f2bfc26c7aaa90f93201c096f520bfb3",
+        "transform": "clawbot-flow-namespace-en-v1"
+      },
+      {
+        "source": "omniflow/bridge.py",
+        "packaged": "scripts/runtime/python/clawbot_flow/bridge.py",
+        "source_sha256": "fb8b76f216aec6b228bd9c5ba14aaa9304636b3760db3242f89e0a85710151fb",
+        "packaged_sha256": "369d0f49a1ebffd17f1dd156ce205976f36c5c3f1d2add7181a7b36331a12d98",
+        "transform": "clawbot-flow-namespace-en-v1"
+      },
+      {
+        "source": "omniflow/catalog/__init__.py",
+        "packaged": "scripts/runtime/python/clawbot_flow/catalog/__init__.py",
+        "source_sha256": "0b2bb97d9ed7fab115a220ef41ed0e64116053ee35bfc49b6259e4786bcf1fb4",
+        "packaged_sha256": "ed8afe39fc88420540f6388ae5e15ca560fdb2d6f7d0832110afaf4ecb548e76",
+        "transform": "clawbot-flow-namespace-en-v1"
+      },
+      {
+        "source": "omniflow/catalog/default.json",
+        "packaged": "scripts/runtime/python/clawbot_flow/catalog/default.json",
+        "source_sha256": "c755ea2d0e1c880828fc8fdbebbfdb82cc11a13f0df8f6d4510ad6a16efe41e5",
+        "packaged_sha256": "070f97bef61876632c7d437707dc0254d7f1eb67c45f1a0e6876037b2ab4e774",
+        "transform": "clawbot-flow-namespace-en-v1"
+      },
+      {
+        "source": "omniflow/catalog/releases/2026.08.06.1/function_store.json",
+        "packaged": "scripts/runtime/python/clawbot_flow/catalog/releases/2026.08.06.1/function_store.json",
+        "source_sha256": "650215236dc9a9932e7055d5819228b6f2a611a0b7e3bfda2fe3cef2a5d9b4f1",
+        "packaged_sha256": "189c69a307899100f22eaaa9b6a60e0d97bb03d74c2a5b078b78d6aca7e31951",
+        "transform": "clawbot-flow-namespace-en-v1+catalog-metadata-en-v1"
+      },
+      {
+        "source": "omniflow/catalog/releases/2026.08.06.1/manifest.json",
+        "packaged": "scripts/runtime/python/clawbot_flow/catalog/releases/2026.08.06.1/manifest.json",
+        "source_sha256": "5a0c8a16f8988066068d5593b5ee517680b7fbeefb37c27d2876e044becff6ec",
+        "packaged_sha256": "2e0fab39c03a6d0715b501225bb05c22b44c1b229c4b6deed988052848bcc159",
+        "transform": "clawbot-flow-namespace-en-v1+catalog-digest-v1"
+      },
+      {
+        "source": "omniflow/catalog/releases/2026.08.06.1/states.json.xz.b64",
+        "packaged": "scripts/runtime/python/clawbot_flow/catalog/releases/2026.08.06.1/states.json.xz.b64",
+        "source_sha256": "a13506bb7cdf4f7593d33fbb43cd22103af3061a09c18a40bc3a6e22e50c36de",
+        "packaged_sha256": "a13506bb7cdf4f7593d33fbb43cd22103af3061a09c18a40bc3a6e22e50c36de",
+        "transform": "byte-pinned"
+      },
+      {
+        "source": "omniflow/catalog/releases/2026.08.06.2/function_store.json",
+        "packaged": "scripts/runtime/python/clawbot_flow/catalog/releases/2026.08.06.2/function_store.json",
+        "source_sha256": "d88b5aa8c57f7c42f385c8a71d98076f2aa1e7a6c7236bddfad3d462f53312e3",
+        "packaged_sha256": "47c2113d8fdc25aff42a0958f7f853f7a4fee0c84546d28c89479b0e850a56b3",
+        "transform": "clawbot-flow-namespace-en-v1+catalog-metadata-en-v1"
+      },
+      {
+        "source": "omniflow/catalog/releases/2026.08.06.2/manifest.json",
+        "packaged": "scripts/runtime/python/clawbot_flow/catalog/releases/2026.08.06.2/manifest.json",
+        "source_sha256": "d744fd8e1d9b88aa81a7ca2c025c27bbf9363df544f5e271444ff2a29e252ffa",
+        "packaged_sha256": "5009adf4ba9dfea45199bb3624eb01bc044bc1d764a709f91f36230249a300a3",
+        "transform": "clawbot-flow-namespace-en-v1+catalog-digest-v1"
+      },
+      {
+        "source": "omniflow/catalog/releases/2026.08.06.2/states.json.xz.b64",
+        "packaged": "scripts/runtime/python/clawbot_flow/catalog/releases/2026.08.06.2/states.json.xz.b64",
+        "source_sha256": "533f21957199090e31c9ae6eaa87309358676aefa19198da3c3322c2f372a124",
+        "packaged_sha256": "533f21957199090e31c9ae6eaa87309358676aefa19198da3c3322c2f372a124",
+        "transform": "byte-pinned"
+      },
+      {
+        "source": "omniflow/catalog/store.py",
+        "packaged": "scripts/runtime/python/clawbot_flow/catalog/store.py",
+        "source_sha256": "84b058f54fc6174a52604faa9530e38e9879e2c035ee6fb2abff97d703ed6f2e",
+        "packaged_sha256": "da22448f9e1f708211576e5221cd5b79a9236c48c676558f9eef759d6c13d839",
+        "transform": "clawbot-flow-namespace-en-v1"
+      },
+      {
+        "source": "omniflow/core/__init__.py",
+        "packaged": "scripts/runtime/python/clawbot_flow/core/__init__.py",
+        "source_sha256": "9d7a4dd1234b1c34d03ddf1e303b6b3ee6c9b63e067cb1c47c95fb718e1ae6b7",
+        "packaged_sha256": "9d7a4dd1234b1c34d03ddf1e303b6b3ee6c9b63e067cb1c47c95fb718e1ae6b7",
+        "transform": "byte-pinned"
+      },
+      {
+        "source": "omniflow/core/config.py",
+        "packaged": "scripts/runtime/python/clawbot_flow/core/config.py",
+        "source_sha256": "5beb98be7936dc84c8c4520d7b0f65fa732493005059eb8dd2aa4e1022cdc452",
+        "packaged_sha256": "7e6b9e013642106c51813f63fca272418765d7eb76f8c2ef9d8b55c080293aed",
+        "transform": "clawbot-flow-namespace-en-v1"
+      },
+      {
+        "source": "omniflow/core/model.py",
+        "packaged": "scripts/runtime/python/clawbot_flow/core/model.py",
+        "source_sha256": "a91257f1f05251a4f1b3bddacc46d8bf51b6d9e4dde584472e63af1b500b7e6c",
+        "packaged_sha256": "a91257f1f05251a4f1b3bddacc46d8bf51b6d9e4dde584472e63af1b500b7e6c",
+        "transform": "byte-pinned"
+      },
+      {
+        "source": "omniflow/core/schemas.py",
+        "packaged": "scripts/runtime/python/clawbot_flow/core/schemas.py",
+        "source_sha256": "31ac81400998716bdbcdc672bb9323e550feed3ee7dc87122e1f94bd1851413e",
+        "packaged_sha256": "ca53d4d3981e0a5cedb5c475177b8a540202aea5b2d4586bedcbaadd03376803",
+        "transform": "clawbot-flow-namespace-en-v1"
+      },
+      {
+        "source": "omniflow/core/trajectory.py",
+        "packaged": "scripts/runtime/python/clawbot_flow/core/trajectory.py",
+        "source_sha256": "1b0a240324b1c5770e764f7bd6623061d1e666ad43f80d68f0b50c4855cddf0c",
+        "packaged_sha256": "770515901a4b808de467df7514a912bb53b1c217028c11b4e8bb3d4f1e195589",
+        "transform": "clawbot-flow-namespace-en-v1"
+      },
+      {
+        "source": "omniflow/functions/__init__.py",
+        "packaged": "scripts/runtime/python/clawbot_flow/functions/__init__.py",
+        "source_sha256": "24fb4540fe38829729c55ca6aa245b69e224d10d9e755031b3bf2d28e7b31002",
+        "packaged_sha256": "24fb4540fe38829729c55ca6aa245b69e224d10d9e755031b3bf2d28e7b31002",
+        "transform": "byte-pinned"
+      },
+      {
+        "source": "omniflow/functions/assets.py",
+        "packaged": "scripts/runtime/python/clawbot_flow/functions/assets.py",
+        "source_sha256": "eb6ad953c5561ba9a60e41aa1374f5522700f8e2e98f3449e5d4aed40125ba30",
+        "packaged_sha256": "3d4f807102bd116f92281863d95014ae97e435c4b45c568d61c7fbf842df084b",
+        "transform": "clawbot-flow-namespace-en-v1"
+      },
+      {
+        "source": "omniflow/functions/recall.py",
+        "packaged": "scripts/runtime/python/clawbot_flow/functions/recall.py",
+        "source_sha256": "5361734fa6c1782b189ae100ef7bcca86a37de443807eb1203928ed583e2610a",
+        "packaged_sha256": "d5bbebbd40d7b895e914b447a762952ad184b05df8f40cac5fea42dffb2d9d0c",
+        "transform": "clawbot-flow-namespace-en-v1"
+      },
+      {
+        "source": "omniflow/runlog.py",
+        "packaged": "scripts/runtime/python/clawbot_flow/runlog.py",
+        "source_sha256": "581b095fa979710d655f9f4c078d5ba403de0094ed1e72cb56dbfb9bf2c1a422",
+        "packaged_sha256": "73efa30242c90730c511b0c51a370a27a6017888f7fccca55dc2bdf53738d92d",
+        "transform": "clawbot-flow-namespace-en-v1"
+      },
+      {
+        "source": "omniflow/runtime/__init__.py",
+        "packaged": "scripts/runtime/python/clawbot_flow/runtime/__init__.py",
+        "source_sha256": "921e1f556f47d6bfde2e464c26b17f4c5cb4efa585f8cd388dfc0474c76545b5",
+        "packaged_sha256": "9c9202e517df7d4c3af3a87214b219d4c1767af5d3954b12caa8412c91ad04f6",
+        "transform": "clawbot-flow-namespace-en-v1"
+      },
+      {
+        "source": "omniflow/runtime/checker.py",
+        "packaged": "scripts/runtime/python/clawbot_flow/runtime/checker.py",
+        "source_sha256": "a791bb157c3c7741269e566656d559ec6ec79d445511bdda0d32e346c6cf5877",
+        "packaged_sha256": "ae605b54923d79fd79746f7b22f5e2b80f3cb94ad0a64c6b48c5e0bd048ed100",
+        "transform": "clawbot-flow-namespace-en-v1"
+      },
+      {
+        "source": "omniflow/runtime/core.py",
+        "packaged": "scripts/runtime/python/clawbot_flow/runtime/core.py",
+        "source_sha256": "d0b5b38afe806774d6d64d29b2f36fea37a4bdc07f485494d23904492a828b2e",
+        "packaged_sha256": "ad9aa412f263ba25d8fd002a5235c4f8aaea8b400c4e2a83819a685797c79bc7",
+        "transform": "clawbot-flow-namespace-en-v1"
+      },
+      {
+        "source": "omniflow/runtime/engine.py",
+        "packaged": "scripts/runtime/python/clawbot_flow/runtime/engine.py",
+        "source_sha256": "f49c1c2ba4e284e942e636ac5477c3c0852c163e30a174ffb37426411ab76397",
+        "packaged_sha256": "0e63da2a1e043d6994da07861c03a4b3f332669460642e28f4c61f5f5abd074b",
+        "transform": "clawbot-flow-namespace-en-v1"
+      },
+      {
+        "source": "omniflow/runtime/execution.py",
+        "packaged": "scripts/runtime/python/clawbot_flow/runtime/execution.py",
+        "source_sha256": "347b0faa2901229c7b65fedbf11e56d78cb781a5571d92a53e8cafe198bbac9d",
+        "packaged_sha256": "5668236c927a2af1329413f78dfcd87f1af1f01f99347131cedc70499b61b776",
+        "transform": "clawbot-flow-namespace-en-v1"
+      },
+      {
+        "source": "omniflow/runtime/semantic_grounding.py",
+        "packaged": "scripts/runtime/python/clawbot_flow/runtime/semantic_grounding.py",
+        "source_sha256": "eef292189fdc508d087ac16e133f8ffe74abe95b8a744b16b1199aad5ebaf388",
+        "packaged_sha256": "0b530c9c3990938a4efd964d2f1b990994859cd2601fc5a6cea11a5549c62c59",
+        "transform": "clawbot-flow-namespace-en-v1"
+      },
+      {
+        "source": "omniflow/transfer/__init__.py",
+        "packaged": "scripts/runtime/python/clawbot_flow/transfer/__init__.py",
+        "source_sha256": "439b5523ec94b30d4290cef313f9126c9a6ed33969f9100935c495f0d145c868",
+        "packaged_sha256": "439b5523ec94b30d4290cef313f9126c9a6ed33969f9100935c495f0d145c868",
+        "transform": "byte-pinned"
+      },
+      {
+        "source": "omniflow/transfer/page_embedding.py",
+        "packaged": "scripts/runtime/python/clawbot_flow/transfer/page_embedding.py",
+        "source_sha256": "101f034c32e273486143b674ca7f88dbbaf92dc875bb87e4f1fd9300292a01ee",
+        "packaged_sha256": "1a26f76872677acf3d2f72031daa1a7596ae426204c3a8288f147ec508127b02",
+        "transform": "clawbot-flow-namespace-en-v1"
+      },
+      {
+        "source": "omniflow/transfer/runtime.py",
+        "packaged": "scripts/runtime/python/clawbot_flow/transfer/runtime.py",
+        "source_sha256": "62de26453d9a36c154f12bafa3a5ee671295c85aff0aec011d455d93bc91b54e",
+        "packaged_sha256": "f6cf668ad2e965f4af1b98580040777863c1f7739e2444440be2525059d15ce6",
+        "transform": "clawbot-flow-namespace-en-v1"
+      },
+      {
+        "source": "omniflow/vlm/__init__.py",
+        "packaged": "scripts/runtime/python/clawbot_flow/vlm/__init__.py",
+        "source_sha256": "36750ff588af4b84b2e76d81a74f6d1f5b22a9c60c8cada0b08928e044df4842",
+        "packaged_sha256": "36750ff588af4b84b2e76d81a74f6d1f5b22a9c60c8cada0b08928e044df4842",
+        "transform": "byte-pinned"
+      },
+      {
+        "source": "omniflow/vlm/context.py",
+        "packaged": "scripts/runtime/python/clawbot_flow/vlm/context.py",
+        "source_sha256": "867bf682952946d1eb83083223b66deaf30358606a6cbc9a3cdeb4474ef048ea",
+        "packaged_sha256": "867bf682952946d1eb83083223b66deaf30358606a6cbc9a3cdeb4474ef048ea",
+        "transform": "byte-pinned"
+      },
+      {
+        "source": "omniflow/vlm/model_config.py",
+        "packaged": "scripts/runtime/python/clawbot_flow/vlm/model_config.py",
+        "source_sha256": "5764d383dd1033b74a46a98c6ce16d91a20b8e02d645c824a0d8e706c83ba193",
+        "packaged_sha256": "444cddeb32cc3146a8e21b7cbe4641719b6b49e5b350648de095823899ed5277",
+        "transform": "clawbot-flow-namespace-en-v1"
+      },
+      {
+        "source": "omniflow/vlm/planner.py",
+        "packaged": "scripts/runtime/python/clawbot_flow/vlm/planner.py",
+        "source_sha256": "b9f13db90e8a915b82b36a6eb1fd550da8b3b061318e36e1f48dfaab6257cbd7",
+        "packaged_sha256": "f19486cc019bd4e0c3ca9aaeaf6ef010283714b1ac994cb32cf4eeebf6c6ca12",
+        "transform": "clawbot-flow-namespace-en-v1"
+      },
+      {
+        "source": "omniflow/vlm/usage.py",
+        "packaged": "scripts/runtime/python/clawbot_flow/vlm/usage.py",
+        "source_sha256": "3a9b5c7e395e3de32ca5156d62315c5087e2ae7f13d9224a9e969a6fdb49a5a1",
+        "packaged_sha256": "3a9b5c7e395e3de32ca5156d62315c5087e2ae7f13d9224a9e969a6fdb49a5a1",
+        "transform": "byte-pinned"
+      },
+      {
+        "source": "omniflow/vlm_coordinates.py",
+        "packaged": "scripts/runtime/python/clawbot_flow/vlm_coordinates.py",
+        "source_sha256": "39c98b94f803f03e8a75287f5c86d40ae440d6783c04bbdcd92af7be046f0827",
+        "packaged_sha256": "39c98b94f803f03e8a75287f5c86d40ae440d6783c04bbdcd92af7be046f0827",
+        "transform": "byte-pinned"
+      }
+    ]
+  },
+  "omnitransfer": {
+    "repository": "https://github.com/wuzw21/OmniTransfer.git",
+    "commit": "dd32c7d57b342335e2f5755cd2491febe3138ec9",
+    "source_mode": "pinned-git-blobs",
+    "upstream_declared_sha256": "5792884b6606af2b6d59d75acc9d8e2f0ba6bb0c48b132266c36ec6fc99e3345",
+    "checkpoint": "checkpoints/omnitransfer_unified_association_v1_20260819/relation_slots_l3_h64_seed17.npz",
+    "checkpoint_sha256": "c262f03c32c4b88d2933323fe2b33007281224ef1a8aae1418a9844d354de232",
+    "files": [
+      {
+        "source": "src/omnitransfer/__init__.py",
+        "packaged": "scripts/runtime/.runtime/omnitransfer/src/omnitransfer/__init__.py",
+        "source_sha256": "1ac3be83bef62b2f0c3bc32028dbea5b63839ffc4edbd4d8a28c9f855ea348fe",
+        "packaged_sha256": "1ac3be83bef62b2f0c3bc32028dbea5b63839ffc4edbd4d8a28c9f855ea348fe",
+        "transform": "byte-pinned"
+      },
+      {
+        "source": "src/omnitransfer/checkpoints/omnitransfer_unified_association_v1_20260819/relation_slots_l3_h64_seed17.npz",
+        "packaged": "scripts/runtime/.runtime/omnitransfer/src/omnitransfer/checkpoints/omnitransfer_unified_association_v1_20260819/relation_slots_l3_h64_seed17.npz",
+        "source_sha256": "c262f03c32c4b88d2933323fe2b33007281224ef1a8aae1418a9844d354de232",
+        "packaged_sha256": "c262f03c32c4b88d2933323fe2b33007281224ef1a8aae1418a9844d354de232",
+        "transform": "byte-pinned"
+      },
+      {
+        "source": "src/omnitransfer/learned_matcher.py",
+        "packaged": "scripts/runtime/.runtime/omnitransfer/src/omnitransfer/learned_matcher.py",
+        "source_sha256": "e6682570953a57d89da95e807bb2436b4383a3040d6bfdc8f0a111ff464203bb",
+        "packaged_sha256": "e6682570953a57d89da95e807bb2436b4383a3040d6bfdc8f0a111ff464203bb",
+        "transform": "byte-pinned"
+      },
+      {
+        "source": "src/omnitransfer/numpy_v9_matcher.py",
+        "packaged": "scripts/runtime/.runtime/omnitransfer/src/omnitransfer/numpy_v9_matcher.py",
+        "source_sha256": "8084502e2b8196b81d0216bba1ba3fc77f0cb4103165093832de30a79b0df97e",
+        "packaged_sha256": "8084502e2b8196b81d0216bba1ba3fc77f0cb4103165093832de30a79b0df97e",
+        "transform": "byte-pinned"
+      },
+      {
+        "source": "src/omnitransfer/page_embedding.py",
+        "packaged": "scripts/runtime/.runtime/omnitransfer/src/omnitransfer/page_embedding.py",
+        "source_sha256": "9535a1a4f384fbee739d14a9eb1fa221fb79380a3ff02c5f6fbf45c69a450043",
+        "packaged_sha256": "9535a1a4f384fbee739d14a9eb1fa221fb79380a3ff02c5f6fbf45c69a450043",
+        "transform": "byte-pinned"
+      },
+      {
+        "source": "src/omnitransfer/runtime.py",
+        "packaged": "scripts/runtime/.runtime/omnitransfer/src/omnitransfer/runtime.py",
+        "source_sha256": "03f7c0abefc841d8dbe03323af23a6a70d92242b7c2ed24433eda8740c2ab52a",
+        "packaged_sha256": "03f7c0abefc841d8dbe03323af23a6a70d92242b7c2ed24433eda8740c2ab52a",
+        "transform": "byte-pinned"
+      },
+      {
+        "source": "src/omnitransfer/ui_graph.py",
+        "packaged": "scripts/runtime/.runtime/omnitransfer/src/omnitransfer/ui_graph.py",
+        "source_sha256": "daef270671fdd278c3905259547a26ee8acdf90b820e41fc7d0c673609a2d1be",
+        "packaged_sha256": "daef270671fdd278c3905259547a26ee8acdf90b820e41fc7d0c673609a2d1be",
+        "transform": "byte-pinned"
+      },
+      {
+        "source": "src/omnitransfer/unified_alignment.py",
+        "packaged": "scripts/runtime/.runtime/omnitransfer/src/omnitransfer/unified_alignment.py",
+        "source_sha256": "0484456c0407c84170fd301bab5f1c396c6df0320e65c12c34422afd382b6a34",
+        "packaged_sha256": "0484456c0407c84170fd301bab5f1c396c6df0320e65c12c34422afd382b6a34",
+        "transform": "byte-pinned"
+      },
+      {
+        "source": "src/omnitransfer/visual_descriptor.py",
+        "packaged": "scripts/runtime/.runtime/omnitransfer/src/omnitransfer/visual_descriptor.py",
+        "source_sha256": "4af3892178981a202b8a4a8c646b5decb827284af234391cee8db29e83c830e2",
+        "packaged_sha256": "4af3892178981a202b8a4a8c646b5decb827284af234391cee8db29e83c830e2",
+        "transform": "byte-pinned"
+      }
+    ]
+  },
+  "vendor": {
+    "distribution": "json_repair",
+    "version": "0.61.7",
+    "verification": "wheel-RECORD-sha256-and-size",
+    "tree_sha256": "5ee6e7850ffe4455900a1ad0df3943e8f5424cbac288120b128e7ad8d59eef02",
+    "files": [
+      {
+        "packaged": "vendor/site-packages/json_repair-0.61.7.dist-info/METADATA",
+        "sha256": "8f2e17836aba70a178c2d3bf2720ae9b0e4bb45829a24270bfdfd05291223529"
+      },
+      {
+        "packaged": "vendor/site-packages/json_repair-0.61.7.dist-info/RECORD",
+        "sha256": "683ca0d4a977603293043a13fc1a1a1f39dccf3fbc817cd3aa5d358f0e7682db"
+      },
+      {
+        "packaged": "vendor/site-packages/json_repair-0.61.7.dist-info/WHEEL",
+        "sha256": "2b6eb4118ce7cd7b09601406aa623c553c4476265836f0d9c16f5c061f7efcc0"
+      },
+      {
+        "packaged": "vendor/site-packages/json_repair-0.61.7.dist-info/entry_points.txt",
+        "sha256": "48d7e07b7ccf48ff804aaae2614f6bdcd00f69776c798afb7223cc29d576b92c"
+      },
+      {
+        "packaged": "vendor/site-packages/json_repair-0.61.7.dist-info/licenses/LICENSE",
+        "sha256": "c2b8d0a3c32136b34289c5ed31edcc1e64be7f1f00990935b9ef004308a2155f"
+      },
+      {
+        "packaged": "vendor/site-packages/json_repair-0.61.7.dist-info/top_level.txt",
+        "sha256": "efe559c193760a007f9f436548b93eac450587cba0db594449bb1b94e62e66ac"
+      },
+      {
+        "packaged": "vendor/site-packages/json_repair/__init__.py",
+        "sha256": "b628a8b9e43ee7c9ac23a19fedcd23fd1c4faad3f13f5940277e4a838a228182"
+      },
+      {
+        "packaged": "vendor/site-packages/json_repair/__main__.py",
+        "sha256": "09446d7ec0ac08fcdc6e07e031e1555413a9a0715aaebf54d4689b8a1f5f8850"
+      },
+      {
+        "packaged": "vendor/site-packages/json_repair/json_parser.py",
+        "sha256": "36c162e20aad71031e28c8e759a788763559242841a7e63d0ef4178e7ed2b1fb"
+      },
+      {
+        "packaged": "vendor/site-packages/json_repair/json_repair.py",
+        "sha256": "b3be45deaaa74e39b879358e9070dd47df384564280ff4ee7be035efe27eac5a"
+      },
+      {
+        "packaged": "vendor/site-packages/json_repair/parse_array.py",
+        "sha256": "1b8e43ae1c9e05878837f5693c200ae3dafbc26c6cd32bb2c2b6061f82029793"
+      },
+      {
+        "packaged": "vendor/site-packages/json_repair/parse_comment.py",
+        "sha256": "961d8efe23a0c58a88951a1ad36c01503c231c75bacef8953ffd185cab7bad7e"
+      },
+      {
+        "packaged": "vendor/site-packages/json_repair/parse_number.py",
+        "sha256": "8feb584a741b5ce544364e1a24478d63ac1f0065048e02f3433e53e4d9efba3d"
+      },
+      {
+        "packaged": "vendor/site-packages/json_repair/parse_object.py",
+        "sha256": "b9e3cac3a7202eb7c2880002d4461a7b35407621cfeffd6b314cdc77f8af58fb"
+      },
+      {
+        "packaged": "vendor/site-packages/json_repair/parse_string.py",
+        "sha256": "a89f4313baa1f63b549abf158db5eeaadf094af3ef60a67b1d27033d06f73eec"
+      },
+      {
+        "packaged": "vendor/site-packages/json_repair/parse_string_helpers/__init__.py",
+        "sha256": "147c8c7c55a20ac7ff9b056c20371d94a90c01f9a69f6e1e481e6ec19ec4bfe5"
+      },
+      {
+        "packaged": "vendor/site-packages/json_repair/parse_string_helpers/object_value_context.py",
+        "sha256": "79ae7c810f687c2ceec60c0ca795f7fadb4ee2283086116225d09f3f78142987"
+      },
+      {
+        "packaged": "vendor/site-packages/json_repair/parse_string_helpers/parse_boolean_or_null.py",
+        "sha256": "a46987d50013065b3bd244ef52526fe05f0d88f68159cc868512f4dec4ce9eda"
+      },
+      {
+        "packaged": "vendor/site-packages/json_repair/parse_string_helpers/parse_json_llm_block.py",
+        "sha256": "c0f4a6fbc458df4124f07c738c290246d74bab8f827b3f8f241def3a4fef3f7c"
+      },
+      {
+        "packaged": "vendor/site-packages/json_repair/parser_parenthesized.py",
+        "sha256": "9dd91b0d809da3a66395c7bcad97563ac9145975f7752c949d02cedc38ca67b7"
+      },
+      {
+        "packaged": "vendor/site-packages/json_repair/parser_schema.py",
+        "sha256": "3658a2b84ebb063f87d214623f06adda240ec32c5e5c498b75e0d317d2bcfc58"
+      },
+      {
+        "packaged": "vendor/site-packages/json_repair/py.typed",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "packaged": "vendor/site-packages/json_repair/schema_repair.py",
+        "sha256": "07a954879c3c823cd9ac9f9a1075560797af471a8a22ada6eb040ab87086ef1c"
+      },
+      {
+        "packaged": "vendor/site-packages/json_repair/utils/__init__.py",
+        "sha256": "a60f2baac1ce87f3271604d46f939ada9f0b0ea67283bb4f1021aa0baad2cf28"
+      },
+      {
+        "packaged": "vendor/site-packages/json_repair/utils/constants.py",
+        "sha256": "32dbf11e1702ab78e98084e12d43e3987ee755e5d2aba1e31c3c90067b635726"
+      },
+      {
+        "packaged": "vendor/site-packages/json_repair/utils/json_context.py",
+        "sha256": "b37e94a9fc4fc6a6fbb3d2d12d77fcfa8f94a30dd241666001ae14c1703be147"
+      },
+      {
+        "packaged": "vendor/site-packages/json_repair/utils/object_comparer.py",
+        "sha256": "78aa488bda4c8ad6774ff5f58080e566fd3e68fbaf66ac524e98632180fef32b"
+      },
+      {
+        "packaged": "vendor/site-packages/json_repair/utils/pattern_properties.py",
+        "sha256": "f632acb87da3ae79a6d01141d3cb9675536958fe20752f7a0dbcc2ded09cfb38"
+      },
+      {
+        "packaged": "vendor/site-packages/json_repair/utils/string_file_wrapper.py",
+        "sha256": "0bd19f6eff0e26051c21a6052cc777ef6a4a3bdf5e8f1a480bd40b74fa441eeb"
+      }
+    ]
+  },
+  "schema_overlays": [
+    {
+      "source": "plugins/clawbot-flow/schemas/oob/README.md",
+      "packaged": "scripts/runtime/python/schemas/oob/README.md",
+      "sha256": "5673f231d352936e755db421f4c95264138d11a5ab511037699b642afbe4bb60",
+      "owner": "clawbot-repository-overlay"
+    },
+    {
+      "source": "plugins/clawbot-flow/schemas/oob/clawbot_flow_android_bridge.v2.json",
+      "packaged": "scripts/runtime/python/schemas/oob/clawbot_flow_android_bridge.v2.json",
+      "sha256": "bd51a5de23a472f227aea3b65e3c01fc6e975bc802797dfec0071e9a7e31baa8",
+      "owner": "clawbot-repository-overlay"
+    },
+    {
+      "source": "plugins/clawbot-flow/schemas/oob/clawbot_flow_canonical_run_log.v1.json",
+      "packaged": "scripts/runtime/python/schemas/oob/clawbot_flow_canonical_run_log.v1.json",
+      "sha256": "4181c61e6ea0fcffb595e6467d46bd26127f817040fdcd1865bf6f8766d6e596",
+      "owner": "clawbot-repository-overlay"
+    },
+    {
+      "source": "plugins/clawbot-flow/schemas/oob/clawbot_flow_checker_rule.v2.json",
+      "packaged": "scripts/runtime/python/schemas/oob/clawbot_flow_checker_rule.v2.json",
+      "sha256": "bb7b7982cea2a8816ec87899a84abba05f2f10d803fe0c87653711091270cf14",
+      "owner": "clawbot-repository-overlay"
+    },
+    {
+      "source": "plugins/clawbot-flow/schemas/oob/clawbot_flow_function.v2.json",
+      "packaged": "scripts/runtime/python/schemas/oob/clawbot_flow_function.v2.json",
+      "sha256": "1e477f90cf6f4e147310e3d97720fc5878844a7842e2da4b84784dd1f5370470",
+      "owner": "clawbot-repository-overlay"
+    },
+    {
+      "source": "plugins/clawbot-flow/schemas/oob/clawbot_flow_run_log.v1.json",
+      "packaged": "scripts/runtime/python/schemas/oob/clawbot_flow_run_log.v1.json",
+      "sha256": "aa7db0b16294d7f4c7cbd48a45bb4e2938dc0e7e2bd18ec5833b4501cf94545b",
+      "owner": "clawbot-repository-overlay"
+    },
+    {
+      "source": "plugins/clawbot-flow/schemas/oob/oob_canonical_actions.v1.json",
+      "packaged": "scripts/runtime/python/schemas/oob/oob_canonical_actions.v1.json",
+      "sha256": "b05dc01bea758a9240cd07853925760e64e8cc38fe86fe0cc1d3908648268fac",
+      "owner": "clawbot-repository-overlay"
+    }
+  ],
+  "component_overlays": [
+    {
+      "source": "plugins/clawbot-flow/INSTALL_DIR.json",
+      "packaged": "INSTALL_DIR.json",
+      "sha256": "7aea007d7389b062e90c75ca7c72dc2ee099b04c7f8db5702b8d510b29a2f272",
+      "owner": "clawbot-repository-overlay"
+    },
+    {
+      "source": "plugins/clawbot-flow/README.md",
+      "packaged": "README.md",
+      "sha256": "f702d0240ec3e4f10500802c0c8bcab7e05e46412232f0dc88415f6307912bbb",
+      "owner": "clawbot-repository-overlay"
+    },
+    {
+      "source": "plugins/clawbot-flow/runtime-skill/clawbot-flow-gui-runtime/SKILL.md",
+      "packaged": "SKILL.md",
+      "sha256": "3dde17c3049b713423e2f1f7a38a7295998fb76a939c8faec13b2115ff303ece",
+      "owner": "clawbot-repository-overlay"
+    },
+    {
+      "source": "plugins/clawbot-flow/component.json",
+      "packaged": "component.json",
+      "sha256": "72ead7d89e38b93b686c1b0646f734d8320f1f9ed0b8696b573d09d681439d1e",
+      "owner": "clawbot-repository-overlay"
+    }
+  ]
+}

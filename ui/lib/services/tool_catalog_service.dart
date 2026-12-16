@@ -46,14 +46,14 @@ class CatalogServer {
 /// Configuration catalog, not the active ACP session's negotiated tool set.
 class ToolCatalogService {
   static Future<List<CatalogTool>> localTools() async {
-    final rows = await const MethodChannel('cn.com.omnimind.bot/PluginPlatform')
+    final rows = await const MethodChannel('com.clawbot.ai/PluginPlatform')
         .invokeListMethod<dynamic>('listTools');
     return (rows ?? []).map((row) => CatalogTool.fromMap(row as Map)).toList();
   }
 
   static Future<List<CatalogServer>> remoteTools() async {
     final rows = await const MethodChannel(
-      'cn.com.omnimind.bot/RemoteMcpConfig',
+      'com.clawbot.ai/RemoteMcpConfig',
     ).invokeListMethod<dynamic>('listToolCatalog');
     return (rows ?? [])
         .map((row) => CatalogServer.fromMap(row as Map))

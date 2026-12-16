@@ -15,12 +15,12 @@ class AppThemeController extends StateNotifier<AppThemeMode> {
     if (state == mode) {
       return;
     }
-    // 只更新 Flutter 端 state(由 MaterialApp.themeAnimationDuration 平滑过渡)+
-    // 持久化存储(供下次冷启动时 App.onCreate -> applyStoredApplicationNightMode
-    // 与 StartupThemeResolver.resolveSplashTheme 读到新值)。
-    // 运行期不调用原生 applyThemeMode:UiModeManager.setApplicationNightMode /
-    // AppCompatDelegate.setDefaultNightMode 会触发 Activity 重建,FlutterView
-    // 重建期间 windowBackground 抢屏,这正是切换瞬间整屏闪黑的根因。
+    // Update only Flutter end state (smooth transition by MaterialApp.themeAnimationDuration)+
+    // Persistent storage (for the next cold start App.onCreate -> applyStoredApplicationNightMode
+    // Read the new value with StartupThemeResolver.resolveSplashTheme).
+    // Run-time does not call native applyThemeMode:UiModeManager.setApplicationNightMode /
+    // AppCompatDelegate.setDefaultNightMode It triggers the activity reconstruction, FlutterView.
+    // During the reconstruction, windowBackground grab the screen, which is the root cause of the black flash of the whole screen.
     state = mode;
     await StorageService.setThemeMode(mode);
   }

@@ -14,7 +14,7 @@ with agent_database_snapshot(serial) as db:
     sessions={json.loads(p).get('streamMeta',{}).get('sessionId') for p, in db.execute('SELECT payloadJson FROM agent_conversation_entries WHERE conversationId=? AND id>? AND id<?',(conversation,start,end))}
     assert len(sessions)==1 and None not in sessions,'Missing or mixed session identity'
     session=sessions.pop()
-xml=subprocess.check_output(['adb','-s',serial,'exec-out','run-as','cn.com.omnimind.bot','cat','shared_prefs/acp_agent_profiles.xml'],timeout=15)
+xml=subprocess.check_output(['adb','-s',serial,'exec-out','run-as','com.clawbot.ai','cat','shared_prefs/acp_agent_profiles.xml'],timeout=15)
 values=[json.loads(n.text) for n in E.fromstring(xml) if n.get('name')=='session_config:'+session]
 assert len(values)==1 and values[0].get('reasoning_effort')==effort,'ACP session configuration not persisted as expected'
 print(json.dumps({'passed':True,'marker':marker,'sessionId':session,'reasoningEffort':effort}))

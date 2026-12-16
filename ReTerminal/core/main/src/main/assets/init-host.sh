@@ -1,4 +1,4 @@
-TERMINAL_DISTRIBUTION=${OMNIBOT_TERMINAL_DISTRIBUTION:-alpine}
+TERMINAL_DISTRIBUTION=${CLAWBOT_TERMINAL_DISTRIBUTION:-alpine}
 case "$TERMINAL_DISTRIBUTION" in
   ubuntu) ;;
   *) TERMINAL_DISTRIBUTION=alpine ;;
@@ -6,8 +6,8 @@ esac
 
 ROOTFS_DIR=$PREFIX/local/$TERMINAL_DISTRIBUTION
 ROOTFS_ARCHIVE=$PREFIX/files/$TERMINAL_DISTRIBUTION.tar.gz
-ROOTFS_READY_MARKER=$ROOTFS_DIR/.omnibot-rootfs-ready
-ROOTFS_LOCK_DIR=$PREFIX/local/.omnibot-rootfs-lock-$TERMINAL_DISTRIBUTION
+ROOTFS_READY_MARKER=$ROOTFS_DIR/.clawbot-rootfs-ready
+ROOTFS_LOCK_DIR=$PREFIX/local/.clawbot-rootfs-lock-$TERMINAL_DISTRIBUTION
 ROOTFS_LOCK_HELD=0
 ACTIVE_CHILD_PID=
 
@@ -117,7 +117,7 @@ mark_rootfs_ready() {
 
 # Maintenance may only enter an existing distribution. Carry this constraint
 # into the shell as well: the rootfs can change after the host's readiness check.
-if [ "${OMNIBOT_TERMINAL_NO_INSTALL:-0}" = "1" ]; then
+if [ "${CLAWBOT_TERMINAL_NO_INSTALL:-0}" = "1" ]; then
     if [ ! -d "$ROOTFS_DIR" ] || ! rootfs_has_minimum_layout ||
         { [ ! -f "$ROOTFS_READY_MARKER" ] && ! rootfs_has_legacy_layout; }; then
         echo "Terminal maintenance requires an installed $TERMINAL_DISTRIBUTION rootfs." >&2
@@ -153,7 +153,7 @@ for sofile in "$PREFIX/files/"*.so.2; do
     install_runtime_file "$sofile" "$dest" 644
 done
 
-if [ "${OMNIBOT_TERMINAL_NO_INSTALL:-0}" != "1" ]; then
+if [ "${CLAWBOT_TERMINAL_NO_INSTALL:-0}" != "1" ]; then
     if [ ! -f "$ROOTFS_READY_MARKER" ] || ! rootfs_has_minimum_layout; then
         if ! acquire_rootfs_lock; then
             exit 1
@@ -228,12 +228,12 @@ FIPS_COMPAT_FILE="$PREFIX/local/sysctl_crypto_fips_enabled"
     printf '0\n' > "$FIPS_COMPAT_FILE"
 }
 
-if [ -n "$OMNIBOT_HOST_WORKSPACE" ]; then
-    mkdir -p "$OMNIBOT_HOST_WORKSPACE"
+if [ -n "$CLAWBOT_HOST_WORKSPACE" ]; then
+    mkdir -p "$CLAWBOT_HOST_WORKSPACE"
     mkdir -p "$ROOTFS_DIR/workspace"
 fi
 
-if [ -n "$OMNIBOT_MT_STORAGE_HOST" ] && [ -d "$OMNIBOT_MT_STORAGE_HOST" ]; then
+if [ -n "$CLAWBOT_MT_STORAGE_HOST" ] && [ -d "$CLAWBOT_MT_STORAGE_HOST" ]; then
     mkdir -p "$ROOTFS_DIR/mnt/mt" "$ROOTFS_DIR/mt"
 fi
 
@@ -260,21 +260,21 @@ ARGS="$ARGS -b /dev/urandom:/dev/random"
 ARGS="$ARGS -b /proc"
 # The host supplies DNS from Android's active network for both distributions.
 # Keep existing guest settings when no active resolver is available.
-if [ -n "${OMNIBOT_DNS_FILE:-}" ] && [ -s "$OMNIBOT_DNS_FILE" ]; then
-  ARGS="$ARGS -b $OMNIBOT_DNS_FILE:/etc/resolv.conf"
+if [ -n "${CLAWBOT_DNS_FILE:-}" ] && [ -s "$CLAWBOT_DNS_FILE" ]; then
+  ARGS="$ARGS -b $CLAWBOT_DNS_FILE:/etc/resolv.conf"
 fi
 ARGS="$ARGS -b $PREFIX"
 ARGS="$ARGS -b $PREFIX/local/stat:/proc/stat"
 ARGS="$ARGS -b $PREFIX/local/vmstat:/proc/vmstat"
 ARGS="$ARGS -b $FIPS_COMPAT_FILE:/proc/.sysctl_crypto_fips_enabled"
 
-if [ -n "$OMNIBOT_HOST_WORKSPACE" ]; then
-  ARGS="$ARGS -b $OMNIBOT_HOST_WORKSPACE:/workspace"
+if [ -n "$CLAWBOT_HOST_WORKSPACE" ]; then
+  ARGS="$ARGS -b $CLAWBOT_HOST_WORKSPACE:/workspace"
 fi
 
-if [ -n "$OMNIBOT_MT_STORAGE_HOST" ] && [ -d "$OMNIBOT_MT_STORAGE_HOST" ]; then
-  ARGS="$ARGS -b $OMNIBOT_MT_STORAGE_HOST:/mnt/mt"
-  ARGS="$ARGS -b $OMNIBOT_MT_STORAGE_HOST:/mt"
+if [ -n "$CLAWBOT_MT_STORAGE_HOST" ] && [ -d "$CLAWBOT_MT_STORAGE_HOST" ]; then
+  ARGS="$ARGS -b $CLAWBOT_MT_STORAGE_HOST:/mnt/mt"
+  ARGS="$ARGS -b $CLAWBOT_MT_STORAGE_HOST:/mt"
 fi
 
 if [ -e "/proc/self/fd" ]; then
@@ -311,7 +311,7 @@ ARGS="$ARGS -0"
 # the final path can point at a temporary name that no longer exists.  Keep
 # the historical default for ordinary terminal sessions and let ACP launchers
 # opt out explicitly.
-if [ "${OMNIBOT_DISABLE_PROOT_LINK2SYMLINK:-0}" != "1" ]; then
+if [ "${CLAWBOT_DISABLE_PROOT_LINK2SYMLINK:-0}" != "1" ]; then
   ARGS="$ARGS --link2symlink"
 fi
 ARGS="$ARGS --sysvipc"

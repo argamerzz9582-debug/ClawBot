@@ -8,8 +8,8 @@ import 'package:ui/features/task/pages/usage_statistics/usage_statistics_page.da
 import 'package:ui/theme/theme_context.dart';
 import 'package:ui/widgets/flclash/navigation_dock.dart';
 import 'package:ui/widgets/flclash/tab_view.dart';
-import 'package:ui/widgets/omni_adaptive_layout.dart';
-import 'package:ui/widgets/omni_navigation_rail.dart';
+import 'package:ui/widgets/clawbot_adaptive_layout.dart';
+import 'package:ui/widgets/clawbot_navigation_rail.dart';
 
 enum MainNavigationTab {
   home,
@@ -71,13 +71,12 @@ class _MainNavigationPageState extends State<MainNavigationPage> {
 
   @override
   Widget build(BuildContext context) {
-    final english = Localizations.localeOf(context).languageCode != 'zh';
     final media = MediaQuery.of(context);
     final keyboardVisible = media.viewInsets.bottom > 0;
     final destinations = [
       FlClashNavigationDestination(
         icon: LucideIcons.house,
-        label: english ? 'Home' : '首页',
+        label: 'Home',
       ),
       const FlClashNavigationDestination(
         icon: LucideIcons.bot,
@@ -85,11 +84,11 @@ class _MainNavigationPageState extends State<MainNavigationPage> {
       ),
       FlClashNavigationDestination(
         icon: LucideIcons.chartNoAxesColumnIncreasing,
-        label: english ? 'Activity' : '轨迹',
+        label: 'Activity',
       ),
       FlClashNavigationDestination(
         icon: LucideIcons.settings,
-        label: english ? 'Settings' : '设置',
+        label: 'Settings',
       ),
     ];
     const numberKeys = [
@@ -106,14 +105,14 @@ class _MainNavigationPageState extends State<MainNavigationPage> {
       child: Focus(
         autofocus: true,
         child: Scaffold(
-          backgroundColor: context.omniPalette.pageBackground,
+          backgroundColor: context.clawbotPalette.pageBackground,
           resizeToAvoidBottomInset: false,
           body: LayoutBuilder(
             builder: (context, constraints) {
               final useRail =
-                  constraints.maxWidth >= OmniLayoutBreakpoints.medium;
+                  constraints.maxWidth >= ClawBotLayoutBreakpoints.medium;
               final leadingInset = useRail
-                  ? OmniNavigationRail.width + media.padding.left
+                  ? ClawBotNavigationRail.width + media.padding.left
                   : 0.0;
               final bottomInset = useRail || keyboardVisible
                   ? media.padding.bottom
@@ -153,7 +152,7 @@ class _MainNavigationPageState extends State<MainNavigationPage> {
                       top: 0,
                       bottom: 0,
                       width: leadingInset,
-                      child: OmniNavigationRail(
+                      child: ClawBotNavigationRail(
                         key: const ValueKey('main-navigation-rail'),
                         selectedIndex: _index,
                         onDestinationSelected: _select,

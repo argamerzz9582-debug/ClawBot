@@ -1,0 +1,10 @@
+{
+  "id": "clawbot-context-40",
+  "name": "ClawBot file reading, continuous long tasks, automatic summarization, and recovery",
+  "expectedSteps": 40,
+  "journeys": [
+    {"id": "files", "file": "clawbot-file-read-regression.en.json", "expectedSteps": 16},
+    {"id": "context", "file": "clawbot-context-overflow.en.json", "expectedSteps": 17},
+    {"id": "summary", "file": "clawbot-context-summary.en.json", "expectedSteps": 7}
+  ]
+}

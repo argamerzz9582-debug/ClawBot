@@ -8,7 +8,7 @@ import 'package:ui/services/agent_runtime_service.dart';
 import 'package:ui/core/router/go_router_manager.dart';
 import 'package:ui/theme/theme_context.dart';
 import 'package:ui/widgets/common_app_bar.dart';
-import 'package:ui/widgets/omni_circle_button.dart';
+import 'package:ui/widgets/clawbot_circle_button.dart';
 
 import 'na_composio_settings.dart';
 import 'na_connector_grants.dart';
@@ -20,9 +20,9 @@ import 'na_routine_editor.dart';
 
 import 'package:ui/widgets/navigation/page_route.dart';
 
-import 'package:ui/widgets/omni_adaptive_layout.dart';
-import 'package:ui/widgets/omni_glass.dart';
-import 'package:ui/widgets/omni_segmented_slider.dart';
+import 'package:ui/widgets/clawbot_adaptive_layout.dart';
+import 'package:ui/widgets/clawbot_glass.dart';
+import 'package:ui/widgets/clawbot_segmented_slider.dart';
 import 'package:ui/widgets/settings_ui.dart';
 
 /// Client views of the existing Na service. Chat/session/turn ownership stays
@@ -36,7 +36,7 @@ class NaPersonalPage extends StatefulWidget {
 
 class _NaPersonalPageState extends State<NaPersonalPage>
     with WidgetsBindingObserver {
-  static const _labels = ['收件箱', '连接应用', '记忆', '职责', '资料'];
+  static const _labels = ['Inbox', 'App connections', 'Memory', 'Routines', 'Information'];
   String? _owner;
   String? _dataOwner;
   Set<String> _capabilities = {};
@@ -141,13 +141,13 @@ class _NaPersonalPageState extends State<NaPersonalPage>
       payload: payload,
     );
     if (capturedRevision != _revision) {
-      throw StateError('Na 页面请求已过期。');
+      throw StateError('The request for the Na page has expired.');
     }
     if (capturedOwner != null && response.owner != capturedOwner) {
-      throw StateError('Na 连接已更改，请重新载入连接。');
+      throw StateError('The Na connection has been changed, please reload the connection.');
     }
     if (!mounted) return {};
-    if (_owner != capturedOwner) throw StateError('Na 页面连接已更改。');
+    if (_owner != capturedOwner) throw StateError('The Na page connection has been changed.');
     _owner = response.owner;
     return response.data;
   }
@@ -170,7 +170,7 @@ class _NaPersonalPageState extends State<NaPersonalPage>
           .whereType<String>()
           .toSet();
       if (!_capabilities.contains('profile')) {
-        throw StateError('此 Na 服务尚未提供个人助理管理能力，请升级开发服务。');
+        throw StateError('This Na service has not yet provided personal assistant management capabilities, please upgrade the development service.');
       }
       final tab = _tab;
       Map<String, dynamic> data;
@@ -192,7 +192,7 @@ class _NaPersonalPageState extends State<NaPersonalPage>
             // Recheck the Na owner separately: provider/key trouble should not
             // hide the very settings needed to repair that connection.
             await _request('status');
-            inventoryError = '账号列表暂不可用，请检查密钥或网络后刷新。';
+            inventoryError = 'Accounts are temporarily unavailable. Check the API key or your network, then refresh.';
           }
           data = {
             'composio': inventory,
@@ -245,7 +245,7 @@ class _NaPersonalPageState extends State<NaPersonalPage>
         error.message?.trim().isNotEmpty == true) {
       return error.message!.trim();
     }
-    return formatAgentRuntimeErrorForUser(error, fallback: '操作未完成，请刷新状态后重试。');
+    return formatAgentRuntimeErrorForUser(error, fallback: 'The action could not be completed. Refresh the status and try again.');
   }
 
   Future<void> _mutate(
@@ -264,7 +264,7 @@ class _NaPersonalPageState extends State<NaPersonalPage>
       final action = _map(result['action']);
       final message =
           result['warning']?.toString() ??
-          (action['status'] == 'unknown' ? '操作结果待核实，请先到对应应用检查，勿重复执行。' : '已更新。');
+          (action['status'] == 'unknown' ? 'The operation results to be verified, please go to the corresponding application inspection first, do not repeat the execution.' : 'Updated.');
       ScaffoldMessenger.of(context)
           .showSnackBar(SnackBar(content: Text(message)));
       await _load();
@@ -278,7 +278,7 @@ class _NaPersonalPageState extends State<NaPersonalPage>
   Future<bool> _confirm(
     String title,
     Widget content, {
-    String confirm = '确认',
+    String confirm = 'Confirm',
   }) async {
     final displayedOwner = _dataOwner;
     final confirmed =
@@ -291,7 +291,7 @@ class _NaPersonalPageState extends State<NaPersonalPage>
             actions: [
               TextButton(
                 onPressed: () => Navigator.pop(context, false),
-                child: const Text('取消'),
+                child: const Text('Cancel'),
               ),
               FilledButton(
                 onPressed: () => Navigator.pop(context, true),
@@ -306,7 +306,7 @@ class _NaPersonalPageState extends State<NaPersonalPage>
         (displayedOwner == null ||
             displayedOwner != _owner ||
             displayedOwner != _dataOwner)) {
-      setState(() => _error = 'Na 连接已更改，请重新载入后审核。');
+      setState(() => _error = 'The Na connection has been changed, please reload it and review it.');
       return false;
     }
     return confirmed;
@@ -326,7 +326,7 @@ class _NaPersonalPageState extends State<NaPersonalPage>
         (displayedOwner == null ||
             displayedOwner != _owner ||
             displayedOwner != _dataOwner)) {
-      setState(() => _error = 'Na 连接已更改，请重新载入后编辑。');
+      setState(() => _error = 'The Na connection has been changed, please reload the edit.');
       return null;
     }
     return result;
@@ -337,7 +337,7 @@ class _NaPersonalPageState extends State<NaPersonalPage>
     setState(() => _openingCatalog = true);
     try {
       await Navigator.of(context).push<void>(
-        OmniPageRoute<void>(
+        ClawBotPageRoute<void>(
           builder: (_) =>
               NaComposioEventsPage(request: _request, ownerKey: _owner),
         ),
@@ -355,7 +355,7 @@ class _NaPersonalPageState extends State<NaPersonalPage>
     setState(() => _openingCatalog = true);
     try {
       await Navigator.of(context).push<void>(
-        OmniPageRoute<void>(
+        ClawBotPageRoute<void>(
           builder: (_) => NaComposioCatalogPage(
             request: (operation, payload) =>
                 _request(operation, payload: payload),
@@ -372,14 +372,14 @@ class _NaPersonalPageState extends State<NaPersonalPage>
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    backgroundColor: context.omniPalette.pageBackground,
+    backgroundColor: context.clawbotPalette.pageBackground,
     appBar: CommonAppBar(
       titleWidget: _connectionConfigurationAvailable
           ? TextButton(
               key: const Key('na-connection-title'),
               onPressed: _openingConnection || _busy ? null : _openConnection,
               style: TextButton.styleFrom(
-                foregroundColor: context.omniPalette.textPrimary,
+                foregroundColor: context.clawbotPalette.textPrimary,
               ),
               child: const Text(
                 'Na',
@@ -395,9 +395,9 @@ class _NaPersonalPageState extends State<NaPersonalPage>
       actions: [
         Padding(
           padding: const EdgeInsets.only(right: 12),
-          child: OmniCircleButton(
+          child: ClawBotCircleButton(
             key: const Key('na-personal-refresh'),
-            tooltip: '刷新',
+            tooltip: 'Refresh',
             onPressed: _loading || _busy ? null : () => _load(),
             icon: LucideIcons.refreshCw,
           ),
@@ -406,17 +406,17 @@ class _NaPersonalPageState extends State<NaPersonalPage>
     ),
     body: SafeArea(
       top: false,
-      child: OmniContentWidth(
+      child: ClawBotContentWidth(
         child: Column(
           children: [
             Padding(
               padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
-              child: OmniSegmentedSlider<int>(
+              child: ClawBotSegmentedSlider<int>(
                 keyPrefix: 'na-personal-tab',
                 value: _tab,
                 options: [
                   for (var index = 0; index < _labels.length; index++)
-                    OmniSegmentedOption(
+                    ClawBotSegmentedOption(
                       value: index,
                       label: _labels[index],
                       id: '$index',
@@ -449,7 +449,7 @@ class _NaPersonalPageState extends State<NaPersonalPage>
                     ),
                     TextButton(
                       onPressed: _busy ? null : () => _load(reconnect: true),
-                      child: const Text('重新载入连接'),
+                      child: const Text('Reload the connection'),
                     ),
                   ],
                 ),
@@ -493,14 +493,14 @@ class _NaPersonalPageState extends State<NaPersonalPage>
     child: Text(
       text,
       style: TextStyle(
-        color: color ?? context.omniPalette.textSecondary,
+        color: color ?? context.clawbotPalette.textSecondary,
         height: 1.5,
       ),
     ),
   );
   Widget _record(Widget child) => Padding(
     padding: const EdgeInsets.only(bottom: 14),
-    child: OmniGlassCard(child: child),
+    child: ClawBotGlassCard(child: child),
   );
   Widget _details(String label, dynamic value) => ExpansionTile(
     tilePadding: EdgeInsets.zero,
@@ -528,30 +528,30 @@ class _NaPersonalPageState extends State<NaPersonalPage>
       NaNotificationSettings(disabled: _busy || _openingConnection),
       const SizedBox(height: 12),
       _heading(
-        '需要你确认',
+        'You need to confirm.',
         trailing: TextButton(
           onPressed: _disabled ? null : () => _mutate('notifications.readAll'),
-          child: const Text('全部已读'),
+          child: const Text('All read.'),
         ),
       ),
-      if (actions.isEmpty && !_loading) _note('暂无待确认操作'),
+      if (actions.isEmpty && !_loading) _note('No confirmation operation'),
       for (final action in actions) _actionCard(action),
-      _heading('跟进消息'),
-      if (notices.isEmpty && !_loading) _note('暂无跟进消息'),
+      _heading('Follow up with news.'),
+      if (notices.isEmpty && !_loading) _note('No follow-up news.'),
       for (final notice in notices)
         _record(
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                notice['title']?.toString() ?? '跟进消息',
+                notice['title']?.toString() ?? 'Follow up with news.',
                 style: Theme.of(context).textTheme.titleSmall,
               ),
               const SizedBox(height: 8),
               SelectableText(notice['body']?.toString() ?? ''),
               _note(
                 notice['deliveredAt'] == null
-                    ? '等待提醒时段'
+                    ? 'Waiting for reminder time.'
                     : notice['createdAt']?.toString() ?? '',
               ),
               if (notice['readAt'] == null)
@@ -563,7 +563,7 @@ class _NaPersonalPageState extends State<NaPersonalPage>
                           id: notice['id'].toString(),
                           payload: {'read': true},
                         ),
-                  child: const Text('标为已读'),
+                  child: const Text('marked as read.'),
                 ),
             ],
           ),
@@ -572,16 +572,16 @@ class _NaPersonalPageState extends State<NaPersonalPage>
   }
 
   static const _actionStatusLabels = {
-    'pending': '等待确认',
-    'executing': '执行中',
-    'completed': '已完成',
-    'unknown': '结果待核实',
-    'failed': '执行失败',
-    'rejected': '已拒绝',
+    'pending': 'Waiting for confirmation',
+    'executing': 'Executing',
+    'completed': 'Completed',
+    'unknown': 'Results to be verified',
+    'failed': 'Failed',
+    'rejected': 'Rejected',
   };
 
   Color _actionStatusColor(String status) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     return switch (status) {
       'pending' || 'executing' || 'unknown' => palette.accentPrimary,
       'failed' || 'rejected' => Theme.of(context).colorScheme.error,
@@ -605,7 +605,7 @@ class _NaPersonalPageState extends State<NaPersonalPage>
     final content = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        if (accountLabel != '—') Text('执行账号：$accountLabel'),
+        if (accountLabel != '—') Text('Executed account: $accountLabel'),
         if (account['id'] != null) SelectableText(account['id'].toString()),
         const SizedBox(height: 12),
         SelectableText(_json(action['args'] ?? {})),
@@ -627,20 +627,20 @@ class _NaPersonalPageState extends State<NaPersonalPage>
                 ),
               ),
               const SizedBox(width: 8),
-              OmniSettingsStatusBadge(
+              ClawBotSettingsStatusBadge(
                 label: _actionStatusLabels[status] ?? status,
                 color: _actionStatusColor(status),
               ),
             ],
           ),
-          if (accountLabel != '—') _note('执行账号：$accountLabel'),
-          _details('详情', {
+          if (accountLabel != '—') _note('Executed account: $accountLabel'),
+          _details('Details', {
             'operation': action['operation'],
             if (account['id'] != null) 'accountId': account['id'],
             if (connector['version'] != null) 'version': connector['version'],
             'args': action['args'] ?? {},
           }),
-          if (action['result'] != null) _details('执行结果', action['result']),
+          if (action['result'] != null) _details('Results of implementation', action['result']),
           if (_map(_map(action['result'])['overflow']).isNotEmpty)
             NaConnectorResultViewer(
               overflow: _map(_map(action['result'])['overflow']),
@@ -671,9 +671,9 @@ class _NaPersonalPageState extends State<NaPersonalPage>
                       ? null
                       : () async {
                           if (await _confirm(
-                                '确认执行这一次操作',
+                                'Confirm this operation.',
                                 content,
-                                confirm: '确认执行',
+                                confirm: 'Confirmation of implementation',
                               ) &&
                               mounted) {
                             await _mutate(
@@ -682,7 +682,7 @@ class _NaPersonalPageState extends State<NaPersonalPage>
                             );
                           }
                         },
-                  child: const Text('审核并执行'),
+                  child: const Text('Review and implementation'),
                 ),
                 TextButton(
                   onPressed: _disabled
@@ -691,7 +691,7 @@ class _NaPersonalPageState extends State<NaPersonalPage>
                           'actions.reject',
                           id: action['id'].toString(),
                         ),
-                  child: const Text('拒绝'),
+                  child: const Text('Deny'),
                 ),
               ],
             ),
@@ -717,7 +717,7 @@ class _NaPersonalPageState extends State<NaPersonalPage>
       if (!mounted) return null;
       ScaffoldMessenger.of(
         context,
-      ).showSnackBar(const SnackBar(content: Text('设置已保存')));
+      ).showSnackBar(const SnackBar(content: Text('Setup is saved')));
       await _load();
       return saved;
     } catch (error) {
@@ -729,20 +729,20 @@ class _NaPersonalPageState extends State<NaPersonalPage>
   }
 
   static const _connectionStatusLabels = {
-    'ACTIVE': '已连接',
-    'DISABLED': '已停用',
-    'EXPIRED': '授权已过期',
-    'INITIATED': '等待授权',
-    'INITIALIZING': '准备授权',
-    'FAILED': '连接失败',
-    'REVOKED': '已撤销',
+    'ACTIVE': 'Connected',
+    'DISABLED': 'Disabled',
+    'EXPIRED': 'Authorization expired',
+    'INITIATED': 'Waiting for authorization',
+    'INITIALIZING': 'Preparing authorization',
+    'FAILED': 'Connection failed',
+    'REVOKED': 'Revoked',
   };
 
   String _connectionStatus(dynamic status) =>
-      _connectionStatusLabels[status] ?? status?.toString() ?? '未知状态';
+      _connectionStatusLabels[status] ?? status?.toString() ?? 'Unknown state.';
 
   Color _connectionStatusColor(dynamic status) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     return switch (status) {
       'ACTIVE' || 'INITIATED' || 'INITIALIZING' => palette.accentPrimary,
       'EXPIRED' || 'FAILED' || 'REVOKED' => Theme.of(context).colorScheme.error,
@@ -760,7 +760,7 @@ class _NaPersonalPageState extends State<NaPersonalPage>
     }
     final toolkit = account['toolkit']?.toString();
     if (toolkit != null && toolkit.isNotEmpty) return toolkit;
-    return '已连接账号';
+    return 'Connected to account';
   }
 
   List<Widget> _connections() {
@@ -769,12 +769,12 @@ class _NaPersonalPageState extends State<NaPersonalPage>
     final accounts = _list(composio['accounts']);
     return [
       _heading(
-        '应用连接',
+        'Application connection',
         trailing: TextButton.icon(
           key: const Key('na-composio-browse'),
           onPressed: _disabled || _openingCatalog ? null : _openCatalog,
           icon: const Icon(LucideIcons.layoutGrid, size: 16),
-          label: const Text('浏览所有应用'),
+          label: const Text('Browse all'),
         ),
       ),
       if (_capabilities.contains('composio_events'))
@@ -784,7 +784,7 @@ class _NaPersonalPageState extends State<NaPersonalPage>
             key: const Key('na-composio-events'),
             onPressed: _disabled || _openingCatalog ? null : _openEvents,
             icon: const Icon(LucideIcons.zap, size: 16),
-            label: const Text('管理应用事件'),
+            label: const Text('Managing Application Events'),
           ),
         ),
       if (_data['inventoryError'] != null)
@@ -798,7 +798,7 @@ class _NaPersonalPageState extends State<NaPersonalPage>
         ),
       if (composio['configured'] != true)
         _note(
-          settings['enabled'] == false ? '连接服务已关闭，可在上方开启。' : '请先保存项目密钥。',
+          settings['enabled'] == false ? 'The connection service is turned off and can be opened above.' : 'Please save the project key first.',
         )
       else ...[
         for (final account in accounts)
@@ -814,7 +814,7 @@ class _NaPersonalPageState extends State<NaPersonalPage>
                         style: Theme.of(context).textTheme.titleSmall,
                       ),
                     ),
-                    OmniSettingsStatusBadge(
+                    ClawBotSettingsStatusBadge(
                       label: _connectionStatus(account['status']),
                       color: _connectionStatusColor(account['status']),
                     ),
@@ -825,7 +825,7 @@ class _NaPersonalPageState extends State<NaPersonalPage>
                       ? null
                       : () async {
                           if (await _confirm(
-                                '断开此账号',
+                                'Disconnect this account',
                                 Text(
                                   '${_accountTitle(account)}\n${account['id']}',
                                 ),
@@ -840,27 +840,27 @@ class _NaPersonalPageState extends State<NaPersonalPage>
                             );
                           }
                         },
-                  child: const Text('断开此账号'),
+                  child: const Text('Disconnect this account'),
                 ),
               ],
             ),
           ),
-        if (accounts.isEmpty) _note('暂无已连接账号'),
+        if (accounts.isEmpty) _note('No linked account.'),
       ],
     ];
   }
 
   Future<void> _editMemory([Map<String, dynamic>? memory]) async {
-    final result = await _edit(memory == null ? '新增记忆' : '编辑记忆', [
+    final result = await _edit(memory == null ? 'Added memory' : 'Editorial memory', [
       (
         key: 'key',
-        label: '名称',
+        label: 'Name',
         value: memory?['key']?.toString() ?? '',
         lines: 1,
       ),
       (
         key: 'value',
-        label: '记忆内容',
+        label: 'Memory content',
         value: memory?['value']?.toString() ?? '',
         lines: 3,
       ),
@@ -876,17 +876,17 @@ class _NaPersonalPageState extends State<NaPersonalPage>
 
   List<Widget> _memories() => [
     _heading(
-      '长期记忆',
+      'Long-term Memory',
       trailing: TextButton.icon(
         onPressed: _disabled ? null : _editMemory,
         icon: const Icon(LucideIcons.plus, size: 16),
-        label: const Text('新增'),
+        label: const Text('Add'),
       ),
     ),
-    OmniSettingsSearchField(
+    ClawBotSettingsSearchField(
       key: const Key('na-memory-search'),
       controller: _search,
-      hintText: '搜索记忆',
+      hintText: 'Search for memories',
       onChanged: _disabled
           ? null
           : (text) {
@@ -895,7 +895,7 @@ class _NaPersonalPageState extends State<NaPersonalPage>
       onSubmitted: _disabled ? null : (_) => _load(),
     ),
     const SizedBox(height: 16),
-    if (_list(_data['memories']).isEmpty && !_loading) _note('没有匹配的记忆'),
+    if (_list(_data['memories']).isEmpty && !_loading) _note('No matching memories.'),
     for (final memory in _list(_data['memories']))
       _record(
         Column(
@@ -907,7 +907,7 @@ class _NaPersonalPageState extends State<NaPersonalPage>
             ),
             const SizedBox(height: 8),
             SelectableText(memory['value'].toString()),
-            if (memory['truncated'] == true) _note('内容过长已截断，清空关键词查看全文'),
+            if (memory['truncated'] == true) _note('The content is too long to be truncated, empty the keyword to view the full text'),
             Wrap(
               spacing: 12,
               children: [
@@ -915,14 +915,14 @@ class _NaPersonalPageState extends State<NaPersonalPage>
                   onPressed: _disabled || memory['truncated'] == true
                       ? null
                       : () => _editMemory(memory),
-                  child: const Text('编辑'),
+                  child: const Text('Edit'),
                 ),
                 TextButton(
                   onPressed: _disabled
                       ? null
                       : () async {
                           if (await _confirm(
-                                '忘记这条记忆',
+                                'Forget this memory.',
                                 Text(memory['key'].toString()),
                               ) &&
                               mounted) {
@@ -932,7 +932,7 @@ class _NaPersonalPageState extends State<NaPersonalPage>
                             );
                           }
                         },
-                  child: const Text('忘记'),
+                  child: const Text('Forgetting'),
                 ),
               ],
             ),
@@ -948,7 +948,7 @@ class _NaPersonalPageState extends State<NaPersonalPage>
         disabled: _busy,
         ownerKey: _owner,
       ),
-    _heading('主动跟进场景'),
+    _heading('Actively follow up the scene.'),
     for (final scenario in _list(_data['scenarios']))
       _record(
         Column(
@@ -961,7 +961,7 @@ class _NaPersonalPageState extends State<NaPersonalPage>
             _note(scenario['description']?.toString() ?? ''),
             if (scenario['available'] != true)
               _note(
-                scenario['unavailableReason']?.toString() ?? '请先完成所需资料和应用连接。',
+                scenario['unavailableReason']?.toString() ?? 'Please complete the required data and application connection first.',
               ),
             FilledButton(
               onPressed:
@@ -973,17 +973,17 @@ class _NaPersonalPageState extends State<NaPersonalPage>
                       'scenarios.activate',
                       id: scenario['id'].toString(),
                     ),
-              child: Text(scenario['enabled'] == true ? '已启用' : '启用此职责'),
+              child: Text(scenario['enabled'] == true ? 'Enabled' : 'Enable this routine'),
             ),
           ],
         ),
       ),
     _heading(
-      '持续任务',
+      'Ongoing tasks',
       trailing: TextButton.icon(
         onPressed: _disabled ? null : () => _editRoutine(),
         icon: const Icon(LucideIcons.plus, size: 16),
-        label: const Text('新增'),
+        label: const Text('Add'),
       ),
     ),
     for (final routine in _list(_data['routines']))
@@ -991,11 +991,11 @@ class _NaPersonalPageState extends State<NaPersonalPage>
         Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            OmniSettingsTile(
+            ClawBotSettingsTile(
               padding: EdgeInsets.zero,
               title: routine['title'].toString(),
               translateText: false,
-              trailing: OmniSettingsSwitch(
+              trailing: ClawBotSettingsSwitch(
                 value: routine['enabled'] == true,
                 enabled: !_disabled,
                 onToggle: (enabled) => _mutate(
@@ -1008,11 +1008,11 @@ class _NaPersonalPageState extends State<NaPersonalPage>
             _note(routine['prompt']?.toString() ?? ''),
             Text(naRoutineStatus(routine)),
             Text(
-              '下次执行：${routine['nextRunAt'] ?? (routine['trigger'] == 'event' ? '等待应用事件' : '—')}',
+              'Next run: ${routine['nextRunAt'] ?? (routine['trigger'] == 'event' ? 'Waiting for an app event' : '—')}',
             ),
             if (routine['lastCheckFailureCause'] != null)
               _note(
-                '上次检查失败：${routine['lastCheckFailureCause']}',
+                'Last failed check: ${routine['lastCheckFailureCause']}',
                 color: Theme.of(context).colorScheme.error,
               ),
             Wrap(
@@ -1025,18 +1025,18 @@ class _NaPersonalPageState extends State<NaPersonalPage>
                           'routines.run',
                           id: routine['id'].toString(),
                         ),
-                  child: const Text('检查一次'),
+                  child: const Text('Check once.'),
                 ),
                 TextButton(
                   onPressed: _disabled ? null : () => _editRoutine(routine),
-                  child: const Text('编辑'),
+                  child: const Text('Edit'),
                 ),
                 TextButton(
                   onPressed: _disabled
                       ? null
                       : () async {
                           if (await _confirm(
-                                '删除职责',
+                                'Delete routine',
                                 Text(routine['title'].toString()),
                               ) &&
                               mounted) {
@@ -1046,14 +1046,14 @@ class _NaPersonalPageState extends State<NaPersonalPage>
                             );
                           }
                         },
-                  child: const Text('删除'),
+                  child: const Text('Delete'),
                 ),
               ],
             ),
           ],
         ),
       ),
-    if (_list(_data['routines']).isEmpty && !_loading) _note('暂无持续任务'),
+    if (_list(_data['routines']).isEmpty && !_loading) _note('No continuous task'),
   ];
 
   Future<void> _editRoutine([Map<String, dynamic>? routine]) async {
@@ -1064,7 +1064,7 @@ class _NaPersonalPageState extends State<NaPersonalPage>
       final user = _map(_map(profile['profile'])['user']);
       final timezone = user['timezone']?.toString();
       if (timezone == null || timezone.isEmpty) {
-        throw StateError('请先在资料中设置计划时区。');
+        throw StateError('Please set the scheduled time zone in the data first.');
       }
       final result = await showNaRoutineEditor(
         context,
@@ -1087,7 +1087,7 @@ class _NaPersonalPageState extends State<NaPersonalPage>
       if (mounted && owner == _owner && revision == _revision) {
         setState(
           () => _error = error is PlatformException
-              ? (error.message ?? '无法打开职责编辑，请重试。')
+              ? (error.message ?? 'Could not open the routine editor. Try again.')
               : error.toString(),
         );
       }
@@ -1101,10 +1101,10 @@ class _NaPersonalPageState extends State<NaPersonalPage>
         proactivity = _map(profile['proactivity']);
     return [
       _heading(
-        '你与 Na',
+        'You and Na',
         trailing: TextButton(
           onPressed: _disabled ? null : () => _editProfile(profile),
-          child: const Text('编辑资料'),
+          child: const Text('Editorial information'),
         ),
       ),
       _record(
@@ -1114,26 +1114,26 @@ class _NaPersonalPageState extends State<NaPersonalPage>
             Text(
               user['name']?.toString().isNotEmpty == true
                   ? user['name'].toString()
-                  : '你的资料',
+                  : 'Your information.',
               style: Theme.of(context).textTheme.titleMedium,
             ),
-            _note('时区：${user['timezone'] ?? '—'}'),
+            _note('Time zone: ${user['timezone'] ?? '—'}'),
             _note(user['about']?.toString() ?? ''),
             _note(user['goals']?.toString() ?? ''),
             const Divider(),
-            Text('${agent['name'] ?? 'Na'} · ${agent['role'] ?? '个人助理'}'),
+            Text('${agent['name'] ?? 'Na'} · ${agent['role'] ?? 'Personal Assistant'}'),
             _note(agent['tone']?.toString() ?? ''),
             _note(agent['instructions']?.toString() ?? ''),
           ],
         ),
       ),
-      _heading('主动提醒'),
-      OmniSettingsTile(
+      _heading('Proactive reminders'),
+      ClawBotSettingsTile(
         padding: EdgeInsets.zero,
-        title: '允许主动跟进',
-        subtitle: '关闭后暂停自动检查和提醒交付。',
+        title: 'Allow the initiative to follow.',
+        subtitle: 'Suspend automatic check-in and reminder delivery after closing.',
         translateText: false,
-        trailing: OmniSettingsSwitch(
+        trailing: ClawBotSettingsSwitch(
           value: proactivity['enabled'] == true,
           enabled: !_disabled,
           onToggle: (value) => _mutate(
@@ -1145,28 +1145,28 @@ class _NaPersonalPageState extends State<NaPersonalPage>
         ),
       ),
       _note(
-        '安静时段 ${proactivity['quietStart'] ?? '—'}–${proactivity['quietEnd'] ?? '—'} · 提醒最小间隔 ${proactivity['minIntervalMinutes'] ?? '—'} 分钟',
+        'Quiet time ${proactivity['quietStart'] ?? '—'}–${proactivity['quietEnd'] ?? '—'} · Reminder minimum interval ${proactivity['minIntervalMinutes'] ?? '—'} minutes',
       ),
       TextButton(
         onPressed: _disabled
             ? null
             : () async {
-                final result = await _edit('提醒时段', [
+                final result = await _edit('Reminder time.', [
                   (
                     key: 'quietStart',
-                    label: '安静开始（HH:mm）',
+                    label: 'Quiet Start (HH:mm)',
                     value: proactivity['quietStart']?.toString() ?? '22:00',
                     lines: 1,
                   ),
                   (
                     key: 'quietEnd',
-                    label: '安静结束（HH:mm）',
+                    label: 'Quiet End (HH:mm)',
                     value: proactivity['quietEnd']?.toString() ?? '08:00',
                     lines: 1,
                   ),
                   (
                     key: 'minIntervalMinutes',
-                    label: '提醒最小间隔（分钟）',
+                    label: 'Reminder minimum interval (minutes)',
                     value:
                         proactivity['minIntervalMinutes']?.toString() ?? '15',
                     lines: 1,
@@ -1175,7 +1175,7 @@ class _NaPersonalPageState extends State<NaPersonalPage>
                 if (result != null && mounted) {
                   final minutes = num.tryParse(result['minIntervalMinutes']!);
                   if (minutes == null) {
-                    setState(() => _error = '提醒间隔需为数字。');
+                    setState(() => _error = 'The reminder interval needs to be a number.');
                     return;
                   }
                   await _mutate(
@@ -1186,20 +1186,20 @@ class _NaPersonalPageState extends State<NaPersonalPage>
                   );
                 }
               },
-        child: const Text('调整提醒时段'),
+        child: const Text('Adjust the reminder period'),
       ),
     ];
   }
 
   Future<void> _editProfile(Map<String, dynamic> profile) async {
     final user = _map(profile['user']), agent = _map(profile['agent']);
-    final result = await _edit('编辑个人助理资料', [
+    final result = await _edit('Editorial Personal Assistant Profile', [
       for (final field in [
-        ('name', '你的称呼'),
-        ('timezone', '时区（如 Asia/Shanghai）'),
-        ('locale', '语言'),
-        ('about', '关于你'),
-        ('goals', '当前目标'),
+        ('name', 'Your name.'),
+        ('timezone', 'Time zone (e.g. Asia/Shanghai)'),
+        ('locale', 'Language'),
+        ('about', 'About you'),
+        ('goals', 'Current objectives'),
       ])
         (
           key: 'user.${field.$1}',
@@ -1208,10 +1208,10 @@ class _NaPersonalPageState extends State<NaPersonalPage>
           lines: field.$1 == 'about' || field.$1 == 'goals' ? 3 : 1,
         ),
       for (final field in [
-        ('name', '助理名称'),
-        ('role', '助理职责'),
-        ('tone', '沟通语气'),
-        ('instructions', '偏好说明'),
+        ('name', 'Name of Assistant'),
+        ('role', 'Assistant routines'),
+        ('tone', 'Communicating tone'),
+        ('instructions', 'Preferences'),
       ])
         (
           key: 'agent.${field.$1}',
@@ -1302,14 +1302,14 @@ class _NaPersonalEditDialogState extends State<_NaPersonalEditDialog> {
     actions: [
       TextButton(
         onPressed: () => Navigator.pop(context),
-        child: const Text('取消'),
+        child: const Text('Cancel'),
       ),
       FilledButton(
         onPressed: () => Navigator.pop(context, {
           for (final field in widget.fields)
             field.key: _controllers[field.key]!.text.trim(),
         }),
-        child: const Text('保存'),
+        child: const Text('Save'),
       ),
     ],
   );

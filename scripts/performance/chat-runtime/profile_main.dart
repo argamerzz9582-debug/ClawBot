@@ -27,8 +27,8 @@ import 'package:ui/services/conversation_history_service.dart';
 import 'package:ui/services/conversation_service.dart';
 import 'package:ui/services/storage_service.dart';
 
-const _package = 'cn.com.omnimind.bot.runtimeperf';
-const _extension = 'ext.omnibot.runtimePerf';
+const _package = 'com.clawbot.ai.runtimeperf';
+const _extension = 'ext.clawbot.runtimePerf';
 const _seedPrefix = 'runtime_perf_history_v1_';
 
 void _checkProcess() {
@@ -105,10 +105,8 @@ ChatMessageModel _historyMessage(int count, int index) {
     createAt: DateTime.utc(2026, 1, 1).add(Duration(seconds: index)),
     content: {
       'text': assistant
-          ? '## 合成回复 $index\n\n'
-                '${List.generate(8, (p) => '第 $p 段固定文本。用于观察长对话分页、Markdown 和布局性能。包含 **加粗** 与 `inlineCode`。').join('\n\n')}\n\n'
-                '- 固定条目一\n- 固定条目二\n\n```dart\nfinal value = $index;\n```\n'
-          : '合成问题 $index：请解释列表、流式更新与布局的关系。',
+          ? '## synthetic reply $index\n\n\'\n \'${List.generate(8, (p) => 'The fixed text of the paragraph $p. For observing long conversation paging, Markdown, and layout performance. Contains **bold** and inlineCode`.').join('\n\n')}\n\n\'\n \' - Fixed article 1\n- Fixed entry 2\n\n```dart\nfinal value = $index; \n```\n'
+          : 'Synthesis problem $index: Explain the relationship between list, stream update, and layout.',
     },
   );
 }
@@ -616,10 +614,10 @@ class _RuntimeProbe {
   Future<int> _ensureStreamConversation(String kind) async {
     final catalog = await AgentRuntimeService.listAgents();
     final agent = catalog.agents
-        .where((agent) => agent.id == 'xiaowan-acp' && agent.enabled)
+        .where((agent) => agent.id == 'clawbot-acp' && agent.enabled)
         .firstOrNull;
     if (agent == null)
-      throw StateError('Built-in Xiaowan is not registered/enabled');
+      throw StateError('Built-in ClawBot is not registered/enabled');
     _streamAgentId = agent.id;
     final key = 'runtime_perf_stream_v1_$kind';
     var id = StorageService.getInt(key);

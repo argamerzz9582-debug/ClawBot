@@ -26,7 +26,7 @@ class HostStopTest(unittest.TestCase):
     def test_seccomp_compat_flag_exports_proot_no_seccomp(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
-            for name in ['local/alpine/bin/sh', 'local/alpine/etc/os-release', 'local/alpine/.omnibot-rootfs-ready']:
+            for name in ['local/alpine/bin/sh', 'local/alpine/etc/os-release', 'local/alpine/.clawbot-rootfs-ready']:
                 path = root / name
                 path.parent.mkdir(parents=True, exist_ok=True)
                 path.touch()
@@ -37,9 +37,9 @@ class HostStopTest(unittest.TestCase):
                 **os.environ,
                 'PREFIX': directory,
                 'LINKER': str(linker),
-                'OMNIBOT_TERMINAL_DISTRIBUTION': 'alpine',
-                'OMNIBOT_HOST_WORKSPACE': '',
-                'OMNIBOT_MT_STORAGE_HOST': '',
+                'CLAWBOT_TERMINAL_DISTRIBUTION': 'alpine',
+                'CLAWBOT_HOST_WORKSPACE': '',
+                'CLAWBOT_MT_STORAGE_HOST': '',
                 'SECCOMP': '1',
             }
             env.pop('PROOT_NO_SECCOMP', None)
@@ -66,7 +66,7 @@ class HostStopTest(unittest.TestCase):
                         rootfs = root / 'local' / distribution
                         if incomplete:
                             # A stale ready marker must not authorize reset or extraction.
-                            for name in ('bin/sh', '.omnibot-rootfs-ready', 'root/history', 'etc/user-config'):
+                            for name in ('bin/sh', '.clawbot-rootfs-ready', 'root/history', 'etc/user-config'):
                                 target = rootfs / name
                                 target.parent.mkdir(parents=True, exist_ok=True)
                                 target.write_text('preserve this existing file')
@@ -81,8 +81,8 @@ class HostStopTest(unittest.TestCase):
                         result = subprocess.run(
                             ['/bin/sh', str(SCRIPT)],
                             env={**os.environ, 'PREFIX': directory,
-                                 'OMNIBOT_TERMINAL_DISTRIBUTION': distribution,
-                                 'OMNIBOT_TERMINAL_NO_INSTALL': '1'},
+                                 'CLAWBOT_TERMINAL_DISTRIBUTION': distribution,
+                                 'CLAWBOT_TERMINAL_NO_INSTALL': '1'},
                             capture_output=True, text=True, timeout=3,
                             preexec_fn=restore_host_signals,
                         )
@@ -93,7 +93,7 @@ class HostStopTest(unittest.TestCase):
     def run_contract(self, cancel, maintenance=False):
         with tempfile.TemporaryDirectory() as directory:
             root=Path(directory)
-            for name in ['local/alpine/bin/sh','local/alpine/etc/os-release','local/alpine/.omnibot-rootfs-ready']:
+            for name in ['local/alpine/bin/sh','local/alpine/etc/os-release','local/alpine/.clawbot-rootfs-ready']:
                 path=root/name; path.parent.mkdir(parents=True,exist_ok=True); path.touch()
             linker=root/'linker'
             linker.write_text('#!'+sys.executable+'\n'+'''import os, signal, subprocess, sys, time
@@ -110,7 +110,7 @@ if line.strip() == 'EXIT7':
 while True: time.sleep(.1)
 ''')
             linker.chmod(0o755)
-            process=subprocess.Popen(['/bin/sh',str(SCRIPT)],env={**os.environ,'PREFIX':directory,'LINKER':str(linker),'OMNIBOT_TERMINAL_DISTRIBUTION':'alpine','OMNIBOT_TERMINAL_NO_INSTALL':'1' if maintenance else '0','OMNIBOT_HOST_WORKSPACE':'','OMNIBOT_MT_STORAGE_HOST':''},stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True,bufsize=1,preexec_fn=restore_host_signals)
+            process=subprocess.Popen(['/bin/sh',str(SCRIPT)],env={**os.environ,'PREFIX':directory,'LINKER':str(linker),'CLAWBOT_TERMINAL_DISTRIBUTION':'alpine','CLAWBOT_TERMINAL_NO_INSTALL':'1' if maintenance else '0','CLAWBOT_HOST_WORKSPACE':'','CLAWBOT_MT_STORAGE_HOST':''},stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True,bufsize=1,preexec_fn=restore_host_signals)
             runtime=None
             def line():
                 with selectors.DefaultSelector() as ready:

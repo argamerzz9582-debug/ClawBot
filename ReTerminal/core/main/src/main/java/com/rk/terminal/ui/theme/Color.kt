@@ -3,8 +3,8 @@ package com.rk.terminal.ui.theme
 import androidx.compose.ui.graphics.Color
 
 /*
- * Theme colors aligned with the OmnibotApp design tokens
- * (see ui/lib/theme/omni_theme_palette.dart and ui/lib/theme/app_colors.dart).
+ * Theme colors aligned with the ClawBotApp design tokens
+ * (see ui/lib/theme/clawbot_theme_palette.dart and ui/lib/theme/app_colors.dart).
  *
  * Light mode: charcoal accent (#161616) on neutral surfaces (#F6F6F6).
  * Dark mode: neutral surfaces (#151515) with a light accent (#F3F3F3).

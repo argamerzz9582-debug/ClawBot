@@ -32,7 +32,7 @@ void main() {
     for (final dark in [false, true]) {
       await tester.pumpWidget(
         _app(
-          OmniSettingsSearchField(controller: controller, hintText: 'Search'),
+          ClawBotSettingsSearchField(controller: controller, hintText: 'Search'),
           glass: true,
           dark: dark,
         ),
@@ -72,7 +72,7 @@ void main() {
     addTearDown(controller.dispose);
     await tester.pumpWidget(
       _app(
-        OmniSettingsSearchField(controller: controller, hintText: 'Search'),
+        ClawBotSettingsSearchField(controller: controller, hintText: 'Search'),
         glass: true,
       ),
     );
@@ -101,7 +101,7 @@ void main() {
     addTearDown(controller.dispose);
     await tester.pumpWidget(
       _app(
-        OmniSettingsSearchField(
+        ClawBotSettingsSearchField(
           controller: controller,
           hintText: 'Search',
           onChanged: changes.add,
@@ -132,7 +132,7 @@ void main() {
       addTearDown(second.dispose);
       addTearDown(focus.dispose);
       Widget field(TextEditingController controller, FocusNode? node) => _app(
-        OmniSettingsSearchField(
+        ClawBotSettingsSearchField(
           controller: controller,
           focusNode: node,
           hintText: 'Search',
@@ -169,7 +169,7 @@ void main() {
     addTearDown(controller.dispose);
     await tester.pumpWidget(
       _app(
-        OmniSettingsSearchField(
+        ClawBotSettingsSearchField(
           controller: controller,
           hintText: 'Search',
           onSubmitted: submitted.add,
@@ -199,7 +199,7 @@ void main() {
     addTearDown(controller.dispose);
     await tester.pumpWidget(
       _app(
-        OmniSettingsSearchField(controller: controller, hintText: 'Search'),
+        ClawBotSettingsSearchField(controller: controller, hintText: 'Search'),
         glass: true,
       ),
     );

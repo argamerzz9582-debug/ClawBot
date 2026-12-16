@@ -372,7 +372,7 @@ bool _looksGenericInputTitle(String value) {
   return value.isEmpty ||
       (normalized.contains('agent') &&
           (normalized.contains('input') || normalized.contains('question'))) ||
-      (value.contains('需要') && value.contains('输入'));
+      (value.contains('\u{9700}\u{8981}') && value.contains('\u{8f93}\u{5165}'));
 }
 
 String _requestDisplayDetail({
@@ -416,12 +416,12 @@ List<String> _schemaChoices(Map<String, dynamic>? field) {
 
 String _appendSchemaChoices(String detail, List<String> choices) {
   if (choices.isEmpty) return detail;
-  final optionLine = '可选：${choices.join('、')}';
+  final optionLine = 'Available from: ${choices.join(', ')}';
   return detail.isEmpty ? optionLine : '$detail\n$optionLine';
 }
 
 /// Keeps the top-level timeline newest-first even if an asynchronously restored
-/// Xiaowan snapshot briefly arrives oldest-first.
+/// ClawBot snapshot briefly arrives oldest-first.
 ///
 /// Built-in turns have a shared millisecond prefix (`<timestamp>-user` and
 /// `<timestamp>-ai`). That gives us an exact turn boundary without guessing
@@ -722,7 +722,7 @@ List<ChatMessageModel> _stabilizeTaskMessagesNewestFirst(
   return indexed.map((item) => item.message).toList(growable: false);
 }
 
-/// Older Xiaowan snapshots can contain a partially sequenced run when a
+/// Older ClawBot snapshots can contain a partially sequenced run when a
 /// streaming batch flush preserved the text but lost its stream metadata.
 /// Timestamps are allocated when each entry is first created, so for this
 /// exact built-in task-id shape they remain a stable arrival-order fallback.
@@ -881,7 +881,7 @@ String? _agentTaskIdFromEntryId(String? raw) {
   if (id.isEmpty) {
     return null;
   }
-  // Legacy Xiaowan final replies used the run id itself as the message id.
+  // Legacy ClawBot final replies used the run id itself as the message id.
   // Keep that id intact so the reply rejoins its thinking/tool entries and is
   // rendered through the same review header as every other Harness run.
   if (_legacyAgentTaskId.hasMatch(id)) {

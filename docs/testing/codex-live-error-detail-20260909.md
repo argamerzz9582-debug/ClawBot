@@ -1,29 +1,29 @@
-# 新请求错误详情及恢复验收
+# New Request Error Details and Recovery Acceptance
 
-## 最终真实 API 流程结果
+## Final true API process results
 
-用户要求等待共用设备当前任务完成后继续。只读检查确认无停止按钮且最近完成记录为官方 end_turn 后，才切换到新的 Codex 欢迎页。未取消、修改或向原用户会话追加测试内容。
+The user requests to wait for the shared device to continue after the current task is completed. The read-only check confirms the no-stop button and the recently completed record is the official end_turn before switching to the new Codex Welcome page. No test content was canceled, modified or appended to the original user session.
 
-`1788960584626` 在持久 AVD OobRegression20260909 / emulator-45562、APK d1dc4920…、本地 Emulator regression / GLM-5.1 上实际 **14/14 步通过**。唯一命令工具返回 182、status=error、success=false，持久化 summary 为 `Command exited with code 182`；下一条普通消息完成，重启后两轮的官方终态及错误详情继续通过。输入工具逐字输入第一条消息耗时 168 秒，不能计为模型启动耗时。
+`1788960584626` in the persistent AVD OobRegression20260909 / emulator-45562, APK d1dc4920..., local Emulator regression / GLM-5.1 actual **14/14 Step by step**. The only command tool returns 182, status=error, success=false, and the persistent summary is `Command exited with code 182`; the next ordinary message is completed, and the official final state and error details of the two rounds after the restart continue to pass. The input tool verbatim input the first message took 168 seconds and cannot be counted as the model startup time.
 
-fixture 新增 Codex 空欢迎页前置检查，避免误用用户已有对话。此前缺设备运行不算发送，本次只有一轮正式发送。最终结果、实际 fixture 和合成对话截图已归档 `artifacts/codex-live-error-detail-20260909/`。
+Codex empty welcome page pre-check to avoid misuse of the user's existing conversations. Previously, the lack of equipment was not sent, and only one round was officially sent. The final result, the actual fixture, and the synthetic dialog screenshot are archived `artifacts/codex-live-error-detail-20260909/`.
 
-**错误处理与恢复的模拟器验收通过；沙箱仍失败，待真机验证。** 以下保留环境恢复过程记录。
+**Error handling and recovery of the simulator acceptance passed; the sandbox is still failing and is waiting for the real machine to verify.** The following is a record of the environmental recovery process.
 
-入口：`node scripts/verify-agent-user-journey.mjs emulator-45562 scripts/fixtures/agent-user-journeys/codex-real-error-detail.en.json /tmp/codex-live-detail`。
+Entrance: `node scripts/verify-agent-user-journey.mjs emulator-45562 scripts/fixtures/agent-user-journeys/codex-real-error-detail.en.json /tmp/codex-live-detail`.
 
-复用原命令场景和 runner，用独立的 DETAIL 标记验证实际一次命令调用、非零退出、失败状态及与实际退出码完全一致的持久化说明，再验证普通回复和重启后的两轮历史。此用例检验错误处理，**不宣称沙箱成功**；原 EXIT 用例仍要求退出 7 且 stdout/stderr 标记都存在。
+Reuse the original command scenario and runner, use the independent DETAIL tag to verify the actual one-time command call, non-zero exit, the failure state, and the persistence instructions that are exactly the same as the actual exit code, and then verify the two rounds of history after the ordinary reply and restart. This use case tests error handling, **Not to say that the sandbox was successful**; the original EXIT use case still requires exit 7 and the stdout/stderr tag exists.
 
-`test_agent_turn_outcome.py` 新增对空说明、错误退出码说明、正确说明的判定；31 项通过。
+`test_agent_turn_outcome.py` adds an air description, error exit code description, and a correctly stated determination; 31 adopted.
 
-首次运行 `1788959575546` 在第 0 步因 ADB 设备不存在停止，没有发送消息。检查确认原 AVD 的 `/tmp/oob-clean-install-20260907.avd` 目录已不存在，只有索引。未清理或覆盖其他模拟器。
+The first run of `1788959575546` in step 0 does not stop in the ADB device, no message is sent. Check to confirm that the `/tmp/oob-clean-install-20260907.avd` directory of the original AVD no longer exists, only the index. Other simulators are not cleaned or covered.
 
-已新建 `OobRegression20260909`，数据位于持久的 `~/.android/avd/OobRegression20260909.avd`，Android 13 / ARM64，serial 仍为 emulator-45562（**设备数据身份已更换**）。安装 d1dc4920… APK 成功，既有 debug 配置入口确认本地 GLM-5.1 Provider。通过实际 App 引导选择 Alpine、Chat Agent Assistant、Codex CLI 并启动安装。当前观察为 79% Installing development tools，apk 子进程存活；不能报告安装完成。
+New `OobRegression20260909`, the data is located in the persistent `~/.android/avd/OobRegression20260909.avd`, Android 13 / ARM64, serial is still emulator-45562 (**The identity of the equipment data has been changed**). Installing d1dc4920... APK was successful, and the existing debug configuration entry confirmed the local GLM-5.1 Provider. Select Alpine, Chat Agent Assistant, Codex CLI through the actual app boot and start the installation. The current observation is 79 % I nstalling development tools, and the apk child process survives. The installation cannot be reported to be completed.
 
-后续实际观察：App 已显示 **100% / System and development environment are ready**，环境安装完成。进入后续权限引导，未授予额外权限。一度 UiAutomator 返回 null root，下一步在点击前退出；只读重查确认原页面仍在，App MainActivity/PID 6121 及 emulator PID 5114 存活，没有据此重发模型请求。
+Follow-up actual observation: The app has been shown **100% / System and development environment are ready** and the environment installation is complete. Go to the follow-up permission boot without granting additional permissions. Once UiAutomator returns null root, the next step is to exit before clicking; read-only re-check to confirm that the original page is still there, App MainActivity/PID 6121 and emulator PID 5114 survived, without re-sending the model request accordingly.
 
-后续：已通过实际 UI 完成六步聊天引导、进入首页并关闭登录提示，默认模型仍为本地 Emulator regression / GLM-5.1。初始聊天模式菜单只有 OmniAi / Pure chat；引导安装 Codex CLI 不等于官方 ACP 适配器已安装。通过 Settings → Agent Mode → Codex 的既有 Install 入口安装后，只读核对包元数据确认 CLI **0.153.4**、ACP **1.10.0** 均存在。
+Follow-up: With the actual UI completion of the six-step chat boot, entry to the home page and off the login prompt, the default model is still the local Emulator regression /GLM-5.1. The initial chat mode menu is only ClawBotAi/Pure chat. The boot installation Codex CLI is not equal to the official ACP adapter that is installed. by Settings - Agent Mode Codex After the existing Install entry is installed, read-only check packet metadata confirmation CLI **0.153.4**,ACP **1.10.0** All exist.
 
-安装后观察到设备进入一条非合成对话且有活跃执行，立即停止 UI 自动化；不保存或复制该用户对话内容，不取消、不重发。本轮真实测试请求仍未发送。已询问等待现有任务结束还是使用另一专用设备；新设备安装状态证据已更新。
+After installation, the device is observed to enter a non-synthetic dialogue and be active, and the automation of UI is stopped immediately. Do not save or copy the content of the user's conversation, do not cancel, do not re-release. The real test request has not yet been sent. Asked to wait for the completion of an existing task or to use another specialized equipment; evidence of the installation status of the new device has been updated.
 
-当时状态为新请求尚未运行、共用设备有非测试任务；现已按用户安排完成上文真实流程。旧模拟器的历史验收证据仍有效，但不能将原 conversation 7/session 身份用于新设备。
+At that time, the status of the new request was not yet running, and the shared equipment had non-test tasks; the real process above has been completed according to the user schedule. The historical acceptance evidence of the old simulator is still valid, but the original conversation 7/session status cannot be used for the new device.

@@ -13,7 +13,7 @@ plus e0bf4201f. It did not contain this branch's accumulated runtime work.
   budgeting are documented there too.
 - 01fd832f6 bounds context across restored history, compaction and ACP projection.
 - 4a8ac38b3 adds bounded provider-overflow recovery within the existing owner.
-- 8496e2adb adds the reusable Xiaowan context regression suite.
+- 8496e2adb adds the reusable ClawBot context regression suite.
 
 The source implementation was checked: the orchestrator estimates the full first
 request without usage and adds trailing messages to valid usage on later rounds;
@@ -21,7 +21,7 @@ its compactor handles request overhead and large tool outputs. History restorati
 uses the existing bounded projection. These satisfy the scope of this conversation's
 minimal preflight patch without introducing another estimator or Agent loop.
 
-The uncommitted PiContextTokenEstimate patch in ../OpenOmniBot is NOT copied into
+The uncommitted PiContextTokenEstimate patch in ../ClawBot is NOT copied into
 this branch: it overlaps AgentContextBudget and pins a different Pi revision.
 It remains preserved in that working directory. Its prior 116-test result belongs
 to that separate tree and must not be claimed for the integrated candidate.

@@ -17,7 +17,8 @@ import 'package:ui/theme/theme_context.dart';
 import 'package:ui/utils/cache_util.dart';
 import 'package:ui/utils/ui.dart';
 import 'package:ui/widgets/common_app_bar.dart';
-import 'package:ui/widgets/omni_adaptive_layout.dart';
+import 'package:ui/widgets/clawbot_adaptive_layout.dart';
+import 'package:ui/theme/app_text_styles.dart';
 
 class ChatHistoryPage extends StatefulWidget {
   const ChatHistoryPage({super.key, this.archivedOnly = false});
@@ -161,7 +162,7 @@ class _ChatHistoryPageState extends State<ChatHistoryPage> {
     });
 
     showToast(
-      deleted ? '\u5df2\u5220\u9664' : '\u5220\u9664\u5931\u8d25',
+      deleted ? 'Deleted' : 'Delete failed',
       type: deleted ? ToastType.success : ToastType.error,
     );
   }
@@ -249,7 +250,7 @@ class _ChatHistoryPageState extends State<ChatHistoryPage> {
       : context.l10n.chatHistoryEmpty;
 
   List<ConversationSlideAction> _buildActions(ConversationModel conversation) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     final primaryAction = ConversationSlideAction(
       onPressed: () => _setConversationArchived(
         conversation,
@@ -303,7 +304,7 @@ class _ChatHistoryPageState extends State<ChatHistoryPage> {
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     return Scaffold(
       backgroundColor: palette.pageBackground,
       appBar: CommonAppBar(
@@ -320,19 +321,19 @@ class _ChatHistoryPageState extends State<ChatHistoryPage> {
                   size: 24,
                 ),
                 onPressed: _createConversation,
-                tooltip: '\u65b0\u5efa\u5bf9\u8bdd',
+                tooltip: 'New conversation',
               ),
       ),
       body: SafeArea(
         top: false,
         bottom: false,
-        child: OmniContentWidth(child: _buildBody()),
+        child: ClawBotContentWidth(child: _buildBody()),
       ),
     );
   }
 
   Widget _buildBody() {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     if (_isLoading) {
       return Center(
         child: CircularProgressIndicator(
@@ -429,7 +430,7 @@ class _ChatHistoryPageState extends State<ChatHistoryPage> {
   }
 
   Widget _buildArchiveDateToggleButton() {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     final enabled = _hasExpandableDateSections;
     final isOpen = enabled && _hasAnyExpandedDateSection;
     final iconColor = !enabled
@@ -438,10 +439,10 @@ class _ChatHistoryPageState extends State<ChatHistoryPage> {
         ? palette.accentPrimary
         : palette.textSecondary;
     final tooltip = !enabled
-        ? context.trLegacy('暂无归档对话')
+        ? context.trLegacy('No archived conversations')
         : _areAllDateSectionsCollapsed
-        ? context.trLegacy('展开全部日期')
-        : context.trLegacy('折叠全部日期');
+        ? context.trLegacy('Expand all dates')
+        : context.trLegacy('Collapse all dates');
 
     return Tooltip(
       message: tooltip,
@@ -547,7 +548,7 @@ class _ChatHistoryPageState extends State<ChatHistoryPage> {
     required int itemCount,
     required VoidCallback onTap,
   }) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     return Padding(
       padding: const EdgeInsets.only(bottom: 6),
       child: Material(
@@ -571,7 +572,8 @@ class _ChatHistoryPageState extends State<ChatHistoryPage> {
                     fontWeight: FontWeight.w600,
                     letterSpacing: 0.6,
                     color: palette.textTertiary,
-                    fontFamily: 'PingFang SC',
+                    fontFamily: AppTextStyles.fontFamily,
+                    fontFamilyFallback: AppTextStyles.fontFamilyFallback,
                   ),
                 ),
                 const SizedBox(width: 8),
@@ -581,7 +583,8 @@ class _ChatHistoryPageState extends State<ChatHistoryPage> {
                     fontSize: 11,
                     fontWeight: FontWeight.w500,
                     color: palette.textTertiary.withValues(alpha: 0.82),
-                    fontFamily: 'PingFang SC',
+                    fontFamily: AppTextStyles.fontFamily,
+                    fontFamilyFallback: AppTextStyles.fontFamilyFallback,
                   ),
                 ),
                 const SizedBox(width: 10),
@@ -616,7 +619,7 @@ class _ChatHistoryPageState extends State<ChatHistoryPage> {
     ConversationModel conversation, {
     required bool showDivider,
   }) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     final isBusy = _busyKeys.contains(conversation.threadKey);
     final title = _resolveConversationTitle(conversation);
     final messageCount = conversation.messageCount;
@@ -658,7 +661,8 @@ class _ChatHistoryPageState extends State<ChatHistoryPage> {
                               fontWeight: FontWeight.w500,
                               color: palette.textPrimary,
                               height: 1.35,
-                              fontFamily: 'PingFang SC',
+                              fontFamily: AppTextStyles.fontFamily,
+                              fontFamilyFallback: AppTextStyles.fontFamilyFallback,
                             ),
                           ),
                         ),
@@ -680,7 +684,7 @@ class _ChatHistoryPageState extends State<ChatHistoryPage> {
   }
 
   Widget _buildMessageCountBadge(int messageCount) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
       decoration: BoxDecoration(
@@ -690,14 +694,15 @@ class _ChatHistoryPageState extends State<ChatHistoryPage> {
         borderRadius: BorderRadius.circular(999),
       ),
       child: Text(
-        context.trLegacy('$messageCount 条消息'),
+        context.trLegacy('$messageCount messages'),
         maxLines: 1,
         overflow: TextOverflow.ellipsis,
         style: TextStyle(
           fontSize: 10,
           fontWeight: FontWeight.w600,
           color: palette.textSecondary,
-          fontFamily: 'PingFang SC',
+          fontFamily: AppTextStyles.fontFamily,
+          fontFamilyFallback: AppTextStyles.fontFamilyFallback,
         ),
       ),
     );
@@ -709,11 +714,11 @@ class _ChatHistoryPageState extends State<ChatHistoryPage> {
       return title;
     }
     final summary = (conversation.summary ?? '').trim();
-    return summary.isNotEmpty ? summary : context.trLegacy('未命名对话');
+    return summary.isNotEmpty ? summary : context.trLegacy('Untitled conversation');
   }
 
   Widget _buildEmptyHint() {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     if (!widget.archivedOnly) {
       return GestureDetector(
         onTap: _createConversation,
@@ -727,7 +732,7 @@ class _ChatHistoryPageState extends State<ChatHistoryPage> {
                 : null,
           ),
           child: Text(
-            '\u5f00\u59cb\u5bf9\u8bdd',
+            'Start conversation',
             style: TextStyle(
               fontSize: 16,
               fontWeight: FontWeight.w500,
@@ -748,7 +753,7 @@ class _ChatHistoryPageState extends State<ChatHistoryPage> {
   }
 
   Widget _buildEmptyState() {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     return Center(
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,

@@ -12,7 +12,7 @@ import 'drag_back.dart';
 import 'keyboard_inset_hold.dart';
 import 'route_activation.dart';
 
-const omniContainerExtraKey = '_omniContainer';
+const clawbotContainerExtraKey = '_clawbotContainer';
 
 typedef CloseContainerActionCallback<S> = void Function({S? returnValue});
 typedef OpenContainerBuilder<S> = Widget Function(
@@ -26,8 +26,8 @@ typedef CloseContainerBuilder = Widget Function(
 
 /// A list-row origin carried through GoRouter's existing route admission.
 /// It owns only transition geometry; Navigator owns route identity and results.
-class OmniContainerSource {
-  OmniContainerSource._(
+class ClawBotContainerSource {
+  ClawBotContainerSource._(
     this._hideableKey,
     this._closedBuilderKey, {
     required this.closedColor,
@@ -46,7 +46,7 @@ class OmniContainerSource {
     LocalKey? key,
     String? name,
     Object? arguments,
-  }) => _OmniContainerPage<T>(
+  }) => _ClawBotContainerPage<T>(
     source: this,
     child: child,
     key: key,
@@ -55,8 +55,8 @@ class OmniContainerSource {
   );
 }
 
-class _OmniContainerPage<T> extends Page<T> {
-  const _OmniContainerPage({
+class _ClawBotContainerPage<T> extends Page<T> {
+  const _ClawBotContainerPage({
     required this.source,
     required this.child,
     super.key,
@@ -64,7 +64,7 @@ class _OmniContainerPage<T> extends Page<T> {
     super.arguments,
   });
 
-  final OmniContainerSource source;
+  final ClawBotContainerSource source;
   final Widget child;
 
   @override
@@ -81,8 +81,8 @@ class _OmniContainerPage<T> extends Page<T> {
 }
 
 /// Expands a source row into a page while the application owns navigation.
-class OmniOpenContainer extends StatefulWidget {
-  const OmniOpenContainer({
+class ClawBotOpenContainer extends StatefulWidget {
+  const ClawBotOpenContainer({
     super.key,
     this.closedColor,
     this.closedShape,
@@ -96,14 +96,14 @@ class OmniOpenContainer extends StatefulWidget {
   final ShapeBorder? closedShape;
   final ValueChanged<Object?>? onClosed;
   final CloseContainerBuilder closedBuilder;
-  final Future<Object?> Function(OmniContainerSource source) onOpen;
+  final Future<Object?> Function(ClawBotContainerSource source) onOpen;
   final Clip clipBehavior;
 
   @override
-  State<OmniOpenContainer> createState() => _OmniOpenContainerState();
+  State<ClawBotOpenContainer> createState() => _ClawBotOpenContainerState();
 }
 
-class _OmniOpenContainerState extends State<OmniOpenContainer> {
+class _ClawBotOpenContainerState extends State<ClawBotOpenContainer> {
   final _hideableKey = GlobalKey<_HideableState>();
   final _closedBuilderKey = GlobalKey();
   bool _opening = false;
@@ -113,7 +113,7 @@ class _OmniOpenContainerState extends State<OmniOpenContainer> {
     _opening = true;
     try {
       final data = await widget.onOpen(
-        OmniContainerSource._(
+        ClawBotContainerSource._(
           _hideableKey,
           _closedBuilderKey,
           closedColor: widget.closedColor,
@@ -397,7 +397,7 @@ class _OpenContainerRoute<T> extends PageRoute<T>
     Animation<double> secondaryAnimation,
   ) {
     final theme = Theme.of(context);
-    final surface = context.omniPalette.pageBackground;
+    final surface = context.clawbotPalette.pageBackground;
     final open = FadeTransition(
       opacity: _openOpacity,
       child: RepaintBoundary(

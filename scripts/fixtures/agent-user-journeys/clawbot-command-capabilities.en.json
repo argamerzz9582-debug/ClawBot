@@ -1,0 +1,28 @@
+{
+  "name": "ClawBot commands follow advertised capabilities",
+  "steps": [
+    {
+      "action": "tap",
+      "label": "Command"
+    },
+    {
+      "action": "expect",
+      "text": "compact"
+    },
+    {
+      "action": "expect",
+      "text": "init"
+    },
+    {
+      "action": "assertAbsent",
+      "label": "plan"
+    },
+    {
+      "action": "assertAbsent",
+      "label": "review"
+    },
+    {
+      "action": "clear-command-draft"
+    }
+  ]
+}

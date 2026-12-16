@@ -6,7 +6,7 @@ Device: emulator-5560, OobCleanInstall20260907, Android 13 ARM64, Alpine. User e
 
 ## Findings
 
-- Xiaowan advertises `/compact`, with model/reasoning configuration. Host `/init` is a prompt shortcut to write workspace guidance, not ACP initialize. The former hardcoded `/plan` and `/review` entries falsely implied supported harness capabilities. Plan now requires an advertised exact configuration value and writes through the existing session config owner. Unsupported shortcuts cannot activate a local-only mode.
+- ClawBot advertises `/compact`, with model/reasoning configuration. Host `/init` is a prompt shortcut to write workspace guidance, not ACP initialize. The former hardcoded `/plan` and `/review` entries falsely implied supported harness capabilities. Plan now requires an advertised exact configuration value and writes through the existing session config owner. Unsupported shortcuts cannot activate a local-only mode.
 - Continuous ACP updates reset the history persistence debounce. The automatic summary ran, but its completed tool boundary was not yet in the journal. A failing coordinator regression reproduced starvation. The existing queue now batches updates within the original timer and merges persistence flags; urgent writes can advance it. No new lifecycle, reducer, or retry path.
 - Initial terminal negative test incorrectly asserted `exitCode`; native terminal result uses `resultCode`. Corrected the fixture, without changing production behavior. Actual exit 7 and timeout now recover within the same task.
 - Copying a live SQLite database and WAL separately produced inconsistent test evidence. The checkpoint assertion now uses SQLite online backup, removes only its unique temporary backup, and leaves original history untouched.
@@ -21,14 +21,14 @@ Device: emulator-5560, OobCleanInstall20260907, Android 13 ARM64, Alpine. User e
 - File read UI journey: 16 steps passed, including 16 MiB HTML ranges, 17 MiB original PNG hash, binary PDF metadata, cancellation, repeat, restart.
 - Provider failure UI journey: 32 steps passed: 401, quota/rate 429, 503, disconnect before output, disconnect after partial output, recovery and restart. Uses deterministic local HTTP responses; not an external service availability claim.
 - Tool failure UI journey: 12 steps passed: unknown name, malformed args, missing file, exit 7, timeout, recovery and restart. Real Android tools with deterministic model decisions.
-- Xiaowan command menu: compact/init present, unsupported plan/review absent.
+- ClawBot command menu: compact/init present, unsupported plan/review absent.
 - Existing configured GLM-5.1 provider: in-process connectivity probe returned 200 for chat completions, responses and Anthropic wire. Credentials never exported. Real task acceptance remains separate.
 
 ## Durable execution entries
 
-Use `node scripts/verify-agent-user-journey.mjs emulator-5560 scripts/fixtures/agent-user-journeys/<case>.en.json <evidence-directory>` after selecting the correct harness and fixture/real provider. `xiaowan-auto-summary-restart` requires 64k context budget; the fixture emits bounded synthetic progress plus twenty actual file reads. The SQLite assertion requires the device sqlite3 binary and uses its online backup interface.
+Use `node scripts/verify-agent-user-journey.mjs emulator-5560 scripts/fixtures/agent-user-journeys/<case>.en.json <evidence-directory>` after selecting the correct harness and fixture/real provider. `clawbot-auto-summary-restart` requires 64k context budget; the fixture emits bounded synthetic progress plus twenty actual file reads. The SQLite assertion requires the device sqlite3 binary and uses its online backup interface.
 
-New cases: `xiaowan-command-capabilities`, `xiaowan-provider-failures`, `xiaowan-tool-failures`, `xiaowan-auto-summary-restart`, `xiaowan-local-api-long-task`. Existing file, threshold, checkpoint, memory and Codex journeys remain reusable. Real API scenarios are isolated under `/workspace/oob-live-integration`; they must verify produced files in addition to final reply markers.
+New cases: `clawbot-command-capabilities`, `clawbot-provider-failures`, `clawbot-tool-failures`, `clawbot-auto-summary-restart`, `clawbot-local-api-long-task`. Existing file, threshold, checkpoint, memory and Codex journeys remain reusable. Real API scenarios are isolated under `/workspace/oob-live-integration`; they must verify produced files in addition to final reply markers.
 
 Automatic-summary restart journey: all 9 steps passed, two tasks of 20 pages, multiple in-task summaries, unchanged summary hash/cutoff/revision across restart.
 
@@ -42,7 +42,7 @@ Real provider recovery: 6 calls passed journal checks, including actual missing-
 
 Codex Plan/Default journey: 27 steps passed; resolved approval after restart: 4 steps passed; cancellation, two follow-ups and restart: 11 steps passed. The Plan command itself also passed a complete 18-step rerun; provider requests proved plan=true then plan=false. The additional command scope checks compiled and 23 focused Flutter tests passed.
 
-Memory write/search/load and restart recall: 7 steps passed. Context threshold 32k → 64k, model refresh and restart preserving 64k, then restoring 128k: 17 steps passed. Xiaowan command capabilities: all 6 steps passed. No blanket claim that all 44 available tool definitions have been exercised on-device. Physical-device validation remains unperformed.
+Memory write/search/load and restart recall: 7 steps passed. Context threshold 32k → 64k, model refresh and restart preserving 64k, then restoring 128k: 17 steps passed. ClawBot command capabilities: all 6 steps passed. No blanket claim that all 44 available tool definitions have been exercised on-device. Physical-device validation remains unperformed.
 
 Fixture generation: `python3 scripts/prepare-file-read-fixtures.py /tmp/oob-fixtures` produces deterministic HTML/text/binary-PDF and a valid 3000×2000 noise PNG, refusing to overwrite different inputs. Install these synthetic fixtures into the documented reserved workspace test paths on a test device, and set both OOB_FILE_TEST_DIR and OOB_FILE_TEST_IMAGE for the provider fixture.
 
@@ -56,7 +56,7 @@ Cleanup: restored existing GLM-5.1 bindings, disabled the temporary accessibilit
 
 The earlier generic `Failed` UI assertions were insufficient on their own: a historical failure could satisfy a new step. The durable journey now additionally reads the canonical SQLite journal, finds exactly one synthetic user admission, bounds entries before the next user, and checks session/turn identity, terminal outcome, partial output retention and recovery. A read-only audit of all 17 earlier provider/tool scenarios passed after restart. Seven verifier tests reject old/later failures, duplicate admission, mixed identities, wrong categories and false recovery.
 
-Found a separate presentation issue: raw ACP HTTP errors arrived without structured failureKind details and became a generic assistant error. The existing formatter now recognizes the transport HTTP envelope and produces bounded app-owned authentication/quota/rate/service/rejected-request messages. The formatted summary contains only app-owned messages; the existing diagnostic detail remains separate. The first emulator run caught the native quota translation (`平台额度不足`) being mistaken for rate limiting; this actual translation path was added to the formatter regression. This changes presentation only, not retry or turn ownership.
+Found a separate presentation issue: raw ACP HTTP errors arrived without structured failureKind details and became a generic assistant error. The existing formatter now recognizes the transport HTTP envelope and produces bounded app-owned authentication/quota/rate/service/rejected-request messages. The formatted summary contains only app-owned messages; the existing diagnostic detail remains separate. The first emulator run caught the native quota translation (`Inadequate platform`) being mistaken for rate limiting; this actual translation path was added to the formatter regression. This changes presentation only, not retry or turn ownership.
 
 Follow-up local verification: error formatter/service tests 59 passed, shared event reducer tests 193 passed, turn-verifier tests 7 passed; debug build and data-preserving emulator installation succeeded. Follow-up APK SHA-256: `a4520eb7a6a26988b4d98974875145525a712e6e987e2fb43e8c8a53883e5aa1` (same version label, subsequent source change). Earlier APK hashes identify their own test stages.
 
@@ -66,7 +66,7 @@ Final category journey: 18 steps passed on the subsequent APK, covering 401, quo
 
 The 6-step emulator journey passed with 14 actual tool calls: native terminal start/exec/read/stop, cwd and environment preservation, actual command exit 7 followed by successful execution, read and repeated stop after closure returning errors; installed skills list/read, a missing skill returning error, and successful time lookup. Final completion survived App restart. The lifecycle task was also independently run once earlier (9 calls, actual native exit codes recorded). Four deterministic fixture unit tests were added to the maintained runtime test entrypoint; they verify that an environment failure cannot masquerade as exit 7, and that the skill read has an actual body and matching ID.
 
-An initial discovery fixture wrongly assumed every source definition was available. Current Xiaowan explicitly supplies installed capabilities and does not advertise the legacy `tools_search` entry. Its actual rejection was correct; the fixture now asserts the absence of this schema, intentionally calls it once as a negative test, then uses advertised skills/time capabilities and completes successfully. The source-definition inventory now marks this distinction explicitly. No removed discovery lifecycle was reintroduced.
+An initial discovery fixture wrongly assumed every source definition was available. Current ClawBot explicitly supplies installed capabilities and does not advertise the legacy `tools_search` entry. Its actual rejection was correct; the fixture now asserts the absence of this schema, intentionally calls it once as a negative test, then uses advertised skills/time capabilities and completes successfully. The source-definition inventory now marks this distinction explicitly. No removed discovery lifecycle was reintroduced.
 
 ## Scheduled-task contract and restart fixes
 

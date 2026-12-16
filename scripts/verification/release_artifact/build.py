@@ -23,8 +23,8 @@ import zipfile
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[2]
-TEST_PACKAGE = "cn.com.omnimind.releaseaudit"
-TARGET_PACKAGE = "cn.com.omnimind.bot"
+TEST_PACKAGE = "com.clawbot.ai.releaseaudit"
+TARGET_PACKAGE = "com.clawbot.ai"
 RUNNER = f"{TEST_PACKAGE}.ReleaseArtifactInstrumentation"
 
 
@@ -95,7 +95,7 @@ def build(args: argparse.Namespace) -> dict:
     sdk = args.sdk.expanduser().resolve()
     output = args.output.expanduser()
     if not output.is_absolute():
-        raise ValueError("--output must be an absolute directory, for example /tmp/omnibot-release-audit")
+        raise ValueError("--output must be an absolute directory, for example /tmp/clawbot-release-audit")
     output = output.resolve()
     source = args.source.expanduser().resolve()
     if not source.is_file():

@@ -2,10 +2,10 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:ui/services/acp_extension_registry.dart';
 
 void main() {
-  test('keeps Xiaowan shared presentation metadata compatible', () {
+  test('keeps ClawBot shared presentation metadata compatible', () {
     final projection = AcpExtensionRegistry.shared.project({
       '_meta': {
-        'cn.com.omnimind.agent': {
+        'com.clawbot.ai.agent': {
           'usage': {
             'turnUsage': {'in': 10, 'out': 4},
           },
@@ -17,7 +17,7 @@ void main() {
     expect(projection.presentation['usage'], isA<Map>());
     expect(projection.presentation['reasoning'], isA<Map>());
     expect(
-      projection.extensions['cn.com.omnimind.agent']!['reasoning'],
+      projection.extensions['com.clawbot.ai.agent']!['reasoning'],
       isA<Map>(),
     );
   });

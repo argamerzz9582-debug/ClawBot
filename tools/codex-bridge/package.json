@@ -1,26 +1,26 @@
 {
   "name": "@thuocean/codex-bridge",
   "version": "0.1.5",
-  "description": "Self-hosted ACP bridge for Omnibot remote Codex mode.",
+  "description": "Self-hosted ACP bridge for ClawBot remote Codex mode.",
   "license": "MIT",
   "type": "module",
   "bin": {
     "codex-bridge": "server.mjs",
-    "omnibot-codex-bridge": "server.mjs"
+    "clawbot-codex-bridge": "server.mjs"
   },
   "files": [
     "README.md",
     "server.mjs"
   ],
   "keywords": [
-    "omnibot",
+    "clawbot",
     "codex",
     "bridge",
     "remote-codex"
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/omnimind-ai/OpenOmniBot.git",
+    "url": "git+https://github.com/argamerzz9582-debug/ClawBot.git",
     "directory": "tools/codex-bridge"
   },
   "publishConfig": {

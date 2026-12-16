@@ -130,18 +130,18 @@ export async function runProviderSmoke({
 
 export function providerSmokeConfigFromEnvironment(env = process.env) {
   const apiKey = String(
-    env.OMNIBOT_TEST_API_KEY || env.LLMTHU_API_KEY || env.OPENAI_API_KEY || "",
+    env.CLAWBOT_TEST_API_KEY || env.LLMTHU_API_KEY || env.OPENAI_API_KEY || "",
   ).trim();
   const baseUrl = String(
-    env.OMNIBOT_TEST_BASE_URL ||
+    env.CLAWBOT_TEST_BASE_URL ||
       env.LLMTHU_API_BASE ||
       env.LLMTHU_API_BASE_URL ||
       "https://llmapi.paratera.com",
   ).trim();
   const model = String(
-    env.OMNIBOT_TEST_MODEL || env.LLMTHU_MODEL || "GLM-5.1",
+    env.CLAWBOT_TEST_MODEL || env.LLMTHU_MODEL || "GLM-5.1",
   ).trim();
-  const timeoutMs = Number(env.OMNIBOT_TEST_TIMEOUT_MS || 120_000);
+  const timeoutMs = Number(env.CLAWBOT_TEST_TIMEOUT_MS || 120_000);
   return { apiKey, baseUrl, model, timeoutMs };
 }
 

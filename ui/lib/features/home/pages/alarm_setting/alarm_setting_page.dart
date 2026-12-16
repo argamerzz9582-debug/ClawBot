@@ -1,5 +1,5 @@
 import 'package:file_picker/file_picker.dart';
-import 'package:ui/widgets/omni_adaptive_layout.dart';
+import 'package:ui/widgets/clawbot_adaptive_layout.dart';
 import 'package:ui/widgets/flclash/page_activity.dart';
 import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
@@ -142,21 +142,21 @@ class _AlarmSettingPageState extends State<AlarmSettingPage>
     }
 
     final error =
-        (payload['message'] ?? payload['summary'] ?? context.trLegacy('保存失败'))
+        (payload['message'] ?? payload['summary'] ?? context.trLegacy('Save failed'))
             .toString();
     showToast(error, type: ToastType.error);
   }
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     return Scaffold(
       backgroundColor: palette.pageBackground,
       appBar: CommonAppBar(
         title: context.l10n.settingsAlarmTitle,
         primary: true,
       ),
-      body: OmniContentWidth(
+      body: ClawBotContentWidth(
         child: _loading
             ? const Center(child: CircularProgressIndicator())
             : SafeArea(
@@ -184,7 +184,7 @@ class _AlarmSettingPageState extends State<AlarmSettingPage>
                             if (_source == _sourceRemoteMp3) ...[
                               const SizedBox(height: 20),
                               SettingsSectionTitle(
-                                label: context.trLegacy('远程地址'),
+                                label: context.trLegacy('Remote URL'),
                               ),
                               _buildRemoteUrlCard(),
                             ],
@@ -208,8 +208,8 @@ class _AlarmSettingPageState extends State<AlarmSettingPage>
                           ),
                           child: Text(
                             _saving
-                                ? context.trLegacy('保存中...')
-                                : context.trLegacy('保存'),
+                                ? context.trLegacy('Saving...')
+                                : context.trLegacy('Save'),
                           ),
                         ),
                       ),
@@ -222,7 +222,7 @@ class _AlarmSettingPageState extends State<AlarmSettingPage>
   }
 
   Widget _buildSourceCard() {
-    return OmniSettingsGroup(
+    return ClawBotSettingsGroup(
       dividerIndent: 48,
       children: [
         _buildSourceTile(
@@ -249,7 +249,7 @@ class _AlarmSettingPageState extends State<AlarmSettingPage>
     required String title,
     required String subtitle,
   }) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     final isSelected = _source == value;
     final activeColor = palette.accentPrimary;
     return Material(
@@ -315,12 +315,12 @@ class _AlarmSettingPageState extends State<AlarmSettingPage>
   }
 
   Widget _buildLocalFileCard() {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     final displayPath = _localPath.isEmpty
-        ? context.trLegacy('未选择文件')
+        ? context.trLegacy('No file selected')
         : _localPath;
 
-    return OmniSettingsCard(
+    return ClawBotSettingsCard(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -364,8 +364,8 @@ class _AlarmSettingPageState extends State<AlarmSettingPage>
   }
 
   Widget _buildRemoteUrlCard() {
-    final palette = context.omniPalette;
-    return OmniSettingsCard(
+    final palette = context.clawbotPalette;
+    return ClawBotSettingsCard(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -381,7 +381,7 @@ class _AlarmSettingPageState extends State<AlarmSettingPage>
           TextField(
             controller: _remoteUrlController,
             style: TextStyle(fontSize: 13.5, color: palette.textPrimary),
-            decoration: omniSettingsInputDecoration(
+            decoration: clawbotSettingsInputDecoration(
               context,
               hintText: 'https://example.com/alarm.mp3',
             ),

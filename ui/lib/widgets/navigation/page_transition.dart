@@ -45,7 +45,7 @@ mixin SharedXPageRouteMixin<T> on PageRoute<T>, DragBackRouteMixin<T> {
     Animation<double> secondaryAnimation,
     Widget child,
   ) {
-    final surface = context.omniPalette.pageBackground;
+    final surface = context.clawbotPalette.pageBackground;
     final dragging = isDragBackActive;
     return dragBackDetector(
       dragBackSlide(

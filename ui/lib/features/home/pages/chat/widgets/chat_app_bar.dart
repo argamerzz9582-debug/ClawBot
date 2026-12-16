@@ -33,7 +33,7 @@ class ChatAcpAgentModeOption {
       enabled && installed && status.trim().toLowerCase() != 'missing';
 }
 
-/// 聊天页面 AppBar
+/// Chat page AppBar
 class ChatAppBar extends StatelessWidget {
   static const _navigationButtonSize = 40.0;
 
@@ -112,8 +112,8 @@ class ChatAppBar extends StatelessWidget {
     this.tutorialModeAnchorKey,
   });
 
-  String _modeLabel(bool english) {
-    if (isPureChatSelected) return english ? 'Pure chat' : '纯聊天';
+  String _modeLabel() {
+    if (isPureChatSelected) return 'Pure chat';
     for (final agent in acpAgentModes) {
       if (agent.id == activeAcpAgentId) return agent.name;
     }
@@ -122,22 +122,21 @@ class ChatAppBar extends StatelessWidget {
     if (id == 'openclaw') return 'OpenClaw';
     if (id != null &&
         id.isNotEmpty &&
-        AgentBrandIcon.normalizeAgentId(id) != 'xiaowan-acp') {
+        AgentBrandIcon.normalizeAgentId(id) != 'clawbot-acp') {
       return id;
     }
-    return english ? 'OmniBot Agent' : '小万 Agent';
+    return 'ClawBot Agent';
   }
 
   Future<void> _openActionsMenu(BuildContext anchorContext) async {
-    final english = Localizations.localeOf(anchorContext).languageCode == 'en';
     final items = <ChatAppBarAction>[
       ...actions,
       ChatAppBarAction(
         label: !showSurfaceSwitcher && onWorkspacePaneTap != null
-            ? _workspacePaneLabel(english)
+            ? _workspacePaneLabel()
             : activeMode == ChatSurfaceMode.workspace
-            ? (english ? 'Return to conversation' : '返回对话')
-            : (english ? 'Workspace files' : '工作区文件'),
+            ? 'Return to conversation'
+            : 'Workspace files',
         icon: LucideIcons.folder,
         onSelected: (_) {
           if (!showSurfaceSwitcher && onWorkspacePaneTap != null) {
@@ -153,31 +152,31 @@ class ChatAppBar extends StatelessWidget {
       ),
       if (showTerminalActions)
         ChatAppBarAction(
-          label: english ? 'Terminal' : '终端',
+          label: 'Terminal',
           icon: LucideIcons.terminal,
           onSelected: (_) => onTerminalTap(),
         ),
       if (showTerminalActions)
         ChatAppBarAction(
-          label: english ? 'Environment variables' : '环境变量',
+          label: 'Environment variables',
           icon: LucideIcons.slidersHorizontal,
           onSelected: onTerminalEnvironmentTap,
         ),
       if (isBrowserEnabled)
         ChatAppBarAction(
-          label: english ? 'Browser' : '浏览器',
+          label: 'Browser',
           icon: LucideIcons.globe,
           onSelected: (_) => onBrowserTap(),
         ),
       if (onPrimaryModeTap != null)
         ChatAppBarAction(
-          label: english ? 'Agent sessions' : 'Agent 会话',
+          label: 'Agent sessions',
           icon: LucideIcons.messagesSquare,
           onSelected: (_) => onPrimaryModeTap!(),
         ),
       if (showAppUpdateIndicator && onAppUpdateTap != null)
         ChatAppBarAction(
-          label: appUpdateTooltip ?? (english ? 'Check for updates' : '检查更新'),
+          label: appUpdateTooltip ?? 'Check for updates',
           icon: LucideIcons.download,
           onSelected: (_) => onAppUpdateTap!(),
         ),
@@ -193,7 +192,7 @@ class ChatAppBar extends StatelessWidget {
             width: _navigationButtonSize,
             height: _navigationButtonSize,
           );
-    final selected = await showOmniMenu<int>(
+    final selected = await showClawBotMenu<int>(
       context: anchorContext,
       sourceContext: anchorContext,
       anchor: anchor,
@@ -201,12 +200,12 @@ class ChatAppBar extends StatelessWidget {
       requestFocus: usePadLayout || onConversationPaneTap != null,
       items: [
         for (var index = 0; index < items.length; index++)
-          OmniPopupMenuItem<int>(
+          ClawBotPopupMenuItem<int>(
             value: index,
             child: Row(
               children: [
                 Icon(items[index].icon, size: 20),
-                const SizedBox(width: OmniMenuStyle.iconGap),
+                const SizedBox(width: ClawBotMenuStyle.iconGap),
                 Expanded(child: Text(items[index].label)),
               ],
             ),
@@ -218,43 +217,42 @@ class ChatAppBar extends StatelessWidget {
     }
   }
 
-  String _conversationPaneLabel(bool english) => conversationPaneVisible
-      ? (english ? 'Hide conversations' : '收起会话侧栏')
-      : (english ? 'Show conversations' : '展开会话侧栏');
+  String _conversationPaneLabel() => conversationPaneVisible
+      ? 'Hide conversations'
+      : 'Show conversations';
 
-  String _workspacePaneLabel(bool english) => workspacePaneVisible
-      ? (english ? 'Hide workspace' : '收起工作区')
-      : (english ? 'Show workspace' : '展开工作区');
+  String _workspacePaneLabel() => workspacePaneVisible
+      ? 'Hide workspace'
+      : 'Show workspace';
 
   Future<void> _openLayoutMenu(BuildContext anchorContext) async {
-    final english = Localizations.localeOf(anchorContext).languageCode == 'en';
     final tapTarget = glassPopupAnchorFromContext(anchorContext);
     if (tapTarget == null) return;
-    final selected = await showOmniMenu<int>(
+    final selected = await showClawBotMenu<int>(
       context: anchorContext,
       sourceContext: anchorContext,
       anchor: tapTarget,
       requestFocus: true,
       items: [
         if (onConversationPaneTap != null)
-          OmniPopupMenuItem<int>(
+          ClawBotPopupMenuItem<int>(
             key: const ValueKey('chat-app-bar-layout-conversations'),
             value: 0,
             selected: conversationPaneVisible,
             child: _layoutMenuLabel(
               icon: LucideIcons.panelLeft,
-              label: _conversationPaneLabel(english),
+              label: _conversationPaneLabel(),
               shortcut: 'Ctrl+B',
             ),
           ),
         if (showWorkspacePaneButton && onWorkspacePaneTap != null)
-          OmniPopupMenuItem<int>(
+          ClawBotPopupMenuItem<int>(
             key: const ValueKey('chat-app-bar-layout-workspace'),
             value: 1,
             selected: workspacePaneVisible,
             child: _layoutMenuLabel(
               icon: LucideIcons.panelRight,
-              label: _workspacePaneLabel(english),
+              label: _workspacePaneLabel(),
               shortcut: 'Ctrl+E',
             ),
           ),
@@ -271,8 +269,8 @@ class ChatAppBar extends StatelessWidget {
     required String shortcut,
   }) => Row(
     children: [
-      Icon(icon, size: OmniMenuStyle.iconSize),
-      const SizedBox(width: OmniMenuStyle.iconGap),
+      Icon(icon, size: ClawBotMenuStyle.iconSize),
+      const SizedBox(width: ClawBotMenuStyle.iconGap),
       Expanded(child: Text(label)),
       const SizedBox(width: 12),
       Builder(
@@ -280,7 +278,7 @@ class ChatAppBar extends StatelessWidget {
           shortcut,
           style: TextStyle(
             fontSize: 11,
-            color: context.omniPalette.textTertiary,
+            color: context.clawbotPalette.textTertiary,
           ),
         ),
       ),
@@ -288,16 +286,15 @@ class ChatAppBar extends StatelessWidget {
   );
 
   Widget _buildPadHeader(BuildContext context) {
-    final palette = context.omniPalette;
-    final english = Localizations.localeOf(context).languageCode == 'en';
+    final palette = context.clawbotPalette;
     final foreground = translucent
         ? visualProfile.appBarIconColor
         : palette.textPrimary;
     final titleText = activeMode == ChatSurfaceMode.workspace
-        ? (english ? 'Workspace' : '工作区')
+        ? 'Workspace'
         : ((title?.trim().isNotEmpty ?? false)
               ? title!.trim()
-              : (english ? 'New conversation' : '新对话'));
+              : 'New conversation');
     return TextFieldTapRegion(
       child: ColoredBox(
         key: const ValueKey('chat-app-bar-background'),
@@ -327,7 +324,7 @@ class ChatAppBar extends StatelessWidget {
                       FlClashToolbarButtonGroup(
                         key: const ValueKey('chat-app-bar-leading-group'),
                         buttonSize: 48,
-                        iconSize: OmniCircleButton.defaultIconSize,
+                        iconSize: ClawBotCircleButton.defaultIconSize,
                         child: Row(
                           mainAxisSize: MainAxisSize.min,
                           children: [
@@ -339,9 +336,7 @@ class ChatAppBar extends StatelessWidget {
                                     'chat-app-bar-menu-button',
                                   ),
                                   icon: const Icon(LucideIcons.chevronLeft),
-                                  tooltip: english
-                                      ? 'Back to conversations'
-                                      : '返回会话列表',
+                                  tooltip: 'Back to conversations',
                                   onPressed: onMenuTap,
                                 ),
                               ),
@@ -400,7 +395,7 @@ class ChatAppBar extends StatelessWidget {
                                                         .isNotEmpty ==
                                                     true
                                                 ? activeAcpAgentId!
-                                                : 'xiaowan-acp',
+                                                : 'clawbot-acp',
                                             size: 14,
                                             fallbackColor: foreground,
                                             tint: translucent
@@ -412,7 +407,7 @@ class ChatAppBar extends StatelessWidget {
                                 const SizedBox(width: 6),
                                 Expanded(
                                   child: Text(
-                                    _modeLabel(english),
+                                    _modeLabel(),
                                     key: const ValueKey(
                                       'chat-app-bar-mode-label',
                                     ),
@@ -437,7 +432,7 @@ class ChatAppBar extends StatelessWidget {
                     FlClashToolbarButtonGroup(
                       key: const ValueKey('chat-app-bar-trailing-group'),
                       buttonSize: 48,
-                      iconSize: OmniCircleButton.defaultIconSize,
+                      iconSize: ClawBotCircleButton.defaultIconSize,
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
@@ -450,7 +445,7 @@ class ChatAppBar extends StatelessWidget {
                                   'chat-app-bar-layout-button',
                                 ),
                                 icon: const Icon(LucideIcons.panelsTopLeft),
-                                tooltip: english ? 'Panel layout' : '面板布局',
+                                tooltip: 'Panel layout',
                                 style: IconButton.styleFrom(
                                   foregroundColor:
                                       conversationPaneVisible ||
@@ -467,9 +462,7 @@ class ChatAppBar extends StatelessWidget {
                               builder: (anchorContext) => IconButton(
                                 key: const ValueKey('chat-app-bar-more-button'),
                                 icon: const Icon(LucideIcons.ellipsis),
-                                tooltip: english
-                                    ? 'Conversation options'
-                                    : '对话选项',
+                                tooltip: 'Conversation options',
                                 onPressed: () =>
                                     _openActionsMenu(anchorContext),
                               ),
@@ -492,13 +485,12 @@ class ChatAppBar extends StatelessWidget {
     BuildContext context, {
     required bool conversation,
   }) {
-    final english = Localizations.localeOf(context).languageCode == 'en';
     final visible = conversation
         ? conversationPaneVisible
         : workspacePaneVisible;
     final label = conversation
-        ? _conversationPaneLabel(english)
-        : _workspacePaneLabel(english);
+        ? _conversationPaneLabel()
+        : _workspacePaneLabel();
     final shortcut = conversation ? 'Ctrl+B' : 'Ctrl+E';
     return MergeSemantics(
       child: Semantics(
@@ -515,8 +507,8 @@ class ChatAppBar extends StatelessWidget {
           tooltip: '$label ($shortcut)',
           style: IconButton.styleFrom(
             foregroundColor: visible
-                ? context.omniPalette.accentPrimary
-                : context.omniPalette.textPrimary,
+                ? context.clawbotPalette.accentPrimary
+                : context.clawbotPalette.textPrimary,
           ),
           onPressed: conversation ? onConversationPaneTap : onWorkspacePaneTap,
         ),
@@ -529,8 +521,7 @@ class ChatAppBar extends StatelessWidget {
     if (usePadLayout || onConversationPaneTap != null) {
       return _buildPadHeader(context);
     }
-    final palette = context.omniPalette;
-    final english = Localizations.localeOf(context).languageCode == 'en';
+    final palette = context.clawbotPalette;
     final foreground = translucent
         ? visualProfile.appBarIconColor
         : palette.textPrimary;
@@ -545,12 +536,12 @@ class ChatAppBar extends StatelessWidget {
               if (showMenuButton) ...[
                 KeyedSubtree(
                   key: tutorialMenuAnchorKey,
-                  child: OmniCircleButton(
+                  child: ClawBotCircleButton(
                     key: const ValueKey('chat-app-bar-menu-button'),
                     icon: LucideIcons.chevronLeft,
                     size: _navigationButtonSize,
                     tapTargetSize: MaterialTapTargetSize.padded,
-                    tooltip: english ? 'Back to conversations' : '返回会话列表',
+                    tooltip: 'Back to conversations',
                     foregroundColor: palette.textPrimary,
                     onPressed: onMenuTap,
                   ),
@@ -560,18 +551,14 @@ class ChatAppBar extends StatelessWidget {
               if (onConversationPaneTap != null) ...[
                 Semantics(
                   toggled: conversationPaneVisible,
-                  child: OmniCircleButton(
+                  child: ClawBotCircleButton(
                     key: const ValueKey('chat-app-bar-sidebar-button'),
                     icon: LucideIcons.panelLeft,
                     size: _navigationButtonSize,
                     tapTargetSize: MaterialTapTargetSize.padded,
                     tooltip: conversationPaneVisible
-                        ? (english
-                              ? 'Hide conversations (Ctrl+B)'
-                              : '收起会话侧栏 (Ctrl+B)')
-                        : (english
-                              ? 'Show conversations (Ctrl+B)'
-                              : '展开会话侧栏 (Ctrl+B)'),
+                        ? 'Hide conversations (Ctrl+B)'
+                        : 'Show conversations (Ctrl+B)',
                     foregroundColor: conversationPaneVisible
                         ? palette.accentPrimary
                         : palette.textPrimary,
@@ -587,7 +574,7 @@ class ChatAppBar extends StatelessWidget {
                     children: [
                       Semantics(
                         key: const ValueKey('chat-app-bar-mode-icon'),
-                        label: _modeLabel(english),
+                        label: _modeLabel(),
                         image: true,
                         child: ExcludeSemantics(
                           child: isPureChatSelected
@@ -601,7 +588,7 @@ class ChatAppBar extends StatelessWidget {
                                       activeAcpAgentId?.trim().isNotEmpty ==
                                           true
                                       ? activeAcpAgentId!
-                                      : 'xiaowan-acp',
+                                      : 'clawbot-acp',
                                   size: 20,
                                   fallbackColor: foreground,
                                   tint: translucent ? foreground : null,
@@ -612,10 +599,10 @@ class ChatAppBar extends StatelessWidget {
                       Expanded(
                         child: Text(
                           activeMode == ChatSurfaceMode.workspace
-                              ? (english ? 'Workspace' : '工作区')
+                              ? 'Workspace'
                               : ((title?.trim().isNotEmpty ?? false)
                                     ? title!
-                                    : (english ? 'New conversation' : '新对话')),
+                                    : 'New conversation'),
                           key: const ValueKey('chat-app-bar-title'),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
@@ -635,18 +622,14 @@ class ChatAppBar extends StatelessWidget {
               if (showWorkspacePaneButton && onWorkspacePaneTap != null) ...[
                 Semantics(
                   toggled: workspacePaneVisible,
-                  child: OmniCircleButton(
+                  child: ClawBotCircleButton(
                     key: const ValueKey('chat-app-bar-workspace-button'),
                     icon: LucideIcons.panelRight,
                     size: _navigationButtonSize,
                     tapTargetSize: MaterialTapTargetSize.padded,
                     tooltip: workspacePaneVisible
-                        ? (english
-                              ? 'Hide workspace (Ctrl+E)'
-                              : '收起工作区 (Ctrl+E)')
-                        : (english
-                              ? 'Show workspace (Ctrl+E)'
-                              : '展开工作区 (Ctrl+E)'),
+                        ? 'Hide workspace (Ctrl+E)'
+                        : 'Show workspace (Ctrl+E)',
                     foregroundColor: workspacePaneVisible
                         ? palette.accentPrimary
                         : palette.textPrimary,
@@ -657,12 +640,12 @@ class ChatAppBar extends StatelessWidget {
               ],
               KeyedSubtree(
                 key: tutorialActionsAnchorKey,
-                child: OmniCircleButton.popup(
+                child: ClawBotCircleButton.popup(
                   key: const ValueKey('chat-app-bar-more-button'),
                   icon: LucideIcons.ellipsis,
                   size: _navigationButtonSize,
                   tapTargetSize: MaterialTapTargetSize.padded,
-                  tooltip: english ? 'Conversation options' : '对话选项',
+                  tooltip: 'Conversation options',
                   foregroundColor: palette.textPrimary,
                   onOpen: _openActionsMenu,
                 ),

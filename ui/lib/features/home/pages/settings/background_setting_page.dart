@@ -6,8 +6,8 @@ import 'dart:ui' as ui;
 
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
-import 'package:ui/widgets/omni_adaptive_layout.dart';
-import 'package:ui/widgets/omni_circle_button.dart';
+import 'package:ui/widgets/clawbot_adaptive_layout.dart';
+import 'package:ui/widgets/clawbot_circle_button.dart';
 import 'package:flutter/rendering.dart' show ScrollCacheExtent;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter/services.dart' show rootBundle;
@@ -27,8 +27,8 @@ import 'package:ui/widgets/common_app_bar.dart';
 import 'package:ui/widgets/flclash/page_activity.dart';
 import 'package:ui/widgets/flclash/liquid_glass.dart';
 import 'package:ui/theme/liquid_glass_controller.dart';
-import 'package:ui/widgets/omni_segmented_slider.dart';
-import 'package:ui/widgets/omni_slider.dart';
+import 'package:ui/widgets/clawbot_segmented_slider.dart';
+import 'package:ui/widgets/clawbot_slider.dart';
 import 'package:ui/widgets/settings_ui.dart';
 import 'package:ui/theme/app_theme_controller.dart';
 import 'package:ui/theme/app_theme_mode.dart';
@@ -70,32 +70,32 @@ class _OverlayPetOption {
 const List<_AppearanceTextColorPreset> _kAppearanceTextColorPresets =
     <_AppearanceTextColorPreset>[
       _AppearanceTextColorPreset(
-        label: '白',
+        label: 'White',
         hex: '#FFFFFF',
         color: Color(0xFFFFFFFF),
       ),
       _AppearanceTextColorPreset(
-        label: '深灰',
+        label: 'Dark Gray',
         hex: '#353E53',
         color: Color(0xFF353E53),
       ),
       _AppearanceTextColorPreset(
-        label: '浅蓝',
+        label: 'Light Blue',
         hex: '#DCEBFF',
         color: Color(0xFFDCEBFF),
       ),
       _AppearanceTextColorPreset(
-        label: '藏蓝',
+        label: 'Navy',
         hex: '#1D3E7B',
         color: Color(0xFF1D3E7B),
       ),
       _AppearanceTextColorPreset(
-        label: '青绿',
+        label: 'Teal',
         hex: '#2F7A4A',
         color: Color(0xFF2F7A4A),
       ),
       _AppearanceTextColorPreset(
-        label: '暖黄',
+        label: 'Warm Yellow',
         hex: '#F59E0B',
         color: Color(0xFFF59E0B),
       ),
@@ -128,12 +128,12 @@ class _BackgroundSettingPageState extends State<BackgroundSettingPage>
   bool _petExpanded = false;
   bool _petBusy = false;
   String _petsDirectoryPath = '';
-  String _selectedPetId = 'builtin:xiaowan';
+  String _selectedPetId = 'builtin:clawbot';
   List<_OverlayPetOption> _petOptions = const [
     _OverlayPetOption(
-      id: 'builtin:xiaowan',
-      name: '小万',
-      description: '默认的桌面悬浮窗宠物',
+      id: 'builtin:clawbot',
+      name: 'ClawBot',
+      description: 'Default desktop floating pet',
       imagePath: '',
       isBuiltin: true,
     ),
@@ -278,7 +278,7 @@ class _BackgroundSettingPageState extends State<BackgroundSettingPage>
       }
       final path = file.path;
       if (path == null || path.isEmpty) {
-        showToast('选择图片失败：无法读取图片路径', type: ToastType.error);
+        showToast('Select image failure: Unable to read the image path', type: ToastType.error);
         return;
       }
       final importedPath = await AppBackgroundService.importLocalImage(path);
@@ -309,7 +309,7 @@ class _BackgroundSettingPageState extends State<BackgroundSettingPage>
       _scheduleDraftVisualProfileRefresh();
       _scheduleAutoSave();
     } catch (error) {
-      showToast('选择图片失败：$error', type: ToastType.error);
+      showToast('Failed to pick image: $error', type: ToastType.error);
     }
   }
 
@@ -433,7 +433,7 @@ class _BackgroundSettingPageState extends State<BackgroundSettingPage>
       });
     } catch (error) {
       if (mounted && requestId == _autoSaveRequestId) {
-        showToast('自动保存失败：$error', type: ToastType.error);
+        showToast('Auto-save failed: $error', type: ToastType.error);
       }
     } finally {
       if (mounted && requestId == _autoSaveRequestId) {
@@ -506,11 +506,11 @@ class _BackgroundSettingPageState extends State<BackgroundSettingPage>
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     return Scaffold(
       backgroundColor: palette.pageBackground,
       appBar: CommonAppBar(title: context.l10n.appearanceTitle, primary: true),
-      body: OmniContentWidth(
+      body: ClawBotContentWidth(
         child: SafeArea(
           top: false,
           bottom: false,
@@ -578,7 +578,7 @@ class _BackgroundSettingPageState extends State<BackgroundSettingPage>
     bool first = false,
     bool last = false,
   }) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     return Material(
       color: palette.surfacePrimary,
       borderRadius: BorderRadius.vertical(
@@ -605,45 +605,42 @@ class _BackgroundSettingPageState extends State<BackgroundSettingPage>
   }
 
   Widget _buildInterfaceSettings() {
-    final english = Localizations.localeOf(context).languageCode != 'zh';
     return Consumer(
       builder: (context, ref, _) {
         final glass = ref.watch(liquidGlassSettingsProvider);
         final notifier = ref.read(liquidGlassSettingsProvider.notifier);
-        return OmniSettingsGroup(
-          title: english ? 'Interface' : '界面',
+        return ClawBotSettingsGroup(
+          title: 'Interface',
           children: [
             _buildThemeSettingCard(),
             _buildLanguageSettingCard(),
-            OmniSettingsTile(
+            ClawBotSettingsTile(
               icon: LucideIcons.droplets,
-              title: english ? 'Liquid glass' : '液态玻璃',
-              subtitle: english
-                  ? 'Translucent surfaces with flowing light'
-                  : '通透的表面与流动的光影',
+              title: 'Liquid glass',
+              subtitle: 'Translucent surfaces with flowing light',
               translateText: false,
               onTap: () => notifier.setEnabled(!glass.enabled),
-              trailing: OmniSettingsSwitch(
+              trailing: ClawBotSettingsSwitch(
                 key: const ValueKey('appearance-liquid-glass-switch'),
                 value: glass.enabled,
                 onToggle: notifier.setEnabled,
               ),
             ),
-            OmniSettingsTile(
+            ClawBotSettingsTile(
               icon: LucideIcons.sparkles,
-              title: english ? 'Effect quality' : '效果质量',
+              title: 'Effect quality',
               translateText: false,
-              trailing: OmniSettingsDropdown<LiquidGlassQuality>(
+              trailing: ClawBotSettingsDropdown<LiquidGlassQuality>(
                 dropdownKey: const ValueKey('appearance-liquid-glass-quality'),
                 value: glass.quality,
                 options: [
-                  OmniSettingsOption(
+                  ClawBotSettingsOption(
                     value: LiquidGlassQuality.standard,
-                    label: english ? 'Standard' : '标准',
+                    label: 'Standard',
                   ),
-                  OmniSettingsOption(
+                  ClawBotSettingsOption(
                     value: LiquidGlassQuality.ultra,
-                    label: english ? 'Ultra' : '极致',
+                    label: 'Ultra',
                   ),
                 ],
                 onChanged: glass.enabled
@@ -666,7 +663,7 @@ class _BackgroundSettingPageState extends State<BackgroundSettingPage>
       return Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          OmniSettingsTile(
+          ClawBotSettingsTile(
             icon: LucideIcons.sunMoon,
             title: context.l10n.themeModeTitle,
             subtitle: context.l10n.themeModeSubtitle,
@@ -679,19 +676,19 @@ class _BackgroundSettingPageState extends State<BackgroundSettingPage>
                     290 * MediaQuery.textScalerOf(context).scale(1)) {
                   return Align(
                     alignment: Alignment.centerLeft,
-                    child: OmniSettingsDropdown<AppThemeMode>(
+                    child: ClawBotSettingsDropdown<AppThemeMode>(
                       dropdownKey: const ValueKey('appearance-theme-dropdown'),
                       value: mode,
                       options: [
-                        OmniSettingsOption(
+                        ClawBotSettingsOption(
                           value: AppThemeMode.system,
                           label: context.l10n.themeModeSystem,
                         ),
-                        OmniSettingsOption(
+                        ClawBotSettingsOption(
                           value: AppThemeMode.light,
                           label: context.l10n.themeModeLight,
                         ),
-                        OmniSettingsOption(
+                        ClawBotSettingsOption(
                           value: AppThemeMode.dark,
                           label: context.l10n.themeModeDark,
                         ),
@@ -706,24 +703,24 @@ class _BackgroundSettingPageState extends State<BackgroundSettingPage>
                     ),
                   );
                 }
-                return OmniSegmentedSlider<AppThemeMode>(
+                return ClawBotSegmentedSlider<AppThemeMode>(
                   key: const ValueKey('theme-mode-slider'),
                   value: mode,
                   keyPrefix: 'theme-mode-option',
                   options: [
-                    OmniSegmentedOption(
+                    ClawBotSegmentedOption(
                       value: AppThemeMode.system,
                       label: context.l10n.themeModeSystem,
                       icon: LucideIcons.sunMoon,
                       id: 'system',
                     ),
-                    OmniSegmentedOption(
+                    ClawBotSegmentedOption(
                       value: AppThemeMode.light,
                       label: context.l10n.themeModeLight,
                       icon: LucideIcons.sun,
                       id: 'light',
                     ),
-                    OmniSegmentedOption(
+                    ClawBotSegmentedOption(
                       value: AppThemeMode.dark,
                       label: context.l10n.themeModeDark,
                       icon: LucideIcons.moon,
@@ -748,7 +745,7 @@ class _BackgroundSettingPageState extends State<BackgroundSettingPage>
     required bool selected,
     required VoidCallback onSelected,
   }) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     return ChoiceChip(
       key: key,
       label: Text(label),
@@ -830,7 +827,7 @@ class _BackgroundSettingPageState extends State<BackgroundSettingPage>
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            OmniSettingsTile(
+            ClawBotSettingsTile(
               icon: LucideIcons.languages,
               title: context.l10n.languageTitle,
               subtitle: context.l10n.languageSubtitle,
@@ -843,29 +840,25 @@ class _BackgroundSettingPageState extends State<BackgroundSettingPage>
                       440 * MediaQuery.textScalerOf(context).scale(1)) {
                     return Align(
                       alignment: AlignmentDirectional.centerStart,
-                      child: OmniSettingsDropdown<AppLanguageMode>(
+                      child: ClawBotSettingsDropdown<AppLanguageMode>(
                         dropdownKey: const ValueKey(
                           'appearance-language-dropdown',
                         ),
                         value: mode,
                         options: [
-                          OmniSettingsOption(
+                          ClawBotSettingsOption(
                             value: AppLanguageMode.system,
                             label: context.l10n.languageFollowSystem,
                           ),
-                          OmniSettingsOption(
-                            value: AppLanguageMode.zhHans,
-                            label: context.l10n.languageZhHans,
-                          ),
-                          OmniSettingsOption(
+                          ClawBotSettingsOption(
                             value: AppLanguageMode.en,
                             label: context.l10n.languageEnglish,
                           ),
-                          OmniSettingsOption(
+                          ClawBotSettingsOption(
                             value: AppLanguageMode.ptBr,
                             label: context.l10n.languagePortugueseBr,
                           ),
-                          OmniSettingsOption(
+                          ClawBotSettingsOption(
                             value: AppLanguageMode.ar,
                             label: context.l10n.languageArabic,
                           ),
@@ -880,32 +873,27 @@ class _BackgroundSettingPageState extends State<BackgroundSettingPage>
                       ),
                     );
                   }
-                  return OmniSegmentedSlider<AppLanguageMode>(
+                  return ClawBotSegmentedSlider<AppLanguageMode>(
                     key: const ValueKey('language-mode-slider'),
                     value: mode,
                     keyPrefix: 'language-mode-option',
                     options: [
-                      OmniSegmentedOption<AppLanguageMode>(
+                      ClawBotSegmentedOption<AppLanguageMode>(
                         value: AppLanguageMode.system,
                         label: context.l10n.languageFollowSystem,
                         id: 'system',
                       ),
-                      OmniSegmentedOption<AppLanguageMode>(
-                        value: AppLanguageMode.zhHans,
-                        label: context.l10n.languageZhHans,
-                        id: 'zhHans',
-                      ),
-                      OmniSegmentedOption<AppLanguageMode>(
+                      ClawBotSegmentedOption<AppLanguageMode>(
                         value: AppLanguageMode.en,
                         label: context.l10n.languageEnglish,
                         id: 'en',
                       ),
-                      OmniSegmentedOption<AppLanguageMode>(
+                      ClawBotSegmentedOption<AppLanguageMode>(
                         value: AppLanguageMode.ptBr,
                         label: context.l10n.languagePortugueseBr,
                         id: 'ptBr',
                       ),
-                      OmniSegmentedOption<AppLanguageMode>(
+                      ClawBotSegmentedOption<AppLanguageMode>(
                         value: AppLanguageMode.ar,
                         label: context.l10n.languageArabic,
                         id: 'ar',
@@ -927,7 +915,7 @@ class _BackgroundSettingPageState extends State<BackgroundSettingPage>
   }
 
   Widget _buildSourceCard() {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     final localPath = _draftConfig.localImagePath.trim();
     final sourceType = _draftConfig.sourceType;
     return _buildCard(
@@ -972,7 +960,7 @@ class _BackgroundSettingPageState extends State<BackgroundSettingPage>
                     ),
                   ),
                   const SizedBox(width: 12),
-                  OmniSettingsSwitch(
+                  ClawBotSettingsSwitch(
                     value: _draftConfig.enabled,
                     onToggle: (value) {
                       _applyDraftConfig(_draftConfig.copyWith(enabled: value));
@@ -1039,7 +1027,7 @@ class _BackgroundSettingPageState extends State<BackgroundSettingPage>
               key: const ValueKey('background-remote-url-field'),
               controller: _remoteUrlController,
               style: TextStyle(fontSize: 13.5, color: palette.textPrimary),
-              decoration: omniSettingsInputDecoration(
+              decoration: clawbotSettingsInputDecoration(
                 context,
                 labelText: context.l10n.appearanceRemoteImageUrl,
                 hintText: context.l10n.appearanceRemoteImageUrlHint,
@@ -1053,7 +1041,7 @@ class _BackgroundSettingPageState extends State<BackgroundSettingPage>
   }
 
   Widget _buildAdjustCard() {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     return _buildCard(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -1116,7 +1104,7 @@ class _BackgroundSettingPageState extends State<BackgroundSettingPage>
   }
 
   Widget _buildGlobalSettingLeadingIcon({IconData? icon, Widget? child}) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     return SizedBox(
       width: 18,
       height: 18,
@@ -1141,7 +1129,7 @@ class _BackgroundSettingPageState extends State<BackgroundSettingPage>
         ? nativeState['petsDirectoryPath'].toString().trim()
         : workspaceRoot.isEmpty
         ? ''
-        : '$workspaceRoot/.omnibot/pets';
+        : '$workspaceRoot/.clawbot/pets';
     final selectedPath = nativeSelectedPath.isNotEmpty
         ? nativeSelectedPath
         : StorageService.getPetOverlayImagePath();
@@ -1173,9 +1161,9 @@ class _BackgroundSettingPageState extends State<BackgroundSettingPage>
   }) async {
     final options = <_OverlayPetOption>[
       const _OverlayPetOption(
-        id: 'builtin:xiaowan',
-        name: '小万',
-        description: '默认的桌面悬浮窗宠物',
+        id: 'builtin:clawbot',
+        name: 'ClawBot',
+        description: 'Default desktop floating pet',
         imagePath: '',
         isBuiltin: true,
       ),
@@ -1184,7 +1172,7 @@ class _BackgroundSettingPageState extends State<BackgroundSettingPage>
     if (root.isEmpty) {
       return options;
     }
-    final petDirs = [Directory('$root/.omnibot/pets'), Directory('$root/pets')];
+    final petDirs = [Directory('$root/.clawbot/pets'), Directory('$root/pets')];
     final existingPetDirs = <Directory>[];
     for (final dir in petDirs) {
       if (await dir.exists()) {
@@ -1297,7 +1285,7 @@ class _BackgroundSettingPageState extends State<BackgroundSettingPage>
   ) {
     final parentPath = _normalizePath(directory.parent.path);
     final normalizedRoot = _normalizePath(workspaceRoot);
-    if (parentPath == _normalizePath('$normalizedRoot/.omnibot/pets') ||
+    if (parentPath == _normalizePath('$normalizedRoot/.clawbot/pets') ||
         parentPath == _normalizePath('$normalizedRoot/pets')) {
       final directoryName = _pathBaseName(directory.path).toLowerCase();
       if (directoryName.isNotEmpty) {
@@ -1311,7 +1299,7 @@ class _BackgroundSettingPageState extends State<BackgroundSettingPage>
     final source = _sourceFileForGeneratedPetPreview(file);
     final normalizedRoot = _normalizePath(workspaceRoot);
     final petRootDirs = {
-      _normalizePath('$normalizedRoot/.omnibot/pets'),
+      _normalizePath('$normalizedRoot/.clawbot/pets'),
       _normalizePath('$normalizedRoot/pets'),
     };
     final parentParentPath = _normalizePath(source.parent.parent.path);
@@ -1347,7 +1335,7 @@ class _BackgroundSettingPageState extends State<BackgroundSettingPage>
       isBuiltin: false,
       animationLabel:
           _looksLikePetAtlas(_sourceFileForGeneratedPetPreview(file).path)
-          ? 'Codex 动态宠物 · 7 类动作'
+          ? 'Codex animated pet · 7 action types'
           : '',
     );
   }
@@ -1380,22 +1368,22 @@ class _BackgroundSettingPageState extends State<BackgroundSettingPage>
       'petType',
       'pet_type',
       'type',
-      '宠物类型',
-      '类型',
+      '\u{5ba0}\u{7269}\u{7c7b}\u{578b}',
+      '\u{7c7b}\u{578b}',
     ]);
     final visualStyle = _firstMetadataValue(metadata, [
       'visualStyle',
       'visual_style',
       'style',
-      '视觉风格',
-      '风格',
+      '\u{89c6}\u{89c9}\u{98ce}\u{683c}',
+      '\u{98ce}\u{683c}',
     ]);
     final personality = _firstMetadataValue(metadata, [
       'personality',
       'personalitySetting',
       'personality_setting',
-      '性格设定',
-      '性格',
+      '\u{6027}\u{683c}\u{8bbe}\u{5b9a}',
+      '\u{6027}\u{683c}',
     ]);
     final summaryParts = <String>[
       if (petType != null) petType,
@@ -1412,8 +1400,8 @@ class _BackgroundSettingPageState extends State<BackgroundSettingPage>
     final description = _firstMetadataValue(metadata, [
       'description',
       'summary',
-      '简介',
-      '描述',
+      '\u{7b80}\u{4ecb}',
+      '\u{63cf}\u{8ff0}',
     ]);
     if (description != null && !_looksLikePathDescription(description)) {
       return _compactPetListDescription(description);
@@ -1431,7 +1419,12 @@ class _BackgroundSettingPageState extends State<BackgroundSettingPage>
       if (visualStyle != null)
         _compactPetMetadataPart(
           visualStyle,
-          dropContains: const ['适合桌面悬浮', '轮廓清晰', '无背景', '缩小后'],
+          dropContains: const [
+            '\u{9002}\u{5408}\u{684c}\u{9762}\u{60ac}\u{6d6e}',
+            '\u{8f6e}\u{5ed3}\u{6e05}\u{6670}',
+            '\u{65e0}\u{80cc}\u{666f}',
+            '\u{7f29}\u{5c0f}\u{540e}',
+          ],
           maxSegments: 2,
         ),
       if (personality != null)
@@ -1440,8 +1433,8 @@ class _BackgroundSettingPageState extends State<BackgroundSettingPage>
     if (parts.isEmpty) {
       return '';
     }
-    final sentence = parts.join('，');
-    return sentence.endsWith('。') ? sentence : '$sentence。';
+    final sentence = _joinPetMetadataSegments(parts);
+    return _terminatePetMetadataSentence(sentence);
   }
 
   String _compactPetMetadataPart(
@@ -1458,13 +1451,34 @@ class _BackgroundSettingPageState extends State<BackgroundSettingPage>
         })
         .take(maxSegments)
         .toList();
-    return segments.join('，');
+    return _joinPetMetadataSegments(segments);
+  }
+
+  String _joinPetMetadataSegments(List<String> segments) {
+    final hasCjk = segments.any(
+      (segment) => RegExp(r'[\u3400-\u9fff]').hasMatch(segment),
+    );
+    return segments.join(hasCjk ? '\u{FF0C}' : ', ');
+  }
+
+  String _terminatePetMetadataSentence(String sentence) {
+    if (sentence.isEmpty ||
+        RegExp(r'[.!?\u3002\uFF01\uFF1F]$').hasMatch(sentence)) {
+      return sentence;
+    }
+    final hasCjk = RegExp(r'[\u3400-\u9fff]').hasMatch(sentence);
+    return hasCjk ? '$sentence\u{3002}' : '$sentence.';
   }
 
   String _compactPetListDescription(String value) {
     final sentence = _compactPetMetadataPart(
       value.replaceAll('\n', ' '),
-      dropContains: const ['适合桌面悬浮', '轮廓清晰', '无背景', '缩小后'],
+      dropContains: const [
+        '\u{9002}\u{5408}\u{684c}\u{9762}\u{60ac}\u{6d6e}',
+        '\u{8f6e}\u{5ed3}\u{6e05}\u{6670}',
+        '\u{65e0}\u{80cc}\u{666f}',
+        '\u{7f29}\u{5c0f}\u{540e}',
+      ],
       maxSegments: 3,
     );
     final compact = sentence.isEmpty ? value.trim() : sentence;
@@ -1474,7 +1488,7 @@ class _BackgroundSettingPageState extends State<BackgroundSettingPage>
         : withoutTrailing
               .substring(0, 28)
               .replaceFirst(RegExp(r'[，,；;。.\s]+$'), '');
-    return limited.endsWith('。') ? limited : '$limited。';
+    return _terminatePetMetadataSentence(limited);
   }
 
   String? _firstMetadataValue(Map<String, String> metadata, List<String> keys) {
@@ -1492,7 +1506,7 @@ class _BackgroundSettingPageState extends State<BackgroundSettingPage>
     return trimmed.startsWith('/workspace/') ||
         trimmed.startsWith(r'C:\') ||
         trimmed.startsWith('custom:') ||
-        trimmed.contains('/.omnibot/pets/') ||
+        trimmed.contains('/.clawbot/pets/') ||
         trimmed.contains('/pets/');
   }
 
@@ -1536,15 +1550,15 @@ class _BackgroundSettingPageState extends State<BackgroundSettingPage>
       try {
         final text = await candidate.readAsString();
         final displayName =
-            _firstMarkdownValue(text, ['名称', '名字', 'name']) ??
+            _firstMarkdownValue(text, ['\u{540d}\u{79f0}', '\u{540d}\u{5b57}', 'name']) ??
             _petNameForFile(file, workspaceRoot ?? file.parent.path);
         final description =
             _firstMarkdownValue(text, [
-              '简介',
-              '描述',
+              '\u{7b80}\u{4ecb}',
+              '\u{63cf}\u{8ff0}',
               'description',
-              '视觉风格',
-              '类型',
+              '\u{89c6}\u{89c9}\u{98ce}\u{683c}',
+              '\u{7c7b}\u{578b}',
             ]) ??
             _petDescriptionForFile(file, workspaceRoot ?? file.parent.path);
         return {'displayName': displayName, 'description': description};
@@ -1855,7 +1869,7 @@ class _BackgroundSettingPageState extends State<BackgroundSettingPage>
     'pet.gif',
     'pet.svg',
   ];
-  static const String _generatedPetPreviewSuffix = '.omnibot-preview.png';
+  static const String _generatedPetPreviewSuffix = '.clawbot-preview.png';
 
   bool _isPreferredPetFileName(String path) {
     final fileName = File(path).uri.pathSegments.last.toLowerCase();
@@ -1878,7 +1892,7 @@ class _BackgroundSettingPageState extends State<BackgroundSettingPage>
   bool _isGeneratedPetPreviewFile(String path) {
     final lower = path.toLowerCase();
     return lower.endsWith(_generatedPetPreviewSuffix) ||
-        lower.endsWith('.omnibot-preview.svg');
+        lower.endsWith('.clawbot-preview.svg');
   }
 
   bool _isActivePetAlias(String path) {
@@ -1913,7 +1927,7 @@ class _BackgroundSettingPageState extends State<BackgroundSettingPage>
     final source = _sourceFileForGeneratedPetPreview(file);
     final normalizedPath = _normalizePath(source.path);
     final baseName = _baseNameWithoutExtension(source).toLowerCase();
-    if (baseName == 'current' && normalizedPath.contains('/.omnibot/pets/')) {
+    if (baseName == 'current' && normalizedPath.contains('/.clawbot/pets/')) {
       return 0;
     }
     if (baseName.endsWith('_full') || baseName.endsWith('-full')) {
@@ -2053,7 +2067,7 @@ class _BackgroundSettingPageState extends State<BackgroundSettingPage>
       if (svgText == null || svgText.trim().isEmpty) {
         return null;
       }
-      final svgFile = File('${htmlFile.path}.omnibot-preview.svg');
+      final svgFile = File('${htmlFile.path}.clawbot-preview.svg');
       final htmlModified = await htmlFile.lastModified();
       final svgExists = await svgFile.exists();
       final svgFresh =
@@ -2143,7 +2157,7 @@ class _BackgroundSettingPageState extends State<BackgroundSettingPage>
     required String selectedPath,
     required List<_OverlayPetOption> options,
   }) {
-    if (selectedPath.isEmpty) return 'builtin:xiaowan';
+    if (selectedPath.isEmpty) return 'builtin:clawbot';
     final byId = options.any((option) => option.id == selectedId);
     if (byId) return selectedId;
     final normalizedSelected = _normalizePath(selectedPath);
@@ -2192,7 +2206,7 @@ class _BackgroundSettingPageState extends State<BackgroundSettingPage>
     final displayFile = _sourceFileForGeneratedPetPreview(file);
     final normalizedRoot = _normalizePath(workspaceRoot);
     final topLevelPetDirs = {
-      _normalizePath('$workspaceRoot/.omnibot/pets'),
+      _normalizePath('$workspaceRoot/.clawbot/pets'),
       _normalizePath('$workspaceRoot/pets'),
       normalizedRoot,
     };
@@ -2206,7 +2220,7 @@ class _BackgroundSettingPageState extends State<BackgroundSettingPage>
         : parentSegments.last;
     final fileBaseName = _petIdentityBaseName(displayFile);
     final rawName = parentName.isEmpty
-        ? (fileBaseName == 'current' ? '自定义宠物' : fileBaseName)
+        ? (fileBaseName == 'current' ? 'Custom pet' : fileBaseName)
         : parentName;
     return rawName
         .replaceAll(RegExp(r'[-_]+'), ' ')
@@ -2219,7 +2233,7 @@ class _BackgroundSettingPageState extends State<BackgroundSettingPage>
 
   String _petDescriptionForFile(File file, String workspaceRoot) {
     final name = _petNameForFile(file, workspaceRoot);
-    return name.isEmpty ? '自定义桌面悬浮窗宠物' : '$name，适合桌面悬浮的自定义电子宠物';
+    return name.isEmpty ? 'Custom desktop floating pet' : '$name, a custom desktop pet';
   }
 
   int _petSortTimestamp(File file) {
@@ -2291,7 +2305,7 @@ class _BackgroundSettingPageState extends State<BackgroundSettingPage>
 
   String? _workspaceRootForPetFile(File file) {
     final normalized = _normalizePath(file.path);
-    for (final marker in ['/.omnibot/pets/', '/pets/']) {
+    for (final marker in ['/.clawbot/pets/', '/pets/']) {
       final markerIndex = normalized.indexOf(marker);
       if (markerIndex > 0) {
         return normalized.substring(0, markerIndex);
@@ -2347,7 +2361,7 @@ class _BackgroundSettingPageState extends State<BackgroundSettingPage>
       }
       final bytes = await selectedFile.readAsBytes();
       if (bytes.isEmpty) {
-        throw const PetPackageException('无法读取宠物压缩包');
+        throw const PetPackageException('Unable to read pet compression pack');
       }
       final installed = await const PetPackageInstaller().installArchiveBytes(
         archiveBytes: bytes,
@@ -2366,18 +2380,18 @@ class _BackgroundSettingPageState extends State<BackgroundSettingPage>
         }
       }
       if (installedOption == null) {
-        throw const PetPackageException('宠物已写入，但未能加入外观列表');
+        throw const PetPackageException('Pets have been written, but failed to add to the appearance list');
       }
       await _applyPetSelection(installedOption);
       if (!mounted) return;
-      showToast(context.trLegacy('宠物已导入并选中'), type: ToastType.success);
+      showToast(context.trLegacy('Pet imported and selected'), type: ToastType.success);
     } catch (error) {
       if (!mounted) return;
       final message = error is PetPackageException
           ? error.message
           : error.toString();
       showToast(
-        '${context.trLegacy('导入宠物失败')}：$message',
+        '${context.trLegacy('Failed to import pet')}：$message',
         type: ToastType.error,
       );
     } finally {
@@ -2397,7 +2411,7 @@ class _BackgroundSettingPageState extends State<BackgroundSettingPage>
       selectedId: selectedOption.id,
     );
     if (!mounted) return;
-    showToast(context.trLegacy('宠物列表已刷新'), type: ToastType.success);
+    showToast(context.trLegacy('Pet list refreshed'), type: ToastType.success);
   }
 
   Future<void> _selectPet(_OverlayPetOption option) async {
@@ -2407,7 +2421,7 @@ class _BackgroundSettingPageState extends State<BackgroundSettingPage>
       await _applyPetSelection(option);
     } catch (error) {
       if (!mounted) return;
-      showToast(context.trLegacy('选择宠物失败'), type: ToastType.error);
+      showToast(context.trLegacy('Failed to select pet'), type: ToastType.error);
     } finally {
       if (mounted) setState(() => _petBusy = false);
     }
@@ -2438,14 +2452,14 @@ class _BackgroundSettingPageState extends State<BackgroundSettingPage>
   }
 
   Widget _buildPetCard() {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     final selectedOption = _petOptions.firstWhere(
       (option) => option.id == _selectedPetId,
       orElse: () => _petOptions.first,
     );
     return DecoratedBox(
       key: const ValueKey('appearance-pet-card'),
-      decoration: omniSettingsSurfaceDecoration(context),
+      decoration: clawbotSettingsSurfaceDecoration(context),
       child: ClipRRect(
         borderRadius: BorderRadius.circular(16),
         child: Column(
@@ -2467,7 +2481,7 @@ class _BackgroundSettingPageState extends State<BackgroundSettingPage>
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            context.trLegacy('宠物'),
+                            context.trLegacy('Pet'),
                             style: TextStyle(
                               fontSize: 15,
                               fontWeight: FontWeight.w600,
@@ -2476,7 +2490,7 @@ class _BackgroundSettingPageState extends State<BackgroundSettingPage>
                           ),
                           const SizedBox(height: 3),
                           Text(
-                            '${context.trLegacy('已选')}：${selectedOption.name}',
+                            '${context.trLegacy('Selected')}：${selectedOption.name}',
                             style: TextStyle(
                               fontSize: 12.5,
                               color: palette.textSecondary,
@@ -2486,8 +2500,8 @@ class _BackgroundSettingPageState extends State<BackgroundSettingPage>
                       ),
                     ),
                     const SizedBox(width: 8),
-                    OmniCircleButton(
-                      tooltip: context.trLegacy('刷新'),
+                    ClawBotCircleButton(
+                      tooltip: context.trLegacy('Refresh'),
                       onPressed: _petBusy ? null : _refreshPetOptions,
                       icon: LucideIcons.refreshCw,
                       foregroundColor: palette.textSecondary,
@@ -2525,7 +2539,7 @@ class _BackgroundSettingPageState extends State<BackgroundSettingPage>
   }
 
   Widget _buildPetImportTile() {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
       child: Row(
@@ -2537,7 +2551,7 @@ class _BackgroundSettingPageState extends State<BackgroundSettingPage>
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  context.trLegacy('导入 Codex 宠物包'),
+                  context.trLegacy('Import Codex Pet Package'),
                   style: TextStyle(
                     fontSize: 14,
                     fontWeight: FontWeight.w600,
@@ -2547,7 +2561,7 @@ class _BackgroundSettingPageState extends State<BackgroundSettingPage>
                 const SizedBox(height: 3),
                 Text(
                   context.trLegacy(
-                    '支持 .codex-pet.zip（pet.json + spritesheet.webp）',
+                    'Supports.codex-pet.zip (pet.json + spritesheet.webp)',
                   ),
                   style: TextStyle(fontSize: 12, color: palette.textSecondary),
                 ),
@@ -2559,7 +2573,7 @@ class _BackgroundSettingPageState extends State<BackgroundSettingPage>
             key: const ValueKey('pet-package-import-button'),
             onPressed: _petBusy ? null : _importPetPackage,
             icon: const Icon(LucideIcons.fileUp, size: 18),
-            label: Text(context.trLegacy('上传压缩包')),
+            label: Text(context.trLegacy('Upload Package')),
           ),
         ],
       ),
@@ -2567,7 +2581,7 @@ class _BackgroundSettingPageState extends State<BackgroundSettingPage>
   }
 
   Widget _buildPetOptionTile(_OverlayPetOption option) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     final selected = option.id == _selectedPetId;
     return DecoratedBox(
       decoration: BoxDecoration(
@@ -2618,7 +2632,7 @@ class _BackgroundSettingPageState extends State<BackgroundSettingPage>
             const SizedBox(width: 12),
             FilledButton.tonal(
               onPressed: selected || _petBusy ? null : () => _selectPet(option),
-              child: Text(context.trLegacy(selected ? '已选' : '选择')),
+              child: Text(context.trLegacy(selected ? 'Selected' : 'Select')),
             ),
           ],
         ),
@@ -2627,7 +2641,7 @@ class _BackgroundSettingPageState extends State<BackgroundSettingPage>
   }
 
   Widget _buildPetPreview(_OverlayPetOption option) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     final imageFile = option.isBuiltin ? null : File(option.imagePath);
     final imageStamp = imageFile != null && imageFile.existsSync()
         ? imageFile.lastModifiedSync().millisecondsSinceEpoch
@@ -2681,7 +2695,7 @@ class _BackgroundSettingPageState extends State<BackgroundSettingPage>
     required ValueChanged<double> onChanged,
     String Function(double value)? valueFormatter,
   }) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     String formatValue(double value) =>
         valueFormatter?.call(value) ?? value.toStringAsFixed(2);
     return Padding(
@@ -2729,7 +2743,7 @@ class _BackgroundSettingPageState extends State<BackgroundSettingPage>
             style: TextStyle(fontSize: 12, color: palette.textSecondary),
           ),
           const SizedBox(height: 8),
-          OmniSlider(
+          ClawBotSlider(
             key: sliderKey,
             value: value,
             min: min,
@@ -2744,7 +2758,7 @@ class _BackgroundSettingPageState extends State<BackgroundSettingPage>
   }
 
   Widget _buildTextColorSection() {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     final selectedHex = normalizeAppBackgroundHexColor(
       _draftConfig.chatTextHexColor,
     );
@@ -2827,7 +2841,7 @@ class _BackgroundSettingPageState extends State<BackgroundSettingPage>
           key: const ValueKey('appearance-text-color-field'),
           controller: _textColorController,
           style: TextStyle(fontSize: 13.5, color: palette.textPrimary),
-          decoration: omniSettingsInputDecoration(
+          decoration: clawbotSettingsInputDecoration(
             context,
             labelText: context.l10n.appearanceCustomColorLabel,
             hintText: context.l10n.appearanceCustomColorHint,

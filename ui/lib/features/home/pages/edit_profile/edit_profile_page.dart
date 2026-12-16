@@ -3,7 +3,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:ui/l10n/legacy_text_localizer.dart';
 import 'package:ui/theme/theme_context.dart';
 import 'package:ui/widgets/common_app_bar.dart';
-import 'package:ui/widgets/omni_adaptive_layout.dart';
+import 'package:ui/widgets/clawbot_adaptive_layout.dart';
 
 class EditProfilePage extends StatefulWidget {
   final int? initialAvatarIndex;
@@ -79,15 +79,14 @@ class _EditProfilePageState extends State<EditProfilePage> {
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.omniPalette;
-    final english = Localizations.localeOf(context).languageCode == 'en';
+    final palette = context.clawbotPalette;
     return Scaffold(
       backgroundColor: palette.pageBackground,
-      appBar: const CommonAppBar(title: '编辑个人信息', primary: true),
+      appBar: const CommonAppBar(title: 'Editing personal information', primary: true),
       body: SafeArea(
         top: false,
         bottom: false,
-        child: OmniContentWidth(
+        child: ClawBotContentWidth(
           child: isLoading
               ? Center(
                   child: CircularProgressIndicator(
@@ -110,7 +109,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
                       ),
                       const SizedBox(height: 24),
                       Text(
-                        english ? 'Choose an avatar' : '选择头像',
+                        'Choose an avatar',
                         style: TextStyle(
                           color: palette.textPrimary,
                           fontSize: 16,
@@ -118,7 +117,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
                         ),
                       ),
                       const SizedBox(height: 20),
-                      OmniContentWidth(
+                      ClawBotContentWidth(
                         maxWidth: 360,
                         child: GridView.builder(
                           shrinkWrap: true,
@@ -131,9 +130,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
                               ),
                           itemCount: presetAvatars.length,
                           itemBuilder: (context, index) => Semantics(
-                            label: english
-                                ? 'Avatar ${index + 1}'
-                                : '头像 ${index + 1}',
+                            label: 'Avatar ${index + 1}',
                             selected: selectedAvatarIndex == index,
                             child: Material(
                               color: Colors.transparent,
@@ -177,7 +174,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
       bottomNavigationBar: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          OmniContentWidth(
+          ClawBotContentWidth(
             child: SafeArea(
               top: false,
               minimum: const EdgeInsets.fromLTRB(22, 12, 22, 16),
@@ -193,7 +190,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
                   ),
                 ),
                 child: Text(
-                  LegacyTextLocalizer.localize(_isSaving ? '保存中...' : '保存'),
+                  LegacyTextLocalizer.localize(_isSaving ? 'Saving...' : 'Save'),
                 ),
               ),
             ),

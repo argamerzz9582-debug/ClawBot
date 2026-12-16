@@ -6,8 +6,8 @@
     <string name="system_install_notification_failed">تثبيت النظام غير مكتمل</string>
     <string name="system_install_notification_retry_hint">انقر لإعادة المحاولة</string>
     <string name="system_install_notification_retry">إعادة التثبيت</string>
-    <string name="app_name">Omnibot</string>
-    <string name="omni_app_name">Omnibot</string>
+    <string name="app_name">ClawBot</string>
+    <string name="clawbot_app_name">ClawBot</string>
     <string name="quick_log_widget_title">الذاكرة</string>
     <string name="quick_log_widget_description">سجّل الذكريات من الشاشة الرئيسية وزامنها مع الذاكرة قصيرة المدى</string>
     <string name="quick_log_widget_add">إضافة</string>
@@ -27,7 +27,7 @@
     <string name="quick_log_font_regular">عادي</string>
     <string name="quick_log_font_large">كبير</string>
     <string name="quick_log_entry_title">تدوين ذكرى</string>
-    <string name="quick_log_entry_subtitle">اكتب ما تريد تذكره. سيزامنه Omnibot مع الذاكرة قصيرة المدى.</string>
+    <string name="quick_log_entry_subtitle">اكتب ما تريد تذكره. سيزامنه ClawBot مع الذاكرة قصيرة المدى.</string>
     <string name="quick_log_entry_edit_title">تعديل الذكرى</string>
     <string name="quick_log_entry_edit_subtitle">ستُزامَن التغييرات هنا مع الذكريات قصيرة المدى.</string>
     <string name="quick_log_entry_hint">اكتب ما تريد تذكره</string>
@@ -58,7 +58,7 @@
     <!-- Task Runtime -->
     <string name="task_completed_default">اكتملت المهمة</string>
     <!-- Launcher Activity -->
-    <string name="launcher_app_name">Omnibot</string>
+    <string name="launcher_app_name">ClawBot</string>
     <string name="launcher_initializing">جارٍ التهيئة...</string>
     <!-- Tool Titles -->
     <string name="tool_privileged_action">إجراء Android بصلاحيات</string>

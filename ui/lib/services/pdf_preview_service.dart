@@ -1,10 +1,10 @@
 import 'package:flutter/services.dart';
 
-class OmnibotPdfPageInfo {
+class ClawBotPdfPageInfo {
   final int width;
   final int height;
 
-  const OmnibotPdfPageInfo({required this.width, required this.height});
+  const ClawBotPdfPageInfo({required this.width, required this.height});
 
   double get aspectRatio {
     if (width <= 0 || height <= 0) {
@@ -13,41 +13,41 @@ class OmnibotPdfPageInfo {
     return width / height;
   }
 
-  factory OmnibotPdfPageInfo.fromMap(Map<dynamic, dynamic> map) {
-    return OmnibotPdfPageInfo(
+  factory ClawBotPdfPageInfo.fromMap(Map<dynamic, dynamic> map) {
+    return ClawBotPdfPageInfo(
       width: (map['width'] as num?)?.toInt() ?? 1,
       height: (map['height'] as num?)?.toInt() ?? 1,
     );
   }
 }
 
-class OmnibotPdfDocumentInfo {
+class ClawBotPdfDocumentInfo {
   final int pageCount;
-  final List<OmnibotPdfPageInfo> pages;
+  final List<ClawBotPdfPageInfo> pages;
 
-  const OmnibotPdfDocumentInfo({required this.pageCount, required this.pages});
+  const ClawBotPdfDocumentInfo({required this.pageCount, required this.pages});
 
-  factory OmnibotPdfDocumentInfo.fromMap(Map<dynamic, dynamic> map) {
+  factory ClawBotPdfDocumentInfo.fromMap(Map<dynamic, dynamic> map) {
     final pages = ((map['pages'] as List?) ?? const [])
         .whereType<Map>()
-        .map(OmnibotPdfPageInfo.fromMap)
+        .map(ClawBotPdfPageInfo.fromMap)
         .toList();
-    return OmnibotPdfDocumentInfo(
+    return ClawBotPdfDocumentInfo(
       pageCount: (map['pageCount'] as num?)?.toInt() ?? pages.length,
       pages: pages,
     );
   }
 }
 
-class OmnibotPdfPreviewService {
+class ClawBotPdfPreviewService {
   static const MethodChannel _channel = MethodChannel(
-    'cn.com.omnimind.bot/pdf_preview',
+    'com.clawbot.ai/pdf_preview',
   );
 
-  static final Map<String, Future<OmnibotPdfDocumentInfo>> _infoCache =
-      <String, Future<OmnibotPdfDocumentInfo>>{};
+  static final Map<String, Future<ClawBotPdfDocumentInfo>> _infoCache =
+      <String, Future<ClawBotPdfDocumentInfo>>{};
 
-  static Future<OmnibotPdfDocumentInfo> getDocumentInfo(String path) {
+  static Future<ClawBotPdfDocumentInfo> getDocumentInfo(String path) {
     final key = path.trim();
     return _infoCache.putIfAbsent(key, () async {
       final result = await _channel.invokeMethod<Map<dynamic, dynamic>>(
@@ -55,9 +55,9 @@ class OmnibotPdfPreviewService {
         <String, dynamic>{'path': key},
       );
       if (result == null) {
-        throw StateError('PDF 信息为空');
+        throw StateError('PDF information is empty.');
       }
-      return OmnibotPdfDocumentInfo.fromMap(result);
+      return ClawBotPdfDocumentInfo.fromMap(result);
     });
   }
 
@@ -75,7 +75,7 @@ class OmnibotPdfPreviewService {
       },
     );
     if (result == null || result.isEmpty) {
-      throw StateError('PDF 页面渲染结果为空');
+      throw StateError('PDF page rendering results are empty');
     }
     return result;
   }

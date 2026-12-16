@@ -9,7 +9,7 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   test('foreground subscription serializes pending pause and resume', () async {
-    const channel = MethodChannel('cn.com.omnimind.bot/AgentRuntime');
+    const channel = MethodChannel('com.clawbot.ai/AgentRuntime');
     final calls = <bool>[];
     final gate = Completer<void>();
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger

@@ -7,7 +7,7 @@ import 'package:ui/features/home/pages/model_provider_setting/chatgpt_account_se
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
-  const channel = MethodChannel('cn.com.omnimind.bot/AssistCoreEvent');
+  const channel = MethodChannel('com.clawbot.ai/AssistCoreEvent');
   final calls = <MethodCall>[];
   final events = <String>[];
   var account = <String, dynamic>{};

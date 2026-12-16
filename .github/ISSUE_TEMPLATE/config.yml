@@ -1,5 +1,5 @@
 blank_issues_enabled: false
 contact_links:
-  - name: 使用问题与文档
-    url: https://github.com/omnimind-ai/OpenOmniBot/blob/main/README.md
-    about: 提交 Issue 前请先阅读项目文档与快速开始说明
+  - name: Usage questions and documentation
+    url: https://github.com/argamerzz9582-debug/ClawBot/blob/main/README.md
+    about: Read the project documentation and quick-start guide before opening an issue

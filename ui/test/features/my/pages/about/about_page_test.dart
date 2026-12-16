@@ -21,8 +21,8 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   const deviceChannel = MethodChannel('device_info');
-  const updateChannel = MethodChannel('cn.com.omnimind.bot/app_update');
-  const accountChannel = MethodChannel('cn.com.omnimind.bot/account');
+  const updateChannel = MethodChannel('com.clawbot.ai/app_update');
+  const accountChannel = MethodChannel('com.clawbot.ai/account');
 
   setUp(() async {
     SharedPreferences.setMockInitialValues(<String, Object>{});
@@ -33,7 +33,7 @@ void main() {
   testWidgets('About and the default Agent avatar follow the same app icon', (
     tester,
   ) async {
-    const appStateChannel = MethodChannel('cn.com.omnimind.bot/app_state');
+    const appStateChannel = MethodChannel('com.clawbot.ai/app_state');
     final messenger =
         TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
     messenger.setMockMethodCallHandler(appStateChannel, (_) async {
@@ -111,7 +111,7 @@ void main() {
               'publishedAt': 2,
               'releaseUrl': 'https://example.com/release',
               'releaseNotes': 'notes',
-              'apkName': 'OpenOmniBot-v0.0.2.apk',
+              'apkName': 'ClawBot-v0.0.2.apk',
               'apkDownloadUrl': 'https://example.com/app.apk',
             };
           }
@@ -124,7 +124,7 @@ void main() {
               'publishedAt': 2,
               'releaseUrl': 'https://example.com/release',
               'releaseNotes': 'notes',
-              'apkName': 'OpenOmniBot-v0.0.2.apk',
+              'apkName': 'ClawBot-v0.0.2.apk',
               'apkDownloadUrl': 'https://example.com/app.apk',
             };
           }
@@ -133,7 +133,7 @@ void main() {
 
     await tester.pumpWidget(
       const MaterialApp(
-        locale: Locale('zh'),
+        locale: Locale('en'),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         home: AboutPage(),
@@ -143,13 +143,13 @@ void main() {
 
     expect(find.byType(SingleChildScrollView), findsOneWidget);
     expect(find.text('Version 0.0.1'), findsOneWidget);
-    expect(find.text('Omnibot'), findsNothing);
-    expect(find.text('加入 beta 测试'), findsOneWidget);
-    expect(find.text('安装包下载源'), findsOneWidget);
-    expect(find.textContaining('同意我们的隐私政策'), findsOneWidget);
-    expect(find.text('小万官网'), findsWidgets);
-    expect(find.textContaining('发现新版本'), findsOneWidget);
-    expect(find.text('查看新版本'), findsOneWidget);
+    expect(find.text('OmniBot'), findsNothing);
+    expect(find.text('Join beta testing'), findsOneWidget);
+    expect(find.text('APK Download Source'), findsOneWidget);
+    expect(find.textContaining('agree to our Privacy Policy'), findsOneWidget);
+    expect(find.text('ClawBot website'), findsWidgets);
+    expect(find.textContaining('New version available'), findsOneWidget);
+    expect(find.text('View new version'), findsOneWidget);
 
     final downloadSourceDropdown = find.byKey(
       const ValueKey('about-download-source-dropdown'),
@@ -158,8 +158,8 @@ void main() {
     await tester.tap(downloadSourceDropdown);
     await tester.pumpAndSettle();
 
-    expect(find.text('通过小万官网分发'), findsOneWidget);
-    expect(find.text('官方 Release'), findsOneWidget);
+    expect(find.text('Served by the ClawBot website'), findsOneWidget);
+    expect(find.text('Official release source'), findsOneWidget);
   });
 
   testWidgets('shows cached beta opt-in value on the first frame', (
@@ -191,7 +191,7 @@ void main() {
 
     await tester.pumpWidget(
       const MaterialApp(
-        locale: Locale('zh'),
+        locale: Locale('en'),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         home: AboutPage(),
@@ -199,8 +199,8 @@ void main() {
     );
     await tester.pump();
 
-    final betaSwitch = tester.widget<OmniSettingsSwitch>(
-      find.byType(OmniSettingsSwitch),
+    final betaSwitch = tester.widget<ClawBotSettingsSwitch>(
+      find.byType(ClawBotSettingsSwitch),
     );
     expect(betaSwitch.value, isTrue);
     expect(betaSwitch.duration, Duration.zero);
@@ -236,7 +236,7 @@ void main() {
               'publishedAt': 2,
               'releaseUrl': 'https://example.com/release',
               'releaseNotes': 'notes',
-              'apkName': 'OpenOmniBot-v0.0.1.apk',
+              'apkName': 'ClawBot-v0.0.1.apk',
               'apkDownloadUrl': 'https://example.com/app.apk',
             };
           }
@@ -260,7 +260,7 @@ void main() {
     await tester.pumpWidget(
       MaterialApp.router(
         routerConfig: router,
-        locale: const Locale('zh'),
+        locale: const Locale('en'),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
       ),
@@ -268,13 +268,13 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Version 0.0.1'), findsOneWidget);
-    expect(find.text('已是最新版'), findsNothing);
-    expect(find.text('检查更新'), findsOneWidget);
-    expect(find.text('请求日志'), findsOneWidget);
-    expect(find.text('使用手册'), findsOneWidget);
-    expect(find.text('我要反馈'), findsOneWidget);
+    expect(find.text('Already up to date'), findsNothing);
+    expect(find.text('Check for updates'), findsOneWidget);
+    expect(find.text('Request logs'), findsOneWidget);
+    expect(find.text('User guide'), findsOneWidget);
+    expect(find.text('Send feedback'), findsOneWidget);
 
-    final feedbackButton = find.text('我要反馈');
+    final feedbackButton = find.text('Send feedback');
     await tester.ensureVisible(feedbackButton);
     await tester.tap(feedbackButton);
     await tester.pumpAndSettle();

@@ -44,7 +44,7 @@ function snapshot() {
     /dumped to:/, 'Fresh accessibility snapshot unavailable');
   return [...adb('shell', 'cat', '/data/local/tmp/oob-user-journey.xml').toString()
     .matchAll(/<node\b[^>]*>/g)].map(([n]) => n)
-    .filter(n => field(n, 'package') === 'cn.com.omnimind.bot');
+    .filter(n => field(n, 'package') === 'com.clawbot.ai');
 }
 const label = n => field(n, 'content-desc') || field(n, 'text');
 const report = {name: journey.name, serial, runId,
@@ -111,7 +111,7 @@ try {
         "import sys,json,xml.etree.ElementTree as E; r=E.fromstring(sys.stdin.read()); " +
         "raw=next((n.text for n in r if n.get('name')=='flutter.last_visible_conversation_target'),'null'); " +
         "target=json.loads(raw) or {}; print(json.dumps({k:target.get(k) for k in ('agentId','mode','isNewConversation','conversationId')}))"],
-        {input:adb('exec-out','run-as','cn.com.omnimind.bot','cat','shared_prefs/FlutterSharedPreferences.xml'),encoding:'utf8'}));
+        {input:adb('exec-out','run-as','com.clawbot.ai','cat','shared_prefs/FlutterSharedPreferences.xml'),encoding:'utf8'}));
       assert.equal(target.agentId,step.agentId,'Wrong draft conversation owner');
       assert.equal(target.isNewConversation,true,'Expected an unsent conversation draft');
       assert(target.conversationId == null || target.conversationId === 0,'Draft selection created durable history before send');
@@ -133,10 +133,10 @@ try {
       assert(snapshot().some(n => field(n, 'class') === 'android.widget.EditText' &&
         field(n, 'focused') === 'true' && field(n, 'text') === step.text),
         'Search text was not entered correctly');
-    } else if (step.action === 'open-xiaowan-session-list') {
+    } else if (step.action === 'open-clawbot-session-list') {
       // The current Android tab strip lacks individual accessibility labels.
       // Derive its bounds from a fresh, unique horizontal scrollable surface;
-      // this fixture selects Xiaowan's left tab, never stale screen coordinates.
+      // this fixture selects ClawBot's left tab, never stale screen coordinates.
       const findStrips = () => snapshot().filter(n => field(n,'scrollable') === 'true' && !label(n)).filter(n => {
           const b = [...field(n,'bounds').matchAll(/\d+/g)].map(([v]) => +v);
           return b.length === 4 && b[1] < 500 && (b[2]-b[0]) > 3*(b[3]-b[1]);
@@ -144,7 +144,7 @@ try {
       let strips = findStrips();
       const interactive = strips.filter(n => field(n,'clickable') === 'true');
       if (interactive.length) strips = interactive;
-      assert.equal(strips.length,1,'Expected unique Xiaowan tab strip');
+      assert.equal(strips.length,1,'Expected unique ClawBot tab strip');
       if (field(strips[0],'clickable') !== 'true') {
         // Tool activity selects the tools layer. An upward gesture restores
         // the mode layer using the existing app-bar gesture.
@@ -176,12 +176,23 @@ try {
         "print(db.execute('SELECT coalesce(max(id),0) FROM agent_conversation_entries').fetchone()[0]); ctx.__exit__(None,None,None)", serial],
         {cwd:scripts,encoding:'utf8',timeout:30000}).trim();
       assert(!snapshot().some(n => /^(Stop|停止|停止生成)(\n|$)/.test(label(n))), 'Init requires idle composer');
-      for (const control of (step.menuAlreadyOpen ? ['init'] : ['命令','init'])) {
+      // English is canonical; retain the legacy Chinese label for pre-migration builds.
+      // Wait for either alias so an initially empty accessibility tree cannot
+      // select the legacy label before the English composer has rendered.
+      const controlGroups = step.menuAlreadyOpen
+        ? [['init']] : [['Command', '命令'], ['init']];
+      for (const candidates of controlGroups) {
         const readyDeadline=Date.now()+30000;
-        while (!snapshot().some(n => label(n).split('\n')[0]===control &&
-          field(n,'clickable')==='true' && field(n,'enabled')==='true')) {
-          assert(Date.now()<readyDeadline, `Init control not ready: ${control}`);
-          await new Promise(r=>setTimeout(r,500));
+        let control;
+        while (!control) {
+          const nodes = snapshot();
+          control = candidates.find(candidate => nodes.some(n =>
+            label(n).split('\n')[0]===candidate &&
+            field(n,'clickable')==='true' && field(n,'enabled')==='true'));
+          if (!control) {
+            assert(Date.now()<readyDeadline, `Init control not ready: ${candidates.join('/')}`);
+            await new Promise(r=>setTimeout(r,500));
+          }
         }
         const gesture=control==='init' && step.action==='init-double-tap-cancel' ? ['','double-tap'] : [];
         const tapResult=execFileSync(process.execPath,[resolve(scripts,'tap-agent-device-control.mjs'),serial,control,...gesture],
@@ -218,9 +229,9 @@ try {
         await new Promise(r=>setTimeout(r,5000));
       }
       if (!cancelInit) {
-        adb('shell','run-as','cn.com.omnimind.bot','test','-s','workspace/AGENTS.md');
+        adb('shell','run-as','com.clawbot.ai','test','-s','workspace/AGENTS.md');
         writeFileSync(resolve(out,`${index}-file.sha256`),
-          adb('shell','run-as','cn.com.omnimind.bot','sha256sum','workspace/AGENTS.md'));
+          adb('shell','run-as','com.clawbot.ai','sha256sum','workspace/AGENTS.md'));
       }
     } else if (step.action === 'unsupported-command') {
       assert(['/pause', '/resume'].includes(step.command), 'Only unsupported lifecycle commands');
@@ -259,8 +270,8 @@ try {
       writeFileSync(resolve(out, `${index}-turn-outcome.json`), JSON.stringify(verified, null, 2));
     } else if (step.action === 'workspace-file-absent') {
       assert(/^OOB_FAILURE_STREAMTOOL_\d+$/.test(step.marker), 'Only synthetic failed-tool output may be checked');
-      adb('shell','run-as','cn.com.omnimind.bot','test','-d','workspace');
-      adb('shell','run-as','cn.com.omnimind.bot','test','!','-e',`workspace/${step.marker}-must-not-exist.txt`);
+      adb('shell','run-as','com.clawbot.ai','test','-d','workspace');
+      adb('shell','run-as','com.clawbot.ai','test','!','-e',`workspace/${step.marker}-must-not-exist.txt`);
     } else if (step.action === 'session-config') {
       const verified=JSON.parse(execFileSync('python3',[resolve(scripts,'assert-agent-session-config.py'),serial,step.marker,step.effort],{encoding:'utf8',timeout:60000}));
       assert(verified.passed);
@@ -271,7 +282,7 @@ try {
       const verified = JSON.parse(execFileSync('python3', [resolve(scripts, 'assert-terminal-child-state.py'), serial, step.marker, step.state, record], {encoding:'utf8',timeout:90000}));
       writeFileSync(resolve(out, `${index}-terminal-child.json`), JSON.stringify(verified));
     } else if (step.action === 'live-task') {
-      const verified = JSON.parse(execFileSync('python3', [resolve(scripts, 'assert-xiaowan-live-task.py'), serial, step.marker, step.phase], {encoding: 'utf8', timeout: 60000}));
+      const verified = JSON.parse(execFileSync('python3', [resolve(scripts, 'assert-clawbot-live-task.py'), serial, step.marker, step.phase], {encoding: 'utf8', timeout: 60000}));
       writeFileSync(resolve(out, `${index}-live-task.json`), JSON.stringify(verified, null, 2));
     } else if (step.action === 'checkpoint') {
       const checkpoint = JSON.parse(execFileSync('python3', [resolve(scripts, 'assert-agent-context-checkpoint.py'), serial, step.marker], {encoding: 'utf8', timeout: 30000}));
@@ -325,7 +336,7 @@ try {
       if (step.marker) {
         assert(/^OOB_LIVE_SCHEDULE_[0-9]+$/.test(step.marker));
         let exists = false;
-        try { adb('shell','run-as','cn.com.omnimind.bot','test','-e',`workspace/oob-live-scheduled/${step.marker}.txt`); exists = true; }
+        try { adb('shell','run-as','com.clawbot.ai','test','-e',`workspace/oob-live-scheduled/${step.marker}.txt`); exists = true; }
         catch (error) { assert.equal(error.status, 1, 'Could not verify artifact absence'); }
         assert(!exists, 'Artifact appeared before background acceptance began');
       }
@@ -336,7 +347,7 @@ try {
       const deadline = Date.now() + (step.timeoutMs || 180000);
       let content;
       do {
-        try { content = adb('shell','run-as','cn.com.omnimind.bot','cat',path).toString(); }
+        try { content = adb('shell','run-as','com.clawbot.ai','cat',path).toString(); }
         catch { /* Observe only; never trigger or resubmit the scheduled task. */ }
         if (content?.trim() === `${step.marker}_FIRED`) break;
         await new Promise(r => setTimeout(r, 1500));
@@ -344,12 +355,12 @@ try {
       assert.equal(content?.trim(), `${step.marker}_FIRED`, 'Scheduled artifact not produced before deadline');
       writeFileSync(resolve(out, `${index}-scheduled-file.json`), JSON.stringify({marker:step.marker,content:content.trim(),passed:true}));
     } else if (step.action === 'foreground') {
-      adb('shell', 'am', 'start', '-n', 'cn.com.omnimind.bot/.activity.LauncherActivity');
+      adb('shell', 'am', 'start', '-n', 'com.clawbot.ai/.activity.LauncherActivity');
     } else if (step.action === 'restart') {
       assert(!snapshot().some(n => /^(Stop|停止|停止生成)(\n|$)/.test(label(n))),
         'Cannot restart during an active turn');
-      adb('shell', 'am', 'force-stop', 'cn.com.omnimind.bot');
-      adb('shell', 'am', 'start', '-n', 'cn.com.omnimind.bot/.activity.LauncherActivity');
+      adb('shell', 'am', 'force-stop', 'com.clawbot.ai');
+      adb('shell', 'am', 'start', '-n', 'com.clawbot.ai/.activity.LauncherActivity');
     } else {
       throw new Error('Unknown journey action');
     }

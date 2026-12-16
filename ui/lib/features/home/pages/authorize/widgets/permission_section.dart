@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:ui/features/home/pages/authorize/widgets/permiss_row.dart';
+import 'package:ui/theme/app_text_styles.dart';
 
 class PermissionSection extends StatelessWidget {
   final List<PermissionData> permissions;
@@ -68,12 +69,12 @@ class PermissionSection extends StatelessWidget {
         //               ? () => _navigateToHomePage()
         //               : null,
         //           child: const Text(
-        //             '开始体验',
+        //             "Starting to Experience",
         //             textAlign: TextAlign.center,
         //             style: TextStyle(
         //               color: Colors.white,
         //               fontSize: 16,
-        //               fontFamily: 'PingFang SC',
+        //               fontFamily: AppTextStyles.fontFamily,
         //               fontWeight: FontWeight.w600,
         //               height: 1.25,
         //               letterSpacing: 0.50,
@@ -100,8 +101,8 @@ class PermissionData {
   final ValueNotifier<bool> notifier = ValueNotifier(false);
   final Future<void> Function() onAuthorize;
   final Future<bool> Function() checkAuthorization;
-  final String? iconInfo; // info 文案
-  final VoidCallback? iconClick; // info 点击事件
+  final String? iconInfo; // info copywriting
+  final VoidCallback? iconClick; // info Click on the event
 
   PermissionData({
     this.id = '',
@@ -116,7 +117,7 @@ class PermissionData {
     this.iconClick,
   });
 
-  /// 调用授权逻辑并自动更新 notifier
+  //Call the authorization logic and update the notifier automatically
   Future<void> authorize() async {
     await onAuthorize();
     notifier.value = await checkAuthorization();

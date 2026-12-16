@@ -38,18 +38,18 @@ import type {
   WorkspaceListing,
 } from "./types";
 
-const TOKEN_STORAGE_KEY = "omnibot_webchat_token";
+const TOKEN_STORAGE_KEY = "clawbot_webchat_token";
 const MOBILE_SECTION_ICON = {
   chat: "agent",
   workspace: "workspace",
   browser: "browser",
 } as const;
-const UNSUPPORTED_CONVERSATION_MESSAGE = "此会话类型仅支持查看历史，请新建对话。";
-const MISSING_AGENT_MESSAGE = "此对话没有可用的助手归属。历史记录仍可查看，请新建对话。";
-const RETIRED_AGENT_MESSAGE = "此助手已停止支持。历史记录仍可查看，请新建其他助手的对话。";
+const UNSUPPORTED_CONVERSATION_MESSAGE = "This conversation type is read-only. Start a new conversation to send messages.";
+const MISSING_AGENT_MESSAGE = "This conversation has no available Agent owner. Its history remains readable; start a new conversation to send messages.";
+const RETIRED_AGENT_MESSAGE = "This Agent is no longer supported. Its history remains readable; start a conversation with another Agent.";
 
 function errorMessage(error: unknown): string {
-  const message = error instanceof Error ? error.message : String(error ?? "请求失败");
+  const message = error instanceof Error ? error.message : String(error ?? "Request failed");
   if (message.includes("agent_identity_required:")) return MISSING_AGENT_MESSAGE;
   return message.includes("agent_retired:") ? RETIRED_AGENT_MESSAGE : message;
 }
@@ -332,7 +332,7 @@ export default function App() {
         loadConversations(true),
         loadArchivedConversations(false),
       ]);
-      showToast(archived ? "已归档" : "已恢复到会话列表");
+      showToast(archived ? "Archived" : "Restored to conversations");
     } catch (error) {
       showError(error);
     }
@@ -346,7 +346,7 @@ export default function App() {
         body: { isPinned: pinned },
       });
       await loadConversations(true);
-      showToast(pinned ? "已置顶" : "已取消置顶");
+      showToast(pinned ? "Pinned" : "Unpinned");
     } catch (error) {
       showError(error);
     }
@@ -354,14 +354,14 @@ export default function App() {
 
   async function deleteConversation(conversation: Conversation | null = selectedRef.current) {
     if (!conversation || !isPersistedConversation(conversation)) return;
-    if (!window.confirm(`删除“${conversation.title || "当前对话"}”？此操作无法撤销。`)) return;
+    if (!window.confirm(`Delete "${conversation.title || "current conversation"}"? This cannot be undone.`)) return;
     try {
       await request(`/conversations/${conversation.id}`, { method: "DELETE" });
       await Promise.all([
         loadConversations(true),
         loadArchivedConversations(false),
       ]);
-      showToast("会话已删除");
+      showToast("Conversation deleted");
     } catch (error) {
       showError(error);
     }
@@ -396,7 +396,7 @@ export default function App() {
         conversation = await request<Conversation>("/conversations", {
           method: "POST",
           body: {
-            title: "新对话",
+            title: "New conversation",
             mode: draftMode,
             agentId: draftAgentId,
           },
@@ -413,7 +413,7 @@ export default function App() {
         applyConversationSnapshot(conversation);
         recordConversationNavigation(conversation);
       }
-      if (!conversation) throw new Error("无法创建新对话");
+      if (!conversation) throw new Error("Unable to create a conversation");
       const conversationMode = normalizeConversationMode(conversation.mode);
       const taskId = createTaskId();
       const userMessageCreatedAt = Date.now();
@@ -561,7 +561,7 @@ export default function App() {
         body: { path: workspaceFilePath, content: workspaceContent, append: false },
       });
       setWorkspaceDirty(false);
-      showToast("文件已保存");
+      showToast("File saved");
     } catch (error) {
       showError(error);
     }
@@ -720,12 +720,12 @@ export default function App() {
         data-mobile-section={mobileSection}
       >
         <header className="desktop-navigation-bar">
-          <nav className="desktop-navigation-group" aria-label="对话导航">
+          <nav className="desktop-navigation-group" aria-label="Conversation navigation">
             <button
               className="topbar-icon"
               type="button"
-              aria-label={leftSidebarCollapsed ? "展开左侧边栏" : "收起左侧边栏"}
-              title={leftSidebarCollapsed ? "展开左侧边栏" : "收起左侧边栏"}
+              aria-label={leftSidebarCollapsed ? "Expand left sidebar" : "Collapse left sidebar"}
+              title={leftSidebarCollapsed ? "Expand left sidebar" : "Collapse left sidebar"}
               aria-pressed={!leftSidebarCollapsed}
               onClick={() => setLeftSidebarCollapsed((collapsed) => !collapsed)}
             >
@@ -734,8 +734,8 @@ export default function App() {
             <button
               className="topbar-icon"
               type="button"
-              aria-label="回退到上一会话"
-              title="回退到上一会话"
+              aria-label="Previous conversation"
+              title="Previous conversation"
               disabled={!previousConversation}
               onClick={() => void navigateConversationHistory(-1)}
             >
@@ -744,8 +744,8 @@ export default function App() {
             <button
               className="topbar-icon"
               type="button"
-              aria-label="前进到下一会话"
-              title="前进到下一会话"
+              aria-label="Next conversation"
+              title="Next conversation"
               disabled={!nextConversation}
               onClick={() => void navigateConversationHistory(1)}
             >
@@ -756,8 +756,8 @@ export default function App() {
             <button
               className="topbar-icon"
               type="button"
-              aria-label={selectedConversation?.isArchived ? "取消归档" : "归档对话"}
-              title={selectedConversation?.isArchived ? "取消归档" : "归档对话"}
+              aria-label={selectedConversation?.isArchived ? "Unarchive" : "Archive conversation"}
+              title={selectedConversation?.isArchived ? "Unarchive" : "Archive conversation"}
               disabled={!isPersistedConversation(selectedConversation)}
               onClick={() => void updateArchiveState()}
             >
@@ -766,8 +766,8 @@ export default function App() {
             <button
               className="topbar-icon danger"
               type="button"
-              aria-label="删除对话"
-              title="删除对话"
+              aria-label="Delete conversation"
+              title="Delete conversation"
               disabled={!isPersistedConversation(selectedConversation)}
               onClick={() => void deleteConversation()}
             >
@@ -776,8 +776,8 @@ export default function App() {
             <button
               className="topbar-icon"
               type="button"
-              aria-label={rightSidebarCollapsed ? "展开右侧边栏" : "收起右侧边栏"}
-              title={rightSidebarCollapsed ? "展开右侧边栏" : "收起右侧边栏"}
+              aria-label={rightSidebarCollapsed ? "Expand right sidebar" : "Collapse right sidebar"}
+              title={rightSidebarCollapsed ? "Expand right sidebar" : "Collapse right sidebar"}
               aria-pressed={!rightSidebarCollapsed}
               onClick={() => setRightSidebarCollapsed((collapsed) => !collapsed)}
             >
@@ -852,7 +852,7 @@ export default function App() {
           onBrowserRefresh={() => void refreshBrowser()}
         />
 
-        <nav className="mobile-nav" aria-label="Web Chat 区域">
+        <nav className="mobile-nav" aria-label="Web Chat section">
           {(["chat", "workspace", "browser"] as MobileSection[]).map((section) => (
             <button
               className={mobileSection === section ? "active" : ""}
@@ -861,14 +861,14 @@ export default function App() {
               key={section}
             >
               <Icon name={MOBILE_SECTION_ICON[section]} size={18} />
-              <span>{{ chat: "聊天", workspace: "工作区", browser: "浏览器" }[section]}</span>
+              <span>{{ chat: "Chat", workspace: "Workspace", browser: "Browser" }[section]}</span>
             </button>
           ))}
         </nav>
         <button
           className="conversation-scrim"
           type="button"
-          aria-label="关闭对话列表"
+          aria-label="Close conversation list"
           onClick={() => setConversationsOpen(false)}
         />
       </div>

@@ -36,7 +36,7 @@ class _AgentRunSettingsMenuAction {
 mixin _ChatInputAreaComposerMixin on _ChatInputAreaStateBase {
   @override
   Widget build(BuildContext context) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     final composer = widget.minimalComposer
         ? SafeArea(top: false, child: _buildMinimalComposer())
         : switch ((widget.useLargeComposerStyle, widget.useFrostedGlass)) {
@@ -111,7 +111,7 @@ mixin _ChatInputAreaComposerMixin on _ChatInputAreaStateBase {
     );
   }
 
-  /// 构建输入框内容区域（按钮、文本框等）
+  //Build input box content areas (buttons, text boxes, etc.)
   Widget _buildInputContent() {
     return AnimatedBuilder(
       // Draft restoration and platform IME updates can change the controller
@@ -249,7 +249,7 @@ mixin _ChatInputAreaComposerMixin on _ChatInputAreaStateBase {
 
   Widget _buildSelectedModelOverrideChip() {
     final modelId = (widget.selectedModelOverrideId ?? '').trim();
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     final chipColor = palette.surfaceSecondary;
     final textColor = palette.textSecondary;
     return Align(
@@ -302,14 +302,13 @@ mixin _ChatInputAreaComposerMixin on _ChatInputAreaStateBase {
   }
 
   Widget _buildLargeAddButton() {
-    final isEnglish = Localizations.localeOf(context).languageCode == 'en';
     return IconButton(
       key: const ValueKey('chat-input-add-or-cancel-edit-button'),
       padding: EdgeInsets.zero,
       iconSize: 20,
       tooltip: widget.isEditingUserMessage
-          ? (isEnglish ? 'Exit editing' : '退出编辑')
-          : (isEnglish ? 'Add attachment' : '添加附件'),
+          ? 'Exit editing'
+          : 'Add attachment',
       icon: AnimatedRotation(
         key: const ValueKey('chat-input-add-or-cancel-edit-icon'),
         turns: widget.isEditingUserMessage ? 0.125 : 0,
@@ -343,7 +342,7 @@ mixin _ChatInputAreaComposerMixin on _ChatInputAreaStateBase {
       padding: EdgeInsets.zero,
       iconSize: iconSize,
       icon: _commandSvg,
-      tooltip: '命令',
+      tooltip: 'Command',
       onPressed: widget.onTriggerSlashCommand == null
           ? null
           : () {
@@ -364,7 +363,7 @@ mixin _ChatInputAreaComposerMixin on _ChatInputAreaStateBase {
     final icon = widget.minimalComposer
         ? DecoratedBox(
             decoration: BoxDecoration(
-              color: context.omniPalette.textPrimary,
+              color: context.clawbotPalette.textPrimary,
               shape: BoxShape.circle,
             ),
             child: SizedBox(
@@ -375,7 +374,7 @@ mixin _ChatInputAreaComposerMixin on _ChatInputAreaStateBase {
                     ? LucideIcons.square
                     : LucideIcons.arrowUp,
                 size: action == ChatComposerPrimaryAction.cancel ? 14 : 20,
-                color: context.omniPalette.surfacePrimary,
+                color: context.clawbotPalette.surfacePrimary,
               ),
             ),
           )
@@ -392,12 +391,8 @@ mixin _ChatInputAreaComposerMixin on _ChatInputAreaStateBase {
       child: IconButton(
         key: const ValueKey('chat-input-send-or-stop-button'),
         tooltip: action == ChatComposerPrimaryAction.cancel
-            ? (Localizations.localeOf(context).languageCode == 'en'
-                  ? 'Stop'
-                  : '停止')
-            : (Localizations.localeOf(context).languageCode == 'en'
-                  ? 'Send'
-                  : '发送'),
+            ? 'Stop'
+            : 'Send',
         padding: EdgeInsets.zero,
         iconSize: 20,
         icon: AnimatedSwitcher(
@@ -438,7 +433,7 @@ mixin _ChatInputAreaComposerMixin on _ChatInputAreaStateBase {
 
   Widget _buildLargeComposerShell() {
     final content = RepaintBoundary(child: _buildLargeComposer());
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     return MouseRegion(
       onEnter: (_) {
         _composerStateMachine.hoverChanged(true);
@@ -570,7 +565,7 @@ mixin _ChatInputAreaComposerMixin on _ChatInputAreaStateBase {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        // OpenClaw 按钮 - 始终显示在固定位置
+        // OpenClaw button - always displayed in a fixed position
         if (openClawButton != null) ...[
           openClawButton,
           const SizedBox(width: 2),
@@ -618,7 +613,7 @@ mixin _ChatInputAreaComposerMixin on _ChatInputAreaStateBase {
           child: _buildTerminalButton(iconSize: 20),
         ),
         const SizedBox(width: 2),
-        // 发送/添加按钮
+        // Send/Add button
         _buildSendButton(),
       ],
     );

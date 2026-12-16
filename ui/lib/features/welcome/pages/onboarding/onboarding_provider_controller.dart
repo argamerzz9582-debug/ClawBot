@@ -3,7 +3,6 @@ import 'package:ui/services/model_provider_config_service.dart';
 import 'package:ui/services/scene_model_config_service.dart';
 
 import 'onboarding_definitions.dart';
-import 'onboarding_l10n.dart';
 
 /// Owns the model-provider side of onboarding: the selected provider, the
 /// connection form, fetched/manual models, and per-scene model bindings.
@@ -76,7 +75,7 @@ class OnboardingProviderController extends ChangeNotifier {
     _emit();
   }
 
-  Future<void> loadData({required OnboardingTranslator t}) async {
+  Future<void> loadData() async {
     if (_dataLoaded || _loading) return;
     _loading = true;
     _emit();
@@ -137,10 +136,7 @@ class OnboardingProviderController extends ChangeNotifier {
     } catch (_) {
       if (_disposed) return;
       _dataLoaded = true;
-      _error = t(
-        '暂时无法读取已有配置，你仍可创建新的模型连接。',
-        'Existing settings could not be loaded. You can still create a new connection.',
-      );
+      _error = 'Existing settings could not be loaded. You can still create a new connection.';
       _emit();
     } finally {
       if (!_disposed) {
@@ -190,27 +186,24 @@ class OnboardingProviderController extends ChangeNotifier {
 
   /// Validates and saves the connection, then fetches available models.
   /// Returns true when the flow may advance to the model inventory page.
-  Future<bool> configure({required OnboardingTranslator t}) async {
+  Future<bool> configure() async {
     if (_busy) return false;
     final option = selectedProvider;
     final name = nameController.text.trim();
     final baseUrl = baseUrlController.text.trim();
     final apiKey = apiKeyController.text.trim();
     if (name.isEmpty) {
-      _error = t('请填写提供商名称。', 'Enter a provider name.');
+      _error = 'Enter a provider name.';
       _emit();
       return false;
     }
     if (!ModelProviderConfigService.isValidApiBase(baseUrl)) {
-      _error = t(
-        '请输入有效的 HTTP 或 HTTPS API 地址。',
-        'Enter a valid HTTP or HTTPS API base URL.',
-      );
+      _error = 'Enter a valid HTTP or HTTPS API base URL.';
       _emit();
       return false;
     }
     if (option.id != 'custom' && apiKey.isEmpty) {
-      _error = t('此提供商需要 API Key。', 'This provider requires an API key.');
+      _error = 'This provider requires an API key.';
       _emit();
       return false;
     }
@@ -248,16 +241,10 @@ class OnboardingProviderController extends ChangeNotifier {
           providerName: saved.name,
         );
         if (models.isEmpty) {
-          fetchError = t(
-            '连接已保存，但没有读取到模型。你可以在下方手动添加模型 ID。',
-            'The connection was saved, but no models were returned. Add a model ID below.',
-          );
+          fetchError = 'The connection was saved, but no models were returned. Add a model ID below.';
         }
       } catch (error) {
-        fetchError = t(
-          '连接已保存，但模型列表读取失败。请检查地址与密钥，或手动添加模型 ID。',
-          'The connection was saved, but models could not be fetched. Check the URL and key, or add a model ID.',
-        );
+        fetchError = 'The connection was saved, but models could not be fetched. Check the URL and key, or add a model ID.';
       }
       if (_disposed) return false;
       _activeProfile = saved;
@@ -273,10 +260,7 @@ class OnboardingProviderController extends ChangeNotifier {
       return true;
     } catch (error) {
       if (_disposed) return false;
-      _error = t(
-        '无法保存模型提供商：$error',
-        'Could not save the model provider: $error',
-      );
+      _error = 'Could not save the model provider: $error';
       _emit();
       return false;
     } finally {
@@ -327,15 +311,12 @@ class OnboardingProviderController extends ChangeNotifier {
         normalized.contains('text-embedding');
   }
 
-  Future<void> addManualModel({required OnboardingTranslator t}) async {
+  Future<void> addManualModel() async {
     final profile = _activeProfile;
     final modelId = manualModelController.text.trim();
     if (profile == null || modelId.isEmpty) return;
     if (!ModelProviderConfigService.isValidModelName(modelId)) {
-      _error = t(
-        '模型 ID 格式无效，请检查空格或特殊字符。',
-        'The model ID is invalid. Check spaces and special characters.',
-      );
+      _error = 'The model ID is invalid. Check spaces and special characters.';
       _emit();
       return;
     }
@@ -367,13 +348,13 @@ class OnboardingProviderController extends ChangeNotifier {
       _emit();
     } catch (error) {
       if (_disposed) return;
-      _error = t('无法添加模型：$error', 'Could not add the model: $error');
+      _error = 'Could not add the model: $error';
       _emit();
     }
   }
 
   /// Persists every scene binding. Returns true when all saves succeeded.
-  Future<bool> saveSceneModels({required OnboardingTranslator t}) async {
+  Future<bool> saveSceneModels() async {
     final profile = _activeProfile;
     if (profile == null || _modelOptions.isEmpty || _sceneModelsSaving) {
       return false;
@@ -382,7 +363,7 @@ class OnboardingProviderController extends ChangeNotifier {
       (scene) => (_sceneModelSelections[scene.id] ?? '').trim().isEmpty,
     );
     if (missingScene) {
-      _error = t('请为每个场景选择模型。', 'Choose a model for every scene.');
+      _error = 'Choose a model for every scene.';
       _emit();
       return false;
     }
@@ -408,7 +389,7 @@ class OnboardingProviderController extends ChangeNotifier {
       saved = true;
     } catch (error) {
       if (_disposed) return false;
-      _error = t('场景模型保存失败：$error', 'Scene model setup failed: $error');
+      _error = 'Scene model setup failed: $error';
       _emit();
     } finally {
       if (!_disposed) {

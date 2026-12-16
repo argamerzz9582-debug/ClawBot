@@ -20,7 +20,7 @@ class SettingsSectionTitle extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     final titleWidget = Text(
       context.trLegacy(label),
       style: TextStyle(

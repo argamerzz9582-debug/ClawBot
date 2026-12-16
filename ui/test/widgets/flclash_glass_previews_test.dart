@@ -92,7 +92,7 @@ void main() {
         expect(tester.takeException(), isNull);
       }
       await tester.tap(
-        find.text(preview.key.endsWith('standard') ? '极致' : '标准'),
+        find.text(preview.key.endsWith('standard') ? 'Extreme' : 'Standard'),
       );
       await tester.pumpAndSettle();
       expect(LiquidGlassHost.debugHeldCaptures, greaterThan(0));

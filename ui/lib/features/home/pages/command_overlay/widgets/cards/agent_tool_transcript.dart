@@ -8,17 +8,16 @@ import 'package:ui/core/router/go_router_manager.dart';
 import 'package:ui/features/home/pages/chat/tool_activity_utils.dart';
 import 'package:ui/features/home/pages/command_overlay/widgets/cards/agent_diff_viewer.dart';
 import 'package:ui/features/home/pages/command_overlay/widgets/cards/terminal_output_utils.dart';
-import 'package:ui/l10n/legacy_text_localizer.dart';
 import 'package:ui/services/chat_detail_sheet_preferences.dart';
 import 'package:ui/services/agent_diff_parser.dart';
 import 'package:ui/services/agent_tool_call_parser.dart';
 import 'package:ui/services/assists_core_service.dart';
-import 'package:ui/services/omnibot_resource_service.dart';
+import 'package:ui/services/clawbot_resource_service.dart';
 import 'package:ui/theme/app_colors.dart';
 import 'package:ui/theme/theme_context.dart';
 import 'package:ui/utils/ui.dart';
-import 'package:ui/widgets/omni_circle_button.dart';
-import 'package:ui/widgets/omni_glass.dart';
+import 'package:ui/widgets/clawbot_circle_button.dart';
+import 'package:ui/widgets/clawbot_glass.dart';
 
 const Color _kTimeoutStatusColor = Color(0xFFFF8A3D);
 const Color _kInterruptedStatusColor = Color(0xFFFFC04D);
@@ -63,7 +62,7 @@ class AgentToolDetailBody extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     final transcript = buildAgentToolTranscript(cardData);
     final diffSummary = _resolveDiffSummary(cardData);
     final isDiffView = diffSummary?.files.isNotEmpty == true;
@@ -97,15 +96,13 @@ class AgentToolDetailBody extends StatelessWidget {
               Expanded(
                 child: _AgentToolSectionLabel(
                   label: transcript.isTerminal
-                      ? (LegacyTextLocalizer.isEnglish ? 'Command' : '命令')
-                      : (LegacyTextLocalizer.isEnglish ? 'Input' : '输入'),
+                      ? 'Command'
+                      : 'Input',
                 ),
               ),
               if (showCopyButton)
-                OmniCircleButton(
-                  tooltip: LegacyTextLocalizer.isEnglish
-                      ? 'Copy details'
-                      : '复制详情',
+                ClawBotCircleButton(
+                  tooltip: 'Copy details',
                   icon: LucideIcons.copy,
                   size: 40,
                   iconSize: 18,
@@ -128,7 +125,7 @@ class AgentToolDetailBody extends StatelessWidget {
           ),
           const SizedBox(height: 20),
           _AgentToolSectionLabel(
-            label: LegacyTextLocalizer.isEnglish ? 'Output' : '输出',
+            label: 'Output',
           ),
           const SizedBox(height: 12),
           if (isDiffView)
@@ -141,7 +138,7 @@ class AgentToolDetailBody extends StatelessWidget {
             _AgentToolNeutralSurface(
               child: outputText.isEmpty
                   ? Text(
-                      LegacyTextLocalizer.isEnglish ? 'No output' : '暂无输出',
+                      'No output',
                       style: textStyle.copyWith(
                         color: Color.alphaBlend(
                           palette.textPrimary.withValues(alpha: 0.72),
@@ -175,8 +172,8 @@ class _AgentToolSectionLabel extends StatelessWidget {
       label,
       style: TextStyle(
         color: Color.alphaBlend(
-          context.omniPalette.textPrimary.withValues(alpha: 0.72),
-          context.omniPalette.surfacePrimary,
+          context.clawbotPalette.textPrimary.withValues(alpha: 0.72),
+          context.clawbotPalette.surfacePrimary,
         ),
         fontSize: 12,
         fontWeight: FontWeight.w500,
@@ -192,7 +189,7 @@ class _AgentToolNeutralSurface extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
       decoration: BoxDecoration(
@@ -209,8 +206,8 @@ Future<void> _copyAgentToolDetails(String text) async {
   final copied = await AssistsMessageService.copyToClipboard(text);
   showToast(
     copied
-        ? (LegacyTextLocalizer.isEnglish ? 'Copied' : '已复制')
-        : (LegacyTextLocalizer.isEnglish ? 'Copy failed' : '复制失败'),
+        ? 'Copied'
+        : 'Copy failed',
     type: copied ? ToastType.success : ToastType.error,
   );
 }
@@ -248,11 +245,11 @@ Future<void> showAgentToolDetailDialog(
   BuildContext context, {
   required Map<String, dynamic> cardData,
 }) {
-  return showOmniGlassCardSheet<void>(
+  return showClawBotGlassCardSheet<void>(
     context: context,
     useRootNavigator: false,
     builder: (dialogContext) {
-      return OmniGlassCardBody(
+      return ClawBotGlassCardBody(
         child: SizedBox(
           height: MediaQuery.sizeOf(dialogContext).height * 0.5,
           child: _AgentToolDetailContent(
@@ -270,7 +267,7 @@ Future<void> showAgentToolDetailSheet(
   BuildContext context, {
   required Map<String, dynamic> cardData,
 }) {
-  return showOmniGlassBottomSheet<void>(
+  return showClawBotGlassBottomSheet<void>(
     context: context,
     useRootNavigator: true,
     isScrollControlled: true,
@@ -855,20 +852,20 @@ bool _isGenericTerminalProgressMessage(String value) {
     return true;
   }
   final distributionProgress = RegExp(
-    r'^(正在调用内嵌 (Alpine|Ubuntu) 环境执行命令|'
-    r'正在执行内嵌 (Alpine|Ubuntu) 环境命令|'
-    r'(Alpine|Ubuntu) 输出更新中|'
-    r'Running a command in the embedded (Alpine|Ubuntu) environment|'
-    r'Executing a command in the embedded (Alpine|Ubuntu) environment|'
-    r'(Alpine|Ubuntu) output is updating|'
-    r'Updating (Alpine|Ubuntu) output)$',
+    '^(\u{6b63}\u{5728}\u{8c03}\u{7528}\u{5185}\u{5d4c} (Alpine|Ubuntu) \u{73af}\u{5883}\u{6267}\u{884c}\u{547d}\u{4ee4}|'
+    '\u{6b63}\u{5728}\u{6267}\u{884c}\u{5185}\u{5d4c} (Alpine|Ubuntu) \u{73af}\u{5883}\u{547d}\u{4ee4}|'
+    '(Alpine|Ubuntu) \u{8f93}\u{51fa}\u{66f4}\u{65b0}\u{4e2d}|'
+    'Running a command in the embedded (Alpine|Ubuntu) environment|'
+    'Executing a command in the embedded (Alpine|Ubuntu) environment|'
+    '(Alpine|Ubuntu) output is updating|'
+    'Updating (Alpine|Ubuntu) output)\$',
   );
   return distributionProgress.hasMatch(normalized) ||
-      normalized == '正在调用内嵌 Alpine 终端执行命令' ||
-      normalized == '正在执行内嵌 Alpine 终端命令' ||
-      normalized == '正在调用内嵌终端环境执行命令' ||
-      normalized == '正在执行内嵌终端环境命令' ||
-      normalized == '终端输出更新中' ||
+      normalized == '\u{6b63}\u{5728}\u{8c03}\u{7528}\u{5185}\u{5d4c} Alpine \u{7ec8}\u{7aef}\u{6267}\u{884c}\u{547d}\u{4ee4}' ||
+      normalized == '\u{6b63}\u{5728}\u{6267}\u{884c}\u{5185}\u{5d4c} Alpine \u{7ec8}\u{7aef}\u{547d}\u{4ee4}' ||
+      normalized == '\u{6b63}\u{5728}\u{8c03}\u{7528}\u{5185}\u{5d4c}\u{7ec8}\u{7aef}\u{73af}\u{5883}\u{6267}\u{884c}\u{547d}\u{4ee4}' ||
+      normalized == '\u{6b63}\u{5728}\u{6267}\u{884c}\u{5185}\u{5d4c}\u{7ec8}\u{7aef}\u{73af}\u{5883}\u{547d}\u{4ee4}' ||
+      normalized == '\u{7ec8}\u{7aef}\u{8f93}\u{51fa}\u{66f4}\u{65b0}\u{4e2d}' ||
       normalized == 'Running a command in the embedded Alpine terminal' ||
       normalized == 'Executing a command in the embedded Alpine terminal' ||
       normalized == 'Running a command in the embedded terminal environment' ||
@@ -1050,7 +1047,7 @@ class _AgentToolDetailSheetFrameState
         duration: const Duration(milliseconds: 180),
         curve: Curves.easeOutCubic,
         padding: EdgeInsets.only(bottom: mediaQuery.viewInsets.bottom),
-        child: OmniGlassPanel(
+        child: ClawBotGlassPanel(
           key: kAgentToolDetailSheetKey,
           // Keep the content height while painting the same pane behind the
           // gesture bar. An outer bottom SafeArea exposes the modal scrim.
@@ -1078,7 +1075,7 @@ class _AgentToolDetailSheetFrameState
                           width: 32,
                           height: 4,
                           decoration: BoxDecoration(
-                            color: context.omniPalette.borderStrong,
+                            color: context.clawbotPalette.borderStrong,
                             borderRadius: BorderRadius.circular(999),
                           ),
                         ),
@@ -1127,7 +1124,7 @@ class _AgentToolDetailContent extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     final transcript = buildAgentToolTranscript(cardData);
     final title = resolveAgentToolTitle(cardData);
     final typeLabel = resolveAgentToolTypeLabel(cardData);
@@ -1200,13 +1197,11 @@ class _AgentToolDetailContent extends StatelessWidget {
                 ),
               ),
               const SizedBox(width: 6),
-              OmniCircleButton(
+              ClawBotCircleButton(
                 size: 40,
                 iconSize: 18,
                 tapTargetSize: MaterialTapTargetSize.padded,
-                tooltip: LegacyTextLocalizer.isEnglish
-                    ? 'Copy details'
-                    : '复制详情',
+                tooltip: 'Copy details',
                 onPressed: copyText.isEmpty
                     ? null
                     : () => unawaited(_copyAgentToolDetails(copyText)),
@@ -1271,7 +1266,7 @@ List<Map<String, dynamic>> _resolveAgentToolActions(
       if (path.isEmpty) continue;
       actions.add({
         'type': 'open',
-        'label': (artifact['title'] ?? artifact['fileName'] ?? '完整工具记录')
+        'label': (artifact['title'] ?? artifact['fileName'] ?? 'Complete tool record')
             .toString(),
         'target': artifact['uri'],
         'payload': {
@@ -1291,7 +1286,7 @@ List<Map<String, dynamic>> _resolveAgentToolActions(
   if (workspaceId.isNotEmpty && !hasWorkspaceAction) {
     actions.add(<String, dynamic>{
       'type': 'workspace',
-      'label': LegacyTextLocalizer.isEnglish ? 'Open workspace' : '打开工作区',
+      'label': 'Open workspace',
       'payload': <String, dynamic>{'workspaceId': workspaceId},
     });
   }
@@ -1299,16 +1294,14 @@ List<Map<String, dynamic>> _resolveAgentToolActions(
   if (cardData['showScheduleAction'] == true || toolType == 'schedule') {
     actions.add(<String, dynamic>{
       'type': 'route',
-      'label': LegacyTextLocalizer.isEnglish
-          ? 'View scheduled tasks'
-          : '查看定时任务',
+      'label': 'View scheduled tasks',
       'target': '/task/scheduled_tasks',
     });
   }
   if (cardData['showAlarmAction'] == true || toolType == 'alarm') {
     actions.add(<String, dynamic>{
       'type': 'route',
-      'label': LegacyTextLocalizer.isEnglish ? 'View alarms' : '查看闹钟列表',
+      'label': 'View alarms',
       'target': '/task/scheduled_tasks?tab=alarm',
     });
   }
@@ -1335,8 +1328,8 @@ class _AgentToolActionBar extends StatelessWidget {
               key: ValueKey('agent-tool-action-$index'),
               onPressed: () => unawaited(_runAgentToolAction(actions[index])),
               style: OutlinedButton.styleFrom(
-                foregroundColor: context.omniPalette.textPrimary,
-                side: BorderSide(color: context.omniPalette.borderStrong),
+                foregroundColor: context.clawbotPalette.textPrimary,
+                side: BorderSide(color: context.clawbotPalette.borderStrong),
                 padding: const EdgeInsets.symmetric(
                   horizontal: 12,
                   vertical: 8,
@@ -1375,7 +1368,7 @@ Future<void> _runAgentToolAction(Map<String, dynamic> action) async {
     return;
   }
   if (type == 'workspace') {
-    await OmnibotResourceService.openWorkspace(
+    await ClawBotResourceService.openWorkspace(
       workspaceId: payload['workspaceId']?.toString(),
       absolutePath: path.isEmpty ? null : path,
       shellPath: shellPath.isEmpty ? null : shellPath,
@@ -1384,7 +1377,7 @@ Future<void> _runAgentToolAction(Map<String, dynamic> action) async {
     return;
   }
   if (type == 'save' && path.isNotEmpty) {
-    await OmnibotResourceService.saveToLocal(
+    await ClawBotResourceService.saveToLocal(
       sourcePath: path,
       fileName: (payload['fileName'] ?? payload['title'] ?? 'artifact')
           .toString(),
@@ -1393,7 +1386,7 @@ Future<void> _runAgentToolAction(Map<String, dynamic> action) async {
     return;
   }
   if (path.isNotEmpty && (type == 'preview' || type == 'open')) {
-    await OmnibotResourceService.openFilePath(
+    await ClawBotResourceService.openFilePath(
       path,
       uri: target.isEmpty ? null : target,
       title: payload['title']?.toString(),
@@ -1404,8 +1397,8 @@ Future<void> _runAgentToolAction(Map<String, dynamic> action) async {
     return;
   }
   if (target.isNotEmpty) {
-    if (!await OmnibotResourceService.handleLinkTap(target)) {
-      await OmnibotResourceService.openUri(target);
+    if (!await ClawBotResourceService.handleLinkTap(target)) {
+      await ClawBotResourceService.openUri(target);
     }
   }
 }
@@ -1440,7 +1433,7 @@ class _DialogMetaTag extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 5),
       decoration: BoxDecoration(
-        color: context.omniPalette.surfaceSecondary,
+        color: context.clawbotPalette.surfaceSecondary,
         borderRadius: BorderRadius.circular(999),
       ),
       child: Text(
@@ -1448,7 +1441,7 @@ class _DialogMetaTag extends StatelessWidget {
         maxLines: 1,
         overflow: TextOverflow.ellipsis,
         style: TextStyle(
-          color: context.omniPalette.textPrimary,
+          color: context.clawbotPalette.textPrimary,
           fontSize: 11,
           fontWeight: FontWeight.w500,
           height: 1.2,
@@ -1466,7 +1459,7 @@ class _DialogStatusTag extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     final semanticColor = status == 'running' || status == 'pending'
         ? palette.brandPrimary
         : resolveAgentToolStatusColor(status);

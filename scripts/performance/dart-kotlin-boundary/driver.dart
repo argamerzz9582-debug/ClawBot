@@ -3,7 +3,7 @@ import 'dart:io';
 
 import 'package:vm_service/vm_service_io.dart';
 
-const package = 'cn.com.omnimind.bot.boundaryperf';
+const package = 'com.clawbot.ai.boundaryperf';
 
 Future<void> main(List<String> args) async {
   final options = <String, String>{};
@@ -54,7 +54,7 @@ Future<void> main(List<String> args) async {
       final isolate = state.isolates!.firstWhere((item) => item.name == 'main');
       final details = await vm.getIsolate(isolate.id!).timeout(timeout);
       if (!(details.extensionRPCs ?? const []).contains(
-        'ext.omnibot.boundary',
+        'ext.clawbot.boundary',
       )) {
         throw StateError(
           'The isolated process has not registered the boundary extension',
@@ -63,7 +63,7 @@ Future<void> main(List<String> args) async {
       Future<dynamic> call(Map<String, String> params) async =>
           (await vm
                   .callServiceExtension(
-                    'ext.omnibot.boundary',
+                    'ext.clawbot.boundary',
                     isolateId: isolate.id,
                     args: params,
                   )

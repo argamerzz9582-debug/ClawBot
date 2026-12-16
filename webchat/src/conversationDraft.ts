@@ -27,12 +27,12 @@ export function createConversationDraft(
   agentId?: string,
 ): Conversation {
   const owner = mode === "normal" || mode === "chat_only"
-    ? "xiaowan-acp"
+    ? "clawbot-acp"
     : agentId?.trim();
   if (!owner) throw new Error("agent_identity_required: new conversation");
   return {
     id: DRAFT_CONVERSATION_ID,
-    title: "新对话",
+    title: "New conversation",
     mode,
     agentId: owner,
     messageCount: 0,
@@ -46,9 +46,9 @@ export function isPersistedConversation(
   return Number(conversation?.id ?? 0) > 0;
 }
 
-/** Existing Agent history must carry its own owner. Product chat modes are explicit Xiaowan modes. */
+/** Existing Agent history must carry its own owner. Product chat modes are explicit ClawBot modes. */
 export function conversationAgentId(conversation: Conversation | null | undefined): string | undefined {
   if (!conversation) return undefined;
-  if (conversation.mode === "normal" || conversation.mode === "chat_only") return "xiaowan-acp";
+  if (conversation.mode === "normal" || conversation.mode === "chat_only") return "clawbot-acp";
   return conversation.agentId?.trim() || undefined;
 }

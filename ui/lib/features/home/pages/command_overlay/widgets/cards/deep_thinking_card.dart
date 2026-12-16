@@ -7,44 +7,45 @@ import 'package:ui/theme/app_colors.dart';
 import 'package:ui/theme/theme_context.dart';
 import 'package:ui/widgets/streaming_text.dart';
 import './bot_status.dart';
+import 'package:ui/theme/app_text_styles.dart';
 
-/// 深度思考卡片组件
-/// 用于展示流式返回的思考内容（task_description, sub_tasks, preparation）
+//Deep thinking card components
+/// For displaying the content of streaming return (task_description, sub_tasks, preparation)
 class DeepThinkingCard extends StatefulWidget {
-  /// 思考内容文本（已格式化）
+  /// Think about content text (formatted)
   final String thinkingText;
 
-  /// 是否正在加载中
+  //Whether it is loading
   final bool isLoading;
 
-  /// 卡片最大高度
+  //The maximum height of the card
   final double maxHeight;
 
-  /// 思考阶段：1-正在识别你的需求类型，2-规划任务中，3-正在帮你规划任务，4-完成思考，5-已取消
+  /// Thinking Stage: 1 - Identifying Your Need Type, 2-Procating Tasks, 3 - Helping You Plan Tasks, 4 - Completing Thinking, 5 - Canceled
   final int stage;
 
-  /// 开始时间（毫秒时间戳）
+  /// Start time (millisecond timestamp)
   final int? startTime;
 
-  /// 结束时间（毫秒时间戳）
+  //End time (millisecond timestamp)
   final int? endTime;
 
-  /// 任务 ID
+  /// Task ID
   final String? taskId;
 
-  /// 取消任务回调，参数为 taskId
+  /// Cancel the task callback, the parameter is taskId
   final void Function(String taskId)? onCancelTask;
 
-  /// 任务是否可执行（影响是否显示操作行）
+  /// Whether the task is executable (influences whether the operating line is displayed)
   final bool isExecutable;
 
-  /// 是否允许点击折叠/展开思考内容
+  /// Whether clicks are allowed to fold/unfold the content
   final bool isCollapsible;
 
-  /// 是否在思考完成后自动折叠内容
+  //Whether to automatically fold the content after thinking is completed
   final bool autoCollapseOnComplete;
 
-  /// 外层消息列表滚动控制器，用于内外滚动联动
+  /// Outer message list scrolling controller for internal and external rolling linkage
   final ScrollController? parentScrollController;
   final VoidCallback? onParentScrollHandoff;
   final VoidCallback? onStreamingTextLayoutChanged;
@@ -128,7 +129,7 @@ class _DeepThinkingCardState extends State<DeepThinkingCard>
   void didUpdateWidget(DeepThinkingCard oldWidget) {
     super.didUpdateWidget(oldWidget);
 
-    // 更新已用时间
+    // Updates have taken time.
     _updateElapsedTime();
 
     final becameCompleted =
@@ -168,7 +169,7 @@ class _DeepThinkingCardState extends State<DeepThinkingCard>
         widget.isLoading != oldWidget.isLoading ||
         widget.isCollapsible != oldWidget.isCollapsible;
 
-    // 内容更新后自动跟随到最新文本，并更新渐变遮罩
+    // Automatically follow to the latest text after content update, and update the gradient mask
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _scrollToLatestIfNeeded(force: textChanged);
       _checkOverflow();
@@ -178,7 +179,7 @@ class _DeepThinkingCardState extends State<DeepThinkingCard>
     });
   }
 
-  /// 计算已用时间
+  //Calculate the time spent
   void _updateElapsedTime({bool notify = true}) {
     final nextElapsedSeconds = widget.startTime == null
         ? 0
@@ -424,27 +425,30 @@ class _DeepThinkingCardState extends State<DeepThinkingCard>
 
   String _formatTime(int seconds) {
     if (seconds < 60) {
-      return LegacyTextLocalizer.localize('$seconds 秒');
-    } else {
-      final minutes = seconds ~/ 60;
-      final remainingSeconds = seconds % 60;
-      return LegacyTextLocalizer.localize('$minutes 分 $remainingSeconds 秒');
+      return LegacyTextLocalizer.localize('${seconds}s');
     }
+    final minutes = seconds ~/ 60;
+    final remainingSeconds = seconds % 60;
+    if (remainingSeconds == 0) {
+      return LegacyTextLocalizer.localize('${minutes}m');
+    }
+    return LegacyTextLocalizer.localize('${minutes}m ${remainingSeconds}s');
   }
 
-  /// 构建文本显示（逐字透出动画）
+  /// Construct text display (verbatim through animation)
   Widget _buildText(String text, Color textColor) {
     final localizedText = text
         .split('\n')
         .map(LegacyTextLocalizer.localize)
         .join('\n');
-    return OmnibotPacedRevealText(
+    return ClawBotPacedRevealText(
       key: const ValueKey('deep-thinking-paced-reveal'),
       text: localizedText,
       style: TextStyle(
         color: textColor,
         fontSize: 12 * widget.textScale,
-        fontFamily: 'PingFang SC',
+        fontFamily: AppTextStyles.fontFamily,
+        fontFamilyFallback: AppTextStyles.fontFamilyFallback,
         fontWeight: FontWeight.w400,
         height: 1.50,
         letterSpacing: 0.33,
@@ -459,7 +463,7 @@ class _DeepThinkingCardState extends State<DeepThinkingCard>
       return const SizedBox.shrink();
     }
 
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     final parentScrollPosition = _resolveParentScrollPosition(context);
     final resolvedTextColor = context.isDarkTheme
         ? palette.textPrimary
@@ -470,29 +474,29 @@ class _DeepThinkingCardState extends State<DeepThinkingCard>
     final bool canCollapse = widget.isCollapsible && widget.stage == 4;
     // The elapsed value is a completed-thinking measurement, not a live
     // progress counter. Showing it while the model is still emitting thought
-    // chunks produced misleading labels such as “思考完成（用时 1 秒）” for a
+    // chunks produced misleading labels such as "Thinking is done (in 1 second)" for a
     // turn whose reasoning had not ended yet.
     final completedThinking =
         widget.stage == 4 && !widget.isLoading && widget.endTime != null;
 
-    // 根据阶段显示不同的文案
+    // Displaying different documents according to the stage
     String hintText;
     switch (widget.stage) {
       case 1:
-        hintText = LegacyTextLocalizer.localize('正在思考');
+        hintText = LegacyTextLocalizer.localize('Thinking');
         break;
       case 2:
-        hintText = LegacyTextLocalizer.localize('正在思考');
+        hintText = LegacyTextLocalizer.localize('Thinking');
         break;
       case 3:
-        hintText = LegacyTextLocalizer.localize('正在思考');
+        hintText = LegacyTextLocalizer.localize('Thinking');
         break;
       case 4:
       case 5:
-        hintText = LegacyTextLocalizer.localize('完成思考');
+        hintText = LegacyTextLocalizer.localize('Complete the thinking.');
         break;
       default:
-        hintText = LegacyTextLocalizer.localize('正在思考');
+        hintText = LegacyTextLocalizer.localize('Thinking');
     }
 
     final header = canCollapse && hasContent
@@ -523,7 +527,8 @@ class _DeepThinkingCardState extends State<DeepThinkingCard>
                       textStyle: TextStyle(
                         color: secondaryTextColor,
                         fontSize: 12 * widget.textScale,
-                        fontFamily: 'PingFang SC',
+                        fontFamily: AppTextStyles.fontFamily,
+                        fontFamilyFallback: AppTextStyles.fontFamilyFallback,
                         fontWeight: FontWeight.w400,
                         height: 1.50,
                         letterSpacing: 0.33,
@@ -560,7 +565,8 @@ class _DeepThinkingCardState extends State<DeepThinkingCard>
             textStyle: TextStyle(
               color: secondaryTextColor,
               fontSize: 12 * widget.textScale,
-              fontFamily: 'PingFang SC',
+              fontFamily: AppTextStyles.fontFamily,
+              fontFamilyFallback: AppTextStyles.fontFamilyFallback,
               fontWeight: FontWeight.w400,
               height: 1.50,
               letterSpacing: 0.33,
@@ -681,11 +687,12 @@ class _DeepThinkingCardState extends State<DeepThinkingCard>
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Text(
-                  LegacyTextLocalizer.localize('准备执行任务...'),
+                  LegacyTextLocalizer.localize('Preparing to execute task...'),
                   style: TextStyle(
                     color: secondaryTextColor,
                     fontSize: 12 * widget.textScale,
-                    fontFamily: 'PingFang SC',
+                    fontFamily: AppTextStyles.fontFamily,
+                    fontFamilyFallback: AppTextStyles.fontFamilyFallback,
                     fontWeight: FontWeight.w500,
                     height: 1.67,
                   ),
@@ -695,13 +702,14 @@ class _DeepThinkingCardState extends State<DeepThinkingCard>
                       ? () => widget.onCancelTask!(widget.taskId!)
                       : null,
                   child: Text(
-                    LegacyTextLocalizer.localize('取消任务'),
+                    LegacyTextLocalizer.localize('Cancel task'),
                     style: TextStyle(
                       color: context.isDarkTheme
                           ? palette.accentPrimary
                           : const Color(0xFF576B95),
                       fontSize: 12 * widget.textScale,
-                      fontFamily: 'PingFang SC',
+                      fontFamily: AppTextStyles.fontFamily,
+                      fontFamilyFallback: AppTextStyles.fontFamilyFallback,
                       fontWeight: FontWeight.w500,
                       height: 1.50,
                     ),
@@ -714,11 +722,12 @@ class _DeepThinkingCardState extends State<DeepThinkingCard>
         ? Padding(
             padding: const EdgeInsets.only(top: 8),
             child: Text(
-              LegacyTextLocalizer.localize('任务已取消'),
+              LegacyTextLocalizer.localize('Task canceled'),
               style: TextStyle(
                 color: secondaryTextColor,
                 fontSize: 12 * widget.textScale,
-                fontFamily: 'PingFang SC',
+                fontFamily: AppTextStyles.fontFamily,
+                fontFamilyFallback: AppTextStyles.fontFamilyFallback,
                 fontWeight: FontWeight.w500,
                 height: 1.83,
               ),

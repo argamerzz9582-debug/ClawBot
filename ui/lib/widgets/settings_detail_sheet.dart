@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:ui/theme/theme_context.dart';
-import 'package:ui/widgets/omni_adaptive_layout.dart';
-import 'package:ui/widgets/omni_glass.dart';
+import 'package:ui/widgets/clawbot_adaptive_layout.dart';
+import 'package:ui/widgets/clawbot_glass.dart';
 
 /// Presents a settings detail card using the app-wide bottom-sheet treatment.
 ///
@@ -16,7 +16,7 @@ Future<T?> showSettingsDetailSheet<T>({
   bool enableDrag = true,
   bool useRootNavigator = false,
 }) {
-  return showOmniGlassBottomSheet<T>(
+  return showClawBotGlassBottomSheet<T>(
     context: context,
     backgroundColor: Colors.transparent,
     elevation: 0,
@@ -38,7 +38,7 @@ ButtonStyle settingsDetailSheetActionStyle(
   Color? foregroundColor,
 }) {
   return TextButton.styleFrom(
-    foregroundColor: foregroundColor ?? context.omniPalette.accentPrimary,
+    foregroundColor: foregroundColor ?? context.clawbotPalette.accentPrimary,
     minimumSize: const Size(0, 48),
     padding: const EdgeInsets.symmetric(horizontal: 10),
     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
@@ -72,7 +72,7 @@ class SettingsDetailSheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     final heading = Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -99,7 +99,7 @@ class SettingsDetailSheet extends StatelessWidget {
         ],
       ],
     );
-    final sheet = OmniGlassSheet(
+    final sheet = ClawBotGlassSheet(
       child: SizedBox(
         width: double.infinity,
         child: SafeArea(
@@ -107,7 +107,7 @@ class SettingsDetailSheet extends StatelessWidget {
           child: LayoutBuilder(
             builder: (context, constraints) {
               final horizontalPadding =
-                  constraints.maxWidth >= OmniLayoutBreakpoints.medium
+                  constraints.maxWidth >= ClawBotLayoutBreakpoints.medium
                   ? 24.0
                   : 16.0;
               final actionContent = Column(

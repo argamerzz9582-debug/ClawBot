@@ -49,7 +49,7 @@ class _AgentRequestNoticeState extends State<AgentRequestNotice> {
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     final kind = (widget.cardData['requestKind'] ?? '').toString().trim();
     final presentation = _compactRequestPresentation(widget.cardData);
     final title = presentation.title.isEmpty
@@ -62,13 +62,13 @@ class _AgentRequestNoticeState extends State<AgentRequestNotice> {
     // Render the saved outcome even when a historical request has no live id.
     // This is presentation only: never reconstruct or resend an ACP request.
     final outcomeLabel = switch (status) {
-      'accepted' => '已允许',
-      'declined' => '已拒绝',
-      'submitted' => '已提交',
-      'ignored' => '已忽略',
-      'cancelled' => '已取消',
-      'failed' => '处理失败',
-      'expired' => '已过期',
+      'accepted' => 'allowed',
+      'declined' => 'Rejected',
+      'submitted' => 'Submitted',
+      'ignored' => 'ignored',
+      'cancelled' => 'Cancelled',
+      'failed' => 'Failed',
+      'expired' => 'Expired',
       _ => null,
     };
     final unavailable =
@@ -81,8 +81,8 @@ class _AgentRequestNoticeState extends State<AgentRequestNotice> {
         (unavailable
             ? (widget.cardData['interactionUnavailableReason'] ==
                       'session_ended'
-                  ? '历史请求，无法继续操作'
-                  : '该请求当前无法操作')
+                  ? 'Historical request — no longer actionable'
+                  : 'This request can no longer be acted on.')
             : null);
 
     return Container(
@@ -133,7 +133,7 @@ class _AgentRequestNoticeState extends State<AgentRequestNotice> {
                 if (kind == 'user_input' && pending && !unavailable) ...[
                   const SizedBox(height: 2),
                   Text(
-                    '请直接在下方输入回复',
+                    'Please enter the answer directly below.',
                     style: TextStyle(
                       color: palette.textSecondary,
                       fontSize: 12,
@@ -152,7 +152,7 @@ class _AgentRequestNoticeState extends State<AgentRequestNotice> {
                           padding: const EdgeInsets.symmetric(horizontal: 8),
                           tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                         ),
-                        child: const Text('允许'),
+                        child: const Text('Allow'),
                       ),
                       TextButton(
                         onPressed: _submitting ? null : () => _respond(false),
@@ -161,7 +161,7 @@ class _AgentRequestNoticeState extends State<AgentRequestNotice> {
                           padding: const EdgeInsets.symmetric(horizontal: 8),
                           tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                         ),
-                        child: const Text('拒绝'),
+                        child: const Text('Deny'),
                       ),
                     ],
                   ),
@@ -214,9 +214,7 @@ class _AgentRequestNoticeState extends State<AgentRequestNotice> {
       if (!mounted) return;
       setState(() => _submitting = false);
       showToast(
-        Localizations.maybeLocaleOf(context)?.languageCode == 'en'
-            ? 'Reply was not sent. Try again.'
-            : '回复未送达，可以重试',
+        'Reply was not sent. Try again.',
         type: ToastType.warning,
       );
     }
@@ -248,10 +246,9 @@ class _AgentRequestNoticeState extends State<AgentRequestNotice> {
       detail = fieldDetail;
     }
     final choices = _compactSchemaChoices(field);
-    if (choices.isNotEmpty && !detail.contains('可选：')) {
-      detail = detail.isEmpty
-          ? '可选：${choices.join('、')}'
-          : '$detail\n可选：${choices.join('、')}';
+    if (choices.isNotEmpty && !detail.toLowerCase().contains('options:')) {
+      final options = 'Options: ${choices.join(', ')}';
+      detail = detail.isEmpty ? options : '$detail\n$options';
     }
   }
   return (title: title, detail: detail);
@@ -297,7 +294,7 @@ bool _isGenericCompactTitle(String value) {
   return normalized.isEmpty ||
       (normalized.contains('agent') &&
           (normalized.contains('input') || normalized.contains('question'))) ||
-      (value.contains('需要') && value.contains('输入'));
+      (value.contains('\u{9700}\u{8981}') && value.contains('\u{8f93}\u{5165}'));
 }
 
 bool _isGenericCompactDetail(String detail, String title) {
@@ -362,7 +359,7 @@ class _AgentRequestCardState extends State<AgentRequestCard> {
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     final kind = (widget.cardData['requestKind'] ?? '').toString();
     final agentName = (widget.cardData['agentName'] ?? 'Agent')
         .toString()
@@ -470,9 +467,7 @@ class _AgentRequestCardState extends State<AgentRequestCard> {
             const SizedBox(height: 8),
             Text(
               interactionUnavailableReason == 'session_ended'
-                  ? (Localizations.maybeLocaleOf(context)?.languageCode == 'en'
-                        ? 'This request expired with the ACP session. Start a new prompt to continue.'
-                        : 'ACP 会话已结束，该请求已过期。请发起新的请求继续。')
+                  ? 'This request expired with the ACP session. Start a new prompt to continue.'
                   : 'This request cannot be answered because ACP omitted its request id.',
               style: TextStyle(
                 fontSize: 12,
@@ -633,9 +628,7 @@ class _AgentRequestCardState extends State<AgentRequestCard> {
         _isSubmitting = false;
       });
       showToast(
-        Localizations.maybeLocaleOf(context)?.languageCode == 'en'
-            ? 'Reply was not sent. Try again.'
-            : '回复未送达，可以重试',
+        'Reply was not sent. Try again.',
         type: ToastType.warning,
       );
     }
@@ -780,7 +773,7 @@ class _AgentRequestCardState extends State<AgentRequestCard> {
     }
     if (field.options.isNotEmpty) {
       final selected = _formValues[field.name]?.toString();
-      return OmniSettingsDropdown<String?>(
+      return ClawBotSettingsDropdown<String?>(
         value: field.options.contains(selected) ? selected : null,
         decoration: InputDecoration(
           labelText: label,
@@ -791,7 +784,7 @@ class _AgentRequestCardState extends State<AgentRequestCard> {
         options: field.options
             .map(
               (option) =>
-                  OmniSettingsOption<String?>(value: option, label: option),
+                  ClawBotSettingsOption<String?>(value: option, label: option),
             )
             .toList(growable: false),
         onChanged: _isSubmitting
@@ -882,7 +875,7 @@ class _RequestOptionTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     final foreground = enabled ? palette.textPrimary : palette.textTertiary;
     final secondary = enabled ? palette.textSecondary : palette.textTertiary;
     final selectedTextColor = context.isDarkTheme
@@ -997,9 +990,7 @@ class _RequestFooter extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.omniPalette;
-    final isEnglish =
-        Localizations.maybeLocaleOf(context)?.languageCode == 'en';
+    final palette = context.clawbotPalette;
     if (isSubmitting) {
       return Align(
         alignment: Alignment.centerRight,
@@ -1038,7 +1029,7 @@ class _RequestFooter extends StatelessWidget {
               ),
             ),
             child: Text(
-              isEnglish ? 'Decline' : '拒绝',
+              'Decline',
               style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700),
             ),
           ),
@@ -1059,7 +1050,7 @@ class _RequestFooter extends StatelessWidget {
               ),
             ),
             child: Text(
-              isEnglish ? 'Accept' : '接受',
+              'Accept',
               style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w800),
             ),
           ),
@@ -1078,7 +1069,7 @@ class _RequestFooter extends StatelessWidget {
             disabledForegroundColor: palette.textTertiary,
           ),
           child: Text(
-            isEnglish ? 'Ignore' : '忽略',
+            'Ignore',
             style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700),
           ),
         ),
@@ -1099,7 +1090,7 @@ class _RequestFooter extends StatelessWidget {
             ),
           ),
           child: Text(
-            isEnglish ? 'Submit ↵' : '提交 ↵',
+            'Submit ↵',
             style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w800),
           ),
         ),

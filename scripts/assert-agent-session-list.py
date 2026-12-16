@@ -11,7 +11,7 @@ def adb(*args):
 path='/data/local/tmp/oob-session-counters.xml'
 assert 'dumped to:' in adb('shell','uiautomator','dump',path)
 root=ET.fromstring(adb('exec-out','cat',path))
-labels=[n.get('content-desc','') for n in root.iter('node') if n.get('package')=='cn.com.omnimind.bot']
+labels=[n.get('content-desc','') for n in root.iter('node') if n.get('package')=='com.clawbot.ai']
 assert 'Local Agent Sessions' in labels, 'Session page is not visible'
 status=[s for s in labels if s.startswith('Runtime\n')]
 assert len(status)==1, 'Missing unique runtime statistics'

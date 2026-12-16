@@ -7,16 +7,16 @@ import 'package:ui/features/my/pages/about/runtime_logs_page.dart';
 import 'package:ui/features/my/pages/account/account_page.dart';
 import 'package:ui/features/my/pages/feedback/feedback_page.dart';
 
-/// My模块路由配置
+/// My module routing configuration
 List<GoRoute> myRoutes = [
-  // My模块首页
+  // My module home page
   GoRoute(
     path: '/my/my_page',
     name: 'my/my_page',
     builder: (context, state) => const MyPage(),
   ),
 
-  // 主题颜色页面
+  // Theme Color Page
   GoRoute(
     path: '/my/theme',
     name: 'my/theme',
@@ -35,7 +35,7 @@ List<GoRoute> myRoutes = [
     builder: (context, state) => const FeedbackPage(),
   ),
 
-  // 关于我们页面
+  // About our page
   GoRoute(
     path: '/my/about',
     name: 'my/about',

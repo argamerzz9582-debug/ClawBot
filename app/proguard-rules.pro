@@ -21,7 +21,7 @@
 }
 
 # OkHttpManager resolves this value by its binary class and field names.
--keep class cn.com.omnimind.bot.BuildConfig {
+-keep class com.clawbot.ai.BuildConfig {
     public static final java.lang.String BASE_URL;
 }
 
@@ -29,95 +29,95 @@
 # constructors and fields: keeping fields alone lets R8 erase generic targets,
 # merge model classes or remove Kotlin default constructors. Unlisted methods
 # remain eligible for shrinking and optimization.
--keep class cn.com.omnimind.bot.agent.runtime.AcpAgentProfile {
+-keep class com.clawbot.ai.agent.runtime.AcpAgentProfile {
     <init>(...);
     <fields>;
 }
--keep class cn.com.omnimind.bot.agent.runtime.AcpAgentHealth {
+-keep class com.clawbot.ai.agent.runtime.AcpAgentHealth {
     <init>(...);
     <fields>;
 }
--keep class cn.com.omnimind.bot.agent.BuiltinSkillManifest {
+-keep class com.clawbot.ai.agent.BuiltinSkillManifest {
     <init>(...);
     <fields>;
 }
--keep class cn.com.omnimind.bot.agent.BuiltinSkillAsset {
+-keep class com.clawbot.ai.agent.BuiltinSkillAsset {
     <init>(...);
     <fields>;
 }
--keep class cn.com.omnimind.bot.agent.SkillRegistryEntry {
+-keep class com.clawbot.ai.agent.SkillRegistryEntry {
     <init>(...);
     <fields>;
 }
--keep class cn.com.omnimind.bot.agent.AgentAlarmToolService$AlarmSoundSettings {
+-keep class com.clawbot.ai.agent.AgentAlarmToolService$AlarmSoundSettings {
     <init>(...);
     <fields>;
 }
--keep class cn.com.omnimind.bot.agent.AgentAlarmToolService$ExactAlarmRecordRaw {
+-keep class com.clawbot.ai.agent.AgentAlarmToolService$ExactAlarmRecordRaw {
     <init>(...);
     <fields>;
 }
--keep class cn.com.omnimind.bot.agent.AgentAlarmToolService$ExactAlarmRecord {
+-keep class com.clawbot.ai.agent.AgentAlarmToolService$ExactAlarmRecord {
     <init>(...);
     <fields>;
 }
--keep class cn.com.omnimind.bot.agent.WorkspaceScheduledTaskScheduler$StoredTask {
+-keep class com.clawbot.ai.agent.WorkspaceScheduledTaskScheduler$StoredTask {
     <init>(...);
     <fields>;
 }
--keep class cn.com.omnimind.bot.agent.MemoryIndexEntry {
+-keep class com.clawbot.ai.agent.MemoryIndexEntry {
     <init>(...);
     <fields>;
 }
--keep class cn.com.omnimind.bot.agent.PlatformEmbeddingGateway$EmbeddingResponse {
+-keep class com.clawbot.ai.agent.PlatformEmbeddingGateway$EmbeddingResponse {
     <init>(...);
     <fields>;
 }
--keep class cn.com.omnimind.bot.agent.PlatformEmbeddingGateway$EmbeddingItem {
+-keep class com.clawbot.ai.agent.PlatformEmbeddingGateway$EmbeddingItem {
     <init>(...);
     <fields>;
 }
--keep class cn.com.omnimind.bot.mcp.RemoteMcpServerConfig {
+-keep class com.clawbot.ai.mcp.RemoteMcpServerConfig {
     <init>(...);
     <fields>;
 }
--keep class cn.com.omnimind.bot.quicklog.QuickLogRecord {
+-keep class com.clawbot.ai.quicklog.QuickLogRecord {
     <init>(...);
     <fields>;
 }
--keep class cn.com.omnimind.bot.quicklog.QuickLogWidgetSettings {
+-keep class com.clawbot.ai.quicklog.QuickLogWidgetSettings {
     <init>(...);
     <fields>;
 }
--keepclassmembers,allowoptimization class cn.com.omnimind.baselib.config.ModelSceneConfigCache$CacheData {
+-keepclassmembers,allowoptimization class com.clawbot.ai.baselib.config.ModelSceneConfigCache$CacheData {
     <fields>;
 }
--keepclassmembers,allowoptimization class cn.com.omnimind.baselib.config.ModelSceneConfigCache$Metadata {
+-keepclassmembers,allowoptimization class com.clawbot.ai.baselib.config.ModelSceneConfigCache$Metadata {
     <fields>;
 }
--keep class cn.com.omnimind.baselib.llm.OfficialVlmOperationConfig {
+-keep class com.clawbot.ai.baselib.llm.OfficialVlmOperationConfig {
     <init>(...);
     <fields>;
 }
--keep class cn.com.omnimind.baselib.llm.AiRequestLogEntry {
+-keep class com.clawbot.ai.baselib.llm.AiRequestLogEntry {
     <init>(...);
     <fields>;
 }
--keep class cn.com.omnimind.baselib.llm.ModelProviderConfigStore$StoredModelProviderProfile {
+-keep class com.clawbot.ai.baselib.llm.ModelProviderConfigStore$StoredModelProviderProfile {
     <init>(...);
     <fields>;
 }
--keep class cn.com.omnimind.baselib.llm.SceneModelBindingEntry {
+-keep class com.clawbot.ai.baselib.llm.SceneModelBindingEntry {
     <init>(...);
     <fields>;
 }
--keep class cn.com.omnimind.baselib.util.RuntimeLogEntry {
+-keep class com.clawbot.ai.baselib.util.RuntimeLogEntry {
     <init>(...);
     <fields>;
 }
 
 # Some persisted enums do not yet declare @SerializedName values.
--keepclassmembers,allowoptimization enum cn.com.omnimind.** {
+-keepclassmembers,allowoptimization enum com.clawbot.ai.** {
     <fields>;
 }
 

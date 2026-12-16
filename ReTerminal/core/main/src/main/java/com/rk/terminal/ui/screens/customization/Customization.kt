@@ -52,7 +52,7 @@ import com.rk.libcommons.child
 import com.rk.libcommons.createFileIfNot
 import com.rk.libcommons.dpToPx
 import com.rk.settings.Settings
-import com.rk.terminal.ui.components.OmniModalSheet
+import com.rk.terminal.ui.components.ClawBotModalSheet
 import com.rk.terminal.ui.components.SettingsToggle
 import com.rk.terminal.ui.navHosts.horizontal_statusBar
 import com.rk.terminal.ui.navHosts.showStatusBar
@@ -355,7 +355,7 @@ fun Customization(modifier: Modifier = Modifier) {
             val cancelStr = stringResource(strings.cancel)
             var showToolbarWarning by remember { mutableStateOf(false) }
             if (showToolbarWarning) {
-                OmniModalSheet(onDismissRequest = { showToolbarWarning = false }) {
+                ClawBotModalSheet(onDismissRequest = { showToolbarWarning = false }) {
                     Column(modifier = Modifier.padding(24.dp)) {
                         Text(attentionTitle, style = MaterialTheme.typography.titleLarge)
                         Spacer(Modifier.height(16.dp))

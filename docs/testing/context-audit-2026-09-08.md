@@ -1,33 +1,33 @@
-# 长上下文后续检查 — 2026-09-08
+# Long context follow-up check — 2026-09-08
 
-状态：发现尚未修复的问题。此次只增加回归测试和审计证据，未修改生产逻辑。之前通过的测试不能覆盖以下新案例；当前新增测试为失败状态。没有实体手机，待真机验证；未调用真实外部模型。
+Status: Discovered unrepaired issues. This time, only regression testing and audit evidence were added, and production logic was not modified. Previous tests cannot cover the following new cases; the current new test is a failure state. There is no physical mobile phone, standby verification; no real external models were called.
 
-## 已复现
+## Reconfirmed
 
-1. `AgentConversationHistoryRepositoryTest.offloadingResultMustNotLoseItsDurableCheckpointIdentity`：调用真实压缩器把大结果保存成文件引用后，原来可定位的检查点从 7 变为 null。定位依赖 `modelAssistantMessageJson` 和 `modelToolResultMessageJson` 的内容相等，而内容是可变请求视图，不是稳定身份。小万同一任务内后续压缩可能无法落盘检查点。
-2. `ConversationCheckpointTest.lateSnapshotCannotResurrectExplicitlyClearedCheckpoint`：真实 Android SQLite 上，明确 clear 后迟到的普通快照复活 old summary。clear 把 contextSummaryUpdatedAt 归零，而普通 update 仍可写入整个检查点。检查点写入权限与失效顺序没有闭合。3 项该类 instrumentation 测试运行，旧 2 项通过、新 1 项失败。
+1. `AgentConversationHistoryRepositoryTest.offloadingResultMustNotLoseItsDurableCheckpointIdentity`: After calling the real compressor to save the large result as a file reference, the original localizable checkpoint changes from 7 to null. The content of the positioning depends on `modelAssistantMessageJson` and `modelToolResultMessageJson` is equal, and the content is a variable request view, not a stable identity. ClawBot's subsequent compression within the same task may not be able to fall off the disk checkpoint.
+2. `ConversationCheckpointTest.lateSnapshotCannotResurrectExplicitlyClearedCheckpoint`: On the real Android SQLite, the ordinary snapshot that is late after clear is clearly resurrected old summary. clear zeros contextSummaryUpdatedAt, and normal update can still write to the entire checkpoint. The checkpoint write permissions and failure order are not closed. 3 of these instrumentation test runs, the old 2 passes, and the new 1 fails.
 
-附加读取证据：隔离模拟器 emulator-5560，历史回归会话 7 最近 20 条 tool_event 中，上述两个 canonical 字段均为 0 条。源码检索只找到这些字段的读取/保留逻辑，当前 ACP 写入链路未找到对应生产写入。测试中手造 canonical 行不能代替完整 App 持久化验证。不能把“重启后页面还在”当作“摘要及截断位置已可靠恢复”。
+Additional reading evidence: Isolated emulator emulator-5560, historical regression session 7 In the last 20 tool_event, the two canonical fields are 0. The source code retrieval only finds the read/reserve logic of these fields, and the current ACP write link does not find the corresponding production write. The handmade canonical line in the test is not a substitute for the full app persistence verification. "After the restart page is still" can not be used as "summary and truncated location has been reliably restored."
 
-## 代码层面资源风险（未独立复现 OOM）
+## Code-level resource risk (not independently resumed OOM)
 
-- AgentOrchestrator.executedTools 保留每个 ToolExecutionResult 到任务结束并交给 AgentResponse；Context/MCP/Terminal 等结果的原始大正文不会因为 request memory 压缩而自动释放。
-- logPromptCacheFingerprints 每次请求仍把历史 JSON joinToString，再转 UTF-8 计算哈希，产生额外内容副本。
-- toolResultAcpPayload 对不同的 preview/raw 同时传输，终端还会携带 terminalOutput。它们可能包含不同有效信息，不能直接按字段名删除；需要统一完整结果引用与有界展示的责任。
+- AgentOrchestrator.executedTools Keep each ToolExecutionResult at the end of the task and hand it over to AgentResponse. The original text of the result such as Context/MCP/Terminal is not automatically released because of request memory compression.
+- logPromptCacheFingerprints Every request is history. JSON joinToString, turn again. UTF-8 Calculate the hash to produce additional copies of the content.
+- toolResultAcpPayload for different preview/raw At the same time, the transmission, the terminal will also carry terminalOutput.They may contain different valid information and cannot be deleted directly by field name; there is a need to unify the responsibility of the full result citation and bounded display.
 
-## 可执行入口
+## Executable entrance
 
 ```bash
 ./gradlew --no-daemon --no-parallel :app:testDevelopStandardDebugUnitTest --tests '*AgentConversationHistoryRepositoryTest.offloadingResultMustNotLoseItsDurableCheckpointIdentity'
 ./gradlew --no-daemon --no-parallel :baselib:assembleDebugAndroidTest
 adb -s emulator-5560 install -r baselib/build/outputs/apk/androidTest/debug/baselib-debug-androidTest.apk
-adb -s emulator-5560 shell am instrument -w -e class cn.com.omnimind.baselib.database.ConversationCheckpointTest cn.com.omnimind.baselib.test/androidx.test.runner.AndroidJUnitRunner
+adb -s emulator-5560 shell am instrument -w -e class com.clawbot.ai.baselib.database.ConversationCheckpointTest com.clawbot.ai.baselib.test/androidx.test.runner.AndroidJUnitRunner
 ```
 
-执行结果见 artifacts/context-audit-2026-09-08/。测试仅使用合成消息、隔离测试数据库；没有清除 App 数据或覆盖用户会话。
+The result of the execution is shown in artifacts/context-audit-2026-09-08/. Testing only uses synthetic messages and isolated test databases; no app data was cleared or user sessions overridden.
 
-## 修复顺序
+## Order of repair
 
-先把检查点提交/清除集中到既有 Conversation 存储所有者，普通快照无权改写检查点；异步摘要提交必须检查有效身份及旧检查点前提。随后把模型上下文中的项映射回既有 session/turn/tool 身份及历史行，消除对结果正文及遗留字段的定位依赖，不增加第二套历史或 ACP 生命周期。最后处理结果对象保留及诊断日志复制，并做长任务内存验证。完整验收必须覆盖真正产生摘要、持久化非空检查点、重启仅加载摘要和未压缩后缀，以及迟到保存/清除/失败的交错。
+First, the checkpoint commit/clearing is centralized to the existing Conversation storage owner, and the ordinary snapshot does not have the right to rewrite the checkpoint; asynchronous summary submission must check the valid identity and the premise of the old checkpoint. Then map the terms in the model context back to the existing session/turn/tool identity and history rows, eliminate the positioning dependence on the result text and legacy fields, and do not increase the second set of history or the ACP life cycle. The final processing result object is retained and the diagnostic log is copied, and long-tasking memory is verified. Full acceptance must override the real produce summary, persistent non-empty checkpoints, reboots that only load summaries and uncompressed suffixes, and late save/clear/failed interlaced.
 
-后续修复状态：以上失败用例已转为通过，另补充迟到摘要 CAS、展示回写身份和历史内存边界回归。最终结果见 [检查点修复](checkpoint-ownership-fix-2026-09-08.md) 和 [记忆恢复验证](memory-recovery-2026-09-08.md)。保留本文作为修复前审计记录。待真机验证。
+Follow-up repair status: The above failed use cases have been converted to pass, and later late summary CAS, display rewriting identity and historical memory boundary regression. The final results are found in [Checkpoint Repair](checkpoint-ownership-fix-2026-09-08.md) and [Memory Recovery Validation](memory-recovery-2026-09-08.md). This article is retained as a pre-fixing audit record. Verify the real machine.

@@ -36,8 +36,8 @@ void main() {
     await tester.pumpWidget(
       MaterialApp(
         theme: AppTheme.lightTheme,
-        locale: const Locale('zh'),
-        supportedLocales: const [Locale('zh')],
+        locale: const Locale('en'),
+        supportedLocales: const [Locale('en')],
         localizationsDelegates: const [
           GlobalMaterialLocalizations.delegate,
           GlobalWidgetsLocalizations.delegate,
@@ -56,7 +56,7 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    expect(find.text('系统安装失败'), findsNothing);
+    expect(find.text('System installation failed'), findsNothing);
     expect(attempts, 0);
 
     snapshot = EmbeddedTerminalInitSnapshot.fromMap({
@@ -66,16 +66,16 @@ void main() {
     });
     await service.refresh();
     await tester.pumpAndSettle();
-    expect(find.text('系统安装失败'), findsOneWidget);
+    expect(find.text('System installation failed'), findsOneWidget);
     expect(find.text('network failed'), findsOneWidget);
     await tester.tap(find.text('前台操作'));
     expect(foregroundTaps, 1);
     await tester.tap(find.byKey(const ValueKey('startup-environment-dismiss')));
     await tester.pumpAndSettle();
-    expect(find.text('系统安装失败'), findsNothing);
+    expect(find.text('System installation failed'), findsNothing);
     await service.refresh();
     await tester.pump();
-    expect(find.text('系统安装失败'), findsNothing);
+    expect(find.text('System installation failed'), findsNothing);
 
     // A subsequent attempt has its own notice if it fails.
     snapshot = EmbeddedTerminalInitSnapshot.fromMap({'running': true});
@@ -86,12 +86,12 @@ void main() {
     });
     await service.refresh();
     await tester.pumpAndSettle();
-    expect(find.text('系统安装失败'), findsOneWidget);
+    expect(find.text('System installation failed'), findsOneWidget);
     await tester.tap(find.byKey(const ValueKey('startup-environment-retry')));
     await tester.pumpAndSettle();
     expect(attempts, 1);
     expect(service.ready, isTrue);
-    expect(find.text('系统安装失败'), findsNothing);
+    expect(find.text('System installation failed'), findsNothing);
     expect(tester.takeException(), isNull);
     await tester.pumpWidget(const SizedBox.shrink());
   });

@@ -96,7 +96,7 @@ extension ChatRuntimePromptInputSupport on ChatConversationRuntimeCoordinator {
           final prompt = ChatQueuedPrompt.fromMap(
             Map<String, dynamic>.from(item as Map),
           );
-          if (prompt.agentId == 'xiaowan-acp' &&
+          if (prompt.agentId == 'clawbot-acp' &&
               prompt.id.isNotEmpty &&
               prompt.sessionId.isNotEmpty) {
             runtime.pendingPrompts.add(prompt);
@@ -341,9 +341,7 @@ extension ChatRuntimePromptInputSupport on ChatConversationRuntimeCoordinator {
     final retrying = prior != null && prior.text == text;
     if (prior != null && !retrying) {
       throw StateError(
-        _isEnglish
-            ? 'Review the unconfirmed follow-up before adding another.'
-            : '请先查看待确认的补充，再添加新要求。',
+        'Review the unconfirmed follow-up before adding another.',
       );
     }
     if (retrying && _hasSteeringEcho(runtime, prior.id)) {

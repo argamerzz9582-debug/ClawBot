@@ -1,6 +1,6 @@
 package com.ai.assistance.operit.terminal.provider.filesystem
 
-import com.rk.libcommons.OmnibotTerminalEnvironment
+import com.rk.libcommons.ClawBotTerminalEnvironment
 import java.io.File
 
 data class PRootBindMount(
@@ -22,12 +22,12 @@ object PRootMountMapping {
         PRootBindMount("/storage/emulated/0", "/storage/emulated/0"),
         PRootBindMount("/data/local/tmp", "/data/local/tmp"),
         PRootBindMount(
-            OmnibotTerminalEnvironment.mtStorageHostPath(),
-            OmnibotTerminalEnvironment.mtStorageMountPath()
+            ClawBotTerminalEnvironment.mtStorageHostPath(),
+            ClawBotTerminalEnvironment.mtStorageMountPath()
         ),
         PRootBindMount(
-            OmnibotTerminalEnvironment.mtStorageHostPath(),
-            OmnibotTerminalEnvironment.mtStorageShortcutPath()
+            ClawBotTerminalEnvironment.mtStorageHostPath(),
+            ClawBotTerminalEnvironment.mtStorageShortcutPath()
         )
     )
 

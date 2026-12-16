@@ -11,12 +11,12 @@ import 'package:ui/services/voice_playback_coordinator.dart';
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  const channelName = 'cn.com.omnimind.bot/AssistCoreEvent';
+  const channelName = 'com.clawbot.ai/AssistCoreEvent';
   const codec = StandardMethodCodec();
   const methodChannel = MethodChannel(channelName);
-  const voiceChannel = MethodChannel('cn.com.omnimind.bot/VoicePlayback');
+  const voiceChannel = MethodChannel('com.clawbot.ai/VoicePlayback');
   const agentEventsChannel = MethodChannel(
-    'cn.com.omnimind.bot/AgentRuntimeEvents',
+    'com.clawbot.ai/AgentRuntimeEvents',
   );
   final coordinator = ChatConversationRuntimeCoordinator.instance;
   final recordedMethodCalls = <MethodCall>[];
@@ -57,8 +57,8 @@ void main() {
     required String turnId,
     String? sessionId,
     Map<String, dynamic> params = const <String, dynamic>{},
-    String agentId = 'xiaowan-acp',
-    String agentName = '小万',
+    String agentId = 'clawbot-acp',
+    String agentName = 'ClawBot',
     int? conversationId,
     bool hostAssignedTurn = false,
   }) {
@@ -92,8 +92,8 @@ void main() {
     String? sessionId,
     Map<String, dynamic> params = const <String, dynamic>{},
     String mode = kChatRuntimeModeAgent,
-    String agentId = 'xiaowan-acp',
-    String agentName = '小万',
+    String agentId = 'clawbot-acp',
+    String agentName = 'ClawBot',
     bool hostAssignedTurn = false,
   }) {
     if (method == 'turn/started' &&
@@ -514,7 +514,7 @@ void main() {
 
   test('renders ACP assistant, reasoning, and tool updates in one turn', () {
     const conversationId = 2002;
-    const turnId = 'turn-xiaowan';
+    const turnId = 'turn-clawbot';
     applyAcp(conversationId, 'turn/started', turnId: turnId);
     applyAcp(
       conversationId,
@@ -639,7 +639,7 @@ void main() {
     'persists legacy normal ACP events into canonical agent history',
     () async {
       const conversationId = 2005;
-      const turnId = 'turn-xiaowan-normal-history';
+      const turnId = 'turn-clawbot-normal-history';
 
       applyAcp(
         conversationId,
@@ -653,7 +653,7 @@ void main() {
         turnId: turnId,
         mode: kChatRuntimeModeNormal,
         params: <String, dynamic>{
-          'sessionId': 'session-xiaowan-normal-history',
+          'sessionId': 'session-clawbot-normal-history',
           'update': <String, dynamic>{
             'sessionUpdate': 'agent_message_chunk',
             'messageId': 'message-normal-history',
@@ -1244,30 +1244,30 @@ void main() {
     expect(runtime.activeAcpSessionId, 'session-next');
   });
 
-  test('does not let a completed old session reclaim a new Xiaowan turn', () {
+  test('does not let a completed old session reclaim a new ClawBot turn', () {
     const conversationId = 44;
     applyAcp(
       conversationId,
       'turn/started',
-      turnId: 'turn-xiaowan-old',
-      sessionId: 'session-xiaowan-old',
+      turnId: 'turn-clawbot-old',
+      sessionId: 'session-clawbot-old',
     );
     completePrompt(
       conversationId,
-      turnId: 'turn-xiaowan-old',
-      sessionId: 'session-xiaowan-old',
+      turnId: 'turn-clawbot-old',
+      sessionId: 'session-clawbot-old',
     );
 
     coordinator.primeAcpThinking(
-      taskId: 'local-xiaowan-new',
+      taskId: 'local-clawbot-new',
       conversationId: conversationId,
       mode: kChatRuntimeModeAgent,
     );
     applyAcp(
       conversationId,
       'session/update',
-      turnId: 'turn-xiaowan-old',
-      sessionId: 'session-xiaowan-old',
+      turnId: 'turn-clawbot-old',
+      sessionId: 'session-clawbot-old',
       params: <String, dynamic>{
         'update': <String, dynamic>{
           'sessionUpdate': 'agent_message_chunk',
@@ -1281,7 +1281,7 @@ void main() {
       conversationId: conversationId,
       mode: kChatRuntimeModeAgent,
     )!;
-    expect(runtime.activeAcpSessionId, 'session-xiaowan-old');
+    expect(runtime.activeAcpSessionId, 'session-clawbot-old');
     expect(
       runtime.messages.where((message) => message.text == '旧会话延迟输出'),
       isEmpty,
@@ -1290,11 +1290,11 @@ void main() {
     applyAcp(
       conversationId,
       'turn/started',
-      turnId: 'turn-xiaowan-new',
-      sessionId: 'session-xiaowan-new',
+      turnId: 'turn-clawbot-new',
+      sessionId: 'session-clawbot-new',
     );
-    expect(runtime.activeAcpSessionId, 'session-xiaowan-new');
-    expect(runtime.activeAcpTurnId, 'turn-xiaowan-new');
+    expect(runtime.activeAcpSessionId, 'session-clawbot-new');
+    expect(runtime.activeAcpTurnId, 'turn-clawbot-new');
   });
 
   test(
@@ -1910,7 +1910,7 @@ void main() {
           expect(result.handled, isTrue);
           expect(runtime.isAiResponding, isFalse);
           final failures = runtime.messages.where(
-            (message) => message.cardData?['title'] == '本轮执行失败',
+            (message) => message.cardData?['title'] == 'Execution failed',
           );
           expect(failures, hasLength(stopReason == 'error' ? 1 : 0));
           final messageCount = runtime.messages.length;
@@ -2699,7 +2699,7 @@ void main() {
             'messageId': messageId,
             'content': <String, dynamic>{'type': 'text', 'text': ''},
             '_meta': <String, dynamic>{
-              'cn.com.omnimind.agent': <String, dynamic>{
+              'com.clawbot.ai.agent': <String, dynamic>{
                 'usage': <String, dynamic>{
                   'latestPromptTokens': 16076,
                   'promptTokenThreshold': 128000,
@@ -2775,7 +2775,7 @@ void main() {
             'messageId': 'thought-compaction-persist',
             'content': <String, dynamic>{'type': 'text', 'text': ''},
             '_meta': <String, dynamic>{
-              'cn.com.omnimind.agent': <String, dynamic>{
+              'com.clawbot.ai.agent': <String, dynamic>{
                 'compaction': <String, dynamic>{
                   'status': 'completed',
                   'trigger': 'auto',
@@ -3272,7 +3272,7 @@ void main() {
     },
   );
 
-  test('projects active Xiaowan conversations for the drawer', () {
+  test('projects active ClawBot conversations for the drawer', () {
     const conversationId = 2010;
     const taskId = 'drawer-running-task';
 

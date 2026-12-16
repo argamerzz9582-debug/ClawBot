@@ -3,16 +3,16 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
-import 'package:ui/widgets/omni_circle_button.dart';
+import 'package:ui/widgets/clawbot_circle_button.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:ui/services/agent_runtime_service.dart';
-import 'package:ui/services/omnibot_resource_service.dart';
+import 'package:ui/services/clawbot_resource_service.dart';
 import 'package:ui/theme/theme_context.dart';
 import 'package:ui/utils/ui.dart';
 import 'package:ui/widgets/common_app_bar.dart';
 import 'package:ui/widgets/image_preview_overlay.dart';
-import 'package:ui/widgets/omnibot_markdown_body.dart';
-import 'package:ui/widgets/omnibot_resource_widgets.dart';
+import 'package:ui/widgets/clawbot_markdown_body.dart';
+import 'package:ui/widgets/clawbot_resource_widgets.dart';
 
 class CodexRemoteFilePreviewPage extends StatefulWidget {
   const CodexRemoteFilePreviewPage({
@@ -54,7 +54,6 @@ class _CodexRemoteFilePreviewPageState
   bool _isSaving = false;
   bool _isDirty = false;
 
-  bool get _isEnglish => Localizations.localeOf(context).languageCode == 'en';
 
   bool get _isTextLike => _payload?.isTextLike == true;
 
@@ -116,15 +115,15 @@ class _CodexRemoteFilePreviewPageState
       }
       if (!mounted) return;
       if (payload.ok &&
-          OmnibotResourceService.usesNativeHtmlPreview(payload.previewKind)) {
+          ClawBotResourceService.usesNativeHtmlPreview(payload.previewKind)) {
         // A fetch may finish while this loading route is already sliding out.
         if (ModalRoute.of(context)?.isCurrent != true) return;
         if (tempPath == null) {
           throw StateError(
-            _isEnglish ? 'The HTML file has no content' : 'HTML 文件没有可预览内容',
+            'The HTML file has no content',
           );
         }
-        final opened = await OmnibotResourceService.openFilePath(
+        final opened = await ClawBotResourceService.openFilePath(
           tempPath,
           title: widget.title ?? payload.name,
           previewKind: payload.previewKind,
@@ -141,7 +140,7 @@ class _CodexRemoteFilePreviewPageState
         } else {
           setState(() {
             _loading = false;
-            _error = _isEnglish ? 'Could not open HTML preview' : 'HTML 预览打开失败';
+            _error = 'Could not open HTML preview';
           });
         }
         return;
@@ -161,7 +160,7 @@ class _CodexRemoteFilePreviewPageState
         _error = payload.ok
             ? null
             : (payload.error ??
-                  (_isEnglish ? 'Failed to load file' : '加载文件失败'));
+                  ('Failed to load file'));
         if (!keepDraft) {
           _isDirty = false;
           if (_isEditing && !payload.isTextLike) {
@@ -185,7 +184,7 @@ class _CodexRemoteFilePreviewPageState
       payload.name.isEmpty ? 'remote-file' : payload.name,
     );
     final file = File(
-      '${tempDir.path}/omnibot_remote_codex_${DateTime.now().microsecondsSinceEpoch}_$safeName',
+      '${tempDir.path}/clawbot_remote_codex_${DateTime.now().microsecondsSinceEpoch}_$safeName',
     );
     await file.writeAsBytes(bytes, flush: true);
     return file.path;
@@ -198,7 +197,7 @@ class _CodexRemoteFilePreviewPageState
   Future<void> _handleEditPressed() async {
     if (!_canEdit) {
       showToast(
-        _isEnglish ? 'This remote file is not editable' : '此远程文件不可编辑',
+        'This remote file is not editable',
         type: ToastType.warning,
       );
       return;
@@ -219,12 +218,10 @@ class _CodexRemoteFilePreviewPageState
     if (_isDirty) {
       final confirmed = await AppDialog.confirm(
         context,
-        title: _isEnglish ? 'Discard changes' : '放弃修改',
-        content: _isEnglish
-            ? 'There are unsaved changes. Discard them?'
-            : '当前有未保存修改，确认放弃吗？',
-        cancelText: _isEnglish ? 'Keep editing' : '继续编辑',
-        confirmText: _isEnglish ? 'Discard' : '放弃',
+        title: 'Discard changes',
+        content: 'There are unsaved changes. Discard them?',
+        cancelText: 'Keep editing',
+        confirmText: 'Discard',
       );
       if (confirmed != true || !mounted) return;
     }
@@ -266,13 +263,13 @@ class _CodexRemoteFilePreviewPageState
         _isEditing = false;
       });
       showToast(
-        _isEnglish ? 'Remote file saved' : '远程文件已保存',
+        'Remote file saved',
         type: ToastType.success,
       );
     } catch (error) {
       if (!mounted) return;
       showToast(
-        _isEnglish ? 'Save failed: $error' : '保存失败：$error',
+        'Save failed: $error',
         type: ToastType.error,
       );
     } finally {
@@ -285,7 +282,7 @@ class _CodexRemoteFilePreviewPageState
   }
 
   Widget _buildEditor() {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     return Column(
       children: [
         Container(
@@ -294,10 +291,8 @@ class _CodexRemoteFilePreviewPageState
           color: palette.surfaceSecondary,
           child: Text(
             _isDirty
-                ? (_isEnglish ? 'Editing with unsaved changes' : '编辑中，存在未保存修改')
-                : (_isEnglish
-                      ? 'Editing remote file. Save writes back to the remote workspace.'
-                      : '正在编辑远程文件，保存后会写回远程工作区。'),
+                ? 'Editing with unsaved changes'
+                : 'Editing remote file. Save writes back to the remote workspace.',
             style: TextStyle(fontSize: 12, color: palette.textSecondary),
           ),
         ),
@@ -319,7 +314,7 @@ class _CodexRemoteFilePreviewPageState
               decoration: InputDecoration(
                 filled: true,
                 fillColor: palette.surfacePrimary,
-                hintText: _isEnglish ? 'Enter file content' : '输入文件内容',
+                hintText: 'Enter file content',
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(12),
                 ),
@@ -340,7 +335,7 @@ class _CodexRemoteFilePreviewPageState
     if (payload.mimeType == 'text/markdown') {
       return SingleChildScrollView(
         padding: const EdgeInsets.fromLTRB(16, 16, 16, 88),
-        child: OmnibotMarkdownBody(
+        child: ClawBotMarkdownBody(
           data: text,
           baseStyle: const TextStyle(fontSize: 14, height: 1.5),
           selectable: true,
@@ -355,7 +350,7 @@ class _CodexRemoteFilePreviewPageState
           fontFamily: _preferMonospace ? 'monospace' : null,
           fontSize: 14,
           height: 1.5,
-          color: context.omniPalette.textPrimary,
+          color: context.clawbotPalette.textPrimary,
         ),
       ),
     );
@@ -383,7 +378,7 @@ class _CodexRemoteFilePreviewPageState
   Widget _buildInlineResourcePreview(CodexRemoteFilePayload payload) {
     final tempPath = _tempPath;
     if (tempPath == null) return _buildUnsupportedPreview(payload);
-    final metadata = OmnibotResourceService.describePath(
+    final metadata = ClawBotResourceService.describePath(
       tempPath,
       title: payload.name,
       shellPath: payload.path,
@@ -392,7 +387,7 @@ class _CodexRemoteFilePreviewPageState
     );
     return LayoutBuilder(
       builder: (context, constraints) {
-        final preview = OmnibotInlineResourceEmbed(
+        final preview = ClawBotInlineResourceEmbed(
           metadata: metadata,
           maxWidth: (constraints.maxWidth - 24).clamp(
             0.0,
@@ -413,7 +408,7 @@ class _CodexRemoteFilePreviewPageState
   }
 
   Widget _buildUnsupportedPreview(CodexRemoteFilePayload payload) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     final sizeText = payload.size == null ? '' : '${payload.size} bytes';
     return Center(
       child: Padding(
@@ -438,7 +433,7 @@ class _CodexRemoteFilePreviewPageState
                 payload.mimeType,
                 if (sizeText.isNotEmpty) sizeText,
                 if (payload.truncated)
-                  _isEnglish ? 'too large to preview' : '文件过大，无法预览',
+                  'too large to preview',
               ].join(' · '),
               textAlign: TextAlign.center,
               style: TextStyle(color: palette.textSecondary, fontSize: 12),
@@ -467,7 +462,7 @@ class _CodexRemoteFilePreviewPageState
               TextButton.icon(
                 onPressed: () => unawaited(_loadFile()),
                 icon: const Icon(Icons.refresh_rounded, size: 17),
-                label: Text(_isEnglish ? 'Retry' : '重试'),
+                label: Text('Retry'),
               ),
             ],
           ),
@@ -476,7 +471,7 @@ class _CodexRemoteFilePreviewPageState
     }
     final payload = _payload;
     if (payload == null) {
-      return Center(child: Text(_isEnglish ? 'No content' : '暂无内容'));
+      return Center(child: Text('No content'));
     }
     if (_isEditing) {
       return _buildEditor();
@@ -515,7 +510,7 @@ class _CodexRemoteFilePreviewPageState
               FilledButton.tonalIcon(
                 onPressed: _isSaving ? null : _handleCancelEditing,
                 icon: const Icon(Icons.close_rounded),
-                label: Text(_isEnglish ? 'Cancel' : '取消'),
+                label: Text('Cancel'),
               ),
             if (_isEditing) const SizedBox(width: 10),
             FilledButton.icon(
@@ -533,8 +528,8 @@ class _CodexRemoteFilePreviewPageState
                   : const Icon(Icons.edit_outlined),
               label: Text(
                 _isEditing
-                    ? (_isEnglish ? 'Save' : '保存')
-                    : (_isEnglish ? 'Edit' : '编辑'),
+                    ? 'Save'
+                    : 'Edit',
               ),
             ),
           ],
@@ -553,15 +548,15 @@ class _CodexRemoteFilePreviewPageState
         unawaited(_handleCancelEditing());
       },
       child: Scaffold(
-        backgroundColor: context.omniPalette.pageBackground,
+        backgroundColor: context.clawbotPalette.pageBackground,
         appBar: CommonAppBar(
           title: title,
           primary: true,
           actions: [
             Padding(
               padding: const EdgeInsetsDirectional.only(end: 12),
-              child: OmniCircleButton(
-                tooltip: _isEnglish ? 'Reload' : '刷新',
+              child: ClawBotCircleButton(
+                tooltip: 'Reload',
                 onPressed: _loading ? null : () => unawaited(_loadFile()),
                 icon: Icons.refresh_rounded,
                 size: 40,

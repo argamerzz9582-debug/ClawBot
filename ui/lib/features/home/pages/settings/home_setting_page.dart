@@ -1,9 +1,9 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
-import 'package:ui/widgets/omni_adaptive_layout.dart';
-import 'package:ui/widgets/omni_circle_button.dart';
-import 'package:ui/widgets/omni_glass.dart';
+import 'package:ui/widgets/clawbot_adaptive_layout.dart';
+import 'package:ui/widgets/clawbot_circle_button.dart';
+import 'package:ui/widgets/clawbot_glass.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:ui/features/home/widgets/home_quick_prompt_icon.dart';
 import 'package:ui/l10n/l10n.dart';
@@ -44,7 +44,7 @@ class _HomeSettingPageState extends State<HomeSettingPage> {
   Future<void> _setGreetingEnabled(bool value) async {
     final saved = await HomeGreetingSettingsService.setGreetingEnabled(value);
     if (!saved && mounted) {
-      showToast(context.trLegacy('设置失败'), type: ToastType.error);
+      showToast(context.trLegacy('Failed to save settings'), type: ToastType.error);
     }
   }
 
@@ -53,13 +53,13 @@ class _HomeSettingPageState extends State<HomeSettingPage> {
       context: context,
       builder: (sheetContext) {
         return SettingsDetailSheet(
-          title: context.trLegacy('删除快捷指令'),
-          body: Text(context.trLegacy('删除后该快捷指令将不再显示在首页问候语下方。')),
+          title: context.trLegacy('Delete Quick Prompt'),
+          body: Text(context.trLegacy('This quick prompt will no longer appear under the home greeting.')),
           actions: [
             TextButton(
               style: settingsDetailSheetActionStyle(sheetContext),
               onPressed: () => Navigator.of(sheetContext).pop(false),
-              child: Text(context.trLegacy('取消')),
+              child: Text(context.trLegacy('Cancel')),
             ),
             TextButton(
               style: settingsDetailSheetActionStyle(
@@ -67,7 +67,7 @@ class _HomeSettingPageState extends State<HomeSettingPage> {
                 foregroundColor: const Color(0xFFE05252),
               ),
               onPressed: () => Navigator.of(sheetContext).pop(true),
-              child: Text(context.trLegacy('删除')),
+              child: Text(context.trLegacy('Delete')),
             ),
           ],
         );
@@ -80,14 +80,14 @@ class _HomeSettingPageState extends State<HomeSettingPage> {
       prompt.id,
     );
     if (!saved && mounted) {
-      showToast(context.trLegacy('删除失败'), type: ToastType.error);
+      showToast(context.trLegacy('Failed to delete'), type: ToastType.error);
     }
   }
 
   Future<void> _resetPrompts() async {
     final saved = await HomeGreetingSettingsService.resetQuickPrompts();
     if (!saved && mounted) {
-      showToast(context.trLegacy('设置失败'), type: ToastType.error);
+      showToast(context.trLegacy('Failed to save settings'), type: ToastType.error);
     }
   }
 
@@ -97,19 +97,19 @@ class _HomeSettingPageState extends State<HomeSettingPage> {
   ) async {
     final isPinned = settings.pinnedQuickPromptIds.contains(prompt.id);
     if (!isPinned && settings.pinnedQuickPromptIds.length >= 2) {
-      showToast(context.trLegacy('最多固定两个快捷指令'));
+      showToast(context.trLegacy('Pin up to two quick prompts'));
       return;
     }
     final saved = await HomeGreetingSettingsService.togglePinnedQuickPrompt(
       prompt.id,
     );
     if (!saved && mounted) {
-      showToast(context.trLegacy('设置失败'), type: ToastType.error);
+      showToast(context.trLegacy('Failed to save settings'), type: ToastType.error);
     }
   }
 
   Future<void> _showPromptEditor({HomeQuickPrompt? prompt}) async {
-    final result = await showOmniGlassBottomSheet<_PromptEditorResult>(
+    final result = await showClawBotGlassBottomSheet<_PromptEditorResult>(
       context: context,
       isScrollControlled: true,
       useSafeArea: true,
@@ -134,18 +134,18 @@ class _HomeSettingPageState extends State<HomeSettingPage> {
             prompt.copyWith(title: result.title, prompt: result.prompt),
           );
     if (!saved && mounted) {
-      showToast(context.trLegacy('保存失败'), type: ToastType.error);
+      showToast(context.trLegacy('Save failed'), type: ToastType.error);
     }
   }
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     final settings = HomeGreetingSettingsService.notifier.value;
     return Scaffold(
       backgroundColor: palette.pageBackground,
-      appBar: CommonAppBar(title: context.trLegacy('首页设置'), primary: true),
-      body: OmniContentWidth(
+      appBar: CommonAppBar(title: context.trLegacy('Home Settings'), primary: true),
+      body: ClawBotContentWidth(
         child: SafeArea(
           top: false,
           bottom: false,
@@ -155,14 +155,14 @@ class _HomeSettingPageState extends State<HomeSettingPage> {
               const EdgeInsets.fromLTRB(22, 12, 22, 32),
             ),
             children: [
-              OmniSettingsGroup(
-                title: context.trLegacy('首页问候'),
+              ClawBotSettingsGroup(
+                title: context.trLegacy('Home Greeting'),
                 children: [
-                  OmniSettingsTile(
+                  ClawBotSettingsTile(
                     icon: LucideIcons.hand,
-                    title: context.trLegacy('显示问候语'),
-                    subtitle: context.trLegacy('关闭后，聊天首页不再显示问候语和快捷指令'),
-                    trailing: OmniSettingsSwitch(
+                    title: context.trLegacy('Show Greeting'),
+                    subtitle: context.trLegacy('When disabled, the chat home will hide the greeting and quick prompts'),
+                    trailing: ClawBotSettingsSwitch(
                       value: settings.greetingEnabled,
                       onToggle: _setGreetingEnabled,
                     ),
@@ -172,7 +172,7 @@ class _HomeSettingPageState extends State<HomeSettingPage> {
               ),
               const SizedBox(height: 22),
               SettingsSectionTitle(
-                label: context.trLegacy('快捷指令'),
+                label: context.trLegacy('Quick Prompts'),
                 bottomPadding: 8,
                 trailing: TextButton(
                   style: TextButton.styleFrom(
@@ -183,7 +183,7 @@ class _HomeSettingPageState extends State<HomeSettingPage> {
                   ),
                   onPressed: _resetPrompts,
                   child: Text(
-                    context.trLegacy('恢复默认'),
+                    context.trLegacy('Restore default'),
                     style: const TextStyle(
                       fontSize: 12.5,
                       fontWeight: FontWeight.w500,
@@ -192,9 +192,9 @@ class _HomeSettingPageState extends State<HomeSettingPage> {
                 ),
               ),
               if (settings.quickPrompts.isEmpty)
-                OmniSettingsCard(child: _buildEmptyPrompts())
+                ClawBotSettingsCard(child: _buildEmptyPrompts())
               else
-                OmniSettingsGroup(
+                ClawBotSettingsGroup(
                   dividerIndent: 56,
                   children: [
                     for (final prompt in settings.quickPrompts)
@@ -214,7 +214,7 @@ class _HomeSettingPageState extends State<HomeSettingPage> {
     HomeQuickPrompt prompt,
     HomeGreetingSettings settings,
   ) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     final pinnedIndex = settings.pinnedQuickPromptIds.indexOf(prompt.id);
     final isPinned = pinnedIndex >= 0;
     return Padding(
@@ -243,7 +243,7 @@ class _HomeSettingPageState extends State<HomeSettingPage> {
                   children: [
                     Flexible(
                       child: Text(
-                        prompt.resolveTitle(context),
+                        prompt.resolveTitle(),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
@@ -264,7 +264,7 @@ class _HomeSettingPageState extends State<HomeSettingPage> {
                 ),
                 const SizedBox(height: 3),
                 Text(
-                  prompt.resolvePrompt(context),
+                  prompt.resolvePrompt(),
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
@@ -277,8 +277,8 @@ class _HomeSettingPageState extends State<HomeSettingPage> {
             ),
           ),
           const SizedBox(width: 4),
-          OmniCircleButton(
-            tooltip: context.trLegacy(isPinned ? '取消固定' : '固定到首页'),
+          ClawBotCircleButton(
+            tooltip: context.trLegacy(isPinned ? 'Unpin' : 'Pin to Home'),
             onPressed: () => _togglePinnedPrompt(prompt, settings),
             icon: isPinned ? LucideIcons.pinOff : LucideIcons.pin,
             size: 36,
@@ -287,15 +287,15 @@ class _HomeSettingPageState extends State<HomeSettingPage> {
                 : palette.textTertiary,
           ),
           if (!prompt.builtIn)
-            OmniCircleButton(
-              tooltip: context.trLegacy('编辑'),
+            ClawBotCircleButton(
+              tooltip: context.trLegacy('Edit'),
               onPressed: () => _showPromptEditor(prompt: prompt),
               icon: LucideIcons.pencil,
               size: 36,
               foregroundColor: palette.textTertiary,
             ),
-          OmniCircleButton(
-            tooltip: context.trLegacy('删除'),
+          ClawBotCircleButton(
+            tooltip: context.trLegacy('Delete'),
             onPressed: () => _deletePrompt(prompt),
             icon: LucideIcons.trash2,
             size: 36,
@@ -307,12 +307,12 @@ class _HomeSettingPageState extends State<HomeSettingPage> {
   }
 
   Widget _buildEmptyPrompts() {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 20),
       child: Center(
         child: Text(
-          context.trLegacy('暂无快捷指令'),
+          context.trLegacy('No quick prompts'),
           style: TextStyle(color: palette.textSecondary, fontSize: 13),
         ),
       ),
@@ -320,13 +320,13 @@ class _HomeSettingPageState extends State<HomeSettingPage> {
   }
 
   Widget _buildAddButton() {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     return SizedBox(
       height: 44,
       child: OutlinedButton.icon(
         onPressed: () => _showPromptEditor(),
         icon: const Icon(LucideIcons.plus, size: 17),
-        label: Text(context.trLegacy('新增快捷指令')),
+        label: Text(context.trLegacy('Add Quick Prompt')),
         style: OutlinedButton.styleFrom(
           foregroundColor: palette.accentPrimary,
           backgroundColor: palette.surfacePrimary,
@@ -352,7 +352,7 @@ class _PromptTypeBadge extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
       decoration: BoxDecoration(
@@ -362,7 +362,7 @@ class _PromptTypeBadge extends StatelessWidget {
         borderRadius: BorderRadius.circular(999),
       ),
       child: Text(
-        context.trLegacy(builtIn ? '内置' : '用户'),
+        context.trLegacy(builtIn ? 'Built-in' : 'User'),
         style: TextStyle(
           color: palette.textTertiary,
           fontSize: 10,
@@ -381,7 +381,7 @@ class _PinnedBadge extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
       decoration: BoxDecoration(
@@ -391,7 +391,7 @@ class _PinnedBadge extends StatelessWidget {
         borderRadius: BorderRadius.circular(999),
       ),
       child: Text(
-        '${context.trLegacy('固定')} $index',
+        '${context.trLegacy('Pinned')} $index',
         style: TextStyle(
           color: palette.accentPrimary,
           fontSize: 10,
@@ -433,11 +433,11 @@ class _PromptEditorSheetState extends State<_PromptEditorSheet> {
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     final bottomInset = MediaQuery.of(context).viewInsets.bottom;
     return Padding(
       padding: EdgeInsets.only(bottom: bottomInset),
-      child: OmniGlassSheet(
+      child: ClawBotGlassSheet(
         child: SafeArea(
           top: false,
           child: SingleChildScrollView(
@@ -458,7 +458,7 @@ class _PromptEditorSheetState extends State<_PromptEditorSheet> {
                   ),
                 ),
                 Text(
-                  context.trLegacy(widget.editing ? '编辑快捷指令' : '新增快捷指令'),
+                  context.trLegacy(widget.editing ? 'Edit Quick Prompt' : 'Add Quick Prompt'),
                   style: TextStyle(
                     color: palette.textPrimary,
                     fontSize: 17,
@@ -470,9 +470,9 @@ class _PromptEditorSheetState extends State<_PromptEditorSheet> {
                   controller: titleController,
                   maxLength: 12,
                   style: TextStyle(fontSize: 14, color: palette.textPrimary),
-                  decoration: omniSettingsInputDecoration(
+                  decoration: clawbotSettingsInputDecoration(
                     context,
-                    labelText: context.trLegacy('指令名称'),
+                    labelText: context.trLegacy('Prompt Name'),
                   ),
                 ),
                 const SizedBox(height: 10),
@@ -482,9 +482,9 @@ class _PromptEditorSheetState extends State<_PromptEditorSheet> {
                   maxLines: 5,
                   maxLength: 160,
                   style: TextStyle(fontSize: 14, color: palette.textPrimary),
-                  decoration: omniSettingsInputDecoration(
+                  decoration: clawbotSettingsInputDecoration(
                     context,
-                    labelText: context.trLegacy('填充文本'),
+                    labelText: context.trLegacy('Text to Fill'),
                   ),
                 ),
                 const SizedBox(height: 14),
@@ -499,7 +499,7 @@ class _PromptEditorSheetState extends State<_PromptEditorSheet> {
                             borderRadius: BorderRadius.circular(12),
                           ),
                         ),
-                        child: Text(context.trLegacy('取消')),
+                        child: Text(context.trLegacy('Cancel')),
                       ),
                     ),
                     const SizedBox(width: 12),
@@ -510,7 +510,7 @@ class _PromptEditorSheetState extends State<_PromptEditorSheet> {
                           final prompt = promptController.text.trim();
                           if (title.isEmpty || prompt.isEmpty) {
                             showToast(
-                              context.trLegacy('请填写完整信息'),
+                              context.trLegacy('Please fill in all fields'),
                               type: ToastType.error,
                             );
                             return;
@@ -526,7 +526,7 @@ class _PromptEditorSheetState extends State<_PromptEditorSheet> {
                             borderRadius: BorderRadius.circular(12),
                           ),
                         ),
-                        child: Text(context.trLegacy('保存')),
+                        child: Text(context.trLegacy('Save')),
                       ),
                     ),
                   ],

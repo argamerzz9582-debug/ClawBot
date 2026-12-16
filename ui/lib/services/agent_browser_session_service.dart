@@ -50,11 +50,11 @@ class AgentBrowserSessionService {
   AgentBrowserSessionService._();
 
   static const MethodChannel _channel = MethodChannel(
-    'cn.com.omnimind.bot/AgentBrowserSession',
+    'com.clawbot.ai/AgentBrowserSession',
   );
 
   static const String platformViewType =
-      'cn.com.omnimind.bot/agent_browser_view';
+      'com.clawbot.ai/agent_browser_view';
 
   static Future<ChatBrowserSessionSnapshot?> getLiveSessionSnapshot() {
     return getSnapshot();
@@ -391,7 +391,7 @@ class AgentBrowserSessionService {
     }
     if (trimmed.startsWith('http://') ||
         trimmed.startsWith('https://') ||
-        trimmed.startsWith('omnibot://')) {
+        trimmed.startsWith('clawbot://')) {
       return trimmed;
     }
     return 'https://$trimmed';

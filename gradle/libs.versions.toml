@@ -152,7 +152,7 @@ nanohttpd = { group = "org.nanohttpd", name = "nanohttpd", version.ref = "nanoht
 bouncycastle = { group = "org.bouncycastle", name = "bcprov-jdk18on", version.ref = "bouncycastle" }
 utilcode = { module = "com.blankj:utilcodex", version.ref = "blankjUtilcode" }
 
-# 添加exclude配置
+# Add exclude configuration
 annotations-exclude = { module = "com.intellij:annotations" }
 androidx-compose-material-core = { group = "androidx.wear.compose", name = "compose-material-core", version.ref = "composeMaterialCore" }
 

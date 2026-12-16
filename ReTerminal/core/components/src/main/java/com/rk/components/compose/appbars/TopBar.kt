@@ -33,7 +33,7 @@ import com.rk.components.compose.icons.ClickableIcon
 import com.rk.resources.drawables
 
 /**
- * App bar styled after the main OmnibotApp: small centered title
+ * App bar styled after the main ClawBotApp: small centered title
  * (17sp semi-bold) on the page background, Lucide back chevron.
  */
 @OptIn(ExperimentalMaterial3Api::class)

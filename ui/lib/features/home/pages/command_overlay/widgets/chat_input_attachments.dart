@@ -42,7 +42,7 @@ extension _ChatInputAttachmentSupport on _ChatInputAreaStateBase {
     List<String> heroTags,
   ) {
     final heroTag = heroTags[tappedIndex];
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     return GestureDetector(
       onTap: () => ImagePreviewOverlay.showAll(
         context,
@@ -84,7 +84,7 @@ extension _ChatInputAttachmentSupport on _ChatInputAreaStateBase {
 
   Widget _buildFileAttachmentTile(ChatInputAttachment item) {
     final sizeText = _formatAttachmentSize(item.size);
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     final tileColor = palette.surfaceSecondary;
     final tileBorderColor = palette.borderSubtle;
     final textColor = palette.textSecondary;
@@ -159,5 +159,5 @@ extension _ChatInputAttachmentSupport on _ChatInputAreaStateBase {
     return '${(size / (1024 * 1024)).toStringAsFixed(1)}MB';
   }
 
-  /// 构建带动画的按钮行
+  /// Build a button line with animation
 }

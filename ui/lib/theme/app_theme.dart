@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:ui/theme/app_text_styles.dart';
 import 'package:ui/theme/app_colors.dart';
-import 'package:ui/theme/omni_theme_palette.dart';
-import 'package:ui/widgets/omni_menu.dart';
+import 'package:ui/theme/clawbot_theme_palette.dart';
+import 'package:ui/widgets/clawbot_menu.dart';
 
 class AppTheme {
   AppTheme._();
@@ -12,17 +13,17 @@ class AppTheme {
 
   static final ThemeData _lightTheme = _buildTheme(
     brightness: Brightness.light,
-    palette: OmniThemePalette.light,
+    palette: ClawBotThemePalette.light,
   );
 
   static final ThemeData _darkTheme = _buildTheme(
     brightness: Brightness.dark,
-    palette: OmniThemePalette.dark,
+    palette: ClawBotThemePalette.dark,
   );
 
   static ThemeData _buildTheme({
     required Brightness brightness,
-    required OmniThemePalette palette,
+    required ClawBotThemePalette palette,
   }) {
     final isDark = brightness == Brightness.dark;
     final onAccentColor = _foregroundForAccent(palette.accentPrimary);
@@ -57,14 +58,14 @@ class AppTheme {
       surfaceContainerHigh: palette.surfaceElevated,
       surfaceContainerHighest: palette.surfaceElevated,
       inverseSurface: isDark
-          ? OmniThemePalette.light.surfacePrimary
-          : OmniThemePalette.dark.surfacePrimary,
+          ? ClawBotThemePalette.light.surfacePrimary
+          : ClawBotThemePalette.dark.surfacePrimary,
       onInverseSurface: isDark
-          ? OmniThemePalette.light.textPrimary
-          : OmniThemePalette.dark.textPrimary,
+          ? ClawBotThemePalette.light.textPrimary
+          : ClawBotThemePalette.dark.textPrimary,
       inversePrimary: isDark
-          ? OmniThemePalette.light.accentPrimary
-          : OmniThemePalette.dark.accentPrimary,
+          ? ClawBotThemePalette.light.accentPrimary
+          : ClawBotThemePalette.dark.accentPrimary,
       outline: palette.borderStrong,
       outlineVariant: palette.borderSubtle,
       surfaceTint: Colors.transparent,
@@ -213,14 +214,14 @@ class AppTheme {
         shadowColor: palette.shadowColor,
         elevation: 6,
         shape: const RoundedRectangleBorder(
-          borderRadius: OmniMenuStyle.panelRadius,
+          borderRadius: ClawBotMenuStyle.panelRadius,
         ),
-        menuPadding: OmniMenuStyle.panelPadding,
-        textStyle: OmniMenuStyle.labelStyle.copyWith(
+        menuPadding: ClawBotMenuStyle.panelPadding,
+        textStyle: ClawBotMenuStyle.labelStyle.copyWith(
           color: palette.textPrimary,
         ),
         labelTextStyle: WidgetStateProperty.resolveWith(
-          (states) => OmniMenuStyle.labelStyle.copyWith(
+          (states) => ClawBotMenuStyle.labelStyle.copyWith(
             color: states.contains(WidgetState.disabled)
                 ? palette.textTertiary
                 : palette.textPrimary,
@@ -242,6 +243,8 @@ class AppTheme {
             titleSmall: baseTheme.textTheme.titleSmall?.copyWith(fontSize: 14),
           )
           .apply(
+            fontFamily: AppTextStyles.fontFamily,
+            fontFamilyFallback: AppTextStyles.fontFamilyFallback,
             bodyColor: palette.textPrimary,
             displayColor: palette.textPrimary,
           ),
@@ -249,7 +252,7 @@ class AppTheme {
   }
 
   static InputDecorationTheme _buildInputDecorationTheme({
-    required OmniThemePalette palette,
+    required ClawBotThemePalette palette,
   }) {
     final fillColor = palette.surfaceSecondary;
     final radius = BorderRadius.circular(10);

@@ -1,45 +1,45 @@
 ---
-name: Bug 反馈
-about: 反馈一个问题，帮助我们改进稳定性
+name: Bug report
+about: Report a problem to help us improve stability
 title: "[Bug] "
 labels: ["bug"]
 assignees: []
 ---
 
-## 问题描述
+## Description of the problem
 
-<!-- 清晰描述你遇到的问题 -->
+<!-- Clearly describe the problems you have. -->
 
-## 复现步骤
+## Recomming steps
 
 1. 
 2. 
 3. 
 
-## 期望结果
+## Expected results
 
-<!-- 你原本期望发生什么 -->
+<!-- What did you expect to happen? -->
 
-## 实际结果
+## Actual results
 
-<!-- 实际发生了什么，可附报错信息 -->
+<!-- What actually happened, you can report the wrong information -->
 
-## 环境信息
+## Environmental information
 
-- 设备型号：
-- Android 版本：
-- App 版本（或 commit）：
-- Flutter/Dart 版本（如适用）：
-- 网络环境（如适用）：
+- Type of equipment:
+- The Android version:
+- App version (or commit):
+- Flutter/Dart version (if applicable):
+- Network environment (if applicable):
 
-## 日志与截图
+## Logs and screenshots
 
-<!-- 请粘贴关键日志（logcat/控制台）或截图、录屏 -->
+<!-- Please paste the key log (logcat/controlle) or screenshots, recording screens -->
 
 ```text
-在此粘贴日志
+Paste logs here
 ```
 
-## 补充信息
+## Additional information
 
-<!-- 其他有助于定位问题的信息 -->
+<!-- Other information that helps to locate the problem -->

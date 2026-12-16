@@ -7,7 +7,7 @@ import 'package:ui/models/chat_message_model.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
-  const channel = MethodChannel('cn.com.omnimind.bot/AssistCoreEvent');
+  const channel = MethodChannel('com.clawbot.ai/AssistCoreEvent');
   final messenger =
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
   final coordinator = ChatConversationRuntimeCoordinator.instance;

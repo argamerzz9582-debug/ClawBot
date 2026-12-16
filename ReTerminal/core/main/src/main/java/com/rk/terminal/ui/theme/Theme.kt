@@ -19,13 +19,13 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.unit.dp
 import androidx.core.view.WindowCompat
-import com.rk.components.compose.preferences.base.LocalOmniPaletteExtras
-import com.rk.components.compose.preferences.base.OmniPaletteExtras
+import com.rk.components.compose.preferences.base.LocalClawBotPaletteExtras
+import com.rk.components.compose.preferences.base.ClawBotPaletteExtras
 import com.rk.libcommons.isDarkMode
 import com.rk.settings.Settings
 
 /*
- * Shape tokens aligned with the OmnibotApp conventions:
+ * Shape tokens aligned with the ClawBotApp conventions:
  * inputs 10dp, cards 16dp, dialogs 20dp, bottom sheets 24dp.
  */
 private val AppShapes =
@@ -167,14 +167,14 @@ fun KarbonTheme(
 
     val extras =
         if (darkTheme) {
-            OmniPaletteExtras(
+            ClawBotPaletteExtras(
                 textTertiary = Color(0xFF8E8E8E),
                 rowDivider = Color(0x80383838),
             )
         } else {
-            OmniPaletteExtras()
+            ClawBotPaletteExtras()
         }
-    CompositionLocalProvider(LocalOmniPaletteExtras provides extras) {
+    CompositionLocalProvider(LocalClawBotPaletteExtras provides extras) {
         MaterialTheme(colorScheme = colorScheme, typography = Typography, shapes = AppShapes, content = content)
     }
 }

@@ -1,6 +1,6 @@
 # Full demo acceptance — current source, 2026-09-06
 
-Goal retained: clean source build; launch Ubuntu and Alpine; Xiaowan conversation, model and thought-level changes and continuation; Claude startup and session switch; DeepSeek Web UI conversation; Kimi conversation; OpenCode startup.
+Goal retained: clean source build; launch Ubuntu and Alpine; ClawBot conversation, model and thought-level changes and continuation; Claude startup and session switch; DeepSeek Web UI conversation; Kimi conversation; OpenCode startup.
 
 - Clean source build: PASS. `./gradlew --no-daemon --no-parallel clean :app:assembleDevelopStandardDebug -Ptarget=lib/main_standard.dart`, BUILD SUCCESSFUL in 2m17s; 637 executed / 7 up-to-date.
 - APK `/tmp/oob-demo-clean-build-20260906.apk`, SHA256 `d2f07b8d30e728ba02ce8fe4fa320ef989023c50e6ab1b95c206822e128dc088`.
@@ -14,10 +14,10 @@ Goal retained: clean source build; launch Ubuntu and Alpine; Xiaowan conversatio
 - Ubuntu: created new `main1 (ubuntu)` using the visible terminal + menu. `pwd` returned `/root`; `cat /etc/os-release` returned Ubuntu 24.04.4 LTS and returned to the shell prompt. Screenshot `ubuntu-start.png`. PASS for launching and executing a real command.
 - Earlier `main-ubuntu` was an ended session; Enter removes an ended session by existing TerminalBackEnd behavior. A new live session works. Do not treat old prompt text as proof of a live shell.
 - Alpine: created new `main2 (alpine)` through the same + menu, ran `cat /etc/os-release`, received Alpine Linux v3.21 / VERSION_ID 3.21.0 and a fresh prompt. Screenshot `alpine-start.png`. PASS for launching and real command execution.
-- Returned to chat, selected 小万 through visible mode menu, sent one isolated real-model prompt: `Remember demo code CEDAR_902. Reply only READY_CEDAR_902. Do not use tools.` Awaiting actual completion before configuration/continuation checks.
-- Xiaowan real initial reply: `READY_CEDAR_902`, 6.0 s. Model catalog first refresh timed out; a second explicit refresh returned actual provider model choices (no fabricated list).
+- Returned to chat, selected ClawBot through visible mode menu, sent one isolated real-model prompt: `Remember demo code CEDAR_902. Reply only READY_CEDAR_902. Do not use tools.` Awaiting actual completion before configuration/continuation checks.
+- ClawBot real initial reply: `READY_CEDAR_902`, 6.0 s. Model catalog first refresh timed out; a second explicit refresh returned actual provider model choices (no fabricated list).
 - In the same session ending `bab3040c`, selected DeepSeek-V3.1, then High. Read only that session's persisted config: provider `debug-llmthu-glm`, model `DeepSeek-V3.1`, reasoning effort `high`.
-- Same-conversation continuation: asked for prior demo code without repeating it. Actual reply `CEDAR_902`, 9.9 s. Screenshot `xiaowan-continuation.png`. Configuration persistence plus successful continuation observed; direct inference-wire model/effort logging checked separately if present.
+- Same-conversation continuation: asked for prior demo code without repeating it. Actual reply `CEDAR_902`, 9.9 s. Screenshot `clawbot-continuation.png`. Configuration persistence plus successful continuation observed; direct inference-wire model/effort logging checked separately if present.
 - Inference request log inspection (model fields only) confirmed DeepSeek-V3.1. No request effort field was present in those logs; the `high` value is proven by persisted ACP session config, not by an observed provider-wire field.
 - Claude installation on simulator: npm log `2026-09-06T10_12_53_035Z-debug-0.log` exit 0. Initial startup rejected the existing OpenAI-configured connection. For this simulator demo, changed profile `debug-llmthu-glm` protocol to Anthropic through UI, retaining URL/key and model binding. Original protocol is OpenAI-compatible/chat_completions; restore when ending temporary configuration unless intentionally kept for the final demo. Phone profile unchanged.
 - Claude 0.74.0 initialized successfully after connection configuration. First isolated session replied `READY_CC_MAPLE_17`; second new Claude session replied `READY_CC_BIRCH_28`. Returned via visible history to first, verified only first session history, asked for its code, got `CC_MAPLE_17` in 4.2 s. Screenshot `claude-session-return.png`. PASS for startup, real replies and session switching.
@@ -39,7 +39,7 @@ Goal retained: clean source build; launch Ubuntu and Alpine; Xiaowan conversatio
 
 ## Completion audit still open
 
-Observed execution covers Ubuntu, Alpine, Xiaowan real model change/continuation, two Claude sessions with return isolation, DeepSeek Web real reply/reload, Kimi real reply, and OpenCode real reply. Do not mark the full task complete yet: DeepSeek initial app-to-browser navigation still needs a direct-use fix; high reasoning effort is proven in persisted session config but not yet in outgoing model payload. Real-phone full conversation stability remains separately blocked by certificate-intercepted network; simulator evidence is not phone acceptance.
+Observed execution covers Ubuntu, Alpine, ClawBot real model change/continuation, two Claude sessions with return isolation, DeepSeek Web real reply/reload, Kimi real reply, and OpenCode real reply. Do not mark the full task complete yet: DeepSeek initial app-to-browser navigation still needs a direct-use fix; high reasoning effort is proven in persisted session config but not yet in outgoing model payload. Real-phone full conversation stability remains separately blocked by certificate-intercepted network; simulator evidence is not phone acceptance.
 
 ## Actual reasoning wire verification
 
@@ -64,7 +64,7 @@ Observed execution covers Ubuntu, Alpine, Xiaowan real model change/continuation
 | Clean source build | Clean Gradle build,637executed; subsequent changed-source builds successful | Passed |
 | Ubuntu start | New visible terminal, actual os-release Ubuntu24.04.4, screenshot | Passed on emulator |
 | Alpine start | New visible terminal, actual os-release3.21.0, screenshot | Passed on emulator |
-| Xiaowan/model change/continue | Actual GLM initial reply, actual DeepSeek-V3.1 request and remembered code reply | Passed on emulator |
+| ClawBot/model change/continue | Actual GLM initial reply, actual DeepSeek-V3.1 request and remembered code reply | Passed on emulator |
 | Thought configuration affects request | High then Low through UI, both observed on real upstream requests, same-session memory retained | Passed on emulator |
 | Claude startup/session switch | Two distinct marker sessions, returned first session retrieved only its marker | Passed on emulator |
 | DeepSeek Web direct open/chat | Fixed login navigation, real reply and reload persistence | Passed on emulator |

@@ -32,7 +32,7 @@ void main() {
     await tester.pumpWidget(
       MaterialApp(
         theme: AppTheme.lightTheme,
-        locale: const Locale('zh'),
+        locale: const Locale('en'),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         home: NaComposioCatalogPage(request: request),
@@ -73,7 +73,7 @@ void main() {
         return {};
       });
       expect(find.text('Slack'), findsOneWidget);
-      await tester.tap(find.text('加载更多应用'));
+      await tester.tap(find.text('Load more applications'));
       await tester.pumpAndSettle();
       expect(find.text('Slack'), findsOneWidget);
       expect(find.text('Notion'), findsOneWidget);
@@ -118,14 +118,14 @@ void main() {
       });
       await tester.tap(find.text('Public Search'));
       await tester.pumpAndSettle();
-      final enable = find.widgetWithText(FilledButton, '启用应用');
+      final enable = find.widgetWithText(FilledButton, 'Enable the application');
       await tester.tap(enable);
       await tester.tap(enable, warnIfMissed: false);
       await tester.pump(const Duration(milliseconds: 450));
       expect(mutations, ['composio.settings.update']);
       save.complete({'settings': current});
       await tester.pumpAndSettle();
-      expect(find.text('已启用 · 无需授权'), findsOneWidget);
+      expect(find.text('Enabled · No authorization required'), findsOneWidget);
       expect(mutations, ['composio.settings.update']);
       expect(tester.takeException(), isNull);
     },
@@ -156,7 +156,7 @@ void main() {
       await tester.tap(find.text('Public Search'));
       await tester.pumpAndSettle();
       changed = true;
-      await tester.tap(find.widgetWithText(FilledButton, '启用应用'));
+      await tester.tap(find.widgetWithText(FilledButton, 'Enable the application'));
       await tester.pumpAndSettle();
       expect(writes, isEmpty);
       expect(find.text('Na 连接已更改，请重新载入连接。'), findsOneWidget);
@@ -214,7 +214,7 @@ void main() {
         find.byKey(const Key('na-composio-account-alias')),
         ' Work ',
       );
-      await tester.tap(find.widgetWithText(FilledButton, '启用并连接'));
+      await tester.tap(find.widgetWithText(FilledButton, 'Enabled and connected'));
       await tester.pumpAndSettle();
       expect(trace, ['save', 'authorize']);
       expect(saved!['expectedRevision'], 3);
@@ -238,7 +238,7 @@ void main() {
         return {};
       });
       expect(find.text('GitHub'), findsOneWidget);
-      expect(find.text('账号状态暂不可用，仍可浏览应用目录。'), findsOneWidget);
+      expect(find.text('The account status is temporarily unavailable and you can still browse the app directory.'), findsOneWidget);
     },
   );
 }

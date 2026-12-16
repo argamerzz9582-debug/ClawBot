@@ -1,7 +1,7 @@
-import 'package:ui/widgets/omni_adaptive_layout.dart';
+import 'package:ui/widgets/clawbot_adaptive_layout.dart';
 import 'package:ui/widgets/flclash/page_activity.dart';
 import 'package:flutter/material.dart';
-import 'package:ui/widgets/omni_circle_button.dart';
+import 'package:ui/widgets/clawbot_circle_button.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:ui/l10n/l10n.dart';
 import 'package:ui/models/agent_skill_item.dart';
@@ -221,7 +221,7 @@ class _SkillStorePageState extends State<SkillStorePage>
           TextButton(
             style: settingsDetailSheetActionStyle(sheetContext),
             onPressed: () => Navigator.of(sheetContext).pop(false),
-            child: Text(context.trLegacy('取消')),
+            child: Text(context.trLegacy('Cancel')),
           ),
           TextButton(
             style: settingsDetailSheetActionStyle(
@@ -259,7 +259,7 @@ class _SkillStorePageState extends State<SkillStorePage>
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     final visibleSkills = _visibleSkills;
 
     return Scaffold(
@@ -270,7 +270,7 @@ class _SkillStorePageState extends State<SkillStorePage>
         actions: [
           Padding(
             padding: const EdgeInsetsDirectional.only(end: 12),
-            child: OmniCircleButton(
+            child: ClawBotCircleButton(
               tooltip: context.l10n.skillSyncOfficialTooltip,
               icon: Icons.download_rounded,
               size: 40,
@@ -298,7 +298,7 @@ class _SkillStorePageState extends State<SkillStorePage>
           ),
         ],
       ),
-      body: OmniContentWidth(
+      body: ClawBotContentWidth(
         child: _loading
             ? const Center(child: CircularProgressIndicator())
             : SafeArea(
@@ -308,10 +308,10 @@ class _SkillStorePageState extends State<SkillStorePage>
                   children: [
                     Padding(
                       padding: const EdgeInsets.fromLTRB(16, 12, 16, 10),
-                      child: OmniSettingsSearchField(
+                      child: ClawBotSettingsSearchField(
                         controller: _searchController,
                         focusNode: _searchFocusNode,
-                        hintText: context.trLegacy('搜索技能名称或描述'),
+                        hintText: context.trLegacy('Search skill name or description'),
                       ),
                     ),
                     Expanded(
@@ -341,7 +341,7 @@ class _SkillStorePageState extends State<SkillStorePage>
         const EdgeInsets.fromLTRB(16, 6, 16, 28),
       ),
       children: [
-        OmniSettingsGroup(
+        ClawBotSettingsGroup(
           dividerIndent: 16,
           children: [for (final skill in visibleSkills) _buildSkillTile(skill)],
         ),
@@ -361,7 +361,7 @@ class _SkillStorePageState extends State<SkillStorePage>
   }
 
   Widget _buildEmpty() {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     return Center(
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
@@ -378,7 +378,7 @@ class _SkillStorePageState extends State<SkillStorePage>
   }
 
   Widget _buildSkillTile(AgentSkillItem item) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     final busy = _busyIds.contains(item.id);
     final description = item.description.trim().isEmpty
         ? context.l10n.skillNoDescription
@@ -483,7 +483,7 @@ class _SkillStorePageState extends State<SkillStorePage>
   }
 
   Widget _buildSkillTitle(AgentSkillItem item) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     final titleStyle = TextStyle(
       fontSize: 15,
       fontWeight: FontWeight.w500,
@@ -543,7 +543,7 @@ class _SkillStorePageState extends State<SkillStorePage>
   }
 
   Widget _buildTrailingControl(AgentSkillItem item, {required bool busy}) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     if (item.installed) {
       return SizedBox(
         width: _kSkillTileTrailingWidth,
@@ -551,7 +551,7 @@ class _SkillStorePageState extends State<SkillStorePage>
         child: Stack(
           alignment: Alignment.centerRight,
           children: [
-            OmniSettingsSwitch(
+            ClawBotSettingsSwitch(
               value: item.enabled,
               enabled: !busy,
               onToggle: (next) => _toggleSkill(item, next),
@@ -623,7 +623,7 @@ class _SkillStorePageState extends State<SkillStorePage>
   }
 
   Widget _buildSearchEmpty() {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     return Center(
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
@@ -637,7 +637,7 @@ class _SkillStorePageState extends State<SkillStorePage>
           ),
           const SizedBox(height: 12),
           Text(
-            context.trLegacy('未找到匹配的技能'),
+            context.trLegacy('No matching skills found'),
             style: TextStyle(
               fontSize: 16,
               color: context.isDarkTheme

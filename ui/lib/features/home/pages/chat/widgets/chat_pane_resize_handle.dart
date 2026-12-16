@@ -61,7 +61,7 @@ class _ChatPaneResizeHandleState extends State<ChatPaneResizeHandle> {
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     final active = _hovered || _focused || _dragging;
     final duration = MediaQuery.disableAnimationsOf(context)
         ? Duration.zero

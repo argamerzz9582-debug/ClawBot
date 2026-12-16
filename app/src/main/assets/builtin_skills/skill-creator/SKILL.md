@@ -1,13 +1,13 @@
 ---
 name: skill-creator
-description: Guide for creating and updating effective Omnibot skills. Use when the user wants to add a new skill or improve an existing skill for the built-in {{OMNIBOT_TERMINAL_DISTRIBUTION}} workspace, tool workflows, or reusable domain knowledge.
+description: Guide for creating and updating effective ClawBot skills. Use when the user wants to add a new skill or improve an existing skill for the built-in {{CLAWBOT_TERMINAL_DISTRIBUTION}} workspace, tool workflows, or reusable domain knowledge.
 ---
 
 # Skill Creator
 
-Use this skill when the task is to create, refine, or maintain an Omnibot skill.
+Use this skill when the task is to create, refine, or maintain an ClawBot skill.
 
-Omnibot skills live inside the workspace at `.omnibot/skills/<skill-id>/` and are discovered by the agent through the `SKILL.md` frontmatter plus any bundled `scripts/`, `references/`, or `assets/`.
+ClawBot skills live inside the workspace at `.clawbot/skills/<skill-id>/` and are discovered by the agent through the `SKILL.md` frontmatter plus any bundled `scripts/`, `references/`, or `assets/`.
 
 ## Core Rules
 
@@ -15,7 +15,7 @@ Omnibot skills live inside the workspace at `.omnibot/skills/<skill-id>/` and ar
 2. Keep the body short and procedural.
 3. Put detailed reference material into `references/` instead of bloating `SKILL.md`.
 4. Prefer reusable scripts or templates when the same steps will be repeated.
-5. Design for Omnibot's real runtime: the selected {{OMNIBOT_TERMINAL_DISTRIBUTION}} shell, workspace files, built-in tools, and optional Shizuku-backed Android actions.
+5. Design for ClawBot's real runtime: the selected {{CLAWBOT_TERMINAL_DISTRIBUTION}} shell, workspace files, built-in tools, and optional Shizuku-backed Android actions.
 
 ## Skill Shape
 
@@ -40,7 +40,7 @@ Use YAML frontmatter with only these fields:
 ```yaml
 ---
 name: my-skill
-description: What the skill does and when Omnibot should use it.
+description: What the skill does and when ClawBot should use it.
 ---
 ```
 
@@ -59,12 +59,12 @@ Helpful utility for many tasks.
 Good description:
 
 ```text
-Create or update deployment runbooks for Omnibot workspaces. Use when the user asks to document {{OMNIBOT_TERMINAL_DISTRIBUTION}} setup, workspace paths, scheduled runs, or recovery steps for on-device agents.
+Create or update deployment runbooks for ClawBot workspaces. Use when the user asks to document {{CLAWBOT_TERMINAL_DISTRIBUTION}} setup, workspace paths, scheduled runs, or recovery steps for on-device agents.
 ```
 
 ## Body Guidance
 
-Write the body as instructions for another Omnibot agent.
+Write the body as instructions for another ClawBot agent.
 
 Prefer:
 
@@ -97,11 +97,11 @@ Use `assets/` when:
 
 - the skill needs templates, starter projects, icons, or example files that should be copied or edited
 
-## Omnibot-Specific Advice
+## ClawBot-Specific Advice
 
-- Assume the skill will run inside Omnibot's selected built-in {{OMNIBOT_TERMINAL_DISTRIBUTION}} environment.
-- Prefer workspace-relative guidance that matches `.omnibot/skills`, `.omnibot/memory`, and `/workspace`.
-- If a workflow depends on privileged Android actions, state when to use Shizuku tools versus {{OMNIBOT_TERMINAL_DISTRIBUTION}} tools.
+- Assume the skill will run inside ClawBot's selected built-in {{CLAWBOT_TERMINAL_DISTRIBUTION}} environment.
+- Prefer workspace-relative guidance that matches `.clawbot/skills`, `.clawbot/memory`, and `/workspace`.
+- If a workflow depends on privileged Android actions, state when to use Shizuku tools versus {{CLAWBOT_TERMINAL_DISTRIBUTION}} tools.
 - If a workflow depends on generated artifacts, say where they should be written in the workspace.
 - If a workflow should never use destructive commands, say so explicitly.
 
@@ -110,7 +110,7 @@ Use `assets/` when:
 1. Understand the repeated task the skill should help with.
 2. Collect a few realistic user requests that should trigger it.
 3. Decide which knowledge belongs in `SKILL.md` and which belongs in bundled resources.
-4. Create the skill directory under `.omnibot/skills/<skill-id>/`.
+4. Create the skill directory under `.clawbot/skills/<skill-id>/`.
 5. Write `SKILL.md` with a strong description and compact body.
 6. Add any needed `scripts/`, `references/`, or `assets/`.
 7. Re-read the result and cut anything that is obvious, duplicated, or too generic.
@@ -139,7 +139,7 @@ When updating a skill:
 1. Preserve the trigger intent unless the user explicitly wants to change it.
 2. Tighten the description if the skill is triggering too broadly or too narrowly.
 3. Move bulky details out of `SKILL.md` when the file starts becoming hard to scan.
-4. Keep examples realistic and aligned with Omnibot's workspace and Android runtime.
+4. Keep examples realistic and aligned with ClawBot's workspace and Android runtime.
 
 ## Output Expectation
 

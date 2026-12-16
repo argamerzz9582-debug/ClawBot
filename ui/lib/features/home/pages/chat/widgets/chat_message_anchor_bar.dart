@@ -7,7 +7,6 @@ import 'package:ui/widgets/flclash/elastic_press.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
-import 'package:ui/l10n/legacy_text_localizer.dart';
 import 'package:ui/models/chat_message_model.dart';
 import 'package:ui/services/agent_avatar_service.dart';
 import 'package:ui/theme/app_theme.dart';
@@ -20,7 +19,7 @@ import 'package:ui/widgets/flclash/liquid_glass.dart';
 import '../chat_page_models.dart';
 import '../utils/agent_run_timeline.dart';
 
-/// 消息锚点：一条可跳转的时间线入口（用户消息 / AI 消息 / Agent 运行组）。
+/// Message anchor: A jumpable timeline entry (User Messages / AI Messages / Agent Run Group).
 class ChatMessageAnchor {
   const ChatMessageAnchor({
     required this.entryKey,
@@ -29,19 +28,19 @@ class ChatMessageAnchor {
     this.agentId,
   });
 
-  /// 对应 [AgentRunTimelineEntry.key]，用于消息列表跳转。
+  /// corresponds to [AgentRunTimelineEntry.key] for the message list jump.
   final String entryKey;
   final bool isUser;
 
-  /// 锚点头像下方展示的消息首行文字。
+  /// anchor nods the first line of text of the message displayed below.
   final String preview;
 
-  /// ACP producer identity. Null means a normal Xiaowan assistant message.
+  /// ACP producer identity. Null means a normal ClawBot assistant message.
   final String? agentId;
 }
 
-/// 从消息列表构建锚点（按时间正序，旧→新），与 [buildAgentRunTimelineEntries]
-/// 的分组一致：普通用户/AI 文本消息各一个锚点，一次 Agent 运行折叠为一个锚点。
+/// Build anchor points from the message list (in order of time, old → new), and [buildAgentRunTimelineEntries]
+/// The grouping is consistent: the average user/AI text message has one anchor point each, and the agent runs folded as an anchor point.
 List<ChatMessageAnchor> buildChatMessageAnchors(
   List<ChatMessageModel> messages, {
   Set<String> activeTaskIds = const <String>{},
@@ -88,7 +87,7 @@ List<ChatMessageAnchor> buildChatMessageAnchors(
       }
     }
     if (preview.isEmpty) {
-      preview = LegacyTextLocalizer.isEnglish ? 'Working…' : '思考中…';
+      preview = 'Working…';
     }
     anchors.add(
       ChatMessageAnchor(
@@ -99,7 +98,7 @@ List<ChatMessageAnchor> buildChatMessageAnchors(
       ),
     );
   }
-  // entries 为新→旧，锚点按时间正序（旧→新）返回。
+  // entries are new → old, and anchors return in the correct order of time (old → new).
   return anchors.reversed.toList(growable: false);
 }
 
@@ -113,7 +112,7 @@ String _firstPreviewLine(String? text) {
     if (candidate.isEmpty) {
       continue;
     }
-    // Cherry Studio 的锚点正文取前 50 字符后省略。
+    // Cherry Studio's anchor menu is omitted after taking the first 50 characters.
     return candidate.length > 50 ? candidate.substring(0, 50) : candidate;
   }
   return '';
@@ -202,44 +201,44 @@ class ChatMessageAnchorSystemBarsScrim extends StatelessWidget {
   }
 }
 
-/// 圆环扇形布局：以按钮为圆心，锚点落在从正上方（-90°）到正左方（-180°）
-/// 的四分之一圆弧上，一屏 5 个槽位；更早的锚点通过旋转圆环露出。
+/// Circle fan layout: with a button as the center, the anchor point falls from the top (-90°) to the front left (-180°)
+/// on the quarter of the arc, a screen of 5 slots; an earlier anchor point is exposed by rotating the ring.
 const double _kFanRadius = 132.0;
 const int _kFanVisibleSlots = 5;
 const double _kFanSlotAngle = (math.pi / 2) / (_kFanVisibleSlots - 1);
 const double _kFanTopAngle = -math.pi / 2;
 
-/// 锚点命中环带（手指与圆心距离在该范围内才算落在圆环上）。
+/// The anchor hit the ring belt (the distance between the finger and the center of the circle is counted as falling on the ring in this range).
 const double _kFanHitBandInner = _kFanRadius - 58.0;
 const double _kFanHitBandOuter = _kFanRadius + 62.0;
 
-/// 悬浮层画布尺寸：容纳半径 + 头像放大 + 文字标签。
+/// Suspension layer canvas size: accommodates radius + avatar magnification + text label.
 const double _kFanCanvasExtent = 208.0;
 
 const double _kAnchorAvatarSize = 26.0;
 
-/// Cherry Studio dock 放大：按角向距离（槽位单位）线性衰减。
+/// Cherry Studio dock Amplification: Linear attenuation by angle-to-point distance (slot unit).
 const double _kAnchorMagnifyScale = 0.32;
 const double _kAnchorMagnifySpanSlots = 1.15;
 
-/// Cherry Studio MessageAnchorLine 的过渡曲线 cubic-bezier(0.25, 1, 0.5, 1)。
+/// Cherry Studio MessageAnchorLine transition curve cubic-bezier(0.25, 1, 0.5, 1).
 const Cubic _kAnchorEaseOutQuart = Cubic(0.25, 1, 0.5, 1);
 
-/// 发散动画：相邻槽位的错峰步长与单个锚点的动画区间跨度。
+/// Dispersion animation: The wrong peak step length of the adjacent trough is spanned with the animation interval of a single anchor point.
 const double _kFanStaggerStep = 0.07;
 const double _kFanStaggerMaxStart = 0.42;
 const double _kFanRevealSpan = 0.58;
 
-/// 静态透明度：沿弧离最新锚点越远（越早的消息）越淡（Cherry 的距离梯度）。
+//Static transparency: The farther away from the latest anchor point along the arc (the earlier the message) the lighter (Cherry's distance gradient).
 const double _kFanIdleOpacityStep = 0.11;
 const double _kFanIdleOpacityFloor = 0.5;
 
-/// 悬浮在聊天输入框右上角的消息锚点导航：
-/// 点击 gallery-vertical-end 按钮后，锚点以按钮为圆心向左上方散开成一段圆环
-/// （每个锚点为消息头像 + 首行文字），时序沿弧从上往下、从右往左：
-/// 弧顶（按钮正上方）是可见窗口中最早的消息，越往左下越新。
-/// 点按锚点平滑跳转到对应消息；锚点多于一屏时可沿圆环拖动旋转翻阅更早的
-/// 历史。也支持长按按钮后直接滑到锚点上，就近锚点 dock 式放大，松手即跳转。
+/// Message anchor point navigation in the upper right corner of the chat input box:
+/// Click the gallery-vertical-end button, and the anchor points the button to split the center to the top left into a circle
+/// (Each anchor is a message avatar + first line text), timing along the arc from top to bottom, from right to left:
+//The arctop (right above the button) is the earliest message in the visible window, and the closer to the left, the newer.
+/// Click the anchor point to smoothly jump to the corresponding message; when the anchor point is more than one screen, it can be dragged along the ring and rotated earlier.
+/// History. It also supports long press the button and slides directly to the anchor point, near the anchor dock amplification, loose hand-hopping.
 class ChatMessageAnchorBar extends StatefulWidget {
   const ChatMessageAnchorBar({
     super.key,
@@ -255,17 +254,17 @@ class ChatMessageAnchorBar extends StatefulWidget {
   final List<ChatMessageModel> messages;
   final Set<String> activeAgentTurnIds;
 
-  /// 会话/模式标识，变化时立即收起面板。
+  /// Session/mode identifier, closing the panel immediately when changed.
   final String conversationSignature;
 
-  /// 按钮底边距 Stack 底部的距离（含 composer 与其上方条带的高度，
-  /// 由父层逐帧传入，随键盘升降保持贴合）。
+  //The distance at the bottom of the button from the bottom of the Stack (including the height of the composer and the strap above it,
+  /// Passed by the parent layer frame by frame, with the keyboard lifting to maintain fit).
   final double bottomInset;
   final bool visible;
   final Future<bool> Function(String entryKey) onJumpToEntry;
 
-  /// 面板展开态变化回调（展开为 true）。父层据此在展开期间关闭 Scaffold 抽屉的
-  /// 边缘侧滑手势，避免展开锚点后从左往右轻滑误触发 home_drawer。
+  /// Panel expansion state change callback (unveiled to true). The parents thus close the Scaffold drawer during the expansion.
+  /// Edge side slip gesture, to avoid the expansion of the anchor point after the light slip from left to right gently trigger home_drawer.
   final ValueChanged<bool>? onExpandedChanged;
 
   @override
@@ -290,13 +289,13 @@ class _ChatMessageAnchorBarState extends State<ChatMessageAnchorBar>
   bool _buttonPressed = false;
   bool _dragSelecting = false;
 
-  /// 手指在圆环上的槽位坐标（含旋转量），null 表示未在选择。
+  /// The groove coordinate of the finger on the ring (including rotation), null indicates that it is not selected.
   double? _dragSlotPosition;
   int? _activeDragIndex;
 
-  /// 圆环旋转量（槽位单位）。锚点按时间正序排列（index 0 最早），
-  /// item i 落在槽位 i - _ringScroll：取最大值时最新的一屏锚点可见（默认），
-  /// 减小旋转量则把更早的锚点转到弧上。
+  /// The rotation of the ring (slot unit). The anchor point is arranged in a straight order of time (index 0 as early as possible).
+  /// item i Fall in the slot i -_ringScroll: the latest one-screen anchor point visible when taking the maximum value (default),
+  /// Reduce the amount of rotation and turn the earlier anchor point to the arc.
   double _ringScroll = 0;
   double? _panLastSlotPosition;
 
@@ -327,7 +326,7 @@ class _ChatMessageAnchorBarState extends State<ChatMessageAnchorBar>
 
   @override
   void dispose() {
-    // 展开态被拆除时补发一次收起，避免父层的抽屉侧滑一直被关闭。
+    // The expansion was removed and remitted once, so that the drawer of the parent layer was kept off.
     if (_expanded) {
       final callback = widget.onExpandedChanged;
       if (callback != null) {
@@ -339,8 +338,8 @@ class _ChatMessageAnchorBarState extends State<ChatMessageAnchorBar>
     super.dispose();
   }
 
-  /// 通知父层展开态变化。build 阶段（如 didUpdateWidget）触发时延后到帧末，
-  /// 避免在父层 build 期间同步调用其 setState。
+  /// Notify the parent layer to expand the state change. The build stage (such as didUpdateWidget) triggers the delay to the end of the frame,
+  /// Avoid simultaneous calls to setState during the parent build.
   void _notifyExpandedChanged(bool value) {
     final callback = widget.onExpandedChanged;
     if (callback == null) {
@@ -374,7 +373,7 @@ class _ChatMessageAnchorBarState extends State<ChatMessageAnchorBar>
     if (!mounted) {
       return;
     }
-    // 流式追加正文属于 content 级变更，不影响锚点结构，跳过重建。
+    // The flow-up body is a content-level change that does not affect the anchor structure and skips reconstruction.
     if (_observableMessages?.lastMutationKind ==
         ChatMessageListMutationKind.content) {
       return;
@@ -389,8 +388,8 @@ class _ChatMessageAnchorBarState extends State<ChatMessageAnchorBar>
     final source = widget.messages;
     final observable = source is ObservableChatMessageList ? source : null;
     final revision = observable?.structureRevision ?? -1;
-    // observable 源按 structureRevision 判缓存；普通 List 源按实例 + 长度
-    // 兜底（该路径只出现在会话 runtime 建立前，通常为空列表）。
+    // The observable source is cached according to structureRevision; normal List source by instance + length
+    // The bottom of the pocket (the path appears only before the session runtime is established, usually an empty list).
     if (identical(_anchorsCacheSource, source) &&
         _anchorsCacheRevision == revision &&
         _anchorsCacheLength == source.length &&
@@ -421,7 +420,7 @@ class _ChatMessageAnchorBarState extends State<ChatMessageAnchorBar>
     setState(() {
       _expanded = next;
       if (next) {
-        // 默认露出最新的一屏锚点（时间正序，最新在弧的左下端）。
+        // By default, the latest one-screen anchor (time-order, latest at the lower left end of the arc).
         _ringScroll = _maxRingScroll;
       } else {
         _clearDragState(notify: false);
@@ -471,27 +470,27 @@ class _ChatMessageAnchorBarState extends State<ChatMessageAnchorBar>
     await widget.onJumpToEntry(anchor.entryKey);
   }
 
-  // ==================== 极坐标换算 ====================
+  // ==================== polar coordinate conversion ====================
 
-  /// 画布内圆心 = 按钮中心（画布右下角）。
+  /// The center of the circle in the canvas = the center of the button (the bottom right corner of the canvas).
   static const Offset _fanCenter = Offset(_kFanCanvasExtent, _kFanCanvasExtent);
 
-  /// 槽位 s 的极角：s=0 正上方，s=4 正左方；随 s 增大逆时针（屏幕上向左下）。
+  /// The angle of the slot s: s=0 directly above, s=4 is on the left; increase the counterclockwise with s (down on the screen).
   double _slotAngle(double slotPosition) {
     return _kFanTopAngle - slotPosition * _kFanSlotAngle;
   }
 
-  /// 锚点 index 当前所在的槽位坐标（受圆环旋转影响）。
+  /// anchor index The trough coordinates of the current location (affected by the rotation of the ring).
   double _slotPositionOf(int index) => index - _ringScroll;
 
-  /// 手指画布坐标 → 圆环槽位坐标与到圆心的距离。
+  /// Finger canvas coordinates → The distance between the groove coordinates of the circle and the center.
   ({double slotPosition, double distance}) _fingerRingPosition(
     Offset canvasLocal,
   ) {
     final v = canvasLocal - _fanCenter;
     final distance = v.distance;
     var angle = math.atan2(v.dy, v.dx);
-    // 圆弧位于 (-π, -π/2)（左上象限）；下半平面向最近的弧端收敛。
+    // The arc is located (-π, -π/2) (top-left quadrant); the lower half converges to the nearest arc.
     if (angle > 0) {
       angle = angle > math.pi / 2 ? -math.pi : _kFanTopAngle;
     }
@@ -503,7 +502,7 @@ class _ChatMessageAnchorBarState extends State<ChatMessageAnchorBar>
     return distance >= _kFanHitBandInner && distance <= _kFanHitBandOuter;
   }
 
-  // ==================== 长按 + 滑动选择 ====================
+  // ==================== long press + swipe to select ====================
 
   void _handleButtonLongPressStart(LongPressStartDetails details) {
     HapticFeedback.mediumImpact();
@@ -557,7 +556,7 @@ class _ChatMessageAnchorBarState extends State<ChatMessageAnchorBar>
     }
     var slotPosition = ring.slotPosition;
     var nextRingScroll = _ringScroll;
-    // 手指滑过弧的两端时带动圆环旋转，长按一次即可翻阅整段历史。
+    // When the fingers slide through the two ends of the arc, the ring rotates, and you can read the entire history once.
     const lowerEdge = 0.3;
     final upperEdge = _kFanVisibleSlots - 1 - 0.3;
     if (slotPosition < lowerEdge) {
@@ -590,7 +589,7 @@ class _ChatMessageAnchorBarState extends State<ChatMessageAnchorBar>
     });
   }
 
-  // ==================== 圆环旋转（普通拖动） ====================
+  // ==================== Ring rotation (normal drag) ====================
 
   void _handleFanPanStart(DragStartDetails details) {
     final fanBox =
@@ -601,7 +600,7 @@ class _ChatMessageAnchorBarState extends State<ChatMessageAnchorBar>
     final ring = _fingerRingPosition(
       fanBox.globalToLocal(details.globalPosition),
     );
-    // 只有从环带上起手才旋转圆环，避免误吞面板附近的普通滑动。
+    // Only by starting from the ring belt can you rotate the ring to avoid ordinary sliding near the swallowing panel.
     _panLastSlotPosition = _isWithinRingBand(ring.distance)
         ? ring.slotPosition
         : null;
@@ -621,7 +620,7 @@ class _ChatMessageAnchorBarState extends State<ChatMessageAnchorBar>
       return;
     }
     _panLastSlotPosition = ring.slotPosition;
-    // 转盘跟手：被抓住的锚点跟着手指沿弧走。
+    // Turntable follower: The caught anchor follows the finger along the arc.
     final next = (_ringScroll + (last - ring.slotPosition)).clamp(
       0.0,
       _maxRingScroll,
@@ -633,17 +632,17 @@ class _ChatMessageAnchorBarState extends State<ChatMessageAnchorBar>
 
   void _handleFanPanEnd(DragEndDetails details) {
     _panLastSlotPosition = null;
-    // 松手后对齐到整数槽位，避免圆环停在半个槽位上。
+    // After loose hands to the integer groove bit, to avoid the ring stop at half the groove.
     final snapped = _ringScroll.roundToDouble().clamp(0.0, _maxRingScroll);
     if (snapped != _ringScroll) {
       setState(() => _ringScroll = snapped);
     }
   }
 
-  // ==================== 动画取值 ====================
+  // ==================== animation value ====================
 
-  /// 单个槽位在发散动画中的进度：离按钮正上方越近越先出场
-  /// （收起时反向先吸回），曲线用 Cherry 的 easeOutQuart。
+  /// Progress of a single slot in a divergent animation: the closer the button is directly above the first appearance
+  /// (Reverse suction back when putting), the curve is easeOutQuart with Cherry.
   double _slotRevealProgress(double slotPosition, double controllerValue) {
     final clamped = slotPosition.clamp(0.0, _kFanVisibleSlots + 1.0);
     final start = math.min(clamped * _kFanStaggerStep, _kFanStaggerMaxStart);
@@ -652,8 +651,8 @@ class _ChatMessageAnchorBarState extends State<ChatMessageAnchorBar>
     return _kAnchorEaseOutQuart.transform(local);
   }
 
-  /// 静止透明度：沿弧离最新锚点越远（越早）越淡；
-  /// 滑动选择时改用 Cherry 的 0.5 + p。
+  /// Stationary transparency: the farther away (early) the arc from the latest anchor point;
+  /// When swiping the selection, use Cherry's 0.5 + p.
   double _restingOpacity(int index, double slotPosition) {
     final drag = _dragSlotPosition;
     if (drag != null) {
@@ -668,7 +667,7 @@ class _ChatMessageAnchorBarState extends State<ChatMessageAnchorBar>
     );
   }
 
-  /// 越过弧两端的锚点渐隐（圆环旋转时露出/收起的过渡）。
+  /// The anchor point that crosses the two ends of the arc fades away (the transition of revealing/received when the ring rotates).
   double _edgeFade(double slotPosition) {
     const fadeSpan = 0.55;
     if (slotPosition < 0) {
@@ -690,7 +689,7 @@ class _ChatMessageAnchorBarState extends State<ChatMessageAnchorBar>
     return math.max(0, 1 - distance / _kAnchorMagnifySpanSlots);
   }
 
-  // ==================== 构建 ====================
+  // ==================== build ====================
 
   @override
   Widget build(BuildContext context) {
@@ -698,8 +697,8 @@ class _ChatMessageAnchorBarState extends State<ChatMessageAnchorBar>
     final showButton = widget.visible && anchors.isNotEmpty;
     return Stack(
       children: [
-        // 始终挂载，避免长按展开时插入前置 child 打断按钮的手势流。
-        // 遮罩位于扇形锚点和入口按钮之后，因此只有这两部分保持前景亮度。
+        // Always mount to avoid the flow of gestures inserted into the front child interrupt button when you press the extension.
+        // The mask is located behind the fan anchor and the inlet button, so only these two parts maintain the foreground brightness.
         Positioned.fill(
           child: IgnorePointer(
             ignoring: !_expanded,
@@ -714,7 +713,7 @@ class _ChatMessageAnchorBarState extends State<ChatMessageAnchorBar>
             ),
           ),
         ),
-        // 圆环画布：右下角对齐按钮中心，覆盖按钮左上方的扇形区域。
+        // Circle canvas: Align the center of the button in the lower right corner, covering the fan area at the top left of the button.
         Positioned(
           right: 24 + _kAnchorButtonSize / 2 - _kFanCanvasExtent,
           bottom:
@@ -756,7 +755,7 @@ class _ChatMessageAnchorBarState extends State<ChatMessageAnchorBar>
         if (_expandController.value > 0.001) {
           for (var index = 0; index < anchors.length; index++) {
             final slotPosition = _slotPositionOf(index);
-            // 只构建可见弧段附近的锚点。
+            // Only build anchor points near visible arc segments.
             if (slotPosition < -1.2 || slotPosition > _kFanVisibleSlots + 0.2) {
               continue;
             }
@@ -768,7 +767,7 @@ class _ChatMessageAnchorBarState extends State<ChatMessageAnchorBar>
             }
           }
           if (activeChild != null) {
-            // 选中锚点置于最上层，放大与展开的标签不被相邻锚点遮挡。
+            // Select the anchor point to be placed at the top, and the labels that are enlarged and expanded are not obscured by the adjacent anchor point.
             children.add(activeChild);
           }
         }
@@ -798,7 +797,7 @@ class _ChatMessageAnchorBarState extends State<ChatMessageAnchorBar>
     if (reveal <= 0.001) {
       return const SizedBox.shrink();
     }
-    // 展开：从按钮中心沿半径向外、同时从弧顶向自己的槽位扇形展开。
+    // Expand: From the center of the button along the radius outwards, and at the same time from the top of the arc to their own slot fan.
     final angle = _lerpDouble(
       _slotAngle(math.min(slotPosition, 0.0)),
       _slotAngle(slotPosition),
@@ -817,7 +816,7 @@ class _ChatMessageAnchorBarState extends State<ChatMessageAnchorBar>
     }
     final magnify = _magnifyFactor(index);
     final active = _dragSlotPosition != null && _activeDragIndex == index;
-    // 放大量直接跟随手指的角向距离（macOS Dock 式直出），不做 active 突变。
+    // Put a large number of directly follow the angle distance of the finger (macOS doctor type straight out) without the active mutation.
     final scale = (0.35 + 0.65 * reveal) * (1 + _kAnchorMagnifyScale * magnify);
     const itemExtent = 96.0;
     return Positioned(
@@ -840,7 +839,7 @@ class _ChatMessageAnchorBarState extends State<ChatMessageAnchorBar>
     required int index,
     required bool active,
   }) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     final isDark = context.isDarkTheme;
     final labelBackground = active
         ? palette.accentPrimary.withValues(alpha: isDark ? 0.96 : 0.94)
@@ -855,8 +854,8 @@ class _ChatMessageAnchorBarState extends State<ChatMessageAnchorBar>
     final labelColor = active
         ? _foregroundForFill(palette.accentPrimary)
         : palette.textPrimary;
-    // 相邻锚点的标签高低错落（按锚点奇偶固定，随圆环旋转保持稳定），
-    // 避免弧顶附近几乎同排的标签互相碰撞。
+    // The label of the adjacent anchor point is wrong (fixed by anchor singularity, stable with the ring rotation),
+    // Avoid collisions with almost the same platoon of labels near the arctop.
     final labelDrop = index.isOdd ? 13.0 : 0.0;
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
@@ -866,7 +865,7 @@ class _ChatMessageAnchorBarState extends State<ChatMessageAnchorBar>
         children: [
           _buildAnchorAvatar(anchor),
           SizedBox(height: 3 + labelDrop),
-          // 锚点会压在聊天内容上方，标签需要足够实的底色来和正文分层。
+          // The anchor point will be pressed above the chat content, and the label needs to be solid enough to layer the text.
           Container(
             constraints: BoxConstraints(maxWidth: active ? 92 : 78),
             padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2.5),
@@ -902,7 +901,7 @@ class _ChatMessageAnchorBarState extends State<ChatMessageAnchorBar>
 
   Widget _buildAnchorAvatar(ChatMessageAnchor anchor) {
     if (anchor.isUser) {
-      final palette = context.omniPalette;
+      final palette = context.clawbotPalette;
       final isDark = context.isDarkTheme;
       return Container(
         width: _kAnchorAvatarSize,
@@ -924,7 +923,7 @@ class _ChatMessageAnchorBarState extends State<ChatMessageAnchorBar>
       );
     }
     final agentId = anchor.agentId?.trim() ?? '';
-    if (agentId.isNotEmpty && agentId != 'xiaowan-acp') {
+    if (agentId.isNotEmpty && agentId != 'clawbot-acp') {
       return AgentBrandIcon(agentId: agentId, size: _kAnchorAvatarSize);
     }
     return ValueListenableBuilder<AgentAvatarState>(
@@ -938,7 +937,7 @@ class _ChatMessageAnchorBarState extends State<ChatMessageAnchorBar>
   }
 
   Widget _buildAnchorButton() {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     final glass = LiquidGlassScope.of(context);
     return FlClashElasticPress(
       enabled: glass,
@@ -994,7 +993,7 @@ class _ChatMessageAnchorBarState extends State<ChatMessageAnchorBar>
     required Widget child,
     required double expansion,
   }) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     if (LiquidGlassScope.of(context)) {
       return SizedBox.square(
         dimension: _kAnchorButtonSize,

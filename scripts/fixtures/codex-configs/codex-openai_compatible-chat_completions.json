@@ -10,7 +10,7 @@
   "files": [
     {
       "path": "/root/.codex/config.toml",
-      "content": "model_provider = \"omnimind\"\nmodel = \"org/test-model\"\ndisable_response_storage = true\nmodel_catalog_json = \"/root/.codex/provider-model-catalog.json\"\n\n[model_providers.omnimind]\nname = \"omnimind\"\nbase_url = \"https://fixture.invalid/v1\"\nwire_api = \"responses\"\nrequires_openai_auth = true\n\n",
+      "content": "model_provider = \"clawbot\"\nmodel = \"org/test-model\"\ndisable_response_storage = true\nmodel_catalog_json = \"/root/.codex/provider-model-catalog.json\"\n\n[model_providers.clawbot]\nname = \"clawbot\"\nbase_url = \"https://fixture.invalid/v1\"\nwire_api = \"responses\"\nrequires_openai_auth = true\n\n",
       "executorKey": "codex-agent-config-write"
     },
     {
@@ -27,7 +27,7 @@
   "refreshFiles": [
     {
       "path": "/root/.codex/config.toml",
-      "content": "model_provider = \"omnimind\"\nmodel = \"org/test-model\"\ndisable_response_storage = true\nmodel_catalog_json = \"/root/.codex/provider-model-catalog.json\"\n\n[model_providers.omnimind]\nname = \"omnimind\"\nbase_url = \"https://fixture.invalid/v1\"\nwire_api = \"responses\"\nrequires_openai_auth = true\n\n",
+      "content": "model_provider = \"clawbot\"\nmodel = \"org/test-model\"\ndisable_response_storage = true\nmodel_catalog_json = \"/root/.codex/provider-model-catalog.json\"\n\n[model_providers.clawbot]\nname = \"clawbot\"\nbase_url = \"https://fixture.invalid/v1\"\nwire_api = \"responses\"\nrequires_openai_auth = true\n\n",
       "executorKey": "codex-agent-config-write"
     },
     {

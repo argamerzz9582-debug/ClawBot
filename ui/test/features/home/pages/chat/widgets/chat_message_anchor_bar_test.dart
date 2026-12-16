@@ -171,7 +171,7 @@ void main() {
     expect(find.byType(AgentAvatarCircle), findsNothing);
   });
 
-  testWidgets('plain assistant anchor keeps the Xiaowan avatar', (
+  testWidgets('plain assistant anchor keeps the ClawBot avatar', (
     tester,
   ) async {
     await tester.pumpWidget(
@@ -179,7 +179,7 @@ void main() {
         home: Scaffold(
           body: ChatMessageAnchorBar(
             messages: <ChatMessageModel>[
-              ChatMessageModel.assistantMessage('小万回答', id: 'xiaowan'),
+              ChatMessageModel.assistantMessage('ClawBot回答', id: 'clawbot'),
             ],
             activeAgentTurnIds: const <String>{},
             conversationSignature: 'normal:1',

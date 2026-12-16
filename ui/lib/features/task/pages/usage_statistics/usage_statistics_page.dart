@@ -3,8 +3,8 @@ import 'package:ui/features/task/pages/usage_statistics/widgets/activity_dashboa
 import 'package:ui/l10n/legacy_text_localizer.dart';
 import 'package:ui/theme/theme_context.dart';
 import 'package:ui/utils/ui.dart';
-import 'package:ui/widgets/omni_root_toolbar.dart';
-import 'package:ui/widgets/omni_adaptive_layout.dart';
+import 'package:ui/widgets/clawbot_root_toolbar.dart';
+import 'package:ui/widgets/clawbot_adaptive_layout.dart';
 
 /// Conversation activity and model token usage statistics.
 ///
@@ -22,18 +22,18 @@ class UsageStatisticsPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     return Scaffold(
       backgroundColor: palette.pageBackground,
-      appBar: OmniRootToolbar(
-        title: LegacyTextLocalizer.localize('轨迹'),
+      appBar: ClawBotRootToolbar(
+        title: LegacyTextLocalizer.localize('Trajectory'),
         primary: true,
         showBackButton: !embedded,
       ),
       body: SafeArea(
         top: false,
         bottom: false,
-        child: OmniContentWidth(
+        child: ClawBotContentWidth(
           child: SingleChildScrollView(
             padding: edgeToEdgeScrollPadding(
               context,

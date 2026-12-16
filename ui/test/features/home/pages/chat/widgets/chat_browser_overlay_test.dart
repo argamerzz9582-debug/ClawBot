@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:ui/widgets/omni_menu.dart';
+import 'package:ui/widgets/clawbot_menu.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ui/features/home/pages/chat/chat_page_models.dart';
 import 'package:ui/features/home/pages/chat/widgets/chat_browser_overlay.dart';
@@ -10,9 +10,9 @@ import 'package:ui/l10n/legacy_text_localizer.dart';
 void main() {
   tearDown(LegacyTextLocalizer.clearResolvedLocale);
 
-  const channel = MethodChannel('cn.com.omnimind.bot/AgentBrowserSession');
+  const channel = MethodChannel('com.clawbot.ai/AgentBrowserSession');
   Widget browser({ValueChanged<Offset>? onResizeRightDelta}) => MaterialApp(
-    locale: const Locale('zh'),
+    locale: const Locale('en'),
     localizationsDelegates: AppLocalizations.localizationsDelegates,
     supportedLocales: AppLocalizations.supportedLocales,
     home: Scaffold(
@@ -54,45 +54,45 @@ void main() {
   testWidgets('browser action menu finishes returning before opening history', (
     tester,
   ) async {
-    LegacyTextLocalizer.setResolvedLocale(const Locale('zh'));
+    LegacyTextLocalizer.setResolvedLocale(const Locale('en'));
     await tester.pumpWidget(browser());
     await tester.pumpAndSettle();
-    await tester.tap(find.byTooltip('菜单'));
+    await tester.tap(find.byTooltip('Menu'));
     await tester.pumpAndSettle();
-    expect(find.byType(OmniMenuSurface), findsOneWidget);
+    expect(find.byType(ClawBotMenuSurface), findsOneWidget);
     expect(find.byType(BottomSheet), findsNothing);
-    await tester.tap(find.text('历史记录'));
+    await tester.tap(find.text('History'));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 250));
     expect(find.byType(BottomSheet), findsNothing);
     await tester.pumpAndSettle();
-    expect(find.byType(OmniMenuSurface), findsNothing);
+    expect(find.byType(ClawBotMenuSurface), findsNothing);
     expect(find.byType(BottomSheet), findsOneWidget);
-    expect(find.text('暂无历史记录'), findsOneWidget);
+    expect(find.text('No history yet'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 
   testWidgets('browser corner resize keeps its drag gesture and menu taps', (
     tester,
   ) async {
-    LegacyTextLocalizer.setResolvedLocale(const Locale('zh'));
+    LegacyTextLocalizer.setResolvedLocale(const Locale('en'));
     final deltas = <Offset>[];
     await tester.pumpWidget(browser(onResizeRightDelta: deltas.add));
     await tester.pumpAndSettle();
-    await tester.drag(find.byTooltip('菜单'), const Offset(24, 0));
+    await tester.drag(find.byTooltip('Menu'), const Offset(24, 0));
     await tester.pumpAndSettle();
     expect(deltas, isNotEmpty);
-    expect(find.byType(OmniMenuSurface), findsNothing);
-    await tester.tap(find.byTooltip('菜单'));
+    expect(find.byType(ClawBotMenuSurface), findsNothing);
+    await tester.tap(find.byTooltip('Menu'));
     await tester.pumpAndSettle();
-    expect(find.byType(OmniMenuSurface), findsOneWidget);
+    expect(find.byType(ClawBotMenuSurface), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 
   testWidgets('tab menu preserves selected IDs and invokes actions once', (
     tester,
   ) async {
-    LegacyTextLocalizer.setResolvedLocale(const Locale('zh'));
+    LegacyTextLocalizer.setResolvedLocale(const Locale('en'));
     final calls = <MethodCall>[];
     tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(channel, (
       call,
@@ -114,7 +114,7 @@ void main() {
     expect(calls.single.arguments, {'tabId': 7});
     await tester.tap(find.byIcon(Icons.layers_outlined));
     await tester.pumpAndSettle();
-    await tester.tap(find.byTooltip('关闭标签页').last);
+    await tester.tap(find.byTooltip('Close tab').last);
     await tester.pumpAndSettle();
     expect(calls, hasLength(2));
     expect(calls.last.method, 'closeTab');
@@ -123,11 +123,11 @@ void main() {
   });
 
   testWidgets('renders unsupported fallback and rich prompts', (tester) async {
-    LegacyTextLocalizer.setResolvedLocale(const Locale('zh'));
+    LegacyTextLocalizer.setResolvedLocale(const Locale('en'));
 
     await tester.pumpWidget(
       MaterialApp(
-        locale: const Locale('zh'),
+        locale: const Locale('en'),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         home: Scaffold(
@@ -191,11 +191,11 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('example.com'), findsOneWidget);
-    expect(find.text('检测到验证码或风控验证，已暂停自动操作，请手动处理后继续'), findsOneWidget);
-    expect(find.text('是否打开外部链接？'), findsOneWidget);
-    expect(find.text('页面请求权限'), findsOneWidget);
-    expect(find.text('页面输入'), findsOneWidget);
-    expect(find.text('当前平台暂不支持浏览器工具视图'), findsOneWidget);
+    expect(find.text('Verification challenge detected. Automation is paused; complete it manually to continue.'), findsOneWidget);
+    expect(find.text('Open external link?'), findsOneWidget);
+    expect(find.text('Page requests permission'), findsOneWidget);
+    expect(find.text('Page prompt'), findsOneWidget);
+    expect(find.text('Browser tool view is not supported on this platform yet'), findsOneWidget);
     expect(find.byIcon(Icons.star_rounded), findsOneWidget);
     expect(find.byIcon(Icons.arrow_back_ios_new_rounded), findsOneWidget);
   });

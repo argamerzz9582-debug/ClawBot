@@ -1,64 +1,63 @@
 import 'package:flutter/material.dart';
-import 'package:ui/l10n/legacy_text_localizer.dart';
 import 'package:ui/services/storage_service.dart';
 import 'package:ui/constants/storage_keys.dart';
 import 'package:ui/features/welcome/pages/welcome_page/widgets/auto_start_guide_bottom_sheet.dart';
 import 'package:ui/services/special_permission.dart';
 
-/// 权限层级枚举
-/// 用于按场景分层检查权限
+/// Permission level enumeration
+/// For checking permissions by scene layer
 enum PermissionLevel {
-  /// 宠物、半屏聊天和提醒的悬浮显示。
+  /// Pets, half screen chat and reminders of the suspension display.
   overlayDisplay,
 
-  /// 聊天任务执行：全量权限
+  /// Chat task execution: full-scale permissions
   fullExecution,
 }
 
-/// 权限规格定义
-/// 包含权限的基础信息和操作方法名
+/// Definition of permission specification
+/// Basic information and operating method names with permissions
 class PermissionSpec {
-  /// 权限唯一标识
+  /// Permission unique identification
   final String id;
 
-  /// 图标路径
+  /// Icon path
   final String iconPath;
 
-  /// 图标宽度
+  /// icon width
   final double iconWidth;
 
-  /// 图标高度
+  /// Icon height
   final double iconHeight;
 
-  /// 权限名称
+  /// Name of authority
   final String name;
 
-  /// 权限描述
+  /// Permissions Description
   final String description;
 
-  /// 打开权限设置的方法名（用于 spePermission.invokeMethod）
+  /// Open the method name of the permission setting (for spePermission.invokeMethod)
   final String openMethod;
 
-  /// 检查权限状态的方法名（用于 spePermission.invokeMethod）
-  /// 如果为空且未提供 customCheckMethod，则默认返回 false
+  /// The method name for checking the permission status (for spePermission.invokeMethod)
+  /// If it is empty and customCheckMethod is not provided, false is returned by default
   final String checkMethod;
 
-  /// 自定义检查权限状态的方法（优先于 checkMethod）
-  /// 如果提供，将使用此方法检查权限状态，而不是调用原生方法
+  //Customized method of checking permission status (prioritization over checkMethod)
+  /// If provided, permission status will be checked using this method instead of calling the native method
   final Future<bool> Function()? customCheckMethod;
 
-  /// 自定义授权处理方法（优先于 openMethod）
-  /// 如果提供，将使用此方法处理授权，需要 BuildContext 来显示弹窗
+  //Custom authorization processing methods (prior to openMethod)
+  /// If provided, authorization will be processed using this method and BuildContext is required to display the pop-up window
   final Future<void> Function(BuildContext context)? customAuthMethod;
 
-  /// 额外信息标签（如"持久化"）
+  //Additional information labels (e.g., "persistence")
   final String? infoLabel;
 
-  /// 信息标签点击回调
+  /// Information label click callback
   final void Function()? onInfoClick;
 
-  /// 该权限适用的分层场景（用于补充分层ID白名单）
-  /// 当此字段非空时，getPermissionsByLevel 会额外按层级匹配该权限
+  /// The hierarchical scenario for which this permission applies (for supplementing the layered ID whitelist)
+  /// When this field is not empty, getPermissionsByLevel matches this permission by additional level
   final Set<PermissionLevel>? applicableLevels;
 
   const PermissionSpec({
@@ -78,30 +77,28 @@ class PermissionSpec {
   });
 }
 
-/// 权限注册中心
-/// 根据设备品牌返回相应的权限列表
+/// Permissions Registry
+/// Return the appropriate permissions list according to the device brand
 class PermissionRegistry {
   PermissionRegistry._();
 
-  /// 获取指定品牌的权限列表
+  /// Get a list of permissions for a specified brand
   ///
-  /// [brand] 设备品牌，如 'huawei', 'xiaomi', 'oppo', 'vivo' 等
-  /// 返回该品牌需要的权限规格列表
+  /// [brand] Device brands such as 'huawei', 'xiaomi', 'oppo', 'vivo', etc.
+  /// Return to the list of permission specifications required by the brand
   static List<PermissionSpec> getPermissions({
     required String brand,
     bool includeOptionalAdvanced = false,
   }) {
-    // 基础权限列表（所有品牌通用）
+    // Basic permissions list (all brands general)
     final basePermissions = [
       PermissionSpec(
         id: 'overlay',
         iconPath: 'assets/welcome/permission_overlay.svg',
         iconWidth: 32.0,
         iconHeight: 32.0,
-        name: LegacyTextLocalizer.isEnglish ? 'Overlay Permission' : '悬浮窗权限',
-        description: LegacyTextLocalizer.isEnglish
-            ? 'Desktop overlay for quick access'
-            : '桌面悬浮显示，快速唤起小万',
+        name: 'Overlay Permission',
+        description: 'Desktop overlay for quick access',
         openMethod: 'openOverlaySettings',
         checkMethod: 'isOverlayPermission',
       ),
@@ -110,12 +107,8 @@ class PermissionRegistry {
         iconPath: 'assets/welcome/permission_battery.svg',
         iconWidth: 32.0,
         iconHeight: 32.0,
-        name: LegacyTextLocalizer.isEnglish
-            ? 'Allow background running'
-            : '允许后台运行',
-        description: LegacyTextLocalizer.isEnglish
-            ? 'Keep running in background'
-            : '后台持续运行，切出APP不中断服务',
+        name: 'Allow background running',
+        description: 'Keep running in background',
         openMethod: 'openBatteryOptimizationSettings',
         checkMethod: 'isBackgroundRunAllowed',
       ),
@@ -124,12 +117,8 @@ class PermissionRegistry {
         iconPath: 'assets/welcome/permission_installed_apps.svg',
         iconWidth: 32.0,
         iconHeight: 32.0,
-        name: LegacyTextLocalizer.isEnglish
-            ? 'Installed Apps Access'
-            : '应用列表读取',
-        description: LegacyTextLocalizer.isEnglish
-            ? 'Identify installed apps for app context'
-            : '识别已安装应用并提供应用上下文',
+        name: 'Installed Apps Access',
+        description: 'Identify installed apps for app context',
         openMethod: 'openInstalledAppsSettings',
         checkMethod: 'isInstalledAppsPermissionGranted',
       ),
@@ -140,10 +129,8 @@ class PermissionRegistry {
         iconPath: 'assets/welcome/permission_installed_apps.svg',
         iconWidth: 32.0,
         iconHeight: 32.0,
-        name: LegacyTextLocalizer.isEnglish ? 'Local network' : '局域网访问',
-        description: LegacyTextLocalizer.isEnglish
-            ? 'Connect to computers, model providers and MCP services on your network (Android 17+)'
-            : '连接局域网电脑、模型和 MCP 服务（Android 17 及以上）',
+        name: 'Local network',
+        description: 'Connect to computers, model providers and MCP services on your network (Android 17+)',
         openMethod: 'requestLocalNetworkPermission',
         checkMethod: 'isLocalNetworkPermissionGranted',
       ),
@@ -152,12 +139,8 @@ class PermissionRegistry {
         iconPath: 'assets/welcome/permission_installed_apps.svg',
         iconWidth: 32.0,
         iconHeight: 32.0,
-        name: LegacyTextLocalizer.isEnglish
-            ? 'Shizuku Permission'
-            : 'Shizuku 权限',
-        description: LegacyTextLocalizer.isEnglish
-            ? 'Optional advanced system actions for the agent'
-            : '可选的高级系统能力，用于扩展 agent 的系统级操作边界',
+        name: 'Shizuku Permission',
+        description: 'Optional advanced system actions for the agent',
         openMethod: 'openShizukuDownloadOrApp',
         customCheckMethod: () async {
           final status = await getShizukuStatus();
@@ -169,7 +152,7 @@ class PermissionRegistry {
       ),
     ];
 
-    // 根据品牌追加额外权限
+    // Additional authority based on the brand
     final extraPermissions = _getExtraPermissions(brand);
 
     return [
@@ -179,13 +162,13 @@ class PermissionRegistry {
     ];
   }
 
-  /// 获取特定品牌的额外权限
+  /// Get additional permissions for a specific brand
   static List<PermissionSpec> _getExtraPermissions(String brand) {
-    // 将品牌名转为小写统一处理
+    // Turn the brand name into lowercase unified treatment
     final normalizedBrand = brand.toLowerCase();
 
     switch (normalizedBrand) {
-      /// 构建自启动权限（仅华为和荣耀机型）
+      /// Build self-start permissions (Huawei and Honor models only)
       case 'honor':
         return [
           PermissionSpec(
@@ -193,12 +176,8 @@ class PermissionRegistry {
             iconPath: 'assets/welcome/permission_autostart.svg',
             iconWidth: 32.0,
             iconHeight: 32.0,
-            name: LegacyTextLocalizer.isEnglish
-                ? 'App launch management'
-                : '应用启动管理',
-            description: LegacyTextLocalizer.isEnglish
-                ? 'Prevent Omnibot from being killed by system'
-                : '防止小万被系统关闭',
+            name: 'App launch management',
+            description: 'Prevent ClawBot from being killed by system',
             openMethod: 'openAutoStartSettings',
             applicableLevels: const {PermissionLevel.fullExecution},
             customCheckMethod: () async {
@@ -224,22 +203,22 @@ class PermissionRegistry {
           ),
         ];
       default:
-        // 其他品牌无额外权限
+        // Other brands have no additional permissions
         return [];
     }
   }
 
-  /// 各权限层级对应的权限ID列表
+  /// Permissions corresponding to each permission level ID
   static const Map<PermissionLevel, List<String>> _levelPermissionIds = {
     PermissionLevel.overlayDisplay: ['overlay'],
     PermissionLevel.fullExecution: ['overlay', 'battery', 'installed_apps'],
   };
 
-  /// 根据权限层级获取权限规格列表
+  /// Get permissions specifications according to permission level
   ///
-  /// [brand] 设备品牌
-  /// [level] 权限层级
-  /// 返回该层级所需的权限规格列表
+  /// [brand] Equipment Brand
+  /// [level] permission level
+  /// Returns the list of permission specifications required for this level
   static List<PermissionSpec> getPermissionsByLevel({
     required String brand,
     required PermissionLevel level,

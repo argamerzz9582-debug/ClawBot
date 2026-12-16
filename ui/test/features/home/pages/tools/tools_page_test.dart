@@ -6,10 +6,10 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:ui/features/home/pages/tools/tools_page.dart';
 import 'package:ui/l10n/generated/app_localizations.dart';
 import 'package:ui/theme/app_theme.dart';
-import 'package:ui/widgets/omni_circle_button.dart';
+import 'package:ui/widgets/clawbot_circle_button.dart';
 
-const _local = MethodChannel('cn.com.omnimind.bot/PluginPlatform');
-const _remote = MethodChannel('cn.com.omnimind.bot/RemoteMcpConfig');
+const _local = MethodChannel('com.clawbot.ai/PluginPlatform');
+const _remote = MethodChannel('com.clawbot.ai/RemoteMcpConfig');
 
 final _tool = {
   'name': 'file_read',
@@ -21,7 +21,7 @@ final _tool = {
 };
 
 Widget _app({bool dark = false}) => MaterialApp(
-  locale: const Locale('zh'),
+  locale: const Locale('en'),
   theme: dark ? AppTheme.darkTheme : AppTheme.lightTheme,
   localizationsDelegates: AppLocalizations.localizationsDelegates,
   supportedLocales: AppLocalizations.supportedLocales,
@@ -70,7 +70,7 @@ void main() {
         expect(tester.state(find.byType(EditableText)), same(editorState));
         expect(find.text('工作区'), findsOneWidget);
         expect(find.text('读取文件'), findsOneWidget);
-        final back = find.byType(OmniCircleButton).first;
+        final back = find.byType(ClawBotCircleButton).first;
         expect(tester.getCenter(back).dx, closeTo(columnLeft + 36, 1));
         expect(tester.takeException(), isNull);
       }
@@ -84,7 +84,7 @@ void main() {
     for (final dark in [false, true]) {
       await tester.pumpWidget(_app(dark: dark));
       await tester.pumpAndSettle();
-      final circles = find.byType(OmniCircleButton);
+      final circles = find.byType(ClawBotCircleButton);
       Finder pane(Finder button) => find.descendant(
         of: button,
         matching: find.byWidgetPredicate(
@@ -99,7 +99,7 @@ void main() {
       expect(back.left - page.left, 16);
       expect(page.right - refresh.right, 16);
       expect(tester.getSize(circles.last), const Size.square(48));
-      expect(tester.widget<OmniCircleButton>(circles.last).iconSize, 20);
+      expect(tester.widget<ClawBotCircleButton>(circles.last).iconSize, 20);
       await tester.pumpWidget(const SizedBox());
     }
   });
@@ -116,9 +116,9 @@ void main() {
       await tester.pumpWidget(_app());
       await tester.pump();
       final button = find.byWidgetPredicate(
-        (widget) => widget is OmniCircleButton && widget.tooltip == '刷新工具',
+        (widget) => widget is ClawBotCircleButton && widget.tooltip == 'Refresh tools',
       );
-      expect(tester.widget<OmniCircleButton>(button).onPressed, isNull);
+      expect(tester.widget<ClawBotCircleButton>(button).onPressed, isNull);
       expect(
         find.descendant(
           of: button,
@@ -131,7 +131,7 @@ void main() {
       expect(requests, 1);
       pending.complete([]);
       await tester.pumpAndSettle();
-      expect(tester.widget<OmniCircleButton>(button).onPressed, isNotNull);
+      expect(tester.widget<ClawBotCircleButton>(button).onPressed, isNotNull);
       expect(
         find.descendant(
           of: button,
@@ -156,14 +156,14 @@ void main() {
       expect(find.text('读取文件'), findsOneWidget);
       await tester.tap(find.text('读取文件'));
       await tester.pumpAndSettle();
-      expect(find.text('使用条件'), findsOneWidget);
+      expect(find.text('Requirements'), findsOneWidget);
       expect(find.text('file_read'), findsOneWidget);
       expect(tester.takeException(), isNull);
-      Navigator.of(tester.element(find.text('使用条件'))).pop();
+      Navigator.of(tester.element(find.text('Requirements'))).pop();
       await tester.pumpAndSettle();
       await tester.enterText(find.byType(TextField), 'missing-tool');
       await tester.pumpAndSettle();
-      expect(find.text('没有找到匹配的工具，试试其他关键词。'), findsOneWidget);
+      expect(find.text('No matching tools. Try another keyword.'), findsOneWidget);
       await tester.pumpWidget(const SizedBox());
     }
   });
@@ -177,11 +177,11 @@ void main() {
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 200));
       expect(find.text('读取文件'), findsOneWidget);
-      expect(find.text('发现远程工具…'), findsOneWidget);
+      expect(find.text('Discovering remote tools…'), findsOneWidget);
       pending.completeError(PlatformException(code: 'offline'));
       await tester.pumpAndSettle();
       expect(find.text('读取文件'), findsOneWidget);
-      expect(find.text('远程工具加载失败'), findsOneWidget);
+      expect(find.text('Could not load remote tools'), findsOneWidget);
       expect(tester.takeException(), isNull);
     },
   );
@@ -199,15 +199,15 @@ void main() {
       await tester.pumpWidget(_app());
       await tester.pumpAndSettle();
       await tester.scrollUntilVisible(
-        find.text('Offline server · 连接失败'),
+        find.text('Offline server · Connection failed'),
         200,
         scrollable: find.descendant(
           of: find.byType(ListView),
           matching: find.byType(Scrollable),
         ),
       );
-      expect(find.text('Disabled server · 未启用'), findsOneWidget);
-      expect(find.text('远程 MCP · 0'), findsOneWidget);
+      expect(find.text('Disabled server · Disabled'), findsOneWidget);
+      expect(find.text('Remote MCP · 0'), findsOneWidget);
       expect(tester.takeException(), isNull);
     },
   );

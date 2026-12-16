@@ -32,7 +32,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
 /**
- * A section of preference rows, styled after the main OmnibotApp settings
+ * A section of preference rows, styled after the main ClawBotApp settings
  * pages: no card container — rows sit directly on the page background,
  * separated by hairlines, with a small uppercase-style section header.
  */
@@ -77,7 +77,7 @@ fun PreferenceGroupHeading(heading: String?, modifier: Modifier = Modifier) {
                 style = MaterialTheme.typography.labelSmall,
                 fontWeight = FontWeight.SemiBold,
                 letterSpacing = 0.6.sp,
-                color = LocalOmniPaletteExtras.current.textTertiary,
+                color = LocalClawBotPaletteExtras.current.textTertiary,
                 modifier = Modifier.semantics { this.heading() },
             )
         }

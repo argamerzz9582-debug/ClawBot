@@ -17,8 +17,8 @@ function catalogFile(config: LaunchConfig, configure?: (document: any) => void) 
   mkdirSync(config.agentDir, { recursive: true });
   const path = join(config.agentDir, "models.json");
   const document = {
-    providers: { omnibot: structuredClone(config.provider) },
-    _meta: { omnibot: {
+    providers: { clawbot: structuredClone(config.provider) },
+    _meta: { clawbot: {
       providerProfileId: "provider-a", providerRevision: 7,
       modelThinkingDefaults: { fixture: "high", "fixture-two": "low" },
     } },
@@ -27,9 +27,9 @@ function catalogFile(config: LaunchConfig, configure?: (document: any) => void) 
   const save = () => writeFileSync(path, JSON.stringify(document));
   save();
   Object.assign(config, readLaunchConfig({
-    PI_CODING_AGENT_DIR: config.agentDir, OMNIBOT_PI_MODELS_PATH: path,
-    OMNIBOT_PI_MODEL: config.modelId, OMNIBOT_PI_API_KEY: config.apiKey,
-    OMNIBOT_PI_HEADERS: JSON.stringify(config.provider.headers ?? {}),
+    PI_CODING_AGENT_DIR: config.agentDir, CLAWBOT_PI_MODELS_PATH: path,
+    CLAWBOT_PI_MODEL: config.modelId, CLAWBOT_PI_API_KEY: config.apiKey,
+    CLAWBOT_PI_HEADERS: JSON.stringify(config.provider.headers ?? {}),
   }));
   return { document, save, path };
 }
@@ -40,17 +40,17 @@ test("launch identity rejects a shared file replaced between native configuratio
     const config = configFor(root, "http://127.0.0.1:1");
     const file = catalogFile(config);
     const env = {
-      PI_CODING_AGENT_DIR: config.agentDir, OMNIBOT_PI_MODELS_PATH: file.path,
-      OMNIBOT_PI_MODEL: config.modelId, OMNIBOT_PI_API_KEY: config.apiKey,
-      OMNIBOT_PI_PROVIDER_ID: "provider-a", OMNIBOT_PI_PROVIDER_REVISION: "7",
-      OMNIBOT_PI_PROVIDER_API: "openai-completions", OMNIBOT_PI_PROVIDER_BASE_URL: "http://127.0.0.1:1/v1",
+      PI_CODING_AGENT_DIR: config.agentDir, CLAWBOT_PI_MODELS_PATH: file.path,
+      CLAWBOT_PI_MODEL: config.modelId, CLAWBOT_PI_API_KEY: config.apiKey,
+      CLAWBOT_PI_PROVIDER_ID: "provider-a", CLAWBOT_PI_PROVIDER_REVISION: "7",
+      CLAWBOT_PI_PROVIDER_API: "openai-completions", CLAWBOT_PI_PROVIDER_BASE_URL: "http://127.0.0.1:1/v1",
     };
     assert.equal(readLaunchConfig(env).capabilityIdentity?.providerProfileId, "provider-a");
     for (const mismatch of [
-      { OMNIBOT_PI_PROVIDER_ID: "provider-b" }, { OMNIBOT_PI_PROVIDER_REVISION: "8" },
-      { OMNIBOT_PI_PROVIDER_API: "openai-responses" }, { OMNIBOT_PI_PROVIDER_BASE_URL: "https://other.invalid/v1" },
+      { CLAWBOT_PI_PROVIDER_ID: "provider-b" }, { CLAWBOT_PI_PROVIDER_REVISION: "8" },
+      { CLAWBOT_PI_PROVIDER_API: "openai-responses" }, { CLAWBOT_PI_PROVIDER_BASE_URL: "https://other.invalid/v1" },
     ]) assert.throws(() => readLaunchConfig({ ...env, ...mismatch }), /configuration changed/);
-    assert.throws(() => readLaunchConfig({ ...env, OMNIBOT_PI_PROVIDER_REVISION: undefined }), /Incomplete/);
+    assert.throws(() => readLaunchConfig({ ...env, CLAWBOT_PI_PROVIDER_REVISION: undefined }), /Incomplete/);
   } finally { rmSync(root, { recursive: true, force: true }); }
 });
 
@@ -59,14 +59,14 @@ test("session load refreshes its model capabilities through Pi without replacing
   let file!: ReturnType<typeof catalogFile>;
   const host = await harness(provider.url, { configure(config) {
     file = catalogFile(config, (document) => {
-      for (const model of document.providers.omnibot.models) model.reasoning = false;
+      for (const model of document.providers.clawbot.models) model.reasoning = false;
     });
   } });
   try {
     const session = await host.newSession();
     assert.deepEqual(levels(session), ["off"]);
     await host.prompt(session.sessionId, "preserve-history");
-    for (const model of file.document.providers.omnibot.models!) {
+    for (const model of file.document.providers.clawbot.models!) {
       model.reasoning = true;
       model.thinkingLevelMap = { ...deepSeekLevels };
     }
@@ -113,7 +113,7 @@ test("refreshing another session cannot change an active prompt's model or tool 
     await host.remote.request(methods.agent.session.setConfigOption, { sessionId: a.sessionId, configId: "thought_level", value: "low" });
     const prompt = host.prompt(a.sessionId, "hold-a");
     await started.promise;
-    file.document.providers.omnibot.models![0].thinkingLevelMap = { ...deepSeekLevels, low: "high" };
+    file.document.providers.clawbot.models![0].thinkingLevelMap = { ...deepSeekLevels, low: "high" };
     file.save();
     await assert.rejects(host.remote.request(methods.agent.session.load, {
       sessionId: a.sessionId, cwd: host.root, mcpServers: [],
@@ -138,25 +138,25 @@ test("foreign catalogs are ignored and refreshed file headers cannot replace pro
     const session = await host.newSession();
     const original = structuredClone(file.document);
     const variants = [
-      (document: any) => { document._meta.omnibot.providerProfileId = "provider-b"; },
-      (document: any) => { document._meta.omnibot.providerRevision++; },
-      (document: any) => { document.providers.omnibot.baseUrl = "https://other.invalid/v1"; },
-      (document: any) => { document.providers.omnibot.api = "openai-responses"; },
+      (document: any) => { document._meta.clawbot.providerProfileId = "provider-b"; },
+      (document: any) => { document._meta.clawbot.providerRevision++; },
+      (document: any) => { document.providers.clawbot.baseUrl = "https://other.invalid/v1"; },
+      (document: any) => { document.providers.clawbot.api = "openai-responses"; },
       (document: any) => { delete document._meta; },
     ];
     for (const change of variants) {
       const foreign = structuredClone(original);
-      foreign.providers.omnibot.models![0].reasoning = false;
+      foreign.providers.clawbot.models![0].reasoning = false;
       change(foreign);
       writeFileSync(file.path, JSON.stringify(foreign));
       const loaded = await host.remote.request(methods.agent.session.load, { sessionId: session.sessionId, cwd: host.root, mcpServers: [] });
       assert.deepEqual(levels(loaded), levels(session));
       assert.equal(thinking(loaded).currentValue, "high");
     }
-    file.document.providers.omnibot.models![0].thinkingLevelMap = { ...deepSeekLevels };
-    file.document.providers.omnibot.headers = { Authorization: "Bearer file-provider-secret" };
-    file.document.providers.omnibot.models![0].headers = { "X-Fixture": "file-model-secret" };
-    file.document.providers.omnibot.apiKey = "file-key";
+    file.document.providers.clawbot.models![0].thinkingLevelMap = { ...deepSeekLevels };
+    file.document.providers.clawbot.headers = { Authorization: "Bearer file-provider-secret" };
+    file.document.providers.clawbot.models![0].headers = { "X-Fixture": "file-model-secret" };
+    file.document.providers.clawbot.apiKey = "file-key";
     file.save();
     await host.remote.request(methods.agent.session.load, { sessionId: session.sessionId, cwd: host.root, mcpServers: [] });
     await host.prompt(session.sessionId, "check credentials");
@@ -173,11 +173,11 @@ test("invalid same-provider catalogs fail without damaging the existing session 
     const session = await host.newSession();
     const original = structuredClone(file.document);
     const missing = structuredClone(original);
-    missing.providers.omnibot.models = missing.providers.omnibot.models!.slice(1);
+    missing.providers.clawbot.models = missing.providers.clawbot.models!.slice(1);
     for (const [content, error] of [
       [JSON.stringify(missing), /unavailable/],
       ["{", /JSON|Expected/],
-      [JSON.stringify({ ...original, providers: { omnibot: { ...original.providers.omnibot, models: null } } }), /model catalog/],
+      [JSON.stringify({ ...original, providers: { clawbot: { ...original.providers.clawbot, models: null } } }), /model catalog/],
     ] as const) {
       writeFileSync(file.path, content);
       await assert.rejects(host.remote.request(methods.agent.session.load, { sessionId: session.sessionId, cwd: host.root, mcpServers: [] }), error);
@@ -246,7 +246,7 @@ test("a registry failure rolls back the catalog before another session operation
   const session = await PiAcpSession.create(SessionManager.inMemory(root), config, client, []);
   const originalRegister = ModelRuntime.prototype.registerProvider;
   try {
-    file.document.providers.omnibot.models![0].name = "fail-after-registration";
+    file.document.providers.clawbot.models![0].name = "fail-after-registration";
     file.save();
     ModelRuntime.prototype.registerProvider = function (this: ModelRuntime, id, registration) {
       originalRegister.call(this, id, registration);

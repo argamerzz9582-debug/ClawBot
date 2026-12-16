@@ -6,7 +6,7 @@ import 'package:ui/core/router/go_router_manager.dart';
 import 'package:ui/l10n/legacy_text_localizer.dart';
 import 'package:ui/services/embedded_terminal_preparation_service.dart';
 import 'package:ui/theme/theme_context.dart';
-import 'package:ui/widgets/omni_glass.dart';
+import 'package:ui/widgets/clawbot_glass.dart';
 
 /// Observes the native installation without owning its work or blocking routes.
 class StartupEnvironmentNotice extends StatefulWidget {
@@ -55,7 +55,7 @@ class _StartupEnvironmentNoticeState extends State<StartupEnvironmentNotice> {
   @override
   Widget build(BuildContext context) {
     final locale = Localizations.localeOf(context);
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     final rawError = _preparation.snapshot?.error?.trim();
     final localizedError = rawError != null && rawError.isNotEmpty
         ? LegacyTextLocalizer.localize(rawError, locale: locale)
@@ -80,7 +80,7 @@ class _StartupEnvironmentNoticeState extends State<StartupEnvironmentNotice> {
                   constraints: const BoxConstraints(maxWidth: 560),
                   child: Semantics(
                     liveRegion: true,
-                    child: OmniGlassCard(
+                    child: ClawBotGlassCard(
                       key: const ValueKey('startup-environment-failure'),
                       padding: const EdgeInsets.fromLTRB(16, 12, 8, 12),
                       child: Row(
@@ -92,7 +92,7 @@ class _StartupEnvironmentNoticeState extends State<StartupEnvironmentNotice> {
                               children: [
                                 Text(
                                   LegacyTextLocalizer.localize(
-                                    '系统安装失败',
+                                    'System installation failed',
                                     locale: locale,
                                   ),
                                   style: TextStyle(
@@ -123,7 +123,7 @@ class _StartupEnvironmentNoticeState extends State<StartupEnvironmentNotice> {
                             onPressed: () => unawaited(_preparation.retry()),
                             child: Text(
                               LegacyTextLocalizer.localize(
-                                '重试安装',
+                                'Retry the installation.',
                                 locale: locale,
                               ),
                             ),
@@ -135,7 +135,7 @@ class _StartupEnvironmentNoticeState extends State<StartupEnvironmentNotice> {
                               LucideIcons.x,
                               size: 18,
                               semanticLabel: LegacyTextLocalizer.localize(
-                                '关闭',
+                                'Dismiss',
                                 locale: locale,
                               ),
                             ),

@@ -6,7 +6,7 @@ import 'package:ui/theme/app_colors.dart';
 import 'package:ui/theme/theme_context.dart';
 import 'package:ui/utils/ui.dart';
 import 'package:ui/widgets/common_app_bar.dart';
-import 'package:ui/widgets/omni_adaptive_layout.dart';
+import 'package:ui/widgets/clawbot_adaptive_layout.dart';
 
 class PermissionGuideDetailPage extends StatefulWidget {
   final String type;
@@ -43,13 +43,13 @@ class _PermissionGuideDetailPageState extends State<PermissionGuideDetailPage> {
   Widget build(BuildContext context) {
     if (_topic == null) {
       return Scaffold(
-        backgroundColor: context.omniPalette.pageBackground,
-        appBar: const CommonAppBar(title: '权限指南', primary: true),
+        backgroundColor: context.clawbotPalette.pageBackground,
+        appBar: const CommonAppBar(title: 'Permissions guide', primary: true),
         body: const SafeArea(
           top: false,
           child: Center(
             child: Text(
-              '未找到对应的权限指南',
+              'The corresponding permission guide was not found',
               style: TextStyle(
                 color: AppColors.text,
                 fontSize: 16,
@@ -69,12 +69,12 @@ class _PermissionGuideDetailPageState extends State<PermissionGuideDetailPage> {
         .toList(growable: false);
 
     return Scaffold(
-      backgroundColor: context.omniPalette.pageBackground,
+      backgroundColor: context.clawbotPalette.pageBackground,
       appBar: CommonAppBar(title: topic.title, primary: true),
       body: SafeArea(
         top: false,
         bottom: false,
-        child: OmniContentWidth(
+        child: ClawBotContentWidth(
           child: ListView(
             padding: edgeToEdgeScrollPadding(
               context,
@@ -125,7 +125,7 @@ class _PermissionGuideDetailPageState extends State<PermissionGuideDetailPage> {
       bottomNavigationBar: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          OmniContentWidth(
+          ClawBotContentWidth(
             child: SafeArea(
               minimum: const EdgeInsets.fromLTRB(16, 0, 16, 16),
               child: FilledButton(
@@ -138,7 +138,7 @@ class _PermissionGuideDetailPageState extends State<PermissionGuideDetailPage> {
                 ),
                 onPressed: _openSystemSettings,
                 child: const Text(
-                  '我已了解，去设置',
+                  'I know, set it up.',
                   style: TextStyle(
                     color: Colors.white,
                     fontSize: 15,
@@ -209,7 +209,7 @@ class _PermissionGuideDetailPageState extends State<PermissionGuideDetailPage> {
                     borderRadius: BorderRadius.circular(999),
                   ),
                   child: Text(
-                    '机型参考：${brandInfo.name} · ${brandInfo.osLabel}',
+                    'Model reference: ${brandInfo.name} · ${brandInfo.osLabel}',
                     style: const TextStyle(
                       color: AppColors.text,
                       fontSize: 12,
@@ -289,7 +289,7 @@ class _PermissionGuideDetailPageState extends State<PermissionGuideDetailPage> {
                     color: const Color(0xFFF4F7FC),
                     alignment: Alignment.center,
                     child: const Text(
-                      '示意图暂不可用',
+                      'The diagram is temporarily unavailable.',
                       style: TextStyle(color: AppColors.text70, fontSize: 12),
                     ),
                   );
@@ -326,7 +326,7 @@ class _PermissionGuideDetailPageState extends State<PermissionGuideDetailPage> {
       if (!mounted) {
         return;
       }
-      showToast('打开系统设置失败', type: ToastType.error);
+      showToast('Failed to open the system setting', type: ToastType.error);
     }
   }
 }

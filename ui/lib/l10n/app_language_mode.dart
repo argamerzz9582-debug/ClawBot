@@ -2,7 +2,6 @@ import 'dart:ui';
 
 enum AppLanguageMode {
   system('system'),
-  zhHans('zhHans'),
   en('en'),
   ptBr('ptBr'),
   ar('ar');
@@ -13,6 +12,12 @@ enum AppLanguageMode {
 
   static AppLanguageMode fromStorageValue(String? raw) {
     final normalized = raw?.trim();
+    // Releases with a Simplified Chinese option stored `zhHans`. English is
+    // now canonical, so upgrade that preference explicitly instead of
+    // silently returning an unsupported locale.
+    if (normalized == 'zhHans' || normalized == 'zh' || normalized == 'zh-CN') {
+      return AppLanguageMode.en;
+    }
     return AppLanguageMode.values.firstWhere(
       (mode) => mode.storageValue == normalized,
       orElse: () => AppLanguageMode.system,
@@ -34,8 +39,7 @@ class ResolvedAppLocale {
   bool get isEnglish => locale.languageCode == 'en';
   bool get isPortuguese => locale.languageCode == 'pt';
   bool get isArabic => locale.languageCode == 'ar';
-  bool get isChinese => locale.languageCode == 'zh';
-  String get brandName => isChinese ? '小万' : 'Omnibot';
+  String get brandName => 'ClawBot';
 }
 
 ResolvedAppLocale resolveAppLocale({
@@ -45,7 +49,6 @@ ResolvedAppLocale resolveAppLocale({
   final normalizedSystemLocale = _normalizeSupportedLocale(systemLocale);
   final resolvedLocale = switch (mode) {
     AppLanguageMode.system => normalizedSystemLocale,
-    AppLanguageMode.zhHans => const Locale('zh', 'CN'),
     AppLanguageMode.en => const Locale('en', 'US'),
     AppLanguageMode.ptBr => const Locale('pt', 'BR'),
     AppLanguageMode.ar => const Locale('ar'),
@@ -59,15 +62,11 @@ ResolvedAppLocale resolveAppLocale({
 }
 
 Locale _normalizeSupportedLocale(Locale locale) {
-  final language = locale.languageCode.toLowerCase();
-  if (language == 'zh') {
-    return const Locale('zh', 'CN');
-  }
-  if (language == 'pt') {
-    return const Locale('pt', 'BR');
-  }
-  if (language == 'ar') {
-    return const Locale('ar');
-  }
-  return const Locale('en', 'US');
+  return switch (locale.languageCode.toLowerCase()) {
+    'pt' => const Locale('pt', 'BR'),
+    'ar' => const Locale('ar'),
+    // Chinese and every other unsupported system language use English UI;
+    // user/model content still retains CJK font fallback.
+    _ => const Locale('en', 'US'),
+  };
 }

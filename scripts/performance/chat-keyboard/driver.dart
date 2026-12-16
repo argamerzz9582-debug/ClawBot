@@ -4,7 +4,7 @@ import 'dart:io';
 
 import 'package:vm_service/vm_service_io.dart';
 
-const _package = 'cn.com.omnimind.bot.keyboardperf';
+const _package = 'com.clawbot.ai.keyboardperf';
 
 Future<void> main(List<String> args) async {
   final options = <String, String>{};
@@ -87,13 +87,13 @@ Future<void> main(List<String> args) async {
       final state = await vm.getVM();
       final isolate = state.isolates!.firstWhere((i) => i.name == 'main');
       final details = await vm.getIsolate(isolate.id!);
-      if (!(details.extensionRPCs ?? []).contains('ext.omnibot.keyboardPerf')) {
+      if (!(details.extensionRPCs ?? []).contains('ext.clawbot.keyboardPerf')) {
         throw StateError('The current process is missing the keyboard probe');
       }
       Future<Map<String, dynamic>> call(Map<String, String> parameters) async {
         final response = await vm
             .callServiceExtension(
-              'ext.omnibot.keyboardPerf',
+              'ext.clawbot.keyboardPerf',
               isolateId: isolate.id,
               args: parameters,
             )

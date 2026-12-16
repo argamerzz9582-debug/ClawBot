@@ -3,11 +3,11 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:ui/l10n/legacy_text_localizer.dart';
 import 'package:ui/services/app_background_service.dart';
 import 'package:ui/theme/app_theme.dart';
-import 'package:ui/theme/omni_theme_palette.dart';
+import 'package:ui/theme/clawbot_theme_palette.dart';
 import 'package:ui/widgets/app_background_widgets.dart';
 
 void main() {
-  setUp(() => LegacyTextLocalizer.setResolvedLocale(const Locale('zh')));
+  setUp(() => LegacyTextLocalizer.setResolvedLocale(const Locale('en')));
   tearDown(LegacyTextLocalizer.clearResolvedLocale);
   TestWidgetsFlutterBinding.ensureInitialized();
 
@@ -47,7 +47,7 @@ void main() {
       find.byKey(const ValueKey('app-background-preview-chat')),
       findsOneWidget,
     );
-    expect(find.textContaining('聊天 ·'), findsOneWidget);
+    expect(find.textContaining('Chat ·'), findsOneWidget);
 
     await tester.pumpWidget(
       const MaterialApp(
@@ -70,7 +70,7 @@ void main() {
       find.byKey(const ValueKey('app-background-preview-workspace')),
       findsOneWidget,
     );
-    expect(find.textContaining('聊天 ·'), findsNothing);
+    expect(find.textContaining('Chat ·'), findsNothing);
   });
 
   testWidgets('preview drag reports normalized focal point updates', (
@@ -209,13 +209,13 @@ void main() {
       ),
     );
 
-    final titleWidget = tester.widget<Text>(find.text('聊天'));
+    final titleWidget = tester.widget<Text>(find.text('Chat'));
     expect(titleWidget.style?.color, const Color(0xFF1D3E7B));
     expect(
       titleWidget.style?.fontSize,
       closeTo(11 * resolvedChatTextScale(config), 0.01),
     );
-    expect(find.textContaining('聊天 · 自定义颜色'), findsOneWidget);
+    expect(find.textContaining('Chat · Custom Color'), findsOneWidget);
   });
 
   testWidgets('preview uses dark fallback surface in dark mode', (
@@ -263,6 +263,6 @@ void main() {
     );
     final decoration = fallbackSurface.decoration as BoxDecoration;
 
-    expect(decoration.color, OmniThemePalette.dark.previewFallback);
+    expect(decoration.color, ClawBotThemePalette.dark.previewFallback);
   });
 }

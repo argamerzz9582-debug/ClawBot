@@ -24,7 +24,7 @@ jobs:
     timeout-minutes: 10
     env:
       MODELS_DEV_STORAGE: backend
-      OMNIBOT_BACKEND_URL: ${{ vars.OMNIBOT_BACKEND_URL || 'https://omnibot.omnimind.com.cn' }}
+      CLAWBOT_BACKEND_URL: ${{ vars.CLAWBOT_BACKEND_URL || 'https://omnibot.omnimind.com.cn' }}
       APP_UPDATE_WORKER_TOKEN: ${{ secrets.APP_UPDATE_WORKER_TOKEN }}
       MODELS_DEV_UPSTREAM_URL: https://models.dev/api.json
       MODELS_DEV_R2_PREFIX: metadata/models-dev
@@ -68,7 +68,7 @@ jobs:
             --retry 3 \
             --retry-all-errors \
             --output "${RUNNER_TEMP}/models-dev-public.json" \
-            "${OMNIBOT_BACKEND_URL%/}/catalog/models-dev/api.json"
+            "${CLAWBOT_BACKEND_URL%/}/catalog/models-dev/api.json"
           node -e '
             const fs = require("node:fs");
             const value = JSON.parse(fs.readFileSync(process.argv[1], "utf8"));

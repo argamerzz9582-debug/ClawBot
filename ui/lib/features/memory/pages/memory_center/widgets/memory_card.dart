@@ -19,7 +19,7 @@ class MemoryCard extends StatelessWidget {
   final VoidCallback? onDelete;
   final VoidCallback? onLongPress;
 
-  // 选择模式相关
+  // Selection mode related
   final bool isSelectionMode;
   final bool isSelected;
 
@@ -42,23 +42,23 @@ class MemoryCard extends StatelessWidget {
     this.isSelected = false,
   }) : super(key: key);
 
-  /// 移除markdown语法标记，只保留纯文本
+  /// Remove the markdown syntax mark and keep only plain text
   String _stripMarkdown(String text) {
     String result = text;
 
-    // 移除代码块标记 (```code```) - 需要先处理代码块，避免干扰其他规则
+    // Remove the block tag (```code```) - needs to work with the block first to avoid interfering with other rules
     result = result.replaceAll(RegExp(r'```[\s\S]*?```'), '');
 
-    // 移除行内代码标记 (`code`) - 提取代码内容
+    // Remove in-line code tagging (`code`) - extracts code content
     result = result.replaceAllMapped(
       RegExp(r'`([^`]+)`'),
       (match) => match.group(1) ?? '',
     );
 
-    // 移除标题标记 (# ## ### 等)
+    // Remove the title tag (#############################################
     result = result.replaceAll(RegExp(r'^#{1,6}\s+', multiLine: true), '');
 
-    // 移除粗体标记 (**text** 或 __text__)
+    // Remove bold tags (**text** or __text__)
     result = result.replaceAllMapped(
       RegExp(r'\*\*([^*]+)\*\*'),
       (match) => match.group(1) ?? '',
@@ -68,7 +68,7 @@ class MemoryCard extends StatelessWidget {
       (match) => match.group(1) ?? '',
     );
 
-    // 移除斜体标记 (*text* 或 _text_)
+    // Remove the italic tag (*text* or _text_)
     result = result.replaceAllMapped(
       RegExp(r'\*([^*]+)\*'),
       (match) => match.group(1) ?? '',
@@ -78,40 +78,40 @@ class MemoryCard extends StatelessWidget {
       (match) => match.group(1) ?? '',
     );
 
-    // 移除删除线标记 (~~text~~)
+    // Remove the strikethrough tag (~~text~~)
     result = result.replaceAllMapped(
       RegExp(r'~~([^~]+)~~'),
       (match) => match.group(1) ?? '',
     );
 
-    // 移除链接标记 [text](url)
+    // Remove the link tag [text](url)
     result = result.replaceAllMapped(
       RegExp(r'\[([^\]]+)\]\([^\)]+\)'),
       (match) => match.group(1) ?? '',
     );
 
-    // 移除图片标记 ![alt](url)
+    // Remove the image tag![alt](url)
     result = result.replaceAllMapped(
       RegExp(r'!\[([^\]]*)\]\([^\)]+\)'),
       (match) => match.group(1) ?? '',
     );
 
-    // 移除引用标记 (> text)
+    // Remove reference tags (> text)
     result = result.replaceAll(RegExp(r'^>\s+', multiLine: true), '');
 
-    // 移除列表标记 (- item 或 * item 或 + item)
+    // Remove list tags (- item or * item or + item)
     result = result.replaceAll(RegExp(r'^[\-\*\+]\s+', multiLine: true), '');
 
-    // 移除有序列表标记 (1. item)
+    // Remove the ordered list tag (1. item)
     result = result.replaceAll(RegExp(r'^\d+\.\s+', multiLine: true), '');
 
-    // 移除水平分割线 (--- 或 *** 或 ___)
+    // Remove the horizontal segmentation line (-- or *** or ___)
     result = result.replaceAll(RegExp(r'^[\-\*_]{3,}$', multiLine: true), '');
 
-    // 移除多余的空行（连续的换行符替换为单个换行符）
+    // Removes excess empty lines (continuous line-changing characters replaced by a single line changer)
     result = result.replaceAll(RegExp(r'\n{2,}'), '\n');
 
-    // 去除首尾空白
+    // Remove the first blank.
     result = result.trim();
 
     return result;
@@ -129,7 +129,7 @@ class MemoryCard extends StatelessWidget {
   }
 
   Widget _buildCardContent(BuildContext context) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(16),
@@ -246,7 +246,7 @@ class MemoryCard extends StatelessWidget {
                           ),
                           const SizedBox(width: 8),
                         ],
-                        // 时间
+                        // Time
                         Text(
                           time,
                           style: TextStyle(
@@ -288,7 +288,7 @@ class MemoryCard extends StatelessWidget {
                 ),
               ],
 
-              // 选择模式下显示复选框（垂直居中显示）
+              // Select mode to display check box (vertical center display)
               if (isSelectionMode) ...[
                 const SizedBox(width: 8),
 

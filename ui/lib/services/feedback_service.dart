@@ -46,7 +46,7 @@ class FeedbackService {
           );
 
   static const apiUrl = String.fromEnvironment(
-    'OMNIBOT_FEEDBACK_API_URL',
+    'CLAWBOT_FEEDBACK_API_URL',
     defaultValue: 'https://omnibot.omnimind.com.cn/api/feedback',
   );
   static const maxFiles = 5;

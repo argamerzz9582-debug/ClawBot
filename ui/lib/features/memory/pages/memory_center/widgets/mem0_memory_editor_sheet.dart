@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:ui/widgets/omni_glass.dart';
+import 'package:ui/widgets/clawbot_glass.dart';
 import 'package:ui/theme/app_colors.dart';
 import 'package:ui/theme/app_text_styles.dart';
 import 'package:ui/theme/theme_context.dart';
@@ -83,14 +83,14 @@ class _Mem0MemoryEditorSheetState extends State<Mem0MemoryEditorSheet> {
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     final bottomInset = MediaQuery.of(context).viewInsets.bottom;
     final memoryLength = _memoryController.text.trim().length;
     final overLimit = memoryLength > _maxMemoryLength;
 
     return Padding(
       padding: EdgeInsets.only(bottom: bottomInset),
-      child: OmniGlassSheet(
+      child: ClawBotGlassSheet(
         child: SafeArea(
           top: false,
           child: SingleChildScrollView(

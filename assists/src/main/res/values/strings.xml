@@ -1,6 +1,6 @@
 <resources>
-    <string name="app_name">小万</string>
-    <string name="task_finish">任务完成啦!</string>
-    <string name="task_stop">任务结束啦!</string>
-    <string name="task_error">任务结束!</string>
+    <string name="app_name">ClawBot</string>
+    <string name="task_finish">The mission is done!</string>
+    <string name="task_stop">The mission is over!</string>
+    <string name="task_error">The mission is over!</string>
 </resources>

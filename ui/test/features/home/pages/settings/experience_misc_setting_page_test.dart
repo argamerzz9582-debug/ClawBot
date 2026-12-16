@@ -13,7 +13,7 @@ import 'package:ui/theme/app_theme.dart';
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  const assistChannel = MethodChannel('cn.com.omnimind.bot/AssistCoreEvent');
+  const assistChannel = MethodChannel('com.clawbot.ai/AssistCoreEvent');
 
   setUp(() async {
     SharedPreferences.setMockInitialValues(<String, Object>{});
@@ -43,7 +43,7 @@ void main() {
       await tester.pumpWidget(
         ProviderScope(
           child: MaterialApp(
-            locale: const Locale('zh'),
+            locale: const Locale('en'),
             theme: AppTheme.lightTheme,
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
@@ -53,11 +53,11 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      expect(find.text('首页设置'), findsOneWidget);
+      expect(find.text('Home Settings'), findsOneWidget);
       expect(find.byIcon(LucideIcons.house), findsOneWidget);
 
       await tester.scrollUntilVisible(
-        find.text('振动反馈'),
+        find.text('Vibration Feedback'),
         400,
         scrollable: find.byType(Scrollable).first,
       );
@@ -77,7 +77,7 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         child: MaterialApp(
-          locale: const Locale('zh'),
+          locale: const Locale('en'),
           theme: AppTheme.lightTheme,
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
@@ -87,14 +87,14 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    final title = find.text('仅显示近7天会话');
+    final title = find.text('Show Only Recent 7-Day Conversations');
     expect(title, findsOneWidget);
     final tile = find.ancestor(of: title, matching: find.byType(InkWell));
     final toggle = find.descendant(
       of: tile,
-      matching: find.byType(OmniSettingsSwitch),
+      matching: find.byType(ClawBotSettingsSwitch),
     );
-    expect(tester.widget<OmniSettingsSwitch>(toggle).value, isFalse);
+    expect(tester.widget<ClawBotSettingsSwitch>(toggle).value, isFalse);
 
     await tester.tap(toggle);
     await tester.pumpAndSettle();
@@ -103,6 +103,6 @@ void main() {
       StorageService.getBool(StorageService.kRecentConversationsOnlyEnabledKey),
       isTrue,
     );
-    expect(tester.widget<OmniSettingsSwitch>(toggle).value, isTrue);
+    expect(tester.widget<ClawBotSettingsSwitch>(toggle).value, isTrue);
   });
 }

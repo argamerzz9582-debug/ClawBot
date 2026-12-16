@@ -1,0 +1,126 @@
+package com.clawbot.ai.mcp
+
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
+import org.junit.Test
+import kotlinx.coroutines.runBlocking
+
+class AndroidDeviceMcpServerTest {
+    @Test
+    fun `public MCP surface exposes Android device tools only`() {
+        assertTrue(
+            AndroidDeviceMcpServer.publicToolNames.containsAll(
+                setOf(
+                    "run_gui",
+                    "run_function",
+                    "list_functions",
+                    "register_function",
+                    "context_apps_query",
+                    "file_transfer",
+                    "schedule_task_create",
+                    "schedule_task_list",
+                    "schedule_task_update",
+                    "schedule_task_delete",
+                    "alarm_reminder_create",
+                    "alarm_reminder_list",
+                    "alarm_reminder_delete",
+                    "calendar_list",
+                    "calendar_event_create",
+                    "calendar_event_list",
+                    "calendar_event_update",
+                    "calendar_event_delete",
+                    "context_capabilities",
+                    "contacts_query",
+                    "contacts_create",
+                    "contacts_update",
+                    "contacts_delete",
+                    "context_notifications_query",
+                    "context_app_usage_query",
+                    "context_location_get",
+                    "context_media_query",
+                    "context_documents_query",
+                    "context_file_import",
+                    "context_sms_query",
+                    "context_call_log_query",
+                    "context_environment_get",
+                ),
+            ),
+        )
+        assertFalse(AndroidDeviceMcpServer.publicToolNames.any { it in setOf(
+            "context_time_now",
+            "browser_use",
+            "file_read",
+            "file_write",
+            "file_edit",
+            "file_list",
+            "file_search",
+            "file_stat",
+            "file_move",
+            "skills_list",
+            "skills_read",
+            "music_playback_control",
+            "memory_search",
+            "memory_write_daily",
+            "memory_upsert_longterm",
+            "memory_rollup_day",
+            "memory_load",
+            "subagent_dispatch",
+        ) })
+        assertFalse(AndroidDeviceMcpServer.publicToolNames.any { it.startsWith("device_") })
+        assertTrue(AndroidDeviceMcpServer.MCP_INSTRUCTIONS.contains("Android device"))
+        assertFalse(AndroidDeviceMcpServer.MCP_INSTRUCTIONS.contains("browser/internet"))
+    }
+
+    @Test
+    fun `missing default plugin explains how to enable phone control`() = runBlocking {
+        var message = ""
+        try {
+            AndroidDeviceMcpServer.requireDefaultPluginEnabled(
+                isEnabled = { false },
+                inspect = { null },
+            )
+        } catch (error: IllegalStateException) {
+            message = error.message.orEmpty()
+        }
+
+        assertTrue(message.contains("Plugin Market"))
+        assertTrue(message.contains("Install and enable"))
+    }
+
+    @Test
+    fun `disabled installed default plugin explains how to enable it`() = runBlocking {
+        var message = ""
+        try {
+            AndroidDeviceMcpServer.requireDefaultPluginEnabled(
+                isEnabled = { false },
+                inspect = {
+                    AndroidDeviceMcpServer.DefaultPluginStatus(
+                        installed = true,
+                        enabled = false,
+                    )
+                },
+            )
+        } catch (error: IllegalStateException) {
+            message = error.message.orEmpty()
+        }
+
+        assertTrue(message.contains("Enable the plugin"))
+        assertTrue(message.contains("accessibility service"))
+    }
+
+    @Test
+    fun `ready runtime skips plugin inspection`() = runBlocking {
+        var inspectionCount = 0
+
+        AndroidDeviceMcpServer.requireDefaultPluginEnabled(
+            isEnabled = { true },
+            inspect = {
+                inspectionCount += 1
+                null
+            },
+        )
+
+        assertEquals(0, inspectionCount)
+    }
+}

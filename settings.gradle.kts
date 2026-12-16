@@ -12,7 +12,7 @@ pluginManagement {
     }
 }
 dependencyResolutionManagement {
-    // PREFER_PROJECT 避免 Flutter 等插件在 build.gradle 里添加仓库时刷屏警告
+    // PREFER_PROJECT Avoid Flutter and other plug-ins to add a repository in build.gradle when the screen warning
     repositoriesMode.set(RepositoriesMode.PREFER_PROJECT)
     val storageUrl: String = System.getenv("FLUTTER_STORAGE_BASE_URL") ?: "https://storage.googleapis.com"
 
@@ -27,12 +27,12 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "OmnibotApp"
+rootProject.name = "ClawBot"
 include(":app")
 include(":accessibility")
 include(":assists")
 include(":androidgui")
-include(":omniflow-android")
+include(":clawbot-flow-android")
 val filePath = settingsDir.toString() + "/ui/.android/include_flutter.groovy"
 apply(from = File(filePath))
 

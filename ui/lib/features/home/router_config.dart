@@ -23,11 +23,11 @@ import 'pages/settings/workspace_memory_setting_page.dart';
 import 'pages/settings/background_setting_page.dart';
 import 'pages/settings/experience_misc_setting_page.dart';
 import 'pages/settings/home_setting_page.dart';
-import 'pages/settings/open_with_omnibot_setting_page.dart';
+import 'pages/settings/open_with_clawbot_setting_page.dart';
 import 'pages/settings/storage_usage_page.dart';
 import 'pages/settings/web_tools_setting_page.dart';
-import 'pages/omnibot_workspace/omnibot_artifact_preview_page.dart';
-import 'pages/omnibot_workspace/omnibot_workspace_page.dart';
+import 'pages/clawbot_workspace/clawbot_artifact_preview_page.dart';
+import 'pages/clawbot_workspace/clawbot_workspace_page.dart';
 import 'pages/webview/webview_page.dart';
 import 'pages/settings/settings_page.dart';
 import 'pages/tools/tools_page.dart';
@@ -36,7 +36,7 @@ import 'pages/skill_store/skill_store_page.dart';
 import 'pages/plugin_market/plugin_market_page.dart';
 import 'pages/plugin_market/plugin_detail_page.dart';
 
-import 'package:ui/models/omni_plugin_item.dart';
+import 'package:ui/models/clawbot_plugin_item.dart';
 
 import 'pages/termux_setting/termux_setting_page.dart';
 import 'pages/scene_model_setting/scene_model_setting_page.dart';
@@ -66,7 +66,7 @@ List<GoRoute> homeRoutes = [
     builder: (context, state) => const SizedBox.shrink(),
   ),
 
-  // 聊天页
+  // Chat page
   GoRoute(
     path: '/home/chat',
     name: 'home/chat',
@@ -77,7 +77,7 @@ List<GoRoute> homeRoutes = [
     },
   ),
 
-  // 聊天归档页（保留旧路径兼容）
+  // Chat Archive page (reserve old path compatibility)
   GoRoute(
     path: '/home/chat_history',
     name: 'home/chat_history',
@@ -127,7 +127,7 @@ List<GoRoute> homeRoutes = [
     builder: (context, state) => const ChatHistoryPage(archivedOnly: true),
   ),
 
-  // 输入框悬浮窗
+  // Input box suspension window
   GoRoute(
     path: '/home/command_overlay',
     name: 'home/command_overlay',
@@ -138,14 +138,14 @@ List<GoRoute> homeRoutes = [
   ),
 
   GoRoute(
-    path: '/home/omnibot_artifact_preview',
-    name: 'home/omnibot_artifact_preview',
+    path: '/home/clawbot_artifact_preview',
+    name: 'home/clawbot_artifact_preview',
     builder: (context, state) {
       final extra = state.extra as Map<String, dynamic>? ?? const {};
-      return OmnibotArtifactPreviewPage(
+      return ClawBotArtifactPreviewPage(
         path: (extra['path'] ?? '').toString(),
         uri: extra['uri']?.toString(),
-        title: (extra['title'] ?? '文件预览').toString(),
+        title: (extra['title'] ?? 'File preview').toString(),
         previewKind: (extra['previewKind'] ?? 'file').toString(),
         mimeType: (extra['mimeType'] ?? 'application/octet-stream').toString(),
         shellPath: extra['shellPath']?.toString(),
@@ -157,11 +157,11 @@ List<GoRoute> homeRoutes = [
   ),
 
   GoRoute(
-    path: '/home/omnibot_workspace',
-    name: 'home/omnibot_workspace',
+    path: '/home/clawbot_workspace',
+    name: 'home/clawbot_workspace',
     builder: (context, state) {
       final extra = state.extra as Map<String, dynamic>? ?? const {};
-      return OmnibotWorkspacePage(
+      return ClawBotWorkspacePage(
         workspacePath: (extra['workspacePath'] ?? '').toString(),
         workspaceId: extra['workspaceId']?.toString(),
         workspaceShellPath: extra['workspaceShellPath']?.toString(),
@@ -169,7 +169,7 @@ List<GoRoute> homeRoutes = [
     },
   ),
 
-  // 授权页
+  // Authorisation page
   GoRoute(
     path: '/home/authorize',
     name: 'home/authorize',
@@ -177,7 +177,7 @@ List<GoRoute> homeRoutes = [
         AuthorizePage(args: state.extra as AuthorizePageArgs?),
   ),
 
-  // 编辑资料页
+  // Editorial information page
   GoRoute(
     path: '/home/edit_profile',
     name: 'home/edit_profile',
@@ -190,7 +190,7 @@ List<GoRoute> homeRoutes = [
     },
   ),
 
-  // Webview通用页面
+  // Webview Universal Page
   GoRoute(
     path: '/webview/webview_page',
     name: 'webview/webview_page',
@@ -208,7 +208,7 @@ List<GoRoute> homeRoutes = [
     },
   ),
 
-  // 设置页
+  // Set up page
   GoRoute(
     path: '/home/settings',
     name: 'home/settings',
@@ -231,7 +231,7 @@ List<GoRoute> homeRoutes = [
     ),
   ),
 
-  // 闹钟设置页
+  // Alarm clock set page
   GoRoute(
     path: '/home/alarm_setting',
     name: 'home/alarm_setting',
@@ -267,8 +267,8 @@ List<GoRoute> homeRoutes = [
     name: 'home/plugin_detail',
     builder: (context, state) => PluginDetailPage(
       pluginId: state.pathParameters['pluginId']?.trim() ?? '',
-      initialPlugin: state.extra is OmniPluginItem
-          ? state.extra! as OmniPluginItem
+      initialPlugin: state.extra is ClawBotPluginItem
+          ? state.extra! as ClawBotPluginItem
           : null,
     ),
   ),
@@ -304,9 +304,9 @@ List<GoRoute> homeRoutes = [
   ),
 
   GoRoute(
-    path: '/home/open_with_omnibot_setting',
-    name: 'home/open_with_omnibot_setting',
-    builder: (context, state) => const OpenWithOmnibotSettingPage(),
+    path: '/home/open_with_clawbot_setting',
+    name: 'home/open_with_clawbot_setting',
+    builder: (context, state) => const OpenWithClawBotSettingPage(),
   ),
 
   GoRoute(
@@ -315,7 +315,7 @@ List<GoRoute> homeRoutes = [
     builder: (context, state) => const StorageUsagePage(),
   ),
 
-  // 模型提供商配置页
+  // Model Provider Configuration Page
   GoRoute(
     path: '/home/model_provider_setting',
     name: 'home/model_provider_setting',
@@ -340,7 +340,7 @@ List<GoRoute> homeRoutes = [
         TermuxSettingPage(focusPackageId: state.uri.queryParameters['focus']),
   ),
 
-  // 应用权限授权页
+  // Application permissions authorization page
   GoRoute(
     path: '/home/authorize_setting',
     name: 'home/authorize_setting',

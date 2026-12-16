@@ -283,7 +283,7 @@ class AccountOverview {
 
 class AccountService {
   static const MethodChannel _channel = MethodChannel(
-    'cn.com.omnimind.bot/account',
+    'com.clawbot.ai/account',
   );
 
   static Future<AccountSessionState> getSessionState() async {

@@ -4,7 +4,7 @@ import 'package:intl/intl.dart';
 import 'package:ui/features/memory/pages/memory_center/widgets/memory_card.dart';
 import '../../../models/memory_model.dart';
 
-/// 通用分组卡片列表（学习和收藏页都能复用）
+/// List of generic grouping cards (both learning and collection pages can be reused)
 class MemoryCardList extends StatelessWidget {
   final List<MemoryCardModel> cards;
   final void Function(int cardId, bool targetStatus)? onToggleFavorite;
@@ -16,7 +16,7 @@ class MemoryCardList extends StatelessWidget {
   final Widget? emptyState;
   final Future<void> Function()? onRefresh;
 
-  // 选择模式相关
+  // Selection mode related
   final bool isSelectionMode;
   final Set<int> selectedCardIds;
   final void Function(int cardId)? onToggleSelection;
@@ -128,40 +128,33 @@ class MemoryCardList extends StatelessWidget {
 
   String _getTimeLabel(String section, int timestamp) {
     final date = DateTime.fromMillisecondsSinceEpoch(timestamp);
-
-    if (section == '今天') {
-      return '今天 ${DateFormat('HH:mm').format(date)}';
-    } else if (section == '昨天') {
-      return '昨天 ${DateFormat('HH:mm').format(date)}';
-    } else {
-      return DateFormat('yyyy/MM/dd HH:mm').format(date);
-    }
+    final time = DateFormat('HH:mm').format(date);
+    return switch (section) {
+      'today' => 'Today $time',
+      'yesterday' => 'Yesterday $time',
+      _ => DateFormat('yyyy/MM/dd HH:mm').format(date),
+    };
   }
 
-  // 按日期分组
+  // Group by semantic date keys; visible labels are formatted separately.
   Map<String, List<MemoryCardModel>> _groupBySection(
     List<MemoryCardModel> cards,
   ) {
     final Map<String, List<MemoryCardModel>> grouped = {};
+    final now = DateTime.now();
+    final today = DateTime(now.year, now.month, now.day);
+    final yesterday = today.subtract(const Duration(days: 1));
     for (final card in cards) {
-      String section = '未知日期';
-      final today = DateTime.now();
-      final cardDate = DateTime.fromMillisecondsSinceEpoch(card.updatedAt);
-      if (cardDate.year == today.year &&
-          cardDate.month == today.month &&
-          cardDate.day == today.day) {
-        section = '今天';
-      }
-      // 如果时间是昨天，分为一组
-      else if (cardDate.year == today.year &&
-          cardDate.month == today.month &&
-          cardDate.day == today.day - 1) {
-        section = '昨天';
-      } else {
-        section = '三天前';
-      }
-      grouped.putIfAbsent(section, () => []).add(card);
+      final updated = DateTime.fromMillisecondsSinceEpoch(card.updatedAt);
+      final cardDay = DateTime(updated.year, updated.month, updated.day);
+      final section = cardDay == today
+          ? 'today'
+          : cardDay == yesterday
+          ? 'yesterday'
+          : 'earlier';
+      grouped.putIfAbsent(section, () => <MemoryCardModel>[]).add(card);
     }
     return grouped;
   }
+
 }

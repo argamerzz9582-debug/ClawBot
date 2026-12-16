@@ -148,9 +148,9 @@ def export_variant(svg_path, infix, export_animators=False):
 
     min_x, min_y, width, height = source.get("viewBox").split()
     for suffix, dark, palette in [
-        ("", False, {"#2C7FEB": "@color/omni_brand_primary_light"}),
+        ("", False, {"#2C7FEB": "@color/clawbot_brand_primary_light"}),
         ("_dark", True, {
-            "#2C7FEB": "@color/omni_brand_primary_dark",
+            "#2C7FEB": "@color/clawbot_brand_primary_dark",
             "#F4F7FB": "#151617",
         }),
     ]:

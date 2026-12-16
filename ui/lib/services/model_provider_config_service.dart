@@ -453,7 +453,7 @@ class ModelAvailabilityCheckResult {
     if (map == null) {
       return const ModelAvailabilityCheckResult(
         available: false,
-        message: '未收到检测结果',
+        message: 'No test results received',
       );
     }
     final rawCode = map['code'];
@@ -472,9 +472,9 @@ class ModelAvailabilityCheckResult {
 
 class ModelProviderConfigService {
   static final _pendingProfileSaves = <String, Future<Map<dynamic, dynamic>?>>{};
-  static const String _kOfficialProfileId = 'omnibot-official-ai';
-  static const String _kOfficialSourceType = 'omnibot_official';
-  static const String _kOfficialProfileName = 'OmniBot 官方 AI';
+  static const String _kOfficialProfileId = 'clawbot-official-ai';
+  static const String _kOfficialSourceType = 'clawbot_official';
+  static const String _kOfficialProfileName = 'ClawBot Official AI';
   static const String _kManualModelIdsKey = 'manual_provider_model_ids_v2';
   static const String _kHiddenChatModelIdsKey =
       'hidden_chat_provider_model_ids_v1';
@@ -947,7 +947,7 @@ class ModelProviderConfigService {
   }) async {
     final normalizedProfileId = _canonicalProfileId(profileId);
     final resolvedProfile = profile ?? await _findProfileById(profileId);
-    final isOfficial = resolvedProfile?.sourceType == 'omnibot_official';
+    final isOfficial = resolvedProfile?.sourceType == 'clawbot_official';
     final manualModelIds = isOfficial
         ? const <String>[]
         : await getManualModelIds(profileId: normalizedProfileId);

@@ -1,8 +1,8 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
-import 'package:ui/widgets/omni_circle_button.dart';
-import 'package:ui/widgets/omni_glass.dart';
+import 'package:ui/widgets/clawbot_circle_button.dart';
+import 'package:ui/widgets/clawbot_glass.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:ui/l10n/legacy_text_localizer.dart';
 import 'package:ui/services/agent_runtime_service.dart';
@@ -14,7 +14,7 @@ Future<String?> showCodexRemoteDirectoryPicker({
   required String remoteBridgeToken,
   String initialPath = '',
 }) {
-  return showOmniGlassBottomSheet<String>(
+  return showClawBotGlassBottomSheet<String>(
     context: context,
     isScrollControlled: true,
     useSafeArea: true,
@@ -52,7 +52,6 @@ class _CodexRemoteDirectoryPickerSheetState
   bool _isLoading = true;
   String? _error;
 
-  bool get _isEnglish => Localizations.localeOf(context).languageCode == 'en';
 
   @override
   void initState() {
@@ -83,7 +82,7 @@ class _CodexRemoteDirectoryPickerSheetState
         _error = listing.ok
             ? null
             : (listing.error ??
-                  (_isEnglish ? 'Failed to read directory' : '读取目录失败'));
+                  ('Failed to read directory'));
       });
     } catch (error) {
       if (!mounted) return;
@@ -104,7 +103,7 @@ class _CodexRemoteDirectoryPickerSheetState
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     final directoryEntries = (_listing?.entries ?? const [])
         .where((entry) => entry.isDirectory)
         .toList(growable: false);
@@ -112,7 +111,7 @@ class _CodexRemoteDirectoryPickerSheetState
 
     return ConstrainedBox(
       constraints: BoxConstraints(maxHeight: maxHeight),
-      child: OmniGlassSheet(
+      child: ClawBotGlassSheet(
         borderRadius: const BorderRadius.vertical(top: Radius.circular(22)),
         child: SafeArea(
           top: false,
@@ -134,7 +133,7 @@ class _CodexRemoteDirectoryPickerSheetState
                   children: [
                     Expanded(
                       child: Text(
-                        _isEnglish ? 'Remote Workspace' : '远程工作目录',
+                        'Remote Workspace',
                         style: TextStyle(
                           color: palette.textPrimary,
                           fontSize: 17,
@@ -142,8 +141,8 @@ class _CodexRemoteDirectoryPickerSheetState
                         ),
                       ),
                     ),
-                    OmniCircleButton(
-                      tooltip: _isEnglish ? 'Close' : '关闭',
+                    ClawBotCircleButton(
+                      tooltip: 'Close',
                       onPressed: () => Navigator.of(context).pop(),
                       icon: LucideIcons.x,
                       foregroundColor: palette.textSecondary,
@@ -158,7 +157,7 @@ class _CodexRemoteDirectoryPickerSheetState
                     Expanded(
                       child: Text(
                         _currentPath.isEmpty
-                            ? (_isEnglish ? 'Bridge default' : 'Bridge 默认目录')
+                            ? 'Bridge default'
                             : _currentPath,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
@@ -170,22 +169,22 @@ class _CodexRemoteDirectoryPickerSheetState
                       ),
                     ),
                     const SizedBox(width: 8),
-                    OmniCircleButton(
-                      tooltip: _isEnglish ? 'Home' : '主目录',
+                    ClawBotCircleButton(
+                      tooltip: 'Home',
                       onPressed: (_listing?.home ?? '').isEmpty || _isLoading
                           ? null
                           : () => unawaited(_loadDirectory(_listing!.home!)),
                       icon: LucideIcons.house,
                     ),
-                    OmniCircleButton(
-                      tooltip: _isEnglish ? 'Parent' : '上级目录',
+                    ClawBotCircleButton(
+                      tooltip: 'Parent',
                       onPressed: (_listing?.parent ?? '').isEmpty || _isLoading
                           ? null
                           : () => unawaited(_loadDirectory(_listing!.parent!)),
                       icon: LucideIcons.arrowUp,
                     ),
-                    OmniCircleButton(
-                      tooltip: _isEnglish ? 'Reload' : '刷新',
+                    ClawBotCircleButton(
+                      tooltip: 'Reload',
                       onPressed: _isLoading
                           ? null
                           : () => unawaited(_loadDirectory(_currentPath)),
@@ -211,7 +210,7 @@ class _CodexRemoteDirectoryPickerSheetState
                       )
                     : directoryEntries.isEmpty
                     ? _DirectoryEmpty(
-                        message: _isEnglish ? 'No subdirectories' : '没有子目录',
+                        message: 'No subdirectories',
                       )
                     : ListView.separated(
                         shrinkWrap: true,
@@ -269,7 +268,7 @@ class _CodexRemoteDirectoryPickerSheetState
                         : _selectCurrentDirectory,
                     icon: const Icon(LucideIcons.check, size: 18),
                     label: Text(
-                      LegacyTextLocalizer.localize('选择此目录'),
+                      LegacyTextLocalizer.localize('Select this directory'),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                     ),
@@ -292,7 +291,7 @@ class _DirectoryError extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     return Center(
       child: Padding(
         padding: const EdgeInsets.all(24),
@@ -314,7 +313,7 @@ class _DirectoryError extends StatelessWidget {
             TextButton.icon(
               onPressed: onRetry,
               icon: const Icon(LucideIcons.refreshCw, size: 17),
-              label: Text(LegacyTextLocalizer.localize('重试')),
+              label: Text(LegacyTextLocalizer.localize('Retry')),
             ),
           ],
         ),
@@ -330,7 +329,7 @@ class _DirectoryEmpty extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     return Center(
       child: Padding(
         padding: const EdgeInsets.all(24),

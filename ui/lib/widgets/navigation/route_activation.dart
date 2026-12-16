@@ -131,7 +131,7 @@ class RouteActivation extends ChangeNotifier {
       if (!ready) continue;
       _landingPending = false;
       developer.Timeline.instantSync(
-        'OmniRoute.loadReady',
+        'ClawBotRoute.loadReady',
         arguments: {'route': _route?.settings.name ?? 'unrouted'},
       );
       return true;

@@ -3,14 +3,14 @@
     <uses-permission android:name="android.permission.VIBRATE" />
 
     <application>
-        <!-- 用于权限请求的透明Activity -->
+        <!-- Transparent Activity for permission requests -->
         <activity
             android:name=".permission.PermissionRequest"
             android:excludeFromRecents="true"
             android:launchMode="singleInstance"
             android:noHistory="true"
             android:taskAffinity=""
-            android:theme="@style/Theme.OmnibotApp.Permission" />
+            android:theme="@style/Theme.ClawBotApp.Permission" />
     </application>
 
 </manifest>

@@ -13,9 +13,9 @@ void main() {
 
   const requestIdentity = 'request-1.request-1-card.mode.1000';
   const requestStorageKey = 'agent_request_response.$requestIdentity';
-  const agentRuntimeChannel = MethodChannel('cn.com.omnimind.bot/AgentRuntime');
+  const agentRuntimeChannel = MethodChannel('com.clawbot.ai/AgentRuntime');
   const assistCoreChannel = MethodChannel(
-    'cn.com.omnimind.bot/AssistCoreEvent',
+    'com.clawbot.ai/AssistCoreEvent',
   );
 
   setUp(() async {
@@ -55,8 +55,8 @@ void main() {
           ),
         ),
       );
-      expect(find.text('允许'), findsNothing);
-      expect(find.text('拒绝'), findsNothing);
+      expect(find.text('Allow'), findsNothing);
+      expect(find.text('Deny'), findsNothing);
     }
   });
 
@@ -83,10 +83,10 @@ void main() {
         expect(find.byType(TextButton), findsNothing);
         expect(
           find.text(switch (status) {
-            'accepted' => '已允许',
-            'declined' => '已拒绝',
-            'submitted' => '已提交',
-            _ => '已过期',
+            'accepted' => 'allowed',
+            'declined' => 'Rejected',
+            'submitted' => 'Submitted',
+            _ => 'Expired',
           }),
           findsOneWidget,
         );
@@ -113,9 +113,9 @@ void main() {
         ),
       );
       expect(find.textContaining('requestId'), findsNothing);
-      expect(find.text('请直接在下方输入回复'), findsNothing);
-      expect(find.text('历史请求，无法继续操作'), findsOneWidget);
-      expect(find.text('已允许'), findsNothing);
+      expect(find.text('Please enter the answer directly below.'), findsNothing);
+      expect(find.text('Historical request — no longer actionable'), findsOneWidget);
+      expect(find.text('allowed'), findsNothing);
     },
   );
 
@@ -135,10 +135,10 @@ void main() {
           ),
         ),
       );
-      expect(find.text('该请求当前无法操作'), findsOneWidget);
+      expect(find.text('This request can no longer be acted on.'), findsOneWidget);
       expect(find.byType(TextButton), findsNothing);
-      expect(find.text('已允许'), findsNothing);
-      expect(find.textContaining('历史'), findsNothing);
+      expect(find.text('allowed'), findsNothing);
+      expect(find.textContaining('Historical request'), findsNothing);
     },
   );
 
@@ -166,7 +166,7 @@ void main() {
         home: Scaffold(body: AgentRequestNotice(cardData: card)),
       ),
     );
-    await tester.tap(find.text('拒绝'));
+    await tester.tap(find.text('Deny'));
     await tester.pumpAndSettle();
     expect(card['status'], 'declined');
     expect(
@@ -179,8 +179,8 @@ void main() {
         home: Scaffold(body: AgentRequestNotice(cardData: Map.of(card))),
       ),
     );
-    expect(find.text('允许'), findsNothing);
-    expect(find.text('拒绝'), findsNothing);
+    expect(find.text('Allow'), findsNothing);
+    expect(find.text('Deny'), findsNothing);
   });
 
   testWidgets('renders requestUserInput options and submits selection', (
@@ -399,7 +399,7 @@ void main() {
 
     expect(find.text('插件详情'), findsOneWidget);
     expect(find.textContaining('请提供插件名称和用途'), findsOneWidget);
-    expect(find.textContaining('可选：Android 插件'), findsOneWidget);
+    expect(find.textContaining('Options: Android 插件'), findsOneWidget);
     expect(find.text('The agent needs your input.'), findsNothing);
     expect(find.byType(TextField), findsNothing);
   });

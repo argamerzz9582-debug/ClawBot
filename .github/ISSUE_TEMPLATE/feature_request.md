@@ -1,33 +1,33 @@
 ---
-name: 功能请求
-about: 提出一个新功能或优化建议
+name: Feature request
+about: Suggest a new feature or improvement
 title: "[Feature] "
 labels: ["enhancement"]
 assignees: []
 ---
 
-## 背景与动机
+## Background and Motivation
 
-<!-- 你遇到了什么问题，为什么需要这个功能 -->
+<!-- What problems do you have and why do you need this feature? -->
 
-## 期望方案
+## The expected programme
 
-<!-- 描述你希望的功能表现、交互或接口 -->
+<!-- Describe the function representation, interaction, or interface you want -->
 
-## 可选替代方案
+## Alternatives can be selected
 
-<!-- 你考虑过的其他方案（如有） -->
+<!-- Other programs you have considered (if any) -->
 
-## 影响范围
+## Scope of impact
 
-<!-- 可能影响的模块，例如 app/ui/assists/baselib 等 -->
+<!-- Possible modules, such as app/ui/assists/baselib, etc. -->
 
-## 验收标准（可选）
+## Acceptance criteria (optional)
 
 1. 
 2. 
 3. 
 
-## 补充信息
+## Additional information
 
-<!-- 相关截图、参考链接、设计稿、日志等 -->
+<!-- Related screenshots, reference links, design drafts, logs, etc. -->

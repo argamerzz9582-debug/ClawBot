@@ -77,7 +77,7 @@ class AcpExtensionRegistry {
       }
 
       // The shared namespace is kept for backwards compatibility with the
-      // Xiaowan ACP bridge.  It is still just one registered extension from
+      // ClawBot ACP bridge.  It is still just one registered extension from
       // the reducer's point of view, not a page-specific Harness branch.
       if (_isSharedPresentationNamespace(namespace)) {
         _mergeIfAbsent(presentation, payload);
@@ -101,8 +101,8 @@ class AcpExtensionRegistry {
       RegExp(r'[^a-z0-9]'),
       '',
     );
-    return normalized == 'cncomomnimindagent' ||
-        normalized == 'omnimindagent' ||
+    return normalized == 'comclawbotaiagent' ||
+        normalized == 'clawbotagent' ||
         normalized == 'acppresentation';
   }
 

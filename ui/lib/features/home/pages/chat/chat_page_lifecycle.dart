@@ -5,7 +5,7 @@ ConversationThreadTarget _newThreadTargetForConversationMode(
 ) {
   return ConversationThreadTarget.newConversation(
     mode: mode,
-    agentId: _kXiaowanAcpAgentId,
+    agentId: _kClawBotAcpAgentId,
     requestKey: DateTime.now().microsecondsSinceEpoch.toString(),
   );
 }
@@ -30,7 +30,7 @@ ConversationThreadTarget _newAgentThreadTarget({
         agentId ??
         (agentRuntime == 'remote'
             ? _kRemoteCodexModeAgentId
-            : _kXiaowanAcpAgentId),
+            : _kClawBotAcpAgentId),
     agentRuntime: agentRuntime,
   );
 }
@@ -142,8 +142,8 @@ mixin _ChatPageLifecycleMixin on _ChatPageStateBase {
     _browserSessionSnapshotChangedSubscription = AssistsMessageService
         .browserSessionSnapshotChangedStream
         .listen(_handleBrowserSessionSnapshotChanged);
-    _omniLinkEventSubscription = OmniLinkPluginService.events.listen(
-      _handleOmniLinkEvent,
+    _clawbotLinkEventSubscription = ClawBotLinkPluginService.events.listen(
+      _handleClawBotLinkEvent,
     );
     unawaited(_refreshAgentRuntimeStatus());
 
@@ -277,10 +277,10 @@ mixin _ChatPageLifecycleMixin on _ChatPageStateBase {
           ? _kRemoteCodexModeAgentId
           : target.mode == ConversationMode.normal ||
                 target.mode == ConversationMode.chatOnly
-          ? _kXiaowanAcpAgentId
+          ? _kClawBotAcpAgentId
           : (target.agentId?.trim().isNotEmpty == true
                 ? target.agentId!
-                : _kXiaowanAcpAgentId);
+                : _kClawBotAcpAgentId);
       return target.copyWith(agentId: agentId);
     }
     return target;
@@ -474,7 +474,7 @@ mixin _ChatPageLifecycleMixin on _ChatPageStateBase {
     // This method is invoked by _applyConversationThreadTarget while the
     // bootstrap Future is still running. The conversation has already been
     // initialized above, so waiting for that same Future inside _sendMessage
-    // would deadlock the initial prompt (notably OmniFlow enhancement).
+    // would deadlock the initial prompt (notably ClawBotFlow enhancement).
     await _sendMessage(text: message, waitForBootstrap: false);
   }
 
@@ -985,43 +985,43 @@ mixin _ChatPageLifecycleMixin on _ChatPageStateBase {
     _openClawTokenController.dispose();
     _openClawUserIdController.dispose();
     this._stopRemoteCodexSessionSync();
-    _omniLinkEventSubscription?.cancel();
+    _clawbotLinkEventSubscription?.cancel();
     super.dispose();
   }
 
-  void _handleOmniLinkEvent(Map<String, dynamic> event) {
+  void _handleClawBotLinkEvent(Map<String, dynamic> event) {
     if (!mounted) {
       return;
     }
     final kind = event['kind']?.toString();
-    final eventId = kind == 'omnilink_agent_message'
+    final eventId = kind == 'clawbot_link_agent_message'
         ? event['messageId']?.toString().trim() ?? ''
         : event['eventId']?.toString().trim() ?? '';
     if (eventId.isEmpty) {
       return;
     }
-    final chatMessageId = 'omnilink:$eventId';
+    final chatMessageId = 'clawbot_link:$eventId';
     if (_messages.any((item) => item.id == chatMessageId)) {
       return;
     }
     final sourceDeviceId = event['sourceDeviceId']?.toString().trim() ?? '';
     String visibleText;
-    if (kind == 'omnilink_agent_message') {
+    if (kind == 'clawbot_link_agent_message') {
       final message = event['message']?.toString().trim() ?? '';
-      visibleText = message.isEmpty ? '' : '来自协作设备上的小万：\n$message';
-    } else if (kind == 'omnilink_device_notification') {
+      visibleText = message.isEmpty ? '' : 'ClawBot from a collaborative device: \n$message';
+    } else if (kind == 'clawbot_link_device_notification') {
       final applicationId = event['applicationId']?.toString().trim() ?? '';
-      final sourceLabel = applicationId.isEmpty ? '协作设备' : applicationId;
-      final postedAt = formatOmniLinkNotificationTime(event['postedAt']);
+      final sourceLabel = applicationId.isEmpty ? 'Collaboration equipment' : applicationId;
+      final postedAt = formatClawBotLinkNotificationTime(event['postedAt']);
       final timeLabel = postedAt.isEmpty ? '' : ' · $postedAt';
       final removed = event['removed'] == true;
       final sensitive = event['sensitive'] == true;
       if (removed) {
-        visibleText = '协作设备通知已撤回：$sourceLabel$timeLabel';
+        visibleText = 'Notification of collaborative equipment withdrawn: $sourceLabel$timeLabel';
       } else if (sensitive) {
-        visibleText = '协作设备收到来自 $sourceLabel$timeLabel 的通知（内容已按隐私策略隐藏）。';
+        visibleText = 'The collaborative device receives a notification from $sourceLabel$timeLabel (the content is hidden according to a privacy policy).';
       } else {
-        visibleText = '协作设备收到来自 $sourceLabel$timeLabel 的通知（仅显示安全摘要，正文未传输）。';
+        visibleText = 'The collaborative device receives a notification from $sourceLabel$timeLabel (only a security summary is displayed and the text is not transmitted).';
       }
     } else {
       visibleText = '';
@@ -1036,8 +1036,8 @@ mixin _ChatPageLifecycleMixin on _ChatPageStateBase {
       content: {
         'text': visibleText,
         'id': chatMessageId,
-        'agentName': 'OmniLink 协作小万',
-        'source': 'omnilink',
+        'agentName': 'ClawBotLink Collaboration ClawBot',
+        'source': 'clawbot_link',
         'sourceDeviceId': sourceDeviceId,
         'messageId': eventId,
       },
@@ -1161,15 +1161,15 @@ mixin _ChatPageLifecycleMixin on _ChatPageStateBase {
     }
     final runtime = _runtimeForMode(_activeMode);
     final hasLiveTurn = runtime?.hasInFlightTask == true || _isAiResponding;
-    // IM 等外部入口写入用户消息时，原生侧用 reason=external_user_message 通知前端：
-    // 这条消息只在 DB 里、还没进入 runtime.messages，必须强制从 DB 重载，
-    // 否则 agent 流事件先到时 hasInFlightTask=true 会让 in-memory 分支吞掉它。
+    // When an external entry such as IM is written to a user message, the native side-to-side reason=external_user_message notification front-end:
+    // This message is only in DB, has not yet entered runtime.messages, must be forced from DB overload,
+    // Otherwise, the agent stream event first arrives when hasInFlightTask=true will make the in-memory branch swallow it.
     final reason = event['reason']?.toString();
     final isExternalUserMessage = reason == 'external_user_message';
-    // 流事件已经由 runtime reducer 直接维护。原生侧每次把流式快照落库后
-    // 还会发送 messages_replaced；若在这里重新安装同一份 in-memory 列表，
-    // 会重建消息 notifier 并清空 reducer 的排序状态，造成思考卡闪烁和
-    // 文本/思考时序跳动。
+    // Stream events are maintained directly by the runtime reducer. Native side after each drop of the stream snapshot library
+    // It will also send messages_replaced; if the same in-memory list is reinstalled here,
+    // It rebuilds the message notifier and empties the sorting state of the reducer, causing the thinking card to flicker and
+    // Text/thinking timing beating.
     if (!shouldReloadConversationMessagesChanged(
       reason: reason,
       hasInFlightTask: hasLiveTurn,
@@ -1309,7 +1309,7 @@ mixin _ChatPageLifecycleMixin on _ChatPageStateBase {
       _inputFocusNode.unfocus();
       final workspacePathsFuture =
           _workspacePathsLoadFuture ??
-          OmnibotResourceService.ensureWorkspacePathsLoaded();
+          ClawBotResourceService.ensureWorkspacePathsLoaded();
       setState(() {
         _activeSurfaceMode = ChatSurfaceMode.workspace;
         _workspacePathsLoadFuture = workspacePathsFuture;
@@ -1375,7 +1375,7 @@ mixin _ChatPageLifecycleMixin on _ChatPageStateBase {
     if (staged != null && staged.hasContent) {
       return ConversationThreadTarget.newConversation(
         mode: ConversationMode.agent,
-        agentId: _kXiaowanAcpAgentId,
+        agentId: _kClawBotAcpAgentId,
         fromNativeRoute: true,
         requestKey: staged.requestKey,
       );
@@ -1390,7 +1390,7 @@ mixin _ChatPageLifecycleMixin on _ChatPageStateBase {
         DateTime.now().millisecondsSinceEpoch + 5000;
     return ConversationThreadTarget.newConversation(
       mode: ConversationMode.agent,
-      agentId: _kXiaowanAcpAgentId,
+      agentId: _kClawBotAcpAgentId,
       fromNativeRoute: true,
       requestKey: payload.requestKey,
     );
@@ -1483,8 +1483,8 @@ mixin _ChatPageLifecycleMixin on _ChatPageStateBase {
       unawaited(_persistVisibleThreadTargetIfNeeded());
     }
     if (state == AppLifecycleState.paused) {
-      // 根页面的系统返回由 Android 直接处理，不会再经过 Dart 的 pop 回调。
-      // 在页面离开前台后异步完成会话，既保留原有语义，也不阻塞返回桌面动画。
+      // The system return of the root page is processed directly by Android and no longer does go through the pop callback of Dart.
+      // Complete the session asynchronously after the page leaves the foreground, retaining both the original semantics and the return of the desktop animation.
       unawaited(saveExistingConversation());
     }
   }

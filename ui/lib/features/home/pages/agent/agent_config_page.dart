@@ -1,4 +1,4 @@
-import 'package:ui/widgets/omni_adaptive_layout.dart';
+import 'package:ui/widgets/clawbot_adaptive_layout.dart';
 import 'package:ui/widgets/conversation_model_selector.dart';
 import 'package:ui/core/router/go_router_manager.dart';
 
@@ -58,10 +58,6 @@ class _AgentConfigPageState extends State<AgentConfigPage> {
   SceneModelBindingEntry? _sharedModelBinding;
   String? _error;
 
-  bool get _english =>
-      Localizations.localeOf(context).languageCode.toLowerCase() == 'en';
-
-  String _text(String zh, String en) => _english ? en : zh;
 
   @override
   void initState() {
@@ -254,7 +250,7 @@ class _AgentConfigPageState extends State<AgentConfigPage> {
         _changed = true;
       });
       showToast(
-        _text('Agent Provider / 模型已更新。', 'Agent Provider / model updated.'),
+        'Agent Provider / model updated.',
         type: ToastType.success,
       );
     } catch (error) {
@@ -296,7 +292,7 @@ class _AgentConfigPageState extends State<AgentConfigPage> {
             if (status['connected'] != true) {
               throw StateError(
                 status['error']?.toString() ??
-                    _text('暂时无法连接云端。', 'Cloud is unavailable.'),
+                    'Cloud is unavailable.',
               );
             }
           }
@@ -338,7 +334,7 @@ class _AgentConfigPageState extends State<AgentConfigPage> {
           final command = _commandController.text.trim();
           if (command.isEmpty) {
             throw ArgumentError(
-              _text('启动命令不能为空。', 'Launch command is required.'),
+              'Launch command is required.',
             );
           }
           final catalog = await AgentRuntimeService.saveAgent(
@@ -365,18 +361,15 @@ class _AgentConfigPageState extends State<AgentConfigPage> {
           break;
         default:
           throw UnsupportedError(
-            _text(
-              '该 Agent 没有可编辑的本地配置。',
-              'This Agent has no editable local configuration.',
-            ),
+            'This Agent has no editable local configuration.',
           );
       }
       if (!mounted) return;
       setState(() => _changed = true);
       showToast(
         _kind == 'na-cloud' && !_naDevelopment
-            ? _text('已连接你的云端空间。', 'Connected to your cloud workspace.')
-            : _text('配置已保存。', 'Configuration saved.'),
+            ? 'Connected to your cloud workspace.'
+            : 'Configuration saved.',
         type: ToastType.success,
       );
     } catch (error) {
@@ -397,18 +390,15 @@ class _AgentConfigPageState extends State<AgentConfigPage> {
     final confirmed = await showSettingsDetailSheet<bool>(
       context: context,
       builder: (sheetContext) => SettingsDetailSheet(
-        title: _text('删除 Agent？', 'Delete Agent?'),
+        title: 'Delete Agent?',
         body: Text(
-          _text(
-            '将删除“${agent.name}”的配置，不会卸载对应命令。',
-            'This removes “${agent.name}” without uninstalling its command.',
-          ),
+          'This removes “${agent.name}” without uninstalling its command.',
         ),
         actions: [
           TextButton(
             style: settingsDetailSheetActionStyle(sheetContext),
             onPressed: () => Navigator.of(sheetContext).pop(false),
-            child: Text(_text('取消', 'Cancel')),
+            child: Text('Cancel'),
           ),
           TextButton(
             style: settingsDetailSheetActionStyle(
@@ -416,7 +406,7 @@ class _AgentConfigPageState extends State<AgentConfigPage> {
               foregroundColor: const Color(0xFFE05252),
             ),
             onPressed: () => Navigator.of(sheetContext).pop(true),
-            child: Text(_text('删除', 'Delete')),
+            child: Text('Delete'),
           ),
         ],
       ),
@@ -443,7 +433,7 @@ class _AgentConfigPageState extends State<AgentConfigPage> {
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     return PopScope(
       // Built-in Agent configuration does not mutate the catalog entry, so it
       // does not need to intercept system back just to return `_changed`.
@@ -455,19 +445,19 @@ class _AgentConfigPageState extends State<AgentConfigPage> {
       child: Scaffold(
         backgroundColor: palette.pageBackground,
         appBar: CommonAppBar(
-          title: _agent?.name ?? _text('Agent 配置', 'Agent configuration'),
+          title: _agent?.name ?? 'Agent configuration',
           primary: true,
           onBackPressed: _close,
           actions: [
             if (_agent?.builtIn == false)
               IconButton(
-                tooltip: _text('删除 Agent', 'Delete Agent'),
+                tooltip: 'Delete Agent',
                 onPressed: _saving ? null : _deleteCustomAgent,
                 icon: const Icon(LucideIcons.trash2),
               ),
           ],
         ),
-        body: OmniContentWidth(
+        body: ClawBotContentWidth(
           child: SafeArea(
             top: false,
             bottom: false,
@@ -487,7 +477,7 @@ class _AgentConfigPageState extends State<AgentConfigPage> {
                         label: _pageTitle,
                         subtitle: _pageSubtitle,
                       ),
-                      OmniSettingsCard(
+                      ClawBotSettingsCard(
                         padding: const EdgeInsets.all(16),
                         child: _buildEditor(),
                       ),
@@ -523,8 +513,8 @@ class _AgentConfigPageState extends State<AgentConfigPage> {
                               : const Icon(LucideIcons.save),
                           label: Text(
                             _kind == 'na-cloud' && !_naDevelopment
-                                ? _text('连接我的云端空间', 'Connect my workspace')
-                                : _text('保存配置', 'Save configuration'),
+                                ? 'Connect my workspace'
+                                : 'Save configuration',
                           ),
                         ),
                       ],
@@ -544,17 +534,14 @@ class _AgentConfigPageState extends State<AgentConfigPage> {
           mainAxisSize: MainAxisSize.min,
           children: [
             Text(
-              _text(
-                'Na 自动使用当前登录账号，无需配置。',
-                'Na uses your signed-in account automatically. No configuration is needed.',
-              ),
+              'Na uses your signed-in account automatically. No configuration is needed.',
               textAlign: TextAlign.center,
             ),
             const SizedBox(height: 12),
             TextButton(
               key: const Key('na-account'),
               onPressed: () => GoRouterManager.push('/my/account'),
-              child: Text(_text('管理账号', 'Manage account')),
+              child: Text('Manage account'),
             ),
           ],
         ),
@@ -564,37 +551,22 @@ class _AgentConfigPageState extends State<AgentConfigPage> {
 
   String get _pageTitle {
     return switch (_kind) {
-      'na-cloud' => _text('Na 云端连接', 'Na cloud connection'),
-      'codex' => _text('Codex API 配置', 'Codex API configuration'),
-      'json' => _text('Claude Code 配置', 'Claude Code configuration'),
-      'jsonc' => _text('OpenCode 配置', 'OpenCode configuration'),
-      'profile' => _text('ACP 启动配置', 'ACP launch configuration'),
-      _ => _text('Agent 配置', 'Agent configuration'),
+      'na-cloud' => 'Na cloud connection',
+      'codex' => 'Codex API configuration',
+      'json' => 'Claude Code configuration',
+      'jsonc' => 'OpenCode configuration',
+      'profile' => 'ACP launch configuration',
+      _ => 'Agent configuration',
     };
   }
 
   String get _pageSubtitle {
     return switch (_kind) {
-      'na-cloud' => _text(
-        'Na 自动使用当前登录账号连接你的云端空间。模型与使用额度由平台管理。',
-        'Na connects to your workspace using your signed-in account. The platform manages models and usage.',
-      ),
-      'codex' => _text(
-        '默认直接复用统一 Provider；这里仅查看或覆盖官方 Codex 文件，保存后下一次启动 ACP 时生效。',
-        'The shared Provider is used by default. This page only views or overrides the official Codex files; changes apply on the next ACP start.',
-      ),
-      'json' => _text(
-        '直接编辑 $_configPath。这里显示的就是配置文件当前内容。',
-        'Edit $_configPath directly. This is the current file content.',
-      ),
-      'jsonc' => _text(
-        '直接编辑 $_configPath；OpenCode 支持 JSON 和 JSONC。',
-        'Edit $_configPath directly. OpenCode supports JSON and JSONC.',
-      ),
-      'profile' => _text(
-        '保存不会中断当前对话；启动命令、参数与环境变量在下次启动 Agent 进程时生效。Provider 和模型由该 Agent 自身的配置管理。',
-        'Saving does not interrupt the current conversation. Command, arguments, and environment changes apply when the Agent process next starts. Provider and model settings are managed by the Agent itself.',
-      ),
+      'na-cloud' => 'Na connects to your workspace using your signed-in account. The platform manages models and usage.',
+      'codex' => 'The shared Provider is used by default. This page only views or overrides the official Codex files; changes apply on the next ACP start.',
+      'json' => 'Edit $_configPath directly. This is the current file content.',
+      'jsonc' => 'Edit $_configPath directly. OpenCode supports JSON and JSONC.',
+      'profile' => 'Saving does not interrupt the current conversation. Command, arguments, and environment changes apply when the Agent process next starts. Provider and model settings are managed by the Agent itself.',
       _ => '',
     };
   }
@@ -605,7 +577,7 @@ class _AgentConfigPageState extends State<AgentConfigPage> {
       'codex' => _buildCodexEditor(),
       'json' || 'jsonc' => _buildRawFileEditor(),
       'profile' => _buildProfileEditor(),
-      _ => Text(_text('没有可编辑的配置。', 'No editable configuration.')),
+      _ => Text('No editable configuration.'),
     };
   }
 
@@ -614,12 +586,12 @@ class _AgentConfigPageState extends State<AgentConfigPage> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         if (_naDevelopmentAvailable)
-          OmniSettingsTile(
+          ClawBotSettingsTile(
             tileKey: const Key('na-development-connection'),
             padding: const EdgeInsets.symmetric(vertical: 8),
-            title: _text('使用独立测试服务', 'Use a development server'),
+            title: 'Use a development server',
             translateText: false,
-            trailing: OmniSettingsSwitch(
+            trailing: ClawBotSettingsSwitch(
               value: _naDevelopment,
               enabled: !_saving,
               onToggle: (value) => setState(() {
@@ -634,14 +606,8 @@ class _AgentConfigPageState extends State<AgentConfigPage> {
         if (!_naDevelopment) ...[
           Text(
             _naSignedIn
-                ? _text(
-                    '已登录。首次连接会自动领取已授权的空间；重新打开 App 无需填写访问令牌。',
-                    'Signed in. Your authorized workspace is allocated automatically. No token entry is needed after restarting the App.',
-                  )
-                : _text(
-                    '请先登录已开通 Na 权限的账号。',
-                    'Sign in with an account that has Na access.',
-                  ),
+                ? 'Signed in. Your authorized workspace is allocated automatically. No token entry is needed after restarting the App.'
+                : 'Sign in with an account that has Na access.',
           ),
           const SizedBox(height: 14),
           TextButton(
@@ -652,8 +618,8 @@ class _AgentConfigPageState extends State<AgentConfigPage> {
             },
             child: Text(
               _naSignedIn
-                  ? _text('管理账号', 'Manage account')
-                  : _text('登录账号', 'Sign in'),
+                  ? 'Manage account'
+                  : 'Sign in',
             ),
           ),
         ] else ...[
@@ -663,7 +629,7 @@ class _AgentConfigPageState extends State<AgentConfigPage> {
             keyboardType: TextInputType.url,
             autocorrect: false,
             decoration: InputDecoration(
-              labelText: _text('服务地址', 'Service address'),
+              labelText: 'Service address',
             ),
           ),
           const SizedBox(height: 14),
@@ -674,7 +640,7 @@ class _AgentConfigPageState extends State<AgentConfigPage> {
             autocorrect: false,
             enableSuggestions: false,
             decoration: InputDecoration(
-              labelText: _text('账户访问令牌', 'Account access token'),
+              labelText: 'Account access token',
               suffixIcon: IconButton(
                 onPressed: () =>
                     setState(() => _obscureApiKey = !_obscureApiKey),
@@ -686,10 +652,7 @@ class _AgentConfigPageState extends State<AgentConfigPage> {
           ),
           const SizedBox(height: 14),
           Text(
-            _text(
-              '保存后，在聊天页的 Agent 列表选择 Na。',
-              'After saving, choose Na from the Agent list in chat.',
-            ),
+            'After saving, choose Na from the Agent list in chat.',
           ),
         ],
       ],
@@ -702,10 +665,7 @@ class _AgentConfigPageState extends State<AgentConfigPage> {
         _buildSharedProviderModelSelector(),
         const SizedBox(height: 12),
         Text(
-          _text(
-            '连接与认证由所选 Provider 管理，ChatGPT 登录无需另填 API Key。官方配置文件：$_configPath；认证文件：$_authPath',
-            'The selected Provider manages the connection and authentication. ChatGPT sign-in requires no separate API key. Official config: $_configPath; auth: $_authPath',
-          ),
+          'The selected Provider manages the connection and authentication. ChatGPT sign-in requires no separate API key. Official config: $_configPath; auth: $_authPath',
           style: Theme.of(context).textTheme.bodySmall,
         ),
       ],
@@ -720,13 +680,10 @@ class _AgentConfigPageState extends State<AgentConfigPage> {
               .where((item) => item.id == binding.providerProfileId)
               .firstOrNull;
     final label = binding == null
-        ? _text('请选择 Provider / 模型', 'Select Provider / model')
+        ? 'Select Provider / model'
         : '${profile?.name ?? binding.providerProfileId} / ${binding.modelId}';
     final decoration = InputDecoration(
-      labelText: _text(
-        '统一 Agent Provider / 模型',
-        'Shared Agent Provider / model',
-      ),
+      labelText: 'Shared Agent Provider / model',
       suffixIcon: _sharedModelSaving
           ? const Padding(
               padding: EdgeInsets.all(12),
@@ -762,7 +719,7 @@ class _AgentConfigPageState extends State<AgentConfigPage> {
           decoration: decoration,
           child: Text(
             _sharedModelLoading
-                ? _text('正在加载 Provider…', 'Loading Providers…')
+                ? 'Loading Providers…'
                 : label,
             key: _sharedModelContentKey,
             maxLines: 1,
@@ -786,7 +743,7 @@ class _AgentConfigPageState extends State<AgentConfigPage> {
           keyboardType: TextInputType.multiline,
           style: const TextStyle(fontFamily: 'monospace', fontSize: 12),
           decoration: InputDecoration(
-            labelText: _text('高级配置：$_configPath', 'Advanced: $_configPath'),
+            labelText: 'Advanced: $_configPath',
             alignLabelWithHint: true,
             hintText: '{\n}\n',
           ),
@@ -795,10 +752,7 @@ class _AgentConfigPageState extends State<AgentConfigPage> {
         Align(
           alignment: Alignment.centerLeft,
           child: Text(
-            _text(
-              '仅在需要 Adapter 专属参数时编辑。Provider 凭据不在这里填写。',
-              'Edit this only for Adapter-specific options. Provider credentials are not entered here.',
-            ),
+            'Edit this only for Adapter-specific options. Provider credentials are not entered here.',
             style: Theme.of(context).textTheme.bodySmall,
           ),
         ),
@@ -812,7 +766,7 @@ class _AgentConfigPageState extends State<AgentConfigPage> {
         TextField(
           controller: _commandController,
           decoration: InputDecoration(
-            labelText: _text('启动命令或路径', 'Command or path'),
+            labelText: 'Command or path',
           ),
         ),
         const SizedBox(height: 14),
@@ -821,7 +775,7 @@ class _AgentConfigPageState extends State<AgentConfigPage> {
           minLines: 3,
           maxLines: 6,
           decoration: InputDecoration(
-            labelText: _text('启动参数（每行一个）', 'Arguments (one per line)'),
+            labelText: 'Arguments (one per line)',
           ),
         ),
         const SizedBox(height: 14),
@@ -830,7 +784,7 @@ class _AgentConfigPageState extends State<AgentConfigPage> {
           minLines: 5,
           maxLines: 10,
           decoration: InputDecoration(
-            labelText: _text('环境变量', 'Environment variables'),
+            labelText: 'Environment variables',
             hintText: 'KEY=VALUE',
           ),
         ),
@@ -839,15 +793,15 @@ class _AgentConfigPageState extends State<AgentConfigPage> {
           children: [
             Expanded(
               child: Text(
-                _text('启用 Agent', 'Enable Agent'),
+                'Enable Agent',
                 style: TextStyle(
                   fontSize: 15,
                   fontWeight: FontWeight.w500,
-                  color: context.omniPalette.textPrimary,
+                  color: context.clawbotPalette.textPrimary,
                 ),
               ),
             ),
-            OmniSettingsSwitch(
+            ClawBotSettingsSwitch(
               value: _enabled,
               onToggle: (value) => setState(() => _enabled = value),
             ),
@@ -876,8 +830,6 @@ class _ErrorState extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final english =
-        Localizations.localeOf(context).languageCode.toLowerCase() == 'en';
     return Center(
       child: Padding(
         padding: const EdgeInsets.all(24),
@@ -888,7 +840,7 @@ class _ErrorState extends StatelessWidget {
             const SizedBox(height: 12),
             FilledButton(
               onPressed: onRetry,
-              child: Text(english ? 'Retry' : '重试'),
+              child: Text('Retry'),
             ),
           ],
         ),

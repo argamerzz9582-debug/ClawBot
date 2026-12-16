@@ -5,9 +5,9 @@ import 'package:ui/services/builtin_official_provider_catalog.dart';
 import 'package:ui/services/chatgpt_oauth_service.dart';
 import 'package:ui/services/model_provider_config_service.dart';
 import 'package:ui/services/model_vendor_catalog.dart';
-import 'package:ui/widgets/omni_menu.dart';
+import 'package:ui/widgets/clawbot_menu.dart';
 
-OmniPopupMenuItem<String> buildProviderActionMenuItem({
+ClawBotPopupMenuItem<String> buildProviderActionMenuItem({
   Key? key,
   required String value,
   required IconData icon,
@@ -15,15 +15,15 @@ OmniPopupMenuItem<String> buildProviderActionMenuItem({
   bool enabled = true,
   bool destructive = false,
 }) {
-  return OmniPopupMenuItem<String>(
+  return ClawBotPopupMenuItem<String>(
     key: key,
     value: value,
     enabled: enabled,
     destructive: destructive,
     child: Row(
       children: [
-        Icon(icon, size: OmniMenuStyle.iconSize),
-        const SizedBox(width: OmniMenuStyle.iconGap),
+        Icon(icon, size: ClawBotMenuStyle.iconSize),
+        const SizedBox(width: ClawBotMenuStyle.iconGap),
         Expanded(
           child: Text(label, maxLines: 1, overflow: TextOverflow.ellipsis),
         ),
@@ -150,17 +150,16 @@ class ProviderPresetOption {
 
   bool get isChatGptOAuth => sourceType == ChatGptOAuthService.sourceType;
 
-  String displayLabel({required bool english}) =>
-      english && labelEn != null ? labelEn! : label;
+  String displayLabel() => labelEn ?? label;
 
-  String resolvedDefaultName({required bool english}) {
-    if (english && defaultNameEn != null && defaultNameEn!.isNotEmpty) {
+  String resolvedDefaultName() {
+    if (defaultNameEn != null && defaultNameEn!.isNotEmpty) {
       return defaultNameEn!;
     }
     if (defaultName.isNotEmpty) {
       return defaultName;
     }
-    return displayLabel(english: english);
+    return displayLabel();
   }
 
   ProviderWireProtocol get wireProtocol => ProviderWireProtocol.fromProfile(
@@ -237,10 +236,10 @@ const List<ProviderPresetOption> kProviderPresets = <ProviderPresetOption>[
   ),
   ProviderPresetOption(
     value: 'bailian',
-    label: '阿里百炼',
+    label: 'Alibaba Bailian',
     sourceType: 'bailian',
     baseUrl: 'https://dashscope.aliyuncs.com/compatible-mode/v1',
-    defaultName: '阿里百炼',
+    defaultName: 'Alibaba Bailian',
     protocolType: 'openai_compatible',
     wireApi: 'chat_completions',
     vendorKey: 'alibaba',
@@ -268,11 +267,11 @@ const List<ProviderPresetOption> kProviderPresets = <ProviderPresetOption>[
   ),
   ProviderPresetOption(
     value: 'custom',
-    label: '自定义服务商',
+    label: 'Custom Service Providers',
     labelEn: 'Custom Provider',
     sourceType: 'custom',
     baseUrl: '',
-    defaultName: '自定义服务商',
+    defaultName: 'Custom Service Providers',
     defaultNameEn: 'Custom Provider',
     protocolType: 'openai_compatible',
     wireApi: 'chat_completions',
@@ -326,7 +325,7 @@ bool isDefaultPresetName(String name) {
   final trimmed = name.trim();
   if (trimmed.isEmpty) return true;
   if (RegExp(r'^Provider\s+\d+$', caseSensitive: false).hasMatch(trimmed) ||
-      RegExp(r'^自定义服务商(?:\s*\d+)?$').hasMatch(trimmed) ||
+      RegExp('\u{81ea}\u{5b9a}\u{4e49}\u{670d}\u{52a1}\u{5546}(?:\\s*\\d+)?\$').hasMatch(trimmed) ||
       RegExp(
         r'^Custom Provider(?:\s*\d+)?$',
         caseSensitive: false,
@@ -393,11 +392,9 @@ class ProviderErrorDiagnosis {
 
   static ProviderErrorDiagnosis analyze(
     Object? error, {
-    required bool english,
     String? fallbackSummary,
     int? statusCode,
   }) {
-    String t(String zh, String en) => english ? en : zh;
 
     String? failureKind;
     String? errorCode;
@@ -417,13 +414,9 @@ class ProviderErrorDiagnosis {
 
     final formattedSummary = formatAgentRuntimeErrorForUser(
       error,
-      english: english,
       fallback:
           fallbackSummary ??
-          t(
-            '模型列表获取失败，请检查配置后重试',
-            'Failed to fetch models. Check the configuration and try again.',
-          ),
+          'Failed to fetch models. Check the configuration and try again.',
     );
 
     ProviderErrorCategory category = ProviderErrorCategory.general;
@@ -435,9 +428,9 @@ class ProviderErrorDiagnosis {
         raw.contains('invalid api key') ||
         raw.contains('authentication') ||
         raw.contains('api key') ||
-        raw.contains('密钥') ||
-        raw.contains('鉴权') ||
-        raw.contains('未授权')) {
+        raw.contains('\u{5bc6}\u{94a5}') ||
+        raw.contains('\u{9274}\u{6743}') ||
+        raw.contains('\u{672a}\u{6388}\u{6743}')) {
       category = ProviderErrorCategory.auth;
     } else if (failureKind == 'provider_tls_certificate_failure' ||
         failureKind == 'provider_request_timeout' ||
@@ -451,9 +444,9 @@ class ProviderErrorDiagnosis {
         raw.contains('network') ||
         raw.contains('connection refused') ||
         raw.contains('unreachable') ||
-        raw.contains('网络') ||
-        raw.contains('超时') ||
-        raw.contains('连接')) {
+        raw.contains('\u{7f51}\u{7edc}') ||
+        raw.contains('\u{8d85}\u{65f6}') ||
+        raw.contains('\u{8fde}\u{63a5}')) {
       category = ProviderErrorCategory.network;
     } else if (failureKind == 'provider_quota_exceeded' ||
         failureKind == 'provider_rate_limited' ||
@@ -461,8 +454,8 @@ class ProviderErrorDiagnosis {
         resolvedCode == 429 ||
         raw.contains('quota') ||
         raw.contains('rate limit') ||
-        raw.contains('额度') ||
-        raw.contains('余额')) {
+        raw.contains('\u{989d}\u{5ea6}') ||
+        raw.contains('\u{4f59}\u{989d}')) {
       category = ProviderErrorCategory.quota;
     } else if (resolvedCode == 404 ||
         resolvedCode == 405 ||
@@ -471,49 +464,31 @@ class ProviderErrorDiagnosis {
         raw.contains('unexpected character') ||
         raw.contains('format') ||
         raw.contains('html') ||
-        raw.contains('地址') ||
-        raw.contains('路径')) {
+        raw.contains('\u{5730}\u{5740}') ||
+        raw.contains('\u{8def}\u{5f84}')) {
       category = ProviderErrorCategory.address;
     } else if (failureKind == 'provider_model_unavailable' ||
         raw.contains('model') ||
-        raw.contains('模型')) {
+        raw.contains('\u{6a21}\u{578b}')) {
       category = ProviderErrorCategory.model;
     }
 
     final categoryLabel = switch (category) {
-      ProviderErrorCategory.auth => t('认证失败', 'Authentication Error'),
-      ProviderErrorCategory.address => t('地址或协议问题', 'Endpoint or Protocol Error'),
-      ProviderErrorCategory.network => t('网络连接异常', 'Network Error'),
-      ProviderErrorCategory.quota => t('额度或频率受限', 'Quota or Rate Limit'),
-      ProviderErrorCategory.model => t('模型不可用', 'Model Unavailable'),
-      ProviderErrorCategory.general => t('请求失败', 'Request Failed'),
+      ProviderErrorCategory.auth => 'Authentication Error',
+      ProviderErrorCategory.address => 'Endpoint or Protocol Error',
+      ProviderErrorCategory.network => 'Network Error',
+      ProviderErrorCategory.quota => 'Quota or Rate Limit',
+      ProviderErrorCategory.model => 'Model Unavailable',
+      ProviderErrorCategory.general => 'Request Failed',
     };
 
     final hint = switch (category) {
-      ProviderErrorCategory.auth => t(
-        '请前往“连接”检查 API 密钥是否正确、是否已过期，或重新完成账号授权。',
-        'Check whether the API key in Connection is valid or re-authorize your account.',
-      ),
-      ProviderErrorCategory.address => t(
-        '请前往“连接”检查 API 地址与接口协议是否匹配；可在高级设置中核对完整请求地址。',
-        'Check whether the API URL and protocol in Connection match; verify the full endpoint in Advanced Settings.',
-      ),
-      ProviderErrorCategory.network => t(
-        '请检查当前网络连接、代理或私有服务证书配置后重试。',
-        'Check your network connection, proxy, or server certificate and try again.',
-      ),
-      ProviderErrorCategory.quota => t(
-        '服务商返回了额度不足或频率限制，请稍后重试或检查账户余额。',
-        'The provider reported insufficient quota or rate limiting. Check your account balance or try again later.',
-      ),
-      ProviderErrorCategory.model => t(
-        '请确认该模型名称在当前服务商下受支持，且账号具备访问权限。',
-        'Verify that this model ID is supported by the provider and accessible to your account.',
-      ),
-      ProviderErrorCategory.general => t(
-        '请检查 API 地址、密钥和网络连接后重试。',
-        'Check the API URL, API key, and network connection, then try again.',
-      ),
+      ProviderErrorCategory.auth => 'Check whether the API key in Connection is valid or re-authorize your account.',
+      ProviderErrorCategory.address => 'Check whether the API URL and protocol in Connection match; verify the full endpoint in Advanced Settings.',
+      ProviderErrorCategory.network => 'Check your network connection, proxy, or server certificate and try again.',
+      ProviderErrorCategory.quota => 'The provider reported insufficient quota or rate limiting. Check your account balance or try again later.',
+      ProviderErrorCategory.model => 'Verify that this model ID is supported by the provider and accessible to your account.',
+      ProviderErrorCategory.general => 'Check the API URL, API key, and network connection, then try again.',
     };
 
     final detailParts = <String>[
@@ -559,26 +534,21 @@ String? describeMissingConfigItem({
   required bool hasCustomHeaders,
   required bool chatGptReady,
   String? customHeadersError,
-  required bool english,
 }) {
-  String t(String zh, String en) => english ? en : zh;
 
   if (sourceType == ChatGptOAuthService.sourceType) {
     if (!chatGptReady) {
-      return t('待登录 ChatGPT 账号', 'Sign in with ChatGPT required');
+      return 'Sign in with ChatGPT required';
     }
     return null;
   }
 
   final trimmedUrl = baseUrl.trim();
   if (trimmedUrl.isEmpty) {
-    return t('缺少 API 地址', 'Missing API URL');
+    return 'Missing API URL';
   }
   if (!ModelProviderConfigService.isValidApiBase(trimmedUrl)) {
-    return t(
-      'API 地址格式无效（需以 http:// 或 https:// 开头）',
-      'Invalid API URL (must start with http:// or https://)',
-    );
+    return 'Invalid API URL (must start with http:// or https://)';
   }
   if (customHeadersError != null && customHeadersError.isNotEmpty) {
     return customHeadersError;
@@ -592,7 +562,7 @@ String? describeMissingConfigItem({
     'bailian',
   }.contains(sourceType);
   if (requiresKey && !hasApiKey && !hasCustomHeaders) {
-    return t('缺少 API 密钥', 'Missing API Key');
+    return 'Missing API Key';
   }
   return null;
 }
@@ -605,7 +575,6 @@ bool isProfileConnectionComplete(ModelProviderProfileSummary profile) {
         hasCustomHeaders:
             profile.hasCustomHeaders || profile.customHeaders.isNotEmpty,
         chatGptReady: profile.ready,
-        english: false,
       ) ==
       null;
 }
@@ -684,9 +653,7 @@ String buildProviderRowSubtitle(
   ModelProviderProfileSummary profile, {
   required int totalModelCount,
   required int visibleChatModelCount,
-  required bool english,
 }) {
-  String t(String zh, String en) => english ? en : zh;
 
   final parts = <String>[];
   final preset = resolvePresetForValues(
@@ -696,9 +663,9 @@ String buildProviderRowSubtitle(
     baseUrl: profile.baseUrl,
   );
   final protocolLabel = profile.sourceType == ChatGptOAuthService.sourceType
-      ? t('ChatGPT 账号', 'ChatGPT Account')
+      ? 'ChatGPT Account'
       : preset.wireProtocol.shortLabel;
-  final presetLabel = preset.displayLabel(english: english);
+  final presetLabel = preset.displayLabel();
 
   if (profile.name.trim().toLowerCase() != presetLabel.toLowerCase() &&
       !preset.isCustom) {
@@ -721,23 +688,22 @@ String buildProviderRowSubtitle(
     hasCustomHeaders:
         profile.hasCustomHeaders || profile.customHeaders.isNotEmpty,
     chatGptReady: profile.ready,
-    english: english,
   );
   if (missingItem != null) {
     parts.add(missingItem);
   } else if (totalModelCount > 0) {
-    parts.add(t('$totalModelCount 个模型', '$totalModelCount models'));
+    parts.add('$totalModelCount models');
   } else {
-    parts.add(t('未获取模型', 'No models fetched'));
+    parts.add('No models fetched');
   }
 
   return parts.join(' · ');
 }
 
-String sceneDisplayNameForId(String sceneId, {required bool english}) {
+String sceneDisplayNameForId(String sceneId) {
   return switch (sceneId) {
     'scene.dispatch.model' => 'Agent',
-    'scene.voice' => english ? 'Voice Synthesis' : '语音合成',
+    'scene.voice' => 'Voice Synthesis',
     'scene.vlm.operation.primary' => 'GUI',
     'scene.compactor.context.chat' => 'Chat Compactor',
     'scene.memory.embedding' => 'Memory Embed',

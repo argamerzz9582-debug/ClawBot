@@ -1,26 +1,16 @@
-# Android 冷启动成对测量
+# Android Cold start-up in pairs
 
-`measure.py` 测量 `am start -W` 的 `TotalTime`：进程已结束，到 Activity 首次显示。
-这不是整机重启后的存储冷缓存，也不是首次安装/网络/模型请求完成时间。
-默认先执行 1 次安装后预热，再测 5 次，每次 `force-stop` 后等待 1 秒。
-不卸载、不清空应用数据；会停止当前进程及其正在运行的任务。
+`measure.py` Measurement `am start -W`'s `TotalTime`: The process is finished until the activity is first displayed. This is not a storage cold cache after the whole machine is restarted, nor is it the first installation/network/model request completion time. By default, it is preheated after 1 installation, then tested 5 times, and waits for 1 second after each `force-stop`. Do not uninstall, do not empty application data; this will stop the current process and its ongoing tasks.
 
-## 冻结源码
+## Freezing source code
 
-在仓库根目录执行 `prepare.py --output /tmp/<新目录> --change <文件> ...`。
-`--baseline` 默认 `HEAD`；只列出本次优化改动的生产文件，且这些文件在优化前必须与该 revision 相同。
-工具复制当前 Flutter lib、app/baselib 的 Java/Kotlin 源码到 before/after，
-然后只将 before 中指定文件替换成基线内容；两边保留相同的其他工作区修改。
-`sources.json` 保存逐文件 SHA-256，并验证两份源码仅在指定文件上不同。
-追加一轮优化时可用 `--common-snapshot <已有variant>` 固定其他源码，只从工作区更新 `--change` 文件；
-复用旧基线 APK 前必须确认新旧 `sources.json` 的 before 全部哈希相同。
+Execute `prepare.py --output /tmp/<new-directory> --change <file> ...` in the repository root directory. `--baseline` default `HEAD`; only the production files for this optimization change are listed, and these files must be the same as the revision before optimization. The tool copies the current source code of Flutter lib, app/baselib's Java/Kotlin to before/after, and then replaces only the specified file in before with the baseline content; the same other workspace modifications are retained on both sides. `sources.json` Save file-by-file SHA-256 and verify that the two source codes are only different on the specified file. Additional round of optimization can be used `--common-snapshot <existing-variant>` fixed other source code, only from the workspace to update the `--change` file; Before reusing the old baseline APK, it must be confirmed that the before all the hashes of the old and new `sources.json` are the same.
 
-其余模块、资源、Gradle 配置、依赖须在构建两份 APK 期间保持不变。
-工具不修改当前源码、不 checkout，也不写 git 状态。
+The remaining modules, resources, Gradle configurations, and dependencies must remain unchanged during the two APK periods of build. The tool does not modify the current source code, does not checkout, and does not write the git state.
 
-## 构建
+## Building
 
-分别将 `<variant>` 换成 `before` 和 `after`，`<snapshot>` 换成绝对快照目录：
+Replace `<variant>` with `before` and `after`, and `<snapshot>` with absolute snapshot directory:
 
 ```sh
 ./gradlew -I scripts/performance/startup/snapshot.init.gradle \
@@ -30,18 +20,16 @@
   -Ptarget=<snapshot>/<variant>/ui/lib/main_standard.dart
 ```
 
-每次构建后将两个 APK 复制到各自快照目录，避免下一次构建覆盖：
+Copy two APK to your respective snapshot directory after each build, avoiding the next build overlay:
 
 ```sh
 cp app/build/outputs/apk/developStandard/debug/app-develop-standard-debug.apk <snapshot>/<variant>/debug.apk
 cp app/build/outputs/apk/developStandard/profile/app-develop-standard-profile.apk <snapshot>/<variant>/profile.apk
 ```
 
-只为这次源码路径切换禁用 Kotlin 增量编译，避免旧 source root 的 class 缓存残留。
-不改变仓库 Gradle 默认值。Profile 沿用 debug 的包名、签名和原生配置，Flutter 使用 AOT；
-仅将 Profile 与 Profile 对比，不能把 Debug → Profile 算作代码优化收益。
+Only to disable Kotlin incremental compilation for this source path switching, to avoid the class cache residue of the old source root. Do not change the default value of the repository Gradle. The Profile uses the debug package name, signature, and native configuration, and Flutter uses AOT; Comparing the Profile with Profile alone, debug → Profile cannot be counted as a code optimization benefit.
 
-## 安装与测量
+## Installation and measurement
 
 ```sh
 adb -s <serial> install -r <snapshot>/<variant>/debug.apk
@@ -50,10 +38,6 @@ python3 scripts/performance/startup/measure.py \
   --output <snapshot>/<variant>/debug.json --label <variant> --mode debug
 ```
 
-Profile 使用相同命令，将文件名与 `--mode` 改为 `profile`。
-程序检查设备安装的 base APK 哈希与 `--apk` 相同，只接受 `LaunchState: COLD`。
-输出保留全部试次（预热明确标记）、中位数、范围、温度、热状态和白名单启动计时；
-不保留完整 logcat 或凭据。不要改变主题、账号、历史、网络、设备电源/屏幕状态。
+The Profile uses the same command to change the file name to `--mode` to `profile`. The program checks that the base APK hash installed by the device is the same as that of `--apk` and only `LaunchState: COLD` is accepted. Output retention of all test times (preheating clear mark), median, range, temperature, thermal state and whitelist start time; Not a full logcat or credentials are reserved. Do not change the theme, account, history, network, device power/screen status.
 
-建议先 before，再 after，再回装 before 验证时间漂移，最后装回 after。
-所有有效样本均应报告，不要只选择最快的一轮。安装后首开单列，不能混入常规冷启动中位数。
+It is recommended to do it before, then after, and then return before the verification time drift, and finally after. All valid samples should be reported, not just the fastest round. After installation, the first single column can not be mixed into the regular cold start median.

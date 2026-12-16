@@ -29,7 +29,7 @@ const snapshot = (allowUnavailable = false) => {
   if (allowUnavailable && !dump.trim()) return [];
   assert.match(dump, /dumped to:/);
   return [...adb('shell', 'cat', path).matchAll(/<node\b[^>]*>/g)].map(([n]) => n)
-    .filter(n => n.includes('package="cn.com.omnimind.bot"'));
+    .filter(n => n.includes('package="com.clawbot.ai"'));
 };
 
 const input = nodes => {

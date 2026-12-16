@@ -1,80 +1,79 @@
 
-喂饭版本，跟着我做，如果手机型号相同99.999...%成功，因为🕳️我已经踩烂了。本文基于 **Termux + proot-distro (Ubuntu)** 方案，无需 Root。我用的是 pixel6 (8g+128g)。
----
+Feed the version, follow me, if the phone model is the same 99.999...% success, because 🕳️ I have stepped on the rot. This article is based on the **Termux + proot-distro (Ubuntu)** scheme and does not require root. I use pixel6 (8g+128g). ---
 
-## 一、准备工作
+## I. Preparations
 
-### 1.1 核心组件一览
+### 1.1 Core components at a glance
 
-| 组件 | 作用 | 是否必须 |
+| Component | Role | Whether it must |
 
 |---|---|---|
 
-| **Termux** | 安卓终端模拟器，所有程序的"地基" | 必须 |
+| **Termux** | Android terminal emulator, "foundation" of all programs | must |
 
-| **Termux:API** | 让 OpenClaw 调用手机摄像头、麦克风等硬件的桥梁 | 可选（不需要硬件调用可跳过） |
+| **Termux:API** | Let OpenClaw call the phone camera, microphone and other hardware bridge | Optional (no hardware call required to skip) |
 
-| **Ubuntu (proot-distro)** | 在 Termux 内运行完整 Ubuntu 系统，解决兼容性问题 | 必须 |
+| **Ubuntu (proot-distro)** | Run the full Ubuntu system in Termux to solve the compatibility problem | must |
 
-**为什么不直接用 Termux 原生环境跑 OpenClaw？**
+**Why not use it directly? Termux Native environment run OpenClaw?**
 
-原生 Termux 是安卓环境（Bionic Libc），很多 AI 依赖库（如 PyTorch、Numpy、bun）无法直接安装或报错。在 Ubuntu 容器里跑 OpenClaw 兼容性最好。
+Native Termux is an Android environment (Bionic Libc), and many AI-dependent libraries (such as PyTorch, Numpy, bun) cannot be installed or reported directly. Running OpenClaw compatibility in the Ubuntu container is the best.
 
-### 1.2 手机要求
+### 1.2 Mobile phone requirements
 
-- Android 11 及以上版本
+- Android 11 and above
 
-- 能跑安卓系统的手机都行
+- All phones that can run Android.
 
-- Termux 耗电量不大，基本排名靠后
+- Termux The power consumption is not large, the basic ranking is low
 
 ---
 
-## 二、安装 Termux
+## Second, the installation of Termux
 
-### 2.1 下载安装
+### 2.1 Download and install
 
-GitHub 官方下载地址：https://github.com/termux/termux-app/releases/tag/v0.118.3
+GitHub official download address: https://github.com/termux/termux-app/releases/tag/v0.118.3
 
-**版本选择**：根据手机 CPU 架构选择对应的 APK。不确定的话问 AI，告诉它你的手机型号即可。例如 Redmi Turbo 5 Max 选择 `termux-app_v0.118.3+github-debug_arm64-v8a.apk`。
+**Version selection**: Select the corresponding APK according to the CPU architecture of the phone. Ask AI if you're not sure, and tell it about your phone model. For example, the Redmi Turbo 5 Max selects `termux-app_v0.118.3+github-debug_arm64-v8a.apk`.
 
-> **注意**：不要从 Google Play 下载，该渠道早已停更。后续安装的 Termux:Boot、Termux:API 等插件也必须从同一渠道下载，否则会因签名不一致导致无法工作。
+> **Attention**: Don't download it from Google Play, the channel has already stopped. The subsequent installation of Termux:Boot, Termux:API and other plug-ins must also be downloaded from the same channel, otherwise it will not work due to inconsistent signature.
 
-### 2.2 安装后配置权限
+### 2.2 Configuration permissions after installation
 
-安装完成后，进入手机 **设置** → **应用管理** → **Termux**，开启以下权限：
+After the installation is complete, enter the mobile phone **Setup** → **Application management** → **Termux** and open the following permissions:
 
-- 后台弹出界面
+- Backstage pop-up interface
 
-- 自启动
+- Self-start
 
-- 电池策略设为"无限制"
+- Battery strategy is set to "unlimited"
 
-### 2.3 安装 Termux:API（可选）
+### 2.3 Installation Termux:API (optional)
 
-> 如果不需要 OpenClaw 调用摄像头、麦克风等手机硬件，可跳过此节。
+> If you do not need OpenClaw to call the camera, microphone and other phone hardware, you can skip this section.
 
-下载地址：https://github.com/termux/termux-api/releases/tag/v0.53.0
+Download address: https://github.com/termux/termux-api/releases/tag/v0.53.0
 
-下载安装 `termux-api-app_v0.53.0+github.debug.apk` 后，手动授予权限：
+After downloading the installation `termux-api-app_v0.53.0+github.debug.apk`, grant permissions manually:
 
-**设置** → **应用设置** → **应用管理** → 搜索 **Termux:API** → **权限管理** → 将相机、麦克风、位置信息、存储等权限全部改为"始终允许"或"仅在使用中允许"。
+**Setup** → **Application settings** → **Application management** → Search **Termux:API** → **Authority management** → Change all the permissions for the camera, microphone, location information, storage, etc. to "Always Allow" or "Only in Use".
 
-调用链路：`OpenClaw (代码)` → `Termux 终端命令` → `Termux:API (App)` → `安卓系统` → `硬件`
+Call the link: `OpenClaw (code)` → `Termux Terminal command` → `Termux:API (App)` → ` Android ` → ` hardware `
 
-### 2.4 更新系统并安装核心组件
+### 2.4Uptop the system and install the core components
 
-打开 Termux，执行：
+Open Termux and execute:
 
 ```bash
 
 pkg update -y && pkg upgrade -y
 
-# 安装 Ubuntu 管理器（必须）和 API 桥接工具（可选）
+# Install the Ubuntu manager (required) and API bridge tools (optional)
 
 pkg install proot-distro -y
 
-# 如果安装了 Termux:API APP，还需安装命令行端接口
+# If the Termux:API app is installed, also install its command-line interface
 
 pkg install termux-api -y
 
@@ -82,9 +81,9 @@ pkg install termux-api -y
 
 ---
 
-## 三、安装并进入 Ubuntu
+## Third, install and enter Ubuntu
 
-### 3.1 一键安装 Ubuntu
+### 3.1 One-click installation Ubuntu
 
 ```bash
 
@@ -92,9 +91,9 @@ proot-distro install ubuntu
 
 ```
 
-系统会自动下载 Ubuntu 文件系统（Rootfs）并解压配置，通常 1-3 分钟。
+The system automatically downloads the Ubuntu file system (Rootfs) and unzips the configuration, usually for 1-3 minutes.
 
-### 3.2 登录 Ubuntu
+### 3.2 login Ubuntu
 
 ```bash
 
@@ -102,25 +101,25 @@ proot-distro login ubuntu
 
 ```
 
-观察提示符变化：
+Observe the prompt changes:
 
-- 登录前（Termux）：`~ $`
+- Before Logging in (Termux): `~ $`
 
-- 登录后（Ubuntu）：`root@localhost:~#`
+- After logging in (Ubuntu): `root@localhost:~#`
 
-看到 `root@localhost` 就说明已进入 Ubuntu 系统。
+Seeing `root@localhost` indicates that it has entered the Ubuntu system.
 
-### 3.3 设置快捷指令（可选）
+### 3.3 Set the shortcut instruction (optional)
 
-每次输入 `proot-distro login ubuntu` 太长，可以设置别名：
+Each time you enter `proot-distro login ubuntu` is too long, you can set an alias:
 
 ```bash
 
-# 先退回 Termux（输入 exit）
+# Return to Termux first (enter exit)
 
 exit
 
-# 在 Termux 配置文件里加别名
+# Add an alias to the Termux shell configuration
 
 echo "alias u='proot-distro login ubuntu'" >> ~/.bashrc
 
@@ -128,15 +127,15 @@ source ~/.bashrc
 
 ```
 
-以后在 Termux 中输入 `u` 即可直接进入 Ubuntu。
+Later, `u` can be entered in Termux to go directly to Ubuntu.
 
 ---
 
-## 四、Ubuntu 内部环境配置
+## IV. Ubuntu Internal environment configuration
 
-进入 Ubuntu 后，需要安装 Node.js 和编译工具（OpenClaw 基于 Node.js 开发）。
+After entering Ubuntu, you need to install Node.js and the compilation tool (OpenClaw based on Node.js development).
 
-### 4.1 更新软件源
+### 4.1Update software source
 
 ```bash
 
@@ -144,7 +143,7 @@ apt update && apt upgrade -y
 
 ```
 
-### 4.2 安装基础工具
+### 4.2 Installation of basic tools
 
 ```bash
 
@@ -152,23 +151,23 @@ apt install curl git build-essential python3 -y
 
 ```
 
-### 4.3 安装 Node.js
+### 4.3 Installation Node.js
 
-Ubuntu 默认仓库中的 Node.js 版本较旧，需要添加官方源：
+Ubuntu In the default repository Node.js The version is older and requires the official source:
 
 ```bash
 
-# 添加 Node.js 24.x 官方源
+# Add the official Node.js 24.x repository
 
 curl -fsSL https://deb.nodesource.com/setup_24.x | bash -
 
-# 正式安装
+# Install Node.js
 
 apt install nodejs -y
 
 ```
 
-### 4.4 验证安装
+### 4.4 Verify installation
 
 ```bash
 
@@ -178,13 +177,13 @@ npm -v
 
 ```
 
-输出版本号（如 v24.x.x）即为成功。
+The output version number (such as v24.x.x) is a success.
 
 ---
 
-## 五、安装 OpenClaw 并解决兼容性问题
+## Install OpenClaw and resolve compatibility issues
 
-### 5.1 安装 OpenClaw
+### 5.1 Installation OpenClaw
 
 ```bash
 
@@ -192,15 +191,15 @@ npm install -g openclaw
 
 ```
 
-> **不要直接运行 `openclaw onboard`！** 会触发 SystemError 13 导致崩溃。需要先打补丁。
+> **Do not run directly `openclaw onboard`!** triggers SystemError 13 to cause a crash. It needs to be patched first.
 
-### 5.2 理解 SystemError 13
+### 5.2 Understanding SystemError 13
 
-**根因**：Android 10+ 的隐私保护机制封锁了普通应用读取 `/proc/net/` 的权限。Node.js 启动时会调用 `uv_interface_addresses` 函数尝试读取网络接口信息（IP、MAC 地址等），被安卓内核拦截后抛出 SystemError 13 并崩溃。
+The privacy protection mechanism of **Roots**:Android 10+ blocks the permissions of ordinary applications to read `/proc/net/`. Node.js Called at startup. `uv_interface_addresses` The function tries to read the network interface information (IP, MAC address, etc.), is intercepted by the Android kernel and throws SystemError 13 and crashes.
 
-**解决思路**：创建一个 JS 补丁，拦截 `os.networkInterfaces()` 调用，在读取失败时返回伪造的本地回环地址，从而绕过系统限制。
+**Solving ideas**: Creates a JS patch, intercepts `os.networkInterfaces()` calls, and returns a fake local loop address when reading failure, thus bypassing system restrictions.
 
-### 5.3 创建补丁文件
+### 5.3 to create a patch file
 
 ```bash
 
@@ -210,7 +209,7 @@ nano /root/.openclaw/bionic-bypass.js
 
 ```
 
-在编辑器中粘贴以下代码：
+Paste the following code in the editor:
 
 ```javascript
 
@@ -256,11 +255,11 @@ cidr: '127.0.0.1/8'
 
 ```
 
-保存退出：`Ctrl+X`→ y → 回车 
+Save exit: `Ctrl+X`→ y → Return 
 
-### 5.4 配置环境变量（让补丁永久生效）
+### 5.4 Configure environment variables (let the patch take effect permanently)
 
-告诉 Node.js 每次启动前先加载补丁：
+Tell Node.js to load the patch before each boot:
 
 ```bash
 
@@ -270,17 +269,17 @@ source ~/.bashrc
 
 ```
 
-### 5.5 启动 OpenClaw
+### 5.5 Start OpenClaw
 
 ```bash
 
-# 初始化配置
+# Initialize the configuration
 
 openclaw onboard
 
 ```
 
-配置完成后界面会卡在 `completed`，按 `Ctrl+C` 退出，然后启动网关服务：
+After the configuration is complete, the interface will be stuck in `completed`, press `Ctrl+C` to exit, and then start the gateway service:
 
 ```bash
 
@@ -290,23 +289,23 @@ openclaw gateway --verbose
 
 ---
 
-## 六、开机自启配置
+## 6, boot self-configuration
 
-由于 proot-distro 内没有 `systemd`，手机重启后 Termux、Ubuntu 和 OpenClaw 都不会自动运行。通过 Termux:Boot 插件可实现全自动启动。
+Since there is no `systemd` in proot-distro, Termux, Ubuntu, and OpenClaw will not run automatically after the phone restarts. Fully automatic start-up is possible with the Termux:Boot plug-in.
 
-### 6.1 安装 Termux:Boot
+### 6.1 Installation Termux:Boot
 
-1. 从下载 Termux 的**同一渠道**下载安装 **Termux:Boot**
-> 由于我的Termux是从GIthub官方下载的，那么Termux:Boot
-也要从GitHub下载，这里：https://github.com/termux/termux-boot/releases/tag/v0.8.1
+1. From Download Termux's **The same channel**.Download the installation **Termux:Boot**
+> Since my Termux is officially downloaded from GIthub, then Termux:boot
+Also downloaded from GitHub, here: https://github.com/termux/termux-boot/releases/tag/v0.8.1
 
-2. 安装后在手机桌面**点击打开一次**（注册开机自启权限）
+2. After installation on the mobile desktop **Click to open once**. (register the boot self-opening permission)
 
-3. 在手机 **设置** → **应用管理** 中，将 Termux 和 Termux:Boot 的电池策略设为"无限制"
+3. In the phone **Setup** → **Application management**, set the battery policies of Termux and Termux:Boot to "unlimited"
 
-### 6.2 创建开机启动脚本
+### 6.2 Create a boot start script
 
-在**外层 Termux**（不要进入 Ubuntu）执行：
+In **The outer layer Termux** (do not enter Ubuntu) execution:
 
 ```bash
 
@@ -316,40 +315,40 @@ nano ~/.termux/boot/start-openclaw.sh
 
 ```
 
-粘贴以下脚本内容：
+Paste the following script:
 
 ```bash
 
 #!/data/data/com.termux/files/usr/bin/sh
 
-# 强制加载 Termux 全局环境变量
+# Force-load the Termux global environment variables
 
 source /data/data/com.termux/files/usr/etc/profile
 
-# 开启唤醒锁，防止休眠时杀进程
+# Acquire a wake lock so sleep does not kill the process
 
 termux-wake-lock
 
-# 启动外层 Termux SSH（可选，方便电脑远程管理）
+# Start outer Termux SSH (optional, for remote management from a computer)
 
 sshd
 
-# 缓冲 5 秒，等待网络和文件系统就绪
+# Wait 5 seconds for the network and filesystem to become ready
 
 sleep 5
 
-# 启动内层 Ubuntu SSH（端口 2222）
-# 使用 -D 让 sshd 在 Ubuntu 内前台运行，防止 Proot 容器因"无前台进程"而自动关闭
-# 在 Termux 层用 nohup + & 将整个 proot 进程放入后台
+# Start inner Ubuntu SSH (port 2222)
+# Use -D to keep sshd in the Ubuntu foreground so proot does not exit when it has "no foreground process"
+# Use nohup + & in Termux to keep the entire proot process in the background
 nohup proot-distro login ubuntu -- /usr/sbin/sshd -D > /data/data/com.termux/files/home/ubuntu-sshd.log 2>&1 &
 
-# 如果需要后台启动其他应用（如 OpenClaw），同理：
-# 同样在 Ubuntu 内前台运行，在 Termux 层后台挂起
+# To start another app in the background (such as OpenClaw), use the same pattern:
+# Keep the app in the Ubuntu foreground while proot runs in the Termux background
 nohup proot-distro login ubuntu -- bash -lc "export NODE_OPTIONS=\"--require /root/.openclaw/bionic-bypass.js\"; openclaw gateway --verbose" > /data/data/com.termux/files/home/ubuntu-openclaw.log 2>&1 &
 
 ```
 
-保存退出后赋予执行权限：
+Save the execution permissions after exit:
 
 ```bash
 
@@ -357,9 +356,9 @@ chmod +x ~/.termux/boot/start-openclaw.sh
 
 ```
 
-### 6.3 验证脚本
+### 6.3 Validation script
 
-无需重启手机，直接在 Termux 中模拟运行：
+No need to restart the phone, run directly in Termux:
 
 ```bash
 
@@ -367,7 +366,7 @@ bash ~/.termux/boot/start-openclaw.sh
 
 ```
 
-等待几秒后，进入 Ubuntu 检查进程：
+After waiting a few seconds, go to Ubuntu to check the process:
 
 ```bash
 
@@ -377,35 +376,35 @@ ps aux | grep [o]penclaw
 
 ```
 
-如果能看到 `openclaw` 和 `openclaw-gateway` 进程，说明自启脚本工作正常。
+If you can see the `openclaw` and `openclaw-gateway` processes, the self-enlightening script is working properly.
 
 ---
 
-## 七、日常使用技巧
+## Daily use skills
 
-### 7.1 从电脑远程操作
+### 7.1 Remote operation from the computer
 
-如果觉得在手机上操作不便，可通过 SSH 从电脑连接到手机：
+If you feel that you are inconvenient to operate on your phone, you can connect to your phone from your computer at SSH:
 
 ```bash
 
-# 手机 Termux 中安装 SSH
+# Install SSH in Termux on the phone
 
 pkg install openssh && passwd && sshd
 
-# 查看用户名和 IP
+# Show the username and IP address
 
 whoami && ifconfig
 
-# 电脑上连接
+# Connect from the computer
 
-ssh <用户名>@<手机IP> -p 8022
+ssh <username>@<phone-ip> -p 8022
 
 ```
 
-### 7.2 在电脑浏览器中打开 Dashboard
+### 7.2 Open Dashboard in your computer browser
 
-OpenClaw 自带 Web 控制面板。在 Ubuntu 中运行：
+OpenClaw comes with a web control panel. Run in Ubuntu:
 
 ```bash
 
@@ -413,7 +412,7 @@ openclaw dashboard
 
 ```
 
-终端会输出类似以下信息：
+The terminal outputs information similar to the following:
 
 ```
 
@@ -425,25 +424,25 @@ ssh -N -L 18789:127.0.0.1:18789 root@192.168.1.29
 
 ```
 
-由于 Dashboard 默认只绑定 `127.0.0.1`（本机），无法通过局域网 IP 直接访问，需要使用 **SSH 隧道（SSH Tunneling）** 把手机内部端口映射到电脑本地。
+Since Dashboard is only bound to `127.0.0.1` (local) by default, it cannot be accessed directly through the local area network IP, and you need to use **SSH The tunnel (SSH Tunneling)** to map the internal port of the phone to the computer.
 
-**步骤 1：在电脑上建立 SSH 隧道**
+**Step 1: Create an SSH tunnel on your computer**
 
-在电脑上**新开一个终端窗口**，执行：
+On the computer **Opened a new terminal window**., run:
 
 ```bash
 
-ssh -N -L 18789:127.0.0.1:18789 root@<手机IP> -p 2222
+ssh -N -L 18789:127.0.0.1:18789 root@<phone-ip> -p 2222
 
 ```
 
-> **注意**：OpenClaw 提示的命令没有 `-p 2222`，因为它不知道我们改了 SSH 端口。必须手动加上。
+> **Attention**:OpenClaw No command of the prompt. `-p 2222` Because it doesn't know we've changed. SSH The port. It must be added manually.
 
-输入密码后终端会卡住不动，这是正常的（`-N` 参数表示"只建隧道，不打开命令行"）。保持这个窗口不要关闭。
+It is normal for the terminal to get stuck after entering the password (`-N` parameter means "only tunnel is built, no command line is opened"). Keep this window closed.
 
-**步骤 2：在电脑浏览器中访问**
+**Step 2: Access in your computer browser**
 
-打开浏览器，粘贴 Dashboard 输出的**带 token 的完整 URL**：
+Open the browser and paste the Dashboard output of **Complete URL with token**:
 
 ```
 
@@ -451,48 +450,48 @@ http://localhost:18789/#token=<OPENCLAW_SESSION_TOKEN>
 
 ```
 
-> URL 末尾的 `#token=...` 是一次性安全令牌，每次启动 Dashboard 都会重新生成。没有 token 将无法访问控制面板。
+> The `#token=...` at the end of URL is a one-time security token that is regenerated every time the Dashboard is started. Without tokens, you will not be able to access the control panel.
 
-### 7.3 后台运行与日志监控
+### 7.3 Background operation and log monitoring
 
 ```bash
 
-# 后台运行 OpenClaw（手动启动时使用）
+# Run OpenClaw in the background (for manual startup)
 
 nohup openclaw gateway --verbose > /root/openclaw.log 2>&1 &
 
-# 实时查看日志
+# Follow logs in real time
 
 tail -f /root/openclaw.log
 
-# 查看进程状态
+# Show process status
 
 ps aux | grep [o]penclaw
 
-# 终止进程
+# Stop the process
 
 pkill -f openclaw
 
 ```
 
-## 附录：Q&A
+## Appendix: Q&A
 
-### Q1：为什么会报 `Systemd user services are unavailable`？
+### Q1: Why report `Systemd user services are unavailable`?
 
-Termux 的 proot-distro 只是在安卓上模拟的 Linux 环境，没有真实内核权限，无法运行 `systemd`。所有依赖 `systemctl` 的自动启动功能在此环境中均不可用。解决方案见第六章（Termux:Boot 开机自启）。
+Termux's proot-distro is only simulated on Android Linux Environment, without real kernel permissions, can't run `systemd`.All auto-starting features that rely on `systemctl` are not available in this environment. The solution is available in Chapter 6 (Termux: Boot Boot).
 
-### Q2：`openclaw onboard --install-daemon` 为什么失效？
+### Q2: Why does `openclaw onboard --install-daemon` fail?
 
-`--install-daemon` 底层依赖 `systemd` 注册守护进程，而 proot 环境没有 systemd，所以直接失效。替代方案是使用 `nohup openclaw gateway --verbose > /root/openclaw.log 2>&1 &` 实现后台运行。
+`--install-daemon` The underlying layer relies on `systemd` to register the daemon, while the proot environment does not have systemd, so it fails directly. The alternative is to use `nohup openclaw gateway --verbose > /root/openclaw.log 2>&1 &` to run in the background.
 
-### Q3：通过 SSH 连接时，Ubuntu 和 Termux 的 IP 一样吗？
+### Q3: When connecting through SSH, is Ubuntu the same as the IP of Termux?
 
-一样。proot-distro 不会创建独立的虚拟网卡，Ubuntu 容器与 Termux、安卓手机共享同一个 IP 地址。区分连接目标靠端口：`8022` = Termux 外层，`2222` = Ubuntu 内层（需在 Ubuntu 内单独配置 SSH）。
+The same. proot-distro does not create a separate virtual network card, and the Ubuntu container shares the same IP address as the Termux, Android phone. Differentiating the connection target by port: `8022` = Termux outer layer, `2222` = Ubuntu inner layer (need to configure SSH separately in Ubuntu).
 
-### Q4：每次重启手机都要手动启动服务吗？
+### Q4: Do I have to start the service manually every time I restart my phone?
 
-是的，除非你配置了 Termux:Boot 开机自启脚本（见第六章）。Termux 被杀后台或手机重启后，Ubuntu 内所有服务都会停止。
+Yes, unless you configure the Termux:Boot boot self-inactivation script (see Chapter 6). After the Termux is killed in the background or the phone restarts, all services in Ubuntu will stop.
 
-### Q5：能直接用局域网 IP 访问 Dashboard 吗？
+### Q5: Can I access Dashboard directly with a local area network IP?
 
-通常不行。OpenClaw Dashboard 默认只绑定 `127.0.0.1`（本机回环地址），不监听局域网。即使在电脑浏览器输入 `http://192.168.x.x:18789` 也会被拒绝。必须通过 SSH 隧道将端口映射到电脑本地后，用 `http://localhost:18789` 访问。
+Usually not. OpenClaw Dashboard is defaultd only to bind `127.0.0.1` (local loopback address) and does not listen for local area networks. Even typing `http://192.168.x.x:18789` into your computer browser is rejected. The port must be mapped to the computer local through the SSH tunnel and accessed with `http://localhost:18789`.

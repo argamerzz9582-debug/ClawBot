@@ -3,10 +3,10 @@ import 'dart:async';
 import 'package:flutter/services.dart';
 
 const MethodChannel _voicePlaybackChannel = MethodChannel(
-  'cn.com.omnimind.bot/VoicePlayback',
+  'com.clawbot.ai/VoicePlayback',
 );
 const EventChannel _voicePlaybackEvents = EventChannel(
-  'cn.com.omnimind.bot/VoicePlaybackEvents',
+  'com.clawbot.ai/VoicePlaybackEvents',
 );
 
 enum VoicePlaybackStatus {

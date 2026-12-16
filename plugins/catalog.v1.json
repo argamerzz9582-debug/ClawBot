@@ -2,14 +2,14 @@
   "schemaVersion": 1,
   "plugins": [
     {
-      "id": "com.omnimind.omni-vlm-lite",
-      "name": "OmniFlow",
+      "id": "com.clawbot.ai.flow",
+      "name": "ClawBotFlow",
       "version": "2.1.8",
       "interfaceVersion": 1,
-      "description": "Android GUI automation powered by the OmniFlow VLM runtime.",
-      "publisher": "OmniMind",
+      "description": "Android GUI automation powered by the ClawBotFlow VLM runtime.",
+      "publisher": "ClawBot",
       "kind": "runtime_bundle",
-      "downloadSizeBytes": 2935511,
+      "downloadSizeBytes": 2941524,
       "required": true,
       "installByDefault": true,
       "capabilities": [
@@ -19,77 +19,75 @@
         "Function recall and parameter binding",
         "Function replay with OmniTransfer",
         "Mobilerun Manager and Executor",
-        "OmniFlow Python runtime"
+        "ClawBotFlow Python runtime"
       ],
       "settingsSchema": {},
-      "adapter": "omniflow_android_gui",
+      "adapter": "clawbot_flow_android_gui",
       "runtimeSkill": {
-        "id": "omniflow-gui-runtime",
-        "packagedArchivePath": "runtime-components/omniflow-gui-runtime-2.1.8.zip",
-        "componentArchiveUrl": "https://github.com/omnimind-ai/OmniBotSkills/releases/download/omniflow-gui-runtime-v2.1.8/omniflow-gui-runtime-2.1.8.zip",
-        "componentArchiveSha256": "12439b1ad47e665002d8824be3f0125ee17f9f575be2d656f8e0c87c7a24836f",
-        "packagedArchiveSha256": "12439b1ad47e665002d8824be3f0125ee17f9f575be2d656f8e0c87c7a24836f",
+        "id": "clawbot-flow-gui-runtime",
+        "packagedArchivePath": "runtime-components/clawbot-flow-gui-runtime-2.1.8.zip",
+        "packagedArchiveSha256": "19987ec6450caa289b30f94eba6d11d6df922a287bc4a2f497cacabc65944696",
         "installTimeoutSeconds": 900,
-        "prebuiltRuntimeSha256": "12439b1ad47e665002d8824be3f0125ee17f9f575be2d656f8e0c87c7a24836f"
+        "prebuiltRuntimeSha256": "19987ec6450caa289b30f94eba6d11d6df922a287bc4a2f497cacabc65944696"
       },
       "presentation": {
         "description": {
-          "zh": "OmniFlow 运行时和 GUI/VLM 操作模块默认启用；首次使用手机操作前，请确认无障碍服务和 Agent Provider 已配置。",
-          "en": "The OmniFlow runtime and GUI/VLM operation module are enabled by default; configure accessibility and an Agent Provider before the first phone task."
+          "zh": "The ClawBotFlow runtime and GUI/VLM operation module are enabled by default; configure accessibility and an Agent Provider before the first phone task.",
+          "en": "The ClawBotFlow runtime and GUI/VLM operation module are enabled by default; configure accessibility and an Agent Provider before the first phone task."
         },
         "readiness": "vlm_provider",
         "usage": [
           {
             "icon": "power",
             "title": {
-              "zh": "自动准备 runtime",
+              "zh": "Prepare the runtime automatically",
               "en": "Prepare the runtime automatically"
             },
             "description": {
-              "zh": "插件包统一管理 OmniFlow、OmniTransfer、模型 checkpoint 和 Python 依赖，并在安装或更新阶段校验版本与契约。",
-              "en": "The plugin package manages OmniFlow, OmniTransfer, the model checkpoint, and Python dependencies, verifying versions and contracts during install or update."
+              "zh": "The plugin package manages ClawBotFlow, OmniTransfer, the model checkpoint, and Python dependencies, verifying versions and contracts during install or update.",
+              "en": "The plugin package manages ClawBotFlow, OmniTransfer, the model checkpoint, and Python dependencies, verifying versions and contracts during install or update."
             }
           },
           {
             "icon": "touch",
             "title": {
-              "zh": "开箱即用",
+              "zh": "Ready out of the box",
               "en": "Ready out of the box"
             },
             "description": {
-              "zh": "运行时和操作工具默认启用；需要手机操作时，确认无障碍服务和 Agent Provider 已就绪即可。",
+              "zh": "The runtime and operation tools are enabled by default; confirm accessibility and an Agent Provider are ready before phone tasks.",
               "en": "The runtime and operation tools are enabled by default; confirm accessibility and an Agent Provider are ready before phone tasks."
             }
           },
           {
             "icon": "layers",
             "title": {
-              "zh": "只增加一个轻量基线包",
+              "zh": "Adds only a small baseline",
               "en": "Adds only a small baseline"
             },
             "description": {
-              "zh": "APK 只内置一个约 1 MB 的已验收基线 ZIP；录制、RunLog、Function、checker、重放和后续热更新仍由插件包提供。",
+              "zh": "The APK embeds only an accepted baseline ZIP of about 1 MB; recording, RunLog, Function, checker, replay, and later hot updates still come from the plugin package.",
               "en": "The APK embeds only an accepted baseline ZIP of about 1 MB; recording, RunLog, Function, checker, replay, and later hot updates still come from the plugin package."
             }
           }
         ],
         "ready": {
-          "key": "omniflow-ready-guide",
+          "key": "clawbot-flow-ready-guide",
           "title": {
-            "zh": "OmniFlow 自动化增强已启用",
-            "en": "OmniFlow automation is enabled"
+            "zh": "ClawBotFlow automation is enabled",
+            "en": "ClawBotFlow automation is enabled"
           },
           "steps": [
             {
-              "zh": "在线执行：回到聊天，直接说“打开蓝牙”或“新建联系人”。",
+              "zh": "Online: return to chat and ask “Turn on Bluetooth” or “Create a contact”.",
               "en": "Online: return to chat and ask “Turn on Bluetooth” or “Create a contact”."
             },
             {
-              "zh": "录下操作：在聊天中发送“手动录制”，完成后会保存整个操作过程，方便以后再次使用。",
+              "zh": "Record actions: send “Manual recording” in chat. The complete flow is saved for later reuse.",
               "en": "Record actions: send “Manual recording” in chat. The complete flow is saved for later reuse."
             },
             {
-              "zh": "自动复用：再次提出相似要求时，系统会找到已保存的流程，替换新的联系人、商品或地址后执行。",
+              "zh": "Reuse automatically: for a similar request, the system finds a saved flow, substitutes the new contact, product, or address, and runs it.",
               "en": "Reuse automatically: for a similar request, the system finds a saved flow, substitutes the new contact, product, or address, and runs it."
             }
           ],
@@ -100,85 +98,85 @@
               "icon": "chat",
               "requiresReadiness": true,
               "label": {
-                "zh": "去聊天试用",
+                "zh": "Try in chat",
                 "en": "Try in chat"
               }
             },
             {
-              "route": "/task/omniflow",
+              "route": "/task/clawbot_flow",
               "navigation": "push",
               "icon": "route",
               "requiresReadiness": false,
               "label": {
-                "zh": "查看已保存操作",
+                "zh": "View saved actions",
                 "en": "View saved actions"
               }
             }
           ]
         },
         "installedAction": {
-          "route": "/task/omniflow",
+          "route": "/task/clawbot_flow",
           "navigation": "push",
           "icon": "route",
           "label": {
-            "zh": "已保存操作与执行记录",
+            "zh": "Saved actions & history",
             "en": "Saved actions & history"
           }
         },
         "dashboard": {
-          "route": "/task/omniflow",
+          "route": "/task/clawbot_flow",
           "navigation": "push",
           "icon": "dashboard",
           "label": {
-            "zh": "进入 Dashboard",
+            "zh": "Open Dashboard",
             "en": "Open Dashboard"
           }
         },
         "capabilityLabels": {
           "Manual recording": {
-            "zh": "录下你的手机操作",
+            "zh": "Record your phone actions",
             "en": "Record your phone actions"
           },
           "Canonical RunLog": {
-            "zh": "查看任务执行的每一步",
+            "zh": "Review every step of a task",
             "en": "Review every step of a task"
           },
           "RunLog to Function": {
-            "zh": "把成功操作保存下来重复使用",
+            "zh": "Save successful actions for reuse",
             "en": "Save successful actions for reuse"
           },
           "Function recall and parameter binding": {
-            "zh": "相似任务自动找到流程并替换新内容",
+            "zh": "Find a matching flow and substitute new details",
             "en": "Find a matching flow and substitute new details"
           },
           "Function replay with OmniTransfer": {
-            "zh": "换一台手机也能找到对应按钮并执行",
+            "zh": "Adapt saved actions to another phone",
             "en": "Adapt saved actions to another phone"
           },
           "Mobilerun Manager and Executor": {
-            "zh": "管理并执行已保存的手机操作",
+            "zh": "Manage and run saved phone actions",
             "en": "Manage and run saved phone actions"
           },
-          "OmniFlow Python runtime": {
-            "zh": "需要高级能力时自动准备运行环境",
+          "ClawBotFlow Python runtime": {
+            "zh": "Prepare advanced automation only when needed",
             "en": "Prepare advanced automation only when needed"
           }
         }
       }
     },
     {
-      "id": "com.omnimind.vibe-project-builder",
+      "id": "com.clawbot.ai.vibe-project-builder",
       "name": "Vibe Builder",
       "version": "0.2.1",
       "interfaceVersion": 1,
-      "description": "Build standalone phone-first Apps linked to Xiaowan, isolated data, and reusable backend connectors.",
-      "publisher": "OmniMind",
+      "description": "Build standalone phone-first Apps linked to ClawBot, isolated data, and reusable backend connectors.",
+      "publisher": "ClawBot",
       "kind": "runtime_bundle",
       "downloadSizeBytes": 0,
       "capabilities": [
         "Standalone HTML Apps",
         "SVG launcher icons",
-        "Installable Xiaowan Skills",
+        "Installable ClawBot Skills",
         "Agent-callable business tools",
         "Reusable backend connectors",
         "Isolated optional SQLite storage"
@@ -195,27 +193,27 @@
       },
       "presentation": {
         "description": {
-          "zh": "启用后，Agent 可以生成带独立 HTML 界面和 SVG 桌面图标的小 App，并快速连接小万、可调用工具与隔离数据；发布后作为独立插件管理。",
-          "en": "Enable the Agent to generate a standalone HTML App with an SVG home-screen icon, then link Xiaowan, callable tools, and isolated data behind it as an independent plugin."
+          "zh": "Enable the Agent to generate a standalone HTML App with an SVG home-screen icon, then link ClawBot, callable tools, and isolated data behind it as an independent plugin.",
+          "en": "Enable the Agent to generate a standalone HTML App with an SVG home-screen icon, then link ClawBot, callable tools, and isolated data behind it as an independent plugin."
         },
         "dashboard": {
-          "route": "/home/plugin_market/com.omnimind.vibe-project-builder",
+          "route": "/home/plugin_market/com.clawbot.ai.vibe-project-builder",
           "navigation": "push",
           "icon": "dashboard",
           "label": {
-            "zh": "进入 Vibe Builder",
+            "zh": "Open Vibe Builder",
             "en": "Open Vibe Builder"
           }
         }
       }
     },
     {
-      "id": "com.omnimind.omnilink-agent",
-      "name": "OmniLink 协作工具箱",
+      "id": "com.clawbot.ai.link-agent",
+      "name": "ClawBotLink Collaboration Toolbox",
       "version": "0.2.0",
       "interfaceVersion": 1,
-      "description": "Give Xiaowan a bounded toolbox for collaborating with Xiaowan on another trusted device over the local OmniLink gateway.",
-      "publisher": "OmniMind",
+      "description": "Give ClawBot a bounded toolbox for collaborating with ClawBot on another trusted device over the local ClawBotLink gateway.",
+      "publisher": "ClawBot",
       "kind": "runtime_bundle",
       "downloadSizeBytes": 0,
       "capabilities": [
@@ -227,107 +225,107 @@
         "Reconnect-safe event cursors"
       ],
       "settingsSchema": {},
-      "adapter": "omnilink_agent",
+      "adapter": "clawbot_link_agent",
       "profiles": [
         "investor"
       ],
       "runtimeSkill": {
-        "id": "omnilink-agent",
-        "packagedAssetPath": "omnilink-agent/runtime-skill/omnilink-agent",
+        "id": "clawbot-link-agent",
+        "packagedAssetPath": "clawbot-link-agent/runtime-skill/clawbot-link-agent",
         "markerFile": "PACKAGED_RUNTIME_SKILL"
       },
       "presentation": {
         "description": {
-          "zh": "让小万在聊天中直接组合 OmniLink 原语：查询另一台手机的电量和在线状态，订阅隐私安全的事件摘要，给另一台设备上的小万发信号，并自动把事件回流当前会话。",
-          "en": "Let Xiaowan compose OmniLink primitives from chat: query another phone's battery and reachability, subscribe to privacy-safe event summaries, signal another Xiaowan, and surface events in the current conversation."
+          "zh": "Let ClawBot compose ClawBotLink primitives from chat: query another phone's battery and reachability, subscribe to privacy-safe event summaries, signal another ClawBot, and surface events in the current conversation.",
+          "en": "Let ClawBot compose ClawBotLink primitives from chat: query another phone's battery and reachability, subscribe to privacy-safe event summaries, signal another ClawBot, and surface events in the current conversation."
         },
-        "readiness": "omnilink_local_gateway",
+        "readiness": "clawbot_link_local_gateway",
         "usage": [
           {
             "icon": "devices",
             "title": {
-              "zh": "先看协作设备",
+              "zh": "Inspect devices first",
               "en": "Inspect devices first"
             },
             "description": {
-              "zh": "说“列出协作设备”，小万会读取设备 readiness，再按你的意图组合查询。",
-              "en": "Say “list collaboration devices”; Xiaowan reads readiness and composes the requested query."
+              "zh": "Say “list collaboration devices”; ClawBot reads readiness and composes the requested query.",
+              "en": "Say “list collaboration devices”; ClawBot reads readiness and composes the requested query."
             }
           },
           {
             "icon": "battery",
             "title": {
-              "zh": "查询另一台手机状态",
+              "zh": "Query the other phone",
               "en": "Query the other phone"
             },
             "description": {
-              "zh": "说“查另一台手机的电量和是否在线”，小万会读取实时 readiness。",
-              "en": "Say “check the other phone's battery and reachability”; Xiaowan reads live readiness."
+              "zh": "Say “check the other phone's battery and reachability”; ClawBot reads live readiness.",
+              "en": "Say “check the other phone's battery and reachability”; ClawBot reads live readiness."
             }
           },
           {
             "icon": "notifications",
             "title": {
-              "zh": "接收另一台手机通知",
+              "zh": "Receive remote notifications",
               "en": "Receive remote notifications"
             },
             "description": {
-              "zh": "说“开始接收另一台手机的通知”，通知会持续回流当前聊天，正文按隐私策略隐藏。",
+              "zh": "Say “start receiving notifications from the other phone”; safe summaries return to this chat while content stays private.",
               "en": "Say “start receiving notifications from the other phone”; safe summaries return to this chat while content stays private."
             }
           },
           {
             "icon": "notifications",
             "title": {
-              "zh": "小万自己组合事件订阅",
+              "zh": "Compose event subscriptions",
               "en": "Compose event subscriptions"
             },
             "description": {
-              "zh": "说“开始接收另一台手机的通知”，小万会选择安全事件类型并建立持续回流。",
-              "en": "Say “start receiving notifications from the other phone”; Xiaowan selects safe event types and starts the stream."
+              "zh": "Say “start receiving notifications from the other phone”; ClawBot selects safe event types and starts the stream.",
+              "en": "Say “start receiving notifications from the other phone”; ClawBot selects safe event types and starts the stream."
             }
           },
           {
             "icon": "send",
             "title": {
-              "zh": "让两个小万互相发信号",
+              "zh": "Message between Agents",
               "en": "Message between Agents"
             },
             "description": {
-              "zh": "说“给另一台设备上的小万发消息：……”；消息带幂等 ID，可安全重试。",
-              "en": "Say “send a message to the other Xiaowan: …”; messages carry an idempotency ID and can be retried safely."
+              "zh": "Say “send a message to the other ClawBot: …”; messages carry an idempotency ID and can be retried safely.",
+              "en": "Say “send a message to the other ClawBot: …”; messages carry an idempotency ID and can be retried safely."
             }
           },
           {
             "icon": "sync",
             "title": {
-              "zh": "入站消息实时回流",
+              "zh": "Inbound events return live",
               "en": "Inbound events return live"
             },
             "description": {
-              "zh": "另一台设备的 Agent 消息和事件摘要会自动回到当前聊天，不需要用户复制 CLI 输出。",
+              "zh": "Agent messages and notification events from the other device return to the current chat without copying CLI output.",
               "en": "Agent messages and notification events from the other device return to the current chat without copying CLI output."
             }
           }
         ],
         "ready": {
-          "key": "omnilink-agent-ready-guide",
+          "key": "clawbot-link-agent-ready-guide",
           "title": {
-            "zh": "OmniLink 协作已启用",
-            "en": "OmniLink collaboration is enabled"
+            "zh": "ClawBotLink collaboration is enabled",
+            "en": "ClawBotLink collaboration is enabled"
           },
           "steps": [
             {
-              "zh": "回到聊天，说“列出协作设备”。",
+              "zh": "Return to chat and say “List collaboration devices.”",
               "en": "Return to chat and say “List collaboration devices.”"
             },
             {
-              "zh": "再说“给设备 <device_id> 上的小万发消息：请回复 READY”。",
+              "zh": "Then say “Send to device <device_id>: reply READY.”",
               "en": "Then say “Send to device <device_id>: reply READY.”"
             },
             {
-              "zh": "对方事件会作为一条 OmniLink 协作消息出现在聊天中。",
-              "en": "The peer event appears as an OmniLink collaboration message in chat."
+              "zh": "The peer event appears as an ClawBotLink collaboration message in chat.",
+              "en": "The peer event appears as an ClawBotLink collaboration message in chat."
             }
           ],
           "actions": [
@@ -337,7 +335,7 @@
               "icon": "chat",
               "requiresReadiness": true,
               "label": {
-                "zh": "去聊天试用",
+                "zh": "Try in chat",
                 "en": "Try in chat"
               }
             }
@@ -345,23 +343,23 @@
         },
         "capabilityLabels": {
           "List connected devices": {
-            "zh": "查看已连接协作设备",
+            "zh": "List connected devices",
             "en": "List connected devices"
           },
           "Read device readiness": {
-            "zh": "读取设备状态与能力就绪度",
+            "zh": "Read device readiness",
             "en": "Read device readiness"
           },
           "Send idempotent Agent messages": {
-            "zh": "向另一个小万发送可重试消息",
+            "zh": "Send retry-safe Agent messages",
             "en": "Send retry-safe Agent messages"
           },
           "Subscribe to Agent message events": {
-            "zh": "订阅另一台设备的小万消息",
+            "zh": "Subscribe to peer Agent events",
             "en": "Subscribe to peer Agent events"
           },
           "Reconnect-safe event cursors": {
-            "zh": "断线重连后不丢消息",
+            "zh": "Recover events after reconnect",
             "en": "Recover events after reconnect"
           }
         }

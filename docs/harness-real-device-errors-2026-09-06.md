@@ -38,7 +38,7 @@ These observations are agent-operated device testing. They do not establish succ
 - Additional reducer/config-card/architecture tests: **223 passed** (292 with the focused suite).
 - APK build: **BUILD SUCCESSFUL in 3m**. Installed `/tmp/oob-safe-errors-20260906.apk` on PJE110 with `install -r`: **Success**.
 - APK SHA256: `67c2a086a9fc4db504a83414d23132c6a8a490ddc536ded08d954a5497ea48ec`.
-- After reinstall: switched to 小万, typed isolated draft `OOB_DRAFT_SWITCH_TEST`, attempted Claude with original configuration. UI showed only `当前模型连接不适用于这个助手，请更换模型连接或助手。`; remained on 小万; exact draft retained; no `PlatformException` in UI hierarchy.
+- After reinstall: switched to ClawBot, typed isolated draft `OOB_DRAFT_SWITCH_TEST`, attempted Claude with original configuration. UI showed only `The current model connection is not available for this assistant, please replace the model connection or assistant.`; remained on ClawBot; exact draft retained; no `PlatformException` in UI hierarchy.
 - Immediately selected Kimi after rejection: initialized, welcome identifies Kimi, exact draft retained. Removed only the isolated test draft afterward.
 - Codex background test reached official `terminal_end_turn` at 176,194 ms, but after APK restart its persisted assistant text was `stream disconnected before completion: error sending request for url (...)`. **This was not a successful model reply.** The phone adapter identified itself as 1.1.7; bundled requested version is 1.10.0. DeepSeek reached `terminal_error` at 45,668 ms (`DeepSeek API request ... failed`). These are runtime terminal evidence, distinct from checking rendered response contents.
 - Claude's original protocol guard remains. Successful initialization with temporary protocol selection followed by a timeout is insufficient evidence to remove compatibility validation or silently alter the shared connection type.
@@ -66,7 +66,7 @@ Final APK with structured failure support: `/tmp/oob-harness-final-20260906.apk`
 
 Reading the phone's installed package (rather than the catalog readiness flag) proved Codex remained 1.1.7. The explicit installer had run the intended `@agentclientprotocol/codex-acp@1.10.0` command, but its npm log recorded three `EAI_AGAIN` failures resolving `registry.npmjs.org`, exit 1. The settings page returning to a previously online row was not evidence that an update succeeded.
 
-The guest `/etc/resolv.conf` contained only `nameserver 8.8.8.8`; Android's active network supplied different resolvers. `OmnibotTerminalEnvironment.buildTerminalEnvironment`, already shared by hidden Harness and interactive terminal launches, now writes an atomic resolver file from the current active network. `init-host.sh` mounts that file as the guest resolver configuration when available, for either distribution. No resolver is invented if the system provides none; no background polling or network-retry owner is added.
+The guest `/etc/resolv.conf` contained only `nameserver 8.8.8.8`; Android's active network supplied different resolvers. `ClawBotTerminalEnvironment.buildTerminalEnvironment`, already shared by hidden Harness and interactive terminal launches, now writes an atomic resolver file from the current active network. `init-host.sh` mounts that file as the guest resolver configuration when available, for either distribution. No resolver is invented if the system provides none; no background polling or network-retry owner is added.
 
 Three resolver unit tests cover current-network addresses, deduplication/limit, IPv6, no network and changed-network snapshots. Shell syntax check passed. Device network verification follows installation of the resolver fix.
 
@@ -88,7 +88,7 @@ Installation exceptions previously only displayed a transient toast. Because old
 ## Recovery controls and ordinary UI follow-up
 
 - Kept Configuration separate from Install/Reinstall for managed assistants in every readiness state. Previously any non-online state redirected the configuration row to preparation, so correcting a connection could inadvertently reinstall the assistant.
-- Ordinary list hides managed launch/protocol descriptions, labels the shared choice Default model, and uses Could not start / 启动失败. Technical configuration stays in its configuration screen. Reused existing settings rows and runtime actions; no new retry or lifecycle owner.
+- Ordinary list hides managed launch/protocol descriptions, labels the shared choice Default model, and uses Could Not Start Technical configuration stays in its configuration screen. Reused existing settings rows and runtime actions; no new retry or lifecycle owner.
 - Focused service/settings/switch barrier suite: 73 passed. Settings suite repeated after copy/layout cleanup: 11 passed; focused Dart analysis clean.
 - Real PJE110: failed Claude row kept both Reinstall and Configure; tapped Configure and reached Claude configuration with no raw PlatformException visible. This is UI recovery evidence, not successful Claude inference.
 - Final build succeeded in 29 s. Data-preserving install succeeded on PJE110. APK `/tmp/oob-recovery-ui-final-20260906.apk`, SHA256 `4621ce3db2f03e9ca807d92ebdfe79a77886bc3d35225d38c733af9668200fce`.

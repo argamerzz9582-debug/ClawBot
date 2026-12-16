@@ -22,7 +22,7 @@
   "date": "2026-10-29",
   "device_validation": {
     "status": "passed_installed_and_test_package_removed",
-    "instrumentation_package": "cn.com.omnimind.releaseaudit",
+    "instrumentation_package": "com.clawbot.ai.releaseaudit",
     "same_harness_for_both_targets": true,
     "harness_sha256": "3b3a2582b44d62ac320a356e4ebbaf3e78ca919bf3de5d32fdafaf5f950fb11d",
     "before_passed": 19,
@@ -44,28 +44,28 @@
     "compressed_dex": true,
     "result": "BUILD SUCCESSFUL",
     "elapsed_seconds": 132,
-    "command": "./gradlew --no-configuration-cache -I /tmp/omnibot-apk-size-20261029/release-local-signing.init.gradle :app:assembleDevelopStandardRelease -Ptarget=lib/main_standard.dart --console=plain",
+    "command": "./gradlew --no-configuration-cache -I /tmp/clawbot-apk-size-20261029/release-local-signing.init.gradle :app:assembleDevelopStandardRelease -Ptarget=lib/main_standard.dart --console=plain",
     "signing": "existing Android debug certificate via temporary init script; native Release remains non-debuggable",
     "certificate_sha256": "352e2497031b3c931b6e6fdfb539e1d018685e20df0edcb06e137ff154f308a2",
     "zip_integrity_passed": true
   },
   "harness": {
-    "apk": "/private/tmp/omnibot-release-audit-20261029/runner-final/release-artifact-audit.apk",
+    "apk": "/private/tmp/clawbot-release-audit-20261029/runner-final/release-artifact-audit.apk",
     "apkSha256": "3b3a2582b44d62ac320a356e4ebbaf3e78ca919bf3de5d32fdafaf5f950fb11d",
     "signerSha256": "352e2497031b3c931b6e6fdfb539e1d018685e20df0edcb06e137ff154f308a2",
-    "source": "/Users/ocean/code/OmnibotApp/scripts/verification/release_artifact/ReleaseArtifactInstrumentation.java",
+    "source": "/Users/ocean/code/ClawBotApp/scripts/verification/release_artifact/ReleaseArtifactInstrumentation.java",
     "sourceSha256": "d73cd7a93e1f9eedbe2444bf208a4736d24f78472b1bb440d42f4fe52cc99589",
     "sdk": "/opt/homebrew/share/android-commandlinetools",
     "buildTools": "37.0.0",
     "compilePlatform": "android-37.0",
-    "testPackage": "cn.com.omnimind.releaseaudit",
-    "targetPackage": "cn.com.omnimind.bot",
-    "targetProcess": "cn.com.omnimind.bot:release_audit",
-    "instrumentation": "cn.com.omnimind.releaseaudit/cn.com.omnimind.releaseaudit.ReleaseArtifactInstrumentation",
+    "testPackage": "com.clawbot.ai.releaseaudit",
+    "targetPackage": "com.clawbot.ai",
+    "targetProcess": "com.clawbot.ai:release_audit",
+    "instrumentation": "com.clawbot.ai.releaseaudit/com.clawbot.ai.releaseaudit.ReleaseArtifactInstrumentation",
     "installed": false
   },
   "reflection_before": {
-    "apk": "/tmp/omnibot-apk-size-20261029/release-compressed.apk",
+    "apk": "/tmp/clawbot-apk-size-20261029/release-compressed.apk",
     "apk_sha256": "e48f8130e054cae47a1f4317c55f73d3bdceb59d34520d9c4a31592e1adf21fe",
     "head": "08daea9d1",
     "scope": {
@@ -100,14 +100,14 @@
         "QuickLogRecord",
         "QuickLogWidgetSettings",
         "RemoteMcpServerConfig serialized DTO + decoded Map",
-        "WebChat/RemoteMcp/OmniLink/OmniFlow/history/log/harness heterogeneous Map/List/JsonObject targets"
+        "WebChat/RemoteMcp/ClawBotLink/ClawBotFlow/history/log/harness heterogeneous Map/List/JsonObject targets"
       ]
     },
     "findings": [
       {
         "id": "alarm-raw-erased",
         "status": "confirmed_in_actual_dex",
-        "source": "app/src/main/java/cn/com/omnimind/bot/agent/tool/alarm/AgentAlarmToolService.kt:610",
+        "source": "app/src/main/java/com/clawbot/ai/agent/tool/alarm/AgentAlarmToolService.kt:610",
         "evidence": "Raw class absent. TypeToken Signature List<Object>. In merged com.google.android.gms.common.api.Api.loadRecords, nonempty loop invokes ClassCastException helper and throws at 0x0048-0x004c.",
         "impact": "Existing nonempty exact-alarm record reads fail.",
         "fix": "Keep Raw DTO class identity, constructors and fields."
@@ -115,7 +115,7 @@
       {
         "id": "builtin-manifest-erased",
         "status": "confirmed_in_actual_dex",
-        "source": "app/src/main/java/cn/com/omnimind/bot/agent/skill/AgentSkillRuntime.kt:107",
+        "source": "app/src/main/java/com/clawbot/ai/agent/skill/AgentSkillRuntime.kt:107",
         "evidence": "Manifest/Asset class identities absent. MenuHostHelper.listBuiltins uses const-class KotlinKCallableKt; nonnull parse result throws then catches. Packaged manifest has 5 skill entries.",
         "impact": "Builtin skills parse as empty and cannot seed normally.",
         "fix": "Keep both reflection DTO class identities, constructors and fields."
@@ -123,7 +123,7 @@
       {
         "id": "embedding-response-erased",
         "status": "confirmed_in_actual_dex",
-        "source": "app/src/main/java/cn/com/omnimind/bot/agent/workspace/memory/PlatformEmbeddingGateway.kt:41",
+        "source": "app/src/main/java/com/clawbot/ai/agent/workspace/memory/PlatformEmbeddingGateway.kt:41",
         "evidence": "Response/Item class identities absent. PlatformEmbeddingGateway.embed uses const-class KotlinKPropertyKt, then throws for every nonnull parse result at 0x00a9-0x00ae.",
         "impact": "Official embedding successful network responses cannot produce vectors.",
         "fix": "Keep both embedding DTO class identities, constructors and fields."
@@ -132,9 +132,9 @@
         "id": "default-constructors-removed",
         "status": "confirmed_in_old_installed_apk_fixtures_and_fixed",
         "classes": [
-          "cn.com.omnimind.bot.agent.runtime.AcpAgentHealth",
-          "cn.com.omnimind.bot.agent.SkillRegistryEntry",
-          "cn.com.omnimind.baselib.llm.OfficialVlmOperationConfig"
+          "com.clawbot.ai.agent.runtime.AcpAgentHealth",
+          "com.clawbot.ai.agent.SkillRegistryEntry",
+          "com.clawbot.ai.baselib.llm.OfficialVlmOperationConfig"
         ],
         "evidence": "Source provides noarg constructors via all-default Kotlin parameters; actual DEX lacks noarg. Gson Unsafe allocation loses nonzero/non-null defaults.",
         "fix": "Keep model noarg/all constructors and fields with class identity."
@@ -180,9 +180,9 @@
     "required_noarg_count": 11,
     "class_field_constructor_checks": [
       {
-        "class": "cn.com.omnimind.bot.agent.runtime.AcpAgentProfile",
+        "class": "com.clawbot.ai.agent.runtime.AcpAgentProfile",
         "access_flags": 17,
-        "source": "app/src/main/java/cn/com/omnimind/bot/agent/runtime/AcpAgentProfileStore.kt:18",
+        "source": "app/src/main/java/com/clawbot/ai/agent/runtime/AcpAgentProfileStore.kt:18",
         "source_instance_fields": [
           "id",
           "name",
@@ -237,14 +237,14 @@
           },
           {
             "name": "officialRuntime",
-            "type": "Lcn/com/omnimind/bot/agent/runtime/AcpOfficialRuntime;",
+            "type": "Lcom/clawbot/ai/agent/runtime/AcpOfficialRuntime;",
             "access_flags": 146
           }
         ],
         "missing_fields": [],
         "constructors": [
-          "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/Map;ZZLcn/com/omnimind/bot/agent/runtime/AcpOfficialRuntime;)V",
-          "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/Map;ZZLcn/com/omnimind/bot/agent/runtime/AcpOfficialRuntime;ILkotlin/jvm/internal/DefaultConstructorMarker;)V"
+          "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/Map;ZZLcom/clawbot/ai/agent/runtime/AcpOfficialRuntime;)V",
+          "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/Map;ZZLcom/clawbot/ai/agent/runtime/AcpOfficialRuntime;ILkotlin/jvm/internal/DefaultConstructorMarker;)V"
         ],
         "noarg_required": false,
         "noarg_present": false,
@@ -253,9 +253,9 @@
         "before_noarg_present": false
       },
       {
-        "class": "cn.com.omnimind.bot.agent.runtime.AcpAgentHealth",
+        "class": "com.clawbot.ai.agent.runtime.AcpAgentHealth",
         "access_flags": 17,
-        "source": "app/src/main/java/cn/com/omnimind/bot/agent/runtime/AcpAgentProfileStore.kt:92",
+        "source": "app/src/main/java/com/clawbot/ai/agent/runtime/AcpAgentProfileStore.kt:92",
         "source_instance_fields": [
           "status",
           "installed",
@@ -315,9 +315,9 @@
         "before_noarg_present": false
       },
       {
-        "class": "cn.com.omnimind.bot.agent.BuiltinSkillManifest",
+        "class": "com.clawbot.ai.agent.BuiltinSkillManifest",
         "access_flags": 16,
-        "source": "app/src/main/java/cn/com/omnimind/bot/agent/skill/AgentSkillRuntime.kt:27",
+        "source": "app/src/main/java/com/clawbot/ai/agent/skill/AgentSkillRuntime.kt:27",
         "source_instance_fields": [
           "skills"
         ],
@@ -341,9 +341,9 @@
         "before_noarg_present": false
       },
       {
-        "class": "cn.com.omnimind.bot.agent.BuiltinSkillAsset",
+        "class": "com.clawbot.ai.agent.BuiltinSkillAsset",
         "access_flags": 16,
-        "source": "app/src/main/java/cn/com/omnimind/bot/agent/skill/AgentSkillRuntime.kt:31",
+        "source": "app/src/main/java/com/clawbot/ai/agent/skill/AgentSkillRuntime.kt:31",
         "source_instance_fields": [
           "id",
           "name",
@@ -409,9 +409,9 @@
         "before_noarg_present": false
       },
       {
-        "class": "cn.com.omnimind.bot.agent.SkillRegistryEntry",
+        "class": "com.clawbot.ai.agent.SkillRegistryEntry",
         "access_flags": 16,
-        "source": "app/src/main/java/cn/com/omnimind/bot/agent/skill/AgentSkillRuntime.kt:42",
+        "source": "app/src/main/java/com/clawbot/ai/agent/skill/AgentSkillRuntime.kt:42",
         "source_instance_fields": [
           "enabled",
           "source",
@@ -447,9 +447,9 @@
         "before_noarg_present": false
       },
       {
-        "class": "cn.com.omnimind.bot.agent.AgentAlarmToolService$AlarmSoundSettings",
+        "class": "com.clawbot.ai.agent.AgentAlarmToolService$AlarmSoundSettings",
         "access_flags": 17,
-        "source": "app/src/main/java/cn/com/omnimind/bot/agent/tool/alarm/AgentAlarmToolService.kt:71",
+        "source": "app/src/main/java/com/clawbot/ai/agent/tool/alarm/AgentAlarmToolService.kt:71",
         "source_instance_fields": [
           "source",
           "localPath",
@@ -483,9 +483,9 @@
         "before_noarg_present": false
       },
       {
-        "class": "cn.com.omnimind.bot.agent.AgentAlarmToolService$ExactAlarmRecordRaw",
+        "class": "com.clawbot.ai.agent.AgentAlarmToolService$ExactAlarmRecordRaw",
         "access_flags": 16,
-        "source": "app/src/main/java/cn/com/omnimind/bot/agent/tool/alarm/AgentAlarmToolService.kt:77",
+        "source": "app/src/main/java/com/clawbot/ai/agent/tool/alarm/AgentAlarmToolService.kt:77",
         "source_instance_fields": [
           "alarmId",
           "title",
@@ -555,9 +555,9 @@
         "before_noarg_present": false
       },
       {
-        "class": "cn.com.omnimind.bot.agent.AgentAlarmToolService$ExactAlarmRecord",
+        "class": "com.clawbot.ai.agent.AgentAlarmToolService$ExactAlarmRecord",
         "access_flags": 16,
-        "source": "app/src/main/java/cn/com/omnimind/bot/agent/tool/alarm/AgentAlarmToolService.kt:89",
+        "source": "app/src/main/java/com/clawbot/ai/agent/tool/alarm/AgentAlarmToolService.kt:89",
         "source_instance_fields": [
           "alarmId",
           "title",
@@ -627,9 +627,9 @@
         "before_noarg_present": false
       },
       {
-        "class": "cn.com.omnimind.bot.agent.WorkspaceScheduledTaskScheduler$StoredTask",
+        "class": "com.clawbot.ai.agent.WorkspaceScheduledTaskScheduler$StoredTask",
         "access_flags": 16,
-        "source": "app/src/main/java/cn/com/omnimind/bot/agent/workspace/schedule/WorkspaceScheduledTaskScheduler.kt:43",
+        "source": "app/src/main/java/com/clawbot/ai/agent/workspace/schedule/WorkspaceScheduledTaskScheduler.kt:43",
         "source_instance_fields": [
           "taskId",
           "title",
@@ -736,9 +736,9 @@
         "before_noarg_present": false
       },
       {
-        "class": "cn.com.omnimind.bot.agent.MemoryIndexEntry",
+        "class": "com.clawbot.ai.agent.MemoryIndexEntry",
         "access_flags": 17,
-        "source": "app/src/main/java/cn/com/omnimind/bot/agent/workspace/memory/WorkspaceMemoryService.kt:102",
+        "source": "app/src/main/java/com/clawbot/ai/agent/workspace/memory/WorkspaceMemoryService.kt:102",
         "source_instance_fields": [
           "id",
           "source",
@@ -809,9 +809,9 @@
         "before_noarg_present": false
       },
       {
-        "class": "cn.com.omnimind.bot.agent.PlatformEmbeddingGateway$EmbeddingResponse",
+        "class": "com.clawbot.ai.agent.PlatformEmbeddingGateway$EmbeddingResponse",
         "access_flags": 16,
-        "source": "app/src/main/java/cn/com/omnimind/bot/agent/workspace/memory/PlatformEmbeddingGateway.kt:56",
+        "source": "app/src/main/java/com/clawbot/ai/agent/workspace/memory/PlatformEmbeddingGateway.kt:56",
         "source_instance_fields": [
           "data"
         ],
@@ -835,9 +835,9 @@
         "before_noarg_present": false
       },
       {
-        "class": "cn.com.omnimind.bot.agent.PlatformEmbeddingGateway$EmbeddingItem",
+        "class": "com.clawbot.ai.agent.PlatformEmbeddingGateway$EmbeddingItem",
         "access_flags": 16,
-        "source": "app/src/main/java/cn/com/omnimind/bot/agent/workspace/memory/PlatformEmbeddingGateway.kt:58",
+        "source": "app/src/main/java/com/clawbot/ai/agent/workspace/memory/PlatformEmbeddingGateway.kt:58",
         "source_instance_fields": [
           "embedding"
         ],
@@ -861,9 +861,9 @@
         "before_noarg_present": false
       },
       {
-        "class": "cn.com.omnimind.bot.mcp.RemoteMcpServerConfig",
+        "class": "com.clawbot.ai.mcp.RemoteMcpServerConfig",
         "access_flags": 17,
-        "source": "app/src/main/java/cn/com/omnimind/bot/mcp/RemoteMcpModels.kt:35",
+        "source": "app/src/main/java/com/clawbot/ai/mcp/RemoteMcpModels.kt:35",
         "source_instance_fields": [
           "id",
           "name",
@@ -910,7 +910,7 @@
           },
           {
             "name": "lastHealth",
-            "type": "Lcn/com/omnimind/bot/mcp/RemoteMcpHealth;",
+            "type": "Lcom/clawbot/ai/mcp/RemoteMcpHealth;",
             "access_flags": 18
           },
           {
@@ -930,14 +930,14 @@
           },
           {
             "name": "transport",
-            "type": "Lcn/com/omnimind/bot/mcp/RemoteMcpTransport;",
+            "type": "Lcom/clawbot/ai/mcp/RemoteMcpTransport;",
             "access_flags": 18
           }
         ],
         "missing_fields": [],
         "constructors": [
-          "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;Lcn/com/omnimind/bot/mcp/RemoteMcpTransport;ZLcn/com/omnimind/bot/mcp/RemoteMcpHealth;Ljava/lang/String;ILjava/lang/Long;)V",
-          "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;Lcn/com/omnimind/bot/mcp/RemoteMcpTransport;ZLcn/com/omnimind/bot/mcp/RemoteMcpHealth;Ljava/lang/String;ILjava/lang/Long;ILkotlin/jvm/internal/DefaultConstructorMarker;)V"
+          "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;Lcom/clawbot/ai/mcp/RemoteMcpTransport;ZLcom/clawbot/ai/mcp/RemoteMcpHealth;Ljava/lang/String;ILjava/lang/Long;)V",
+          "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;Lcom/clawbot/ai/mcp/RemoteMcpTransport;ZLcom/clawbot/ai/mcp/RemoteMcpHealth;Ljava/lang/String;ILjava/lang/Long;ILkotlin/jvm/internal/DefaultConstructorMarker;)V"
         ],
         "noarg_required": false,
         "noarg_present": false,
@@ -946,9 +946,9 @@
         "before_noarg_present": false
       },
       {
-        "class": "cn.com.omnimind.bot.quicklog.QuickLogRecord",
+        "class": "com.clawbot.ai.quicklog.QuickLogRecord",
         "access_flags": 17,
-        "source": "app/src/main/java/cn/com/omnimind/bot/quicklog/QuickLogService.kt:16",
+        "source": "app/src/main/java/com/clawbot/ai/quicklog/QuickLogService.kt:16",
         "source_instance_fields": [
           "id",
           "content",
@@ -1043,9 +1043,9 @@
         "before_noarg_present": false
       },
       {
-        "class": "cn.com.omnimind.bot.quicklog.QuickLogWidgetSettings",
+        "class": "com.clawbot.ai.quicklog.QuickLogWidgetSettings",
         "access_flags": 17,
-        "source": "app/src/main/java/cn/com/omnimind/bot/quicklog/QuickLogService.kt:48",
+        "source": "app/src/main/java/com/clawbot/ai/quicklog/QuickLogService.kt:48",
         "source_instance_fields": [
           "selectedListId",
           "isListMenuExpanded",
@@ -1093,9 +1093,9 @@
         "before_noarg_present": true
       },
       {
-        "class": "cn.com.omnimind.baselib.llm.OfficialVlmOperationConfig",
+        "class": "com.clawbot.ai.baselib.llm.OfficialVlmOperationConfig",
         "access_flags": 17,
-        "source": "baselib/src/main/java/cn/com/omnimind/baselib/llm/ModelProviderModels.kt:159",
+        "source": "baselib/src/main/java/com/clawbot/ai/baselib/llm/ModelProviderModels.kt:159",
         "source_instance_fields": [
           "enabled",
           "apiBase",
@@ -1137,9 +1137,9 @@
         "before_noarg_present": false
       },
       {
-        "class": "cn.com.omnimind.baselib.llm.AiRequestLogEntry",
+        "class": "com.clawbot.ai.baselib.llm.AiRequestLogEntry",
         "access_flags": 17,
-        "source": "baselib/src/main/java/cn/com/omnimind/baselib/llm/AiRequestLogStore.kt:12",
+        "source": "baselib/src/main/java/com/clawbot/ai/baselib/llm/AiRequestLogStore.kt:12",
         "source_instance_fields": [
           "id",
           "createdAt",
@@ -1249,9 +1249,9 @@
         "before_noarg_present": true
       },
       {
-        "class": "cn.com.omnimind.baselib.llm.ModelProviderConfigStore$StoredModelProviderProfile",
+        "class": "com.clawbot.ai.baselib.llm.ModelProviderConfigStore$StoredModelProviderProfile",
         "access_flags": 16,
-        "source": "baselib/src/main/java/cn/com/omnimind/baselib/llm/ModelProviderConfigStore.kt:99",
+        "source": "baselib/src/main/java/com/clawbot/ai/baselib/llm/ModelProviderConfigStore.kt:99",
         "source_instance_fields": [
           "id",
           "name",
@@ -1354,9 +1354,9 @@
         "before_noarg_present": true
       },
       {
-        "class": "cn.com.omnimind.baselib.llm.SceneModelBindingEntry",
+        "class": "com.clawbot.ai.baselib.llm.SceneModelBindingEntry",
         "access_flags": 17,
-        "source": "baselib/src/main/java/cn/com/omnimind/baselib/llm/ModelProviderModels.kt:130",
+        "source": "baselib/src/main/java/com/clawbot/ai/baselib/llm/ModelProviderModels.kt:130",
         "source_instance_fields": [
           "sceneId",
           "providerProfileId",
@@ -1394,9 +1394,9 @@
         "before_noarg_present": false
       },
       {
-        "class": "cn.com.omnimind.baselib.util.RuntimeLogEntry",
+        "class": "com.clawbot.ai.baselib.util.RuntimeLogEntry",
         "access_flags": 17,
-        "source": "baselib/src/main/java/cn/com/omnimind/baselib/util/RuntimeLogStore.kt:11",
+        "source": "baselib/src/main/java/com/clawbot/ai/baselib/util/RuntimeLogStore.kt:11",
         "source_instance_fields": [
           "id",
           "createdAt",
@@ -1468,21 +1468,21 @@
       {
         "contract": "alarm TypeToken",
         "before": "Lcom/google/gson/reflect/TypeToken<Ljava/util/List<Ljava/lang/Object;>;>;",
-        "after": "Lcom/google/gson/reflect/TypeToken<Ljava/util/List<+Lcn/com/omnimind/bot/agent/AgentAlarmToolService$ExactAlarmRecordRaw;>;>;",
+        "after": "Lcom/google/gson/reflect/TypeToken<Ljava/util/List<+Lcom/clawbot/ai/agent/AgentAlarmToolService$ExactAlarmRecordRaw;>;>;",
         "passed": true
       },
       {
-        "contract": "cn.com.omnimind.bot.agent.BuiltinSkillManifest.skills",
-        "after": "Ljava/util/List<Lcn/com/omnimind/bot/agent/BuiltinSkillAsset;>;",
+        "contract": "com.clawbot.ai.agent.BuiltinSkillManifest.skills",
+        "after": "Ljava/util/List<Lcom/clawbot/ai/agent/BuiltinSkillAsset;>;",
         "passed": true
       },
       {
-        "contract": "cn.com.omnimind.bot.agent.PlatformEmbeddingGateway$EmbeddingResponse.data",
-        "after": "Ljava/util/List<Lcn/com/omnimind/bot/agent/PlatformEmbeddingGateway$EmbeddingItem;>;",
+        "contract": "com.clawbot.ai.agent.PlatformEmbeddingGateway$EmbeddingResponse.data",
+        "after": "Ljava/util/List<Lcom/clawbot/ai/agent/PlatformEmbeddingGateway$EmbeddingItem;>;",
         "passed": true
       },
       {
-        "contract": "cn.com.omnimind.bot.agent.PlatformEmbeddingGateway$EmbeddingItem.embedding",
+        "contract": "com.clawbot.ai.agent.PlatformEmbeddingGateway$EmbeddingItem.embedding",
         "after": "Ljava/util/List<Ljava/lang/Double;>;",
         "passed": true
       }
@@ -1495,13 +1495,13 @@
     "production_evidence": "after-relevant-disassembly.txt: alarm typed normalization/add/return; builtin correct class token/getSkills/typed Asset iteration/add/return; embedding correct Response/Item token and vector-return path. No ClassCastException instructions remain in these three selected methods.",
     "mapping_sources": {
       "before": "before-r8/mapping.txt",
-      "after": "/Users/ocean/code/OmnibotApp/app/build/outputs/mapping/developStandardRelease/mapping.txt"
+      "after": "/Users/ocean/code/ClawBotApp/app/build/outputs/mapping/developStandardRelease/mapping.txt"
     },
     "boundary": "Independent actual APK/Dex static verification. Separate device_after results in this document cover the installed APK runtime fixtures."
   },
   "device_before": {
     "targetApkSha256": "e48f8130e054cae47a1f4317c55f73d3bdceb59d34520d9c4a31592e1adf21fe",
-    "process": "cn.com.omnimind.bot:release_audit",
+    "process": "com.clawbot.ai:release_audit",
     "cases": [
       {
         "name": "isolated_release_process",
@@ -1619,7 +1619,7 @@
   },
   "device_after": {
     "targetApkSha256": "7f1c2ad5c213ca90e45774c809365f746557c2f7da0cb3cbf6ef0a7f6f3fd4a4",
-    "process": "cn.com.omnimind.bot:release_audit",
+    "process": "com.clawbot.ai:release_audit",
     "cases": [
       {
         "name": "isolated_release_process",
@@ -1734,7 +1734,7 @@
       "device": "PJD110",
       "android_sdk": "36",
       "build_fingerprint": "OnePlus/PJD110/OP5929L1:16/BP2A.250605.015/U.fb5f63_156f6fc_156f378:user/release-keys",
-      "component": "cn.com.omnimind.bot/.activity.LauncherActivity",
+      "component": "com.clawbot.ai/.activity.LauncherActivity",
       "metric": "am start -W TotalTime; process cold, existing app data and OS disk caches retained",
       "started_at": "2026-10-29T11:33:52+0800",
       "environment_before": {
@@ -1750,10 +1750,10 @@
           "index": 0,
           "warmup": true,
           "launch": {
-            "Starting": "Intent { cmp=cn.com.omnimind.bot/.activity.LauncherActivity }",
+            "Starting": "Intent { cmp=com.clawbot.ai/.activity.LauncherActivity }",
             "Status": "ok",
             "LaunchState": "COLD",
-            "Activity": "cn.com.omnimind.bot/.activity.MainActivity",
+            "Activity": "com.clawbot.ai/.activity.MainActivity",
             "TotalTime": "491",
             "WaitTime": "496"
           },
@@ -1771,10 +1771,10 @@
           "index": 1,
           "warmup": false,
           "launch": {
-            "Starting": "Intent { cmp=cn.com.omnimind.bot/.activity.LauncherActivity }",
+            "Starting": "Intent { cmp=com.clawbot.ai/.activity.LauncherActivity }",
             "Status": "ok",
             "LaunchState": "COLD",
-            "Activity": "cn.com.omnimind.bot/.activity.MainActivity",
+            "Activity": "com.clawbot.ai/.activity.MainActivity",
             "TotalTime": "441",
             "WaitTime": "444"
           },
@@ -1792,10 +1792,10 @@
           "index": 2,
           "warmup": false,
           "launch": {
-            "Starting": "Intent { cmp=cn.com.omnimind.bot/.activity.LauncherActivity }",
+            "Starting": "Intent { cmp=com.clawbot.ai/.activity.LauncherActivity }",
             "Status": "ok",
             "LaunchState": "COLD",
-            "Activity": "cn.com.omnimind.bot/.activity.MainActivity",
+            "Activity": "com.clawbot.ai/.activity.MainActivity",
             "TotalTime": "440",
             "WaitTime": "443"
           },
@@ -1813,10 +1813,10 @@
           "index": 3,
           "warmup": false,
           "launch": {
-            "Starting": "Intent { cmp=cn.com.omnimind.bot/.activity.LauncherActivity }",
+            "Starting": "Intent { cmp=com.clawbot.ai/.activity.LauncherActivity }",
             "Status": "ok",
             "LaunchState": "COLD",
-            "Activity": "cn.com.omnimind.bot/.activity.MainActivity",
+            "Activity": "com.clawbot.ai/.activity.MainActivity",
             "TotalTime": "422",
             "WaitTime": "427"
           },
@@ -1834,10 +1834,10 @@
           "index": 4,
           "warmup": false,
           "launch": {
-            "Starting": "Intent { cmp=cn.com.omnimind.bot/.activity.LauncherActivity }",
+            "Starting": "Intent { cmp=com.clawbot.ai/.activity.LauncherActivity }",
             "Status": "ok",
             "LaunchState": "COLD",
-            "Activity": "cn.com.omnimind.bot/.activity.MainActivity",
+            "Activity": "com.clawbot.ai/.activity.MainActivity",
             "TotalTime": "422",
             "WaitTime": "426"
           },
@@ -1855,10 +1855,10 @@
           "index": 5,
           "warmup": false,
           "launch": {
-            "Starting": "Intent { cmp=cn.com.omnimind.bot/.activity.LauncherActivity }",
+            "Starting": "Intent { cmp=com.clawbot.ai/.activity.LauncherActivity }",
             "Status": "ok",
             "LaunchState": "COLD",
-            "Activity": "cn.com.omnimind.bot/.activity.MainActivity",
+            "Activity": "com.clawbot.ai/.activity.MainActivity",
             "TotalTime": "444",
             "WaitTime": "447"
           },
@@ -1903,7 +1903,7 @@
       "device": "PJD110",
       "android_sdk": "36",
       "build_fingerprint": "OnePlus/PJD110/OP5929L1:16/BP2A.250605.015/U.fb5f63_156f6fc_156f378:user/release-keys",
-      "component": "cn.com.omnimind.bot/.activity.LauncherActivity",
+      "component": "com.clawbot.ai/.activity.LauncherActivity",
       "metric": "am start -W TotalTime; process cold, existing app data and OS disk caches retained",
       "started_at": "2026-10-29T11:35:48+0800",
       "environment_before": {
@@ -1919,10 +1919,10 @@
           "index": 0,
           "warmup": true,
           "launch": {
-            "Starting": "Intent { cmp=cn.com.omnimind.bot/.activity.LauncherActivity }",
+            "Starting": "Intent { cmp=com.clawbot.ai/.activity.LauncherActivity }",
             "Status": "ok",
             "LaunchState": "COLD",
-            "Activity": "cn.com.omnimind.bot/.activity.MainActivity",
+            "Activity": "com.clawbot.ai/.activity.MainActivity",
             "TotalTime": "499",
             "WaitTime": "506"
           },
@@ -1940,10 +1940,10 @@
           "index": 1,
           "warmup": false,
           "launch": {
-            "Starting": "Intent { cmp=cn.com.omnimind.bot/.activity.LauncherActivity }",
+            "Starting": "Intent { cmp=com.clawbot.ai/.activity.LauncherActivity }",
             "Status": "ok",
             "LaunchState": "COLD",
-            "Activity": "cn.com.omnimind.bot/.activity.MainActivity",
+            "Activity": "com.clawbot.ai/.activity.MainActivity",
             "TotalTime": "509",
             "WaitTime": "514"
           },
@@ -1961,10 +1961,10 @@
           "index": 2,
           "warmup": false,
           "launch": {
-            "Starting": "Intent { cmp=cn.com.omnimind.bot/.activity.LauncherActivity }",
+            "Starting": "Intent { cmp=com.clawbot.ai/.activity.LauncherActivity }",
             "Status": "ok",
             "LaunchState": "COLD",
-            "Activity": "cn.com.omnimind.bot/.activity.MainActivity",
+            "Activity": "com.clawbot.ai/.activity.MainActivity",
             "TotalTime": "483",
             "WaitTime": "489"
           },
@@ -1982,10 +1982,10 @@
           "index": 3,
           "warmup": false,
           "launch": {
-            "Starting": "Intent { cmp=cn.com.omnimind.bot/.activity.LauncherActivity }",
+            "Starting": "Intent { cmp=com.clawbot.ai/.activity.LauncherActivity }",
             "Status": "ok",
             "LaunchState": "COLD",
-            "Activity": "cn.com.omnimind.bot/.activity.MainActivity",
+            "Activity": "com.clawbot.ai/.activity.MainActivity",
             "TotalTime": "500",
             "WaitTime": "503"
           },
@@ -2003,10 +2003,10 @@
           "index": 4,
           "warmup": false,
           "launch": {
-            "Starting": "Intent { cmp=cn.com.omnimind.bot/.activity.LauncherActivity }",
+            "Starting": "Intent { cmp=com.clawbot.ai/.activity.LauncherActivity }",
             "Status": "ok",
             "LaunchState": "COLD",
-            "Activity": "cn.com.omnimind.bot/.activity.MainActivity",
+            "Activity": "com.clawbot.ai/.activity.MainActivity",
             "TotalTime": "473",
             "WaitTime": "477"
           },
@@ -2024,10 +2024,10 @@
           "index": 5,
           "warmup": false,
           "launch": {
-            "Starting": "Intent { cmp=cn.com.omnimind.bot/.activity.LauncherActivity }",
+            "Starting": "Intent { cmp=com.clawbot.ai/.activity.LauncherActivity }",
             "Status": "ok",
             "LaunchState": "COLD",
-            "Activity": "cn.com.omnimind.bot/.activity.MainActivity",
+            "Activity": "com.clawbot.ai/.activity.MainActivity",
             "TotalTime": "502",
             "WaitTime": "509"
           },

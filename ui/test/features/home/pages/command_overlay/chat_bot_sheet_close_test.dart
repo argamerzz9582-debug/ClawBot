@@ -16,12 +16,12 @@ import 'package:ui/theme/app_theme.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
-  const runtimeChannel = MethodChannel('cn.com.omnimind.bot/AgentRuntime');
-  const eventsChannel = MethodChannel('cn.com.omnimind.bot/AgentRuntimeEvents');
-  const assistChannel = MethodChannel('cn.com.omnimind.bot/AssistCoreEvent');
-  const speechChannel = MethodChannel('cn.com.omnimind.bot/SpeechRecognition');
-  const screenChannel = MethodChannel('cn.com.omnimind.bot/ScreenDialogEvent');
-  const voiceChannel = MethodChannel('cn.com.omnimind.bot/VoicePlayback');
+  const runtimeChannel = MethodChannel('com.clawbot.ai/AgentRuntime');
+  const eventsChannel = MethodChannel('com.clawbot.ai/AgentRuntimeEvents');
+  const assistChannel = MethodChannel('com.clawbot.ai/AssistCoreEvent');
+  const speechChannel = MethodChannel('com.clawbot.ai/SpeechRecognition');
+  const screenChannel = MethodChannel('com.clawbot.ai/ScreenDialogEvent');
+  const voiceChannel = MethodChannel('com.clawbot.ai/VoicePlayback');
   final messenger =
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
   final coordinator = ChatConversationRuntimeCoordinator.instance;

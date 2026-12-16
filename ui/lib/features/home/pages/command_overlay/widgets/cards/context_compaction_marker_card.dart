@@ -8,7 +8,7 @@ class ContextCompactionMarkerCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     final status = (cardData['status'] ?? 'completed').toString().trim();
     final label = (cardData['label'] ?? '').toString().trim().isEmpty
         ? _fallbackLabel(status)
@@ -72,10 +72,10 @@ class ContextCompactionMarkerCard extends StatelessWidget {
 
   String _fallbackLabel(String status) {
     return switch (status) {
-      'compressing' => '正在压缩',
-      'noop' => '无需压缩',
-      'failed' => '压缩失败',
-      _ => '已压缩',
+      'compressing' => 'is compressing.',
+      'noop' => 'No need for compression',
+      'failed' => 'Compression failure',
+      _ => 'compressed',
     };
   }
 }

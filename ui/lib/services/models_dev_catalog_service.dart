@@ -110,7 +110,7 @@ class _ModelsDevCatalogCache {
 
 class ModelsDevCatalogService {
   static const String catalogUrl = String.fromEnvironment(
-    'OMNIBOT_MODELS_CATALOG_URL',
+    'CLAWBOT_MODELS_CATALOG_URL',
     defaultValue: 'https://omnibot.omnimind.com.cn/catalog/models-dev/api.json',
   );
   static const String _kCacheKey = 'models_dev_catalog_cache_v1';
@@ -556,7 +556,7 @@ class ModelsDevCatalogService {
     return candidates;
   }
 
-  /// 按厂商分组：返回 [ModelVendorCatalog] 中的厂商 key，未识别返回 'other'。
+  /// By vendor group: Returns the vendor key in [ModelVendorCatalog], not recognized as 'other'.
   static String groupModelId(
     String modelId, {
     String providerId = '',

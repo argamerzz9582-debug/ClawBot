@@ -9,52 +9,52 @@
   "nativeFailures": 0,
   "nativeSuites": [
     {
-      "name": "cn.com.omnimind.bot.agent.AgentHistoryToolOutputProjectionTest",
+      "name": "com.clawbot.ai.agent.AgentHistoryToolOutputProjectionTest",
       "tests": 4,
       "failures": 0
     },
     {
-      "name": "cn.com.omnimind.bot.agent.AgentConversationContextCompactorTest",
+      "name": "com.clawbot.ai.agent.AgentConversationContextCompactorTest",
       "tests": 18,
       "failures": 0
     },
     {
-      "name": "cn.com.omnimind.bot.agent.AgentConversationHistorySupportTest",
+      "name": "com.clawbot.ai.agent.AgentConversationHistorySupportTest",
       "tests": 39,
       "failures": 0
     },
     {
-      "name": "cn.com.omnimind.bot.agent.ToolImageAcpPayloadTest",
+      "name": "com.clawbot.ai.agent.ToolImageAcpPayloadTest",
       "tests": 2,
       "failures": 0
     },
     {
-      "name": "cn.com.omnimind.bot.agent.AgentEventAdapterTest",
+      "name": "com.clawbot.ai.agent.AgentEventAdapterTest",
       "tests": 1,
       "failures": 0
     },
     {
-      "name": "cn.com.omnimind.bot.agent.AgentOrchestratorTest",
+      "name": "com.clawbot.ai.agent.AgentOrchestratorTest",
       "tests": 64,
       "failures": 0
     },
     {
-      "name": "cn.com.omnimind.bot.agent.runtime.LocalAcpRuntimeTest",
+      "name": "com.clawbot.ai.agent.runtime.LocalAcpRuntimeTest",
       "tests": 30,
       "failures": 0
     },
     {
-      "name": "cn.com.omnimind.bot.agent.AgentContextBudgetTest",
+      "name": "com.clawbot.ai.agent.AgentContextBudgetTest",
       "tests": 4,
       "failures": 0
     },
     {
-      "name": "cn.com.omnimind.bot.agent.runtime.XiaowanAcpConnectionTest",
+      "name": "com.clawbot.ai.agent.runtime.ClawBotAcpConnectionTest",
       "tests": 5,
       "failures": 0
     },
     {
-      "name": "cn.com.omnimind.bot.agent.AgentContextOverflowTest",
+      "name": "com.clawbot.ai.agent.AgentContextOverflowTest",
       "tests": 2,
       "failures": 0
     }

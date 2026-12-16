@@ -1,12 +1,12 @@
 <p align="center">
   <picture>
-    <img alt="OpenOmniBot" src="docs/pic/OmniBot.png" width="50%">
+    <img alt="ClawBot" src="docs/pic/ClawBot.png" width="50%">
   </picture>
 </p>
 
 <p align="center">
   <a href="README.md"><b>English</b></a> |
-  <a href="README.zh-CN.md"><b>简体中文</b></a>
+  <a href="README.md"><b> Simplified </b></a>
 </p>
 
 <h3 align="center">
@@ -15,9 +15,9 @@ Your On-Device AI Assistant
 
 <div align="center">
   <img alt="GitHub Repo stars" src="https://img.shields.io/github/stars/omnimind-ai/OmniBot">
-  <a href="https://github.com/omnimind-ai/OmniBot/releases/latest"><img alt="GitHub Release" src="https://badgen.net/github/release/omnimind-ai/OmniBot/stable"></a>
+  <a href="https://github.com/argamerzz9582-debug/ClawBot/releases/latest"><img alt="GitHub Release" src="https://badgen.net/github/release/omnimind-ai/OmniBot/stable"></a>
   <br>
-  <a href="https://trendshift.io/repositories/26966?utm_source=repository-badge&amp;utm_medium=badge&amp;utm_campaign=badge-repository-26966" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/repositories/26966" alt="omnimind-ai%2FOmniBot | Trendshift" width="250" height="55"/></a>
+  <a href="https://trendshift.io/repositories/26966?utm_source=repository-badge&amp;utm_medium=badge&amp;utm_campaign=badge-repository-26966" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/repositories/26966" alt="clawbot-ai%2FClawBot | Trendshift" width="250" height="55"/></a>
 </div>
 
 <p align="center">
@@ -26,16 +26,16 @@ Your On-Device AI Assistant
 |
 <a href="#quick-start"><b>Quick Start</b></a>
 |
-<a href="https://github.com/omnimind-ai/OpenOmniBot/releases"><b>Release</b></a>
+<a href="https://github.com/argamerzz9582-debug/ClawBot/releases"><b>Release</b></a>
 |
-<a href="https://github.com/omnimind-ai/OpenOmniBot/issues"><b>Issues</b></a>
+<a href="https://github.com/argamerzz9582-debug/ClawBot/issues"><b>Issues</b></a>
 |
 </p>
 
-> OmniBot runs directly on your Android device and combines chat, agent tools, local workspaces, and system integrations in one app.
+> ClawBot runs directly on your Android device and combines chat, agent tools, local workspaces, and system integrations in one app.
 > 🎉 Our iOS & macOS version: [ViaVera](https://github.com/omnimind-ai/ViaVera)
 
-OmniBot is an on-device AI agent built with native Android Kotlin and Flutter. Instead of stopping at chat, it focuses on the full loop of **understand -> decide -> execute -> reflect**.
+ClawBot is an on-device AI agent built with native Android Kotlin and Flutter. Instead of stopping at chat, it focuses on the full loop of **understand -> decide -> execute -> reflect**.
 
 <h2 id="core-capabilities">Core Capabilities</h2>
 
@@ -88,9 +88,9 @@ Interactions use `store=false`. Original model steps and signatures are saved in
 
 Enable individual sources in **Settings → App permissions → Personal context**. AI queries shared device tools on demand; results may be sent to your configured model and are not automatically added to long-term memory. Calendar and contact read/write permissions are separate. Background location needs its own “Allow all the time” grant. Approximate location and selected-only photo access are supported.
 
-Notification access is separate from receiving Omnibot notifications. Observed notifications are cached locally for up to 7 days and 10,000 records, excluded from system backups, and can be cleared manually. Previously dismissed notifications and system-redacted content cannot be recovered. Revocation stops recording and querying without deleting conversations.
+Notification access is separate from receiving ClawBot notifications. Observed notifications are cached locally for up to 7 days and 10,000 records, excluded from system backups, and can be cleared manually. Previously dismissed notifications and system-redacted content cannot be recovered. Revocation stops recording and querying without deleting conversations.
 
-File queries return metadata first; requested contents are imported into the existing file inbox. Files and folders can be selected and access removed through the system-picker entry. SMS and call history are read-only and depend on installer/system eligibility; Omnibot does not request default SMS, phone or assistant roles. These features require neither root, Shizuku nor accessibility and do not access other apps' private databases.
+File queries return metadata first; requested contents are imported into the existing file inbox. Files and folders can be selected and access removed through the system-picker entry. SMS and call history are read-only and depend on installer/system eligibility; ClawBot does not request default SMS, phone or assistant roles. These features require neither root, Shizuku nor accessibility and do not access other apps' private databases.
 
 Device MCP and the built-in Agent share tool definitions and execution. `context_capabilities` reports actual access; missing permissions do not open dialogs or terminate ordinary chat. Contact mutations use `rawContactId` and `version` from queries and affect only the selected account record. Calendar queries accept an `offset`; all-day dates use UTC and an exclusive end date.
 
@@ -102,7 +102,7 @@ The agent can query and change supported system toggles, display and sound setti
 
 ### Skills
 
-You can ask OmniBot to install a skill by simply sending it the repository link. Recommended collection: https://github.com/OpenMinis/MinisSkills
+You can ask ClawBot to install a skill by simply sending it the repository link. Recommended collection: https://github.com/OpenMinis/MinisSkills
 
 Enable or disable skills from the skill repository:
 
@@ -140,7 +140,7 @@ To use Codex mode with Codex running on a PC or Mac, start `codex-bridge` on the
 npx @thuocean/codex-bridge
 ```
 
-Choose the LAN address and token mode in the terminal setup UI, then scan the printed QR code from OpenOmniBot's Codex settings. For advanced options and troubleshooting, see the [codex-bridge README](tools/codex-bridge/README.md).
+Choose the LAN address and token mode in the terminal setup UI, then scan the printed QR code from ClawBot's Codex settings. For advanced options and troubleshooting, see the [codex-bridge README](tools/codex-bridge/README.md).
 
 </details>
 
@@ -155,8 +155,8 @@ Choose the LAN address and token mode in the terminal setup UI, then scan the pr
 ### Get the code
 
 ```bash
-git clone https://github.com/omnimind-ai/OpenOmniBot.git
-cd OpenOmniBot
+git clone https://github.com/argamerzz9582-debug/ClawBot.git
+cd ClawBot
 
 cd ui
 flutter pub get
@@ -173,7 +173,7 @@ flutter pub get
 
 The WebUI in `webchat/` is a standalone React + TypeScript + Vite project. During local development, Vite serves the frontend with hot reload and proxies `/webchat/api` requests to the Android app's local service.
 
-1. Install and start OpenOmniBot on an Android device. Keep the computer and device on the same trusted LAN.
+1. Install and start ClawBot on an Android device. Keep the computer and device on the same trusted LAN.
 2. In the app, open **Settings > Local Service**, enable the service, and copy its address and Token. The default port is `8899`, but always use the address shown by the app.
 3. Start the WebUI development server from the repository root, replacing the sample address with the Android local-service address (do not append `/webchat`):
 
@@ -213,7 +213,7 @@ Flutter Web is not part of this workflow.
 
 ### Build and install
 
-Android builds use `OMNIBOT_UPDATE_WORKER_URL` for the website backend's update
+Android builds use `CLAWBOT_UPDATE_WORKER_URL` for the website backend's update
 checks, anonymous statistics, cloud policy, and official VLM proxy configuration.
 It defaults to `https://omnibot.omnimind.com.cn`; upstream proxy credentials stay
 on the backend. See [the integration notes](docs/website-backend-migration.md).
@@ -245,7 +245,7 @@ export LLMTHU_API_KEY='your-api-key'
 <h2 id="architecture">Architecture Overview</h2>
 
 ```text
-OpenOmniBot/
+ClawBot/
 ├── app/                        # Android host app: entry point, agent orchestration, system abilities, MCP, services
 ├── ui/                         # Flutter Android UI: chat, settings, tasks, and memory
 ├── webchat/                    # React + TypeScript WebUI; Vite builds the static bundle packaged by Android
@@ -257,7 +257,7 @@ OpenOmniBot/
 
 <h2 id="community">More</h2>
 
-Thanks to developers from [LINUX.DO](https://linux.do) and other communities for supporting OpenOmniBot.
+Thanks to developers from [LINUX.DO](https://linux.do) and other communities for supporting ClawBot.
 
 Special thanks to these open-source projects:
 

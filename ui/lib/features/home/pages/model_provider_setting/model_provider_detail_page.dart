@@ -10,16 +10,16 @@ import 'package:ui/services/model_provider_config_service.dart';
 import 'package:ui/services/model_vendor_catalog.dart';
 import 'package:ui/services/scene_model_config_service.dart';
 import 'package:ui/theme/app_colors.dart';
-import 'package:ui/theme/omni_theme_palette.dart';
+import 'package:ui/theme/clawbot_theme_palette.dart';
 import 'package:ui/theme/theme_context.dart';
 import 'package:ui/utils/ui.dart';
 import 'package:ui/widgets/common_app_bar.dart';
 import 'package:ui/widgets/flclash/page_activity.dart';
-import 'package:ui/widgets/omni_adaptive_layout.dart';
-import 'package:ui/widgets/omni_circle_button.dart';
-import 'package:ui/widgets/omni_glass.dart';
-import 'package:ui/widgets/omni_menu.dart';
-import 'package:ui/widgets/omni_segmented_slider.dart';
+import 'package:ui/widgets/clawbot_adaptive_layout.dart';
+import 'package:ui/widgets/clawbot_circle_button.dart';
+import 'package:ui/widgets/clawbot_glass.dart';
+import 'package:ui/widgets/clawbot_menu.dart';
+import 'package:ui/widgets/clawbot_segmented_slider.dart';
 import 'package:ui/widgets/provider_vendor_icon.dart';
 
 import 'provider_connection_tab.dart';
@@ -105,7 +105,6 @@ class _ModelProviderDetailPageState extends State<ModelProviderDetailPage>
   bool _customHeadersDirty = false;
   bool _advancedExpanded = false;
   bool _isDisposing = false;
-  bool _cachedIsEnglish = false;
   int _draftMutationRevision = 0;
   int _savingDraftRevision = 0;
   bool _waitingToPop = false;
@@ -134,11 +133,6 @@ class _ModelProviderDetailPageState extends State<ModelProviderDetailPage>
   String? _customHeadersErrorText;
 
   bool get _canUpdateUi => mounted && !_isDisposing;
-  bool get _isEnglish =>
-      _canUpdateUi
-          ? Localizations.localeOf(context).languageCode != 'zh'
-          : _cachedIsEnglish;
-  String _text(String zh, String en) => _isEnglish ? en : zh;
 
   bool get _isChatGptProvider =>
       _selectedSourceType == ChatGptOAuthService.sourceType;
@@ -189,11 +183,6 @@ class _ModelProviderDetailPageState extends State<ModelProviderDetailPage>
     _apiKeyFocusNode.addListener(_onProfileFieldFocusChanged);
   }
 
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    _cachedIsEnglish = Localizations.localeOf(context).languageCode != 'zh';
-  }
 
   void _initializeFromWidget() {
     final profile = widget.initialProfile;
@@ -535,22 +524,16 @@ class _ModelProviderDetailPageState extends State<ModelProviderDetailPage>
       final value = entry.valueController.text;
       if (name.isEmpty && value.trim().isEmpty) continue;
       if (name.isEmpty) {
-        return _text('请求头名称不能为空', 'Header name cannot be empty');
+        return 'Header name cannot be empty';
       }
       if (ModelProviderConfigService.isForbiddenCustomHeaderName(name)) {
-        return _text(
-          '不支持 $name，请改用其他请求头',
-          '$name is not allowed. Use a different header.',
-        );
+        return '$name is not allowed. Use a different header.';
       }
       final normalized = ModelProviderConfigService.normalizeCustomHeaderName(
         name,
       );
       if (!seen.add(normalized)) {
-        return _text(
-          '请求头名称不能重复（大小写不敏感）',
-          'Header names must be unique, ignoring case.',
-        );
+        return 'Header names must be unique, ignoring case.';
       }
     }
     return null;
@@ -585,7 +568,6 @@ class _ModelProviderDetailPageState extends State<ModelProviderDetailPage>
       hasCustomHeaders: hasHeaders,
       chatGptReady: _profile?.ready ?? false,
       customHeadersError: _customHeadersErrorText,
-      english: _isEnglish,
     );
   }
 
@@ -618,7 +600,7 @@ class _ModelProviderDetailPageState extends State<ModelProviderDetailPage>
     if (_isNew && !createIfNew) {
       if (_canUpdateUi) {
         showToast(
-          _text('请先保存连接配置', 'Save connection settings first'),
+          'Save connection settings first',
           type: ToastType.warning,
         );
       }
@@ -633,7 +615,7 @@ class _ModelProviderDetailPageState extends State<ModelProviderDetailPage>
       final current = _profile;
       final nextName = _nameController.text.trim().isNotEmpty
           ? _nameController.text.trim()
-          : _selectedPreset.resolvedDefaultName(english: _isEnglish);
+          : _selectedPreset.resolvedDefaultName();
       final rawBaseUrl = _isChatGptProvider
           ? ChatGptOAuthService.baseUrl
           : _baseUrlController.text.trim();
@@ -648,12 +630,9 @@ class _ModelProviderDetailPageState extends State<ModelProviderDetailPage>
             _saveState = ProviderSaveState.failed;
             _saveErrorDiagnosis = ProviderErrorDiagnosis(
               category: ProviderErrorCategory.address,
-              categoryLabel: _text('地址格式有误', 'Invalid URL'),
+              categoryLabel: 'Invalid URL',
               summary: invalidBaseUrlMsg,
-              hint: _text(
-                'API 地址需以 http:// 或 https:// 开头，例如 https://api.openai.com/v1',
-                'API URL must start with http:// or https://, e.g. https://api.openai.com/v1',
-              ),
+              hint: 'API URL must start with http:// or https://, e.g. https://api.openai.com/v1',
             );
           });
           if (!silentToast) {
@@ -669,12 +648,9 @@ class _ModelProviderDetailPageState extends State<ModelProviderDetailPage>
             _saveState = ProviderSaveState.failed;
             _saveErrorDiagnosis = ProviderErrorDiagnosis(
               category: ProviderErrorCategory.general,
-              categoryLabel: _text('请求头配置有误', 'Invalid Custom Headers'),
+              categoryLabel: 'Invalid Custom Headers',
               summary: _customHeadersErrorText!,
-              hint: _text(
-                '请展开“高级设置”修正自定义请求头后再保存。',
-                'Expand Advanced Settings to fix custom headers before saving.',
-              ),
+              hint: 'Expand Advanced Settings to fix custom headers before saving.',
             );
             _advancedExpanded = true;
           });
@@ -763,7 +739,7 @@ class _ModelProviderDetailPageState extends State<ModelProviderDetailPage>
         });
         if (!silentToast) {
           showToast(
-            _text('连接配置已保存', 'Connection settings saved'),
+            'Connection settings saved',
             type: ToastType.success,
           );
         }
@@ -771,8 +747,7 @@ class _ModelProviderDetailPageState extends State<ModelProviderDetailPage>
         if (_canUpdateUi) {
           final diagnosis = ProviderErrorDiagnosis.analyze(
             error,
-            english: _isEnglish,
-            fallbackSummary: _text('保存服务商失败', 'Failed to save provider'),
+            fallbackSummary: 'Failed to save provider',
           );
           setState(() {
             _saveState = ProviderSaveState.failed;
@@ -850,7 +825,7 @@ class _ModelProviderDetailPageState extends State<ModelProviderDetailPage>
     final shouldAutoFillName =
         isDefaultPresetName(_nameController.text) || isOfficialSelection;
     final nextDefaultName = _deduplicateName(
-      selected.resolvedDefaultName(english: _isEnglish),
+      selected.resolvedDefaultName(),
     );
 
     setState(() {
@@ -982,7 +957,7 @@ class _ModelProviderDetailPageState extends State<ModelProviderDetailPage>
         id: current?.id ?? widget.reusePlaceholderProfileId,
         name: _nameController.text.trim().isEmpty
             ? (current?.name ??
-                  _selectedPreset.resolvedDefaultName(english: _isEnglish))
+                  _selectedPreset.resolvedDefaultName())
             : _nameController.text.trim(),
         baseUrl: _baseUrlController.text.trim(),
         apiKey: _apiKeyController.text.trim(),
@@ -1024,8 +999,8 @@ class _ModelProviderDetailPageState extends State<ModelProviderDetailPage>
     double maxWidth,
   ) {
     final style = TextStyle(
-      fontSize: OmniMenuStyle.labelStyle.fontSize,
-      fontWeight: OmniMenuStyle.labelStyle.fontWeight,
+      fontSize: ClawBotMenuStyle.labelStyle.fontSize,
+      fontWeight: ClawBotMenuStyle.labelStyle.fontWeight,
     );
     final textDirection = Directionality.of(context);
     var longestLabelWidth = 0.0;
@@ -1060,7 +1035,7 @@ class _ModelProviderDetailPageState extends State<ModelProviderDetailPage>
     );
     final measuredPopupWidth = _measurePopupWidth(
       context,
-      kProviderPresets.map((o) => o.displayLabel(english: _isEnglish)),
+      kProviderPresets.map((o) => o.displayLabel()),
       availablePopupWidth,
     );
     final popupWidth = math
@@ -1071,7 +1046,7 @@ class _ModelProviderDetailPageState extends State<ModelProviderDetailPage>
         .clamp(120.0, _kProviderPopupMaxHeight)
         .toDouble();
 
-    final selected = await showOmniMenu<String>(
+    final selected = await showClawBotMenu<String>(
       context: context,
       sourceContext: anchorContext,
       anchor: anchorRect,
@@ -1083,7 +1058,6 @@ class _ModelProviderDetailPageState extends State<ModelProviderDetailPage>
           estimatedHeight: estimatedHeight,
           options: kProviderPresets,
           selectedValue: _selectedPreset.value,
-          english: _isEnglish,
         ),
       ],
     );
@@ -1122,7 +1096,7 @@ class _ModelProviderDetailPageState extends State<ModelProviderDetailPage>
         .clamp(120.0, _kProviderPopupMaxHeight)
         .toDouble();
 
-    final selected = await showOmniMenu<ProviderWireProtocol>(
+    final selected = await showClawBotMenu<ProviderWireProtocol>(
       context: context,
       sourceContext: anchorContext,
       anchor: anchorRect,
@@ -1329,7 +1303,7 @@ class _ModelProviderDetailPageState extends State<ModelProviderDetailPage>
         if (!silentError) {
           showToast(
             _customHeadersErrorText ??
-                _text('自定义请求头配置无效', 'Custom headers are invalid'),
+                'Custom headers are invalid',
             type: ToastType.error,
           );
         }
@@ -1400,7 +1374,6 @@ class _ModelProviderDetailPageState extends State<ModelProviderDetailPage>
       }
       final diagnosis = ProviderErrorDiagnosis.analyze(
         error,
-        english: _isEnglish,
       );
       setState(() {
         _modelFetchErrorDiagnosis = diagnosis;
@@ -1425,7 +1398,7 @@ class _ModelProviderDetailPageState extends State<ModelProviderDetailPage>
     final current = _profile;
     if (current == null) return;
 
-    final modelId = await showOmniGlassCardSheet<String>(
+    final modelId = await showClawBotGlassCardSheet<String>(
       context: context,
       useRootNavigator: false,
       builder: (_) => const _AddModelIdDialog(),
@@ -1538,8 +1511,8 @@ class _ModelProviderDetailPageState extends State<ModelProviderDetailPage>
       if (!mounted) return true;
       showToast(
         visible
-            ? _text('已启用模型', 'Model enabled')
-            : _text('已关闭模型', 'Model disabled'),
+            ? 'Model enabled'
+            : 'Model disabled',
         type: ToastType.success,
       );
       return true;
@@ -1547,7 +1520,7 @@ class _ModelProviderDetailPageState extends State<ModelProviderDetailPage>
       if (!mounted) return false;
       setState(() => _hiddenChatModelIds = previous);
       showToast(
-        _text('更新模型启用状态失败', 'Failed to update model status'),
+        'Failed to update model status',
         type: ToastType.error,
       );
       return false;
@@ -1579,15 +1552,15 @@ class _ModelProviderDetailPageState extends State<ModelProviderDetailPage>
       if (!mounted) return;
       showToast(
         visible
-            ? _text('已启用所选模型', 'Enabled selected models')
-            : _text('已关闭所选模型', 'Disabled selected models'),
+            ? 'Enabled selected models'
+            : 'Disabled selected models',
         type: ToastType.success,
       );
     } catch (_) {
       if (!mounted) return;
       setState(() => _hiddenChatModelIds = previous);
       showToast(
-        _text('更新模型启用状态失败', 'Failed to update model status'),
+        'Failed to update model status',
         type: ToastType.error,
       );
     }
@@ -1603,7 +1576,7 @@ class _ModelProviderDetailPageState extends State<ModelProviderDetailPage>
     if (current == null) {
       return ModelTestState(
         status: ModelTestStatus.failed,
-        message: _text('请先保存连接配置', 'Save connection settings first'),
+        message: 'Save connection settings first',
       );
     }
 
@@ -1623,20 +1596,16 @@ class _ModelProviderDetailPageState extends State<ModelProviderDetailPage>
           ? ModelTestState(
               status: ModelTestStatus.passed,
               statusCode: result.code,
-              message: _text(
-                '测试通过：模型可正常响应',
-                'Verified: Model responded normally',
-              ),
+              message: 'Verified: Model responded normally',
             )
           : ModelTestState(
               status: ModelTestStatus.failed,
               statusCode: result.code,
               message: result.message.isNotEmpty
                   ? result.message
-                  : _text('模型未通过可用性检测', 'Model failed availability check'),
+                  : 'Model failed availability check',
               diagnosis: ProviderErrorDiagnosis.analyze(
                 result.message,
-                english: _isEnglish,
                 statusCode: result.code,
               ),
             );
@@ -1649,7 +1618,6 @@ class _ModelProviderDetailPageState extends State<ModelProviderDetailPage>
     } catch (error) {
       final diagnosis = ProviderErrorDiagnosis.analyze(
         error,
-        english: _isEnglish,
       );
       final nextState = ModelTestState(
         status: ModelTestStatus.failed,
@@ -1688,11 +1656,11 @@ class _ModelProviderDetailPageState extends State<ModelProviderDetailPage>
     if (current == null || _readOnly) return;
     final nextName = (await AppDialog.input(
       context,
-      title: _text('重命名服务商', 'Rename Provider'),
+      title: 'Rename Provider',
       initialValue: _nameController.text.trim(),
       hintText: context.l10n.modelProviderNameHint,
-      confirmText: _text('保存', 'Save'),
-      cancelText: context.trLegacy('取消'),
+      confirmText: 'Save',
+      cancelText: context.trLegacy('Cancel'),
     ))?.trim();
     if (nextName == null || nextName.isEmpty || !mounted) return;
     _syncController(_nameController, nextName);
@@ -1725,7 +1693,7 @@ class _ModelProviderDetailPageState extends State<ModelProviderDetailPage>
       ancestor: overlay,
     );
     final anchorRect = Rect.fromPoints(topLeft, bottomRight);
-    final action = await showOmniMenu<String>(
+    final action = await showClawBotMenu<String>(
       context: context,
       sourceContext: anchorContext,
       anchor: anchorRect,
@@ -1734,13 +1702,13 @@ class _ModelProviderDetailPageState extends State<ModelProviderDetailPage>
         buildProviderActionMenuItem(
           value: 'rename',
           icon: LucideIcons.pencil,
-          label: _text('重命名', 'Rename'),
+          label: 'Rename',
         ),
         buildProviderActionMenuItem(
           value: 'delete',
           destructive: true,
           icon: LucideIcons.trash2,
-          label: _text('删除服务商', 'Delete Provider'),
+          label: 'Delete Provider',
         ),
       ],
     );
@@ -1797,11 +1765,11 @@ class _ModelProviderDetailPageState extends State<ModelProviderDetailPage>
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     final modelCount = _allModelItems.length;
     final modelsTabLabel = modelCount > 0
-        ? _text('模型 ($modelCount)', 'Models ($modelCount)')
-        : _text('模型', 'Models');
+        ? 'Models ($modelCount)'
+        : 'Models';
 
     return PopScope<void>(
       canPop: !_hasNewerDraftDuringSave,
@@ -1816,7 +1784,7 @@ class _ModelProviderDetailPageState extends State<ModelProviderDetailPage>
     );
   }
 
-  Widget _buildScaffold(OmniThemePalette palette, String modelsTabLabel) {
+  Widget _buildScaffold(ClawBotThemePalette palette, String modelsTabLabel) {
     return Scaffold(
       backgroundColor: palette.pageBackground,
       appBar: CommonAppBar(
@@ -1829,7 +1797,7 @@ class _ModelProviderDetailPageState extends State<ModelProviderDetailPage>
             final titleText = name.isNotEmpty
                 ? name
                 : (_isNew
-                      ? _text('添加服务商', 'Add Provider')
+                      ? 'Add Provider'
                       : (_profile?.name ?? 'Provider'));
             return Text(
               titleText,
@@ -1849,10 +1817,10 @@ class _ModelProviderDetailPageState extends State<ModelProviderDetailPage>
             Padding(
               padding: const EdgeInsets.only(right: 16),
               child: Center(
-                child: OmniCircleButton.popup(
+                child: ClawBotCircleButton.popup(
                   key: const Key('provider-detail-more-button'),
                   icon: LucideIcons.ellipsis,
-                  tooltip: _text('更多操作', 'More actions'),
+                  tooltip: 'More actions',
                   onOpen: (anchorContext) =>
                       unawaited(_openDetailHeaderMoreMenu(anchorContext)),
                 ),
@@ -1860,7 +1828,7 @@ class _ModelProviderDetailPageState extends State<ModelProviderDetailPage>
             ),
         ],
       ),
-      body: OmniContentWidth(
+      body: ClawBotContentWidth(
         child: SafeArea(
           top: false,
           bottom: false,
@@ -1869,17 +1837,17 @@ class _ModelProviderDetailPageState extends State<ModelProviderDetailPage>
             children: [
               Padding(
                 padding: const EdgeInsets.fromLTRB(18, 8, 18, 6),
-                child: OmniSegmentedSlider<ProviderDetailTab>(
+                child: ClawBotSegmentedSlider<ProviderDetailTab>(
                   keyPrefix: 'provider-detail-tab',
                   value: _currentTab,
                   options: [
-                    OmniSegmentedOption<ProviderDetailTab>(
+                    ClawBotSegmentedOption<ProviderDetailTab>(
                       value: ProviderDetailTab.connection,
                       id: 'connection',
                       icon: LucideIcons.plug,
-                      label: _text('连接', 'Connection'),
+                      label: 'Connection',
                     ),
-                    OmniSegmentedOption<ProviderDetailTab>(
+                    ClawBotSegmentedOption<ProviderDetailTab>(
                       value: ProviderDetailTab.models,
                       id: 'models',
                       icon: LucideIcons.boxes,
@@ -1990,8 +1958,6 @@ Future<bool> showDeleteProviderDialog({
   required ModelProviderProfileSummary profile,
   required int totalModelCount,
 }) async {
-  final english = Localizations.localeOf(context).languageCode != 'zh';
-  String t(String zh, String en) => english ? en : zh;
 
   List<SceneModelBindingEntry> affectedBindings = const [];
   try {
@@ -2004,12 +1970,12 @@ Future<bool> showDeleteProviderDialog({
   }
   if (!context.mounted) return false;
 
-  final confirmed = await showOmniGlassCardSheet<bool>(
+  final confirmed = await showClawBotGlassCardSheet<bool>(
     context: context,
     useRootNavigator: false,
     builder: (sheetContext) {
-      final palette = sheetContext.omniPalette;
-      return OmniGlassAlertDialog(
+      final palette = sheetContext.clawbotPalette;
+      return ClawBotGlassAlertDialog(
         title: Text(sheetContext.l10n.modelDeleteProviderTitle),
         content: Column(
           mainAxisSize: MainAxisSize.min,
@@ -2019,14 +1985,8 @@ Future<bool> showDeleteProviderDialog({
             const SizedBox(height: 10),
             Text(
               totalModelCount > 0
-                  ? t(
-                      '将移除该服务商的连接信息、密钥及 $totalModelCount 个模型配置。',
-                      'This will remove the connection settings, credentials, and $totalModelCount configured models.',
-                    )
-                  : t(
-                      '将移除该服务商的连接信息与密钥配置。',
-                      'This will remove the connection settings and credentials for this provider.',
-                    ),
+                  ? 'This will remove the connection settings, credentials, and $totalModelCount configured models.'
+                  : 'This will remove the connection settings and credentials for this provider.',
               style: TextStyle(fontSize: 12.5, color: palette.textSecondary),
             ),
             if (affectedBindings.isNotEmpty) ...[
@@ -2046,10 +2006,7 @@ Future<bool> showDeleteProviderDialog({
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      t(
-                        '受影响的场景绑定（不会自动改选其他服务商）：',
-                        'Affected scene bindings (will not silently switch to another provider):',
-                      ),
+                      'Affected scene bindings (will not silently switch to another provider):',
                       style: TextStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.w600,
@@ -2061,7 +2018,7 @@ Future<bool> showDeleteProviderDialog({
                       Padding(
                         padding: const EdgeInsets.only(top: 2),
                         child: Text(
-                          '• ${sceneDisplayNameForId(binding.sceneId, english: english)} (${binding.modelId})',
+                          '• ${sceneDisplayNameForId(binding.sceneId)} (${binding.modelId})',
                           style: TextStyle(
                             fontSize: 12,
                             color: palette.textSecondary,
@@ -2077,7 +2034,7 @@ Future<bool> showDeleteProviderDialog({
         actions: [
           TextButton(
             onPressed: () => Navigator.of(sheetContext).pop(false),
-            child: Text(sheetContext.trLegacy('取消')),
+            child: Text(sheetContext.trLegacy('Cancel')),
           ),
           TextButton(
             key: const Key('provider-confirm-delete-button'),
@@ -2094,7 +2051,7 @@ Future<bool> showDeleteProviderDialog({
   try {
     final allPayload = await ModelProviderConfigService.listProfiles();
     final byokProfiles = allPayload.profiles
-        .where((p) => p.sourceType != 'omnibot_official')
+        .where((p) => p.sourceType != 'clawbot_official')
         .toList();
 
     if (byokProfiles.length <= 1) {
@@ -2142,14 +2099,12 @@ class _PresetMenuPopupEntry extends PopupMenuEntry<String> {
     required this.estimatedHeight,
     required this.options,
     required this.selectedValue,
-    required this.english,
   });
 
   final double width;
   final double estimatedHeight;
   final List<ProviderPresetOption> options;
   final String selectedValue;
-  final bool english;
 
   @override
   double get height => estimatedHeight;
@@ -2176,7 +2131,7 @@ class _PresetMenuPopupEntryState extends State<_PresetMenuPopupEntry> {
         constraints: BoxConstraints(maxHeight: dynamicMaxHeight),
         child: Scrollbar(
           child: ListView.builder(
-            padding: OmniMenuStyle.panelPadding,
+            padding: ClawBotMenuStyle.panelPadding,
             itemCount: widget.options.length,
             itemBuilder: (context, index) {
               final option = widget.options[index];
@@ -2184,10 +2139,10 @@ class _PresetMenuPopupEntryState extends State<_PresetMenuPopupEntry> {
               final vendor = option.vendorKey != null
                   ? ModelVendorCatalog.byKey(option.vendorKey)
                   : null;
-              return OmniMenuItem(
+              return ClawBotMenuItem(
                 onTap: () => Navigator.of(context).pop(option.value),
                 leading: ProviderVendorIcon(vendor: vendor, size: 16),
-                label: option.displayLabel(english: widget.english),
+                label: option.displayLabel(),
                 selected: selected,
                 trailing: selected ? const Icon(LucideIcons.check) : null,
               );
@@ -2238,12 +2193,12 @@ class _WireProtocolPopupEntryState extends State<_WireProtocolPopupEntry> {
         constraints: BoxConstraints(maxHeight: dynamicMaxHeight),
         child: Scrollbar(
           child: ListView.builder(
-            padding: OmniMenuStyle.panelPadding,
+            padding: ClawBotMenuStyle.panelPadding,
             itemCount: widget.options.length,
             itemBuilder: (context, index) {
               final option = widget.options[index];
               final selected = option == widget.selectedValue;
-              return OmniMenuItem(
+              return ClawBotMenuItem(
                 onTap: () => Navigator.of(context).pop(option),
                 label: option.label,
                 selected: selected,
@@ -2297,19 +2252,19 @@ class _AddModelIdDialogState extends State<_AddModelIdDialog> {
       onPopInvokedWithResult: (didPop, _) {
         if (didPop) _focusNode.unfocus();
       },
-      child: OmniGlassAlertDialog(
+      child: ClawBotGlassAlertDialog(
         title: Text(context.l10n.modelIdHint),
         content: TextField(
           controller: _controller,
           focusNode: _focusNode,
-          style: context.omniInputTextStyle,
+          style: context.clawbotInputTextStyle,
           decoration: InputDecoration(hintText: context.l10n.modelIdHint),
           onSubmitted: (_) => _close(_controller.text.trim()),
         ),
         actions: [
           TextButton(
             onPressed: () => _close(),
-            child: Text(context.trLegacy('取消')),
+            child: Text(context.trLegacy('Cancel')),
           ),
           TextButton(
             onPressed: () => _close(_controller.text.trim()),

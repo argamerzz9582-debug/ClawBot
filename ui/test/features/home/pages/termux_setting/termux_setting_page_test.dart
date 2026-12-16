@@ -7,22 +7,22 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:ui/features/home/pages/termux_setting/termux_setting_page.dart';
 import 'package:ui/l10n/generated/app_localizations.dart';
 import 'package:ui/l10n/legacy_text_localizer.dart';
-import 'package:ui/services/omnibot_resource_service.dart';
+import 'package:ui/services/clawbot_resource_service.dart';
 import 'package:ui/services/special_permission.dart';
 import 'package:ui/theme/app_theme.dart';
 import 'package:ui/widgets/flclash/page_activity.dart';
-import 'package:ui/widgets/omni_segmented_slider.dart';
+import 'package:ui/widgets/clawbot_segmented_slider.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
-  setUp(() => LegacyTextLocalizer.setResolvedLocale(const Locale('zh')));
+  setUp(() => LegacyTextLocalizer.setResolvedLocale(const Locale('en')));
   tearDown(LegacyTextLocalizer.clearResolvedLocale);
 
   const terminalChannel = MethodChannel(
-    'cn.com.omnimind.bot/SpecialPermissionEvent',
+    'com.clawbot.ai/SpecialPermissionEvent',
   );
   const terminalEventsChannel = MethodChannel(
-    'cn.com.omnimind.bot/SpecialPermissionEvents',
+    'com.clawbot.ai/SpecialPermissionEvents',
   );
   late Directory workspaceDirectory;
   late Completer<void> switchGate;
@@ -37,13 +37,13 @@ void main() {
 
   setUp(() async {
     workspaceDirectory = await Directory.systemTemp.createTemp(
-      'omnibot-termux-setting-test-',
+      'clawbot-termux-setting-test-',
     );
-    OmnibotResourceService.debugSetWorkspacePaths(
-      OmnibotWorkspacePaths(
+    ClawBotResourceService.debugSetWorkspacePaths(
+      ClawBotWorkspacePaths(
         rootPath: workspaceDirectory.path,
         shellRootPath: '/workspace',
-        internalRootPath: '${workspaceDirectory.path}/.omnibot',
+        internalRootPath: '${workspaceDirectory.path}/.clawbot',
       ),
     );
     switchGate = Completer<void>();
@@ -106,11 +106,11 @@ void main() {
         TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
     messenger.setMockMethodCallHandler(terminalChannel, null);
     messenger.setMockMethodCallHandler(terminalEventsChannel, null);
-    OmnibotResourceService.debugResetWorkspacePaths();
+    ClawBotResourceService.debugResetWorkspacePaths();
     await workspaceDirectory.delete(recursive: true);
   });
 
-  Widget buildTestApp({Locale locale = const Locale('zh')}) {
+  Widget buildTestApp({Locale locale = const Locale('en')}) {
     Widget page = const TermuxSettingPage();
     final activity = pageActivity;
     if (activity != null) {
@@ -132,7 +132,7 @@ void main() {
 
   Future<void> pumpTestPage(
     WidgetTester tester, {
-    Locale locale = const Locale('zh'),
+    Locale locale = const Locale('en'),
   }) async {
     tester.view.devicePixelRatio = 1;
     tester.view.physicalSize = const Size(800, 1600);
@@ -158,7 +158,7 @@ void main() {
     await tester.pump();
   }
 
-  testWidgets('全局重试仅在原生切换完成后更新当前发行版', (tester) async {
+  testWidgets('Global retry only updates the current release after the native switch is completed', (tester) async {
     readInventory = () async => {
       'packages': {
         'nodejs': {'ready': true, 'version': '$nativeDistribution-detected'},
@@ -172,8 +172,8 @@ void main() {
     expect(find.text('alpine-detected'), findsOneWidget);
     expect(
       tester
-          .widget<OmniSegmentedSlider<EmbeddedTerminalDistribution>>(
-            find.byType(OmniSegmentedSlider<EmbeddedTerminalDistribution>),
+          .widget<ClawBotSegmentedSlider<EmbeddedTerminalDistribution>>(
+            find.byType(ClawBotSegmentedSlider<EmbeddedTerminalDistribution>),
           )
           .value,
       EmbeddedTerminalDistribution.alpine,
@@ -190,15 +190,15 @@ void main() {
     expect(find.text('ubuntu-detected'), findsOneWidget);
     expect(
       tester
-          .widget<OmniSegmentedSlider<EmbeddedTerminalDistribution>>(
-            find.byType(OmniSegmentedSlider<EmbeddedTerminalDistribution>),
+          .widget<ClawBotSegmentedSlider<EmbeddedTerminalDistribution>>(
+            find.byType(ClawBotSegmentedSlider<EmbeddedTerminalDistribution>),
           )
           .value,
       EmbeddedTerminalDistribution.ubuntu,
     );
   });
 
-  testWidgets('页面自己的切换仍等待方法返回，不被就绪事件提前结束', (tester) async {
+  testWidgets('The page itself is still waiting for the method to return, not being ready to end early', (tester) async {
     await pumpTestPage(tester);
     await tester.tap(find.text('Ubuntu'));
     await tester.pump();
@@ -208,11 +208,11 @@ void main() {
       'distribution': 'ubuntu',
     };
     await emitReady(tester);
-    expect(find.text('取消下载'), findsOneWidget);
+    expect(find.text('Cancel download'), findsOneWidget);
     expect(
       tester
-          .widget<OmniSegmentedSlider<EmbeddedTerminalDistribution>>(
-            find.byType(OmniSegmentedSlider<EmbeddedTerminalDistribution>),
+          .widget<ClawBotSegmentedSlider<EmbeddedTerminalDistribution>>(
+            find.byType(ClawBotSegmentedSlider<EmbeddedTerminalDistribution>),
           )
           .onChanged,
       isNull,
@@ -222,21 +222,21 @@ void main() {
     await tester.pump();
   });
 
-  testWidgets('Ubuntu 准备期间展示取消入口', (tester) async {
+  testWidgets('Ubuntu Show cancellation entrance during preparation', (tester) async {
     await pumpTestPage(tester);
 
     await tester.tap(find.text('Ubuntu'));
     await tester.pump();
 
     var selector = tester
-        .widget<OmniSegmentedSlider<EmbeddedTerminalDistribution>>(
-          find.byType(OmniSegmentedSlider<EmbeddedTerminalDistribution>),
+        .widget<ClawBotSegmentedSlider<EmbeddedTerminalDistribution>>(
+          find.byType(ClawBotSegmentedSlider<EmbeddedTerminalDistribution>),
         );
     expect(selector.value, EmbeddedTerminalDistribution.ubuntu);
     expect(selector.onChanged, isNull);
-    expect(find.text('取消下载'), findsOneWidget);
+    expect(find.text('Cancel download'), findsOneWidget);
 
-    await tester.tap(find.text('取消下载'));
+    await tester.tap(find.text('Cancel download'));
     await tester.pump();
     expect(cancelCalled, isTrue);
 
@@ -245,12 +245,12 @@ void main() {
     await tester.pump();
   });
 
-  testWidgets('检测异常不显示全部缺失且不勾选安装', (tester) async {
+  testWidgets('Detecting anomalies does not show all missing and does not check the installation', (tester) async {
     readInventory = () async =>
         throw PlatformException(code: 'PROBE_FAILED', message: 'probe failed');
     await pumpTestPage(tester);
     expect(find.text('probe failed'), findsOneWidget);
-    expect(find.text('检测未完成，请重新检测以确认组件状态。'), findsOneWidget);
+    expect(find.text('Detection incomplete, please retest to confirm component status.'), findsOneWidget);
     final boxes = tester.widgetList<Checkbox>(find.byType(Checkbox));
     expect(boxes, isNotEmpty);
     expect(
@@ -259,7 +259,7 @@ void main() {
     );
   });
 
-  testWidgets('仅明确缺失项可选，检测失败项不可安装', (tester) async {
+  testWidgets('Only the missing items can be selected, and the detection failure item cannot be installed', (tester) async {
     readInventory = () async => {
       'packages': {
         'nodejs': {'ready': false, 'version': null},
@@ -275,7 +275,7 @@ void main() {
   });
 
   for (final failOld in [false, true]) {
-    testWidgets('切换发行版后忽略旧检测${failOld ? '异常' : '成功'}', (tester) async {
+    testWidgets('Ignores stale detection after switching distributions: ${failOld ? 'broken' : 'Success'}', (tester) async {
       final old = Completer<Map<String, dynamic>>();
       var calls = 0;
       readInventory = () async {
@@ -315,7 +315,7 @@ void main() {
     });
   }
 
-  testWidgets('失败后刷新可恢复且不保留旧错误', (tester) async {
+  testWidgets('Refresh can be recovered after failure and no old errors are kept', (tester) async {
     readInventory = () async =>
         throw PlatformException(code: 'FAIL', message: 'initial-error');
     await pumpTestPage(tester);
@@ -334,7 +334,7 @@ void main() {
     expect(find.text('recovered'), findsOneWidget);
   });
 
-  testWidgets('同一发行版重复刷新只采用最后一次请求', (tester) async {
+  testWidgets('Repeated refreshes of the same distribution use only one last request', (tester) async {
     final old = Completer<Map<String, dynamic>>();
     var calls = 0;
     readInventory = () async => calls++ == 0
@@ -361,7 +361,7 @@ void main() {
     expect(find.text('obsolete'), findsNothing);
   });
 
-  testWidgets('Ubuntu 准备失败时回滚原发行版', (tester) async {
+  testWidgets('Ubuntu Roll back to the original distribution when preparing for failure', (tester) async {
     switchShouldFail = true;
     switchGate.complete();
     await pumpTestPage(tester);
@@ -376,14 +376,14 @@ void main() {
     await tester.pump(const Duration(milliseconds: 100));
 
     final selector = tester
-        .widget<OmniSegmentedSlider<EmbeddedTerminalDistribution>>(
-          find.byType(OmniSegmentedSlider<EmbeddedTerminalDistribution>),
+        .widget<ClawBotSegmentedSlider<EmbeddedTerminalDistribution>>(
+          find.byType(ClawBotSegmentedSlider<EmbeddedTerminalDistribution>),
         );
     expect(selector.value, EmbeddedTerminalDistribution.alpine);
   });
 
   for (final fails in [false, true]) {
-    testWidgets('切换${fails ? '失败' : '完成'}后检测未结束也退出下载状态', (tester) async {
+    testWidgets('Exits downloading after a switch (${fails ? 'Failed' : 'Done'}) even if detection is still running', (tester) async {
       final inventory = Completer<Map<String, dynamic>>();
       var inventoryCalls = 0;
       readInventory = () async => inventoryCalls++ == 0
@@ -394,7 +394,7 @@ void main() {
 
       await tester.tap(find.text('Ubuntu'));
       await tester.pump();
-      expect(find.text('取消下载'), findsOneWidget);
+      expect(find.text('Cancel download'), findsOneWidget);
 
       switchGate.complete();
       await tester.runAsync(() async {
@@ -404,8 +404,8 @@ void main() {
       await tester.pump();
 
       final selector = tester
-          .widget<OmniSegmentedSlider<EmbeddedTerminalDistribution>>(
-            find.byType(OmniSegmentedSlider<EmbeddedTerminalDistribution>),
+          .widget<ClawBotSegmentedSlider<EmbeddedTerminalDistribution>>(
+            find.byType(ClawBotSegmentedSlider<EmbeddedTerminalDistribution>),
           );
       expect(
         selector.value,
@@ -414,7 +414,7 @@ void main() {
             : EmbeddedTerminalDistribution.ubuntu,
       );
       expect(selector.onChanged, isNotNull);
-      expect(find.text('取消下载'), findsNothing);
+      expect(find.text('Cancel download'), findsNothing);
       expect(find.byType(LinearProgressIndicator), findsNothing);
       expect(inventoryCalls, 2);
       expect(inventory.isCompleted, isFalse);
@@ -431,7 +431,7 @@ void main() {
   }
 
   for (final failOld in [false, true]) {
-    testWidgets('可在上次切换检测期间再次切换并忽略旧检测${failOld ? '异常' : '成功'}', (tester) async {
+    testWidgets('Allows a new switch during earlier switch detection and ignores stale results: ${failOld ? 'broken' : 'Success'}', (tester) async {
       final oldInventory = Completer<Map<String, dynamic>>();
       var inventoryCalls = 0;
       readInventory = () async {
@@ -462,7 +462,7 @@ void main() {
       switchHandlerDone = Completer<void>();
       await tester.tap(find.text('Alpine'));
       await tester.pump();
-      expect(find.text('取消下载'), findsOneWidget);
+      expect(find.text('Cancel download'), findsOneWidget);
       switchGate.complete();
       await tester.runAsync(() async {
         await switchHandlerDone.future;
@@ -490,7 +490,7 @@ void main() {
     });
   }
 
-  testWidgets('等待页面恢复的旧检测不会在下一次切换中启动', (tester) async {
+  testWidgets('Old detections waiting for page recovery won\'t start in the next switch', (tester) async {
     final activity = FlClashPageActivityController(selectedIndex: 0);
     pageActivity = activity;
     addTearDown(activity.dispose);
@@ -528,10 +528,10 @@ void main() {
     expect(inventoryCalls, 2);
   });
 
-  testWidgets('英文环境下本地化原生终端报错并可通过修复环境按钮恢复', (tester) async {
+  testWidgets('Localized native terminal error in English environment and can be restored by repairing the environment button', (tester) async {
     readInventory = () async => throw PlatformException(
       code: 'READ_SETUP_INVENTORY_FAILED',
-      message: '环境检测失败，无法确认组件状态：Failed to extract alpine rootfs.',
+      message: 'Environment check failed; unable to confirm component status: Failed to extract alpine rootfs.',
     );
 
     await pumpTestPage(tester, locale: const Locale('en'));
@@ -560,10 +560,10 @@ void main() {
     expect(find.text('Repair environment'), findsNothing);
   });
 
-  testWidgets('pt-BR 环境下完整展示葡语界面与错误提示', (tester) async {
+  testWidgets('Full display of Portuguese interface and error prompts in pt-BR environment', (tester) async {
     readInventory = () async => throw PlatformException(
       code: 'READ_SETUP_INVENTORY_FAILED',
-      message: '环境检测失败，无法确认组件状态：Failed to extract alpine rootfs.',
+      message: 'Environment check failed; unable to confirm component status: Failed to extract alpine rootfs.',
     );
 
     await pumpTestPage(tester, locale: const Locale('pt', 'BR'));
@@ -586,12 +586,12 @@ void main() {
     expect(find.text('Reparar ambiente'), findsOneWidget);
   });
 
-  testWidgets('启动基础包安装失败时即使清单探测返回 0 项也展示失败原因与修复环境入口', (tester) async {
+  testWidgets('When the base package is started, the installation fails, even if the manifest probe returns 0 items, it shows the cause of the failure and the entry point of the repair environment', (tester) async {
     initSnapshot = {
       'completed': true,
       'success': false,
       'distribution': 'alpine',
-      'error': '内嵌终端环境已初始化，但基础 Agent CLI 包安装失败：403 Forbidden',
+      'error': 'Embedded terminal initialized, but installing base Agent CLI packages failed: 403 Forbidden',
     };
     readInventory = () async => {'packages': <String, dynamic>{}};
 

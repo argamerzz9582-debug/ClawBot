@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:ui/theme/theme_context.dart';
 
-import '../onboarding_l10n.dart';
 import '../widgets/onboarding_entrance.dart';
 import '../widgets/onboarding_page_scaffold.dart';
 
@@ -12,7 +11,7 @@ class OnboardingCompletionPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     final reduceMotion =
         MediaQuery.maybeOf(context)?.disableAnimations ?? false;
     return LayoutBuilder(
@@ -30,7 +29,7 @@ class OnboardingCompletionPage extends StatelessWidget {
                 children: [
                   OnboardingPageHeading(
                     icon: LucideIcons.rocket,
-                    title: onbTr(context, '开始探索', 'Start exploring'),
+                    title: 'Start exploring',
                   ),
                   Expanded(
                     child: Center(
@@ -75,7 +74,7 @@ class OnboardingCompletionPage extends StatelessWidget {
                             OnboardingEntrance(
                               index: 1,
                               child: Text(
-                                onbTr(context, '教程已完成', 'Guide completed'),
+                                'Guide completed',
                                 textAlign: TextAlign.center,
                                 style: Theme.of(context)
                                     .textTheme
@@ -91,11 +90,7 @@ class OnboardingCompletionPage extends StatelessWidget {
                             OnboardingEntrance(
                               index: 2,
                               child: Text(
-                                onbTr(
-                                  context,
-                                  '现在可以开始使用。小万所需的系统与基础工具会在后台自动准备。',
-                                  'You can start exploring. The system and basic tools for Xiaowan are prepared automatically in the background.',
-                                ),
+                                'You can start exploring. The system and basic tools for ClawBot are prepared automatically in the background.',
                                 textAlign: TextAlign.center,
                                 style: Theme.of(context).textTheme.bodyMedium
                                     ?.copyWith(
@@ -112,25 +107,21 @@ class OnboardingCompletionPage extends StatelessWidget {
                                   Expanded(
                                     child: _Capability(
                                       icon: LucideIcons.squareTerminal,
-                                      label: onbTr(
-                                        context,
-                                        '后台准备',
-                                        'Background setup',
-                                      ),
+                                      label: 'Background setup',
                                     ),
                                   ),
                                   const SizedBox(width: 9),
                                   Expanded(
                                     child: _Capability(
                                       icon: LucideIcons.brainCircuit,
-                                      label: onbTr(context, '模型服务', 'Models'),
+                                      label: 'Models',
                                     ),
                                   ),
                                   const SizedBox(width: 9),
                                   Expanded(
                                     child: _Capability(
                                       icon: LucideIcons.messageCircle,
-                                      label: onbTr(context, '聊天功能', 'Chat'),
+                                      label: 'Chat',
                                     ),
                                   ),
                                 ],
@@ -160,7 +151,7 @@ class _Capability extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     return Column(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [

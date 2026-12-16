@@ -1,55 +1,51 @@
-# DSH 首次插件发现
+# DSH first found plug-in
 
-> 历史归档：本文记录旧版本 DeepSeek Harness 的验证结果。2026-10-29 起已移除该 Harness 的内置支持及专用验证脚本，以下安装与测试步骤不再适用于当前版本。
+> Historical Archives: This article records the validation results of the old version of DeepSeek Harness. Since 2026-10-29, the built-in support and dedicated validation script for Harness has been removed, and the following installation and testing steps no longer apply to the current version.
 
-用户反馈：全新启动 DSH 不知道自己的插件机制，将 DSH 插件解释为 OmniFlow 函数。
-安装包版本 0.1.2-rc.1，自带 dsh-tool-cordis 与 dsh-cordis-host-runner，但官方 ACP/base profile 未挂载这两个组件。官方工具包 README 明确说明没有 shipped bundle 挂载该工具集，且动态定义是进程内临时对象，不在重启后保留。
+User feedback: The new startup DSH does not know its plugin mechanism, and the DSH plug-in is interpreted as the ClawBotFlow function. The installation package version 0.1.2-rc.1 comes with dsh-tool-cordis and dsh-cordis-host-runner, but the official ACP/base profile does not mount both components. The official toolkit README specifies that the set of tools is not mounted by the shipped bundle, and the dynamic definition is a temporary object within the process that is not retained after restart.
 
-本次修改：安装时从实际安装包的 README.md 和 dsh-tool-cordis/README.md 生成版本匹配的参考技能，启动器通过官方 DSH_BUNDLED_SKILL_DIR 接入现有 skill-filesystem。使用专用托管目录，不改用户 Cordis patch/skills。准备版本提升 v4，使存量安装重新准备。没有新增 Agent loop、插件运行时、WebView 或权限降级。
+This change: The installation generated version matching reference skills from the actual installation package of README.md and dsh-tool-cordis/README.md, and the starter accessed the existing skill-filesystem through the official DSH_BUNDLED_SKILL_DIR. Use a dedicated hosting directory without changing the user Cordis patch/skills. The ready version is upgraded to v4, so that the stock installation is re-prepared. No Agent loop, plug-in runtime, WebView, or permissions have been added.
 
-验证：
-- node --test scripts/deepseek-shell-install.test.mjs：5 通过（全新生成、重复生成、上游文档缺失失败、用户 profile 保留）。
-- node --test scripts/deepseek-browser-navigation.test.mjs：2 通过。
-- python3 scripts/verify-dsh-plugin-reference.py emulator-5554 OUTPUT：真实模拟器 App UID / Alpine / 官方 FileSystemSkillProvider；临时空 DSH_HOME，生成后发现并读取 dsh-plugins，重新构造 provider 再次通过；未调用模型、未更改用户权限。产物 artifacts/dsh-plugin-reference-0623/result.json。
+Verification:
+- node --test scripts/deepseek-shell-install.test.mjs:5 Passes (newly generated, repeatedly generated, upstream document deletions failed, user profile retention).
+- node --test scripts/deepseek-browser-navigation.test.mjs:2 Passes.
+- python3 scripts/verify-dsh-plugin-reference.py emulator-5554 OUTPUT: Real Simulator App UID / Alpine / Official FileSystemSkillProvider; temporary empty DSH_HOME, generated and then found and read dsh-plugins, re-structuring the provider to pass again; the model was not invoked, and user permissions were not changed. The product is artifacts/dsh-plugin-reference-0623/result.json.
 
-未完成：整个发行版从空磁盘安装、模型实际选择技能、官方动态插件 define/run/stop 与持久插件安装/启停流程、真机验收。不能将参考发现通过写成完整插件能力验收。当前 Android 内核沙箱探测失败，Alpine/Ubuntu PRoot 不提供独立内核；该项是当时的权限状态；后续用户已明确同意本设备 DSH 完全访问，其他 Agent 权限未改。
+Not completed: the entire distribution is installed from an empty disk, the actual selection skill of the model, the official dynamic plug-in define/run/stop and the persistent plug-in installation/stop process, and the real machine acceptance. The reference discovery cannot be accepted by writing the full plug-in capability. The current Android core sandbox detection failed, Alpine/Ubuntu PRoot does not provide a separate kernel; this is the status of authority at the time; subsequent users have expressly consented to full access to the device DSH, and the other Agent permissions have not been changed.
 
-APK 构建成功（1m57s），emulator-5554 覆盖安装 Success 并打开；首次 App 内触发运行准备、模型读取技能仍待验收。
+APK build successfully (1m57s), emulator-5554 Overwrite the installation of Success and open; the first in-app trigger run-up, model reading skills are still pending acceptance.
 
 
-## 2026-09-10 发布依赖升级
+## 2026-09-10 Release dependency upgrade
 
-固定官方 `@deepseek-ai/dsh@0.1.5-rc.1`，同步安装器、注册表与 preparationRevision。
-不新增四个 preset 的私有切换接口：该版官方 ACP 仍未暴露这些选项。
-发布构建采用主线已有的 JDK 21 修正（来源 5ef08dc11），未纳入主线新返回动画。
+Fix the official `@deepseek-ai/dsh@0.1.5-rc.1`, synchronize the installer, registry, and preparationRevision. Do not add four preset private switching interfaces: the official ACP version still does not expose these options. The release of the existing JDK 21 fix using the main line (source 5ef08dc11) was not included in the mainline's new return animation.
 
-模拟器 emulator-5554，Android 13 / arm64 / Alpine，App 0.6.2.3 / 15：
-- 运行实际安装脚本升级成功，保留已有 profile；npm 安装更新 498 包。
-- 下载使用临时本机官方 npm 转发（主机 HTTPS、npm integrity 校验），未持久化该地址；设备直连失败，不能将此结果作为所有网络下安装成功的证明。
-- 官方 ACP initialize 成功，protocolVersion=1；独立空 DSH_HOME 与重复官方技能发现通过，上游版本确认 0.1.5-rc.1。
-- 聚焦 Node 安装/登录测试 7 项通过；EnvironmentSetupLogicTest、ManagedAcpAdapterPreparationTest 和 debug APK 构建通过。新版覆盖安装 Success。
-- 旧沙箱探针引用的 Landlock 包在新版更名，已支持官方 node-addon-system/landlock-run，同时兼容旧包；实际 Android 内核仍不能提供 workspace-write/read-only 隔离，此问题未宣称修复。
+Emulator emulator-5554, Android 13 / arm64 / Alpine, App 0.6.2.3 / 15:
+- Run the actual installation script upgrade successfully, retain the existing profile; npm Install the update 498 package.
+- Download and use the temporary local official npm forwarding (host HTTPS, npm integrity check), not lasting the address; the device fails directly and cannot use this result as proof of success in all sub-network installations.
+- Official ACP initialize Successful, protocolVersion=1; independent empty DSH_HOME With duplicate official skill discovery passed, upstream version confirmed 0.1.5-rc.1.
+- Focus Node installation/login testing 7 passes; environmentSetupLogicTest, ManagedApAdapterPreparationTest, and debug APK built through. The new version covers the installation of Success.
+- The Landlock package referenced by the old sandbox probe is renamed in the new version, and the official node-addon-system/landlock-run has been supported, and is compatible with the old package; the actual Android kernel still does not provide workspace-write/read-only isolation, and this issue is not claimed to be fixed.
 
-执行入口：
+Implementation of the entrance:
 ```sh
 node --test scripts/deepseek-shell-install.test.mjs scripts/deepseek-browser-navigation.test.mjs
 node scripts/verify-deepseek-acp-initialize.mjs emulator-5554 --alpine --managed-patch --disable-link2symlink --filesystem-compat
 python3 scripts/verify-dsh-plugin-reference.py emulator-5554 OUTPUT.json
 python3 scripts/verify-dsh-sandbox.py emulator-5554 OUTPUT.json
 ```
-最后一项在本设备预期报告不可用并退出 1，不属于通过的隔离验收。
-证据见 artifacts/dsh-015-0623。仅模拟器连接，**待真机验证**。
+The last item in this equipment is expected to be not available in this device report and exits 1, which does not belong to the passed quarantine acceptance. The evidence is available in artifacts/dsh-015-0623. Only the emulator connection, **Authentication of the standby machine**.
 
-新版 App 内真实模型回合已尝试，官方 ACP 返回 `Internal error: turn failed: Connection error.`；没有执行到本轮工具验收。因此新版完整模型/工具链验收未通过，不能用 initialize 成功替代。
+The new version of the app has been tried in the real model round, the official ACP back to `Internal error: turn failed: Connection error.`; no acceptance of the tool was performed for the current round. Therefore, the acceptance of the new version of the complete model/toolchain has not been passed and cannot be successfully replaced by initialize.
 
-## 2026-09-10 保存配置启动回归
+## 2026-09-10 Save configuration startup regression
 
-确认独立缺陷：启动准备已读取用户保存的 harness JSON，但未传入 Provider mapping；DSH 在生成启动环境时因此回退到默认权限和思考强度。现在由现有 AgentRuntimeManager 将保存内容传给 DeepSeekHarnessConfigAdapter，再同步当前 Provider。没有修改 ACP 生命周期或默认权限。此缺陷不能解释之前模型连接失败的全部原因。
+Confirmation of independent defects: start to prepare the read user saved harness JSON, but not incoming Provider mapping; DSH fallback to the default permissions and thinking intensity when generating a startup environment. Now the existing AgentRuntimeManager passes the saved content to DeepSeekHarnessConfigAdapter and synchronizes the current provider. No changes to the ACP life cycle or default permissions. This defect does not explain the entire reason for the failure of the previous model connection.
 
-可执行回归：AgentConfigAdaptersTest.deepSeekLaunchRereadsSavedPermissionsAndReasoningWithProviderPatch，覆盖三种保存权限、high 思考强度、当前 Provider 替换旧凭据和模型，以及生成的启动 patch。运行 `JAVA_HOME='/Applications/Android Studio.app/Contents/jbr/Contents/Home' ./gradlew --no-daemon --no-parallel :app:testDevelopStandardDebugUnitTest --tests '*AgentConfigAdaptersTest' :app:assembleDevelopStandardDebug -Ptarget=lib/main_standard.dart`：55 项通过，构建成功。上述两个 Node 测试入口合计 7 项通过。测试覆盖配置重读边界，不代表真实进程重启验收。
+Executable regression: AgentConfigAdaptersTest.deepSeekLaunchRereadsSavedPermissionsAndReasoningWithProviderPatch, covers three kinds of saving permissions, high thinking intensity, the current Provider replaces old credentials and models, and the generated start-up patch. Run `JAVA_HOME='/Applications/Android Studio.app/Contents/jbr/Contents/Home' ./gradlew --no-daemon --no-parallel :app:testDevelopStandardDebugUnitTest --tests '*AgentConfigAdaptersTest' :app:assembleDevelopStandardDebug -Ptarget=lib/main_standard.dart`:55 through, the build is successful. The two Node test entries above pass a total of 7 entries. The test coverage configuration rereads the boundary and does not represent the re-acceptance of the real process.
 
-模拟器 emulator-5554 / Android 13 arm64，覆盖安装 0.6.2.3 / code 15 返回 Success。设备 base.apk 与构建产物 SHA-256 均为 `f6d4f629b5ff5a68c838e583d67b5b35f2ea461de88c4ef93f804eba4efbfb63`，未卸载或清除数据。
+The emulator emulator-5554 / Android 13 arm64, overlaying the installation 0.6.2.3 / code 15 to return Success. The device base.apk and the build product SHA-256 are both `f6d4f629b5ff5a68c838e583d67b5b35f2ea461de88c4ef93f804eba4efbfb63` and the data is not uninstalled or cleared.
 
-当前环境仍阻塞：Alpine 基础包未完成；主机通过本机代理访问官方 APKINDEX 返回 HTTP 200，但 App UID 下临时代理探测失败，apk update 在 45 秒内未完成。临时 adb reverse 已移除，没有持久化代理或关闭 TLS 校验。未把未经证实的镜像切换改动纳入发布修复。
+The current environment is still blocked: Alpine foundation package is not completed; the host accesses the official APKINDEX via the native agent to return HTTP 200, but the temporary proxy probe fails under App UID and the apk update is not completed within 45 seconds. Temporary adb reverse has been removed, there is no persistence proxy or TLS checks are turned off. Unconfirmed image switching changes were not included in the release fix.
 
-未通过：App 内修改配置并验证实际 DSH 进程、模型工具调用、持久插件安装和执行、App/Agent 重启后重复执行。只有模拟器连接，**待真机验证**。整个 DSH 修复尚未完成验收。
+Failed: The configuration is modified in the app and the actual DSH process is verified, model tool calls, persistent plug-in installation and execution, and App/Agent is repeated after restart. Only the emulator connection, **Authentication of the standby machine**. The entire DSH repair has not yet been accepted.

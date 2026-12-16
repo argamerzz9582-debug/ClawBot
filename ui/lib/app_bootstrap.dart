@@ -7,7 +7,7 @@ import 'package:go_router/go_router.dart';
 import 'package:ui/l10n/app_locale_controller.dart';
 import 'package:ui/l10n/generated/app_localizations.dart';
 import 'package:ui/l10n/legacy_text_localizer.dart';
-import 'package:ui/services/omnibot_resource_service.dart';
+import 'package:ui/services/clawbot_resource_service.dart';
 import 'package:ui/services/models_dev_catalog_service.dart';
 import 'package:ui/services/app_background_service.dart';
 import 'package:ui/services/scheduled_task_scheduler_service.dart';
@@ -20,7 +20,7 @@ import 'package:ui/theme/liquid_glass_controller.dart';
 import 'package:ui/widgets/flclash/liquid_glass.dart';
 import 'package:ui/widgets/startup_account_prompt.dart';
 import 'package:ui/widgets/startup_environment_notice.dart';
-import 'package:ui/widgets/omnibot_error_widget.dart';
+import 'package:ui/widgets/clawbot_error_widget.dart';
 
 import 'core/router/go_router_manager.dart';
 import 'services/event_bus.dart';
@@ -29,27 +29,27 @@ Future<void> bootstrapMain(List<String> args) async {
   final startupWatch = Stopwatch()..start();
   String? initialRoute;
 
-  // 可以在这里处理从原生传递过来的参数
+  // Parameters that can be passed from the native to this can be processed here
   if (args.isNotEmpty) {
-    // 处理参数的逻辑
+    // The logic of processing parameters
     debugPrint('Received args from native: $args');
 
-    // 检查是否有路由参数
+    // Check if there are routing parameters
     for (var arg in args) {
       if (arg.startsWith('--route=')) {
-        initialRoute = arg.substring(8); // 提取路由路径
+        initialRoute = arg.substring(8); // Extracting the route
       }
     }
   } else {
     debugPrint('No args received from native');
   }
 
-  // 设置初始路由
+  // Setting up the initial route
   if (initialRoute != null) {
     GoRouterManager.setInitialRoute(initialRoute);
   }
   WidgetsFlutterBinding.ensureInitialized();
-  installOmnibotErrorWidget();
+  installClawBotErrorWidget();
   final prerequisites = initializeMainStartupPrerequisites();
   final container = ProviderContainer();
   await prerequisites;
@@ -120,9 +120,9 @@ Future<void> _initializeDeferredStartupServices() async {
       ScheduledTaskSchedulerService.initialize,
     ),
     _runStartupStep(
-      'OmnibotResourceService.ensureWorkspacePathsLoaded',
+      'ClawBotResourceService.ensureWorkspacePathsLoaded',
       () async {
-        await OmnibotResourceService.ensureWorkspacePathsLoaded();
+        await ClawBotResourceService.ensureWorkspacePathsLoaded();
       },
     ),
   ]);
@@ -198,7 +198,7 @@ class _MyAppState extends ConsumerState<MyApp> {
     final widget = MaterialApp.router(
       debugShowCheckedModeBanner: false,
       onGenerateTitle: (context) =>
-          AppLocalizations.of(context)?.appName ?? 'Omnibot',
+          AppLocalizations.of(context)?.appName ?? 'ClawBot',
       theme: AppTheme.lightTheme,
       darkTheme: AppTheme.darkTheme,
       themeMode: themeMode,
@@ -209,10 +209,10 @@ class _MyAppState extends ConsumerState<MyApp> {
       builder: (context, child) {
         final theme = Theme.of(context);
         final brightness = theme.brightness;
-        // scaffoldBackgroundColor 由父级 AnimatedTheme 在主题切换时逐帧 lerp,
-        // 这里用 ColoredBox 把它显式画出来作为整屏兜底色:
-        // - 堵住主题切换瞬间 Flutter 子树短暂透明露出原生 windowBackground 的可能
-        // - 让背景过渡显式参与 themeAnimationDuration(220ms)的平滑插值
+        // scaffoldBackgroundColor by parent AnimatedTheme frame-by-frame lerp when switching topics,
+        // Here is the colored box to draw it as the full screen pocket background:
+        // - plug the theme switching moment Flutter subtree brief transparent exposure of the original windowBackground possibility
+        // - allows the background transition to explicitly participate in the smooth interpolation of themeAnimationDuration (220ms)
         return AnnotatedRegion<SystemUiOverlayStyle>(
           value: AppTheme.overlayStyleForBrightness(brightness),
           child: ColoredBox(

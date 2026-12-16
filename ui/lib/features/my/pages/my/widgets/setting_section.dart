@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:ui/theme/app_colors.dart';
-// 分组容器
+// Packet packaging
 class SettingSection extends StatelessWidget {
   final List<Widget> children;
   const SettingSection({super.key, required this.children});

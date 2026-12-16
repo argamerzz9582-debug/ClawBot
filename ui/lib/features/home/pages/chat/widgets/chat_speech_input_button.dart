@@ -56,7 +56,7 @@ class _SpeechOverlaySnapshot {
 
 class ChatSpeechInputButtonState extends State<ChatSpeechInputButton>
     with TickerProviderStateMixin {
-  static const _channel = MethodChannel('cn.com.omnimind.bot/SpeechInput');
+  static const _channel = MethodChannel('com.clawbot.ai/SpeechInput');
   static int _nextId = 0;
   static const _cancelMargin = 32.0;
 
@@ -117,7 +117,6 @@ class ChatSpeechInputButtonState extends State<ChatSpeechInputButton>
   _SpeechOverlaySnapshot? _overlaySnapshot;
   bool _pendingOverlayHide = false;
 
-  bool get _english => Localizations.localeOf(context).languageCode == 'en';
   bool get _reduceMotion => MediaQuery.maybeDisableAnimationsOf(context) == true;
 
   @override
@@ -283,9 +282,7 @@ class ChatSpeechInputButtonState extends State<ChatSpeechInputButton>
           );
           if (permission == 'granted' && mounted) {
             showToast(
-              _english
-                  ? 'Use the microphone again to record'
-                  : '已授权，请再次操作麦克风开始录音',
+              'Use the microphone again to record',
             );
           }
         }
@@ -334,9 +331,7 @@ class ChatSpeechInputButtonState extends State<ChatSpeechInputButton>
       'network': 'Speech connection interrupted',
     };
     showToast(
-      _english
-          ? messages[error.code] ?? 'Speech recognition failed. Try again.'
-          : error.message ?? '语音转写失败，请重试',
+      messages[error.code] ?? 'Speech recognition failed. Try again.',
       type: ToastType.error,
     );
   }
@@ -410,7 +405,7 @@ class ChatSpeechInputButtonState extends State<ChatSpeechInputButton>
     final transcribing = snapshot.phase == _SpeechInputPhase.transcribing;
     final cancel =
         snapshot.phase == _SpeechInputPhase.recording && snapshot.draggingOut;
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     final colors = Theme.of(context).colorScheme;
     final isDark = context.isDarkTheme;
     final animDuration = _reduceMotion
@@ -434,14 +429,14 @@ class ChatSpeechInputButtonState extends State<ChatSpeechInputButton>
     }
 
     final statusText = transcribing
-        ? (_english ? 'Transcribing...' : '正在转写...')
+        ? 'Transcribing...'
         : cancel
-        ? (_english ? 'Release to cancel' : '松开取消')
+        ? 'Release to cancel'
         : snapshot.beyondLimit
-        ? (_english ? 'Limit reached' : '已达时长上限')
+        ? 'Limit reached'
         : snapshot.hold
-        ? (_english ? 'Release to send · Slide out to cancel' : '松开发送 · 移开取消')
-        : (_english ? 'Tap to finish' : '点击结束');
+        ? 'Release to send · Slide out to cancel'
+        : 'Tap to finish';
 
     // Positioned with explicit left/top gives the follower loose constraints so
     // the pill wraps to its intrinsic size instead of expanding to the overlay.
@@ -580,20 +575,20 @@ class ChatSpeechInputButtonState extends State<ChatSpeechInputButton>
     final listening = recording?.phase == _SpeechInputPhase.recording;
     final cancel = listening && recording!.draggingOut;
     final label = transcribing
-        ? (_english ? 'Transcribing' : '正在转写')
+        ? 'Transcribing'
         : cancel
-        ? (_english ? 'Release to cancel' : '松开取消')
+        ? 'Release to cancel'
         : listening
         ? recording!.hold
-              ? (_english ? 'Release to send' : '松开发送')
-              : (_english ? 'Tap to finish' : '点击结束录音')
-        : (_english ? 'Dictate. Hold to talk.' : '点击听写，长按说话');
+              ? 'Release to send'
+              : 'Tap to finish'
+        : 'Dictate. Hold to talk.';
     final icon = cancel
         ? LucideIcons.x
         : listening && recording?.hold != true
         ? LucideIcons.square
         : LucideIcons.mic;
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     final colors = Theme.of(context).colorScheme;
     final animationDuration = _reduceMotion
         ? Duration.zero
@@ -649,7 +644,7 @@ class ChatSpeechInputButtonState extends State<ChatSpeechInputButton>
           enabled: !transcribing,
           liveRegion: listening || transcribing,
           label: recording?.beyondLimit == true
-              ? (_english ? 'Recording limit reached. $label' : '已达录音上限，$label')
+              ? 'Recording limit reached. $label'
               : label,
           onTap: transcribing ? null : _tap,
           child: Listener(

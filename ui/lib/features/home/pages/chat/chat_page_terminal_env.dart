@@ -31,7 +31,7 @@ mixin _ChatPageTerminalEnvMixin on _ChatPageStateBase {
       });
     } catch (error) {
       if (mounted) {
-        showToast('保存环境变量失败: $error', type: ToastType.error);
+        showToast('Save environment variable failure: $error', type: ToastType.error);
       }
     }
   }
@@ -53,7 +53,7 @@ mixin _ChatPageTerminalEnvMixin on _ChatPageStateBase {
       });
     }
     _inputFocusNode.unfocus();
-    await showOmniGlassCardSheet<void>(
+    await showClawBotGlassCardSheet<void>(
       context: context,
       fitsContent: true,
       builder: (context) => _TerminalEnvironmentEditorContent(
@@ -120,10 +120,10 @@ class _TerminalEnvironmentEditorContentState
 
   String? _validateKey(String key, {String? editingOriginalKey}) {
     if (key.isEmpty) {
-      return '变量名不能为空';
+      return 'Variable names cannot be empty.';
     }
     if (!ChatTerminalEnvironmentService.isValidKey(key)) {
-      return '变量名仅支持字母、数字和下划线，且不能以数字开头';
+      return 'Variable names only support letters, numbers, and underscores, and cannot begin with numbers.';
     }
     if (editingOriginalKey != null &&
         ChatTerminalEnvironmentService.containsKey(
@@ -131,7 +131,7 @@ class _TerminalEnvironmentEditorContentState
           key,
           exceptKey: editingOriginalKey,
         )) {
-      return '变量名已存在';
+      return 'Variable names already exist.';
     }
     return null;
   }
@@ -222,7 +222,7 @@ class _TerminalEnvironmentEditorContentState
     required String hintText,
     required bool isDark,
   }) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     return InputDecoration(
       isDense: true,
       hintText: hintText,
@@ -264,7 +264,7 @@ class _TerminalEnvironmentEditorContentState
     required IconData icon,
     required VoidCallback onTap,
   }) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     return Tooltip(
       message: tooltip,
       child: InkWell(
@@ -279,7 +279,7 @@ class _TerminalEnvironmentEditorContentState
   }
 
   Widget _buildVariableRow(ChatTerminalEnvironmentVariable item) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     if (_editingOriginalKey == item.normalizedKey) {
       return _buildEditingVariableRow();
     }
@@ -312,7 +312,7 @@ class _TerminalEnvironmentEditorContentState
                   ),
                   const SizedBox(height: 4),
                   Text(
-                    item.value.isEmpty ? '(空字符串)' : item.value,
+                    item.value.isEmpty ? '(empty string)' : item.value,
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(
@@ -326,7 +326,7 @@ class _TerminalEnvironmentEditorContentState
             ),
             const SizedBox(width: 8),
             _buildIconAction(
-              tooltip: '编辑',
+              tooltip: 'Edit',
               icon: Icons.edit_outlined,
               onTap: () {
                 _handleEdit(item);
@@ -334,7 +334,7 @@ class _TerminalEnvironmentEditorContentState
             ),
             const SizedBox(width: 2),
             _buildIconAction(
-              tooltip: '删除',
+              tooltip: 'Delete',
               icon: Icons.delete_outline_rounded,
               onTap: () {
                 _handleDelete(item);
@@ -347,7 +347,7 @@ class _TerminalEnvironmentEditorContentState
   }
 
   Widget _buildEditingVariableRow() {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     final isDark = context.isDarkTheme;
     return Padding(
       padding: const EdgeInsets.fromLTRB(10, 2, 10, 2),
@@ -377,7 +377,7 @@ class _TerminalEnvironmentEditorContentState
                       fontWeight: FontWeight.w500,
                     ),
                     decoration: _buildTextFieldDecoration(
-                      hintText: '变量名，例如 OPENAI_API_KEY',
+                      hintText: 'Variable names, such as OPENAI_API_KEY',
                       isDark: isDark,
                     ),
                     onSubmitted: (_) {
@@ -397,7 +397,7 @@ class _TerminalEnvironmentEditorContentState
                       fontWeight: FontWeight.w500,
                     ),
                     decoration: _buildTextFieldDecoration(
-                      hintText: '变量值，允许为空',
+                      hintText: 'Variable value, allowed to be empty',
                       isDark: isDark,
                     ),
                     onSubmitted: (_) {
@@ -419,13 +419,13 @@ class _TerminalEnvironmentEditorContentState
               mainAxisSize: MainAxisSize.min,
               children: [
                 _buildIconAction(
-                  tooltip: '保存',
+                  tooltip: 'Save',
                   icon: Icons.check_rounded,
                   onTap: _handleSaveEdit,
                 ),
                 const SizedBox(height: 6),
                 _buildIconAction(
-                  tooltip: '取消',
+                  tooltip: 'Cancel',
                   icon: Icons.close_rounded,
                   onTap: _handleCancelEdit,
                 ),
@@ -438,7 +438,7 @@ class _TerminalEnvironmentEditorContentState
   }
 
   Widget _buildAddForm() {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     final isDark = context.isDarkTheme;
     return Padding(
       padding: const EdgeInsets.fromLTRB(12, 8, 12, 12),
@@ -459,7 +459,7 @@ class _TerminalEnvironmentEditorContentState
               fontWeight: FontWeight.w500,
             ),
             decoration: _buildTextFieldDecoration(
-              hintText: '变量名，例如 OPENAI_API_KEY',
+              hintText: 'Variable names, such as OPENAI_API_KEY',
               isDark: isDark,
             ),
             onSubmitted: (_) {
@@ -479,7 +479,7 @@ class _TerminalEnvironmentEditorContentState
               fontWeight: FontWeight.w500,
             ),
             decoration: _buildTextFieldDecoration(
-              hintText: '变量值，允许为空',
+              hintText: 'Variable value, allowed to be empty',
               isDark: isDark,
             ),
             onSubmitted: (_) {
@@ -496,7 +496,7 @@ class _TerminalEnvironmentEditorContentState
             child: FilledButton.tonalIcon(
               onPressed: _handleAdd,
               icon: const Icon(Icons.add_rounded, size: 16),
-              label: const Text('添加'),
+              label: const Text('Added'),
               style: FilledButton.styleFrom(
                 visualDensity: VisualDensity.compact,
                 foregroundColor: palette.textPrimary,
@@ -516,8 +516,8 @@ class _TerminalEnvironmentEditorContentState
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.omniPalette;
-    return OmniGlassCardBody(
+    final palette = context.clawbotPalette;
+    return ClawBotGlassCardBody(
       padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
       child: Column(
         mainAxisSize: MainAxisSize.min,
@@ -528,7 +528,7 @@ class _TerminalEnvironmentEditorContentState
               children: [
                 Expanded(
                   child: Text(
-                    '终端环境变量',
+                    'Terminal environment variables',
                     style: Theme.of(context).textTheme.titleLarge?.copyWith(
                       color: palette.textPrimary,
                       fontWeight: FontWeight.w600,
@@ -552,7 +552,7 @@ class _TerminalEnvironmentEditorContentState
                     Padding(
                       padding: const EdgeInsets.fromLTRB(12, 8, 12, 20),
                       child: Text(
-                        '还没有环境变量',
+                        'There are no environment variables.',
                         style: TextStyle(color: palette.textTertiary),
                       ),
                     )

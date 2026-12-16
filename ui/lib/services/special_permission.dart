@@ -2,15 +2,14 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:ui/l10n/legacy_text_localizer.dart';
 import 'package:ui/utils/ui.dart';
 
 // The channel name must match the one in MainActivity.kt
 const spePermission = MethodChannel(
-  'cn.com.omnimind.bot/SpecialPermissionEvent',
+  'com.clawbot.ai/SpecialPermissionEvent',
 );
 const _specialPermissionEvents = EventChannel(
-  'cn.com.omnimind.bot/SpecialPermissionEvents',
+  'com.clawbot.ai/SpecialPermissionEvents',
 );
 
 enum EmbeddedTerminalDistribution {
@@ -623,52 +622,34 @@ class ShizukuStatusSnapshot {
   String get localizedStatusLabel {
     switch (status) {
       case 'GRANTED_ROOT':
-        return LegacyTextLocalizer.isEnglish ? 'Granted (root)' : '已授权（root）';
+        return 'Granted (root)';
       case 'GRANTED_ADB':
-        return LegacyTextLocalizer.isEnglish ? 'Granted (adb)' : '已授权（adb）';
+        return 'Granted (adb)';
       case 'PERMISSION_DENIED':
-        return LegacyTextLocalizer.isEnglish
-            ? 'Running, permission not granted'
-            : '已启动，尚未授权';
+        return 'Running, permission not granted';
       case 'NOT_RUNNING':
-        return LegacyTextLocalizer.isEnglish
-            ? 'Installed, not running'
-            : '已安装，未启动';
+        return 'Installed, not running';
       case 'BINDER_DEAD':
-        return LegacyTextLocalizer.isEnglish
-            ? 'Binder lost, restart required'
-            : '连接已断开，需要重新启动';
+        return 'Binder lost, restart required';
       default:
-        return LegacyTextLocalizer.isEnglish ? 'Not installed' : '未安装';
+        return 'Not installed';
     }
   }
 
   String get localizedGuide {
     switch (status) {
       case 'GRANTED_ROOT':
-        return LegacyTextLocalizer.isEnglish
-            ? 'Shizuku is ready through root/Sui. Agent privileged tools are enabled, including arbitrary shell and persistent shell sessions. Every raw shell and privileged session command still requires confirmation.'
-            : 'Shizuku 已通过 root/Sui 就绪。Agent 高权限工具已启用，支持任意 shell 和持久高权限会话；每次 raw shell 与高权限会话命令仍需用户确认。';
+        return 'Shizuku is ready through root/Sui. Agent privileged tools are enabled, including arbitrary shell and persistent shell sessions. Every raw shell and privileged session command still requires confirmation.';
       case 'GRANTED_ADB':
-        return LegacyTextLocalizer.isEnglish
-            ? 'Shizuku is ready through adb shell. Agent privileged tools are enabled, including arbitrary shell and persistent shell sessions. Commands still follow adb-shell capability limits, and every raw shell and privileged session command requires confirmation.'
-            : 'Shizuku 已通过 adb shell 就绪。Agent 高权限工具已启用，支持任意 shell 和持久高权限会话，但能力仍受 adb shell 后端限制；每次 raw shell 与高权限会话命令都需要用户确认。';
+        return 'Shizuku is ready through adb shell. Agent privileged tools are enabled, including arbitrary shell and persistent shell sessions. Commands still follow adb-shell capability limits, and every raw shell and privileged session command requires confirmation.';
       case 'PERMISSION_DENIED':
-        return LegacyTextLocalizer.isEnglish
-            ? 'Open Shizuku and grant Omnibot permission.'
-            : '请打开 Shizuku 并授予 Omnibot 权限。';
+        return 'Open Shizuku and grant ClawBot permission.';
       case 'NOT_RUNNING':
-        return LegacyTextLocalizer.isEnglish
-            ? 'Open Shizuku and start it. On Android 11+, non-root devices usually start it from Wireless debugging. You need to restart Shizuku after each reboot.'
-            : '请打开 Shizuku 并启动它。Android 11+ 非 root 设备通常需要从无线调试启动，并且每次重启后都需要重新启动 Shizuku。';
+        return 'Open Shizuku and start it. On Android 11+, non-root devices usually start it from Wireless debugging. You need to restart Shizuku after each reboot.';
       case 'BINDER_DEAD':
-        return LegacyTextLocalizer.isEnglish
-            ? 'Shizuku was restarted or disconnected. Open it again to reconnect.'
-            : 'Shizuku 已重启或断开，请重新打开并启动。';
+        return 'Shizuku was restarted or disconnected. Open it again to reconnect.';
       default:
-        return LegacyTextLocalizer.isEnglish
-            ? 'Install Shizuku first, then start it and grant Omnibot permission.'
-            : '请先安装 Shizuku，然后启动它并授予 Omnibot 权限。';
+        return 'Install Shizuku first, then start it and grant ClawBot permission.';
     }
   }
 }
@@ -740,7 +721,7 @@ Future<bool> isShizukuInstalled() async {
     return await spePermission.invokeMethod<bool>('isShizukuInstalled') ??
         false;
   } catch (e) {
-    debugPrint('检查 Shizuku 安装状态失败: $e');
+    debugPrint('Check that Shizuku Installation Status Failed: $e');
     return false;
   }
 }
@@ -749,7 +730,7 @@ Future<bool> isShizukuRunning() async {
   try {
     return await spePermission.invokeMethod<bool>('isShizukuRunning') ?? false;
   } catch (e) {
-    debugPrint('检查 Shizuku 运行状态失败: $e');
+    debugPrint('Check Shizuku Run State Failed: $e');
     return false;
   }
 }
@@ -765,7 +746,7 @@ Future<ShizukuStatusSnapshot> getShizukuStatus() async {
     );
     return ShizukuStatusSnapshot.fromMap(result);
   } catch (e) {
-    debugPrint('读取 Shizuku 状态失败: $e');
+    debugPrint('Failed to read Shizuku state: $e');
     return ShizukuStatusSnapshot.fallback();
   }
 }
@@ -777,7 +758,7 @@ Future<bool> requestShizukuPermission() async {
     );
     return ShizukuStatusSnapshot.fromMap(result).isGranted;
   } catch (e) {
-    debugPrint('请求 Shizuku 权限失败: $e');
+    debugPrint('Request Shizuku permission failure: $e');
     return false;
   }
 }
@@ -789,7 +770,7 @@ Future<ShizukuHealthCheckSnapshot> runShizukuHealthCheck() async {
     );
     return ShizukuHealthCheckSnapshot.fromMap(result);
   } catch (e) {
-    debugPrint('执行 Shizuku 健康检查失败: $e');
+    debugPrint('Failure to perform Shizuku health checkup: $e');
     return ShizukuHealthCheckSnapshot(
       status: ShizukuStatusSnapshot.fallback(),
       probeSuccess: false,
@@ -812,12 +793,10 @@ Future<bool> ensureShizukuPermission(BuildContext context) async {
   }
   final confirmed = await AppDialog.confirm(
     context,
-    title: LegacyTextLocalizer.isEnglish ? 'Shizuku Permission' : 'Shizuku 权限',
+    title: 'Shizuku Permission',
     content: status.localizedGuide,
-    cancelText: LegacyTextLocalizer.isEnglish ? 'Cancel' : '取消',
-    confirmText: LegacyTextLocalizer.isEnglish
-        ? (status.installed ? 'Open Shizuku' : 'Install Shizuku')
-        : (status.installed ? '打开 Shizuku' : '安装 Shizuku'),
+    cancelText: 'Cancel',
+    confirmText: status.installed ? 'Open Shizuku' : 'Install Shizuku',
   );
   if (confirmed != true) {
     return false;
@@ -837,7 +816,7 @@ Future<bool> requestPermission(List<String> permissions) async {
     );
     return hasPermission == "Success";
   } catch (e) {
-    debugPrint('请求权限失败: $e');
+    debugPrint('Request permission failure: $e');
     return false;
   }
 }
@@ -846,7 +825,7 @@ Future<bool> isTermuxInstalled() async {
   try {
     return await spePermission.invokeMethod<bool>('isTermuxInstalled') ?? false;
   } catch (e) {
-    debugPrint('检查 Termux 安装状态失败: $e');
+    debugPrint('Check Termux Installation status failure: $e');
     return false;
   }
 }
@@ -855,7 +834,7 @@ Future<bool> openTermuxApp() async {
   try {
     return await spePermission.invokeMethod<bool>('openTermuxApp') ?? false;
   } catch (e) {
-    debugPrint('打开 Termux 失败: $e');
+    debugPrint('Open Termux Failed: $e');
     return false;
   }
 }
@@ -867,7 +846,7 @@ Future<bool> isTermuxRunCommandPermissionGranted() async {
         ) ??
         false;
   } catch (e) {
-    debugPrint('检查 Termux RUN_COMMAND 权限失败: $e');
+    debugPrint('Check Termux RUN_COMMAND Permission failure: $e');
     return false;
   }
 }
@@ -879,7 +858,7 @@ Future<bool> requestTermuxRunCommandPermission() async {
         ) ??
         false;
   } catch (e) {
-    debugPrint('请求 Termux RUN_COMMAND 权限失败: $e');
+    debugPrint('Request Termux RUN_COMMAND Permission failure: $e');
     return false;
   }
 }
@@ -896,7 +875,7 @@ Future<bool> ensureInstalledAppsPermission() async {
     }
     await openInstalledAppsSettings();
   } catch (e) {
-    debugPrint('检查应用列表读取权限失败: $e');
+    debugPrint('Check application list read permissions failed: $e');
   }
   return false;
 }
@@ -916,7 +895,7 @@ Future<bool> isNotificationPermissionGranted() async {
         ) ??
         false;
   } catch (e) {
-    debugPrint('检查通知权限失败: $e');
+    debugPrint('Check notification permission failure: $e');
     return false;
   }
 }
@@ -928,7 +907,7 @@ Future<bool> requestNotificationPermission() async {
         ) ??
         false;
   } catch (e) {
-    debugPrint('请求通知权限失败: $e');
+    debugPrint('Request notification permission failure: $e');
     return false;
   }
 }
@@ -951,7 +930,7 @@ Future<bool> isWorkspaceStorageAccessGranted() async {
         ) ??
         false;
   } catch (e) {
-    debugPrint('检查内置 workspace 状态失败: $e');
+    debugPrint('Check for built-in workspace state failure: $e');
     return false;
   }
 }
@@ -967,7 +946,7 @@ Future<bool> isPublicStorageAccessGranted() async {
         ) ??
         false;
   } catch (e) {
-    debugPrint('检查公共文件访问权限失败: $e');
+    debugPrint('Failure to check access to public files: $e');
     return false;
   }
 }
@@ -993,7 +972,7 @@ Future<bool> isUnknownAppInstallAllowed() async {
         ) ??
         false;
   } catch (e) {
-    debugPrint('检查未知应用安装权限失败: $e');
+    debugPrint('Check that the unknown application installation permissions failed: $e');
     return false;
   }
 }
@@ -1017,7 +996,7 @@ Future<bool> isBackgroundRunAllowed() async {
     return await spePermission.invokeMethod<bool>('isBackgroundRunAllowed') ??
         false;
   } catch (e) {
-    debugPrint('检查后台运行权限失败: $e');
+    debugPrint('Check the background run permissions failed: $e');
     return false;
   }
 }

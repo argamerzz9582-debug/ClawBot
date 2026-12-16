@@ -22,7 +22,6 @@ class _RootAccessSettingState extends State<RootAccessSetting>
   int _revision = 0;
   Timer? _refreshTimer;
 
-  bool get _english => Localizations.localeOf(context).languageCode == 'en';
 
   @override
   void initState() {
@@ -68,12 +67,10 @@ class _RootAccessSettingState extends State<RootAccessSetting>
       if (_busy) return;
       final confirmed = await AppDialog.confirm(
         context,
-        title: _english ? 'Enable Root access' : '启用 Root 高级能力',
-        content: _english
-            ? 'Allow the agent to use Root shell and system controls. Privileged commands and changes still require your confirmation. You can disable access at any time.'
-            : '允许 Agent 使用 Root shell 和系统控制能力。高权限命令与状态修改仍需逐次确认，你可以随时关闭。',
-        cancelText: _english ? 'Cancel' : '取消',
-        confirmText: _english ? 'Enable and authorize' : '启用并授权',
+        title: 'Enable Root access',
+        content: 'Allow the agent to use Root shell and system controls. Privileged commands and changes still require your confirmation. You can disable access at any time.',
+        cancelText: 'Cancel',
+        confirmText: 'Enable and authorize',
       );
       if (confirmed != true || !mounted) return;
     }
@@ -120,16 +117,14 @@ class _RootAccessSettingState extends State<RootAccessSetting>
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        OmniSettingsTile(
+        ClawBotSettingsTile(
           icon: LucideIcons.shield,
-          title: _english ? 'Root access' : 'Root 高级能力',
+          title: 'Root access',
           subtitle: _failed
-              ? (_english
-                    ? 'Could not read access status. Retry below.'
-                    : '无法读取授权状态，请重试。')
-              : '${_snapshot.label(_english)}\n${_english ? 'Optional system controls and Root shell. Requests access only after you enable it.' : '可选的系统控制与 Root shell；主动开启后才申请授权。'}',
+              ? 'Could not read access status. Retry below.'
+              : '${_snapshot.label()}\nOptional system controls and Root shell. Requests access only after you enable it.',
           translateText: false,
-          trailing: OmniSettingsSwitch(
+          trailing: ClawBotSettingsSwitch(
             key: const ValueKey('root-access-switch'),
             value: _snapshot.enabled,
             enabled: _snapshot.enabled || (_loaded && !_busy && !_failed),
@@ -138,12 +133,12 @@ class _RootAccessSettingState extends State<RootAccessSetting>
         ),
         if (_failed ||
             (_snapshot.enabled && !_snapshot.granted && !_snapshot.checking))
-          OmniSettingsTile(
+          ClawBotSettingsTile(
             key: const ValueKey('root-access-retry'),
             icon: LucideIcons.refreshCw,
             title: _failed
-                ? (_english ? 'Refresh access status' : '刷新授权状态')
-                : (_english ? 'Retry Root authorization' : '重新申请 Root 授权'),
+                ? 'Refresh access status'
+                : 'Retry Root authorization',
             translateText: false,
             onTap: _busy
                 ? null

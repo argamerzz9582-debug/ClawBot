@@ -7,7 +7,7 @@ import 'package:ui/utils/cache_util.dart';
 
 
 class ImageUtil {
-    /// 构建图片组件，支持本地文件路径和 asset 资源
+    /// Build image components that support local file paths and asset resources
   static Image buildImage(String imagePath, {double? width, BoxFit fit = BoxFit.cover}) {
     return isLocalFilePath(imagePath)
             ? Image.file(
@@ -49,17 +49,17 @@ class ImageUtil {
         : AssetImage(imagePath);
   }
 
-  /// 判断是否为本地文件路径
+  /// Determine whether it is a local file path
   static bool isLocalFilePath(String path) {
     return path.startsWith('/') || path.startsWith('file://');
   }
 
-  /// 批量获取应用图标
+  /// Batch acquisition app icons
   /// 
-  /// [packageNames] 应用包名集合
-  /// [context] BuildContext,用于预缓存图标
+  /// [packageNames] Application package name collection
+  /// [context] BuildContext for pre-cache icons
   /// 
-  /// 返回 Map<包名, ImageProvider?>
+  /// Returns Map< package name, ImageProvider? >
   static Future<Map<String, ImageProvider?>> batchLoadAppIcons(
     Set<String> packageNames,
     BuildContext context,
@@ -67,10 +67,10 @@ class ImageUtil {
     final Map<String, ImageProvider?> iconProviders = {};
 
     try {
-      // 批量获取所有图标数据以提升性能
+      // Batch access to all icon data to improve performance
       final appIcons = await CacheUtil.getAppIconsByPackageNames(packageNames.toList());
       
-      // 将获取到的图标转换为 Map 以便快速查找
+      // Convert the acquired icon to a Map for quick find
       final Map<String, AppIcons> iconMap = {
         for (var icon in appIcons) icon.packageName: icon
       };
@@ -78,14 +78,14 @@ class ImageUtil {
       for (final pkg in packageNames) {
         final raw = iconMap[pkg];
         
-        // 优先使用 icon_path
+        // Priority use of icon_path
         final iconPath = raw?.icon_path;
         if (iconPath != null && iconPath.isNotEmpty) {
           iconProviders[pkg] = buildImageProvider(iconPath);
           continue;
         }
 
-        // 其次使用 icon_base64
+        // Second, use icon_base64
         final iconBase64 = raw?.icon_base64;
         if (iconBase64 != null && iconBase64.isNotEmpty) {
           final bytes = _getBytesFromBase64(iconBase64);
@@ -98,14 +98,14 @@ class ImageUtil {
         iconProviders[pkg] = null;
       }
     } catch (e) {
-      print('批量获取应用图标失败: $e');
-      // 发生错误时，确保所有包名都有对应的 null 值
+      print('Batch acquisition application icon failure: $e');
+      // When an error occurs, make sure that all package names have a corresponding null value
       for (final pkg in packageNames) {
         iconProviders[pkg] ??= null;
       }
     }
 
-    // 预缓存图标
+    // Precached icon
     if (context.mounted) {
       for (final entry in iconProviders.entries) {
         final provider = entry.value;
@@ -113,7 +113,7 @@ class ImageUtil {
           try {
             await precacheImage(provider, context);
           } catch (e) {
-            print('预缓存图标失败 (${entry.key}): $e');
+            print('Precache icon failure (${entry.key}): $e');
           }
         }
       }
@@ -122,9 +122,9 @@ class ImageUtil {
     return iconProviders;
   }
 
-  /// 从 base64 字符串解码为字节数组
+  /// Decoded from base64 string to byte array
   static Uint8List _getBytesFromBase64(String base64String) {
-    // 移除可能的前缀（例如：data:image/png;base64,）
+    // Remove possible prefixes (e.g. data:image/png; base64,)
     String cleaned = base64String;
     if (base64String.contains(',')) {
       cleaned = base64String.split(',').last;
@@ -132,8 +132,8 @@ class ImageUtil {
     try {
       return base64Decode(cleaned);
     } catch (e) {
-      print('Base64 解码失败: $e');
-      // 返回空字节数组作为降级方案
+      print('Base64 Decoding Failed: $e');
+      // Returns an empty byte array as a downgrade scheme
       return Uint8List(0);
     }
   }

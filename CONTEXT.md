@@ -1,4 +1,4 @@
-# OmniBot domain vocabulary
+# ClawBot domain vocabulary
 
 ## Conversation
 
@@ -39,7 +39,7 @@ mutate the new target.
 
 ## Model request context
 
-A bounded, derived view of conversation history prepared by Xiaowan before each
+A bounded, derived view of conversation history prepared by ClawBot before each
 model call. Compaction changes this view and its durable checkpoint; it does not
 replace the user's complete history or create a new ACP turn. Complete files and
 large tool outputs remain retrievable through the existing workspace artifacts.

@@ -7,14 +7,14 @@ const String _kExpandedConversationSectionsStorageKey =
 const String _kPinnedConversationSectionKey = '__home_drawer_pinned__';
 const String _kScheduledConversationSectionKey = '__home_drawer_scheduled__';
 const String _kChatOnlyConversationSectionKey = '__home_drawer_chat_only__';
-const String _kOmniAiDateSectionNamespace = 'omni_ai';
+const String _kClawBotAiDateSectionNamespace = 'clawbot_ai';
 const String _kChatOnlyDateSectionNamespace = 'chat_only';
 const String _kChatOnlySectionIconAssetPath = 'assets/home/chat/pure_chat.svg';
 const double _kConversationSectionHeaderLeadingSlotWidth = 20;
 const double _kPromotedConversationItemTitleInset = 20;
 const double _kScheduledConversationLeadingInset = 12;
-// 模式区块内日期分组行与会话标题共用一条基准线：缩进 20 + 行内边距 4，
-// 正好等于区块标题文字的起点（内边距 4 + 图标槽 20）。
+// The time grouping row within the mode block shares a baseline with the session header: indent 20 + line spacing 4,
+// Exactly the starting point of the block title text (inside distance 4 + icon slot 20).
 const double _kModeSectionTimelineLeadingInset = 20;
 const double _kScheduledParentToggleHitWidth = 40;
 const double _kScheduledParentToggleIconSlotWidth = 24;
@@ -123,16 +123,16 @@ extension _HomeDrawerConversationList on HomeDrawerState {
     List<_ConversationSearchResult> results,
   ) {
     final chatOnlyResults = <_ConversationSearchResult>[];
-    final omniAiResults = <_ConversationSearchResult>[];
+    final clawbotAiResults = <_ConversationSearchResult>[];
     for (final result in results) {
       final mode = result.conversation.mode;
       if (mode == ConversationMode.chatOnly && !widget.homePage) {
         chatOnlyResults.add(result);
       } else {
-        // Agent、Xiaowan、SubAgent 和 OpenClaw 共用一个会话入口。
-        // Agent 的具体 Harness 通过每条会话旁的身份标签区分，不再引入
-        // Agent -> Workspace -> Conversation 的额外层级。
-        omniAiResults.add(result);
+        // Agent, ClawBot, SubAgent, and OpenClaw share a session entry.
+        // Agent's specific Harness is no longer introduced by distinguishing the identity tag next to each session
+        // Agent -> Workspace -> Additional levels of Conversation.
+        clawbotAiResults.add(result);
       }
     }
 
@@ -154,14 +154,14 @@ extension _HomeDrawerConversationList on HomeDrawerState {
     if (pinnedResults.isNotEmpty) {
       addSection(_buildPinnedConversationSection(pinnedResults));
     }
-    if (omniAiResults.isNotEmpty) {
-      // OmniAI/Xiaowan is the default chat history.  It does not need a
+    if (clawbotAiResults.isNotEmpty) {
+      // ClawBotAI/ClawBot is the default chat history.  It does not need a
       // second navigation header above the date groups; showing one here
-      // duplicates the Xiaowan entry already visible in the chat shell.
+      // duplicates the ClawBot entry already visible in the chat shell.
       addSection(
         _buildModeTimelineConversationEntries(
-          dateSectionNamespace: _kOmniAiDateSectionNamespace,
-          results: omniAiResults,
+          dateSectionNamespace: _kClawBotAiDateSectionNamespace,
+          results: clawbotAiResults,
         ),
       );
     }
@@ -180,7 +180,7 @@ extension _HomeDrawerConversationList on HomeDrawerState {
     if (sections.isEmpty) {
       return _buildEmptyConversation();
     }
-    // 所有区块共用同一个滚动列表：任何区块展开条目过多时整体滚动，不再溢出。
+    // All blocks share the same scrolling list: any block that rolls over when there are too many entries, and no longer overflows.
     return CustomScrollView(
       slivers: [
         ...sections,
@@ -217,7 +217,7 @@ extension _HomeDrawerConversationList on HomeDrawerState {
                     vertical: 8,
                   ),
                   decoration: BoxDecoration(
-                    color: context.omniPalette.accentPrimary,
+                    color: context.clawbotPalette.accentPrimary,
                     borderRadius: BorderRadius.circular(8),
                   ),
                   child: Text(
@@ -254,7 +254,7 @@ extension _HomeDrawerConversationList on HomeDrawerState {
               child: CircularProgressIndicator(
                 strokeWidth: 2.2,
                 valueColor: AlwaysStoppedAnimation<Color>(
-                  context.omniPalette.accentPrimary,
+                  context.clawbotPalette.accentPrimary,
                 ),
               ),
             ),
@@ -264,7 +264,8 @@ extension _HomeDrawerConversationList on HomeDrawerState {
               style: TextStyle(
                 fontSize: 14,
                 color: _drawerSecondaryTextColor,
-                fontFamily: 'PingFang SC',
+                fontFamily: AppTextStyles.fontFamily,
+                fontFamilyFallback: AppTextStyles.fontFamilyFallback,
               ),
             ),
           ],
@@ -274,7 +275,7 @@ extension _HomeDrawerConversationList on HomeDrawerState {
   }
 
   Widget _buildEmptySearchResult() {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     return Container(
       padding: const EdgeInsets.symmetric(vertical: 24),
       child: Center(
@@ -306,7 +307,8 @@ extension _HomeDrawerConversationList on HomeDrawerState {
                   fontSize: 14,
                   fontWeight: FontWeight.w500,
                   color: _drawerTextColor,
-                  fontFamily: 'PingFang SC',
+                  fontFamily: AppTextStyles.fontFamily,
+                  fontFamilyFallback: AppTextStyles.fontFamilyFallback,
                 ),
               ),
               const SizedBox(height: 6),
@@ -315,7 +317,8 @@ extension _HomeDrawerConversationList on HomeDrawerState {
                 style: TextStyle(
                   fontSize: 12,
                   color: _drawerSecondaryTextColor,
-                  fontFamily: 'PingFang SC',
+                  fontFamily: AppTextStyles.fontFamily,
+                  fontFamilyFallback: AppTextStyles.fontFamilyFallback,
                 ),
               ),
               const SizedBox(height: 14),
@@ -339,7 +342,8 @@ extension _HomeDrawerConversationList on HomeDrawerState {
                       fontSize: 12,
                       fontWeight: FontWeight.w500,
                       color: _drawerTextColor,
-                      fontFamily: 'PingFang SC',
+                      fontFamily: AppTextStyles.fontFamily,
+                      fontFamilyFallback: AppTextStyles.fontFamilyFallback,
                     ),
                   ),
                 ),
@@ -352,7 +356,7 @@ extension _HomeDrawerConversationList on HomeDrawerState {
   }
 
   Widget _buildSearchResultHeader(int count) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     return Padding(
       padding: EdgeInsets.fromLTRB(
         widget.conversationSidebar ? 16 : 4,
@@ -375,7 +379,8 @@ extension _HomeDrawerConversationList on HomeDrawerState {
               fontWeight: FontWeight.w600,
               letterSpacing: 0.6,
               color: palette.textTertiary,
-              fontFamily: 'PingFang SC',
+              fontFamily: AppTextStyles.fontFamily,
+              fontFamilyFallback: AppTextStyles.fontFamilyFallback,
             ),
           ),
           const Spacer(),
@@ -385,7 +390,8 @@ extension _HomeDrawerConversationList on HomeDrawerState {
               fontSize: 11,
               fontWeight: FontWeight.w500,
               color: palette.textTertiary,
-              fontFamily: 'PingFang SC',
+              fontFamily: AppTextStyles.fontFamily,
+              fontFamilyFallback: AppTextStyles.fontFamilyFallback,
             ),
           ),
         ],
@@ -459,18 +465,17 @@ extension _HomeDrawerConversationList on HomeDrawerState {
     final yesterday = DateTime(now.year, now.month, now.day - 1);
     final weekStart = DateTime(now.year, now.month, now.day - now.weekday + 1);
     final monthStart = DateTime(now.year, now.month);
-    final english = Localizations.localeOf(context).languageCode != 'zh';
-    if (!date.isBefore(today)) return ('today', english ? 'Today' : '今天');
+    if (!date.isBefore(today)) return ('today', 'Today');
     if (!date.isBefore(yesterday)) {
-      return ('yesterday', english ? 'Yesterday' : '昨天');
+      return ('yesterday', 'Yesterday');
     }
     if (!date.isBefore(weekStart)) {
-      return ('week', english ? 'This week' : '这周');
+      return ('week', 'This week');
     }
     if (!date.isBefore(monthStart)) {
-      return ('month', english ? 'This month' : '这个月');
+      return ('month', 'This month');
     }
-    return ('earlier', english ? 'Earlier' : '更久以前');
+    return ('earlier', 'Earlier');
   }
 
   String _scheduledParentConversationSectionKey(ConversationModel parent) =>
@@ -667,7 +672,7 @@ extension _HomeDrawerConversationList on HomeDrawerState {
     required bool expanded,
     required VoidCallback onToggle,
   }) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     final title = _resolveConversationTitle(group.parent);
     final childCount = group.children.length;
     final countText = childCount > 0 ? '$childCount' : '${group.taskCount}';
@@ -751,7 +756,7 @@ extension _HomeDrawerConversationList on HomeDrawerState {
                                 'home-scheduled-toggle-${group.parent.threadKey}',
                               ),
                               tooltip:
-                                  '${expanded ? context.trLegacy('收起') : context.trLegacy('展开')} · $countText',
+                                  '${expanded ? context.trLegacy('Received') : context.trLegacy('Start')} · $countText',
                               onPressed: onToggle,
                               visualDensity: VisualDensity.compact,
                               icon: AnimatedRotation(
@@ -824,7 +829,8 @@ extension _HomeDrawerConversationList on HomeDrawerState {
                                     fontSize: 11,
                                     fontWeight: FontWeight.w500,
                                     color: palette.textTertiary,
-                                    fontFamily: 'PingFang SC',
+                                    fontFamily: AppTextStyles.fontFamily,
+                                    fontFamilyFallback: AppTextStyles.fontFamilyFallback,
                                   ),
                                 ),
                               ],
@@ -886,7 +892,7 @@ extension _HomeDrawerConversationList on HomeDrawerState {
                 style: TextStyle(
                   fontSize: widget.homePage ? 15 : 11.5,
                   fontWeight: FontWeight.w600,
-                  color: context.omniPalette.textTertiary,
+                  color: context.clawbotPalette.textTertiary,
                 ),
               ),
             ),
@@ -916,7 +922,7 @@ extension _HomeDrawerConversationList on HomeDrawerState {
     double leadingSlotWidth = 0,
     bool showExpandChevron = false,
   }) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     final headerContent = Semantics(
       button: true,
       toggled: expanded,
@@ -958,7 +964,8 @@ extension _HomeDrawerConversationList on HomeDrawerState {
                 fontWeight: widget.homePage ? FontWeight.w400 : FontWeight.w600,
                 letterSpacing: 0.2,
                 color: palette.textTertiary,
-                fontFamily: 'PingFang SC',
+                fontFamily: AppTextStyles.fontFamily,
+                fontFamilyFallback: AppTextStyles.fontFamilyFallback,
               ),
             ),
             const SizedBox(width: 6),
@@ -969,7 +976,8 @@ extension _HomeDrawerConversationList on HomeDrawerState {
                   fontSize: 11,
                   fontWeight: FontWeight.w500,
                   color: palette.textTertiary.withValues(alpha: 0.8),
-                  fontFamily: 'PingFang SC',
+                  fontFamily: AppTextStyles.fontFamily,
+                  fontFamilyFallback: AppTextStyles.fontFamilyFallback,
                 ),
               ),
             if (showExpandChevron) ...[
@@ -996,7 +1004,7 @@ extension _HomeDrawerConversationList on HomeDrawerState {
         color: Colors.transparent,
         child: InkWell(
           onTap: () {
-            performOmniSelectionHaptic();
+            performClawBotSelectionHaptic();
             onTap();
           },
           borderRadius: BorderRadius.circular(10),
@@ -1017,7 +1025,7 @@ extension _HomeDrawerConversationList on HomeDrawerState {
     required VoidCallback onTap,
     bool isPrimary = false,
   }) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     final isDark = context.isDarkTheme;
     return Tooltip(
       message: tooltip,
@@ -1041,7 +1049,7 @@ extension _HomeDrawerConversationList on HomeDrawerState {
         clipBehavior: Clip.antiAlias,
         child: InkWell(
           onTap: () {
-            performOmniSelectionHaptic();
+            performClawBotSelectionHaptic();
             onTap();
           },
           child: SizedBox(
@@ -1072,7 +1080,7 @@ extension _HomeDrawerConversationList on HomeDrawerState {
     bool includePinAction = true,
     String? trailingLabel,
   }) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     final conversation = result.conversation;
     final isBusy = _busyConversationKeys.contains(conversation.threadKey);
     final title = _resolveConversationTitle(conversation);
@@ -1227,7 +1235,8 @@ extension _HomeDrawerConversationList on HomeDrawerState {
                                               fontSize: 11,
                                               fontWeight: FontWeight.w400,
                                               color: palette.textTertiary,
-                                              fontFamily: 'PingFang SC',
+                                              fontFamily: AppTextStyles.fontFamily,
+                                              fontFamilyFallback: AppTextStyles.fontFamilyFallback,
                                             ),
                                           ),
                                         ],
@@ -1248,7 +1257,8 @@ extension _HomeDrawerConversationList on HomeDrawerState {
                                           fontWeight: FontWeight.w400,
                                           color: _drawerSecondaryTextColor,
                                           height: 1.4,
-                                          fontFamily: 'PingFang SC',
+                                          fontFamily: AppTextStyles.fontFamily,
+                                          fontFamilyFallback: AppTextStyles.fontFamilyFallback,
                                         ),
                                       ),
                                     ],
@@ -1279,7 +1289,7 @@ extension _HomeDrawerConversationList on HomeDrawerState {
       return child;
     }
 
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     void toggleArchive() => conversation.isArchived
         ? _unarchiveConversation(conversation)
         : _archiveConversation(conversation);
@@ -1298,7 +1308,7 @@ extension _HomeDrawerConversationList on HomeDrawerState {
           onPressed: () => _deleteConversation(conversation),
           backgroundColor: AppColors.alertRed,
           child: Tooltip(
-            message: context.trLegacy('删除对话'),
+            message: context.trLegacy('Delete the dialogue'),
             child: Center(
               child: SvgPicture.asset(
                 'assets/memory/memory_delete.svg',
@@ -1323,8 +1333,8 @@ extension _HomeDrawerConversationList on HomeDrawerState {
           ),
           child: Tooltip(
             message: conversation.isArchived
-                ? (LegacyTextLocalizer.isEnglish ? 'Unarchive' : '取消归档')
-                : (LegacyTextLocalizer.isEnglish ? 'Archive' : '归档'),
+                ? 'Unarchive'
+                : 'Archive',
             child: Center(
               child: conversation.isArchived
                   ? const Icon(
@@ -1354,10 +1364,10 @@ extension _HomeDrawerConversationList on HomeDrawerState {
       return null;
     }
     final agentId = AgentBrandIcon.normalizeAgentId(
-      conversation.agentId ?? 'xiaowan-acp',
+      conversation.agentId ?? 'clawbot-acp',
     );
-    if (agentId == 'xiaowan-acp') {
-      return LegacyTextLocalizer.localize('小万');
+    if (agentId == 'clawbot-acp') {
+      return 'ClawBot';
     }
     return switch (agentId) {
       'kimi-code-acp' => 'Kimi Code',
@@ -1377,17 +1387,17 @@ extension _HomeDrawerConversationList on HomeDrawerState {
     required bool isCompleted,
   }) {
     final statusLabel = isExecuting
-        ? '$agentLabel，执行中'
+        ? '$agentLabel, in progress'
         : isCompleted
-        ? '$agentLabel，已完成'
+        ? '$agentLabel, is done'
         : agentLabel;
     return Semantics(
       label: statusLabel,
       child: Tooltip(
         message: isExecuting
-            ? '$agentLabel · 执行中'
+            ? '$agentLabel · In the execution'
             : isCompleted
-            ? '$agentLabel · 已完成'
+            ? '$agentLabel · Completed'
             : agentLabel,
         child: SizedBox(
           key: isExecuting
@@ -1402,7 +1412,7 @@ extension _HomeDrawerConversationList on HomeDrawerState {
             alignment: Alignment.center,
             children: [
               AgentBrandIcon(
-                agentId: conversation.agentId ?? 'xiaowan-acp',
+                agentId: conversation.agentId ?? 'clawbot-acp',
                 size: 16,
               ),
               if (isExecuting || isCompleted)
@@ -1414,13 +1424,13 @@ extension _HomeDrawerConversationList on HomeDrawerState {
                     height: 7,
                     decoration: BoxDecoration(
                       color: isExecuting
-                          ? context.omniPalette.accentPrimary
+                          ? context.clawbotPalette.accentPrimary
                           : Colors.transparent,
                       shape: BoxShape.circle,
                       border: Border.all(
                         color: isExecuting
-                            ? context.omniPalette.pageBackground
-                            : context.omniPalette.textTertiary,
+                            ? context.clawbotPalette.pageBackground
+                            : context.clawbotPalette.textTertiary,
                         width: isExecuting ? 1 : 1.2,
                       ),
                     ),
@@ -1470,7 +1480,8 @@ extension _HomeDrawerConversationList on HomeDrawerState {
           fontWeight: widget.homePage ? FontWeight.w600 : fontWeight,
           color: _drawerTextColor,
           height: 1.35,
-          fontFamily: 'PingFang SC',
+          fontFamily: AppTextStyles.fontFamily,
+          fontFamilyFallback: AppTextStyles.fontFamilyFallback,
         ),
         decoration: const InputDecoration(
           isDense: true,
@@ -1496,13 +1507,14 @@ extension _HomeDrawerConversationList on HomeDrawerState {
         fontWeight: widget.homePage ? FontWeight.w600 : fontWeight,
         color: _drawerTextColor,
         height: 1.35,
-        fontFamily: 'PingFang SC',
+        fontFamily: AppTextStyles.fontFamily,
+        fontFamilyFallback: AppTextStyles.fontFamilyFallback,
       ),
     );
   }
 
   Widget _buildArchivedBadge() {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
       decoration: BoxDecoration(
@@ -1518,12 +1530,13 @@ extension _HomeDrawerConversationList on HomeDrawerState {
           Icon(Icons.archive_outlined, size: 11, color: palette.textSecondary),
           const SizedBox(width: 4),
           Text(
-            context.trLegacy('已归档'),
+            context.trLegacy('Archived'),
             style: TextStyle(
               fontSize: 10,
               fontWeight: FontWeight.w600,
               color: palette.textSecondary,
-              fontFamily: 'PingFang SC',
+              fontFamily: AppTextStyles.fontFamily,
+              fontFamilyFallback: AppTextStyles.fontFamilyFallback,
             ),
           ),
         ],

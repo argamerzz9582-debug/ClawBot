@@ -14,18 +14,15 @@ import 'package:ui/widgets/settings_detail_sheet.dart';
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  const channel = MethodChannel('cn.com.omnimind.bot/account');
+  const channel = MethodChannel('com.clawbot.ai/account');
 
   test('weekly quota countdown uses the next Monday at midnight', () {
     expect(
-      formatWeeklyQuotaResetCountdown(
-        DateTime(2026, 8, 13, 12),
-        english: false,
-      ),
-      '3天 12小时',
+      formatWeeklyQuotaResetCountdown(DateTime(2026, 8, 13, 12)),
+      '3d 12h',
     );
     expect(
-      formatWeeklyQuotaResetCountdown(DateTime(2026, 8, 17), english: true),
+      formatWeeklyQuotaResetCountdown(DateTime(2026, 8, 17)),
       '7d 0h',
     );
   });
@@ -49,8 +46,8 @@ void main() {
     await tester.pumpWidget(_testApp());
     await tester.pumpAndSettle();
 
-    expect(find.text('账号服务尚未配置'), findsOneWidget);
-    expect(find.textContaining('OMNIBOT_BASE_URL'), findsOneWidget);
+    expect(find.text('Account service is not configured'), findsOneWidget);
+    expect(find.textContaining('CLAWBOT_BASE_URL'), findsOneWidget);
     expect(find.byIcon(LucideIcons.cloudOff), findsOneWidget);
   });
 
@@ -68,18 +65,18 @@ void main() {
     await tester.pumpWidget(_testApp());
     await tester.pumpAndSettle();
 
-    expect(find.text('登录小万账号'), findsOneWidget);
-    expect(find.text('邮箱'), findsOneWidget);
-    expect(find.text('密码'), findsOneWidget);
-    expect(find.text('登录'), findsWidgets);
+    expect(find.text('Sign in to ClawBot'), findsOneWidget);
+    expect(find.text('Email'), findsOneWidget);
+    expect(find.text('Password'), findsOneWidget);
+    expect(find.text('Sign in'), findsWidgets);
     expect(find.byIcon(LucideIcons.mail), findsOneWidget);
     expect(find.byIcon(LucideIcons.lockKeyhole), findsOneWidget);
     expect(find.byKey(const Key('submit-auth')), findsOneWidget);
 
-    await tester.tap(find.text('注册'));
+    await tester.tap(find.text('Register'));
     await tester.pumpAndSettle();
 
-    expect(find.text('创建小万账号'), findsOneWidget);
+    expect(find.text('Create your account'), findsOneWidget);
     expect(
       find.byKey(const Key('auth-confirm-password-field')),
       findsOneWidget,
@@ -113,7 +110,7 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('submit-auth')));
     await tester.pumpAndSettle();
 
-    expect(find.text('云服务开小差啦，请稍后重试'), findsOneWidget);
+    expect(find.text('Operation failed. Try again later.'), findsOneWidget);
     expect(find.text('操作失败，请稍后重试'), findsNothing);
   });
 
@@ -146,18 +143,24 @@ void main() {
     await tester.pumpWidget(_testApp());
     await tester.pumpAndSettle();
 
-    expect(find.text('云服务开小差啦，请稍后重试'), findsOneWidget);
-    expect(find.text('重试'), findsOneWidget);
+    expect(find.text('Operation failed. Try again later.'), findsOneWidget);
+    expect(find.text('Retry'), findsOneWidget);
     expect(find.byKey(const ValueKey('submit-auth')), findsNothing);
     await tester.tap(find.byKey(const ValueKey('account-error-logout-action')));
     await tester.pumpAndSettle();
-    expect(find.byKey(const ValueKey('sign-out-sheet')), findsOneWidget);
-    await tester.tap(find.text('退出'));
+    final signOutSheet = find.byKey(const ValueKey('sign-out-sheet'));
+    expect(signOutSheet, findsOneWidget);
+    await tester.tap(
+      find.descendant(
+        of: signOutSheet,
+        matching: find.widgetWithText(TextButton, 'Sign out'),
+      ),
+    );
     await tester.pumpAndSettle();
 
     expect(logoutCalls, 1);
     expect(signedIn, isFalse);
-    expect(find.text('登录小万账号'), findsOneWidget);
+    expect(find.text('Sign in to ClawBot'), findsOneWidget);
     expect(find.byKey(const ValueKey('submit-auth')), findsOneWidget);
     expect(
       find.byKey(const ValueKey('account-error-logout-action')),
@@ -201,11 +204,11 @@ void main() {
       findsOneWidget,
     );
     offline = false;
-    await tester.tap(find.text('重试'));
+    await tester.tap(find.text('Retry'));
     await tester.pumpAndSettle();
 
     expect(find.text('learner@example.com'), findsOneWidget);
-    expect(find.text('云服务开小差啦，请稍后重试'), findsNothing);
+    expect(find.text('Operation failed. Try again later.'), findsNothing);
     expect(
       find.byKey(const ValueKey('account-error-logout-action')),
       findsNothing,
@@ -230,16 +233,16 @@ void main() {
     await tester.pumpWidget(_testApp());
     await tester.pumpAndSettle();
 
-    expect(find.text('重试'), findsOneWidget);
+    expect(find.text('Retry'), findsOneWidget);
     expect(find.byKey(const ValueKey('submit-auth')), findsNothing);
     expect(
       find.byKey(const ValueKey('account-error-logout-action')),
       findsNothing,
     );
     unavailable = false;
-    await tester.tap(find.text('重试'));
+    await tester.tap(find.text('Retry'));
     await tester.pumpAndSettle();
-    expect(find.text('登录小万账号'), findsOneWidget);
+    expect(find.text('Sign in to ClawBot'), findsOneWidget);
   });
 
   testWidgets(
@@ -271,7 +274,7 @@ void main() {
         findsOneWidget,
       );
       expect(find.text('请升级到最新版'), findsOneWidget);
-      expect(find.text('当前 v0.5.6.15 · 最低 v0.5.7'), findsOneWidget);
+      expect(find.text('Current v0.5.6.15 · Minimum v0.5.7'), findsOneWidget);
       expect(find.textContaining('BYOK'), findsOneWidget);
       expect(
         find.byKey(const ValueKey('account-required-update-action')),
@@ -329,7 +332,7 @@ void main() {
       expect(find.text('使用自己的 API Key'), findsNothing);
       expect(find.text('本周剩余额度'), findsNothing);
       expect(find.text('可用于平台提供的 AI 服务'), findsNothing);
-      expect(find.textContaining('距离重置'), findsOneWidget);
+      expect(find.textContaining('Resets in'), findsOneWidget);
       expect(find.textContaining('周一 00:00'), findsNothing);
       expect(
         find.byKey(const ValueKey('account-platform-quota-percent')),
@@ -349,7 +352,7 @@ void main() {
       );
       expect(valueSpan.style!.color, isNot(limitSpan.style!.color));
       expect(find.text('Key 只保存在当前设备，不会上传账号服务器。'), findsNothing);
-      expect(find.text('由小万平台统一提供模型服务，不显示内部 API 端。'), findsNothing);
+      expect(find.text('由ClawBot平台统一提供模型服务，不显示内部 API 端。'), findsNothing);
       expect(find.byIcon(LucideIcons.userRound), findsOneWidget);
       expect(find.byIcon(LucideIcons.coins), findsOneWidget);
       expect(find.byType(Divider), findsWidgets);
@@ -424,7 +427,7 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('forgot-password')));
     await tester.pumpAndSettle();
 
-    expect(find.text('重置密码'), findsOneWidget);
+    expect(find.text('Reset password'), findsOneWidget);
     expect(find.byKey(const ValueKey('reset-password-sheet')), findsOneWidget);
     expect(find.byType(SettingsDetailSheet), findsOneWidget);
     expect(find.byType(AlertDialog), findsNothing);
@@ -432,7 +435,7 @@ void main() {
       find.byKey(const ValueKey('auth-email-field')),
       'learner@example.com',
     );
-    await tester.tap(find.text('发送'));
+    await tester.tap(find.text('Send'));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 300));
 
@@ -471,7 +474,7 @@ void main() {
       'verificationRequestId': 'reset-request-1',
       'verificationCode': '123456',
     });
-    expect(find.text('登录小万账号'), findsOneWidget);
+    expect(find.text('Sign in to ClawBot'), findsOneWidget);
     await tester.pump(const Duration(seconds: 3));
   });
 
@@ -544,8 +547,8 @@ void main() {
       findsNothing,
     );
     expect(find.text('qwen-official'), findsOneWidget);
-    expect(find.text('消耗 17'), findsOneWidget);
-    expect(find.textContaining('输入 12'), findsOneWidget);
+    expect(find.text('Used 17'), findsOneWidget);
+    expect(find.textContaining('Input 12'), findsOneWidget);
     expect(
       tester
           .widget<ProviderVendorIcon>(
@@ -637,8 +640,8 @@ void main() {
           .alignment,
       WrapAlignment.start,
     );
-    expect(find.text('当前设备'), findsOneWidget);
-    expect(find.text('其他登录设备 1'), findsOneWidget);
+    expect(find.text('Current device'), findsOneWidget);
+    expect(find.text('Other device 1'), findsOneWidget);
     await tester.tap(find.byKey(const ValueKey('revoke-session-other-1')));
     await tester.pumpAndSettle();
     expect(
@@ -653,7 +656,7 @@ void main() {
       (call) => call.method == 'revokeSession',
     );
     expect(revokeCall.arguments, <String, Object?>{'sessionId': 'other-1'});
-    expect(find.text('已退出该设备'), findsOneWidget);
+    expect(find.text('Device signed out'), findsOneWidget);
     expect(
       find.byKey(const ValueKey('account-session-current')),
       findsOneWidget,
@@ -675,8 +678,8 @@ void main() {
       calls.where((call) => call.method == 'revokeOtherSessions'),
       hasLength(1),
     );
-    expect(find.text('已退出 1 个其他设备'), findsOneWidget);
-    expect(find.textContaining('其他登录设备'), findsNothing);
+    expect(find.text('Signed out 1 other device(s)'), findsOneWidget);
+    expect(find.textContaining('Other device'), findsNothing);
   });
 
   testWidgets('changes password with a local busy state and stable errors', (
@@ -719,7 +722,7 @@ void main() {
     expect(find.byType(SettingsDetailSheet), findsOneWidget);
     expect(find.byType(AlertDialog), findsNothing);
     expect(
-      find.descendant(of: changePasswordSheet, matching: find.text('取消')),
+      find.descendant(of: changePasswordSheet, matching: find.text('Cancel')),
       findsNothing,
     );
     final showPasswords = find.byKey(const ValueKey('show-change-passwords'));
@@ -760,7 +763,7 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('confirm-change-password')));
     await tester.pumpAndSettle();
 
-    expect(find.text('当前密码不正确'), findsOneWidget);
+    expect(find.text('The current password is incorrect'), findsOneWidget);
     expect(find.textContaining('server detail'), findsNothing);
     await tester.enterText(
       find.byKey(const ValueKey('current-password-field')),
@@ -798,17 +801,17 @@ void main() {
     await tester.pumpWidget(_testApp());
     await tester.pumpAndSettle();
     await tester.scrollUntilVisible(
-      find.text('退出当前设备'),
+      find.text('Sign out on this device'),
       260,
       scrollable: find.byType(Scrollable).first,
     );
-    await tester.tap(find.text('退出当前设备'));
+    await tester.tap(find.text('Sign out on this device'));
     await tester.pumpAndSettle();
 
     expect(find.byKey(const ValueKey('sign-out-sheet')), findsOneWidget);
     expect(find.byType(SettingsDetailSheet), findsOneWidget);
     expect(find.byType(AlertDialog), findsNothing);
-    await tester.tap(find.text('取消'));
+    await tester.tap(find.text('Cancel'));
     await tester.pumpAndSettle();
 
     expect(find.byKey(const ValueKey('sign-out-sheet')), findsNothing);
@@ -845,8 +848,8 @@ void main() {
       findsOneWidget,
     );
     expect(find.byType(AlertDialog), findsNothing);
-    expect(find.text('永久删除账号？'), findsOneWidget);
-    expect(find.textContaining('本机聊天和文件不会自动清理'), findsOneWidget);
+    expect(find.text('Permanently delete account?'), findsOneWidget);
+    expect(find.textContaining('Local chats and files are not removed automatically'), findsOneWidget);
     await tester.tap(find.byKey(const ValueKey('continue-delete-account')));
     await tester.pumpAndSettle();
 
@@ -855,7 +858,7 @@ void main() {
       findsOneWidget,
     );
     expect(find.byType(AlertDialog), findsNothing);
-    expect(find.text('最后确认'), findsOneWidget);
+    expect(find.text('Final confirmation'), findsOneWidget);
     await tester.enterText(
       find.byKey(const ValueKey('delete-account-email-field')),
       'wrong@example.com',
@@ -867,7 +870,7 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('confirm-delete-account')));
     await tester.pump();
     expect(deleteCalls, isEmpty);
-    expect(find.text('请输入当前账号的完整邮箱'), findsOneWidget);
+    expect(find.text('Enter the full email for this account.'), findsOneWidget);
 
     await tester.enterText(
       find.byKey(const ValueKey('delete-account-email-field')),
@@ -881,7 +884,7 @@ void main() {
     expect(deleteCalls.single.arguments, <String, Object?>{
       'currentPassword': 'current password',
     });
-    expect(find.text('登录小万账号'), findsOneWidget);
+    expect(find.text('Sign in to ClawBot'), findsOneWidget);
     await tester.pump(const Duration(seconds: 3));
   });
 }
@@ -890,8 +893,8 @@ Widget _testApp() {
   return MaterialApp(
     navigatorKey: GoRouterManager.rootNavigatorKey,
     theme: AppTheme.lightTheme,
-    locale: const Locale('zh'),
-    supportedLocales: const <Locale>[Locale('zh')],
+    locale: const Locale('en'),
+    supportedLocales: const <Locale>[Locale('en')],
     localizationsDelegates: <LocalizationsDelegate<dynamic>>[
       GlobalMaterialLocalizations.delegate,
       GlobalWidgetsLocalizations.delegate,

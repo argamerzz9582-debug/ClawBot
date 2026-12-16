@@ -20,18 +20,18 @@ class EnvironmentSetupLogicTest {
             assertTrue(commands.contains("catalog-pi-installer"))
             assertTrue(commands.any { it.contains("bash") && it.contains("ripgrep") })
         }
-        assertTrue(EnvironmentSetupLogic.buildInventoryProbeCommand(listOf("pi")).contains("omnibot-pi-acp --health"))
-        assertTrue(EnvironmentSetupLogic.buildValidationCommands(listOf("pi")).any { it.contains("omnibot-pi-acp --health") })
+        assertTrue(EnvironmentSetupLogic.buildInventoryProbeCommand(listOf("pi")).contains("clawbot-pi-acp --health"))
+        assertTrue(EnvironmentSetupLogic.buildValidationCommands(listOf("pi")).any { it.contains("clawbot-pi-acp --health") })
     }
 
     @Test
     fun inventoryParsing_preservesEmptyVersionsAndUnknownStatus() {
         val parsed = EnvironmentSetupLogic.parseInventoryProbeOutput(
-            "noise\n__OMNI_ENV__\tnpm\tMISSING\t\n" +
-                "__OMNI_ENV__\tgit\tREADY\t\r\n" +
-                "__OMNI_ENV__\tpython\tERROR\t\n" +
-                "__OMNI_ENV__\tuv\tINVALID\tno\n" +
-                "__OMNI_ENV__\tpip\tMISSING"
+            "noise\n__CLAWBOT_ENV__\tnpm\tMISSING\t\n" +
+                "__CLAWBOT_ENV__\tgit\tREADY\t\r\n" +
+                "__CLAWBOT_ENV__\tpython\tERROR\t\n" +
+                "__CLAWBOT_ENV__\tuv\tINVALID\tno\n" +
+                "__CLAWBOT_ENV__\tpip\tMISSING"
         )
         assertEquals(false, parsed.getValue("npm").ready)
         assertEquals(true, parsed.getValue("git").ready)
@@ -88,7 +88,7 @@ class EnvironmentSetupLogicTest {
             repositorySetupCommand = ""
         )
 
-        val apkAdd = commands.first { it.contains("omnibot_apk_add") }
+        val apkAdd = commands.first { it.contains("clawbot_apk_add") }
         assertTrue(apkAdd.contains("python3"))
         assertTrue(apkAdd.contains("py3-pip"))
         assertTrue(apkAdd.contains("nodejs"))
@@ -112,7 +112,7 @@ class EnvironmentSetupLogicTest {
         )
 
         assertEquals("echo mirror-ready", commands.first())
-        assertTrue(commands.any { it.contains("omnibot_apk_add 'curl'") })
+        assertTrue(commands.any { it.contains("clawbot_apk_add 'curl'") })
     }
 
     @Test
@@ -150,7 +150,7 @@ class EnvironmentSetupLogicTest {
             repositorySetupCommand = ""
         )
 
-        val apkAdd = commands.first { it.contains("omnibot_apk_add") }
+        val apkAdd = commands.first { it.contains("clawbot_apk_add") }
         assertTrue(apkAdd.contains("nodejs"))
         assertTrue(apkAdd.contains("npm"))
         assertTrue(apkAdd.contains("git"))
@@ -184,7 +184,7 @@ class EnvironmentSetupLogicTest {
             harnessInstallCommands = mapOf("opencode" to "catalog-opencode-installer")
         )
 
-        val apkAdd = commands.first { it.contains("omnibot_apk_add") }
+        val apkAdd = commands.first { it.contains("clawbot_apk_add") }
         assertTrue(apkAdd.contains("nodejs"))
         assertTrue(apkAdd.contains("npm"))
         assertTrue(commands.count { it == "npm config set prefix /root/.npm-global" } == 1)
@@ -226,7 +226,7 @@ class EnvironmentSetupLogicTest {
             repositorySetupCommand = "",
         )
 
-        val apkAdd = commands.first { it.contains("omnibot_apk_add") }
+        val apkAdd = commands.first { it.contains("clawbot_apk_add") }
         assertTrue(apkAdd.contains("nodejs"))
         assertTrue(apkAdd.contains("npm"))
         assertTrue(apkAdd.contains("git"))
@@ -251,21 +251,21 @@ class EnvironmentSetupLogicTest {
 
     @Test
     fun buildAlpinePackageInstallCommand_repairsAndRetriesOneInterruptedTransaction() {
-        val tempDir = Files.createTempDirectory("omnibot-apk-retry-test").toFile()
+        val tempDir = Files.createTempDirectory("clawbot-apk-retry-test").toFile()
         try {
             val invocationLog = File(tempDir, "apk-invocations.log")
             val fakeApk = File(tempDir, "apk").apply {
                 writeText(
                     """
                         #!/bin/sh
-                        printf '%s\n' "${'$'}*" >> "${'$'}OMNIBOT_TEST_APK_LOG"
+                        printf '%s\n' "${'$'}*" >> "${'$'}CLAWBOT_TEST_APK_LOG"
                         if [ "${'$'}1" = "fix" ]; then
                           if [ "${'$'}3" = "--upgrade" ]; then
                             exit 0
                           fi
                           exit 1
                         fi
-                        add_attempts="${'$'}(grep -c '^add ' "${'$'}OMNIBOT_TEST_APK_LOG" 2>/dev/null || true)"
+                        add_attempts="${'$'}(grep -c '^add ' "${'$'}CLAWBOT_TEST_APK_LOG" 2>/dev/null || true)"
                         if [ "${'$'}add_attempts" -eq 1 ]; then
                           exit 5
                         fi
@@ -282,7 +282,7 @@ class EnvironmentSetupLogicTest {
             val process = ProcessBuilder("/bin/sh", "-c", command)
                 .redirectErrorStream(true)
                 .apply {
-                    environment()["OMNIBOT_TEST_APK_LOG"] = invocationLog.absolutePath
+                    environment()["CLAWBOT_TEST_APK_LOG"] = invocationLog.absolutePath
                     environment()["PATH"] =
                         tempDir.absolutePath + File.pathSeparator + environment()["PATH"]
                 }
@@ -307,7 +307,7 @@ class EnvironmentSetupLogicTest {
 
     @Test
     fun buildAlpinePackageInstallCommand_fallsBackToAliyunWhenSelectedMirrorReturnsForbidden() {
-        val tempDir = Files.createTempDirectory("omnibot-apk-mirror-fallback").toFile()
+        val tempDir = Files.createTempDirectory("clawbot-apk-mirror-fallback").toFile()
         try {
             val etcApk = File(tempDir, "etc/apk").apply { mkdirs() }
             val releaseFile = File(tempDir, "etc/alpine-release").apply { writeText("3.21.0\n") }
@@ -371,12 +371,12 @@ class EnvironmentSetupLogicTest {
         )
 
         assertTrue(script.contains("run_validate()"))
-        assertTrue(script.contains("校验基础目录操作"))
+        assertTrue(script.contains("Checking Basic directory operations"))
         assertTrue(script.contains("node -e 'process.cwd();"))
         assertTrue(script.contains("python3 -c 'import os; os.getcwd()'"))
         assertTrue(script.contains("pip3 --version"))
         assertTrue(script.contains("/bin/sh -e -c"))
-        assertTrue(script.indexOf("run_setup && run_validate") < script.indexOf("选中的环境已准备完成"))
+        assertTrue(script.indexOf("run_setup && run_validate") < script.indexOf("The selected environment is ready"))
     }
 
     @Test

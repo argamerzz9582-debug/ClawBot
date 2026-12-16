@@ -42,24 +42,24 @@ class _WebViewPageState extends State<WebViewPage> {
   int _loadingProgress = 0;
   bool _isDownloading = false;
 
-  /// 保存到的相册名称
-  static String get _albumName => LegacyTextLocalizer.localize('小万');
+  /// Name of the album saved
+  static String get _albumName => LegacyTextLocalizer.localize('ClawBot');
 
-  /// 可下载的文件扩展名
+  /// Downloadable file extension
   static const _downloadableExtensions = [
-    // 图片
+    // Images
     '.jpg', '.jpeg', '.png', '.gif', '.webp', '.bmp', '.svg',
-    // // 文档
+    // // Documentation
     // '.pdf', '.doc', '.docx', '.xls', '.xlsx', '.ppt', '.pptx', '.txt',
-    // // 压缩包
+    // // archive
     // '.zip', '.rar', '.7z', '.tar', '.gz',
-    // // 音视频
+    // // audio and video
     // '.mp3', '.mp4', '.avi', '.mov', '.wav', '.flac',
-    // // 安装包
+    // // Mounting package
     // '.apk',
   ];
 
-  /// 图片扩展名（保存到相册）
+  /// Image extension (saved to album)
   static const _imageExtensions = [
     '.jpg',
     '.jpeg',
@@ -75,7 +75,7 @@ class _WebViewPageState extends State<WebViewPage> {
     _initializeWebView();
   }
 
-  /// 初始化WebView控制器
+  //Initialization of WebView Controllers
   void _initializeWebView() {
     _controller = WebViewController()
       ..setJavaScriptMode(
@@ -117,7 +117,7 @@ class _WebViewPageState extends State<WebViewPage> {
             });
           },
           onNavigationRequest: (NavigationRequest request) {
-            // 检查是否为可下载文件
+            // Check if it is a downloadable file
             if (_isDownloadableUrl(request.url)) {
               _handleDownload(request.url);
               return NavigationDecision.prevent;
@@ -133,8 +133,8 @@ class _WebViewPageState extends State<WebViewPage> {
 
     _loadInitialSource();
 
-    // 打印加载的 URL
-    debugPrint('WebViewPage 加载 URL: ${widget.url}');
+    // Printed loaded URL
+    debugPrint('WebViewPage Load URL: ${widget.url}');
   }
 
   Future<void> _loadInitialSource() async {
@@ -162,37 +162,37 @@ class _WebViewPageState extends State<WebViewPage> {
     }
   }
 
-  /// 检查URL是否为可下载文件
+  /// Check if URL is a downloadable file
   bool _isDownloadableUrl(String url) {
     final lowerUrl = url.toLowerCase();
-    // 移除URL参数后检查扩展名
+    // Check the extension after removing the URL parameter
     final urlWithoutParams = lowerUrl.split('?').first;
     return _downloadableExtensions.any((ext) => urlWithoutParams.endsWith(ext));
   }
 
-  /// 检查URL是否为图片文件
+  /// Check if URL is an image file
   bool _isImageUrl(String url) {
     final lowerUrl = url.toLowerCase();
     final urlWithoutParams = lowerUrl.split('?').first;
     return _imageExtensions.any((ext) => urlWithoutParams.endsWith(ext));
   }
 
-  /// 从URL中提取文件名
+  //Extract file name from URL
   String _getFileNameFromUrl(String url) {
     final uri = Uri.parse(url);
     final pathSegments = uri.pathSegments;
     if (pathSegments.isNotEmpty) {
       return pathSegments.last.split('?').first;
     }
-    // 生成默认文件名
+    // Generate the default file name
     final timestamp = DateTime.now().millisecondsSinceEpoch;
     return 'download_$timestamp';
   }
 
-  /// 处理文件下载
+  /// Processing file download
   Future<void> _handleDownload(String url) async {
     if (_isDownloading) {
-      showToast(LegacyTextLocalizer.localize('正在下载中，请稍候...'), type: ToastType.warning);
+      showToast(LegacyTextLocalizer.localize('Downloading, please wait...'), type: ToastType.warning);
       return;
     }
 
@@ -201,45 +201,45 @@ class _WebViewPageState extends State<WebViewPage> {
     });
 
     try {
-      showToast(LegacyTextLocalizer.localize('开始下载...'), type: ToastType.info);
+      showToast(LegacyTextLocalizer.localize('Download started...'), type: ToastType.info);
 
       final dio = Dio();
       final fileName = _getFileNameFromUrl(url);
 
-      // 获取临时目录
+      // Access to temporary catalogues
       final tempDir = await getTemporaryDirectory();
       final savePath = '${tempDir.path}/$fileName';
 
-      // 下载文件
+      // Download the file
       await dio.download(
         url,
         savePath,
         onReceiveProgress: (received, total) {
           if (total != -1) {
             final progress = (received / total * 100).toStringAsFixed(0);
-            debugPrint('下载进度: $progress%');
+            debugPrint('Download Progress: $progress%');
           }
         },
       );
 
-      // 如果是图片，保存到相册
+      // If it is a picture, save it to the album.
       if (_isImageUrl(url)) {
         await Gal.putImage(savePath, album: _albumName);
-        showToast(LegacyTextLocalizer.localize('图片已保存到相册'), type: ToastType.success);
+        showToast(LegacyTextLocalizer.localize('Image saved to gallery'), type: ToastType.success);
       } else {
-        // 非图片文件，移动到下载目录
+        // Non-image file, move to the download directory
         final downloadDir = Directory('/storage/emulated/0/Download');
         if (await downloadDir.exists()) {
           final destPath = '${downloadDir.path}/$fileName';
           await File(savePath).copy(destPath);
-          showToast(LegacyTextLocalizer.localize('文件已保存到下载目录'), type: ToastType.success);
+          showToast(LegacyTextLocalizer.localize('File saved to Downloads'), type: ToastType.success);
         } else {
-          showToast(LegacyTextLocalizer.localize('文件已下载：$fileName'), type: ToastType.success);
+          showToast(LegacyTextLocalizer.localize('File downloaded: $fileName'), type: ToastType.success);
         }
       }
     } catch (e) {
-      debugPrint('下载失败: $e');
-      showToast(LegacyTextLocalizer.localize('下载失败'), type: ToastType.error);
+      debugPrint('Download failed: $e');
+      showToast(LegacyTextLocalizer.localize('Download failed'), type: ToastType.error);
     } finally {
       setState(() {
         _isDownloading = false;
@@ -247,7 +247,7 @@ class _WebViewPageState extends State<WebViewPage> {
     }
   }
 
-  /// 重新加载页面
+  /// Reload the page
   void _reload() {
     setState(() {
       _errorMessage = null;
@@ -256,15 +256,15 @@ class _WebViewPageState extends State<WebViewPage> {
     _controller.reload();
   }
 
-  /// 处理返回按钮点击
-  /// 优先尝试在 WebView 内后退，如果不能后退则关闭页面
+  /// handle the return button click
+  /// Priority try to back off within WebView, close the page if you can't back down
   Future<void> _handleBackPress() async {
     final canGoBack = await _controller.canGoBack();
     if (canGoBack) {
-      // WebView 可以后退，执行网页内后退
+      // WebView can go backwards, execute the back of the web page
       await _controller.goBack();
     } else {
-      // WebView 不能后退，执行页面关闭
+      // WebView cannot be back, the execution page is closed
       if (mounted) {
         Navigator.of(context).pop();
       }
@@ -282,7 +282,7 @@ class _WebViewPageState extends State<WebViewPage> {
   @override
   Widget build(BuildContext context) {
     return PopScope(
-      canPop: false, // 禁止默认返回行为，由我们自己处理
+      canPop: false, // Prohibit default return behavior, handled by ourselves
       onPopInvokedWithResult: (didPop, result) async {
         if (didPop) return;
         await _handleBackPress();
@@ -291,13 +291,13 @@ class _WebViewPageState extends State<WebViewPage> {
         appBar: widget.showAppBar
             ? CommonAppBar(
                 primary: true,
-                title: widget.title ?? LegacyTextLocalizer.localize('网页浏览'),
+                title: widget.title ?? LegacyTextLocalizer.localize('Web Browser'),
                 onBackPressed: _handleAppBarBackPress,
                 trailing: widget.showRefreshButton
                     ? IconButton(
                         icon: const Icon(Icons.refresh),
                         onPressed: _reload,
-                        tooltip: LegacyTextLocalizer.localize('刷新'),
+                        tooltip: LegacyTextLocalizer.localize('Refresh'),
                       )
                     : null,
               )
@@ -307,13 +307,13 @@ class _WebViewPageState extends State<WebViewPage> {
           bottom: false,
           child: Stack(
             children: [
-              // WebView内容
+              // WebView content
               if (_errorMessage == null)
                 WebViewWidget(controller: _controller)
               else
                 _buildErrorWidget(),
 
-              // 加载进度条
+              // Loading progress bar
               if (_isLoading && _loadingProgress < 100)
                 Positioned(
                   top: 0,
@@ -334,7 +334,7 @@ class _WebViewPageState extends State<WebViewPage> {
     );
   }
 
-  /// 构建错误提示界面
+  /// Build an error-prompt interface
   Widget _buildErrorWidget() {
     return Center(
       child: Padding(
@@ -345,7 +345,7 @@ class _WebViewPageState extends State<WebViewPage> {
             Icon(Icons.error_outline, size: 64, color: Colors.grey[400]),
             const SizedBox(height: 16),
             Text(
-              LegacyTextLocalizer.localize('页面加载失败'),
+              LegacyTextLocalizer.localize('Page load failed'),
               style: TextStyle(
                 fontSize: 18,
                 fontWeight: FontWeight.bold,
@@ -354,7 +354,7 @@ class _WebViewPageState extends State<WebViewPage> {
             ),
             const SizedBox(height: 8),
             Text(
-              _errorMessage ?? LegacyTextLocalizer.localize('未知错误'),
+              _errorMessage ?? LegacyTextLocalizer.localize('Unknown error'),
               textAlign: TextAlign.center,
               style: TextStyle(fontSize: 14, color: Colors.grey[600]),
             ),
@@ -362,7 +362,7 @@ class _WebViewPageState extends State<WebViewPage> {
             ElevatedButton.icon(
               onPressed: _reload,
               icon: const Icon(Icons.refresh),
-              label: Text(LegacyTextLocalizer.localize('重新加载')),
+              label: Text(LegacyTextLocalizer.localize('Reload')),
             ),
           ],
         ),

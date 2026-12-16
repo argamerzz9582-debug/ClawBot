@@ -1,5 +1,5 @@
 {
-  "name": "Xiaowan bounded context across twenty file reads and restart",
+  "name": "ClawBot bounded context across twenty file reads and restart",
   "serial": "emulator-5560",
   "runId": "1788867444507",
   "kind": "emulator-user-interface",
@@ -17,7 +17,7 @@
       "passed": false,
       "errorType": "AssertionError",
       "code": "ERR_ASSERTION",
-      "assertionSite": "at file:///Users/wuzewen/Projects/Omni/OpenOmniBot-integration/scripts/verify-agent-user-journey.mjs:131:7"
+      "assertionSite": "at file:///Users/wuzewen/Projects/ClawBot/ClawBot-integration/scripts/verify-agent-user-journey.mjs:131:7"
     }
   ]
 }

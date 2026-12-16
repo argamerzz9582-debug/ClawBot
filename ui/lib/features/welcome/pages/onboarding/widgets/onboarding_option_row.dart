@@ -36,7 +36,7 @@ class OnboardingOptionRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     final semanticsLabel = description == null ? title : '$title, $description';
     return Semantics(
       button: true,
@@ -188,7 +188,7 @@ class OnboardingOptionIcon extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     return AnimatedContainer(
       duration: const Duration(milliseconds: 200),
       curve: Curves.easeOutCubic,
@@ -223,7 +223,7 @@ class OnboardingRowDivider extends StatelessWidget {
       thickness: 1,
       indent: 12,
       endIndent: 12,
-      color: context.omniPalette.borderSubtle,
+      color: context.clawbotPalette.borderSubtle,
     );
   }
 }

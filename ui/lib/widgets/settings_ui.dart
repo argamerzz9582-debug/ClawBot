@@ -7,10 +7,10 @@ import 'package:ui/l10n/l10n.dart';
 import 'package:ui/theme/theme_context.dart';
 import 'package:ui/widgets/glass_popup.dart';
 import 'package:ui/widgets/flclash/liquid_glass.dart';
-import 'package:ui/widgets/omni_menu.dart';
+import 'package:ui/widgets/clawbot_menu.dart';
 
 /// Triggers a crisp toggle haptic feedback.
-void performOmniSwitchHaptic(bool nextValue) {
+void performClawBotSwitchHaptic(bool nextValue) {
   if (nextValue) {
     HapticFeedback.lightImpact();
   } else {
@@ -19,7 +19,7 @@ void performOmniSwitchHaptic(bool nextValue) {
 }
 
 /// Triggers a subtle selection tick haptic feedback for menus and segments.
-void performOmniSelectionHaptic() {
+void performClawBotSelectionHaptic() {
   HapticFeedback.selectionClick();
 }
 
@@ -27,13 +27,13 @@ void performOmniSelectionHaptic() {
 ///
 /// Uses a plain rounded surface over the page background. Borders are opt-in;
 /// fine inset dividers provide separation inside a group.
-BoxDecoration omniSettingsSurfaceDecoration(
+BoxDecoration clawbotSettingsSurfaceDecoration(
   BuildContext context, {
   Color? color,
   Color? borderColor,
   double borderRadius = 22,
 }) {
-  final palette = context.omniPalette;
+  final palette = context.clawbotPalette;
   return BoxDecoration(
     color: color ?? palette.surfacePrimary,
     borderRadius: BorderRadius.circular(borderRadius),
@@ -44,7 +44,7 @@ BoxDecoration omniSettingsSurfaceDecoration(
 }
 
 /// Unified surface shape used across settings groups and cards.
-ShapeBorder omniSettingsSurfaceShape(
+ShapeBorder clawbotSettingsSurfaceShape(
   BuildContext context, {
   Color? borderColor,
   double borderRadius = 22,
@@ -59,8 +59,8 @@ ShapeBorder omniSettingsSurfaceShape(
 
 /// A rounded, shadowless surface card for composite settings content
 /// (forms, sliders, status banners, etc.).
-class OmniSettingsCard extends StatelessWidget {
-  const OmniSettingsCard({
+class ClawBotSettingsCard extends StatelessWidget {
+  const ClawBotSettingsCard({
     super.key,
     required this.child,
     this.padding = const EdgeInsets.all(16),
@@ -81,10 +81,10 @@ class OmniSettingsCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     Widget card = Material(
       color: color ?? palette.surfacePrimary,
-      shape: omniSettingsSurfaceShape(
+      shape: clawbotSettingsSurfaceShape(
         context,
         borderColor: borderColor,
         borderRadius: borderRadius,
@@ -104,8 +104,8 @@ class OmniSettingsCard extends StatelessWidget {
 
 /// An inset grouped container that renders a vertical list of setting rows
 /// inside a single rounded surface with subtle hairline dividers.
-class OmniSettingsGroup extends StatelessWidget {
-  const OmniSettingsGroup({
+class ClawBotSettingsGroup extends StatelessWidget {
+  const ClawBotSettingsGroup({
     super.key,
     required this.children,
     this.title,
@@ -130,7 +130,7 @@ class OmniSettingsGroup extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     final isDark = context.isDarkTheme;
     final dividerColor = palette.borderSubtle.withValues(
       alpha: isDark ? 0.55 : 0.75,
@@ -138,7 +138,7 @@ class OmniSettingsGroup extends StatelessWidget {
 
     final surface = Material(
       color: palette.surfacePrimary,
-      shape: omniSettingsSurfaceShape(context, borderRadius: borderRadius),
+      shape: clawbotSettingsSurfaceShape(context, borderRadius: borderRadius),
       clipBehavior: Clip.antiAlias,
       child: SizedBox(
         width: double.infinity,
@@ -237,9 +237,9 @@ class OmniSettingsGroup extends StatelessWidget {
   }
 }
 
-/// A single row inside an [OmniSettingsGroup] or standalone settings list.
-class OmniSettingsTile extends StatelessWidget {
-  const OmniSettingsTile({
+/// A single row inside an [ClawBotSettingsGroup] or standalone settings list.
+class ClawBotSettingsTile extends StatelessWidget {
+  const ClawBotSettingsTile({
     super.key,
     this.tileKey,
     this.icon,
@@ -277,11 +277,11 @@ class OmniSettingsTile extends StatelessWidget {
   final EdgeInsetsGeometry padding;
 
   void _triggerDescendantSwitch(BuildContext context) {
-    _OmniSwitchTapTarget? target;
+    _ClawBotSwitchTapTarget? target;
     void visit(Element element) {
       if (target != null) return;
-      if (element is StatefulElement && element.state is _OmniSwitchTapTarget) {
-        target = element.state as _OmniSwitchTapTarget;
+      if (element is StatefulElement && element.state is _ClawBotSwitchTapTarget) {
+        target = element.state as _ClawBotSwitchTapTarget;
         return;
       }
       element.visitChildren(visit);
@@ -292,12 +292,12 @@ class OmniSettingsTile extends StatelessWidget {
   }
 
   void _triggerDescendantDropdown(BuildContext context) {
-    _OmniDropdownTapTarget? target;
+    _ClawBotDropdownTapTarget? target;
     void visit(Element element) {
       if (target != null) return;
       if (element is StatefulElement &&
-          element.state is _OmniDropdownTapTarget) {
-        target = element.state as _OmniDropdownTapTarget;
+          element.state is _ClawBotDropdownTapTarget) {
+        target = element.state as _ClawBotDropdownTapTarget;
         return;
       }
       element.visitChildren(visit);
@@ -311,7 +311,7 @@ class OmniSettingsTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     final effectiveTitleColor = isDestructive
         ? const Color(0xFFE05252)
         : palette.textPrimary;
@@ -323,16 +323,16 @@ class OmniSettingsTile extends StatelessWidget {
         showChevron ?? (onTap != null && trailing == null);
     final effectiveOnTap = onTap != null
         ? () {
-            if (trailing is OmniSettingsSwitch) {
-              performOmniSelectionHaptic();
+            if (trailing is ClawBotSettingsSwitch) {
+              performClawBotSelectionHaptic();
             }
             onTap!();
           }
-        : (trailing is OmniSettingsSwitch
-              ? (trailing as OmniSettingsSwitch).enabled
+        : (trailing is ClawBotSettingsSwitch
+              ? (trailing as ClawBotSettingsSwitch).enabled
                     ? () => _triggerDescendantSwitch(context)
                     : null
-              : trailing is OmniSettingsDropdown
+              : trailing is ClawBotSettingsDropdown
               ? () => _triggerDescendantDropdown(context)
               : null);
 
@@ -466,14 +466,14 @@ class OmniSettingsTile extends StatelessWidget {
   }
 }
 
-abstract interface class _OmniSwitchTapTarget {
+abstract interface class _ClawBotSwitchTapTarget {
   bool get canToggle;
   void triggerToggle();
 }
 
 /// Settings adapter for the shared FlClash solid and liquid-glass switch.
-class OmniSettingsSwitch extends StatefulWidget {
-  const OmniSettingsSwitch({
+class ClawBotSettingsSwitch extends StatefulWidget {
+  const ClawBotSettingsSwitch({
     super.key,
     required this.value,
     required this.onToggle,
@@ -487,17 +487,17 @@ class OmniSettingsSwitch extends StatefulWidget {
   final Duration duration;
 
   @override
-  State<OmniSettingsSwitch> createState() => _OmniSettingsSwitchState();
+  State<ClawBotSettingsSwitch> createState() => _ClawBotSettingsSwitchState();
 }
 
-class _OmniSettingsSwitchState extends State<OmniSettingsSwitch>
-    implements _OmniSwitchTapTarget {
+class _ClawBotSettingsSwitchState extends State<ClawBotSettingsSwitch>
+    implements _ClawBotSwitchTapTarget {
   @override
   bool get canToggle => widget.enabled;
 
   void _toggle(bool next) {
     if (!canToggle) return;
-    performOmniSwitchHaptic(next);
+    performClawBotSwitchHaptic(next);
     widget.onToggle(next);
   }
 
@@ -513,8 +513,8 @@ class _OmniSettingsSwitchState extends State<OmniSettingsSwitch>
 }
 
 /// Minimalist status indicator: a 6px colored dot followed by a 12sp label.
-class OmniSettingsStatusBadge extends StatelessWidget {
-  const OmniSettingsStatusBadge({
+class ClawBotSettingsStatusBadge extends StatelessWidget {
+  const ClawBotSettingsStatusBadge({
     super.key,
     required this.label,
     required this.color,
@@ -550,10 +550,10 @@ class OmniSettingsStatusBadge extends StatelessWidget {
   }
 }
 
-/// Option model for [OmniSettingsDropdown].
+/// Option model for [ClawBotSettingsDropdown].
 @immutable
-class OmniSettingsOption<T> {
-  const OmniSettingsOption({
+class ClawBotSettingsOption<T> {
+  const ClawBotSettingsOption({
     required this.value,
     required this.label,
     this.leading,
@@ -570,15 +570,15 @@ class OmniSettingsOption<T> {
   final String? searchText;
 }
 
-abstract interface class _OmniDropdownTapTarget {
+abstract interface class _ClawBotDropdownTapTarget {
   bool get canOpenPopover;
   void openPopover();
 }
 
 /// Refined, pill-styled selector trigger that opens an anchored floating
 /// popover menu with inset rounded highlight pills and a checkmark indicator.
-class OmniSettingsDropdown<T> extends StatefulWidget {
-  const OmniSettingsDropdown({
+class ClawBotSettingsDropdown<T> extends StatefulWidget {
+  const ClawBotSettingsDropdown({
     super.key,
     this.dropdownKey,
     this.hint,
@@ -610,19 +610,19 @@ class OmniSettingsDropdown<T> extends StatefulWidget {
   final InputDecoration? decoration;
   final TextStyle? style;
   final T value;
-  final List<OmniSettingsOption<T>> options;
+  final List<ClawBotSettingsOption<T>> options;
   final ValueChanged<T?>? onChanged;
   final double maxWidth;
   final double menuMinWidth;
   final double menuMaxWidth;
 
   @override
-  State<OmniSettingsDropdown<T>> createState() =>
-      _OmniSettingsDropdownState<T>();
+  State<ClawBotSettingsDropdown<T>> createState() =>
+      _ClawBotSettingsDropdownState<T>();
 }
 
-class _OmniSettingsDropdownState<T> extends State<OmniSettingsDropdown<T>>
-    implements _OmniDropdownTapTarget {
+class _ClawBotSettingsDropdownState<T> extends State<ClawBotSettingsDropdown<T>>
+    implements _ClawBotDropdownTapTarget {
   final _sourceKey = GlobalKey();
   final _fieldContentKey = GlobalKey();
   bool _fieldFocused = false;
@@ -674,7 +674,7 @@ class _OmniSettingsDropdownState<T> extends State<OmniSettingsDropdown<T>>
   }
 
   Future<void> _showPopover(BuildContext anchorContext) async {
-    performOmniSelectionHaptic();
+    performClawBotSelectionHaptic();
 
     final anchor = glassPopupAnchorFromContext(anchorContext);
     if (anchor == null) return;
@@ -694,7 +694,7 @@ class _OmniSettingsDropdownState<T> extends State<OmniSettingsDropdown<T>>
             widget.menuMinWidth.clamp(0.0, maxWidth),
             maxWidth,
           );
-          return _OmniSettingsPopoverCard<T>(
+          return _ClawBotSettingsPopoverCard<T>(
             options: widget.options,
             selectedValue: widget.value,
             searchHint: widget.searchHint,
@@ -714,7 +714,7 @@ class _OmniSettingsDropdownState<T> extends State<OmniSettingsDropdown<T>>
       return;
     }
     if (selected != widget.value) {
-      performOmniSwitchHaptic(true);
+      performClawBotSwitchHaptic(true);
       widget.onChanged!(selected);
     }
   }
@@ -727,7 +727,7 @@ class _OmniSettingsDropdownState<T> extends State<OmniSettingsDropdown<T>>
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     final decoration = widget.decoration?.applyDefaults(
       Theme.of(context).inputDecorationTheme,
     );
@@ -742,7 +742,7 @@ class _OmniSettingsDropdownState<T> extends State<OmniSettingsDropdown<T>>
       glass: false,
       shape: decoration == null
           ? const RoundedRectangleBorder(
-              borderRadius: OmniMenuStyle.panelRadius,
+              borderRadius: ClawBotMenuStyle.panelRadius,
             )
           : border ??
                 RoundedRectangleBorder(borderRadius: BorderRadius.circular(4)),
@@ -765,7 +765,7 @@ class _OmniSettingsDropdownState<T> extends State<OmniSettingsDropdown<T>>
   }
 
   Widget _buildControl(BuildContext context) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     final isDark = context.isDarkTheme;
     final enabled = widget.onChanged != null;
     final selectedOption = widget.options
@@ -860,11 +860,11 @@ class _OmniSettingsDropdownState<T> extends State<OmniSettingsDropdown<T>>
         color: Colors.transparent,
         child: InkWell(
           key: widget.dropdownKey,
-          borderRadius: OmniMenuStyle.panelRadius,
+          borderRadius: ClawBotMenuStyle.panelRadius,
           onTap: enabled ? () => _openPopover(context) : null,
           child: Container(
             constraints: BoxConstraints(
-              minHeight: OmniMenuStyle.panelRadius.topLeft.x * 2,
+              minHeight: ClawBotMenuStyle.panelRadius.topLeft.x * 2,
               maxWidth: widget.maxWidth,
             ),
             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
@@ -872,7 +872,7 @@ class _OmniSettingsDropdownState<T> extends State<OmniSettingsDropdown<T>>
               color: palette.surfaceSecondary.withValues(
                 alpha: isDark ? 0.72 : 0.8,
               ),
-              borderRadius: OmniMenuStyle.panelRadius,
+              borderRadius: ClawBotMenuStyle.panelRadius,
               border: Border.all(
                 color: palette.borderSubtle.withValues(
                   alpha: isDark ? 0.55 : 0.75,
@@ -911,8 +911,8 @@ class _OmniSettingsDropdownState<T> extends State<OmniSettingsDropdown<T>>
   }
 }
 
-class _OmniSettingsPopoverCard<T> extends StatefulWidget {
-  const _OmniSettingsPopoverCard({
+class _ClawBotSettingsPopoverCard<T> extends StatefulWidget {
+  const _ClawBotSettingsPopoverCard({
     required this.options,
     required this.selectedValue,
     required this.minWidth,
@@ -922,7 +922,7 @@ class _OmniSettingsPopoverCard<T> extends StatefulWidget {
     this.searchHint,
   });
 
-  final List<OmniSettingsOption<T>> options;
+  final List<ClawBotSettingsOption<T>> options;
   final T selectedValue;
   final double minWidth;
   final double maxWidth;
@@ -931,12 +931,12 @@ class _OmniSettingsPopoverCard<T> extends StatefulWidget {
   final String? searchHint;
 
   @override
-  State<_OmniSettingsPopoverCard<T>> createState() =>
-      _OmniSettingsPopoverCardState<T>();
+  State<_ClawBotSettingsPopoverCard<T>> createState() =>
+      _ClawBotSettingsPopoverCardState<T>();
 }
 
-class _OmniSettingsPopoverCardState<T>
-    extends State<_OmniSettingsPopoverCard<T>> {
+class _ClawBotSettingsPopoverCardState<T>
+    extends State<_ClawBotSettingsPopoverCard<T>> {
   final TextEditingController _searchController = TextEditingController();
   final FocusNode _searchFocusNode = FocusNode();
 
@@ -947,8 +947,8 @@ class _OmniSettingsPopoverCardState<T>
     super.dispose();
   }
 
-  Widget _buildOption(OmniSettingsOption<T> option) {
-    return OmniMenuItem(
+  Widget _buildOption(ClawBotSettingsOption<T> option) {
+    return ClawBotMenuItem(
       onTap: () => widget.onSelected(option.value),
       label: option.label,
       leading: option.leading,
@@ -968,14 +968,14 @@ class _OmniSettingsPopoverCardState<T>
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(
                   fontSize: 12,
-                  color: context.omniPalette.textTertiary,
+                  color: context.clawbotPalette.textTertiary,
                 ),
               ),
             ),
             const SizedBox(width: 8),
           ],
           SizedBox.square(
-            dimension: OmniMenuStyle.iconSize,
+            dimension: ClawBotMenuStyle.iconSize,
             child: option.value == widget.selectedValue
                 ? const Icon(LucideIcons.check)
                 : null,
@@ -1004,18 +1004,18 @@ class _OmniSettingsPopoverCardState<T>
           maxWidth: widget.maxWidth,
           maxHeight: widget.maxHeight,
         ),
-        child: OmniMenuSurface(
+        child: ClawBotMenuSurface(
           padding: EdgeInsets.zero,
           child: widget.searchHint != null
               ? SizedBox(
                   width: widget.maxWidth,
                   child: SingleChildScrollView(
-                    padding: OmniMenuStyle.panelPadding,
+                    padding: ClawBotMenuStyle.panelPadding,
                     child: Column(
                       mainAxisSize: MainAxisSize.min,
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
-                        OmniSettingsSearchField(
+                        ClawBotSettingsSearchField(
                           controller: _searchController,
                           focusNode: _searchFocusNode,
                           hintText: widget.searchHint!,
@@ -1024,11 +1024,11 @@ class _OmniSettingsPopoverCardState<T>
                         const SizedBox(height: 8),
                         if (options.isEmpty)
                           Padding(
-                            padding: OmniMenuStyle.contentPadding,
+                            padding: ClawBotMenuStyle.contentPadding,
                             child: Text(
-                              context.trLegacy('没有匹配的选项'),
+                              context.trLegacy('No matching options'),
                               style: TextStyle(
-                                color: context.omniPalette.textTertiary,
+                                color: context.clawbotPalette.textTertiary,
                               ),
                             ),
                           ),
@@ -1038,7 +1038,7 @@ class _OmniSettingsPopoverCardState<T>
                   ),
                 )
               : SingleChildScrollView(
-                  padding: OmniMenuStyle.panelPadding,
+                  padding: ClawBotMenuStyle.panelPadding,
                   child: IntrinsicWidth(
                     child: Column(
                       mainAxisSize: MainAxisSize.min,
@@ -1057,8 +1057,8 @@ class _OmniSettingsPopoverCardState<T>
 
 /// FlClash's bar search geometry on the shared settings glass surface.
 /// Text selection keeps the TextField's native gesture and focus ownership.
-class OmniSettingsSearchField extends StatefulWidget {
-  const OmniSettingsSearchField({
+class ClawBotSettingsSearchField extends StatefulWidget {
+  const ClawBotSettingsSearchField({
     super.key,
     required this.controller,
     this.focusNode,
@@ -1078,11 +1078,11 @@ class OmniSettingsSearchField extends StatefulWidget {
   final double height;
 
   @override
-  State<OmniSettingsSearchField> createState() =>
-      _OmniSettingsSearchFieldState();
+  State<ClawBotSettingsSearchField> createState() =>
+      _ClawBotSettingsSearchFieldState();
 }
 
-class _OmniSettingsSearchFieldState extends State<OmniSettingsSearchField> {
+class _ClawBotSettingsSearchFieldState extends State<ClawBotSettingsSearchField> {
   FocusNode? _ownedFocusNode;
 
   FocusNode get _focusNode =>
@@ -1116,7 +1116,7 @@ class _OmniSettingsSearchFieldState extends State<OmniSettingsSearchField> {
     return ListenableBuilder(
       listenable: Listenable.merge([widget.controller, _focusNode]),
       builder: (context, _) {
-        final palette = context.omniPalette;
+        final palette = context.clawbotPalette;
         final glass = LiquidGlassScope.of(context);
         final showFocusRing =
             FocusManager.instance.highlightMode ==
@@ -1211,7 +1211,7 @@ class _OmniSettingsSearchFieldState extends State<OmniSettingsSearchField> {
 }
 
 /// Consistent input decoration for text fields inside settings cards.
-InputDecoration omniSettingsInputDecoration(
+InputDecoration clawbotSettingsInputDecoration(
   BuildContext context, {
   String? labelText,
   String? hintText,
@@ -1222,7 +1222,7 @@ InputDecoration omniSettingsInputDecoration(
   bool isDense = true,
   EdgeInsetsGeometry? contentPadding,
 }) {
-  final palette = context.omniPalette;
+  final palette = context.clawbotPalette;
   final isDark = context.isDarkTheme;
   final borderRadius = BorderRadius.circular(12);
   final borderColor = palette.borderSubtle.withValues(

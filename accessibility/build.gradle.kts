@@ -3,7 +3,7 @@ plugins {
 }
 
 android {
-    namespace = "cn.com.omnimind.accessibility"
+    namespace = "com.clawbot.ai.accessibility"
     compileSdk = 37
 
     defaultConfig {

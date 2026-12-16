@@ -36,13 +36,13 @@ FLUTTER_ROOT="$flutter_root" \
     ./gradlew --no-daemon :app:assembleProductionStandardRelease \
     -Ptarget=lib/main_standard.dart \
     -POOB_BUNDLE_LLMTHU_PROVIDER=1 \
-    -POMNI_RELEASE_STORE_FILE="${OMNI_RELEASE_STORE_FILE:-$HOME/.android/debug.keystore}" \
-    -POMNI_RELEASE_STORE_PWD="${OMNI_RELEASE_STORE_PWD:-android}" \
-    -POMNI_RELEASE_KEY_ALIAS="${OMNI_RELEASE_KEY_ALIAS:-androiddebugkey}" \
-    -POMNI_RELEASE_KEY_PWD="${OMNI_RELEASE_KEY_PWD:-android}"
+    -PCLAWBOT_RELEASE_STORE_FILE="${CLAWBOT_RELEASE_STORE_FILE:-$HOME/.android/debug.keystore}" \
+    -PCLAWBOT_RELEASE_STORE_PWD="${CLAWBOT_RELEASE_STORE_PWD:-android}" \
+    -PCLAWBOT_RELEASE_KEY_ALIAS="${CLAWBOT_RELEASE_KEY_ALIAS:-androiddebugkey}" \
+    -PCLAWBOT_RELEASE_KEY_PWD="${CLAWBOT_RELEASE_KEY_PWD:-android}"
 
 adb -s "$device_serial" install -r "$apk_path"
-adb -s "$device_serial" shell am force-stop cn.com.omnimind.bot
-adb -s "$device_serial" shell monkey -p cn.com.omnimind.bot 1 >/dev/null
+adb -s "$device_serial" shell am force-stop com.clawbot.ai
+adb -s "$device_serial" shell monkey -p com.clawbot.ai 1 >/dev/null
 
 echo "Installed the LLMTHU-enabled release APK on $device_serial."

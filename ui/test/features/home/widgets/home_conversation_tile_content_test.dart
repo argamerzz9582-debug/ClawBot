@@ -9,7 +9,7 @@ import 'package:ui/features/home/widgets/home_conversation_avatar_colors.dart';
 import 'package:ui/l10n/generated/app_localizations.dart';
 import 'package:ui/models/conversation_model.dart';
 import 'package:ui/theme/app_theme.dart';
-import 'package:ui/theme/omni_theme_palette.dart';
+import 'package:ui/theme/clawbot_theme_palette.dart';
 import 'package:ui/widgets/agent_brand_icon.dart';
 import 'package:ui/widgets/agent_avatar.dart';
 
@@ -41,7 +41,7 @@ ConversationModel _conversation({
 Widget _app({
   required Widget child,
   bool dark = false,
-  Locale locale = const Locale('zh'),
+  Locale locale = const Locale('en'),
   double scale = 1,
 }) => MaterialApp(
   theme: dark ? AppTheme.darkTheme : AppTheme.lightTheme,
@@ -113,7 +113,7 @@ void main() {
           ),
         );
         await tester.pumpAndSettle();
-        final palette = dark ? OmniThemePalette.dark : OmniThemePalette.light;
+        final palette = dark ? ClawBotThemePalette.dark : ClawBotThemePalette.light;
         final title = tester.element(find.text('标题'));
         final titleStyle = DefaultTextStyle.of(title).style;
         expect(titleStyle.fontSize, 16);
@@ -171,7 +171,7 @@ void main() {
     },
   );
 
-  for (final locale in [const Locale('zh'), const Locale('en')]) {
+  for (final locale in [const Locale('en'), const Locale('en')]) {
     for (final hasMessages in [false, true]) {
       testWidgets(
         'missing preview uses localized metadata fallback $locale messages=$hasMessages',
@@ -267,7 +267,7 @@ void main() {
     });
   }
 
-  testWidgets('legacy conversations retain the editable Xiaowan identity', (
+  testWidgets('legacy conversations retain the editable ClawBot identity', (
     tester,
   ) async {
     await tester.pumpWidget(
@@ -284,7 +284,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(
       tester.widget<AgentBrandIcon>(find.byType(AgentBrandIcon)).agentId,
-      'xiaowan-acp',
+      'clawbot-acp',
     );
     final image = tester.widget<Image>(find.byType(Image));
     expect(
@@ -432,7 +432,7 @@ void main() {
   });
 
   testWidgets('dates follow Chinese and English locale', (tester) async {
-    for (final locale in [const Locale('zh'), const Locale('en')]) {
+    for (final locale in [const Locale('en'), const Locale('en')]) {
       await tester.pumpWidget(
         _app(
           locale: locale,

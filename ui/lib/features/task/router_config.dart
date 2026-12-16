@@ -1,10 +1,10 @@
 import 'package:go_router/go_router.dart';
-import 'pages/execution_history/omniflow_execution_center_page.dart';
+import 'pages/execution_history/clawbot_flow_execution_center_page.dart';
 import 'pages/execution_history/run_log_detail_page.dart';
 import 'pages/scheduled_tasks/scheduled_task_list_page.dart';
 import 'pages/usage_statistics/usage_statistics_page.dart';
 
-/// Task模块路由配置
+/// Task module routing configuration
 List<GoRoute> taskRoutes = [
   GoRoute(
     path: '/task/execution_history',
@@ -12,7 +12,7 @@ List<GoRoute> taskRoutes = [
     builder: (context, state) => const UsageStatisticsPage(),
   ),
 
-  // 定时任务列表页
+  // Timed Tasks List Page
   GoRoute(
     path: '/task/scheduled_tasks',
     name: 'task/scheduled_tasks',
@@ -20,9 +20,9 @@ List<GoRoute> taskRoutes = [
         ScheduledTaskListPage(initialTab: state.uri.queryParameters['tab']),
   ),
   GoRoute(
-    path: '/task/omniflow',
-    name: 'task/omniflow',
-    builder: (context, state) => OmniFlowExecutionCenterPage(
+    path: '/task/clawbot_flow',
+    name: 'task/clawbot_flow',
+    builder: (context, state) => ClawBotFlowExecutionCenterPage(
       initialTab: state.uri.queryParameters['tab'],
       initialFunctionId: state.uri.queryParameters['functionId'],
     ),
@@ -30,7 +30,7 @@ List<GoRoute> taskRoutes = [
   GoRoute(
     path: '/task/run_logs',
     name: 'task/run_logs',
-    redirect: (context, state) => '/task/omniflow?tab=run_logs',
+    redirect: (context, state) => '/task/clawbot_flow?tab=run_logs',
   ),
   GoRoute(
     path: '/task/run_log/:runId',

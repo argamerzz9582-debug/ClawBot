@@ -3,41 +3,41 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:ui/widgets/flclash/popup.dart';
 
-/// 横向定位策略。
+//Horizontal positioning strategy.
 enum GlassPopupHorizontalPlacement {
-  /// 默认：popup 边缘对齐 anchor 边缘。
-  /// anchor 在屏幕右半边 → popup 右边对齐 anchor 右边；
-  /// anchor 在屏幕左半边 → popup 左边对齐 anchor 左边。
-  /// 适合按钮触发的下拉菜单（Agent 模型、权限、灵动岛 model selector 等）。
+  /// Default: popup edges align the anchor edges.
+  /// anchor on the right side of the screen → popup right aligned to the right of the anchor;
+  /// anchor On the left half of the screen → popup to the left of the alignment anchor left.
+  /// A drop-down menu for button triggers (Agent model, permissions, smart island model selector, etc.).
   edgeAlign,
 
-  /// popup 横向中心对齐 anchor 中心。
-  /// 适合"点哪里弹哪里"的 context menu —— 长按消息气泡。
-  /// 这样 popup 的顶边中点正好在触点下方,不会再"拐到触点左边"。
+  /// popup The horizontal center aligns the anchor center.
+  /// Suitable for the context menu of "Where to Pump" - Long press the message bubble.
+  /// So the midpoint of the top side of the popup is just below the contact point, and it will no longer "turn to the left of the contact".
   centerOnAnchor,
 
-  /// popup 横向居中在屏幕。
-  /// 适合 popup 宽度远大于 trigger 的场景 —— 终端环境变量卡片 (340 宽,
-  /// 但触发按钮只有 24 宽)，按 anchor 对齐会让 popup 几乎横跨整个屏幕、
-  /// 视觉上看不出来跟按钮有任何关系。居中后变成"贴着输入栏的居中卡片"。
+  /// popup Horizontal censored on the screen.
+  /// Suitable for scenes where the width of the popup is much larger than the trigger - Terminal environment variable card (340 wide,
+  /// But the trigger button is only 24 wide, and aligning the anchor will make the popup almost across the entire screen,
+  //Visually, it doesn't matter to the button. Then become "the central card with the input bar".
   centerOnScreen,
 }
 
-/// 给 OverlayEntry 场景用的 popup 包装：复用 [GlassPopupRoute] 的定位
-/// 算法和 FlClash 源控件变形动画，但不走 [Navigator]。
+/// Popup packaging for OverlayEntry scenes: Repositioning of [GlassPopupRoute]
+/// Algorithms and FlClash source control deformation animations, but not [Navigator].
 ///
-/// 为什么不走 Navigator：在输入框聚焦+软键盘弹起时打开菜单，[Navigator.push] →
-/// [ModalRoute.didPush] 会调 `setFirstFocus` 把焦点从 TextField 抢到 popup 的
-/// FocusScope 上，TextField 失焦 → 软键盘塌陷 → 输入栏下沉 → popup 锚点
-/// (popup 弹出瞬间按按钮屏幕坐标算出来的 [Rect]) 就停在"原来高位置"和按钮错开。
-/// 这里关键的坑是 `ModalRoute.didPush` 里的判断条件是
-/// `navigator.widget.requestFocus`(Navigator 的)，**不是** Route 的——
-/// 所以给 [PopupRoute] 传 `requestFocus: false` 没用。只能彻底跳过 Navigator。
+/// Why not go Navigator: Open the menu when the input box is focused + soft keyboard is played, [Navigator.push] →
+/// [ModalRoute.didPush] will adjust `setFirstFocus` to grab the focus from TextField to popup
+/// On the FocusScope, TextField is out of focus → Soft keyboard collapse → Input field sinks → popup anchor
+/// (popup pop-up moment press the button screen coordinates calculated [Rect]) stop at the "original high position" and the button staggered.
+/// The key pit here is the judgment condition in `ModalRoute.didPush`
+/// `navigator.widget.requestFocus`(from Navigator),**Not** The Route –
+/// So it's no use passing `requestFocus: false` to [PopupRoute]. You can only skip the Navigator completely.
 ///
-/// 用法：把这个 widget 放进 [OverlayEntry]，传一个
-/// `GlobalKey<GlassPopupOverlayContentState>`。选完之后调
-/// [GlassPopupOverlayContentState.playReverse] 播完收起动画再把 entry 从
-/// overlay 里 `remove()`。
+/// Usage: Put this widget into [OverlayEntry] and pass one
+/// `GlobalKey<GlassPopupOverlayContentState>`.Adjust after the selection.
+/// [GlassPopupOverlayContentState.playReverse] After the animation is sold and then entry
+//Overlay in `remove()`.
 class GlassPopupOverlayContent extends StatefulWidget {
   const GlassPopupOverlayContent({
     super.key,
@@ -126,8 +126,8 @@ class GlassPopupOverlayContentState extends State<GlassPopupOverlayContent>
     super.dispose();
   }
 
-  /// 触发收起动画。返回的 [Future] 在动画完成时 resolve；调用方应该接着把外层
-  /// [OverlayEntry] 从 [Overlay] 中 `remove()`。
+  /// Trigger the collection animation. Returns [Future] resolve when the animation is complete; the caller should then put the outer layer.
+  /// [OverlayEntry] from [Overlay] `remove()`.
   Future<void> playReverse() async {
     if (!mounted) return;
     _closing = true;
@@ -138,7 +138,7 @@ class GlassPopupOverlayContentState extends State<GlassPopupOverlayContent>
       }
       await FlClashPopupMotion.close(_controller, duration: _reverseDuration);
     } on TickerCanceled {
-      // 收起途中被 dispose,正常退出。
+      // On the way to the removal is disposed, exit normally.
     }
   }
 
@@ -172,7 +172,7 @@ class GlassPopupOverlayContentState extends State<GlassPopupOverlayContent>
   }
 }
 
-/// 锚点弹层的统一入口；保留旧 API 名称，面板外观由调用方提供。
+/// A unified entrance to the anchor-point layer; retain the old API name, and the panel appearance is provided by the caller.
 ///
 /// List menus use the same paint-only spring, blur and return-to-source renderer
 /// as FlClashPopupBox. Adjacent tooltips and editor cards remain available through
@@ -201,8 +201,8 @@ Future<T?> showGlassPopup<T>({
   String? barrierLabel,
   RouteSettings? routeSettings,
 
-  /// 设置为 true 时不播放展开/收起动画——直接瞬间出现 / 瞬间消失。
-  /// 用于长按消息气泡这类"系统级 context menu"——动画反而显得拖沓。
+  /// Set to true without playing the expansion/receipt animation – Instantly appear/ instantly disappear.
+  /// For "system-level context menus" such as long-click message bubbles - the animation instead appears to be dragging.
   bool instant = false,
 }) {
   final navigator = Navigator.of(context, rootNavigator: useRootNavigator);
@@ -244,7 +244,7 @@ Future<T?> showGlassPopup<T>({
   return source == null ? result : route.completed.then((_) => result);
 }
 
-/// `showGlassPopup` 内部使用的自定义 [PopupRoute]。
+/// `showGlassPopup` Customize [PopupRoute] for internal use.
 class GlassPopupRoute<T> extends PopupRoute<T> {
   GlassPopupRoute({
     required this.anchor,
@@ -330,15 +330,15 @@ class GlassPopupRoute<T> extends PopupRoute<T> {
     final overlay = navigator?.overlay?.context.findRenderObject();
     final resolvedAnchor =
         source?.rectIn(overlay is RenderBox ? overlay : null) ?? anchor;
-    // 关键：这里**绝对不能**再套一层 `SafeArea`。anchor 是用
-    // `Overlay.context.findRenderObject()` 取的全屏坐标；SafeArea 会把子节点的
-    // 坐标系压成"安全区内的局部坐标"，再让 `CustomSingleChildLayout` 把 popup
-    // 按局部坐标摆——结果 popup 在屏幕上的实际 Y 多出一整段 notch / 状态栏的高
-    // (iPhone 上 ~47px)。视觉上就是"点哪里 popup 都跑到下面老远"。
+    // The key: here **Absolutely not**. set another layer `SafeArea`. The anchor is used.
+    // `Overlay.context.findRenderObject()` Full-screen coordinates taken; safeArea will take the child node
+    // The coordinate system is pressed into the "local coordinates in the safety zone", and then let `CustomSingleChildLayout` pup be popup.
+    // By local coordinates – the result is popup The actual Y on the screen adds a whole section of notch / the height of the status bar
+    // (iPhone on ~47px). Visually, "popps everywhere run down the distance."
     //
-    // SafeArea 本来就是多余的：[_GlassPopupLayoutDelegate] 已经在 usableTop /
-    // usableBottom 里减掉了 mediaPadding，popup 不会被 notch / 底部 home indicator
-    // 盖到。
+    // SafeArea is superfluous: [_GlassPopupLayoutDelegate] is already in usableTop
+    // usableBottom is reduced in mediaPadding, popup will not be notch / bottom home indicator
+    // Covered.
     return CustomSingleChildLayout(
       delegate: _GlassPopupLayoutDelegate(
         anchor: placementAnchor ?? resolvedAnchor,
@@ -363,9 +363,9 @@ class GlassPopupRoute<T> extends PopupRoute<T> {
     );
   }
 
-  /// 动画已经在 [buildPage] 内部紧贴 popup 实施——这里直接透传即可。
-  /// 注意：如果在这里再套一层 transition 会导致 clip 包到整个 page 上,
-  /// clip rect 变成相对屏幕计算,popup 又会"咔一下"瞬间冒出来。
+  /// Animations are already implemented inside [buildPage] close to the popup – it can be transmitted directly here.
+  //Note: If you put another layer of transition here, it will cause the clip package to the entire page,
+  /// clip rect becomes a relative screen calculation, and popup will pop up in an instant.
   @override
   Widget buildTransitions(
     BuildContext context,
@@ -445,14 +445,14 @@ class _GlassPopupLayoutDelegate extends SingleChildLayoutDelegate {
     double x;
     switch (horizontalPlacement) {
       case GlassPopupHorizontalPlacement.centerOnAnchor:
-        // 触点居中 — popup 顶边中点对齐 anchor 中心
+        // Central contact — popup midpoint alignment anchor center
         x = anchor.center.dx - childSize.width / 2;
       case GlassPopupHorizontalPlacement.centerOnScreen:
         // Center in the usable window, including a docked keyboard or an
         // asymmetric display cutout on a landscape tablet.
         x = (usableLeft + usableRight - childSize.width) / 2;
       case GlassPopupHorizontalPlacement.edgeAlign:
-        // 默认 — anchor 边对齐
+        // Default — anchor side alignment
         final anchorOnRight = anchor.center.dx > (usableLeft + usableRight) / 2;
         if (anchorOnRight) {
           x = anchor.right - childSize.width;
@@ -485,11 +485,11 @@ class _GlassPopupLayoutDelegate extends SingleChildLayoutDelegate {
   }
 }
 
-/// 读取仍处于活动树中的 context 对应的 render object。
+/// Read the render object corresponding to the context that is still in the active tree.
 ///
-/// 页面切换时，旧页面的 State 可能还 mounted，但它的 Element 已经进入
-/// inactive 状态。此时直接调用 `findRenderObject()` 会在 debug/profile 设备
-/// 上触发 Flutter 断言，尤其容易发生在 post-frame 的弹窗锚点测量中。
+/// When the page is switched, the state of the old page may still be mounted, but its Element has entered
+//The inactive state. At this point, call `findRenderObject()` directly on the debug/profile device
+/// trigger Flutter assertion, especially easy to occur in post-frame pop-up anchor point measurements.
 bool isActiveBuildContext(BuildContext? context) {
   if (context == null || !context.mounted) {
     return false;
@@ -520,8 +520,8 @@ RenderObject? findActiveRenderObject(BuildContext? context) {
   }
 }
 
-/// 从 [BuildContext] 对应的 [RenderBox] 中提取 anchor 矩形（overlay 坐标系）。
-/// 调用前请确保 widget 已经完成 layout（`hasSize == true`）。
+/// Extract the anchor rectangle (overlay coordinate system) from [BuildContext] corresponding to [RenderBox].
+//Make sure the widget has finished layout(`hasSize == true`) before calling.
 Rect? glassPopupAnchorFromContext(BuildContext anchorContext) {
   if (!isActiveBuildContext(anchorContext)) {
     return null;
@@ -606,7 +606,7 @@ List<Rect> glassPopupInputLabelRects(
   ];
 }
 
-/// 从全局坐标点构造一个零宽零高的 anchor 矩形（用于触点弹出，如长按消息气泡）。
+/// Construct a zero-width-high anchor rectangle from the global coordinate point (for contact pop-ups, such as long-squeezing message bubbles).
 Rect? glassPopupAnchorFromGlobalPosition(
   BuildContext context,
   Offset globalPosition,
@@ -621,25 +621,25 @@ Rect? glassPopupAnchorFromGlobalPosition(
   return Rect.fromLTWH(local.dx, local.dy, 0, 0);
 }
 
-/// 把 [GlassPopupOverlayContent] 打包成"开箱即用"的 [OverlayEntry] popup —— 一行
-/// 调用就能拿到一份覆盖完整生命周期的 popup:
-///   - 透明 [Material] 祖先(避免子树 [Text] 回落到 debug fallback 样式: 黄色
-///     下划线 + 红色波浪);
-///   - [BackButtonListener] 接管系统返回(可选);
-///   - [DismissOverlayOnKeyboardHide] 处理"软键盘弹起时返回手势被 IME 吃一击,
-///     Flutter 收不到 back"的特殊路径(可选);
-///   - [Positioned.fill] tap-outside 兜底关闭(可选);
-///   - [GlassPopupOverlayContent.playReverse] 收起动画 + [OverlayEntry.remove]
-///     的清理时序(共享关闭 Future 防重入)。
+/// Pack [GlassPopupOverlayContent] into an "OverlayEntry] popup -- one line
+//The call will get a popup that covers the entire life cycle:
+///- Transparent [Material] Ancestor (Avoid Subtree [Text] Fall Back to debug fallback Style: Yellow
+/// Underlining + red waves);
+///- [BackButtonListener] Take over the system to return (optional);
+///- [DismissOverlayOnKeyboardHide] Handles "Soft keyboard when the return gesture is hit by IME,
+/// Flutter A special path that does not receive "back" (optional);
+///- [Positioned.fill] tap-outside (optional)
+/// - [GlassPopupOverlayContent.playReverse] Retise the animation + [OverlayEntry.remove]
+/// The cleanup timing (shared off Future anti-reheading).
 ///
-/// 返回 [OverlayGlassPopupHandle]:
-///   - `await handle.future` 拿到 [dismiss] 携带的返回值;
-///   - `handle.dismiss([result])` 主动关闭(走 [playReverse]);
-///   - `handle.isOpen` 查当前是否还在显示。
+/// Return to [OverlayGlassPopupHandle]:
+///- `await handle.future` to get the return value of [dismiss] carried;
+/// - `handle.dismiss([result])` Actively close (go [playReverse]);
+/// - `handle.isOpen` Check if it is still being shown.
 ///
-/// 为什么不能走 [showGlassPopup] / [Navigator.push]: 见 [GlassPopupOverlayContent]
-/// 文档 —— 软键盘弹起时 push route 会调 `setFirstFocus` 抢走 TextField 焦点 → IME
-/// 塌陷 → 输入栏下沉 → popup 锚点错位。挂 Overlay 是唯一干净的绕道。
+/// Why not go. [showGlassPopup] / [Navigator.push]: See [GlassPopupOverlayContent]
+/// Documentation - push route when the soft keyboard is shot, adjust `setFirstFocus` to steal the TextField focus → IME
+/// Collapse → Input field sinks → popup anchor is misplaced. Overlay is the only clean detour.
 class OverlayGlassPopupHandle<T> {
   OverlayGlassPopupHandle._();
 
@@ -654,24 +654,24 @@ class OverlayGlassPopupHandle<T> {
   FlClashPopupSourceLease? _source;
   bool _keepOpenOnNextKeyboardHide = false;
 
-  /// 等待 dismiss 携带的返回值。被取消(tap-outside / back / keyboard hide /
-  /// 调用方主动 dismiss 不传 result) 时 resolve 为 `null`。
+  /// Wait for the return value carried by the syclip. Tap-outside / back / keyboard hide /
+  /// resolve when the caller actively disped does not pass result) resolves to `null`.
   Future<T?> get future => _completer.future;
 
   /// Completes after the reverse animation and source restoration, including
   /// when another caller already requested dismissal.
   Future<void> get closed => _closed.future;
 
-  /// popup 是否还挂在 overlay 上(尚未走完关闭动画 + remove)。
+  ///popup is still hanging on overlay (not yet finished closing the animation + remove).
   bool get isOpen => _entry != null;
 
-  /// 标记"接下来的这一次键盘隐藏不要关 popup"——豁免一次性。典型用法:popup 内部
-  /// 有搜索框,用户按软键盘的"确定"提交搜索时主动 unfocus,IME 会塌陷,但我们
-  /// 希望 popup 还留着展示搜索结果。调用方先打开这个标志再 unfocus 即可。
+  /// Mark "Next This Time the Keyboard Hides Don't Turn on Popup" - Exemption is one-time. Typical usage: popup interior
+  /// There is a search box, the user presses the "OK" on the soft keyboard to submit the active unfocus, IME will collapse, but we
+  //I hope popup still has search results. The caller can open the flag before unfocus.
   ///
-  /// 内部由 [showOverlayGlassPopup] 在挂的 [DismissOverlayOnKeyboardHide] 上
-  /// 通过 [_consumeKeepOpenForNextKeyboardHide] 消费,消费完即复位,下一次键盘
-  /// 隐藏(如系统返回手势先关 IME) 仍然会正常关 popup。
+  //Internally by [showOverlayGlassPopup] On the [DismissOverlayOnKeyboardHide]
+  /// With [_consumeKeepOpenForNextKeyboardHide] consumption, the consumption is reset, the next keyboard
+  /// Hide (if the system returns the gesture first to turn off IME) will still turn off popup normally.
   void keepOpenOnNextKeyboardHide() {
     _keepOpenOnNextKeyboardHide = true;
   }
@@ -684,10 +684,10 @@ class OverlayGlassPopupHandle<T> {
     return false;
   }
 
-  /// 主动关闭 popup。重复调用返回同一个 Future，均等待收起和源控件恢复。
+  /// Actively close the popup. Repeated calls return the same Future, all waiting for the recess and source control recovery.
   ///
-  /// 时序: complete future(让 [future] 的 await 立刻 resolve,UI 后续逻辑可以并行
-  /// 起跑) → await playReverse 走完收起动画 → 从 overlay 摘除 entry。
+  //Time series: complete future (so that the await of [future] resolves immediately, UI Subsequent logic can be parallel
+  /// Start) → await playReverse Walk to close the animation → Remove the entry from overlay.
   Future<void> dismiss([T? result]) =>
       _dismissFuture ??= _performDismiss(result);
 
@@ -735,7 +735,7 @@ class _OverlayGlassPopupPopEntry extends PopEntry<Object?> {
   }
 }
 
-/// 见 [OverlayGlassPopupHandle] 类的文档。
+/// See the documentation for the [OverlayGlassPopupHandle] class.
 OverlayGlassPopupHandle<T> showOverlayGlassPopup<T>({
   required BuildContext context,
   BuildContext? sourceContext,
@@ -800,9 +800,9 @@ OverlayGlassPopupHandle<T> showOverlayGlassPopup<T>({
       );
       if (dismissOnKeyboardHide) {
         tree = DismissOverlayOnKeyboardHide(
-          // popup 内有搜索框时,调用方按下软键盘"确定"会先调
-          // [OverlayGlassPopupHandle.keepOpenOnNextKeyboardHide] 然后 unfocus,
-          // IME 塌陷的这一次会被这里"消费豁免",popup 保留可见。
+          // When there is a search box in the popup, the caller presses the soft keyboard to "determine" and call it first.
+          // [OverlayGlassPopupHandle.keepOpenOnNextKeyboardHide] And then unfocus,
+          // This time, the IME collapse will be "consumption exemption" here, popup is left to be seen.
           shouldDismissOnKeyboardHide: () =>
               !handle._consumeKeepOpenForNextKeyboardHide(),
           onKeyboardHide: () => unawaited(handle.dismiss()),
@@ -841,12 +841,12 @@ OverlayGlassPopupHandle<T> showOverlayGlassPopup<T>({
   return handle;
 }
 
-/// 监听 [MediaQuery.viewInsetsOf] 的底部 inset。键盘从可见变成不可见时 (典型场景:
-/// Android 系统返回手势在键盘弹起状态下先被平台吃掉一击,只关键盘不传到 Flutter,
-/// popup 留在原地;还有 home/外部应用切走) 调一次 [onKeyboardHide]。
+/// List the bottom inset of [MediaQuery.viewInsetsOf]. When the keyboard is changed from visible to invisible (typical scenario:
+/// Android The system returns the gesture that is first eaten by the platform in the keyboard play state, and only the key disk does not reach Flutter.
+/// popup stay in place; there is also home/external application cut) to adjust once [onKeyboardHide].
 ///
-/// 用法:挂在 OverlayEntry 里包住 popup 内容。这样一次系统返回就能把键盘和
-/// popup 一起收掉,符合"输入框聚焦+popup 打开→返回→什么都没了"的直觉。
+/// Usage: Hang in OverlayEntry to wrap up the popup content. In this way, the system can return once and can put the keyboard and
+///popup together, in line with the "input box focusing + popup open → return → nothing" intuition.
 class DismissOverlayOnKeyboardHide extends StatefulWidget {
   const DismissOverlayOnKeyboardHide({
     super.key,
@@ -858,12 +858,12 @@ class DismissOverlayOnKeyboardHide extends StatefulWidget {
   final VoidCallback onKeyboardHide;
   final Widget child;
 
-  /// 可选谓词。返回 `false` 时本次键盘隐藏不触发 [onKeyboardHide],但 `_firedOnce`
-  /// 仍标记为已触发——也就是说"这一次豁免"是把这次键盘隐藏整个跳过去,而不是
-  /// 推迟到下次键盘再落时补触发。
+  /// Optional predicates. Returns `false` when the keyboard is hidden does not trigger [onKeyboardHide], but `_firedOnce`
+  /// Still marked as triggered – that is, the "this time exemption" is to hide the entire keyboard from the past, rather than
+  /// Delay the next keyboard to stop the trigger.
   ///
-  /// 典型用法:popup 内嵌搜索框,按软键盘"确定"主动 unfocus 时希望保留 popup;
-  /// 由调用方提前打开一次性豁免标志位,这里就会读到 `false`、跳过本次 dismiss。
+  //Typical usage: popup embeds the search box, and if you want to keep popup by pressing the soft keyboard to "determine" the active unfocus;
+  /// Open the one-time exemption flag bit in advance by the caller, and here you will read `false` and skip this spect.
   final bool Function()? shouldDismissOnKeyboardHide;
 
   @override
@@ -873,12 +873,12 @@ class DismissOverlayOnKeyboardHide extends StatefulWidget {
 
 class _DismissOverlayOnKeyboardHideState
     extends State<DismissOverlayOnKeyboardHide> {
-  /// 要把 peak 视作"键盘是真的弹起过",最小高度;<50dp 通常是 nav bar / 手势
-  /// gutter 之类的固定 inset,不算键盘。
+  /// to see peak as "the keyboard is really bounced", the minimum height; <50dp is usually a nav bar/gesture
+  //A fixed inset such as a gutter is not a keyboard.
   static const double _kKeyboardPeakMinimum = 50.0;
 
-  /// 已经看到的最大 viewInsets.bottom。键盘高度可能随键盘类型(文本/表情/语音)
-  /// 变化,我们只把"曾经达到过的最高值"当作 peak,避免切换布局时误触发收起。
+  /// The largest viewInsets.bottom has been seen. Keyboard height may be associated with keyboard type (text/emoji/voice)
+  ///Change, we only use "the highest value that has ever been reached" as a peak, to avoid changing the layout when the wrong trigger to close.
   double _peakInset = 0;
   bool _firedOnce = false;
 
@@ -886,9 +886,9 @@ class _DismissOverlayOnKeyboardHideState
   void didChangeDependencies() {
     super.didChangeDependencies();
     final bottomInset = MediaQuery.viewInsetsOf(context).bottom;
-    // 键盘从未弹起(或已经完全收起)时把 peak/firedOnce 复位。否则:用户打开 popup
-    // → 键盘弹一次塌一次 → _firedOnce 永远停在 true → 此后键盘再弹起再收起,
-    // 这个 widget 不会再触发 dismiss,Overlay 看起来"豁免错了次"。
+    // The keyboard is never played (or has been completely closed). peak/firedOnce Re-established. Otherwise, the user opens the popup.
+    // → Keyboard bomb once collapsed → _fired once Stopped at true → After that the keyboard bounced and then put it away again,
+    // This widget will no longer trigger the syclid, and Overlay looks "exempted the wrong time".
     if (bottomInset <= 0) {
       _peakInset = 0;
       _firedOnce = false;
@@ -897,26 +897,26 @@ class _DismissOverlayOnKeyboardHideState
     if (bottomInset > _peakInset) {
       _peakInset = bottomInset;
     }
-    // 关键时序:Android 的 IME hide 是动画的(~250ms),如果等 viewInsets.bottom
-    // 全部跌到 0 再触发收起 popup,popup 的反向动画(220ms)就要排在 IME 动画
-    // 之后跑,用户看到的延迟 ≈ 250+220 ms,popup 卡顿明显。改为检测"开始下落"
-    // 的瞬间(从 peak 跌掉 ≥ 10%),触发 popup 反向动画并行跑——这样 IME 动画
-    // 跑完时 popup 也几乎同时消失。
+    // Key timing: Android of IME hide is animated (~250ms), if waiting viewInsets.bottom
+    // All fall to 0 and then trigger popup, popup reverse animation (220ms) will be ranked in the IME animation
+    // After running, the user sees the delay ≈ 250+220 ms, popup Caton obvious. Change to "Starting the Stand"
+    // Moments (falling from peak ≥ 10%) trigger popup reverse animation parallel run – this is the IME animation
+    // At the end of the run, the popup disappears almost at the same time.
     //
-    // 阈值 10% 而不是固定像素,是因为 PJD110/ColorOS 的 viewPadding 在静稳态
-    // 也会有亚像素抖动(见 composer-keyboard-debug-rig 笔记),百分比阈值
-    // 对噪声更稳健;peak 必须 ≥ 50dp 进一步保证是真键盘弹起过。
+    // The threshold is 10% instead of a fixed pixel because PJD110/ColorOS's viewPadding In a calm state.
+    // There will also be sub-pixel shake (see composer-keyboard-debug-rig notes), percentage threshold
+    // More robust noise; peak must ≥ 50dp further guarantee that the real keyboard has been bounced.
     if (!_firedOnce &&
         _peakInset > _kKeyboardPeakMinimum &&
         bottomInset < _peakInset * 0.9) {
       _firedOnce = true;
-      // 豁免本次键盘隐藏:谓词返回 false 就跳过整个 dismiss 路径,_firedOnce
-      // 仍保持 true 直到下次键盘从无到有再 reset。
+      // Exempt this keyboard hidden: the predicate returns false and skips the entire swaster path, _firedOnce
+      // Keep true until the next time the keyboard is reset from scratch.
       if (widget.shouldDismissOnKeyboardHide?.call() == false) {
         return;
       }
-      // 不能在 didChangeDependencies 同步调 callback——callback 可能 setState,
-      // 而本帧正在 build。延到下一帧。
+      // Can not synchronize callback in didChangeDependencies - callback may be setState,
+      // This frame is building. Delayed to the next frame.
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (mounted) widget.onKeyboardHide();
       });

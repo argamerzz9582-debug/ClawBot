@@ -14,7 +14,7 @@ function sourcePath(relativePath) {
 }
 
 test("setup inventory and package installation share the installation budget", async () => {
-  const content = await source("app/src/main/java/cn/com/omnimind/bot/terminal/EmbeddedTerminalSetupManager.kt");
+  const content = await source("app/src/main/java/com/clawbot/ai/terminal/EmbeddedTerminalSetupManager.kt");
   const inventory = content.slice(content.indexOf("suspend fun getPackageInventory("),
     content.indexOf("suspend fun installPackages("));
   assert.match(inventory, /timeoutMs = SETUP_COMMAND_TIMEOUT_MS/);
@@ -25,7 +25,7 @@ test("setup inventory and package installation share the installation budget", a
 });
 
 test("editing Harness configuration never restarts active sessions or reuses a stale launch snapshot", async () => {
-  const content = await source("app/src/main/java/cn/com/omnimind/bot/agent/runtime/AgentRuntimeManager.kt");
+  const content = await source("app/src/main/java/com/clawbot/ai/agent/runtime/AgentRuntimeManager.kt");
   const writes = content.slice(content.indexOf("private suspend fun writeAgentConfig("),
     content.indexOf("private fun validateExpectedConfigRevision("));
   assert.doesNotMatch(writes, /\.disconnect\(|clearActiveTurnsForAgent\(/);
@@ -35,17 +35,17 @@ test("editing Harness configuration never restarts active sessions or reuses a s
   assert.match(writes, /recordAgentConfigRevision/);
 });
 
-test("Xiaowan session startup uses the Provider cache and restores session-owned selection", async () => {
-  const content = await source("app/src/main/java/cn/com/omnimind/bot/agent/XiaowanAcpConnection.kt");
+test("ClawBot session startup uses the Provider cache and restores session-owned selection", async () => {
+  const content = await source("app/src/main/java/com/clawbot/ai/agent/runtime/ClawBotAcpConnection.kt");
   const startup = content.slice(
-    content.indexOf("private suspend fun loadXiaowanModels()"),
+    content.indexOf("private suspend fun loadClawBotModels()"),
     content.indexOf("private fun hasUsableSharedProviderBinding"),
   );
   assert.match(startup, /ModelProviderConfigStore\.cachedModels/);
   assert.doesNotMatch(startup, /fetchProviderModels|fetchAgentProviderModels|refreshAndGetModels/);
   const refresh = content.slice(content.indexOf("suspend fun refreshModels()"), content.indexOf("override val configOptions"));
   assert.match(refresh, /fetchAgentProviderModels\(\s*providerProfile, forceRefresh = true/);
-  const manager = await source("app/src/main/java/cn/com/omnimind/bot/agent/runtime/AgentRuntimeManager.kt");
+  const manager = await source("app/src/main/java/com/clawbot/ai/agent/runtime/AgentRuntimeManager.kt");
   const fetch = manager.slice(manager.indexOf("internal suspend fun fetchAgentProviderModels("),
     manager.indexOf("internal fun shouldRouteLocalAcpRequest("));
   assert.match(fetch, /if \(forceRefresh\) PlatformAiProvisioner\.refreshAndGetModels\(\)/);
@@ -56,7 +56,7 @@ test("Xiaowan session startup uses the Provider cache and restores session-owned
 });
 
 test("request forwarding and prompt completion do not invent variants or tool outcomes", async () => {
-  const llm = await source("app/src/main/java/cn/com/omnimind/bot/agent/llm/AgentLlmClient.kt");
+  const llm = await source("app/src/main/java/com/clawbot/ai/agent/AgentLlmClient.kt");
   const reducer = await source("ui/lib/services/agent_event_reducer.dart");
   assert.doesNotMatch(llm, /modelCandidates|StreamRequestVariant|buildRequestVariants/);
   assert.doesNotMatch(reducer, /_markUnfinishedToolCardsInterruptedForTask|_markToolCardsCompleteForTask/);
@@ -64,7 +64,7 @@ test("request forwarding and prompt completion do not invent variants or tool ou
 
 test("file skill and terminal tools never apply application character truncation", async () => {
   for (const file of ["FileToolHandler", "SkillsToolHandler", "TerminalToolHandler", "PrivilegedToolHandler", "SharedHelper"]) {
-    const content = await source(`app/src/main/java/cn/com/omnimind/bot/agent/tool/handlers/${file}.kt`);
+    const content = await source(`app/src/main/java/com/clawbot/ai/agent/tool/handlers/${file}.kt`);
     assert.doesNotMatch(content, /truncateText|truncateTerminalTail/, file);
     if (file === "FileToolHandler") {
       // A caller-selected page size is not destructive output truncation.
@@ -80,8 +80,8 @@ test("file skill and terminal tools never apply application character truncation
 });
 
 test("tool envelopes and user configuration have no host size policy", async () => {
-  const adapter = await source("app/src/main/java/cn/com/omnimind/bot/agent/runtime/AgentEventAdapter.kt");
-  const manager = await source("app/src/main/java/cn/com/omnimind/bot/agent/runtime/AgentRuntimeManager.kt");
+  const adapter = await source("app/src/main/java/com/clawbot/ai/agent/AgentEventAdapter.kt");
+  const manager = await source("app/src/main/java/com/clawbot/ai/agent/runtime/AgentRuntimeManager.kt");
   assert.doesNotMatch(adapter, /compactToolResultContent|outputTruncated|headTail/);
   assert.doesNotMatch(manager, /requireAgentConfigSize|MAX_AGENT_CONFIG_FILE_CHARS/);
 });
@@ -92,7 +92,7 @@ test("Office previews do not discard document content", async () => {
 });
 
 test("orchestrator does not wrap transport failure in a second terminal path", async () => {
-  const content = await source("app/src/main/java/cn/com/omnimind/bot/agent/runtime/AgentOrchestrator.kt");
+  const content = await source("app/src/main/java/com/clawbot/ai/agent/AgentOrchestrator.kt");
   assert.doesNotMatch(content, /TerminalTurnRequestFailure|var terminalError|streamTurnWithTransportPolicy/);
 });
 
@@ -114,11 +114,11 @@ async function dartSources(relativeDirectory) {
 
 test("the active harness, not a conversation-mode policy, supplies Agent tools", async () => {
   const [modePolicy, dispatcher, contracts, registry, orchestrator] = await Promise.all([
-    source("app/src/main/java/cn/com/omnimind/bot/agent/AgentConversationModePolicy.kt"),
-    source("app/src/main/java/cn/com/omnimind/bot/agent/runtime/SubagentDispatcher.kt"),
-    source("app/src/main/java/cn/com/omnimind/bot/agent/runtime/AgentRuntimeContracts.kt"),
-    source("app/src/main/java/cn/com/omnimind/bot/agent/tool/AgentToolRegistry.kt"),
-    source("app/src/main/java/cn/com/omnimind/bot/agent/runtime/AgentOrchestrator.kt"),
+    source("app/src/main/java/com/clawbot/ai/agent/AgentConversationModePolicy.kt"),
+    source("app/src/main/java/com/clawbot/ai/agent/SubagentDispatcher.kt"),
+    source("app/src/main/java/com/clawbot/ai/agent/AgentRuntimeContracts.kt"),
+    source("app/src/main/java/com/clawbot/ai/agent/AgentToolRegistry.kt"),
+    source("app/src/main/java/com/clawbot/ai/agent/AgentOrchestrator.kt"),
   ]);
 
   assert.match(modePolicy, /if \(isChatOnlyMode\(conversationMode\)\) \{\s*return emptyList\(\)\s*\}/);
@@ -131,12 +131,12 @@ test("the active harness, not a conversation-mode policy, supplies Agent tools",
   assert.doesNotMatch(orchestrator, /usesProgressiveDiscovery|activateDiscoveredTools/);
 });
 
-test("installed Skills are not hidden by an OmniBot platform keyword policy", async () => {
+test("installed Skills are not hidden by an ClawBot platform keyword policy", async () => {
   const [handler, skillRuntime, failureHook, systemPrompt] = await Promise.all([
-    source("app/src/main/java/cn/com/omnimind/bot/agent/tool/handlers/SkillsToolHandler.kt"),
-    source("app/src/main/java/cn/com/omnimind/bot/agent/skill/AgentSkillRuntime.kt"),
-    source("app/src/main/java/cn/com/omnimind/bot/agent/skill/SelfImprovingSkillFailureHook.kt"),
-    source("app/src/main/java/cn/com/omnimind/bot/agent/runtime/AgentSystemPrompt.kt"),
+    source("app/src/main/java/com/clawbot/ai/agent/tool/handlers/SkillsToolHandler.kt"),
+    source("app/src/main/java/com/clawbot/ai/agent/AgentSkillRuntime.kt"),
+    source("app/src/main/java/com/clawbot/ai/agent/SelfImprovingSkillFailureHook.kt"),
+    source("app/src/main/java/com/clawbot/ai/agent/AgentSystemPrompt.kt"),
   ]);
 
   assert.doesNotMatch(handler, /SkillCompatibilityChecker|homekit|healthkit|apple-|ios/i);
@@ -147,7 +147,7 @@ test("installed Skills are not hidden by an OmniBot platform keyword policy", as
 
 test("image generation leaves prompt and image capacity to the configured provider", async () => {
   const handler = await source(
-    "app/src/main/java/cn/com/omnimind/bot/agent/tool/handlers/ImageGenerationToolHandler.kt",
+    "app/src/main/java/com/clawbot/ai/agent/tool/handlers/ImageGenerationToolHandler.kt",
   );
 
   assert.doesNotMatch(handler, /MAX_IMAGE_(?:PROMPT|JSON|BYTES)/);
@@ -159,9 +159,9 @@ test("image generation leaves prompt and image capacity to the configured provid
 
 test("platform routes do not add a second request-size policy before the provider", async () => {
   const [mediaProtocol, llmClient, embeddingGateway] = await Promise.all([
-    source("app/src/main/java/cn/com/omnimind/bot/media/PlatformMediaGateway.kt"),
-    source("app/src/main/java/cn/com/omnimind/bot/agent/llm/AgentLlmClient.kt"),
-    source("app/src/main/java/cn/com/omnimind/bot/agent/workspace/memory/PlatformEmbeddingGateway.kt"),
+    source("app/src/main/java/com/clawbot/ai/media/PlatformMediaGateway.kt"),
+    source("app/src/main/java/com/clawbot/ai/agent/AgentLlmClient.kt"),
+    source("app/src/main/java/com/clawbot/ai/agent/PlatformEmbeddingGateway.kt"),
   ]);
 
   assert.doesNotMatch(mediaProtocol, /MAX_PLATFORM_JSON_UTF8_BYTES|request_too_large|发送上限 15/);
@@ -171,8 +171,8 @@ test("platform routes do not add a second request-size policy before the provide
 
 test("provider diagnostics preserve the complete response after credential redaction", async () => {
   const [llmClient, errorSupport] = await Promise.all([
-    source("app/src/main/java/cn/com/omnimind/bot/agent/llm/AgentLlmClient.kt"),
-    source("app/src/main/java/cn/com/omnimind/bot/agent/AgentRuntimeErrorSupport.kt"),
+    source("app/src/main/java/com/clawbot/ai/agent/AgentLlmClient.kt"),
+    source("app/src/main/java/com/clawbot/ai/agent/AgentRuntimeErrorSupport.kt"),
   ]);
 
   assert.doesNotMatch(llmClient, /responseBody\s*=\s*responseBody\?\.take\(4000\)/);
@@ -183,7 +183,7 @@ test("provider diagnostics preserve the complete response after credential redac
 
 test("automatic compaction cannot create a private ACP lifecycle update", async () => {
   const [connection, reducer] = await Promise.all([
-    source("app/src/main/java/cn/com/omnimind/bot/agent/XiaowanAcpConnection.kt"),
+    source("app/src/main/java/com/clawbot/ai/agent/runtime/ClawBotAcpConnection.kt"),
     source("ui/lib/services/agent_event_reducer.dart"),
   ]);
 
@@ -235,7 +235,7 @@ test("a manual retry keeps history and uses the ordinary explicit-send path", as
 
 test("protocol-only skipped tool results do not create fake user-visible tool activity", async () => {
   const orchestrator = await source(
-    "app/src/main/java/cn/com/omnimind/bot/agent/runtime/AgentOrchestrator.kt",
+    "app/src/main/java/com/clawbot/ai/agent/AgentOrchestrator.kt",
   );
   const syntheticResultBlock = orchestrator.slice(
     orchestrator.indexOf("private suspend fun appendSyntheticToolResultMessages"),
@@ -248,7 +248,7 @@ test("protocol-only skipped tool results do not create fake user-visible tool ac
 
 test("the WebChat browser bridge does not impose traversal or collection quotas", async () => {
   const bridge = await source(
-    "app/src/main/java/cn/com/omnimind/bot/webchat/BrowserMirrorService.kt",
+    "app/src/main/java/com/clawbot/ai/webchat/BrowserMirrorService.kt",
   );
 
   assert.match(bridge, /amount = arguments\.readInt\("amount"\)/);
@@ -260,7 +260,7 @@ test("the WebChat browser bridge does not impose traversal or collection quotas"
 
 test("WebChat realtime updates are ordered without a dropping host buffer", async () => {
   const hub = await source(
-    "app/src/main/java/cn/com/omnimind/bot/webchat/RealtimeHub.kt",
+    "app/src/main/java/com/clawbot/ai/webchat/RealtimeHub.kt",
   );
 
   assert.match(hub, /Channel<RealtimeEvent>\(Channel\.UNLIMITED\)/);
@@ -270,9 +270,9 @@ test("WebChat realtime updates are ordered without a dropping host buffer", asyn
 
 test("subagent dispatch accepts one requested task and has no static concurrency ceiling", async () => {
   const [definition, handler, dispatcher] = await Promise.all([
-    source("app/src/main/java/cn/com/omnimind/bot/agent/tool/AgentToolDefinitions.kt"),
-    source("app/src/main/java/cn/com/omnimind/bot/agent/tool/handlers/SubagentToolHandler.kt"),
-    source("app/src/main/java/cn/com/omnimind/bot/agent/runtime/SubagentDispatcher.kt"),
+    source("app/src/main/java/com/clawbot/ai/agent/AgentToolDefinitions.kt"),
+    source("app/src/main/java/com/clawbot/ai/agent/tool/handlers/SubagentToolHandler.kt"),
+    source("app/src/main/java/com/clawbot/ai/agent/SubagentDispatcher.kt"),
   ]);
 
   const subagentDefinition = definition.slice(definition.indexOf("val subagentDispatchTool"));
@@ -308,7 +308,7 @@ test("manual context thresholds remain user-configurable instead of capped by ch
 test("no chat path can reintroduce automatic context compaction or a second turn loop", async () => {
   const [chatSources, orchestrator] = await Promise.all([
     dartSources("ui/lib/features/home/pages/chat"),
-    source("app/src/main/java/cn/com/omnimind/bot/agent/runtime/AgentOrchestrator.kt"),
+    source("app/src/main/java/com/clawbot/ai/agent/AgentOrchestrator.kt"),
   ]);
   const compactionCallers = chatSources
     .filter(({ content }) => content.includes("beginContextCompaction("))
@@ -333,7 +333,7 @@ test("no chat path can reintroduce automatic context compaction or a second turn
 
 test("terminal Agent failures do not use a host retryability guess", async () => {
   const orchestrator = await source(
-    "app/src/main/java/cn/com/omnimind/bot/agent/runtime/AgentOrchestrator.kt",
+    "app/src/main/java/com/clawbot/ai/agent/AgentOrchestrator.kt",
   );
 
   assert.match(orchestrator, /callback\.onError\(message, retryable = true\)/);
@@ -345,8 +345,8 @@ test("terminal Agent failures do not use a host retryability guess", async () =>
 
 test("the local ACP bridge has no private automatic-retry callback or presentation", async () => {
   const [callback, connection] = await Promise.all([
-    source("app/src/main/java/cn/com/omnimind/bot/agent/runtime/AgentModels.kt"),
-    source("app/src/main/java/cn/com/omnimind/bot/agent/XiaowanAcpConnection.kt"),
+    source("app/src/main/java/com/clawbot/ai/agent/AgentModels.kt"),
+    source("app/src/main/java/com/clawbot/ai/agent/runtime/ClawBotAcpConnection.kt"),
   ]);
 
   assert.doesNotMatch(callback, /suspend fun onRetrying\(/);
@@ -356,7 +356,7 @@ test("the local ACP bridge has no private automatic-retry callback or presentati
 
 test("the local Agent loop does not add an unreachable tool batch scheduler", async () => {
   const orchestrator = await source(
-    "app/src/main/java/cn/com/omnimind/bot/agent/runtime/AgentOrchestrator.kt",
+    "app/src/main/java/com/clawbot/ai/agent/AgentOrchestrator.kt",
   );
 
   assert.match(orchestrator, /for \(call in validatedCalls\) \{/);
@@ -366,7 +366,7 @@ test("the local Agent loop does not add an unreachable tool batch scheduler", as
 
 test("native task persistence has no private reasoning-size ceiling", async () => {
   const assistsCoreManager = await source(
-    "app/src/main/java/cn/com/omnimind/bot/manager/AssistsCoreManager.kt",
+    "app/src/main/java/com/clawbot/ai/manager/AssistsCoreManager.kt",
   );
 
   assert.doesNotMatch(
@@ -377,7 +377,7 @@ test("native task persistence has no private reasoning-size ceiling", async () =
 
 test("every persisted history page restores terminal tool and thinking presentation", async () => {
   const repository = await source(
-    "app/src/main/java/cn/com/omnimind/bot/agent/conversation/AgentConversationHistoryRepository.kt",
+    "app/src/main/java/com/clawbot/ai/agent/AgentConversationHistoryRepository.kt",
   );
   const pagedHistory = repository.slice(
     repository.indexOf("suspend fun listConversationMessagesPaged("),
@@ -403,7 +403,7 @@ test("remote session hydration cannot infer or terminate the ACP lifecycle", asy
 
 test("managed Harness installation is explicit and never runs from chat launch", async () => {
   const [runtimeManager, chatPage] = await Promise.all([
-    source("app/src/main/java/cn/com/omnimind/bot/agent/runtime/AgentRuntimeManager.kt"),
+    source("app/src/main/java/com/clawbot/ai/agent/runtime/AgentRuntimeManager.kt"),
     source("ui/lib/features/home/pages/chat/chat_page_agent.dart"),
   ]);
   const launchEnvironment = runtimeManager.slice(
@@ -448,8 +448,8 @@ test("official ACP bridge upgrades remain declarative and require an explicit pr
 
 test("runtime resolves Harness capability from the official profile, not a private agent-id switch", async () => {
   const [adapters, configAdapters] = await Promise.all([
-    source("app/src/main/java/cn/com/omnimind/bot/agent/runtime/AcpHarnessAdapters.kt"),
-    source("app/src/main/java/cn/com/omnimind/bot/agent/runtime/AgentConfigAdapters.kt"),
+    source("app/src/main/java/com/clawbot/ai/agent/runtime/AcpHarnessAdapters.kt"),
+    source("app/src/main/java/com/clawbot/ai/agent/runtime/AgentConfigAdapters.kt"),
   ]);
 
   assert.match(adapters, /fun forProfile\(profile: AcpAgentProfile\)/);
@@ -459,9 +459,9 @@ test("runtime resolves Harness capability from the official profile, not a priva
 
 test("local MCP is declared only through the official ACP session surface", async () => {
   const [adapters, runtimeMcp, localRuntime] = await Promise.all([
-    source("app/src/main/java/cn/com/omnimind/bot/agent/runtime/AcpHarnessAdapters.kt"),
-    source("app/src/main/java/cn/com/omnimind/bot/agent/runtime/AgentRuntimeMcp.kt"),
-    source("app/src/main/java/cn/com/omnimind/bot/agent/runtime/LocalAcpRuntime.kt"),
+    source("app/src/main/java/com/clawbot/ai/agent/runtime/AcpHarnessAdapters.kt"),
+    source("app/src/main/java/com/clawbot/ai/agent/runtime/AgentRuntimeMcp.kt"),
+    source("app/src/main/java/com/clawbot/ai/agent/runtime/LocalAcpRuntime.kt"),
   ]);
 
   assert.doesNotMatch(adapters, /AcpHarnessMcpTransport|mcpTransport|mcpEnvironment/);
@@ -472,8 +472,8 @@ test("local MCP is declared only through the official ACP session surface", asyn
 
 test("every local Harness attributes a session-scoped update through its active prompt reservation", async () => {
   const [runtimeManager, adapters] = await Promise.all([
-    source("app/src/main/java/cn/com/omnimind/bot/agent/runtime/AgentRuntimeManager.kt"),
-    source("app/src/main/java/cn/com/omnimind/bot/agent/runtime/AcpHarnessAdapters.kt"),
+    source("app/src/main/java/com/clawbot/ai/agent/runtime/AgentRuntimeManager.kt"),
+    source("app/src/main/java/com/clawbot/ai/agent/runtime/AcpHarnessAdapters.kt"),
   ]);
   const eventProjection = runtimeManager.slice(
     runtimeManager.indexOf("// ACP session/update is session-scoped on the wire."),
@@ -488,7 +488,7 @@ test("every local Harness attributes a session-scoped update through its active 
 test("model discovery leaves catalog size to the active harness", async () => {
   const [runtimeService, runtimeManager] = await Promise.all([
     source("ui/lib/services/agent_runtime_service.dart"),
-    source("app/src/main/java/cn/com/omnimind/bot/agent/runtime/AgentRuntimeManager.kt"),
+    source("app/src/main/java/com/clawbot/ai/agent/runtime/AgentRuntimeManager.kt"),
   ]);
 
   assert.match(runtimeService, /static Future<Map<String, dynamic>> listModels\(\) \{\s*return _invokeMap\('model\/list'\);\s*\}/);
@@ -513,7 +513,7 @@ test("session discovery follows official cursors without a client-side page ceil
 
 test("MCP context and schedule lists do not impose a second result ceiling", async () => {
   const mcpServer = await source(
-    "app/src/main/java/cn/com/omnimind/bot/mcp/AndroidDeviceMcpServer.kt",
+    "app/src/main/java/com/clawbot/ai/mcp/AndroidDeviceMcpServer.kt",
   );
 
   const contextQuery = mcpServer.slice(mcpServer.indexOf('"context_apps_query"'));
@@ -526,10 +526,10 @@ test("MCP context and schedule lists do not impose a second result ceiling", asy
 
 test("persisted conversation history never replaces a large item with a truncated projection", async () => {
   const [entryDao, databaseHelper, historyRepository, historySupport] = await Promise.all([
-    source("baselib/src/main/java/cn/com/omnimind/baselib/database/AgentConversationEntryDao.kt"),
-    source("baselib/src/main/java/cn/com/omnimind/baselib/database/DatabaseHelper.kt"),
-    source("app/src/main/java/cn/com/omnimind/bot/agent/conversation/AgentConversationHistoryRepository.kt"),
-    source("app/src/main/java/cn/com/omnimind/bot/agent/conversation/AgentConversationHistorySupport.kt"),
+    source("baselib/src/main/java/com/clawbot/ai/baselib/database/AgentConversationEntryDao.kt"),
+    source("baselib/src/main/java/com/clawbot/ai/baselib/database/DatabaseHelper.kt"),
+    source("app/src/main/java/com/clawbot/ai/agent/AgentConversationHistoryRepository.kt"),
+    source("app/src/main/java/com/clawbot/ai/agent/AgentConversationHistorySupport.kt"),
   ]);
 
   assert.doesNotMatch(entryDao, /SAFE_ENTRY_PROJECTION|getThreadEntries(?:Asc|Desc|DescPaged)Safe|getByThreadAndEntryIdSafe|payloadLimit|summaryLimit/);
@@ -541,7 +541,7 @@ test("persisted conversation history never replaces a large item with a truncate
 
 test("stdio MCP results preserve one complete projection for the tool loop and history", async () => {
   const stdioMcp = await source(
-    "app/src/main/java/cn/com/omnimind/bot/agent/runtime/XiaowanMcpSession.kt",
+    "app/src/main/java/com/clawbot/ai/agent/runtime/ClawBotMcpSession.kt",
   );
   const resultMapper = stdioMcp.slice(
     stdioMcp.indexOf("internal fun remoteMcpCallResult"),
@@ -555,7 +555,7 @@ test("stdio MCP results preserve one complete projection for the tool loop and h
 
 test("remote MCP results preserve one complete projection for the tool loop and history", async () => {
   const remoteMcp = await source(
-    "app/src/main/java/cn/com/omnimind/bot/mcp/RemoteMcpClient.kt",
+    "app/src/main/java/com/clawbot/ai/mcp/RemoteMcpClient.kt",
   );
   const summaryMapper = remoteMcp.slice(
     remoteMcp.indexOf("private fun buildSummaryText"),
@@ -568,9 +568,9 @@ test("remote MCP results preserve one complete projection for the tool loop and 
   assert.doesNotMatch(summaryMapper, /\.take\(|max(?:Chars|Length)|truncate/i);
 });
 
-test("memory search has no OmniBot default result ceiling", async () => {
+test("memory search has no ClawBot default result ceiling", async () => {
   const memoryTool = await source(
-    "app/src/main/java/cn/com/omnimind/bot/agent/tool/handlers/MemoryToolHandler.kt",
+    "app/src/main/java/com/clawbot/ai/agent/tool/handlers/MemoryToolHandler.kt",
   );
   const searchHandler = memoryTool.slice(
     memoryTool.indexOf('"memory_search" ->'),
@@ -605,7 +605,7 @@ test("tool detail keeps the complete persisted result while its compact preview 
 
 test("the local ACP connection terminates prompts with PromptResponse, not private turn events", async () => {
   const connection = await source(
-    "app/src/main/java/cn/com/omnimind/bot/agent/XiaowanAcpConnection.kt",
+    "app/src/main/java/com/clawbot/ai/agent/runtime/ClawBotAcpConnection.kt",
   );
 
   assert.match(connection, /Event\.SessionUpdateEvent\(update\)/);
@@ -617,7 +617,7 @@ test("the local ACP connection terminates prompts with PromptResponse, not priva
 
 
 test("explicit managed preparation can retry old failures and must own the install gate", async () => {
-  const source = await readFile(new URL("../app/src/main/java/cn/com/omnimind/bot/agent/runtime/AgentRuntimeManager.kt", import.meta.url), "utf8");
+  const source = await readFile(new URL("../app/src/main/java/com/clawbot/ai/agent/runtime/AgentRuntimeManager.kt", import.meta.url), "utf8");
   const prepare = source.slice(source.indexOf("private suspend fun ensureManagedAcpAdapter(profile:"), source.indexOf("private suspend fun ensureManagedAcpAdapterLocked"));
   const install = source.slice(source.indexOf("private suspend fun ensureManagedAcpAdapterLocked"), source.indexOf("private suspend fun isTerminalCommandAvailable"));
   assert.match(prepare, /managedAcpPreparationGate.run\(profile.id\)/);
@@ -626,8 +626,8 @@ test("explicit managed preparation can retry old failures and must own the insta
 });
 
  test("explicit reinstall bypasses health reuse; handshake cannot upgrade installed revision", async () => {
-  const manager = await readFile(new URL("../app/src/main/java/cn/com/omnimind/bot/agent/runtime/AgentRuntimeManager.kt", import.meta.url), "utf8");
-  const local = await readFile(new URL("../app/src/main/java/cn/com/omnimind/bot/agent/runtime/LocalAcpRuntime.kt", import.meta.url), "utf8");
+  const manager = await readFile(new URL("../app/src/main/java/com/clawbot/ai/agent/runtime/AgentRuntimeManager.kt", import.meta.url), "utf8");
+  const local = await readFile(new URL("../app/src/main/java/com/clawbot/ai/agent/runtime/LocalAcpRuntime.kt", import.meta.url), "utf8");
   assert.match(manager, /if \(!force && shouldReuseManagedAcpPreparation\(/);
   assert.match(manager, /if \(!force && !shouldPrepareManagedAcpAdapter\(/);
   const initialization = local.slice(local.indexOf("agentInfo = initialized"), local.indexOf("processExitWatcher?.cancel()", local.indexOf("agentInfo = initialized")));

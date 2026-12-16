@@ -233,9 +233,7 @@ class _FlClashSearchHeaderState extends State<FlClashSearchHeader>
       key: widget.searchButtonKey,
       tooltip:
           widget.searchTooltip ??
-          (Localizations.localeOf(context).languageCode == 'en'
-              ? 'Search'
-              : '搜索'),
+          ('Search'),
       onPressed: widget.onSearch,
       icon: grouped
           ? const Icon(LucideIcons.search)
@@ -345,7 +343,7 @@ class _FlClashSearchHeaderState extends State<FlClashSearchHeader>
                                 fontSize: 24,
                                 height: 30 / 24,
                                 fontWeight: FontWeight.w600,
-                                color: context.omniPalette.textPrimary,
+                                color: context.clawbotPalette.textPrimary,
                               ),
                               child: widget.title,
                             ),
@@ -385,7 +383,7 @@ class _FlClashSearchHeaderState extends State<FlClashSearchHeader>
                           icon: const Icon(LucideIcons.x),
                         ),
                       ),
-                      color: context.omniPalette.surfacePrimary,
+                      color: context.clawbotPalette.surfacePrimary,
                       field: field!,
                     ),
                   ),
@@ -428,8 +426,8 @@ class FlClashToolbarCapsule extends StatelessWidget {
                     : const ButtonStyle())
                 .merge(
                   TextButton.styleFrom(
-                    backgroundColor: context.omniPalette.surfacePrimary,
-                    foregroundColor: context.omniPalette.textPrimary,
+                    backgroundColor: context.clawbotPalette.surfacePrimary,
+                    foregroundColor: context.clawbotPalette.textPrimary,
                     minimumSize: const Size(_buttonSize, _buttonSize),
                     maximumSize: const Size(double.infinity, _buttonSize),
                     padding: const EdgeInsets.symmetric(horizontal: 12),
@@ -492,7 +490,7 @@ class _SearchButtonTheme extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     final goo = !grouped && _GooSurface.of(context);
     final glass = !grouped && !goo && LiquidGlassScope.of(context);
     final fill = grouped || goo ? Colors.transparent : palette.surfacePrimary;
@@ -553,7 +551,7 @@ class _ToolbarGroupSurfaceState extends State<_ToolbarGroupSurface> {
     if (!LiquidGlassScope.of(context)) {
       return DecoratedBox(
         decoration: ShapeDecoration(
-          color: context.omniPalette.surfacePrimary,
+          color: context.clawbotPalette.surfacePrimary,
           shape: _fullShape,
         ),
         child: widget.child,
@@ -596,8 +594,7 @@ class _SearchField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final english = Localizations.localeOf(context).languageCode == 'en';
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     final pill = OutlineInputBorder(
       borderRadius: _fullRadius,
       borderSide: BorderSide.none,
@@ -627,7 +624,7 @@ class _SearchField extends StatelessWidget {
             constraints: const BoxConstraints.tightFor(height: _buttonSize),
             floatingLabelBehavior: FloatingLabelBehavior.never,
             filled: false,
-            hintText: hintText ?? (english ? 'Search' : '搜索'),
+            hintText: hintText ?? 'Search',
             hintStyle: TextStyle(color: palette.textTertiary),
             border: pill,
             enabledBorder: pill,
@@ -655,7 +652,7 @@ class _SearchField extends StatelessWidget {
                             key: clearButtonKey,
                             tooltip:
                                 clearTooltip ??
-                                (english ? 'Clear search' : '清空搜索'),
+                                ('Clear search'),
                             onPressed: () {
                               controller.clear();
                               onChanged?.call('');

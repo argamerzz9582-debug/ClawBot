@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
-import 'package:ui/widgets/omni_adaptive_layout.dart';
+import 'package:ui/widgets/clawbot_adaptive_layout.dart';
 import 'package:ui/core/router/go_router_manager.dart';
 import 'package:ui/l10n/l10n.dart';
 import 'package:ui/services/app_update_service.dart';
@@ -20,9 +20,7 @@ class AboutPage extends StatefulWidget {
 }
 
 class _AboutPageState extends State<AboutPage> {
-  static const String _zhUserGuideUrl =
-      'https://omnimind-ai.github.io/OmniBot-Docs';
-  static const String _enUserGuideUrl =
+  static const String _userGuideUrl =
       'https://omnimind-ai.github.io/OmniBot-Docs/en/';
 
   String _version = '';
@@ -72,7 +70,7 @@ class _AboutPageState extends State<AboutPage> {
         _version = 'Version -';
       });
     } catch (e) {
-      debugPrint('加载版本号失败: $e');
+      debugPrint('Loading version number failed: $e');
       if (!mounted) return;
       setState(() {
         _version = 'Version -';
@@ -157,17 +155,17 @@ class _AboutPageState extends State<AboutPage> {
       final status = await AppUpdateService.checkNow();
       if (!mounted) return;
       if (status == null) {
-        showToast(context.trLegacy('检查更新失败'), type: ToastType.error);
+        showToast(context.trLegacy('Failed to check for updates'), type: ToastType.error);
         return;
       }
       if (status.hasUpdate) {
         await showAppUpdateDialog(context, status);
         return;
       }
-      showToast(context.trLegacy('已是最新版'), type: ToastType.success);
+      showToast(context.trLegacy('Already up to date'), type: ToastType.success);
     } catch (_) {
       if (!mounted) return;
-      showToast(context.trLegacy('检查更新失败'), type: ToastType.error);
+      showToast(context.trLegacy('Failed to check for updates'), type: ToastType.error);
     } finally {
       if (mounted) {
         setState(() {
@@ -220,16 +218,15 @@ class _AboutPageState extends State<AboutPage> {
   String? _buildUpdateHint() {
     final status = _updateStatus;
     if (status?.hasUpdate != true) return null;
-    return '${context.trLegacy('发现新版本')} ${status!.latestVersionLabel}';
+    return '${context.trLegacy('New version available')} ${status!.latestVersionLabel}';
   }
 
   void _openUserGuide() {
-    final isEnglish = Localizations.localeOf(context).languageCode != 'zh';
     GoRouterManager.push(
       '/webview/webview_page',
       extra: <String, dynamic>{
-        'url': isEnglish ? _enUserGuideUrl : _zhUserGuideUrl,
-        'title': context.trLegacy('使用手册'),
+        'url': _userGuideUrl,
+        'title': context.trLegacy('User guide'),
         'appBarBackClosesPage': true,
       },
     );
@@ -256,7 +253,7 @@ class _AboutPageState extends State<AboutPage> {
   }
 
   Widget _buildHero(bool compact) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     return Column(
       children: [
         SizedBox(
@@ -330,7 +327,7 @@ class _AboutPageState extends State<AboutPage> {
   }
 
   Widget _buildDownloadSourceTrailing() {
-    return OmniSettingsDropdown<AppUpdateDownloadSource>(
+    return ClawBotSettingsDropdown<AppUpdateDownloadSource>(
       dropdownKey: const ValueKey('about-download-source-dropdown'),
       value: _downloadSource,
       maxWidth: 148,
@@ -338,7 +335,7 @@ class _AboutPageState extends State<AboutPage> {
       menuMaxWidth: 272,
       options: AppUpdateDownloadSource.values
           .map(
-            (source) => OmniSettingsOption<AppUpdateDownloadSource>(
+            (source) => ClawBotSettingsOption<AppUpdateDownloadSource>(
               value: source,
               label: _downloadSourceLabel(source),
               subtitle: _downloadSourceDescription(source),
@@ -350,25 +347,24 @@ class _AboutPageState extends State<AboutPage> {
   }
 
   Widget _buildGroups(bool compact) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     final updateHint = _buildUpdateHint();
     final hasUpdate = _updateStatus?.hasUpdate == true;
-    final isEnglish = Localizations.localeOf(context).languageCode != 'zh';
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        OmniSettingsGroup(
+        ClawBotSettingsGroup(
           title: context.l10n.aboutPreferencesSectionTitle,
           children: [
-            OmniSettingsTile(
+            ClawBotSettingsTile(
               icon: hasUpdate ? LucideIcons.sparkles : LucideIcons.refreshCw,
               iconColor: hasUpdate ? palette.accentPrimary : null,
               title: _isCheckingUpdate
-                  ? context.trLegacy('检查中...')
+                  ? context.trLegacy('Checking...')
                   : (hasUpdate
-                        ? context.trLegacy('查看新版本')
-                        : context.trLegacy('检查更新')),
+                        ? context.trLegacy('View new version')
+                        : context.trLegacy('Check for updates')),
               trailingText: updateHint,
               trailingTextColor: hasUpdate ? palette.accentPrimary : null,
               trailingStatusDotColor: hasUpdate ? palette.accentPrimary : null,
@@ -377,14 +373,14 @@ class _AboutPageState extends State<AboutPage> {
             AnimatedOpacity(
               duration: const Duration(milliseconds: 180),
               opacity: _isUpdatingBetaOptIn ? 0.72 : 1,
-              child: OmniSettingsTile(
+              child: ClawBotSettingsTile(
                 icon: LucideIcons.flaskConical,
                 title: context.l10n.aboutBetaProgramTitle,
                 subtitle: context.l10n.aboutBetaProgramDescription,
                 onTap: _isUpdatingBetaOptIn
                     ? null
                     : () => _handleToggleBetaOptIn(!_betaOptIn),
-                trailing: OmniSettingsSwitch(
+                trailing: ClawBotSettingsSwitch(
                   value: _betaOptIn,
                   enabled: !_isUpdatingBetaOptIn,
                   duration: _hasSyncedUpdatePreferences
@@ -397,7 +393,7 @@ class _AboutPageState extends State<AboutPage> {
             AnimatedOpacity(
               duration: const Duration(milliseconds: 180),
               opacity: _isUpdatingDownloadSource ? 0.72 : 1,
-              child: OmniSettingsTile(
+              child: ClawBotSettingsTile(
                 icon: LucideIcons.download,
                 title: context.l10n.aboutApkSourceTitle,
                 subtitle: context.l10n.aboutApkSourceDescription,
@@ -408,35 +404,35 @@ class _AboutPageState extends State<AboutPage> {
           ],
         ),
         const SizedBox(height: 20),
-        OmniSettingsGroup(
-          title: isEnglish ? 'Help & Feedback' : '帮助与反馈',
+        ClawBotSettingsGroup(
+          title: 'Help & Feedback',
           children: [
-            OmniSettingsTile(
+            ClawBotSettingsTile(
               icon: LucideIcons.bookOpen,
-              title: context.trLegacy('使用手册'),
+              title: context.trLegacy('User guide'),
               onTap: _openUserGuide,
             ),
-            OmniSettingsTile(
+            ClawBotSettingsTile(
               icon: LucideIcons.messageSquare,
-              title: context.trLegacy('我要反馈'),
+              title: context.trLegacy('Send feedback'),
               onTap: _openFeedback,
             ),
           ],
         ),
         const SizedBox(height: 20),
-        OmniSettingsGroup(
-          title: isEnglish ? 'Diagnostics & Logs' : '诊断与日志',
+        ClawBotSettingsGroup(
+          title: 'Diagnostics & Logs',
           children: [
-            OmniSettingsTile(
+            ClawBotSettingsTile(
               icon: LucideIcons.receiptText,
-              title: context.trLegacy('请求日志'),
+              title: context.trLegacy('Request logs'),
               onTap: () {
                 GoRouterManager.push('/my/about/request-logs');
               },
             ),
-            OmniSettingsTile(
+            ClawBotSettingsTile(
               icon: LucideIcons.bug,
-              title: context.trLegacy('运行日志'),
+              title: context.trLegacy('Runtime logs'),
               onTap: () {
                 GoRouterManager.push('/my/about/runtime-logs');
               },
@@ -449,7 +445,7 @@ class _AboutPageState extends State<AboutPage> {
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
 
     return Scaffold(
       backgroundColor: palette.pageBackground,
@@ -457,7 +453,7 @@ class _AboutPageState extends State<AboutPage> {
         title: context.l10n.settingsAboutTitle,
         primary: true,
       ),
-      body: OmniContentWidth(
+      body: ClawBotContentWidth(
         child: SafeArea(
           top: false,
           bottom: false,

@@ -9,7 +9,7 @@ import 'package:flutter/material.dart';
 import 'package:ui/theme/theme_context.dart';
 import 'package:ui/widgets/flclash/liquid_glass.dart';
 import 'package:ui/widgets/flclash/popup.dart';
-import 'package:ui/widgets/omni_menu.dart';
+import 'package:ui/widgets/clawbot_menu.dart';
 
 /// FlClash's context-menu clock: the independent pane shrinks away in 200ms,
 /// rather than returning into a captured button over 500ms.
@@ -90,7 +90,7 @@ class ConversationContextMenu extends StatelessWidget {
             namesRoute: true,
             explicitChildNodes: true,
             label: MaterialLocalizations.of(context).popupMenuLabel,
-            child: OmniMenuSurface(
+            child: ClawBotMenuSurface(
               key: const ValueKey('conversation-context-actions'),
               child: SingleChildScrollView(
                 key: const ValueKey('conversation-context-scroll'),
@@ -163,7 +163,7 @@ class _ConversationFocusLayer extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final media = MediaQuery.of(context);
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     final glass = LiquidGlassScope.of(context);
     final dark = context.isDarkTheme;
     const radius = BorderRadius.all(Radius.circular(18));

@@ -1,92 +1,92 @@
-# 长聊天性能优化与真机复测：2026-09-23
+# Long chat performance optimization and real machine retesting: 2026-09-23
 
-本次修复了上一轮定位出的两个瓶颈：无 WebChat 订阅者时的全量历史回读，以及 Flutter 在历史前插时重排整页。保持现有消息组件、样式和 ACP 生命周期。
+This fix is the first round of two bottlenecks: a full historical readback when there is no WebChat subscriber, and Flutter rearranged the entire page when inserted in front of history. Maintain the existing message component, style, and ACP lifecycle.
 
-同一 PJD110 实机、同样的 Profile 配置与合成消息生成规则，10,000 条历史的单条修改保存返回中位耗时从 **22,787.08 ms 降至 77.22 ms**；追加 50 条历史至更新画面 Raster 完成，从 **311.49 ms 降至 46.70 ms**。真实快速滑动触发分页时，最慢 UI 帧从 **282.84 ms 降至 15.16 ms**。
+The same PJD110 real machine, the same Profile configuration and synthetic message generation rules, 10,000 historical single changes save the median time from **22, 787.08 ms reduced to 77.22 ms**; add 50 history to the update screen Raster completed, from **311.49 ms reduced to 46.70 ms**. When a real fast swipe triggers a paging, the slowest UI frame is from **282.84 ms reduced to 15.16 ms**.
 
-基线为 `afcdc1962`，详细方法见[优化前真机报告](chat-history-device-performance-2026-09-23.md)。优化版为该提交加本轮工作区改动，未提交。两轮按先后顺序测量，未随机化，不应用小幅差异推断普遍提升。
+The baseline is `afcdc1962`, and the detailed method is [Optimizing the pre-real machine report](chat-history-device-performance-2026-09-23.md). The optimized version is for the submission of this round of workspace changes, not submitted. The two rounds are measured in order of precedence, not randomized, and generally improved without applying small differences.
 
-## 实现
+## Achieved
 
-### Kotlin：避免构造无人接收的历史快照
+### Kotlin: Avoids constructing unreceived historical snapshots
 
-`ConversationDomainService.publishMessagesReplaced` 改用 `RealtimeHub.publishSnapshot`。没有 WebChat Flow 订阅者时，不执行昂贵的 `listConversationMessages`；Flutter 的原生会话变更通知仍然正常发出。新 WebChat 客户端继续通过已有查询 API 获取初始状态，事件流原本就没有 replay。
+`ConversationDomainService.publishMessagesReplaced` to use `RealtimeHub.publishSnapshot`. When there is no WebChat Flow subscriber, the expensive `listConversationMessages` is not executed; the native session change notification for Flutter is still issued normally. The new WebChat client continues to obtain the initial state through the existing query API, and the event stream does not originally have replay.
 
-有订阅者时仍使用原有快照内容和发布路径，保持 `messages_replaced` 协议及顺序，没有增加第二套 ACP reducer、事件协议或重试机制。新增测试验证无订阅者不读历史、有订阅者按序接收快照和后续事件、断开后停止构造快照。
+When there are subscribers, they still use the original snapshot content and release path, and keep `messages_replaced` Agreement and order, no second set ACP reducer, event protocol, or retry mechanism. Add-in tests to verify that no subscribers don't read history, have subscribers receive snapshots in order and subsequent events, and stop constructing snapshots after disconnection.
 
-**限制：连接 WebChat 时仍需构造完整历史，那个场景的保存延迟尚未解决。** 本轮保存收益只适用于没有 WebChat 订阅者的手机使用场景。
+**Limitations: When connecting WebChat, complete history is still constructed, and the shelf-up delay of that scene has not yet been resolved.** This round of savings is only applicable to the non-see. WebChat Subscriber's mobile phone use case.
 
-### Flutter：历史在稳定原点之前延伸
+### Flutter: History extends before the stable origin
 
-消息列表使用 `CustomScrollView.center` 与前后两个惰性 `SliverList`。保留首次加载的最早行作为稳定原点，新加载的旧记录向原点之前延伸；可见的原有行不再因为前插 50 条而整体改变子节点索引。删除基于估算总高度差的翻页后 `jumpTo` 补偿。
+The message list uses `CustomScrollView.center` and two inert `SliverList` before and after. Retain the first loading of the earliest row as the stable origin, and the newly loaded old record extends before the origin; the visible original line no longer changes the child node index as a whole because of the 50 prefixes. Remove `jumpTo` compensation based on the total height difference of the estimate.
 
-气泡、Markdown、行间距、左右边距、底部遮挡补偿、自动跟随和现有滚动物理继续复用。行的局部 Key 与用于消息导航的 GlobalKey 保留各自职责。无新增业务状态或消息转换逻辑。
+Bubbles, Markdown, row spacing, left-right margins, bottom occlusion compensation, automatic follow-up and existing rolling physics continue to be reused. The local key of the line and GlobalKey for message navigation retain their respective responsibilities. No new business status or message conversion logic.
 
-这种布局是 Flutter 官方提供的历史前插保位方式。[CustomScrollView.center 示例](https://api.flutter.dev/flutter/widgets/CustomScrollView-class.html)
+This layout is the official pre-historic plug-in bonding method provided by Flutter. [Example of CustomScrollView.center](https://api.flutter.dev/flutter/widgets/CustomScrollView-class.html)
 
-## 测量结果
+## Measurement results
 
-除帧最大值与 P95 外，下表为中位数；时间单位 ms。
+In addition to the frame maximum and P95, the following table is the median. Units of time ms.
 
-| 项目 | 1,000 条优化前 | 1,000 条优化后 | 10,000 条优化前 | 10,000 条优化后 |
+| Project | Before the optimization of 1,000 | After 1,000 optimizations | 10,000 before optimization | After 10,000 optimizations |
 | --- | ---: | ---: | ---: | ---: |
-| 单条修改保存接口返回 | 933.60 | **19.38** | 22,787.08 | **77.22** |
-| 追加历史 50 条：数据完成 | 48.63 | 39.25 | 42.93 | 32.77 |
-| 追加历史 50 条：Raster 完成 | 313.64 | **55.67** | 311.49 | **46.70** |
-| 最新 50 条读取与模型解码 | 58.56 | 54.04 | 51.76 | 48.49 |
-| 最新 50 条读取 P95 | 69.54 | 67.40 | 63.09 | 60.09 |
-| 最深一页读取 | 58.42 | 56.84 | 82.96 | 73.13 |
-| 进程内重读首屏至 Raster 完成 | 69.92 | 70.03 | 62.31 | 69.09 |
-| Activity 冷启动 TotalTime | 1,484 | 1,453 | 1,427 | 1,495 |
-| 冷启动后 3 秒进程 PSS / MiB | 356.8 | 313.9 | 338.0 | 316.7 |
+| Single-modify save interface back | 933.60 | **19.38** | 22,787.08 | **77.22** |
+| 50 additional history: data completion | 48.63 | 39.25 | 42.93 | 32.77 |
+| Add a history of 50: Raster completed | 313.64 | **55.67** | 311.49 | **46.70** |
+| The Latest 50 Reads and Model Decoding | 58.56 | 54.04 | 51.76 | 48.49 |
+| The last 50 reads P95 | 69.54 | 67.40 | 63.09 | 60.09 |
+| The deepest page read. | 58.42 | 56.84 | 82.96 | 73.13 |
+| Re-read the first screen to Raster in the process | 69.92 | 70.03 | 62.31 | 69.09 |
+| Activity TotalTime | 1,484 | 1,453 | 1,427 | 1,495 |
+| 3-second process PSS / MiB after cold start | 356.8 | 313.9 | 338.0 | 316.7 |
 
-首屏和冷启动没有可确认的改善。优化后千条组仍有一次首屏重读 331.05 ms 的异常高值，未剔除；不能把本轮结果解释为所有操作都已流畅。
+There is no identifiable improvement in the first screen and cold start. After optimization, the thousand sets still have an outlier high value of a first screen re-read 331.05 ms, which is not eliminated; the results of this round cannot be interpreted as smooth for all operations.
 
-保存各 5 次，固定 50 个显示对象、每次仅替换一个对象，包含 MethodChannel、原生持久化及写后通知。两组测试时前台均为万条会话，与原测试一致。万条组优化后原始样本为 84.856、79.701、64.061、77.223、67.795 ms。此指标不是纯 SQL 事务时间。
+Save 5 times, fix 50 display objects, replace only one object each time, and include MethodChannel, native persistence, and post-write notifications. Both sets of tests were in front of 10,000 sessions, which were consistent with the original test. The original samples after 10,000 sets of optimizations are 84.856, 79.701, 64.061, 77.223, 67.795 ms. This indicator is not pure SQL transaction time.
 
-分页读取每组预热 3 次后测 25 次；受控追加每组 5 次；打开每组 5 次；冷启动每组 3 次。全部冷启动均恢复正确会话且只加载 50 条。优化后完整扫描 20 / 200 页，得到恰好 1,000 / 10,000 个唯一消息 ID，无重复，总计 1.11 / 13.34 秒。
+Paging reads each group after 3 preheating measurements 25 times; 5 controlled additions per group; open each group 5 times; cold start 3 times per group. All cold starts are restored to the correct session and only 50 are loaded. After optimization, a full scan of 20/200 pages, get exactly 1,000 / 10,000 unique messages ID, no duplication, total 1.11 / 13.34 seconds.
 
-普通拖动仍采用 8 次交替方向、每次 1.8 秒，截去每个手势窗口前后 200 ms。优化后千条 / 万条有效帧数为 1,456 / 1,465，UI P95 为 0.815 / 0.801 ms，Raster P95 为 6.375 / 6.425 ms。这里只记录 Flutter 工作时间，不冒充 SurfaceFlinger 最终呈现 FPS。
+Ordinary drag still uses 8 alternating directions, each time 1.8 seconds, and intercepts 200 ms before and after each gesture window. The last thousand / ten thousand valid frames are 1,456 / 1,465, UI P95 is 0.815 / 0.801 ms, and the Raster P95 is 6.375 / 6.425 ms. Here only Flutter working time is recorded, and SurfaceFlinger is not impersonated and finally FPS is presented.
 
-万条会话的真实快速滑动复用 24 次 ADB 手势：100 ms 滑动、间隔 600 ms；第 20 次检查均确认加载量从 50 增至 100。
+True fast swipe of 10,000 sessions to reuse 24 times ADB gesture: 100 ms swipe, interval 600 ms; the 20th check confirmed that the load was increased from 50 to 100.
 
-| 快速滑动指标 | 优化前 | 优化后 |
+| Quickly slide indicators | Before optimization | After optimization |
 | --- | ---: | ---: |
-| 采集窗口内有效帧数 | 2,445 | 2,421 |
+| Number of valid frames in the collection window | 2,445 | 2,421 |
 | UI P95 | 1.105 ms | 1.392 ms |
-| UI 最大值 | **282.842 ms** | **15.155 ms** |
-| Raster 最大值 | 7.433 ms | 7.479 ms |
-| 单帧总耗时最大值 | 287.090 ms | 20.819 ms |
+| UI Maximum value | **282.842 ms** | **15.155 ms** |
+| Raster's maximum | 7.433 ms | 7.479 ms |
+| Single frame total time-consuming maximum | 287.090 ms | 20.819 ms |
 
-在同一份新建合成数据上重新安装旧 Profile 包，再安装优化包，各复测一次相同的 24 次真实手势：旧版最慢 UI 帧为 165.384 ms，优化版为 16.209 ms；均加载到 100 条。该交叉复核也重现了差异，原始结果保存在 `fling-baseline-repeat.json` 和 `fling-optimized-repeat.json`。
+Reinstall the old Profile package on the same new synthetic data and then install the optimization package, each retesting the same 24 real gestures: the slowest UI frame for the old version is 165.384 ms, and the optimized version is 16.209 ms; it is loaded into 100 pieces. The cross-reexamination also reproduces the differences, with the original results saved in `fling-baseline-repeat.json` and `fling-optimized-repeat.json`.
 
-另一次受控追加 3 页，最慢 UI 帧从 261.28 ms 降至 15.44 ms。分页峰值显著下降，但 15 ms 仍超过 120 Hz 的约 8.33 ms 帧预算，不能声称完全没有超时帧。
+Another controlled append to 3 pages, and the slowest UI frame dropped from 261.28 ms to 15.44 ms. Page-up peaks have dropped significantly, but 15 ms still exceeds the approximately 8.33 ms frame budget of 120 Hz, and cannot be claimed to have no timeout frame at all.
 
-复测使用同一设备、分辨率、密度、120 Hz、Flutter 3.47.2 Profile ARM64 AOT；原生依赖仍是 debug variant，不是完整 Release。优化轮持续 USB 充电，电池温度约 36.1→36.0°C，开始 thermal status 为 1。前轮约 33.4→36.8°C，因此小幅变化可能受环境和热状态影响。
+Retest using the same device, resolution, density, 120 Hz,Flutter 3.47.2 Profile ARM64 AOT;Native dependencies are still debug variants, not complete releases. Optimize the continuous USB charging of the wheel, the battery temperature is about 36.1→36.0°C, and the thermal status is started at 1. The front wheel is about 33.4→36.8°C, so small changes may be affected by the environment and heat state.
 
-## UI 与回归验证
+## UI and regression verification
 
-- Flutter 全套 1,247 项通过；原生 `RealtimeHubTest` 的 3 项通过；改动相关静态分析无问题。
-- 新增两种阅读位置的前插测试：插入 50 条历史后，同一可见文字的垂直位置误差不超过 0.5 像素，行重建数少于 15。换回原实现时这两个回归测试失败。
-- 再补充并通过导航检查：从原点后方跳到新历史，再回到最新消息，跨越两个 Sliver 的负、正偏移均能定位。
-- 真机在同一份合成会话、同一阅读位置分别安装前后 Profile 包截图。1080×2376 截图中，顶部导航区域 `(0,130)-(1080,320)` 与正文区域 `(0,320)-(1080,1900)` 逐像素相同。状态栏时间和输入框等动画区域不作逐像素相等承诺；人工核对样式与布局一致。
+- Flutter A full set of 1,247 items passed; 3 items of native `RealtimeHubTest` passed; change the relevant static analysis without problems.
+- Add two new reading positions for the front-in-line test: After inserting 50 history, the vertical position error of the same visible text does not exceed 0.5 pixels, and the number of row reconstructions is less than 15. When the original implementation is changed, these two regression tests fail.
+- Renewed and passed the navigation check: jump from the back of the origin to the new history, and then return to the latest news, across two negative, positive offset can be Sliver positioned.
+- The real machine is installed in the same synthetic session and in the same reading location before and after the Profile package screenshot. In the 1080×2376 screenshot, the top navigation area `(0,130)-(1080,320)` is the same as the main text area `(0,320)-(1080,1900)` pixel by pixel. The animation area such as the status bar time and the input box does not make an equal commitment pixel-by-pixel; the manual check style is consistent with the layout.
 
-## 产物
+## Product
 
-本地 `build/performance/2026-09-23-optimized/` 保留测量脚本和合成样本诊断结果，不纳入版本控制：
+Local `build/performance/2026-09-23-optimized/` Retains measurement scripts and synthetic sample diagnostics and is not included in version control:
 
-- `comparison.json`、`profile-measurements.json`：读、写、分页、滚动与前后对照。
-- `fling-measurements.json`、`pagination-confirm.json`、`pagination-timeline.json`：快速滑动与分页帧。
-- `cold-measurements.json`：6 次冷启动与内存采样。
-- `before-ui.png`、`after-ui.png`、`ui-comparison.json`：界面对照。
-- `profile_main.dart`、`profile.init.gradle`、`measure.dart` 等：临时 Profile 入口与驱动。操作绑定本轮测试会话 ID 4、5，不能直接套用到其他数据库。
+- `comparison.json`, `profile-measurements.json`: read, write, paging, scrolling and before and after comparison.
+- `fling-measurements.json`, `pagination-confirm.json`, `pagination-timeline.json`: Quickly swipe and pagination frames.
+- `cold-measurements.json`: 6 cold starts and memory sampling.
+- `before-ui.png`, `after-ui.png`, `ui-comparison.json`: interface comparison.
+- `profile_main.dart`, `profile.init.gradle`, `measure.dart`, etc.: temporary profile entry and drive. The operation binds this round of test sessions ID 4, 5, which cannot be applied directly to other databases.
 
-构建、测试入口与基线一致，仅临时入口路径替换为上述目录；未改正式构建配置、签名、数据库 schema 或发布入口。
+The construction and test entry are consistent with the baseline, and only the temporary entry path is replaced with the above directory; no formal build configuration, signature, database schema, or publishing entry has been changed.
 
-## 恢复
+## Recovery
 
-- 已切回原会话并通过原生持久删除接口清理测试会话 4、5，合成会话及其记录均为 0。
-- 已恢复原 Debug APK，设备安装包 SHA-256 与测试前及本地原包一致：`acf720dbb8ade4acf6b444e8835f5ba82172b3dc316ec22c2851d321bc6cfe5d`。
-- 恢复后 SQLite 完整性检查为 `ok`；仍为 1 个原会话、3 条原 Agent 记录。会话行和消息行的全部字段均与本轮测试前逐项相同。
-- `restore-verification.json` 保留校验结果。含真实数据的临时数据库副本及 VM 连接凭据已删除，本轮 ADB 转发已移除；未调整分辨率、刷新率或模型设置。
-- 优化代码留在工作区，手机按测试约定恢复原包，尚未把优化版作为日常安装包保留。
+- The original session has been cut back and the test session has been cleaned through the native persistent deletion interface 4, 5, and the synthetic session and its records are both 0.
+- The original Debug APK has been restored, and the device installation package SHA-256 is the same as the original package before testing and local: `acf720dbb8ade4acf6b444e8835f5ba82172b3dc316ec22c2851d321bc6cfe5d`.
+- After recovery SQLite integrity check is `ok`; it is still 1 original session and 3 original agent records. The entire fields of the session row and the message row are the same as the item-by-item before this round of testing.
+- `restore-verification.json` Retain the verification result. A temporary copy of the database and VM connection credentials containing real data has been deleted and this round of ADB forwarding has been removed; no resolution, refresh rate or model settings were adjusted.
+- The optimization code is left in the work area, the mobile phone restores the original package according to the test agreement, and the optimized version has not been retained as a daily installation package.

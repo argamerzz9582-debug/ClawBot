@@ -12,6 +12,9 @@ concurrency:
 
 permissions:
   contents: read
+  # Needed only to upsert the failure-diagnostics comment on same-repo PRs.
+  issues: write
+  pull-requests: write
 
 env:
   JAVA_VERSION: '21'
@@ -26,6 +29,7 @@ env:
 jobs:
   verify:
     runs-on: ubuntu-latest
+    timeout-minutes: 90
 
     steps:
       - name: Checkout repository
@@ -131,19 +135,80 @@ jobs:
         working-directory: ui
         run: flutter pub get --enforce-lockfile
 
+      # Capture structured failures and mirror them to check-run annotations and
+      # a PR comment. Raw Actions log/artifact hosts are not always reachable by
+      # maintainers' tooling, whereas api.github.com annotations/comments are.
       - name: Flutter test
+        id: flutter-test
         working-directory: ui
-        run: flutter test
+        run: |
+          set +e
+          flutter test --reporter json > "$RUNNER_TEMP/flutter-test.jsonl" 2> "$RUNNER_TEMP/flutter-test.stderr"
+          status=$?
+          set -e
+          if [[ -s "$RUNNER_TEMP/flutter-test.stderr" ]]; then
+            cat "$RUNNER_TEMP/flutter-test.stderr"
+          fi
+          python3 ../scripts/ci_diagnostics.py flutter-test \
+            --jsonl "$RUNNER_TEMP/flutter-test.jsonl" \
+            --stderr "$RUNNER_TEMP/flutter-test.stderr" \
+            --workspace "$GITHUB_WORKSPACE" \
+            --md-out "$RUNNER_TEMP/ci-flutter-test.md"
+          exit "$status"
 
+      # Run static analysis and the Android checks even when widget tests fail so
+      # one CI cycle reports every independent failure class.
       - name: Flutter analyze
+        id: flutter-analyze
+        if: ${{ always() && !cancelled() && steps.flutter-test.outcome != 'skipped' }}
         working-directory: ui
-        run: flutter analyze --no-fatal-warnings --no-fatal-infos
+        run: |
+          set +e
+          flutter analyze --no-fatal-warnings --no-fatal-infos > "$RUNNER_TEMP/flutter-analyze.log" 2>&1
+          status=$?
+          set -e
+          cat "$RUNNER_TEMP/flutter-analyze.log"
+          if [[ "$status" -ne 0 ]]; then
+            python3 ../scripts/ci_diagnostics.py log-snippet \
+              --log "$RUNNER_TEMP/flutter-analyze.log" \
+              --title "Flutter analyze" \
+              --pattern 'error |warning |Error|FAILED|Exception|Analyzed' \
+              --md-out "$RUNNER_TEMP/ci-flutter-analyze.md"
+          fi
+          exit "$status"
 
       - name: Gradle unit tests, lint and debug APK
-        run: >-
-          ./gradlew --no-daemon --parallel --build-cache --max-workers=2
-          -Dorg.gradle.jvmargs="-Xmx4g -Dfile.encoding=UTF-8 --enable-native-access=ALL-UNNAMED"
-          :app:testDevelopStandardDebugUnitTest
-          :app:lintDevelopStandardDebug
-          :app:assembleDevelopStandardDebug
-          -Ptarget=lib/main_standard.dart
+        id: gradle
+        if: ${{ always() && !cancelled() && steps.flutter-test.outcome != 'skipped' }}
+        run: |
+          set +e
+          ./gradlew --no-daemon --parallel --build-cache --max-workers=2 \
+            -Dorg.gradle.jvmargs="-Xmx4g -Dfile.encoding=UTF-8 --enable-native-access=ALL-UNNAMED" \
+            :app:testDevelopStandardDebugUnitTest \
+            :app:lintDevelopStandardDebug \
+            :app:assembleDevelopStandardDebug \
+            -Ptarget=lib/main_standard.dart \
+            > "$RUNNER_TEMP/gradle.log" 2>&1
+          status=$?
+          set -e
+          cat "$RUNNER_TEMP/gradle.log"
+          if [[ "$status" -ne 0 ]]; then
+            python3 scripts/ci_diagnostics.py gradle \
+              --log "$RUNNER_TEMP/gradle.log" \
+              --workspace "$GITHUB_WORKSPACE" \
+              --test-results "$GITHUB_WORKSPACE/app/build/test-results/testDevelopStandardDebugUnitTest" \
+              --md-out "$RUNNER_TEMP/ci-gradle.md"
+          fi
+          exit "$status"
+
+      - name: Publish CI diagnostics to pull request
+        if: ${{ always() && failure() && github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository }}
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python3 scripts/ci_diagnostics.py upsert-comment \
+            --repo "$GITHUB_REPOSITORY" \
+            --pr "${{ github.event.pull_request.number }}" \
+            --section ci-flutter-test="$RUNNER_TEMP/ci-flutter-test.md" \
+            --section ci-flutter-analyze="$RUNNER_TEMP/ci-flutter-analyze.md" \
+            --section ci-gradle="$RUNNER_TEMP/ci-gradle.md"

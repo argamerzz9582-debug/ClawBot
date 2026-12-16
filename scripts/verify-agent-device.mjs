@@ -15,13 +15,13 @@ const run = (...args) => execFileSync(adb, ['-s', serial, ...args], {
 try {
   assert.equal(run('get-state'), 'device', 'Device is not online');
   assert.equal(run('shell', 'getprop', 'sys.boot_completed'), '1', 'Boot incomplete');
-  const pkg = run('shell', 'dumpsys', 'package', 'cn.com.omnimind.bot');
+  const pkg = run('shell', 'dumpsys', 'package', 'com.clawbot.ai');
   const version = pkg.match(/versionName=([^\s]+)/)?.[1];
   assert(version, 'App not installed');
-  const pid = run('shell', 'pidof', 'cn.com.omnimind.bot');
+  const pid = run('shell', 'pidof', 'com.clawbot.ai');
   assert(/^\d+( \d+)*$/.test(pid), 'App process is not running');
   const windows = run('shell', 'dumpsys', 'window');
-  assert(/mCurrentFocus=.*cn\.com\.omnimind\.bot\//.test(windows),
+  assert(/mCurrentFocus=.*cn\.com\.clawbot\.bot\//.test(windows),
     'App is not foreground');
   console.log(JSON.stringify({
     gate: 'device-readiness', serial, version, passed: true,

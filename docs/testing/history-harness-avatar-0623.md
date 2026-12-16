@@ -1,15 +1,12 @@
-# 历史会话 Harness 图标回归
+# Historical Conversations Harness Icon Regression
 
-用户反馈：切回原有 DSH 历史，右上角仍显示另一个 Harness。
-根因：chat_page.dart 的 _appBarActiveAcpAgentId 优先采用全局 connected runtime，覆盖当前 Conversation 的绑定身份。此优先级来自 8203f5a428。
-修改：复用 _activeAcpAgentId，沿用既有切换临时态和已提交 Conversation 身份；不新增生命周期或发送路由。
+User feedback: Cut back to the original DSH history, and another Harness is still displayed in the upper right corner. The root: chat_page.dart of _appBarActiveAcpAgentId prioritizes the global connected runtime, which overrides the binding identity of the current Conversation. This priority comes from 8203f5a428. Modifications: Reuse _activeAcpAgentId, which follows the existing transition temporary state and the submitted Conversation identity; no new life cycle or sending routes are added.
 
-可执行入口（ui/）：
-- flutter test test/features/home/pages/chat/chat_architecture_test.dart：22 通过，含身份来源防回归。
-- flutter test test/features/home/pages/chat/widgets/chat_app_bar_test.dart：31 通过，含 DSH/Codex/DSH 更新及卸载重建头像。组件模拟，不代表完整历史恢复通过。
-- assembleDevelopStandardDebug 构建通过。
+Executable entrance (ui/):
+- flutter test test/features/home/pages/chat/chat_architecture_test.dart:22 Passes, including identity source anti-regression.
+- flutter test test/features/home/pages/chat/widgets/chat_app_bar_test.dart:31 Passed, including DSH/Codex/DSH update and unload the reconstructed avatar. Component simulation does not represent the full history of recovery through.
+- assembleDevelopStandardDebug is built through.
 
-人工验收：打开 DSH 历史 → 小万历史 → DSH 历史，检查右上角及菜单选择，再重开应用重复；在独立测试会话发送短句并核对对应 Agent 工具/运行记录，不能只凭模型自称验证路由。
-模拟器完整用户操作待验收，待真机验证。
+Manual acceptance: open DSH history → ClawBot history → DSH history, check the top right corner and menu selection, and then reopen the application duplication; send a short sentence in an independent test session and check the corresponding Agent tool/run record, and cannot verify the route by the model alone. The complete user operation of the simulator is to be accepted and verified by the real machine.
 
-安装：emulator-5554，adb install -r Success，已打开应用，保留原数据。Dart analyze 无 error，存在未改动的 agent_run_timeline.dart unused_import 警告（退出码 2）。
+Installation: emulator-5554, adb install -r Success, open the application, retain the original data. Dart analyze No error, there is an unchanged agent_run_timeline.dart unused_import warning (exit code 2).

@@ -3,7 +3,7 @@ import 'dart:async';
 import 'package:file_picker/file_picker.dart';
 import 'package:ui/utils/picked_attachment_metadata.dart';
 import 'package:flutter/material.dart';
-import 'package:ui/widgets/omni_glass.dart';
+import 'package:ui/widgets/clawbot_glass.dart';
 import 'package:ui/widgets/settings_ui.dart';
 import 'package:ui/l10n/legacy_text_localizer.dart';
 import 'package:ui/services/assists_core_service.dart';
@@ -20,7 +20,7 @@ import 'chat_bot_sheet.dart';
 import 'widgets/chat_input_area.dart';
 
 class CommandOverlay extends StatefulWidget {
-  /// 启动场景参数，目前支持 'summary' 场景
+  /// Start the scene parameter, currently supporting the 'summary' scene
   final String? scene;
 
   const CommandOverlay({super.key, this.scene});
@@ -60,12 +60,12 @@ class _CommandOverlayState extends State<CommandOverlay> {
     _messageController.addListener(_handleSlashCommandInput);
     _loadOpenClawConfig();
 
-    // 预热 Suggestion 图标到内存缓存
+    // Preheat the Suggestion icon to the memory cache
     WidgetsBinding.instance.addPostFrameCallback((_) {
       SuggestionImagePrewarmService.prewarm(context, tag: 'CommandOverlay');
     });
 
-    // 如果是总结场景，自动拉起ChatBotSheet
+    // If it is a summary scene, automatically pull up ChatBotSheet
     if (widget.scene == 'summary') {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         _showChatSheetWithScene(ChatBotLaunchScene.summary);
@@ -101,7 +101,7 @@ class _CommandOverlayState extends State<CommandOverlay> {
       });
       await _ensureOpenClawUserId();
     } catch (e) {
-      debugPrint('加载OpenClaw配置失败: $e');
+      debugPrint('Loading OpenClaw Configuration Failed: $e');
     }
   }
 
@@ -122,7 +122,7 @@ class _CommandOverlayState extends State<CommandOverlay> {
 
   Future<void> _setOpenClawEnabled(bool enabled) async {
     if (enabled && _openClawBaseUrl.trim().isEmpty) {
-      AppToast.show(LegacyTextLocalizer.localize('请先使用 /openclaw 配置 OpenClaw'));
+      AppToast.show(LegacyTextLocalizer.localize('Please use /openclaw to configure OpenClaw'));
       _showOpenClawCommandPanel(expand: true);
       return;
     }
@@ -132,7 +132,7 @@ class _CommandOverlayState extends State<CommandOverlay> {
   }
 
   Future<void> _showOpenClawConfigDialog() async {
-    final result = await showOmniGlassCardSheet<_OpenClawConfigDraft>(
+    final result = await showClawBotGlassCardSheet<_OpenClawConfigDraft>(
       context: context,
       useRootNavigator: false,
       builder: (_) => _OpenClawConfigDialog(
@@ -158,17 +158,17 @@ class _CommandOverlayState extends State<CommandOverlay> {
     });
     await _ensureOpenClawUserId();
 
-    // 配置保存后检查连接
+    // Check the connection after configuration save
     _checkOpenClawConnection();
   }
 
-  /// 检查 OpenClaw 服务连接状态
+  /// Check the status of the OpenClaw service connection
   Future<void> _checkOpenClawConnection() async {
     await OpenClawConnectionChecker.checkAndToast(_openClawBaseUrl);
   }
 
   Widget _buildOpenClawToggle() {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     final labelColor = context.isDarkTheme
         ? palette.textSecondary
         : const Color(0xFF666666);
@@ -180,7 +180,7 @@ class _CommandOverlayState extends State<CommandOverlay> {
           data: Theme.of(
             context,
           ).copyWith(materialTapTargetSize: MaterialTapTargetSize.shrinkWrap),
-          child: OmniSettingsSwitch(
+          child: ClawBotSettingsSwitch(
             value: _openClawEnabled,
             onToggle: (value) => _setOpenClawEnabled(value),
           ),
@@ -189,7 +189,7 @@ class _CommandOverlayState extends State<CommandOverlay> {
         TextButton.icon(
           onPressed: _showOpenClawConfigDialog,
           icon: Icon(Icons.settings, size: 16, color: labelColor),
-          label: Text('配置', style: TextStyle(fontSize: 12, color: labelColor)),
+          label: Text('Configure', style: TextStyle(fontSize: 12, color: labelColor)),
           style: TextButton.styleFrom(
             visualDensity: VisualDensity.compact,
             padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
@@ -308,22 +308,22 @@ class _CommandOverlayState extends State<CommandOverlay> {
       return true;
     }
 
-    // 只拦截 /openclaw 本地配置命令，其他斜杠命令（如 /model、/help 等）
-    // 透传给 OpenClaw 网关或作为普通消息发送
+    // Intercept only the /openclaw local configuration command, other slash commands (such as /model, /help, etc.)
+    // Transfer to the OpenClaw gateway or as a normal message
     if (!trimmed.startsWith('/openclaw')) {
       return false;
     }
 
     final parts = trimmed.split(RegExp(r'\\s+'));
     if (parts.length < 2) {
-      AppToast.show('格式: /openclaw <baseurl> --token <token> <userid>');
+      AppToast.show('The format: /openclaw <baseurl> --token <token> <userid>');
       return true;
     }
 
     final baseUrl = parts[1];
     final tokenIndex = parts.indexOf('--token');
     if (tokenIndex == -1) {
-      AppToast.show('请在命令中显式包含 --token');
+      AppToast.show('Please explicitly include --token in the command');
       return true;
     }
     String token = '';
@@ -339,7 +339,7 @@ class _CommandOverlayState extends State<CommandOverlay> {
     }
 
     if (baseUrl.trim().isEmpty) {
-      AppToast.show('OpenClaw baseurl 不能为空');
+      AppToast.show('OpenClaw baseurl cannot be empty');
       return true;
     }
 
@@ -352,7 +352,7 @@ class _CommandOverlayState extends State<CommandOverlay> {
     _messageController.clear();
     _inputFocusNode.unfocus();
     _hideSlashCommandPanel();
-    AppToast.show('OpenClaw 已配置并启用');
+    AppToast.show('OpenClaw is configured and enabled');
     return true;
   }
 
@@ -418,19 +418,19 @@ class _CommandOverlayState extends State<CommandOverlay> {
     );
   }
 
-  /// 显示ChatBotSheet，支持指定启动场景
+  /// Show ChatBotSheet, support for specifying the launch scene
   void _showChatSheetWithScene(
     ChatBotLaunchScene launchScene, {
     String? initialMessage,
     List<Map<String, dynamic>> initialAttachments = const [],
   }) {
-    showOmniGlassBottomSheet(
+    showClawBotGlassBottomSheet(
       context: context,
       isScrollControlled: true,
       backgroundColor: Colors.transparent,
       barrierColor: Colors.black.withValues(alpha: 0),
-      // 禁用 showModalBottomSheet 的默认拖动关闭行为
-      // 防止向下拖动内容时整个 sheet 跟着移动
+      // Disable the default drag shutdown behavior of showModalBottomSheet
+      // Prevent the entire sheet from moving down when dragging the content
       enableDrag: false,
       builder: (context) => ChatBotSheet(
         initialMessage: initialMessage,
@@ -493,7 +493,7 @@ class _CommandOverlayState extends State<CommandOverlay> {
         }
       });
     } catch (e) {
-      showToast('添加附件失败：$e', type: ToastType.error);
+      showToast('Add attachment failure: $e', type: ToastType.error);
     } finally {
       if (hiddenForPicker) {
         await Future<void>.delayed(const Duration(milliseconds: 120));
@@ -565,7 +565,7 @@ class _CommandOverlayState extends State<CommandOverlay> {
 
   Widget _buildSlashCommandPanel() {
     final visible = _showSlashCommandPanel || _openClawPanelExpanded;
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     final isDark = context.isDarkTheme;
     final panelTextColor = isDark
         ? palette.textPrimary
@@ -613,7 +613,7 @@ class _CommandOverlayState extends State<CommandOverlay> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          'OpenClaw 配置',
+                          'OpenClaw configuration',
                           style: TextStyle(
                             fontSize: 13,
                             fontWeight: FontWeight.w600,
@@ -633,8 +633,8 @@ class _CommandOverlayState extends State<CommandOverlay> {
                         TextField(
                           controller: _openClawTokenController,
                           decoration: const InputDecoration(
-                            labelText: 'Token（可选）',
-                            hintText: '为空表示无需 token',
+                            labelText: 'Token (optional)',
+                            hintText: 'No need for tokens for empty representations',
                             isDense: true,
                           ),
                         ),
@@ -642,7 +642,7 @@ class _CommandOverlayState extends State<CommandOverlay> {
                         TextField(
                           controller: _openClawUserIdController,
                           decoration: const InputDecoration(
-                            labelText: 'User ID（可选）',
+                            labelText: 'User ID (optional)',
                             isDense: true,
                           ),
                         ),
@@ -677,7 +677,7 @@ class _CommandOverlayState extends State<CommandOverlay> {
                                   ),
                                 ),
                                 Text(
-                                  '手动录制',
+                                  'Manual recording',
                                   style: TextStyle(
                                     fontSize: 12,
                                     color: panelSecondaryTextColor,
@@ -712,7 +712,7 @@ class _CommandOverlayState extends State<CommandOverlay> {
                                 ),
                               ),
                               Text(
-                                '配置',
+                                'Configure',
                                 style: TextStyle(
                                   fontSize: 12,
                                   color: panelSecondaryTextColor,
@@ -742,7 +742,7 @@ class _CommandOverlayState extends State<CommandOverlay> {
         onPointerDown: (event) => _handleOutsideTap(event.position),
         child: Stack(
           children: [
-            // 蒙层背景 - 点击关闭页面
+            // Montagion Background - Click to close the page
             Positioned.fill(
               child: GestureDetector(
                 onTap: _closePage,
@@ -750,7 +750,7 @@ class _CommandOverlayState extends State<CommandOverlay> {
                 child: Container(color: Colors.black.withValues(alpha: 0)),
               ),
             ),
-            // 快捷提示气泡 - 随键盘移动
+            // Quick Tips Bubbles - Move with the keyboard
             Positioned(
               left: 24,
               right: 24,
@@ -774,7 +774,7 @@ class _CommandOverlayState extends State<CommandOverlay> {
               bottom: bottomPadding + _chatInputAreaHeight + inputHeaderOffset,
               child: _buildSlashCommandPanel(),
             ),
-            // 底部输入框区域
+            // Bottom input box area
             Positioned(
               left: 0,
               right: 0,
@@ -799,7 +799,7 @@ class _CommandOverlayState extends State<CommandOverlay> {
                       onLongPressOpenClaw: () =>
                           _showOpenClawCommandPanel(expand: true),
                       useLargeComposerStyle: true,
-                      useFrostedGlass: true, // command_overlay 使用毛玻璃效果
+                      useFrostedGlass: true, // command_overlay Use of hair glass effect
                       useAttachmentPickerForPlus: true,
                       onPickAttachment: _pickAttachments,
                       attachments: _pendingAttachments,
@@ -891,9 +891,9 @@ class _OpenClawConfigDialogState extends State<_OpenClawConfigDialog> {
       onPopInvokedWithResult: (didPop, _) {
         if (didPop) _baseUrlFocusNode.unfocus();
       },
-      child: OmniGlassAlertDialog(
+      child: ClawBotGlassAlertDialog(
         scrollable: true,
-        title: const Text('OpenClaw 配置'),
+        title: const Text('OpenClaw configuration'),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
@@ -908,17 +908,17 @@ class _OpenClawConfigDialogState extends State<_OpenClawConfigDialog> {
             const SizedBox(height: 8),
             TextField(
               controller: _tokenController,
-              decoration: const InputDecoration(labelText: 'Token（可选）'),
+              decoration: const InputDecoration(labelText: 'Token (optional)'),
             ),
             const SizedBox(height: 8),
             TextField(
               controller: _userIdController,
-              decoration: const InputDecoration(labelText: 'User ID（可选）'),
+              decoration: const InputDecoration(labelText: 'User ID (optional)'),
             ),
           ],
         ),
         actions: [
-          TextButton(onPressed: () => _close(), child: const Text('取消')),
+          TextButton(onPressed: () => _close(), child: const Text('Cancel')),
           ElevatedButton(
             onPressed: () => _close(
               _OpenClawConfigDraft(
@@ -927,7 +927,7 @@ class _OpenClawConfigDialogState extends State<_OpenClawConfigDialog> {
                 userId: _userIdController.text,
               ),
             ),
-            child: const Text('保存'),
+            child: const Text('Save'),
           ),
         ],
       ),

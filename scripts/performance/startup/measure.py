@@ -22,8 +22,8 @@ def main():
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--label', required=True)
     parser.add_argument('--mode', choices=('debug', 'profile', 'release'), required=True)
-    parser.add_argument('--package', default='cn.com.omnimind.bot')
-    parser.add_argument('--component', default='cn.com.omnimind.bot/.activity.LauncherActivity')
+    parser.add_argument('--package', default='com.clawbot.ai')
+    parser.add_argument('--component', default='com.clawbot.ai/.activity.LauncherActivity')
     parser.add_argument('--runs', type=int, default=5)
     parser.add_argument('--warmups', type=int, default=1)
     args = parser.parse_args()
@@ -81,7 +81,7 @@ def main():
         pid = adb('shell', 'pidof', args.package)
         if not pid.isdigit():
             raise RuntimeError('Expected one live application process')
-        logs = adb('logcat', '-d', '--pid=' + pid, '-v', 'brief', '[Omni]AppStartup:V', 'flutter:I', '*:S')
+        logs = adb('logcat', '-d', '--pid=' + pid, '-v', 'brief', '[ClawBot]AppStartup:V', 'flutter:I', '*:S')
         # Only static labels with integer durations; no arbitrary error/log text.
         timings = re.findall(r'((?:Startup theme and locale cost|Credentials and providers cost|Workspace and built-in skills cost|App onCreate total cost|MainActivity onCreate total cost|Main engine created, cost|Bootstrap to first rasterized frame): \d+ms)', logs)
         trial = {'index': index, 'warmup': index < args.warmups, 'launch': fields, 'timings': timings}

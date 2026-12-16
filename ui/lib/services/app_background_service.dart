@@ -6,7 +6,6 @@ import 'dart:ui' as ui;
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:path_provider/path_provider.dart';
-import 'package:ui/l10n/legacy_text_localizer.dart';
 import 'package:ui/services/storage_service.dart';
 
 enum AppBackgroundSourceType { none, local, remote }
@@ -134,10 +133,10 @@ class AppBackgroundVisualProfile {
       usesLightText ? const Color(0xFFA9F0B6) : const Color(0xFF52C41A);
 
   String get previewToneLabel => usesCustomTextColor
-      ? (LegacyTextLocalizer.isEnglish ? 'Custom Color' : '自定义颜色')
+      ? 'Custom Color'
       : usesLightText
-      ? (LegacyTextLocalizer.isEnglish ? 'Light Text' : '浅色文本')
-      : (LegacyTextLocalizer.isEnglish ? 'Dark Text' : '深色文本');
+      ? 'Light Text'
+      : 'Dark Text';
 
   static AppBackgroundVisualProfile derive({
     required AppBackgroundConfig config,
@@ -432,9 +431,7 @@ class AppBackgroundService {
     final sourceFile = File(sourcePath);
     if (!await sourceFile.exists()) {
       throw Exception(
-        LegacyTextLocalizer.isEnglish
-            ? 'Selected image does not exist'
-            : '所选图片不存在',
+        'Selected image does not exist',
       );
     }
     final directory = await _backgroundDirectory();

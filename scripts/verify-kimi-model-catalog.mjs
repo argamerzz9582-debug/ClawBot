@@ -73,7 +73,7 @@ for (const file of files) {
     assert.equal(models(switched).currentValue, 'org/second-model');
     await prompt(sessionId);
     // Simulate explicit catalog discovery through the same owned config file.
-    await writeFile(configPath, (await readFile(configPath, 'utf8')) + '\n[models."org/new-model"]\nprovider="omnibot"\nmodel="org/new-model"\nmax_context_size=262144\ncapabilities=["thinking"]\n');
+    await writeFile(configPath, (await readFile(configPath, 'utf8')) + '\n[models."org/new-model"]\nprovider="clawbot"\nmodel="org/new-model"\nmax_context_size=262144\ncapabilities=["thinking"]\n');
     const refreshed = await client.call('session/load', {sessionId, cwd: home, mcpServers: []});
     assert.equal(models(refreshed).currentValue, 'org/second-model');
     assert(models(refreshed).options.some(o => o.value === 'org/new-model'));

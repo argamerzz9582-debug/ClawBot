@@ -114,7 +114,7 @@ bool isAgentApprovalRequestMessage(ChatMessageModel message) {
 /// of the same literal triple.
 bool isCancelledTaskText(ChatMessageModel message) {
   final text = (message.text ?? '').trim().toLowerCase();
-  return text == '任务已取消' || text == 'task canceled' || text == 'task cancelled';
+  return text == '\u{4efb}\u{52a1}\u{5df2}\u{53d6}\u{6d88}' || text == 'task canceled' || text == 'task cancelled';
 }
 
 ChatMessageModel canonicalizeAgentHistoryMessage(ChatMessageModel message) {

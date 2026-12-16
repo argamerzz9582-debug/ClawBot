@@ -70,5 +70,5 @@ test("installed version and health identify the Pi package and adapter separatel
   assert.equal(version.stdout, `${expectedPiVersion}\n`);
   const health = probe(entrypoint, "--health");
   assert.equal(health.status, 0, health.stderr);
-  assert.equal(health.stdout, `omnibot-pi-acp ${adapterPackage.version} (Pi ${expectedPiVersion})\n`);
+  assert.equal(health.stdout, `clawbot-pi-acp ${adapterPackage.version} (Pi ${expectedPiVersion})\n`);
 });

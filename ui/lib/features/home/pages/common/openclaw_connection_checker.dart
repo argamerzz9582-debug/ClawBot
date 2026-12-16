@@ -8,11 +8,11 @@ import 'package:ui/utils/ui.dart';
 class OpenClawConnectionChecker {
   const OpenClawConnectionChecker._();
 
-  /// 检查 OpenClaw Gateway 连接与协议兼容性，并通过全局 Toast 给出结果
+  /// Check OpenClaw Gateway connection and protocol compatibility and give results through global Toast
   static Future<void> checkAndToast(String baseUrl) async {
     final normalizedBaseUrl = baseUrl.trim();
     if (normalizedBaseUrl.isEmpty) {
-      AppToast.warning(LegacyTextLocalizer.localize('OpenClaw Base URL 为空，请先配置'));
+      AppToast.warning(LegacyTextLocalizer.localize('OpenClaw Base URL is empty, please configure first'));
       return;
     }
 
@@ -24,26 +24,26 @@ class OpenClawConnectionChecker {
       final challengeReceived = await _waitForConnectChallenge(ws);
       await ws.close(io.WebSocketStatus.normalClosure, 'config check');
       if (challengeReceived) {
-        AppToast.success(LegacyTextLocalizer.localize('OpenClaw 连接成功，Gateway 协议正常'));
+        AppToast.success(LegacyTextLocalizer.localize('OpenClaw connected successfully, Gateway protocol OK'));
       } else {
-        AppToast.warning(LegacyTextLocalizer.localize('OpenClaw 已连接但未收到 challenge，请检查 Gateway 版本'));
+        AppToast.warning(LegacyTextLocalizer.localize('OpenClaw connected but no challenge received, check Gateway version'));
       }
     } on TimeoutException {
       AppToast.error(
-        LegacyTextLocalizer.localize('OpenClaw 连接超时，请检查服务地址和网络'),
+        LegacyTextLocalizer.localize('OpenClaw connection timeout, check service address and network'),
         duration: const Duration(seconds: 3),
       );
     } catch (e) {
       String errMsg = e.toString();
       if (errMsg.length > 100) errMsg = '${errMsg.substring(0, 100)}...';
       AppToast.error(
-        LegacyTextLocalizer.localize('OpenClaw 连接失败：$errMsg'),
+        LegacyTextLocalizer.localize('OpenClaw connection failed: $errMsg'),
         duration: const Duration(seconds: 3),
       );
     }
   }
 
-  /// 将 baseUrl 转换为 WebSocket URL（与 Kotlin 端保持一致）
+  /// Convert baseUrl to WebSocket URL (consistent with the Kotlin end)
   static String buildWsUrl(String baseUrl) {
     var url = baseUrl.trim();
     if (url.endsWith('/v1/chat/completions')) {

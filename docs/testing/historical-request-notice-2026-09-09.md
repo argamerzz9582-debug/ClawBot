@@ -1,20 +1,20 @@
-# 历史确认卡误报 requestId 缺失
+# Historical Confirmation Card Misreporting requestId Missing
 
-用户确认截图来自历史会话：Processed 下的 Implement this plan? 显示“请求缺少 requestId，已跳过交互”。此前修复禁止历史确认再次操作，但精简卡仍优先显示缺少传输标识的提示，且没有展示持久化的处理结果；不可用的 user_input 还可能提示在下方回复。
+User Confirmation Screenshot from Historical Session: Implement this plan under Processed? The display says, "The request is missing requestId, and the interaction has been skipped."Previously, the repair prohibited historical confirmation re-operation, but the streamlined card still gave priority to showing the lack of transmission identification tips, and did not show the processing results of persistence; the unavailable user_input may also prompt a reply below.
 
-修复仅在现有 AgentRequestNotice 展示边界：使用已有 status，已保存结果优先于交互不可用提示；accepted/declined/submitted 等分别显示已有结果。明确 session_ended 显示“历史请求，无法继续操作”；仅缺少标识不推断历史或已批准，显示“该请求当前无法操作”。不可用的 user_input 不再提示回复，有效 pending approval 的原 ACP 回复与持久化路径不变。不生成 requestId、不重放请求、不修改历史或新增生命周期。
+Fix Showing boundaries only in existing AgentRequestNotice: Use existing status, saved results over interaction unavailable prompts; accepted/declined/submitted and so on show the results already available. Clear session_ended shows "historical request, unable to continue the operation"; the lack of a logo alone does not infer history or has been approved, showing that "the request is currently inoperable."The unavailable user_input no longer prompts the reply, and the original ACP reply and the persistence path of the valid pending approval are unchanged. Do not generate requestId, do not replay requests, do not modify history, or add a new life cycle.
 
-## 回归入口与结果
+## Back to the entrance and results
 
 ```sh
 cd ui
 flutter test --no-pub test/features/home/pages/command_overlay/widgets/agent_request_card_test.dart
 ```
 
-新增三项回归：无 requestId 的已处理结果展示、session_ended 输入不提示继续回复、未知来源的缺失标识不猜测历史/批准。既有确认提交、持久化后销毁重建等测试保留。
+Add three new regressions: no requestId processed results display, session_ended input does not prompt to continue reply, unknown source missing logo does not guess history / approval. Test reservations such as confirmation of submission and post-restructuring destruction and reconstruction.
 
-当前合并主线执行被工具链/依赖阻塞：本机 Flutter 3.35.7 / Dart 3.9.2，主线要求 Flutter 3.47.2 / Dart ^3.13.0；`--no-pub` 也因缺少 android_file_picker、flutter_markdown_plus、Riverpod legacy 依赖而编译失败，不能记为通过。
+The current merge mainline execution is blocked by the tool chain/dependency: local Flutter 3.35.7 / Dart 3.9.2The main line requirements Flutter 3.47.2 / Dart ^3.13.0;`--no-pub` also failed to compile due to the lack of android_file_picker, flutter_markdown_plus, and Riverpod legacy dependencies, and could not be recorded as pass.
 
-为验证相同故障路径，在隔离的合并前基线 `f07a09841` 上使用现有依赖配置运行同一测试文件：修复前两项新增测试实际失败，找到错误文本；复制完全相同的卡片修复和三项新增测试后，15 项测试全部通过。这是兼容基线验证，不是合并后主线或新 APK 的验收。
+To verify the same fault path, run the same test file on the isolated pre-commerge baseline `f07a09841` using the existing dependency configuration: fix the first two new tests actually failed, and found the error text; after copying exactly the same card repair and three new tests, all 15 tests passed. This is a compatibility baseline validation, not a merger of the main line or the acceptance of the new APK.
 
-尚未构建包含本修复的新 APK，模拟器原历史卡重开验收待执行，**待真机验证**。恢复新工具链后必须在当前主线重跑，并实际验证原历史卡不再显示内部错误、新请求仍可提交且重启不重复操作。
+The new APK containing this repair has not yet been built, and the original history card of the simulator is re-opened for acceptance to be executed, **Authentication of the standby machine**. After restoring the new tool chain, you must run again on the current main line, and actually verify that the original history card no longer shows internal errors, the new request can still be submitted, and restart without repeating the operation.

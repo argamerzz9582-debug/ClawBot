@@ -20,16 +20,16 @@ import 'package:ui/services/storage_service.dart';
 import 'package:ui/theme/app_theme.dart';
 import 'package:ui/widgets/flclash/navigation_dock.dart';
 import 'package:ui/widgets/flclash/tab_view.dart';
-import 'package:ui/widgets/omni_navigation_rail.dart';
+import 'package:ui/widgets/clawbot_navigation_rail.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
-  const assistChannel = MethodChannel('cn.com.omnimind.bot/AssistCoreEvent');
-  const agentChannel = MethodChannel('cn.com.omnimind.bot/AgentRuntime');
-  const eventsChannel = MethodChannel('cn.com.omnimind.bot/AgentRuntimeEvents');
-  const pluginChannel = MethodChannel('cn.com.omnimind.bot/PluginPlatform');
-  const mcpChannel = MethodChannel('cn.com.omnimind.bot/McpServer');
-  const updateChannel = MethodChannel('cn.com.omnimind.bot/app_update');
+  const assistChannel = MethodChannel('com.clawbot.ai/AssistCoreEvent');
+  const agentChannel = MethodChannel('com.clawbot.ai/AgentRuntime');
+  const eventsChannel = MethodChannel('com.clawbot.ai/AgentRuntimeEvents');
+  const pluginChannel = MethodChannel('com.clawbot.ai/PluginPlatform');
+  const mcpChannel = MethodChannel('com.clawbot.ai/McpServer');
+  const updateChannel = MethodChannel('com.clawbot.ai/app_update');
   final messenger =
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
   late List<String> agentCalls;
@@ -44,7 +44,7 @@ void main() {
     await StorageService.init();
     GoRouterManager.setInitialRoute('/home/home');
     GoRouterManager.setSubEngine(false);
-    LegacyTextLocalizer.setResolvedLocale(const Locale('zh'));
+    LegacyTextLocalizer.setResolvedLocale(const Locale('en'));
     AppUpdateService.statusNotifier.value = null;
     agentCalls = [];
     assistCalls = [];
@@ -149,7 +149,7 @@ void main() {
             return MaterialApp.router(
               routerConfig: router,
               theme: AppTheme.lightTheme,
-              locale: const Locale('zh'),
+              locale: const Locale('en'),
               localizationsDelegates: AppLocalizations.localizationsDelegates,
               supportedLocales: AppLocalizations.supportedLocales,
             );
@@ -182,7 +182,7 @@ void main() {
       (index) => {
         'id': index + 1,
         'mode': 'agent',
-        'agentId': 'xiaowan-acp',
+        'agentId': 'clawbot-acp',
         'title': '悬浮列表会话 ${index + 1}',
         'lastMessage': '会话内容',
         'status': 0,
@@ -341,12 +341,12 @@ void main() {
     'four destinations open lazily and root pages have no back action',
     (tester) async {
       await pumpShell(tester);
-      for (final label in ['首页', 'Agents', '轨迹', '设置']) {
+      for (final label in ['Home', 'Agents', 'Activity', 'Settings']) {
         expect(destination(label), findsOneWidget);
       }
       expect(find.byIcon(LucideIcons.chevronLeft).hitTestable(), findsNothing);
       final homeAgentReads = agentReads();
-      await select(tester, '设置');
+      await select(tester, 'Settings');
       expect(find.byType(SettingsPage).hitTestable(), findsOneWidget);
       expect(
         find.byType(AgentModeSettingPage, skipOffstage: false),
@@ -360,7 +360,7 @@ void main() {
       expect(assistCalls, isNot(contains('getConversationActivitySummary')));
       expect(assistCalls, isNot(contains('getTokenUsageSummary')));
       expect(find.byIcon(LucideIcons.chevronLeft).hitTestable(), findsNothing);
-      await select(tester, '轨迹');
+      await select(tester, 'Activity');
       expect(find.byType(UsageStatisticsPage).hitTestable(), findsOneWidget);
       expect(assistCalls, contains('getConversationActivitySummary'));
       expect(assistCalls, contains('getTokenUsageSummary'));
@@ -377,7 +377,7 @@ void main() {
       tester,
     ) async {
       await pumpShell(tester, size: size);
-      final rail = find.byType(OmniNavigationRail);
+      final rail = find.byType(ClawBotNavigationRail);
       final railBounds = tester.getRect(rail);
       final home = find.byType(HomeDrawer, skipOffstage: false);
       final homeOrigin = tester.getTopLeft(home);
@@ -385,7 +385,7 @@ void main() {
       final initialAgentReads = agentReads();
 
       // Skipping two destinations still animates only the requested pair.
-      await tester.tap(destination('设置'));
+      await tester.tap(destination('Settings'));
       await tester.pump();
       final settings = find.byType(SettingsPage, skipOffstage: false);
       expect(tester.getTopLeft(home), homeOrigin);
@@ -413,7 +413,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(tester.getTopLeft(settings), homeOrigin);
 
-      await tester.tap(destination('首页'));
+      await tester.tap(destination('Home'));
       await tester.pump();
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 90));
@@ -471,13 +471,13 @@ void main() {
         tester.element(find.byType(MainNavigationPage)),
       )!;
       expect(route.popDisposition, RoutePopDisposition.doNotPop);
-      await select(tester, '设置');
+      await select(tester, 'Settings');
       expect(route.popDisposition, RoutePopDisposition.bubble);
       final home = tester.widget<HomeDrawer>(
         find.byType(HomeDrawer, skipOffstage: false),
       );
       expect(home.active, isFalse);
-      await select(tester, '首页');
+      await select(tester, 'Home');
       expect(find.text('保留搜索'), findsOneWidget);
       expect(route.popDisposition, RoutePopDisposition.doNotPop);
       await tester.binding.handlePopRoute();
@@ -503,14 +503,14 @@ void main() {
       await tester.pumpAndSettle();
       final offset = position.pixels;
       expect(offset, greaterThan(0));
-      final lastRow = find.text('关于小万');
+      final lastRow = find.text('About ClawBot');
       expect(lastRow, findsOneWidget);
       expect(
         tester.getBottomLeft(lastRow).dy,
         lessThan(tester.getTopLeft(find.byType(FlClashNavigationDock)).dy),
       );
       await select(tester, 'Agents');
-      await select(tester, '设置');
+      await select(tester, 'Settings');
       final restored = tester
           .state<ScrollableState>(
             find
@@ -536,7 +536,7 @@ void main() {
       tester,
     ) async {
       await pumpShell(tester, size: size);
-      expect(find.byType(OmniNavigationRail), findsOneWidget);
+      expect(find.byType(ClawBotNavigationRail), findsOneWidget);
       expect(
         tester
             .widget<FlClashNavigationDock>(find.byType(FlClashNavigationDock))
@@ -544,8 +544,8 @@ void main() {
         Axis.vertical,
       );
       final pageRect = tester.getRect(find.byType(FlClashTabView));
-      expect(pageRect.left, OmniNavigationRail.width);
-      expect(pageRect.width, size.width - OmniNavigationRail.width);
+      expect(pageRect.left, ClawBotNavigationRail.width);
+      expect(pageRect.width, size.width - ClawBotNavigationRail.width);
       final homeScaffold = find.descendant(
         of: find.byKey(const ValueKey('home-content-column')),
         matching: find.byType(Scaffold),
@@ -563,7 +563,7 @@ void main() {
       expect(find.byType(AgentModeSettingPage).hitTestable(), findsOneWidget);
       expect(
         tester
-            .widget<OmniNavigationRail>(find.byType(OmniNavigationRail))
+            .widget<ClawBotNavigationRail>(find.byType(ClawBotNavigationRail))
             .selectedIndex,
         MainNavigationTab.agents.index,
       );

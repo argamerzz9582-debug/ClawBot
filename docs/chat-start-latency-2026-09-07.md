@@ -10,7 +10,7 @@ Latest actual emulator UI runs, with reasoning disabled for the control, returne
 
 A phone control with reasoning disabled and cached tokens 10,368/10,447 still waited about 15.98 s for response headers. Neither cache hit nor thinking-off guarantees a short response. Comparisons with `v0.6.0.3` request parameter shapes were variable and did not establish that restoring old parameters resolves the delay. The old APK itself was not installed for this comparison.
 
-Final source validation: `/tmp/oob-minimal-speed-final.log`, BUILD SUCCESSFUL, 68 tests with zero failures (AgentOrchestrator 59, XiaowanSessionConfig 5, connection reuse 2, SSE lifecycle 2), plus normal develop-standard debug APK. Earlier broader suites passed 200 native and 156 Flutter tests; those precede the final default-policy revert, whose affected tests were rerun in the 68-test check. Real UI evidence is in `/tmp/oob-speed-final-emulator.log` and `/tmp/oob-speed-tool-emulator.log`; temporary files are local investigation artifacts, not durable CI fixtures.
+Final source validation: `/tmp/oob-minimal-speed-final.log`, BUILD SUCCESSFUL, 68 tests with zero failures (AgentOrchestrator 59, ClawBotSessionConfig 5, connection reuse 2, SSE lifecycle 2), plus normal develop-standard debug APK. Earlier broader suites passed 200 native and 156 Flutter tests; those precede the final default-policy revert, whose affected tests were rerun in the 68-test check. Real UI evidence is in `/tmp/oob-speed-final-emulator.log` and `/tmp/oob-speed-tool-emulator.log`; temporary files are local investigation artifacts, not durable CI fixtures.
 
 Remaining requirement: access to the configured `llmapi.paratera.com` gateway source or server-side request timing logs to distinguish and repair the remote wait. The repository alone does not provide that access. No claim of complete latency repair is warranted.
 
@@ -42,7 +42,7 @@ Validation: 156 Flutter lifecycle tests passed; five native connection/SSE tests
 
 The user reports roughly ten seconds of waiting on every message across assistants. Read-only phone ACP logs and explicit debug-only Provider probes were used; no conversation content, credentials, provider bindings, or reasoning preferences were changed by the probes.
 
-A real Xiaowan turn on phone b49f281b recorded:
+A real ClawBot turn on phone b49f281b recorded:
 
 - ACP initialization: 127 ms; session creation: 112 ms.
 - Provider request_dispatched: 146 ms; stream_open: 18,659 ms; first_event: 18,660 ms; first_content: 19,021 ms (same Provider timing origin).
@@ -71,8 +71,8 @@ Six focused JVM tests passed (stream reuse, completion timeout policy, and custo
 The debug-only receiver supports operation `measure_latency` and an optional variant: `default`, `enable_thinking_false`, `thinking_disabled`, `thinking_disabled_with_tools`, `enable_thinking_false_with_tools`, or `default_warm`. It uses the existing dispatch binding and stores only timing/status/size metadata in `files/debug-provider-latency.json`. It sends a synthetic “Reply with exactly OK.” prompt and does not execute returned tool calls. It targets the configured OpenAI-compatible chat-completions endpoint; it is not a Harness end-to-end test.
 
 ```sh
-adb -s b49f281b shell am broadcast -n cn.com.omnimind.bot/.debug.DebugModelProviderConfigReceiver -a cn.com.omnimind.bot.debug.CONFIGURE_MODEL_PROVIDER --es operation measure_latency --es variant thinking_disabled_with_tools
-adb -s b49f281b shell run-as cn.com.omnimind.bot cat files/debug-provider-latency.json
+adb -s b49f281b shell am broadcast -n com.clawbot.ai/.debug.DebugModelProviderConfigReceiver -a com.clawbot.ai.debug.CONFIGURE_MODEL_PROVIDER --es operation measure_latency --es variant thinking_disabled_with_tools
+adb -s b49f281b shell run-as com.clawbot.ai cat files/debug-provider-latency.json
 ```
 
 The connection-pool fix is verified. Consistently low user-visible latency across every Harness remains unproven; the measured remote response delay must not be described as fixed.

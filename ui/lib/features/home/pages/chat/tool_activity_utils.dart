@@ -249,14 +249,14 @@ String resolveAgentToolTitle(Map<String, dynamic> cardData) {
     return LegacyTextLocalizer.localize(summary);
   }
 
-  final displayName = (cardData['displayName'] ?? '工具调用').toString().trim();
+  final displayName = (cardData['displayName'] ?? 'Tool call').toString().trim();
   final serverName = (cardData['serverName'] ?? '').toString().trim();
   if ((cardData['toolType'] ?? '').toString() == 'mcp' &&
       serverName.isNotEmpty) {
     return '${LegacyTextLocalizer.localize(displayName)} · $serverName';
   }
   return LegacyTextLocalizer.localize(
-    displayName.isEmpty ? '工具调用' : displayName,
+    displayName.isEmpty ? 'Tool call' : displayName,
   );
 }
 
@@ -266,10 +266,7 @@ String resolveAgentToolTitle(Map<String, dynamic> cardData) {
 /// projection for the live UI: it must not become another status source. In
 /// particular, keep the action visible even when the model emits no reasoning
 /// text (which is valid for a tool-only turn).
-String resolveAgentToolProgressTitle(
-  Map<String, dynamic> cardData, {
-  required bool isEnglish,
-}) {
+String resolveAgentToolProgressTitle(Map<String, dynamic> cardData) {
   final status = (cardData['status'] ?? '').toString().trim().toLowerCase();
   final title = resolveAgentToolTitle(cardData);
   // ACP pending may be streaming input. It does not prove execution or approval.
@@ -291,18 +288,18 @@ String resolveAgentToolProgressTitle(
   final titleLower = title.toLowerCase();
   final isWrite =
       toolName.contains('write') ||
-      titleLower.contains('写入') ||
+      titleLower.contains('\u{5199}\u{5165}') ||
       titleLower.contains('write');
   final isEdit =
       toolName.contains('edit') ||
       toolName.contains('patch') ||
-      titleLower.contains('编辑') ||
-      titleLower.contains('修改') ||
+      titleLower.contains('\u{7f16}\u{8f91}') ||
+      titleLower.contains('\u{4fee}\u{6539}') ||
       titleLower.contains('edit');
   final action = isWrite
-      ? (isEnglish ? 'Writing file' : '正在写入文件')
+      ? 'Writing file'
       : isEdit
-      ? (isEnglish ? 'Editing file' : '正在编辑文件')
+      ? 'Editing file'
       : title;
   if (action == title) {
     return action;
@@ -311,7 +308,7 @@ String resolveAgentToolProgressTitle(
   final fileName = _agentToolFileName(cardData);
   final actionWithTarget = fileName.isEmpty
       ? action
-      : '$action${isEnglish ? ': ' : '：'}$fileName';
+      : '$action: $fileName';
   return actionWithTarget;
 }
 
@@ -380,9 +377,7 @@ String resolveAgentToolPreview(Map<String, dynamic> cardData) {
     final deletions = _asNonNegativeInt(cardData['deletions']);
     final changedFiles = _asNonNegativeInt(cardData['changedFiles']);
     if (changedFiles > 0 || additions > 0 || deletions > 0) {
-      final fileLabel = changedFiles <= 1
-          ? LegacyTextLocalizer.localize('1 个文件')
-          : LegacyTextLocalizer.localize('$changedFiles 个文件');
+      final fileLabel = changedFiles <= 1 ? '1 file' : '$changedFiles files';
       return '$fileLabel · ${formatAgentDiffStat(additions: additions, deletions: deletions)}';
     }
     final filePath = (cardData['filePath'] ?? '').toString().trim();
@@ -411,31 +406,31 @@ String resolveAgentToolStatusLabel(Map<String, dynamic> cardData) {
   final status = (cardData['status'] ?? 'running').toString();
   final toolType = (cardData['toolType'] ?? 'builtin').toString();
   if (status == 'timeout') {
-    return LegacyTextLocalizer.localize('超时');
+    return LegacyTextLocalizer.localize('Timeout');
   }
   if (status == 'interrupted') {
-    return LegacyTextLocalizer.localize('中断');
+    return LegacyTextLocalizer.localize('Interrupted');
   }
   if (status == 'pending') {
-    return LegacyTextLocalizer.localize('准备中');
+    return LegacyTextLocalizer.localize('Prepared');
   }
   switch (status) {
     case 'success':
-      return LegacyTextLocalizer.localize('成功');
+      return LegacyTextLocalizer.localize('Success');
     case 'error':
-      return LegacyTextLocalizer.localize('失败');
+      return LegacyTextLocalizer.localize('Failed');
     default:
       if (isAgentToolAwaitingConfirmation(cardData)) {
-        return LegacyTextLocalizer.localize('等待确认');
+        return LegacyTextLocalizer.localize('Waiting for confirmation');
       }
-      if (toolType == 'terminal') return LegacyTextLocalizer.localize('运行中');
-      if (toolType == 'browser') return LegacyTextLocalizer.localize('浏览中');
-      if (toolType == 'search') return LegacyTextLocalizer.localize('搜索中');
-      if (toolType == 'image') return LegacyTextLocalizer.localize('查看中');
-      if (toolType == 'mcp') return LegacyTextLocalizer.localize('响应中');
-      if (toolType == 'memory') return LegacyTextLocalizer.localize('处理中');
-      if (toolType == 'review') return LegacyTextLocalizer.localize('审阅中');
-      return LegacyTextLocalizer.localize('执行中');
+      if (toolType == 'terminal') return LegacyTextLocalizer.localize('Running');
+      if (toolType == 'browser') return LegacyTextLocalizer.localize('Browsing');
+      if (toolType == 'search') return LegacyTextLocalizer.localize('Search in');
+      if (toolType == 'image') return LegacyTextLocalizer.localize('Viewed');
+      if (toolType == 'mcp') return LegacyTextLocalizer.localize('Responding');
+      if (toolType == 'memory') return LegacyTextLocalizer.localize('Processing');
+      if (toolType == 'review') return LegacyTextLocalizer.localize('Reviewed');
+      return LegacyTextLocalizer.localize('Executing');
   }
 }
 
@@ -471,41 +466,41 @@ String resolveAgentToolTypeLabel(Map<String, dynamic> cardData) {
   }
   switch ((cardData['toolType'] ?? '').toString()) {
     case 'terminal':
-      return LegacyTextLocalizer.localize('终端');
+      return LegacyTextLocalizer.localize('Terminal');
     case 'browser':
-      return LegacyTextLocalizer.localize('浏览器');
+      return LegacyTextLocalizer.localize('Browser');
     case 'search':
-      return LegacyTextLocalizer.localize('搜索');
+      return LegacyTextLocalizer.localize('Search');
     case 'image':
-      return LegacyTextLocalizer.localize('图像');
+      return LegacyTextLocalizer.localize('Image');
     case 'workspace':
-      return LegacyTextLocalizer.localize('工作区');
+      return LegacyTextLocalizer.localize('Workspace');
     case 'file':
-      return LegacyTextLocalizer.localize('文件');
+      return LegacyTextLocalizer.localize('Files');
     case 'plan':
-      return LegacyTextLocalizer.localize('计划');
+      return LegacyTextLocalizer.localize('Plan');
     case 'account':
-      return LegacyTextLocalizer.localize('账户');
+      return LegacyTextLocalizer.localize('Accounts');
     case 'status':
-      return LegacyTextLocalizer.localize('状态');
+      return LegacyTextLocalizer.localize('Status');
     case 'schedule':
-      return LegacyTextLocalizer.localize('定时');
+      return LegacyTextLocalizer.localize('Scheduled');
     case 'alarm':
-      return LegacyTextLocalizer.localize('提醒');
+      return LegacyTextLocalizer.localize('Reminder');
     case 'calendar':
-      return LegacyTextLocalizer.localize('日历');
+      return LegacyTextLocalizer.localize('Calendar');
     case 'memory':
-      return LegacyTextLocalizer.localize('记忆');
+      return LegacyTextLocalizer.localize('Memory');
     case 'skill':
       return 'Skill';
     case 'subagent':
-      return LegacyTextLocalizer.localize('子任务');
+      return LegacyTextLocalizer.localize('Subtask');
     case 'review':
-      return LegacyTextLocalizer.localize('审阅');
+      return LegacyTextLocalizer.localize('Reviewed');
     case 'mcp':
       return 'MCP';
     default:
-      return LegacyTextLocalizer.localize('工具');
+      return LegacyTextLocalizer.localize('Tool');
   }
 }
 
@@ -551,7 +546,7 @@ String buildAgentToolTranscript(
     final lines = normalized.split('\n');
     if (lines.length > maxTotalLines) {
       normalized = [
-        LegacyTextLocalizer.localize('[更早记录已省略]'),
+        LegacyTextLocalizer.localize('[Earlier records omitted]'),
         ...lines.sublist(lines.length - maxTotalLines),
       ].join('\n');
     }

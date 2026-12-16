@@ -90,9 +90,7 @@ class _ChatSpotlightTourState extends State<ChatSpotlightTour> {
   Widget build(BuildContext context) {
     _scheduleAnchorMeasurement();
     final mediaQuery = MediaQuery.of(context);
-    final palette = context.omniPalette;
-    final isEnglish =
-        Localizations.localeOf(context).languageCode.toLowerCase() == 'en';
+    final palette = context.clawbotPalette;
     final step = widget.step.clamp(0, ChatSpotlightTour.stepCount - 1);
     final item = _items[step];
     final reduceMotion = mediaQuery.disableAnimations;
@@ -127,7 +125,7 @@ class _ChatSpotlightTourState extends State<ChatSpotlightTour> {
               child: Semantics(
                 scopesRoute: true,
                 explicitChildNodes: true,
-                label: isEnglish ? item.titleEn : item.titleZh,
+                label: item.titleEn,
                 child: Stack(
                   children: [
                     Positioned.fill(
@@ -212,9 +210,7 @@ class _ChatSpotlightTourState extends State<ChatSpotlightTour> {
                                             CrossAxisAlignment.start,
                                         children: [
                                           Text(
-                                            isEnglish
-                                                ? item.titleEn
-                                                : item.titleZh,
+                                            item.titleEn,
                                             style: Theme.of(context)
                                                 .textTheme
                                                 .titleMedium
@@ -225,9 +221,7 @@ class _ChatSpotlightTourState extends State<ChatSpotlightTour> {
                                           ),
                                           const SizedBox(height: 7),
                                           Text(
-                                            isEnglish
-                                                ? item.descriptionEn
-                                                : item.descriptionZh,
+                                            item.descriptionEn,
                                             style: Theme.of(context)
                                                 .textTheme
                                                 .bodySmall
@@ -239,7 +233,7 @@ class _ChatSpotlightTourState extends State<ChatSpotlightTour> {
                                           const SizedBox(height: 10),
                                           Text(
                                             '${step + 1} / ${ChatSpotlightTour.stepCount}  ·  '
-                                            '${isEnglish ? (step == ChatSpotlightTour.stepCount - 1 ? 'Tap outside to finish' : 'Tap outside to continue') : (step == ChatSpotlightTour.stepCount - 1 ? '点击空白处完成' : '点击空白处继续')}',
+                                            '${step == ChatSpotlightTour.stepCount - 1 ? 'Tap outside to finish' : 'Tap outside to continue'}',
                                             style: Theme.of(context)
                                                 .textTheme
                                                 .labelSmall
@@ -352,43 +346,43 @@ class _SpotlightItem {
 const List<_SpotlightItem> _items = <_SpotlightItem>[
   _SpotlightItem(
     icon: LucideIcons.chevronLeft,
-    titleZh: '返回会话列表',
+    titleZh: 'Back to Session List',
     titleEn: 'Back to conversations',
-    descriptionZh: '左上角的返回箭头带你回到首页。在那里可以查看历史会话、新建对话，并从菜单进入设置。',
+    descriptionZh: 'The return arrow in the upper left corner takes you back to the front page. There you can view historical sessions, create new conversations, and enter settings from the menu.',
     descriptionEn:
         'The top-left arrow returns home, where you can browse previous conversations, start a chat, and open settings from the menu.',
   ),
   _SpotlightItem(
     icon: LucideIcons.messageCircle,
-    titleZh: '对话标题与模式',
+    titleZh: 'Dialogue Title and Model',
     titleEn: 'Conversation title and mode',
-    descriptionZh: '顶部显示当前对话标题，标题左侧的图标表示纯聊天或当前 Agent。新建对话时可以在输入框上方选择模式。',
+    descriptionZh: 'The current conversation title appears at the top, and the icon to the left of the title represents the pure chat or the current Agent. When you create a new conversation, you can select the mode above the input box.',
     descriptionEn:
         'The header shows the conversation title. Its icon identifies pure chat or the current Agent. Choose a mode above the composer when starting a new conversation.',
   ),
   _SpotlightItem(
     icon: LucideIcons.ellipsis,
-    titleZh: '对话选项',
+    titleZh: 'Dialogue options',
     titleEn: 'Conversation options',
     descriptionZh:
-        '右上角“…”集中提供工作区文件、上下文用量与阈值、宠物等入口。终端、环境变量和浏览器会按当前模式与可用状态显示；向左滑动聊天页也能查看工作区。',
+        'In the upper right corner, "..." provides a workspace file, context usage and thresholds, pets, and other entrances. Terminals, environment variables, and browsers are displayed in current mode and availability. Swipe left to the chat page to view the workspace.',
     descriptionEn:
         'The top-right menu contains workspace files, context usage and limits, and the pet. Terminal, environment, and browser entries depend on the current mode and availability. Swipe left to view the workspace.',
   ),
   _SpotlightItem(
     icon: LucideIcons.slidersHorizontal,
-    titleZh: '模型与参数',
+    titleZh: 'Models and Parameters',
     titleEn: 'Model and settings',
-    descriptionZh: '点按输入框后，输入区会展开。底部右侧的模型名称可打开模型与参数菜单，查看或调整当前模式支持的选项。',
+    descriptionZh: 'After clicking the input box, the input area is expanded. The model name on the right side of the bottom opens the model and parameter menu, and views or adjusts the options supported by the current mode.',
     descriptionEn:
         'Tap the composer to expand it. The model name near its bottom-right opens model and parameter options supported by the current mode.',
   ),
   _SpotlightItem(
     icon: LucideIcons.paperclip,
-    titleZh: '输入、附件与发送',
+    titleZh: 'Input, attachments and send',
     titleEn: 'Messages, attachments, and send',
     descriptionZh:
-        '左下角“+”可添加图片、文件，并在支持时选择权限模式。输入“/”打开命令面板；右下角箭头发送消息，执行中会变为停止按钮。',
+        'In the bottom left corner, "+" can add pictures, files, and select permission mode when supported. Enter "/" to open the command panel; the arrow in the bottom right angle sends the message and becomes the Stop button in the execution.',
     descriptionEn:
         'The bottom-left plus adds photos and files, and offers permissions when supported. Type slash for commands. The bottom-right arrow sends your message and becomes a stop button during a run.',
   ),

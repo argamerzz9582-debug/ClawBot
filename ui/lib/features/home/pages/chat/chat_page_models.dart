@@ -332,9 +332,9 @@ class ObservableChatMessageList extends ChangeNotifier
     notifyListeners();
   }
 
-  /// 判断一次原位替换是否会影响 agent_run_timeline 的分组结果。流式追加
-  /// 文本时这些字段都不变，可以走 content 通道；任何会改变分组归属/可见
-  /// 消息判定的字段变化都必须按 structure 通知，让列表重建时间线。
+  /// Determine whether a single in-site substitution affects the grouping result of agent_run_timeline. Flow-based additions
+  /// These fields are unchanged when text, you can go through the content channel; any change in group attribution/visible
+  //The field changes determined by the message must be notified by the structure to allow the list to rebuild the timeline.
   static bool _timelineStructureChanged(
     ChatMessageModel previous,
     ChatMessageModel next,
@@ -360,9 +360,9 @@ class ObservableChatMessageList extends ChangeNotifier
         previousMeta?['isFinal'] != nextMeta?['isFinal']) {
       return true;
     }
-    // 注意：不比较 seq/roundIndex——agent 流式每个 chunk 都会携带递增的
-    // seq，但同一条消息原位更新时 seq 变化不影响它的分组归属；分组内的
-    // 展示刷新由行级 listener 负责。
+    // Note: seq/roundIndex is not compared – each chunk of the agent stream carries an increment.
+    // seq, but the same message is updated in situ when the seq change does not affect its grouping attribution; within the subgroups
+    // The display refresh is the responsibility of the line-level listener.
     if (agentRunKind(previous) != agentRunKind(next)) {
       return true;
     }

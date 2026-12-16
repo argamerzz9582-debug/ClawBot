@@ -51,7 +51,7 @@ FeedbackAttachment attachment(String name, {int size = 3}) =>
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
-  const channel = MethodChannel('cn.com.omnimind.bot/account');
+  const channel = MethodChannel('com.clawbot.ai/account');
   late FeedbackService service;
   late RecordingAdapter adapter;
 

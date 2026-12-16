@@ -27,8 +27,8 @@ void main() {
       addTearDown(preparation.dispose);
       await tester.pumpWidget(
         MaterialApp(
-          locale: const Locale('zh'),
-          supportedLocales: const [Locale('zh')],
+          locale: const Locale('en'),
+          supportedLocales: const [Locale('en')],
           localizationsDelegates: const [
             GlobalMaterialLocalizations.delegate,
             GlobalWidgetsLocalizations.delegate,
@@ -48,7 +48,7 @@ void main() {
                 ),
                 TextButton(
                   onPressed: () => foregroundActions++,
-                  child: const Text('继续使用'),
+                  child: const Text('Continue'),
                 ),
               ],
             ),
@@ -56,27 +56,27 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
-      expect(find.text('显示安装通知'), findsOneWidget);
+      expect(find.text('Show installation notification'), findsOneWidget);
       expect(requests, 0);
       expect(installs, 0);
-      await tester.tap(find.text('继续使用'));
+      await tester.tap(find.text('Continue'));
       expect(foregroundActions, 1);
 
-      await tester.tap(find.text('显示安装通知'));
+      await tester.tap(find.text('Show installation notification'));
       await tester.pumpAndSettle();
       expect(requests, 1);
       expect(installs, 0);
       expect(preparation.snapshot?.running, isTrue);
-      expect(find.text('显示安装通知'), findsNothing);
+      expect(find.text('Show installation notification'), findsNothing);
       if (!allow) {
-        expect(find.text('通知设置'), findsOneWidget);
+        expect(find.text('Notification settings'), findsOneWidget);
         expect(settingsOpens, 0);
-        await tester.tap(find.text('通知设置'));
+        await tester.tap(find.text('Notification settings'));
         await tester.pumpAndSettle();
         expect(settingsOpens, 1);
         expect(requests, 1);
       }
-      await tester.tap(find.text('继续使用'));
+      await tester.tap(find.text('Continue'));
       expect(foregroundActions, 2);
 
       snapshot = EmbeddedTerminalInitSnapshot.fromMap({
@@ -85,7 +85,7 @@ void main() {
       });
       await preparation.refresh();
       await tester.pumpAndSettle();
-      expect(find.text('显示安装通知'), findsNothing);
+      expect(find.text('Show installation notification'), findsNothing);
       expect(tester.takeException(), isNull);
       await tester.pumpWidget(const SizedBox.shrink());
     });

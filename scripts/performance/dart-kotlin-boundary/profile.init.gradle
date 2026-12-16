@@ -3,9 +3,9 @@ gradle.beforeProject { p ->
     p.plugins.withId('com.android.application') {
         if (p.path == ':app') {
             p.extensions.getByName('androidComponents').finalizeDsl { android ->
-                android.defaultConfig.applicationId = 'cn.com.omnimind.bot.boundaryperf'
+                android.defaultConfig.applicationId = 'com.clawbot.ai.boundaryperf'
                 android.productFlavors.all { flavor ->
-                    flavor.applicationId = 'cn.com.omnimind.bot.boundaryperf'
+                    flavor.applicationId = 'com.clawbot.ai.boundaryperf'
                     flavor.applicationIdSuffix = ''
                 }
                 def profile = android.buildTypes.maybeCreate('profile')

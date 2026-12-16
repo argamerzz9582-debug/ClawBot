@@ -10,7 +10,7 @@ import 'package:ui/widgets/conversation_model_selector.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
-  const channel = MethodChannel('cn.com.omnimind.bot/AssistCoreEvent');
+  const channel = MethodChannel('com.clawbot.ai/AssistCoreEvent');
   final messenger =
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
   final calls = <String>[];
@@ -156,11 +156,11 @@ void main() {
       };
       await tester.pumpWidget(selector());
       await tester.pumpAndSettle();
-      expect(find.text('模型加载失败，重试'), findsOneWidget);
-      expect(find.text('该 Provider 暂无可选模型'), findsNothing);
+      expect(find.text('Model loading fails, retry'), findsOneWidget);
+      expect(find.text('No selectable models for this provider'), findsNothing);
       expect(find.text('p2-model'), findsOneWidget);
       failing = false;
-      await tester.tap(find.text('模型加载失败，重试'));
+      await tester.tap(find.text('Model loading fails, retry'));
       await tester.pumpAndSettle();
       expect(find.text('p1-model'), findsOneWidget);
       expect(calls.where((id) => id == 'p2').length, 1);
@@ -181,7 +181,7 @@ void main() {
       expect(find.text('请先配置此服务商的密钥'), findsNothing);
       expect(calls, containsAll(['p1', 'p2']));
       expect(calls, isNot(contains('deepseek-official')));
-      expect(find.text('模型加载失败，重试'), findsNothing);
+      expect(find.text('Model loading fails, retry'), findsNothing);
     },
   );
 
@@ -200,7 +200,7 @@ void main() {
         ),
         findsNWidgets(2),
       );
-      expect(find.text('该 Provider 暂无可选模型'), findsNothing);
+      expect(find.text('No selectable models for this provider'), findsNothing);
     },
   );
 }

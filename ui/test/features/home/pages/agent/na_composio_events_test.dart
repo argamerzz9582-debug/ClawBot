@@ -50,16 +50,41 @@ void main() {
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
+    // takeException() returns only the stripped summary for rendering errors;
+    // capture the first full diagnostic (creator and constraints) at report
+    // time so CI overflow failures name the exact offending widget.
+    var reportedRenderingError = false;
+    final previousOnError = FlutterError.onError;
+    FlutterError.onError = (details) {
+      if (!reportedRenderingError) {
+        reportedRenderingError = true;
+        final diagnostics = details.informationCollector
+            ?.call()
+            .map((node) => node.toStringDeep())
+            .join('\n');
+        debugPrint(
+          'Composio rendering error:\n'
+          '${details.exceptionAsString()}\n'
+          '${diagnostics ?? ''}',
+        );
+      }
+      previousOnError?.call(details);
+    };
+    addTearDown(() => FlutterError.onError = previousOnError);
     await tester.pumpWidget(
       MaterialApp(
         theme: AppTheme.lightTheme,
-        locale: const Locale('zh'),
+        locale: const Locale('en'),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         home: NaComposioEventsPage(request: request, ownerKey: ownerKey),
       ),
     );
     await tester.pumpAndSettle();
+  }
+
+  void expectNoTestException(WidgetTester tester) {
+    expect(tester.takeException(), isNull);
   }
 
   Future<void> tap(WidgetTester tester, Finder target) async {
@@ -108,14 +133,14 @@ void main() {
         }
         return {};
       });
-      expect(find.text('尚未确认 Composio 回调登记'), findsOneWidget);
-      expect(find.text('尚未收到通过签名校验的事件'), findsOneWidget);
-      await tap(tester, find.text('已有 Webhook 或手动配置'));
+      expect(find.text('No confirmation of Composio callback registration'), findsOneWidget);
+      expect(find.text('Events that have not received verification by signature'), findsOneWidget);
+      await tap(tester, find.text('Already available or manually configured'));
       final secret = find.byKey(const Key('na-event-signing-secret'));
       await tester.ensureVisible(secret);
       expect(tester.widget<TextField>(secret).obscureText, isTrue);
       await tester.enterText(secret, 'fixture-private-signing-key');
-      final save = find.widgetWithText(FilledButton, '保存事件设置');
+      final save = find.widgetWithText(FilledButton, 'Save event settings');
       await tester.ensureVisible(save);
       await tester.tap(save);
       await tester.tap(save, warnIfMissed: false);
@@ -133,7 +158,7 @@ void main() {
             .text,
         isEmpty,
       );
-      expect(tester.takeException(), isNull);
+      expectNoTestException(tester);
     },
   );
 
@@ -163,9 +188,9 @@ void main() {
         }
         return {};
       });
-      await tap(tester, find.text('浏览事件类型'));
+      await tap(tester, find.text('Viewing Event Types'));
       await tap(tester, find.text('New Gmail'));
-      expect(find.text('完整事件配置与数据定义'), findsOneWidget);
+      expect(find.text('Full event configuration and data definition'), findsOneWidget);
       await tap(
         tester,
         find.byKey(const ValueKey('na-event-account:$eventSlug')),
@@ -181,12 +206,12 @@ void main() {
       final config = find.byKey(const Key('na-event-config-json'));
       await tester.ensureVisible(config);
       await tester.enterText(config, '{"label":"INBOX"}');
-      await tap(tester, find.widgetWithText(FilledButton, '创建事件订阅'));
-      await tester.tap(find.text('取消'));
+      await tap(tester, find.widgetWithText(FilledButton, 'Creating an Event Subscription'));
+      await tester.tap(find.text('Cancel'));
       await tester.pumpAndSettle();
       expect(writes, isEmpty);
-      await tap(tester, find.widgetWithText(FilledButton, '创建事件订阅'));
-      final confirm = find.widgetWithText(FilledButton, '确认');
+      await tap(tester, find.widgetWithText(FilledButton, 'Creating an Event Subscription'));
+      final confirm = find.widgetWithText(FilledButton, 'Confirm');
       await tester.tap(confirm);
       await tester.tap(confirm, warnIfMissed: false);
       await tester.pump(const Duration(milliseconds: 100));
@@ -199,7 +224,7 @@ void main() {
       });
       gate.complete({'trigger': row()});
       await tester.pumpAndSettle();
-      expect(tester.takeException(), isNull);
+      expectNoTestException(tester);
     },
   );
 
@@ -225,21 +250,21 @@ void main() {
       }
 
       await pump(tester, request, ownerKey: 'owner-a');
-      await tap(tester, find.text('删除订阅'));
+      await tap(tester, find.text('Delete Subscriptions'));
       await tester.pumpWidget(
         MaterialApp(
           theme: AppTheme.lightTheme,
-          locale: const Locale('zh'),
+          locale: const Locale('en'),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           home: NaComposioEventsPage(request: request, ownerKey: 'owner-b'),
         ),
       );
       await tester.pumpAndSettle();
-      await tester.tap(find.widgetWithText(FilledButton, '确认'));
+      await tester.tap(find.widgetWithText(FilledButton, 'Confirm'));
       await tester.pumpAndSettle();
       expect(writes, isEmpty);
-      expect(tester.takeException(), isNull);
+      expectNoTestException(tester);
     },
   );
 
@@ -277,7 +302,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('Late Gmail'), findsNothing);
       expect(find.text('Current Slack'), findsOneWidget);
-      expect(tester.takeException(), isNull);
+      expectNoTestException(tester);
     },
   );
 
@@ -301,15 +326,15 @@ void main() {
         if (operation == 'routines.list') return duties();
         return {};
       });
-      expect(find.text('事件接收未开启'), findsOneWidget);
-      expect(find.textContaining('定时主动消息不需要公网回调'), findsOneWidget);
+      expect(find.text('Event reception is not open'), findsOneWidget);
+      expect(find.textContaining('Scheduled proactive messages do not require a public callback URL'), findsOneWidget);
       await tester.enterText(
         find.byKey(const Key('na-event-public-url')),
         'http://127.0.0.1:8787/hook',
       );
-      await tap(tester, find.widgetWithText(FilledButton, '配置事件接收'));
-      expect(find.textContaining('公网 HTTPS URL'), findsOneWidget);
-      expect(tester.takeException(), isNull);
+      await tap(tester, find.widgetWithText(FilledButton, 'Configure event reception'));
+      expect(find.textContaining('public HTTPS URL'), findsOneWidget);
+      expectNoTestException(tester);
     },
   );
 }

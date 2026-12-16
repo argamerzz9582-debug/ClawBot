@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:ui/theme/theme_context.dart';
+import 'package:ui/theme/app_text_styles.dart';
 
 class PermissionRow extends StatelessWidget {
   final String iconPath;
@@ -9,9 +10,9 @@ class PermissionRow extends StatelessWidget {
   final String permissionName;
   final String permissionDescription;
   final Future<void> Function() onAuthorize;
-  final ValueNotifier<bool> isAuthorized; // 新增权限状态
-  final String? iconInfo; // info 文案
-  final VoidCallback? iconClick; // info 点击事件
+  final ValueNotifier<bool> isAuthorized; // Additional permission status
+  final String? iconInfo; // info copywriting
+  final VoidCallback? iconClick; // info Click on the event
 
   const PermissionRow({
     super.key,
@@ -21,14 +22,14 @@ class PermissionRow extends StatelessWidget {
     required this.permissionName,
     required this.permissionDescription,
     required this.onAuthorize,
-    required this.isAuthorized, // 新增参数
+    required this.isAuthorized, // Additional Parameters
     this.iconInfo,
     this.iconClick,
   });
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     return ValueListenableBuilder<bool>(
       valueListenable: isAuthorized,
       builder: (context, authorized, child) {
@@ -74,7 +75,8 @@ class PermissionRow extends StatelessWidget {
                               color: palette.textPrimary,
                               fontSize: 15,
                               height: 1.5,
-                              fontFamily: 'PingFang SC',
+                              fontFamily: AppTextStyles.fontFamily,
+                              fontFamilyFallback: AppTextStyles.fontFamilyFallback,
                               fontWeight: FontWeight.w500,
                             ),
                           ),
@@ -122,7 +124,8 @@ class PermissionRow extends StatelessWidget {
                       style: TextStyle(
                         color: palette.textSecondary,
                         fontSize: 12,
-                        fontFamily: 'PingFang SC',
+                        fontFamily: AppTextStyles.fontFamily,
+                        fontFamilyFallback: AppTextStyles.fontFamilyFallback,
                         fontWeight: FontWeight.w400,
                         height: 1.50,
                       ),

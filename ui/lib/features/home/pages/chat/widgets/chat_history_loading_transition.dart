@@ -99,12 +99,10 @@ class _ChatHistoryLoadingTransitionState
 
   @override
   Widget build(BuildContext context) {
-    final color = widget.textColor ?? context.omniPalette.textSecondary;
-    final loadingLabel = Localizations.localeOf(context).languageCode == 'en'
-        ? 'Loading conversation'
-        : '正在加载聊天记录';
+    final color = widget.textColor ?? context.clawbotPalette.textSecondary;
+    final loadingLabel = 'Loading conversation';
     final label = Text(
-      'OmniBot',
+      'ClawBot',
       style: TextStyle(
         color: color,
         fontSize: 28,

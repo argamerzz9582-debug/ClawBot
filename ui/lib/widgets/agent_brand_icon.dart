@@ -4,12 +4,12 @@ import 'package:ui/services/agent_avatar_service.dart';
 import 'package:ui/theme/theme_context.dart';
 import 'package:ui/widgets/agent_avatar.dart';
 
-/// ACP Agent 品牌图标。
+/// ACP Agent Brand icon.
 ///
-/// 已知 Agent（包括历史会话中的已停用 Agent）使用各自的品牌图标。
-/// Na 使用固定的角色头像。小万沿用可编辑的 AgentAvatarService，
-/// 让头像选择器同时影响 ACP 顶部、运行头和旧兼容卡片；未识别的自定义 Agent
-/// 回退到默认机器人图标 [Icons.smart_toy_outlined]。
+/// Known Agents (including deactivated agents in history sessions) use their respective brand icons.
+/// Na uses a fixed character avatar. ClawBot uses the editable AgentAvatarService.
+//Let the avatar selector affect both the top of the ACP, the running head, and the old compatible card; unrecognized Custom Agent
+/// Back to the default robot icon [Icons.smart_toy_outlined].
 class AgentBrandIcon extends StatelessWidget {
   const AgentBrandIcon({
     super.key,
@@ -20,24 +20,24 @@ class AgentBrandIcon extends StatelessWidget {
     this.avatarBackgroundColor,
   });
 
-  /// [AcpAgentProfile.id]（例如 `codex-acp`、`kimi-code-acp`）。
+  /// [AcpAgentProfile.id] (e.g. `codex-acp`, `kimi-code-acp`).
   final String agentId;
 
-  /// 图标绘制尺寸。
+  /// Icon drawing size.
   final double size;
 
-  /// 回退图标（自定义 Agent）的着色；默认取主题主色。
+  /// The coloring of the fallback icon (customized agent); the default is the main color of the theme.
   final Color? fallbackColor;
 
-  /// 可选的统一着色。菜单等需要表达选中态时使用；未提供时保留品牌色。
+  /// Optional uniform coloring. Menus, etc. need to be used when expressing the selected state; the color of the brand is retained when not provided.
   final Color? tint;
 
-  /// Optional solid backing for the default Xiaowan artwork, e.g. home rows.
+  /// Optional solid backing for the default ClawBot artwork, e.g. home rows.
   /// Custom images retain their original colors.
   final Color? avatarBackgroundColor;
 
   static const Map<String, _AgentBrand> _brands = {
-    'xiaowan-acp': _AgentBrand(
+    'clawbot-acp': _AgentBrand(
       AgentAvatarService.defaultAvatarAsset,
       presentation: _AgentBrandPresentation.avatar,
     ),
@@ -66,13 +66,13 @@ class AgentBrandIcon extends StatelessWidget {
   static String normalizeAgentId(String agentId) {
     final normalized = agentId.trim().toLowerCase();
     return switch (normalized) {
-      'xiaowan' || 'xiaowan-acp' => 'xiaowan-acp',
+      'clawbot' || 'clawbot-acp' => 'clawbot-acp',
       'codex' || 'codex-acp' || 'codex-remote' => 'codex-acp',
       'kimi' || 'kimi-code' || 'kimi-code-acp' => 'kimi-code-acp',
       'claude' || 'claude-code' || 'claude-code-acp' => 'claude-code-acp',
       'opencode' || 'open-code' || 'opencode-acp' => 'opencode-acp',
       'na' || 'na-cloud' => 'na-cloud',
-      'pi' || 'pi-acp' || 'omnibot-pi-acp' => 'pi-acp',
+      'pi' || 'pi-acp' || 'clawbot-pi-acp' => 'pi-acp',
       'deepseek' ||
       'deepseek-acp' ||
       'deepseek-harness' ||
@@ -96,7 +96,7 @@ class AgentBrandIcon extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     final normalizedAgentId = normalizeAgentId(agentId);
     final brand = _brands[normalizedAgentId];
     if (normalizedAgentId == 'na-cloud') {
@@ -129,7 +129,7 @@ class AgentBrandIcon extends StatelessWidget {
       );
     }
     if (brand?.presentation == _AgentBrandPresentation.avatar) {
-      return _XiaowanAgentAvatar(
+      return _ClawBotAgentAvatar(
         size: size,
         backgroundColor: avatarBackgroundColor,
       );
@@ -141,8 +141,8 @@ class AgentBrandIcon extends StatelessWidget {
         color: tint ?? fallbackColor ?? palette.accentPrimary,
       );
     }
-    // 单色品牌图标使用 currentColor，这里按品牌色或主题文字色着色，
-    // 使其在深浅色主题下都清晰可见。
+    // Monochrome brand icon using currentColor, here by brand color or theme text color color,
+    // Make it visible in a dark color theme.
     final effectiveTint = tint ?? brand.brandColor ?? palette.textPrimary;
     return SvgPicture.asset(
       brand.asset,
@@ -153,20 +153,20 @@ class AgentBrandIcon extends StatelessWidget {
   }
 }
 
-/// The Xiaowan ACP identity is user-customizable, unlike other managed Agent
+/// The ClawBot ACP identity is user-customizable, unlike other managed Agent
 /// brands. Keep the same state source as the existing picker so every
 /// presentation layer updates through the notifier without a second setting.
-class _XiaowanAgentAvatar extends StatefulWidget {
-  const _XiaowanAgentAvatar({required this.size, this.backgroundColor});
+class _ClawBotAgentAvatar extends StatefulWidget {
+  const _ClawBotAgentAvatar({required this.size, this.backgroundColor});
 
   final double size;
   final Color? backgroundColor;
 
   @override
-  State<_XiaowanAgentAvatar> createState() => _XiaowanAgentAvatarState();
+  State<_ClawBotAgentAvatar> createState() => _ClawBotAgentAvatarState();
 }
 
-class _XiaowanAgentAvatarState extends State<_XiaowanAgentAvatar> {
+class _ClawBotAgentAvatarState extends State<_ClawBotAgentAvatar> {
   @override
   void initState() {
     super.initState();
@@ -199,7 +199,7 @@ class _AgentBrand {
   final String asset;
   final _AgentBrandPresentation presentation;
 
-  /// 固定品牌色（如 Claude 的珊瑚橘）；为 null 时跟随主题文字色。
+  /// Fixed brand color (such as Claude's coral oranges); follow the subject text color for null.
   final Color? brandColor;
 }
 

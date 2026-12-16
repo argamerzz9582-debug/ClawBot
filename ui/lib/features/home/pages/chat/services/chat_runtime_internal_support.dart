@@ -25,7 +25,7 @@ extension _ChatRuntimeInternalSupport on ChatConversationRuntimeCoordinator {
         : switch (conversation?.mode) {
             ConversationMode.chatOnly => ConversationMode.chatOnly,
             ConversationMode.subagent => ConversationMode.subagent,
-            // `normal` is the legacy Xiaowan page/runtime label. Durable
+            // `normal` is the legacy ClawBot page/runtime label. Durable
             // Agent conversations now use the canonical ACP mode.
             _ => ConversationMode.agent,
           };

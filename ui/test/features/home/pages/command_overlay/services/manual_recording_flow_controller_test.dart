@@ -85,7 +85,7 @@ void main() {
           }) async => {
             'success': true,
             'run_log': <String, dynamic>{
-              'schema_version': 'omniflow.canonical_run_log.v1',
+              'schema_version': 'clawbot_flow.canonical_run_log.v1',
               'run_id': 'manual-run-1',
               'goal': 'manual recording',
               'status': 'succeeded',

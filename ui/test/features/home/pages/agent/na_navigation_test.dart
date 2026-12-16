@@ -15,8 +15,8 @@ import 'package:ui/theme/app_theme.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
-  const agent = MethodChannel('cn.com.omnimind.bot/AgentRuntime');
-  const plugins = MethodChannel('cn.com.omnimind.bot/PluginPlatform');
+  const agent = MethodChannel('com.clawbot.ai/AgentRuntime');
+  const plugins = MethodChannel('com.clawbot.ai/PluginPlatform');
   final messenger =
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
   final calls = <MethodCall>[];
@@ -136,7 +136,7 @@ void main() {
       MaterialApp.router(
         routerConfig: router,
         theme: AppTheme.lightTheme,
-        locale: const Locale('zh'),
+        locale: const Locale('en'),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
       ),
@@ -307,9 +307,9 @@ void main() {
           .toList();
       expect(resources, hasLength(1));
       expect((resources.single.arguments as Map)['owner'], 'before-owner');
-      expect(find.text('Na 页面连接已更改。'), findsNothing);
-      expect(find.text('Na 页面请求已过期。'), findsNothing);
-      expect(find.text('重新载入连接'), findsNothing);
+      expect(find.text('The Na page connection has been changed.'), findsNothing);
+      expect(find.text('The request for the Na page has expired.'), findsNothing);
+      expect(find.text('Reload the connection'), findsNothing);
       expect(tester.takeException(), isNull);
     },
   );

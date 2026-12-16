@@ -5,7 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ui/widgets/flclash/liquid_glass.dart';
 import 'package:ui/widgets/flclash/navigation_dock.dart';
-import 'package:ui/widgets/omni_navigation_rail.dart';
+import 'package:ui/widgets/clawbot_navigation_rail.dart';
 
 const _destinations = [
   FlClashNavigationDestination(icon: Icons.home, label: '首页'),
@@ -69,8 +69,8 @@ class _RailHarnessState extends State<_RailHarness> {
   Widget build(BuildContext context) => Align(
     alignment: Alignment.centerLeft,
     child: SizedBox(
-      width: OmniNavigationRail.width,
-      child: OmniNavigationRail(
+      width: ClawBotNavigationRail.width,
+      child: ClawBotNavigationRail(
         destinations: _destinations,
         selectedIndex: selectedIndex,
         onDestinationSelected: (index) {
@@ -357,7 +357,7 @@ void main() {
     expect(LiquidGlassHost.debugHeldCaptures, 1);
 
     final scrollable = find.descendant(
-      of: find.byType(OmniNavigationRail),
+      of: find.byType(ClawBotNavigationRail),
       matching: find.byType(Scrollable),
     );
     await tester.drag(scrollable, const Offset(0, -220));
@@ -390,7 +390,7 @@ void main() {
       );
       await tester.pumpAndSettle();
       final scrollable = find.descendant(
-        of: find.byType(OmniNavigationRail),
+        of: find.byType(ClawBotNavigationRail),
         matching: find.byType(Scrollable),
       );
       expect(scrollable, findsOneWidget);

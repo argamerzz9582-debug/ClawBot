@@ -30,7 +30,7 @@ class HomeDrawerSearchField extends StatelessWidget {
   }
 
   Widget _buildField(BuildContext context, Widget? _) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     final hasFocus = focusNode.hasFocus;
     final iconColor = hasFocus ? palette.accentPrimary : palette.textSecondary;
     final isDark = context.isDarkTheme;

@@ -8,19 +8,19 @@ import 'package:ui/models/habitual_hand.dart';
 import 'package:ui/theme/app_icon_variant.dart';
 import 'package:ui/theme/app_theme_mode.dart';
 
-/// SharedPreferences 统一管理类。
-/// OSS 版本统一使用全局存储，不再区分登录用户作用域。
+/// SharedPreferences Unified Management Class.
+//The OSS version uses global storage uniformly, no longer distinguishing the login user scope.
 class StorageService {
   static SharedPreferences? _prefs;
 
-  /// 初始化 SharedPreferences
+  //Initialization of SharedPreferences
   static Future<void> init() async {
     _prefs = await SharedPreferences.getInstance();
   }
 
   static SharedPreferences get _instance {
     if (_prefs == null) {
-      throw Exception('StorageService未初始化，请先调用 StorageService.init()');
+      throw Exception('StorageService is not initialized, please call StorageService.init()');
     }
     return _prefs!;
   }
@@ -72,7 +72,7 @@ class StorageService {
           : jsonEncode(value.toJson());
       return await setString(key, jsonString);
     } catch (e) {
-      print('StorageService: setJson 失败 - $e');
+      print('StorageService: setJson failure - $e');
       return false;
     }
   }
@@ -93,7 +93,7 @@ class StorageService {
       }
       return decoded as T?;
     } catch (e) {
-      print('StorageService: getJson 失败 - $e');
+      print('StorageService: getJson failure - $e');
       return null;
     }
   }
@@ -244,9 +244,9 @@ class StorageService {
   static String getPetOverlaySelectedId() {
     return getString(
           kPetOverlaySelectedIdKey,
-          defaultValue: 'builtin:xiaowan',
+          defaultValue: 'builtin:clawbot',
         ) ??
-        'builtin:xiaowan';
+        'builtin:clawbot';
   }
 
   static Future<void> setPetOverlaySelectedId(String id) async {

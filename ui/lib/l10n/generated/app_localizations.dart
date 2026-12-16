@@ -8,7 +8,6 @@ import 'package:intl/intl.dart' as intl;
 import 'app_localizations_ar.dart';
 import 'app_localizations_en.dart';
 import 'app_localizations_pt.dart';
-import 'app_localizations_zh.dart';
 
 // ignore_for_file: type=lint
 
@@ -99,3601 +98,3594 @@ abstract class AppLocalizations {
     Locale('ar'),
     Locale('en'),
     Locale('pt'),
-    Locale('zh'),
   ];
 
   /// No description provided for @memoryShortRetention.
   ///
-  /// In zh, this message translates to:
-  /// **'短期记忆持续保存在本地，不会自动过期。长按条目可删除单条或多选删除。'**
+  /// In en, this message translates to:
+  /// **'Short-term memories stay on this device without automatic expiry. Long-press an entry to delete it or select several to delete.'**
   String get memoryShortRetention;
 
   /// No description provided for @memoryShortDeleteConfirm.
   ///
-  /// In zh, this message translates to:
-  /// **'删除短期记忆？'**
+  /// In en, this message translates to:
+  /// **'Delete short-term memories?'**
   String get memoryShortDeleteConfirm;
 
   /// No description provided for @memoryShortDeleteScope.
   ///
-  /// In zh, this message translates to:
-  /// **'仅删除选中的短期原文及其检索索引，不可撤销。不会删除聊天记录、随手记原件或已提炼的长期记忆，也不会清空当前对话上下文。'**
+  /// In en, this message translates to:
+  /// **'Permanently deletes only the selected short-term entries and their search index. Chat history, original quick notes, extracted long-term memories, and the current conversation context are preserved.'**
   String get memoryShortDeleteScope;
 
   /// No description provided for @memoryShortDeleteFailed.
   ///
-  /// In zh, this message translates to:
-  /// **'删除未完成，列表已刷新，请重新选择后重试。'**
+  /// In en, this message translates to:
+  /// **'Deletion was not completed. The list has been refreshed; select the entries again and retry.'**
   String get memoryShortDeleteFailed;
 
   /// No description provided for @memoryShortDeleted.
   ///
-  /// In zh, this message translates to:
-  /// **'短期记忆已删除'**
+  /// In en, this message translates to:
+  /// **'Short-term memories deleted'**
   String get memoryShortDeleted;
 
   /// No description provided for @appName.
   ///
-  /// In zh, this message translates to:
-  /// **'小万'**
+  /// In en, this message translates to:
+  /// **'ClawBot'**
   String get appName;
 
   /// No description provided for @brandName.
   ///
-  /// In zh, this message translates to:
-  /// **'小万'**
+  /// In en, this message translates to:
+  /// **'ClawBot'**
   String get brandName;
 
   /// No description provided for @brandNameEnglish.
   ///
-  /// In zh, this message translates to:
-  /// **'Omnibot'**
+  /// In en, this message translates to:
+  /// **'ClawBot'**
   String get brandNameEnglish;
 
   /// No description provided for @commonLoading.
   ///
-  /// In zh, this message translates to:
-  /// **'加载中'**
+  /// In en, this message translates to:
+  /// **'Loading'**
   String get commonLoading;
 
   /// No description provided for @homeDrawerSearchHint.
   ///
-  /// In zh, this message translates to:
-  /// **'搜索全部对话'**
+  /// In en, this message translates to:
+  /// **'Search'**
   String get homeDrawerSearchHint;
 
   /// No description provided for @homeDrawerClearSearch.
   ///
-  /// In zh, this message translates to:
-  /// **'清空搜索'**
+  /// In en, this message translates to:
+  /// **'Clear search'**
   String get homeDrawerClearSearch;
 
   /// No description provided for @themeModeTitle.
   ///
-  /// In zh, this message translates to:
-  /// **'主题模式'**
+  /// In en, this message translates to:
+  /// **'Theme Mode'**
   String get themeModeTitle;
 
   /// No description provided for @themeModeSubtitle.
   ///
-  /// In zh, this message translates to:
-  /// **'切换浅色、深色或跟随系统外观'**
+  /// In en, this message translates to:
+  /// **'Switch between light, dark, or system appearance'**
   String get themeModeSubtitle;
 
   /// No description provided for @themeModeLight.
   ///
-  /// In zh, this message translates to:
-  /// **'浅色'**
+  /// In en, this message translates to:
+  /// **'Light'**
   String get themeModeLight;
 
   /// No description provided for @themeModeDark.
   ///
-  /// In zh, this message translates to:
-  /// **'深色'**
+  /// In en, this message translates to:
+  /// **'Dark'**
   String get themeModeDark;
 
   /// No description provided for @themeModeSystem.
   ///
-  /// In zh, this message translates to:
-  /// **'系统'**
+  /// In en, this message translates to:
+  /// **'System'**
   String get themeModeSystem;
 
   /// No description provided for @languageTitle.
   ///
-  /// In zh, this message translates to:
-  /// **'语言'**
+  /// In en, this message translates to:
+  /// **'Language'**
   String get languageTitle;
 
   /// No description provided for @languageSubtitle.
   ///
-  /// In zh, this message translates to:
-  /// **'设置应用界面、Agent 提示词与工具文案的显示语言'**
+  /// In en, this message translates to:
+  /// **'Choose the display language for the app UI, agent prompts, and tool text'**
   String get languageSubtitle;
 
   /// No description provided for @languageFollowSystem.
   ///
-  /// In zh, this message translates to:
-  /// **'跟随系统'**
+  /// In en, this message translates to:
+  /// **'System'**
   String get languageFollowSystem;
-
-  /// No description provided for @languageZhHans.
-  ///
-  /// In zh, this message translates to:
-  /// **'简体中文'**
-  String get languageZhHans;
 
   /// No description provided for @languageEnglish.
   ///
-  /// In zh, this message translates to:
+  /// In en, this message translates to:
   /// **'English'**
   String get languageEnglish;
 
   /// No description provided for @languagePortugueseBr.
   ///
-  /// In zh, this message translates to:
+  /// In en, this message translates to:
   /// **'Português (Brasil)'**
   String get languagePortugueseBr;
 
   /// No description provided for @languageArabic.
   ///
-  /// In zh, this message translates to:
+  /// In en, this message translates to:
   /// **'العربية'**
   String get languageArabic;
 
   /// No description provided for @settingsTitle.
   ///
-  /// In zh, this message translates to:
-  /// **'设置'**
+  /// In en, this message translates to:
+  /// **'Settings'**
   String get settingsTitle;
 
   /// No description provided for @settingsSectionModelMemory.
   ///
-  /// In zh, this message translates to:
-  /// **'模型与记忆'**
+  /// In en, this message translates to:
+  /// **'Models & Memory'**
   String get settingsSectionModelMemory;
 
   /// No description provided for @settingsSectionServiceEnvironment.
   ///
-  /// In zh, this message translates to:
-  /// **'服务与环境'**
+  /// In en, this message translates to:
+  /// **'Services & Environment'**
   String get settingsSectionServiceEnvironment;
 
   /// No description provided for @settingsSectionExperienceAppearance.
   ///
-  /// In zh, this message translates to:
-  /// **'体验与外观'**
+  /// In en, this message translates to:
+  /// **'Experience & Appearance'**
   String get settingsSectionExperienceAppearance;
 
   /// No description provided for @settingsSectionPermissionInfo.
   ///
-  /// In zh, this message translates to:
-  /// **'权限与信息'**
+  /// In en, this message translates to:
+  /// **'Permissions & Info'**
   String get settingsSectionPermissionInfo;
 
   /// No description provided for @settingsModelProviderTitle.
   ///
-  /// In zh, this message translates to:
-  /// **'模型提供商'**
+  /// In en, this message translates to:
+  /// **'Model Providers'**
   String get settingsModelProviderTitle;
 
   /// No description provided for @settingsModelProviderSubtitle.
   ///
-  /// In zh, this message translates to:
-  /// **'配置模型地址、密钥与模型列表'**
+  /// In en, this message translates to:
+  /// **'Configure model endpoints, API keys, and model lists'**
   String get settingsModelProviderSubtitle;
 
   /// No description provided for @settingsSceneModelTitle.
   ///
-  /// In zh, this message translates to:
-  /// **'场景模型配置'**
+  /// In en, this message translates to:
+  /// **'Scene Model Config'**
   String get settingsSceneModelTitle;
 
   /// No description provided for @settingsSceneModelSubtitle.
   ///
-  /// In zh, this message translates to:
-  /// **'按场景绑定模型，未绑定场景使用默认模型'**
+  /// In en, this message translates to:
+  /// **'Bind models by scene and use the default model for unbound scenes'**
   String get settingsSceneModelSubtitle;
 
   /// No description provided for @settingsWorkspaceMemoryTitle.
   ///
-  /// In zh, this message translates to:
-  /// **'Workspace 记忆配置'**
+  /// In en, this message translates to:
+  /// **'Workspace Memory'**
   String get settingsWorkspaceMemoryTitle;
 
   /// No description provided for @settingsWorkspaceMemoryLoading.
   ///
-  /// In zh, this message translates to:
-  /// **'加载中...'**
+  /// In en, this message translates to:
+  /// **'Loading...'**
   String get settingsWorkspaceMemoryLoading;
 
   /// No description provided for @settingsWorkspaceMemoryEnabled.
   ///
-  /// In zh, this message translates to:
-  /// **'已启用 workspace 记忆（嵌入检索可用）'**
+  /// In en, this message translates to:
+  /// **'Workspace memory enabled (embedding retrieval available)'**
   String get settingsWorkspaceMemoryEnabled;
 
   /// No description provided for @settingsWorkspaceMemoryLexical.
   ///
-  /// In zh, this message translates to:
-  /// **'使用 workspace 记忆（当前为词法检索）'**
+  /// In en, this message translates to:
+  /// **'Use workspace memory (currently lexical retrieval)'**
   String get settingsWorkspaceMemoryLexical;
 
   /// No description provided for @settingsMcpToolsTitle.
   ///
-  /// In zh, this message translates to:
-  /// **'MCP 工具'**
+  /// In en, this message translates to:
+  /// **'MCP Tools'**
   String get settingsMcpToolsTitle;
 
   /// No description provided for @settingsMcpToolsSubtitle.
   ///
-  /// In zh, this message translates to:
-  /// **'添加、启停和管理远端 MCP 服务'**
+  /// In en, this message translates to:
+  /// **'Add, enable, and manage remote MCP services'**
   String get settingsMcpToolsSubtitle;
 
   /// No description provided for @settingsLocalServiceTitle.
   ///
-  /// In zh, this message translates to:
-  /// **'本机服务'**
+  /// In en, this message translates to:
+  /// **'Local Service'**
   String get settingsLocalServiceTitle;
 
   /// No description provided for @settingsLocalServiceSubtitle.
   ///
-  /// In zh, this message translates to:
-  /// **'在局域网内访问小万 MCP 和 webchat 服务'**
+  /// In en, this message translates to:
+  /// **'Access ClawBot MCP and webchat over your local network'**
   String get settingsLocalServiceSubtitle;
 
   /// No description provided for @settingsAlpineTitle.
   ///
-  /// In zh, this message translates to:
-  /// **'终端环境'**
+  /// In en, this message translates to:
+  /// **'Terminal Environment'**
   String get settingsAlpineTitle;
 
   /// No description provided for @settingsAlpineSubtitle.
   ///
-  /// In zh, this message translates to:
-  /// **'选择并管理应用内 Alpine 或 Ubuntu 终端系统'**
+  /// In en, this message translates to:
+  /// **'Choose and manage the built-in Alpine or Ubuntu terminal system'**
   String get settingsAlpineSubtitle;
 
   /// No description provided for @settingsHideRecentsTitle.
   ///
-  /// In zh, this message translates to:
-  /// **'后台隐藏'**
+  /// In en, this message translates to:
+  /// **'Hide from Recents'**
   String get settingsHideRecentsTitle;
 
   /// No description provided for @settingsHideRecentsSubtitle.
   ///
-  /// In zh, this message translates to:
-  /// **'开启后应用将从最近任务列表中隐藏'**
+  /// In en, this message translates to:
+  /// **'Hide the app from the recent tasks list when enabled'**
   String get settingsHideRecentsSubtitle;
 
   /// No description provided for @settingsRecentConversationsOnlyTitle.
   ///
-  /// In zh, this message translates to:
-  /// **'仅显示近7天会话'**
+  /// In en, this message translates to:
+  /// **'Show Only Recent 7-Day Conversations'**
   String get settingsRecentConversationsOnlyTitle;
 
   /// No description provided for @settingsRecentConversationsOnlySubtitle.
   ///
-  /// In zh, this message translates to:
-  /// **'自动归档超过 7 天未更新的会话，减少侧边栏加载卡顿'**
+  /// In en, this message translates to:
+  /// **'Automatically archive conversations not updated for over 7 days to speed up the sidebar'**
   String get settingsRecentConversationsOnlySubtitle;
 
   /// No description provided for @settingsAlarmTitle.
   ///
-  /// In zh, this message translates to:
-  /// **'闹钟设置'**
+  /// In en, this message translates to:
+  /// **'Alarm Settings'**
   String get settingsAlarmTitle;
 
   /// No description provided for @settingsAlarmSubtitle.
   ///
-  /// In zh, this message translates to:
-  /// **'配置默认铃声、本地 mp3 或 mp3 直链'**
+  /// In en, this message translates to:
+  /// **'Configure the default ringtone, a local mp3, or an mp3 URL'**
   String get settingsAlarmSubtitle;
 
   /// No description provided for @settingsAppearanceTitle.
   ///
-  /// In zh, this message translates to:
-  /// **'外观设置'**
+  /// In en, this message translates to:
+  /// **'Appearance'**
   String get settingsAppearanceTitle;
 
   /// No description provided for @settingsAppearanceSubtitle.
   ///
-  /// In zh, this message translates to:
-  /// **'配置主题模式、语言、共享背景图、聊天字号和文本颜色'**
+  /// In en, this message translates to:
+  /// **'Configure theme mode, language, shared background, chat font size, and text color'**
   String get settingsAppearanceSubtitle;
 
   /// No description provided for @settingsVibrationTitle.
   ///
-  /// In zh, this message translates to:
-  /// **'振动反馈'**
+  /// In en, this message translates to:
+  /// **'Vibration Feedback'**
   String get settingsVibrationTitle;
 
   /// No description provided for @settingsVibrationSubtitle.
   ///
-  /// In zh, this message translates to:
-  /// **'执行任务时，通过振动进行操作提醒'**
+  /// In en, this message translates to:
+  /// **'Use vibration to signal task progress while executing'**
   String get settingsVibrationSubtitle;
 
   /// No description provided for @settingsIndependentSendButtonTitle.
   ///
-  /// In zh, this message translates to:
-  /// **'使用独立的发送按钮'**
+  /// In en, this message translates to:
+  /// **'Independent Send Button'**
   String get settingsIndependentSendButtonTitle;
 
   /// No description provided for @settingsIndependentSendButtonSubtitle.
   ///
-  /// In zh, this message translates to:
-  /// **'开启后，聊天页键盘回车为换行；关闭后，回车直接发送'**
+  /// In en, this message translates to:
+  /// **'When enabled, Enter creates a new line; when disabled, Enter sends the message directly'**
   String get settingsIndependentSendButtonSubtitle;
 
   /// No description provided for @settingsHabitualHandTitle.
   ///
-  /// In zh, this message translates to:
-  /// **'惯用手'**
+  /// In en, this message translates to:
+  /// **'Dominant Hand'**
   String get settingsHabitualHandTitle;
 
   /// No description provided for @settingsHabitualHandSubtitle.
   ///
-  /// In zh, this message translates to:
-  /// **'影响聊天历史记录的侧滑菜单方向'**
+  /// In en, this message translates to:
+  /// **'Changes the swipe direction for chat history menus'**
   String get settingsHabitualHandSubtitle;
 
   /// No description provided for @settingsHabitualHandLeft.
   ///
-  /// In zh, this message translates to:
-  /// **'左手'**
+  /// In en, this message translates to:
+  /// **'Left'**
   String get settingsHabitualHandLeft;
 
   /// No description provided for @settingsHabitualHandRight.
   ///
-  /// In zh, this message translates to:
-  /// **'右手'**
+  /// In en, this message translates to:
+  /// **'Right'**
   String get settingsHabitualHandRight;
 
   /// No description provided for @settingsAboutTitle.
   ///
-  /// In zh, this message translates to:
-  /// **'关于小万'**
+  /// In en, this message translates to:
+  /// **'About ClawBot'**
   String get settingsAboutTitle;
 
   /// No description provided for @settingsHideRecentsFailed.
   ///
-  /// In zh, this message translates to:
-  /// **'设置后台隐藏失败'**
+  /// In en, this message translates to:
+  /// **'Failed to update hide-from-recents'**
   String get settingsHideRecentsFailed;
 
   /// No description provided for @settingsSaveFailed.
   ///
-  /// In zh, this message translates to:
-  /// **'设置失败'**
+  /// In en, this message translates to:
+  /// **'Failed to save settings'**
   String get settingsSaveFailed;
 
   /// No description provided for @settingsMcpEnabledToast.
   ///
-  /// In zh, this message translates to:
-  /// **'MCP 已开启：{endpoint}'**
+  /// In en, this message translates to:
+  /// **'MCP enabled: {endpoint}'**
   String settingsMcpEnabledToast(Object endpoint);
 
   /// No description provided for @settingsMcpDisabledToast.
   ///
-  /// In zh, this message translates to:
-  /// **'MCP 已关闭'**
+  /// In en, this message translates to:
+  /// **'MCP disabled'**
   String get settingsMcpDisabledToast;
 
   /// No description provided for @settingsMcpToggleFailed.
   ///
-  /// In zh, this message translates to:
-  /// **'MCP 开关失败'**
+  /// In en, this message translates to:
+  /// **'Failed to toggle MCP'**
   String get settingsMcpToggleFailed;
 
   /// No description provided for @settingsCopiedAddress.
   ///
-  /// In zh, this message translates to:
-  /// **'已复制访问地址'**
+  /// In en, this message translates to:
+  /// **'Address copied'**
   String get settingsCopiedAddress;
 
   /// No description provided for @settingsCopiedToken.
   ///
-  /// In zh, this message translates to:
-  /// **'已复制 Token'**
+  /// In en, this message translates to:
+  /// **'Token copied'**
   String get settingsCopiedToken;
 
   /// No description provided for @settingsTokenRefreshed.
   ///
-  /// In zh, this message translates to:
-  /// **'已刷新 Token'**
+  /// In en, this message translates to:
+  /// **'Token refreshed'**
   String get settingsTokenRefreshed;
 
   /// No description provided for @settingsTokenRefreshFailed.
   ///
-  /// In zh, this message translates to:
-  /// **'刷新 Token 失败'**
+  /// In en, this message translates to:
+  /// **'Failed to refresh token'**
   String get settingsTokenRefreshFailed;
 
   /// No description provided for @settingsMcpLocalService.
   ///
-  /// In zh, this message translates to:
-  /// **'本机服务'**
+  /// In en, this message translates to:
+  /// **'Local Service'**
   String get settingsMcpLocalService;
 
   /// No description provided for @settingsMcpAddress.
   ///
-  /// In zh, this message translates to:
-  /// **'地址'**
+  /// In en, this message translates to:
+  /// **'Address'**
   String get settingsMcpAddress;
 
   /// No description provided for @settingsMcpToken.
   ///
-  /// In zh, this message translates to:
+  /// In en, this message translates to:
   /// **'Token'**
   String get settingsMcpToken;
 
   /// No description provided for @settingsNotGenerated.
   ///
-  /// In zh, this message translates to:
-  /// **'未生成'**
+  /// In en, this message translates to:
+  /// **'Not generated'**
   String get settingsNotGenerated;
 
   /// No description provided for @settingsCopyAddress.
   ///
-  /// In zh, this message translates to:
-  /// **'复制地址'**
+  /// In en, this message translates to:
+  /// **'Copy Address'**
   String get settingsCopyAddress;
 
   /// No description provided for @settingsCopyToken.
   ///
-  /// In zh, this message translates to:
-  /// **'复制 Token'**
+  /// In en, this message translates to:
+  /// **'Copy Token'**
   String get settingsCopyToken;
 
   /// No description provided for @settingsRefreshToken.
   ///
-  /// In zh, this message translates to:
-  /// **'刷新 Token'**
+  /// In en, this message translates to:
+  /// **'Refresh Token'**
   String get settingsRefreshToken;
 
   /// No description provided for @settingsMcpSecurityNotice.
   ///
-  /// In zh, this message translates to:
-  /// **'请在同一局域网内使用 Authorization: Bearer <Token> 调用本机 MCP 服务，避免将地址或 Token 暴露到公网。'**
+  /// In en, this message translates to:
+  /// **'Use the local MCP service on the same LAN with Authorization: Bearer <Token>, and avoid exposing the address or token to the public internet.'**
   String get settingsMcpSecurityNotice;
 
   /// No description provided for @settingsInstalledAppsPermissionFailed.
   ///
-  /// In zh, this message translates to:
-  /// **'请求应用列表权限失败'**
+  /// In en, this message translates to:
+  /// **'Failed to request installed apps permission'**
   String get settingsInstalledAppsPermissionFailed;
 
   /// No description provided for @appearanceTitle.
   ///
-  /// In zh, this message translates to:
-  /// **'外观设置'**
+  /// In en, this message translates to:
+  /// **'Appearance'**
   String get appearanceTitle;
 
   /// No description provided for @appearanceAppIconTitle.
   ///
-  /// In zh, this message translates to:
-  /// **'应用图标'**
+  /// In en, this message translates to:
+  /// **'App Icon'**
   String get appearanceAppIconTitle;
 
   /// No description provided for @appearanceAppIconSubtitle.
   ///
-  /// In zh, this message translates to:
-  /// **'同步更换桌面图标、开屏动画和应用内图标。'**
+  /// In en, this message translates to:
+  /// **'Change the launcher icon, splash animation, and in-app icon together.'**
   String get appearanceAppIconSubtitle;
 
   /// No description provided for @appearanceAppIconSparkle.
   ///
-  /// In zh, this message translates to:
-  /// **'灵光星芒'**
+  /// In en, this message translates to:
+  /// **'AI Sparkle'**
   String get appearanceAppIconSparkle;
 
   /// No description provided for @appearanceAppIconDot.
   ///
-  /// In zh, this message translates to:
-  /// **'在线圆点'**
+  /// In en, this message translates to:
+  /// **'Live Dot'**
   String get appearanceAppIconDot;
 
   /// No description provided for @appearanceAppIconCursor.
   ///
-  /// In zh, this message translates to:
-  /// **'终端光标'**
+  /// In en, this message translates to:
+  /// **'Terminal Cursor'**
   String get appearanceAppIconCursor;
 
   /// No description provided for @appearanceAppIconWave.
   ///
-  /// In zh, this message translates to:
-  /// **'倾听声波'**
+  /// In en, this message translates to:
+  /// **'Listening Wave'**
   String get appearanceAppIconWave;
 
   /// No description provided for @appearanceAppIconOpen.
   ///
-  /// In zh, this message translates to:
-  /// **'纯净断口'**
+  /// In en, this message translates to:
+  /// **'Open Ring'**
   String get appearanceAppIconOpen;
 
   /// No description provided for @appearanceAppIconClassic.
   ///
-  /// In zh, this message translates to:
-  /// **'经典侧耳'**
+  /// In en, this message translates to:
+  /// **'Classic Ear'**
   String get appearanceAppIconClassic;
 
   /// No description provided for @appearanceAppIconDefault.
   ///
-  /// In zh, this message translates to:
-  /// **'默认'**
+  /// In en, this message translates to:
+  /// **'Default'**
   String get appearanceAppIconDefault;
 
   /// No description provided for @appearanceAppIconUpdateFailed.
   ///
-  /// In zh, this message translates to:
-  /// **'无法更换应用图标，请重试。'**
+  /// In en, this message translates to:
+  /// **'Couldn’t change the app icon. Try again.'**
   String get appearanceAppIconUpdateFailed;
 
   /// No description provided for @appearanceAutoSaving.
   ///
-  /// In zh, this message translates to:
-  /// **'正在自动保存…'**
+  /// In en, this message translates to:
+  /// **'Saving changes…'**
   String get appearanceAutoSaving;
 
   /// No description provided for @appearanceAutosaveHint.
   ///
-  /// In zh, this message translates to:
-  /// **'更改会自动保存'**
+  /// In en, this message translates to:
+  /// **'Changes are saved automatically'**
   String get appearanceAutosaveHint;
 
   /// No description provided for @appearanceBackgroundSource.
   ///
-  /// In zh, this message translates to:
-  /// **'背景来源'**
+  /// In en, this message translates to:
+  /// **'Background Source'**
   String get appearanceBackgroundSource;
 
   /// No description provided for @appearancePreview.
   ///
-  /// In zh, this message translates to:
-  /// **'效果预览'**
+  /// In en, this message translates to:
+  /// **'Preview'**
   String get appearancePreview;
 
   /// No description provided for @appearanceAdjustments.
   ///
-  /// In zh, this message translates to:
-  /// **'效果调整'**
+  /// In en, this message translates to:
+  /// **'Adjustments'**
   String get appearanceAdjustments;
 
   /// No description provided for @appearancePreviewChat.
   ///
-  /// In zh, this message translates to:
-  /// **'聊天'**
+  /// In en, this message translates to:
+  /// **'Chat'**
   String get appearancePreviewChat;
 
   /// No description provided for @appearancePreviewWorkspace.
   ///
-  /// In zh, this message translates to:
-  /// **'工作区'**
+  /// In en, this message translates to:
+  /// **'Workspace'**
   String get appearancePreviewWorkspace;
 
   /// No description provided for @appearanceEnableBackground.
   ///
-  /// In zh, this message translates to:
-  /// **'启用背景图'**
+  /// In en, this message translates to:
+  /// **'Enable background image'**
   String get appearanceEnableBackground;
 
   /// No description provided for @appearanceEnableBackgroundSubtitle.
   ///
-  /// In zh, this message translates to:
-  /// **'同时作用于聊天页和 Workspace 页面，并自动保存'**
+  /// In en, this message translates to:
+  /// **'Apply it to both Chat and Workspace pages and save automatically'**
   String get appearanceEnableBackgroundSubtitle;
 
   /// No description provided for @appearanceSourceLocal.
   ///
-  /// In zh, this message translates to:
-  /// **'本地图片'**
+  /// In en, this message translates to:
+  /// **'Local Image'**
   String get appearanceSourceLocal;
 
   /// No description provided for @appearanceSourceRemote.
   ///
-  /// In zh, this message translates to:
-  /// **'图片直链'**
+  /// In en, this message translates to:
+  /// **'Image URL'**
   String get appearanceSourceRemote;
 
   /// No description provided for @appearanceNoLocalImage.
   ///
-  /// In zh, this message translates to:
-  /// **'尚未选择本地图片'**
+  /// In en, this message translates to:
+  /// **'No local image selected yet'**
   String get appearanceNoLocalImage;
 
   /// No description provided for @appearancePickImage.
   ///
-  /// In zh, this message translates to:
-  /// **'选择图片'**
+  /// In en, this message translates to:
+  /// **'Choose Image'**
   String get appearancePickImage;
 
   /// No description provided for @appearanceRepickImage.
   ///
-  /// In zh, this message translates to:
-  /// **'重新选择'**
+  /// In en, this message translates to:
+  /// **'Choose Again'**
   String get appearanceRepickImage;
 
   /// No description provided for @appearanceRemoteImageUrl.
   ///
-  /// In zh, this message translates to:
-  /// **'图片直链'**
+  /// In en, this message translates to:
+  /// **'Image URL'**
   String get appearanceRemoteImageUrl;
 
   /// No description provided for @appearanceRemoteImageUrlHint.
   ///
-  /// In zh, this message translates to:
+  /// In en, this message translates to:
   /// **'https://example.com/background.jpg'**
   String get appearanceRemoteImageUrlHint;
 
   /// No description provided for @appearanceBackgroundBlur.
   ///
-  /// In zh, this message translates to:
-  /// **'背景柔化'**
+  /// In en, this message translates to:
+  /// **'Background Blur'**
   String get appearanceBackgroundBlur;
 
   /// No description provided for @appearanceBackgroundBlurSubtitle.
   ///
-  /// In zh, this message translates to:
-  /// **'调节图片上方蒙版的柔化程度'**
+  /// In en, this message translates to:
+  /// **'Adjust the blur of the overlay above the image'**
   String get appearanceBackgroundBlurSubtitle;
 
   /// No description provided for @appearanceOverlayIntensity.
   ///
-  /// In zh, this message translates to:
-  /// **'蒙版强度'**
+  /// In en, this message translates to:
+  /// **'Overlay Strength'**
   String get appearanceOverlayIntensity;
 
   /// No description provided for @appearanceOverlayIntensitySubtitle.
   ///
-  /// In zh, this message translates to:
-  /// **'增强统一蒙版，让页面元素更干净'**
+  /// In en, this message translates to:
+  /// **'Increase the unified overlay to make the UI cleaner'**
   String get appearanceOverlayIntensitySubtitle;
 
   /// No description provided for @appearanceOverlayBrightness.
   ///
-  /// In zh, this message translates to:
-  /// **'蒙版明暗'**
+  /// In en, this message translates to:
+  /// **'Overlay Brightness'**
   String get appearanceOverlayBrightness;
 
   /// No description provided for @appearanceOverlayBrightnessSubtitle.
   ///
-  /// In zh, this message translates to:
-  /// **'提亮或压暗蒙版，不会直接修改原图'**
+  /// In en, this message translates to:
+  /// **'Brighten or darken the overlay without modifying the image itself'**
   String get appearanceOverlayBrightnessSubtitle;
 
   /// No description provided for @appearanceChatTextSize.
   ///
-  /// In zh, this message translates to:
-  /// **'聊天文本大小'**
+  /// In en, this message translates to:
+  /// **'Chat Text Size'**
   String get appearanceChatTextSize;
 
   /// No description provided for @appearanceChatTextSizeSubtitle.
   ///
-  /// In zh, this message translates to:
-  /// **'仅调整用户消息、AI 回复与思考区字号'**
+  /// In en, this message translates to:
+  /// **'Only affects user messages, AI replies, and the thinking panel'**
   String get appearanceChatTextSizeSubtitle;
 
   /// No description provided for @appearanceTextColorTitle.
   ///
-  /// In zh, this message translates to:
-  /// **'聊天文本颜色'**
+  /// In en, this message translates to:
+  /// **'Chat Text Color'**
   String get appearanceTextColorTitle;
 
   /// No description provided for @appearanceTextColorSubtitle.
   ///
-  /// In zh, this message translates to:
-  /// **'默认会自动跟随背景明暗，也可以改成固定颜色'**
+  /// In en, this message translates to:
+  /// **'By default it adapts to the background, or you can pin a custom color'**
   String get appearanceTextColorSubtitle;
 
   /// No description provided for @appearanceTextColorAuto.
   ///
-  /// In zh, this message translates to:
-  /// **'自动'**
+  /// In en, this message translates to:
+  /// **'Auto'**
   String get appearanceTextColorAuto;
 
   /// No description provided for @appearanceCustomColorLabel.
   ///
-  /// In zh, this message translates to:
-  /// **'自定义色号'**
+  /// In en, this message translates to:
+  /// **'Custom Color'**
   String get appearanceCustomColorLabel;
 
   /// No description provided for @appearanceCustomColorHint.
   ///
-  /// In zh, this message translates to:
-  /// **'#FFFFFF 或 #FF112233'**
+  /// In en, this message translates to:
+  /// **'#FFFFFF or #FF112233'**
   String get appearanceCustomColorHint;
 
   /// No description provided for @appearancePreviewTip.
   ///
-  /// In zh, this message translates to:
-  /// **'图片可直接在上方预览里拖动和双指缩放，预览会尽量贴近实际效果。'**
+  /// In en, this message translates to:
+  /// **'You can drag the image and pinch to zoom in the preview above. The preview stays close to the actual effect.'**
   String get appearancePreviewTip;
 
   /// No description provided for @appearanceColorWhite.
   ///
-  /// In zh, this message translates to:
-  /// **'白'**
+  /// In en, this message translates to:
+  /// **'White'**
   String get appearanceColorWhite;
 
   /// No description provided for @appearanceColorDarkGray.
   ///
-  /// In zh, this message translates to:
-  /// **'深灰'**
+  /// In en, this message translates to:
+  /// **'Dark Gray'**
   String get appearanceColorDarkGray;
 
   /// No description provided for @appearanceColorLightBlue.
   ///
-  /// In zh, this message translates to:
-  /// **'浅蓝'**
+  /// In en, this message translates to:
+  /// **'Light Blue'**
   String get appearanceColorLightBlue;
 
   /// No description provided for @appearanceColorNavy.
   ///
-  /// In zh, this message translates to:
-  /// **'藏蓝'**
+  /// In en, this message translates to:
+  /// **'Navy'**
   String get appearanceColorNavy;
 
   /// No description provided for @appearanceColorTeal.
   ///
-  /// In zh, this message translates to:
-  /// **'青绿'**
+  /// In en, this message translates to:
+  /// **'Teal'**
   String get appearanceColorTeal;
 
   /// No description provided for @appearanceColorWarmYellow.
   ///
-  /// In zh, this message translates to:
-  /// **'暖黄'**
+  /// In en, this message translates to:
+  /// **'Warm Yellow'**
   String get appearanceColorWarmYellow;
 
   /// No description provided for @appearanceInvalidHttpUrl.
   ///
-  /// In zh, this message translates to:
-  /// **'请输入有效的 http(s) 图片直链'**
+  /// In en, this message translates to:
+  /// **'Enter a valid http(s) image URL'**
   String get appearanceInvalidHttpUrl;
 
   /// No description provided for @appearanceInvalidHexColor.
   ///
-  /// In zh, this message translates to:
-  /// **'请输入 #RRGGBB 或 #AARRGGBB'**
+  /// In en, this message translates to:
+  /// **'Enter #RRGGBB or #AARRGGBB'**
   String get appearanceInvalidHexColor;
 
   /// No description provided for @appearanceInvalidHexColorFormat.
   ///
-  /// In zh, this message translates to:
-  /// **'色号格式不正确'**
+  /// In en, this message translates to:
+  /// **'Invalid color code'**
   String get appearanceInvalidHexColorFormat;
 
   /// No description provided for @appearancePickImageFailed.
   ///
-  /// In zh, this message translates to:
-  /// **'选择图片失败：{error}'**
+  /// In en, this message translates to:
+  /// **'Failed to pick image: {error}'**
   String appearancePickImageFailed(Object error);
 
   /// No description provided for @appearancePickLocalImageFirst.
   ///
-  /// In zh, this message translates to:
-  /// **'请先选择本地图片'**
+  /// In en, this message translates to:
+  /// **'Select a local image first'**
   String get appearancePickLocalImageFirst;
 
   /// No description provided for @appearanceLocalImageMissing.
   ///
-  /// In zh, this message translates to:
-  /// **'本地图片不存在，请重新选择'**
+  /// In en, this message translates to:
+  /// **'The local image no longer exists. Please choose it again'**
   String get appearanceLocalImageMissing;
 
   /// No description provided for @appearanceAutosaveFailed.
   ///
-  /// In zh, this message translates to:
-  /// **'自动保存失败：{error}'**
+  /// In en, this message translates to:
+  /// **'Auto-save failed: {error}'**
   String appearanceAutosaveFailed(Object error);
 
   /// No description provided for @chatToolCalling.
   ///
-  /// In zh, this message translates to:
-  /// **'正在调用工具'**
+  /// In en, this message translates to:
+  /// **'Calling tool'**
   String get chatToolCalling;
 
   /// No description provided for @chatFallbackReply.
   ///
-  /// In zh, this message translates to:
-  /// **'暂时无法生成回复，请重试。'**
+  /// In en, this message translates to:
+  /// **'I can't generate a reply right now. Please try again.'**
   String get chatFallbackReply;
 
   /// No description provided for @chatPermissionRequired.
   ///
-  /// In zh, this message translates to:
-  /// **'执行任务前需要先开启权限'**
+  /// In en, this message translates to:
+  /// **'Permissions must be enabled before running tasks'**
   String get chatPermissionRequired;
 
   /// No description provided for @chatPermissionRequiredWithNames.
   ///
-  /// In zh, this message translates to:
-  /// **'执行任务前，请先开启：{names}'**
+  /// In en, this message translates to:
+  /// **'Enable these permissions before running tasks: {names}'**
   String chatPermissionRequiredWithNames(Object names);
 
   /// No description provided for @chatRecentTerminalOutputNotice.
   ///
-  /// In zh, this message translates to:
-  /// **'[只显示最近的部分终端输出]\n'**
+  /// In en, this message translates to:
+  /// **'[Only the most recent terminal output is shown] '**
   String get chatRecentTerminalOutputNotice;
 
   /// No description provided for @chatUserPrefix.
   ///
-  /// In zh, this message translates to:
-  /// **'用户: {text}\n'**
+  /// In en, this message translates to:
+  /// **'User: {text} '**
   String chatUserPrefix(Object text);
 
   /// No description provided for @permissionOverlay.
   ///
-  /// In zh, this message translates to:
-  /// **'悬浮窗权限'**
+  /// In en, this message translates to:
+  /// **'Overlay'**
   String get permissionOverlay;
 
   /// No description provided for @permissionInstalledApps.
   ///
-  /// In zh, this message translates to:
-  /// **'应用列表读取权限'**
+  /// In en, this message translates to:
+  /// **'Installed Apps Access'**
   String get permissionInstalledApps;
 
   /// No description provided for @permissionPublicStorage.
   ///
-  /// In zh, this message translates to:
-  /// **'公共文件访问'**
+  /// In en, this message translates to:
+  /// **'Public Storage Access'**
   String get permissionPublicStorage;
 
   /// No description provided for @browserOverlayTitle.
   ///
-  /// In zh, this message translates to:
+  /// In en, this message translates to:
   /// **'Agent Browser'**
   String get browserOverlayTitle;
 
   /// No description provided for @browserOverlayClose.
   ///
-  /// In zh, this message translates to:
-  /// **'关闭浏览器窗口'**
+  /// In en, this message translates to:
+  /// **'Close browser window'**
   String get browserOverlayClose;
 
   /// No description provided for @browserOverlayUnsupported.
   ///
-  /// In zh, this message translates to:
-  /// **'当前平台暂不支持浏览器工具视图'**
+  /// In en, this message translates to:
+  /// **'Browser tool view is not supported on this platform yet'**
   String get browserOverlayUnsupported;
 
   /// No description provided for @networkErrorMessage.
   ///
-  /// In zh, this message translates to:
-  /// **'抱歉，刚刚网络开小差了。再发一次试试？'**
+  /// In en, this message translates to:
+  /// **'Sorry, the network stumbled just now. Please try sending it again.'**
   String get networkErrorMessage;
 
   /// No description provided for @rateLimitErrorMessage.
   ///
-  /// In zh, this message translates to:
-  /// **'小万忙不过来了，等会儿再试试吧'**
+  /// In en, this message translates to:
+  /// **'ClawBot is busy right now. Please try again in a moment.'**
   String get rateLimitErrorMessage;
 
   /// No description provided for @chatHistoryArchivedTitle.
   ///
-  /// In zh, this message translates to:
-  /// **'归档对话'**
+  /// In en, this message translates to:
+  /// **'Archived Conversations'**
   String get chatHistoryArchivedTitle;
 
   /// No description provided for @chatHistoryTitle.
   ///
-  /// In zh, this message translates to:
-  /// **'聊天记录'**
+  /// In en, this message translates to:
+  /// **'Chat History'**
   String get chatHistoryTitle;
 
   /// No description provided for @chatHistoryNoArchived.
   ///
-  /// In zh, this message translates to:
-  /// **'暂无归档对话'**
+  /// In en, this message translates to:
+  /// **'No archived conversations'**
   String get chatHistoryNoArchived;
 
   /// No description provided for @chatHistoryEmpty.
   ///
-  /// In zh, this message translates to:
-  /// **'暂无聊天记录'**
+  /// In en, this message translates to:
+  /// **'No conversations yet'**
   String get chatHistoryEmpty;
 
   /// No description provided for @chatHistoryArchivedToast.
   ///
-  /// In zh, this message translates to:
-  /// **'已归档'**
+  /// In en, this message translates to:
+  /// **'Archived'**
   String get chatHistoryArchivedToast;
 
   /// No description provided for @chatHistoryUnarchivedToast.
   ///
-  /// In zh, this message translates to:
-  /// **'已移出归档'**
+  /// In en, this message translates to:
+  /// **'Moved out of archive'**
   String get chatHistoryUnarchivedToast;
 
   /// No description provided for @chatHistoryArchiveFailed.
   ///
-  /// In zh, this message translates to:
-  /// **'归档对话失败'**
+  /// In en, this message translates to:
+  /// **'Couldn't archive the conversation'**
   String get chatHistoryArchiveFailed;
 
   /// No description provided for @chatHistoryUnarchiveFailed.
   ///
-  /// In zh, this message translates to:
-  /// **'移出归档失败'**
+  /// In en, this message translates to:
+  /// **'Couldn't restore the conversation'**
   String get chatHistoryUnarchiveFailed;
 
   /// No description provided for @chatHistoryArchiveHint.
   ///
-  /// In zh, this message translates to:
-  /// **'左滑对话即可归档'**
+  /// In en, this message translates to:
+  /// **'Swipe left on a conversation to archive it'**
   String get chatHistoryArchiveHint;
 
   /// No description provided for @homeDrawerArchive.
   ///
-  /// In zh, this message translates to:
-  /// **'归档对话'**
+  /// In en, this message translates to:
+  /// **'Archive'**
   String get homeDrawerArchive;
 
   /// No description provided for @homeDrawerNewChat.
   ///
-  /// In zh, this message translates to:
-  /// **'新对话'**
+  /// In en, this message translates to:
+  /// **'New conversation'**
   String get homeDrawerNewChat;
 
   /// No description provided for @webchatNoChats.
   ///
-  /// In zh, this message translates to:
-  /// **'开始一个新的对话吧'**
+  /// In en, this message translates to:
+  /// **'Start a new conversation'**
   String get webchatNoChats;
 
   /// No description provided for @memoryCenterTitle.
   ///
-  /// In zh, this message translates to:
-  /// **'记忆中心'**
+  /// In en, this message translates to:
+  /// **'Memory Center'**
   String get memoryCenterTitle;
 
   /// No description provided for @memoryShortTermTitle.
   ///
-  /// In zh, this message translates to:
-  /// **'短期记忆'**
+  /// In en, this message translates to:
+  /// **'Short-term Memory'**
   String get memoryShortTermTitle;
 
   /// No description provided for @memoryLongTermTitle.
   ///
-  /// In zh, this message translates to:
-  /// **'长期记忆'**
+  /// In en, this message translates to:
+  /// **'Long-term Memory'**
   String get memoryLongTermTitle;
 
   /// No description provided for @memoryNoShortTerm.
   ///
-  /// In zh, this message translates to:
-  /// **'还没有短期记忆'**
+  /// In en, this message translates to:
+  /// **'No short-term memory yet'**
   String get memoryNoShortTerm;
 
   /// No description provided for @memoryNoShortTermDesc.
   ///
-  /// In zh, this message translates to:
-  /// **'会话中的过程性信息会沉淀到短期记忆，并在后续整理后转入长期记忆。'**
+  /// In en, this message translates to:
+  /// **'Process information from conversations settles into short-term memory and later gets organized into long-term memory.'**
   String get memoryNoShortTermDesc;
 
   /// No description provided for @memoryFilteredNoShortTerm.
   ///
-  /// In zh, this message translates to:
-  /// **'当前筛选下还没有短期记忆'**
+  /// In en, this message translates to:
+  /// **'No short-term memory under current filter'**
   String get memoryFilteredNoShortTerm;
 
   /// No description provided for @memoryFilteredNoShortTermDesc.
   ///
-  /// In zh, this message translates to:
-  /// **'稍后再来看看，新的短期记忆会逐步出现。'**
+  /// In en, this message translates to:
+  /// **'Check back later, new short-term memories will appear gradually.'**
   String get memoryFilteredNoShortTermDesc;
 
   /// No description provided for @memoryNoLongTerm.
   ///
-  /// In zh, this message translates to:
-  /// **'长期记忆还未初始化'**
+  /// In en, this message translates to:
+  /// **'Long-term memory not yet initialized'**
   String get memoryNoLongTerm;
 
   /// No description provided for @memoryNoLongTermDesc.
   ///
-  /// In zh, this message translates to:
-  /// **'记忆能力启用后，你的跨会话长期记忆会在这里持续沉淀。'**
+  /// In en, this message translates to:
+  /// **'Once memory capability is enabled, your cross-session long-term memories will accumulate here.'**
   String get memoryNoLongTermDesc;
 
   /// No description provided for @memoryDeleteConfirmTitle.
   ///
-  /// In zh, this message translates to:
-  /// **'确定删除吗？'**
+  /// In en, this message translates to:
+  /// **'Are you sure you want to delete?'**
   String get memoryDeleteConfirmTitle;
 
   /// No description provided for @memoryDeleteWarning.
   ///
-  /// In zh, this message translates to:
-  /// **'删除后该内容将不可找回'**
+  /// In en, this message translates to:
+  /// **'This action cannot be undone'**
   String get memoryDeleteWarning;
 
   /// No description provided for @memoryEditDisabled.
   ///
-  /// In zh, this message translates to:
-  /// **'短期记忆暂不支持编辑'**
+  /// In en, this message translates to:
+  /// **'Editing short-term memory is not supported'**
   String get memoryEditDisabled;
 
   /// No description provided for @memoryDeleteDisabled.
   ///
-  /// In zh, this message translates to:
-  /// **'短期记忆暂不支持删除'**
+  /// In en, this message translates to:
+  /// **'Deleting short-term memory is not supported'**
   String get memoryDeleteDisabled;
 
   /// No description provided for @memoryGreeting.
   ///
-  /// In zh, this message translates to:
-  /// **'你好呀，\n欢迎回来，我们会在这里慢慢整理你的记忆。'**
+  /// In en, this message translates to:
+  /// **'Hi there, We'll keep your memories together here.'**
   String get memoryGreeting;
 
   /// No description provided for @memorySelectedCount.
   ///
-  /// In zh, this message translates to:
-  /// **'已选择{n}项'**
+  /// In en, this message translates to:
+  /// **'{n} selected'**
   String memorySelectedCount(Object n);
 
   /// No description provided for @memoryDeselectAll.
   ///
-  /// In zh, this message translates to:
-  /// **'全不选'**
+  /// In en, this message translates to:
+  /// **'Deselect all'**
   String get memoryDeselectAll;
 
   /// No description provided for @memoryEditTitle.
   ///
-  /// In zh, this message translates to:
-  /// **'编辑记忆'**
+  /// In en, this message translates to:
+  /// **'Edit Memory'**
   String get memoryEditTitle;
 
   /// No description provided for @memoryIdLabel.
   ///
-  /// In zh, this message translates to:
-  /// **'记忆 ID'**
+  /// In en, this message translates to:
+  /// **'Memory ID'**
   String get memoryIdLabel;
 
   /// No description provided for @memoryMatchScore.
   ///
-  /// In zh, this message translates to:
-  /// **'匹配度'**
+  /// In en, this message translates to:
+  /// **'Match Score'**
   String get memoryMatchScore;
 
   /// No description provided for @memoryAdditionalInfo.
   ///
-  /// In zh, this message translates to:
-  /// **'附加信息'**
+  /// In en, this message translates to:
+  /// **'Additional Info'**
   String get memoryAdditionalInfo;
 
   /// No description provided for @memoryAddLongTerm.
   ///
-  /// In zh, this message translates to:
-  /// **'新增长期记忆'**
+  /// In en, this message translates to:
+  /// **'Add Long-term Memory'**
   String get memoryAddLongTerm;
 
   /// No description provided for @memorySaveToLongTerm.
   ///
-  /// In zh, this message translates to:
-  /// **'保存到长期记忆'**
+  /// In en, this message translates to:
+  /// **'Save to Long-term Memory'**
   String get memorySaveToLongTerm;
 
   /// No description provided for @memoryLongTermAdded.
   ///
-  /// In zh, this message translates to:
-  /// **'长期记忆已新增'**
+  /// In en, this message translates to:
+  /// **'Long-term memory added'**
   String get memoryLongTermAdded;
 
   /// No description provided for @memoryEditLongTerm.
   ///
-  /// In zh, this message translates to:
-  /// **'编辑长期记忆'**
+  /// In en, this message translates to:
+  /// **'Edit Long-term Memory'**
   String get memoryEditLongTerm;
 
   /// No description provided for @memorySaveChanges.
   ///
-  /// In zh, this message translates to:
-  /// **'保存修改'**
+  /// In en, this message translates to:
+  /// **'Save changes'**
   String get memorySaveChanges;
 
   /// No description provided for @memoryDeleteLongTermConfirm.
   ///
-  /// In zh, this message translates to:
-  /// **'删除这条长期记忆？'**
+  /// In en, this message translates to:
+  /// **'Delete this long-term memory?'**
   String get memoryDeleteLongTermConfirm;
 
   /// No description provided for @memoryLongTermDeleted.
   ///
-  /// In zh, this message translates to:
-  /// **'长期记忆已删除'**
+  /// In en, this message translates to:
+  /// **'Long-term memory deleted'**
   String get memoryLongTermDeleted;
 
   /// No description provided for @memoryLongTermFailed.
   ///
-  /// In zh, this message translates to:
-  /// **'长期记忆操作失败：{error}'**
+  /// In en, this message translates to:
+  /// **'Long-term memory operation failed: {error}'**
   String memoryLongTermFailed(Object error);
 
   /// No description provided for @memoryNoMemories.
   ///
-  /// In zh, this message translates to:
-  /// **'暂无记忆'**
+  /// In en, this message translates to:
+  /// **'No memories'**
   String get memoryNoMemories;
 
   /// No description provided for @memoryNoMemoriesDesc.
   ///
-  /// In zh, this message translates to:
-  /// **'快去探索，添加喜欢的内容吧'**
+  /// In en, this message translates to:
+  /// **'Start exploring and add content you like'**
   String get memoryNoMemoriesDesc;
 
   /// No description provided for @pluginMarketTitle.
   ///
-  /// In zh, this message translates to:
-  /// **'插件市场'**
+  /// In en, this message translates to:
+  /// **'Plugin Market'**
   String get pluginMarketTitle;
 
   /// No description provided for @pluginMarketEmpty.
   ///
-  /// In zh, this message translates to:
-  /// **'暂无可用插件'**
+  /// In en, this message translates to:
+  /// **'No plugins available'**
   String get pluginMarketEmpty;
 
   /// No description provided for @pluginMarketEmptyDesc.
   ///
-  /// In zh, this message translates to:
-  /// **'官方插件接入后会显示在这里'**
+  /// In en, this message translates to:
+  /// **'Official plugins will appear here once connected'**
   String get pluginMarketEmptyDesc;
 
   /// No description provided for @pluginInstall.
   ///
-  /// In zh, this message translates to:
-  /// **'安装'**
+  /// In en, this message translates to:
+  /// **'Install'**
   String get pluginInstall;
 
   /// No description provided for @pluginUpdate.
   ///
-  /// In zh, this message translates to:
-  /// **'更新'**
+  /// In en, this message translates to:
+  /// **'Update'**
   String get pluginUpdate;
 
   /// No description provided for @pluginUninstall.
   ///
-  /// In zh, this message translates to:
-  /// **'卸载'**
+  /// In en, this message translates to:
+  /// **'Uninstall'**
   String get pluginUninstall;
 
   /// No description provided for @pluginCancel.
   ///
-  /// In zh, this message translates to:
-  /// **'取消'**
+  /// In en, this message translates to:
+  /// **'Cancel'**
   String get pluginCancel;
 
   /// No description provided for @pluginNoDescription.
   ///
-  /// In zh, this message translates to:
-  /// **'暂无描述'**
+  /// In en, this message translates to:
+  /// **'No description'**
   String get pluginNoDescription;
 
   /// No description provided for @pluginIncompatible.
   ///
-  /// In zh, this message translates to:
-  /// **'此插件与当前版本不兼容'**
+  /// In en, this message translates to:
+  /// **'This plugin is incompatible with the current version'**
   String get pluginIncompatible;
 
   /// No description provided for @pluginLoadFailed.
   ///
-  /// In zh, this message translates to:
-  /// **'加载插件市场失败'**
+  /// In en, this message translates to:
+  /// **'Failed to load plugin market'**
   String get pluginLoadFailed;
 
   /// No description provided for @pluginInstallFailed.
   ///
-  /// In zh, this message translates to:
-  /// **'插件安装失败'**
+  /// In en, this message translates to:
+  /// **'Failed to install plugin'**
   String get pluginInstallFailed;
 
   /// No description provided for @pluginUpdateFailed.
   ///
-  /// In zh, this message translates to:
-  /// **'插件更新失败'**
+  /// In en, this message translates to:
+  /// **'Failed to update plugin'**
   String get pluginUpdateFailed;
 
   /// No description provided for @pluginToggleFailed.
   ///
-  /// In zh, this message translates to:
-  /// **'插件启停失败'**
+  /// In en, this message translates to:
+  /// **'Failed to toggle plugin'**
   String get pluginToggleFailed;
 
   /// No description provided for @pluginUninstallFailed.
   ///
-  /// In zh, this message translates to:
-  /// **'插件卸载失败'**
+  /// In en, this message translates to:
+  /// **'Failed to uninstall plugin'**
   String get pluginUninstallFailed;
 
   /// No description provided for @pluginUninstallTitle.
   ///
-  /// In zh, this message translates to:
-  /// **'卸载插件'**
+  /// In en, this message translates to:
+  /// **'Uninstall Plugin'**
   String get pluginUninstallTitle;
 
   /// No description provided for @pluginUninstallConfirmMsg.
   ///
-  /// In zh, this message translates to:
-  /// **'确认卸载\"{name}\"？'**
+  /// In en, this message translates to:
+  /// **'Uninstall "{name}"?'**
   String pluginUninstallConfirmMsg(Object name);
 
   /// No description provided for @pluginInstalledMsg.
   ///
-  /// In zh, this message translates to:
-  /// **'已安装 {name}'**
+  /// In en, this message translates to:
+  /// **'Installed {name}'**
   String pluginInstalledMsg(Object name);
 
   /// No description provided for @pluginUpdatedMsg.
   ///
-  /// In zh, this message translates to:
-  /// **'已更新 {name}'**
+  /// In en, this message translates to:
+  /// **'Updated {name}'**
   String pluginUpdatedMsg(Object name);
 
   /// No description provided for @pluginEnabledMsg.
   ///
-  /// In zh, this message translates to:
-  /// **'已启用 {name}'**
+  /// In en, this message translates to:
+  /// **'Enabled {name}'**
   String pluginEnabledMsg(Object name);
 
   /// No description provided for @pluginDisabledMsg.
   ///
-  /// In zh, this message translates to:
-  /// **'已停用 {name}'**
+  /// In en, this message translates to:
+  /// **'Disabled {name}'**
   String pluginDisabledMsg(Object name);
 
   /// No description provided for @pluginUninstalledMsg.
   ///
-  /// In zh, this message translates to:
-  /// **'已卸载 {name}'**
+  /// In en, this message translates to:
+  /// **'Uninstalled {name}'**
   String pluginUninstalledMsg(Object name);
 
   /// No description provided for @pluginKindBundledModule.
   ///
-  /// In zh, this message translates to:
-  /// **'内置模块'**
+  /// In en, this message translates to:
+  /// **'Bundled module'**
   String get pluginKindBundledModule;
 
   /// No description provided for @pluginKindRuntimeBundle.
   ///
-  /// In zh, this message translates to:
-  /// **'运行时包'**
+  /// In en, this message translates to:
+  /// **'Runtime bundle'**
   String get pluginKindRuntimeBundle;
 
   /// No description provided for @pluginKindCompanionApp.
   ///
-  /// In zh, this message translates to:
-  /// **'伴生应用'**
+  /// In en, this message translates to:
+  /// **'Companion app'**
   String get pluginKindCompanionApp;
 
   /// No description provided for @pluginDetailTitle.
   ///
-  /// In zh, this message translates to:
-  /// **'插件详情'**
+  /// In en, this message translates to:
+  /// **'Plugin Details'**
   String get pluginDetailTitle;
 
   /// No description provided for @pluginSearchHint.
   ///
-  /// In zh, this message translates to:
-  /// **'搜索插件名称、描述或能力'**
+  /// In en, this message translates to:
+  /// **'Search plugins, descriptions, or capabilities'**
   String get pluginSearchHint;
 
   /// No description provided for @pluginSearchEmpty.
   ///
-  /// In zh, this message translates to:
-  /// **'未找到匹配的插件'**
+  /// In en, this message translates to:
+  /// **'No matching plugins'**
   String get pluginSearchEmpty;
 
   /// No description provided for @pluginAboutTitle.
   ///
-  /// In zh, this message translates to:
-  /// **'关于'**
+  /// In en, this message translates to:
+  /// **'About'**
   String get pluginAboutTitle;
 
   /// No description provided for @pluginCapabilitiesTitle.
   ///
-  /// In zh, this message translates to:
-  /// **'能力'**
+  /// In en, this message translates to:
+  /// **'Capabilities'**
   String get pluginCapabilitiesTitle;
 
   /// No description provided for @pluginNoCapabilities.
   ///
-  /// In zh, this message translates to:
-  /// **'此插件未声明额外能力'**
+  /// In en, this message translates to:
+  /// **'This plugin declares no additional capabilities'**
   String get pluginNoCapabilities;
 
   /// No description provided for @pluginInformationTitle.
   ///
-  /// In zh, this message translates to:
-  /// **'信息'**
+  /// In en, this message translates to:
+  /// **'Information'**
   String get pluginInformationTitle;
 
   /// No description provided for @pluginPublisherLabel.
   ///
-  /// In zh, this message translates to:
-  /// **'开发者'**
+  /// In en, this message translates to:
+  /// **'Developer'**
   String get pluginPublisherLabel;
 
   /// No description provided for @pluginVersionLabel.
   ///
-  /// In zh, this message translates to:
-  /// **'版本'**
+  /// In en, this message translates to:
+  /// **'Version'**
   String get pluginVersionLabel;
 
   /// No description provided for @pluginTypeLabel.
   ///
-  /// In zh, this message translates to:
-  /// **'类型'**
+  /// In en, this message translates to:
+  /// **'Type'**
   String get pluginTypeLabel;
 
   /// No description provided for @pluginDownloadSizeLabel.
   ///
-  /// In zh, this message translates to:
-  /// **'下载大小'**
+  /// In en, this message translates to:
+  /// **'Download size'**
   String get pluginDownloadSizeLabel;
 
   /// No description provided for @pluginInterfaceVersionLabel.
   ///
-  /// In zh, this message translates to:
-  /// **'接口版本'**
+  /// In en, this message translates to:
+  /// **'Interface version'**
   String get pluginInterfaceVersionLabel;
 
   /// No description provided for @pluginStatusInstalled.
   ///
-  /// In zh, this message translates to:
-  /// **'已安装'**
+  /// In en, this message translates to:
+  /// **'Installed'**
   String get pluginStatusInstalled;
 
   /// No description provided for @pluginStatusEnabled.
   ///
-  /// In zh, this message translates to:
-  /// **'已启用'**
+  /// In en, this message translates to:
+  /// **'Enabled'**
   String get pluginStatusEnabled;
 
   /// No description provided for @pluginStatusNotInstalled.
   ///
-  /// In zh, this message translates to:
-  /// **'未安装'**
+  /// In en, this message translates to:
+  /// **'Not installed'**
   String get pluginStatusNotInstalled;
 
   /// No description provided for @pluginEnableTitle.
   ///
-  /// In zh, this message translates to:
-  /// **'启用插件'**
+  /// In en, this message translates to:
+  /// **'Enable plugin'**
   String get pluginEnableTitle;
 
   /// No description provided for @pluginEnableDescription.
   ///
-  /// In zh, this message translates to:
-  /// **'允许 Agent 使用此插件提供的能力'**
+  /// In en, this message translates to:
+  /// **'Allow the Agent to use capabilities from this plugin'**
   String get pluginEnableDescription;
 
   /// No description provided for @pluginRetry.
   ///
-  /// In zh, this message translates to:
-  /// **'重试'**
+  /// In en, this message translates to:
+  /// **'Retry'**
   String get pluginRetry;
 
   /// No description provided for @skillStoreTitle.
   ///
-  /// In zh, this message translates to:
-  /// **'技能仓库'**
+  /// In en, this message translates to:
+  /// **'Skill Store'**
   String get skillStoreTitle;
 
   /// No description provided for @skillBuiltin.
   ///
-  /// In zh, this message translates to:
-  /// **'内置'**
+  /// In en, this message translates to:
+  /// **'Built-in'**
   String get skillBuiltin;
 
   /// No description provided for @skillOfficial.
   ///
-  /// In zh, this message translates to:
-  /// **'官方'**
+  /// In en, this message translates to:
+  /// **'Official'**
   String get skillOfficial;
 
   /// No description provided for @skillUser.
   ///
-  /// In zh, this message translates to:
-  /// **'用户'**
+  /// In en, this message translates to:
+  /// **'User'**
   String get skillUser;
 
   /// No description provided for @skillInstalled.
   ///
-  /// In zh, this message translates to:
-  /// **'已安装'**
+  /// In en, this message translates to:
+  /// **'Installed'**
   String get skillInstalled;
 
   /// No description provided for @skillNotInstalled.
   ///
-  /// In zh, this message translates to:
-  /// **'未安装'**
+  /// In en, this message translates to:
+  /// **'Not installed'**
   String get skillNotInstalled;
 
   /// No description provided for @skillEnabled.
   ///
-  /// In zh, this message translates to:
-  /// **'启用中'**
+  /// In en, this message translates to:
+  /// **'Enabled'**
   String get skillEnabled;
 
   /// No description provided for @skillDisabled.
   ///
-  /// In zh, this message translates to:
-  /// **'已禁用'**
+  /// In en, this message translates to:
+  /// **'Disabled'**
   String get skillDisabled;
 
   /// No description provided for @skillInstall.
   ///
-  /// In zh, this message translates to:
-  /// **'安装'**
+  /// In en, this message translates to:
+  /// **'Install'**
   String get skillInstall;
 
   /// No description provided for @skillDelete.
   ///
-  /// In zh, this message translates to:
-  /// **'删除'**
+  /// In en, this message translates to:
+  /// **'Delete'**
   String get skillDelete;
 
   /// No description provided for @skillEmpty.
   ///
-  /// In zh, this message translates to:
-  /// **'暂无已接入的技能'**
+  /// In en, this message translates to:
+  /// **'No skills available'**
   String get skillEmpty;
 
   /// No description provided for @skillNoDescription.
   ///
-  /// In zh, this message translates to:
-  /// **'暂无描述'**
+  /// In en, this message translates to:
+  /// **'No description'**
   String get skillNoDescription;
 
   /// No description provided for @skillBuiltinRemovedDesc.
   ///
-  /// In zh, this message translates to:
-  /// **'该内置技能已从工作区移除，可随时重新安装。'**
+  /// In en, this message translates to:
+  /// **'This built-in skill has been removed from the workspace. You can reinstall it anytime.'**
   String get skillBuiltinRemovedDesc;
 
   /// No description provided for @skillDeleteTitle.
   ///
-  /// In zh, this message translates to:
-  /// **'删除技能'**
+  /// In en, this message translates to:
+  /// **'Delete Skill'**
   String get skillDeleteTitle;
 
   /// No description provided for @skillDeleteConfirmMsg.
   ///
-  /// In zh, this message translates to:
-  /// **'确认删除\"{name}\"？'**
+  /// In en, this message translates to:
+  /// **'Delete "{name}"?'**
   String skillDeleteConfirmMsg(Object name);
 
   /// No description provided for @skillDeleted.
   ///
-  /// In zh, this message translates to:
-  /// **'已删除'**
+  /// In en, this message translates to:
+  /// **'Deleted'**
   String get skillDeleted;
 
   /// No description provided for @skillDeleteFailed.
   ///
-  /// In zh, this message translates to:
-  /// **'删除失败'**
+  /// In en, this message translates to:
+  /// **'Failed to delete'**
   String get skillDeleteFailed;
 
   /// No description provided for @skillInstalledMsg.
   ///
-  /// In zh, this message translates to:
-  /// **'已安装 {name}'**
+  /// In en, this message translates to:
+  /// **'Installed {name}'**
   String skillInstalledMsg(Object name);
 
   /// No description provided for @skillInstallFailed.
   ///
-  /// In zh, this message translates to:
-  /// **'安装失败'**
+  /// In en, this message translates to:
+  /// **'Failed to install'**
   String get skillInstallFailed;
 
   /// No description provided for @skillEnabledMsg.
   ///
-  /// In zh, this message translates to:
-  /// **'已启用 {name}'**
+  /// In en, this message translates to:
+  /// **'Enabled {name}'**
   String skillEnabledMsg(Object name);
 
   /// No description provided for @skillDisabledMsg.
   ///
-  /// In zh, this message translates to:
-  /// **'已禁用 {name}'**
+  /// In en, this message translates to:
+  /// **'Disabled {name}'**
   String skillDisabledMsg(Object name);
 
   /// No description provided for @skillToggleFailed.
   ///
-  /// In zh, this message translates to:
-  /// **'切换失败'**
+  /// In en, this message translates to:
+  /// **'Failed to toggle'**
   String get skillToggleFailed;
 
   /// No description provided for @skillSyncOfficialTooltip.
   ///
-  /// In zh, this message translates to:
-  /// **'安装/更新官方 Skills'**
+  /// In en, this message translates to:
+  /// **'Install/update official skills'**
   String get skillSyncOfficialTooltip;
 
   /// No description provided for @skillSyncOfficialSuccess.
   ///
-  /// In zh, this message translates to:
-  /// **'官方 Skills 已同步（{count} 个）'**
+  /// In en, this message translates to:
+  /// **'Official skills synced ({count})'**
   String skillSyncOfficialSuccess(Object count);
 
   /// No description provided for @skillSyncOfficialFailed.
   ///
-  /// In zh, this message translates to:
-  /// **'同步官方 Skills 失败'**
+  /// In en, this message translates to:
+  /// **'Failed to sync official skills'**
   String get skillSyncOfficialFailed;
 
   /// No description provided for @skillLoadFailed.
   ///
-  /// In zh, this message translates to:
-  /// **'加载技能仓库失败'**
+  /// In en, this message translates to:
+  /// **'Failed to load skills'**
   String get skillLoadFailed;
 
   /// No description provided for @modelProviderConfigTitle.
   ///
-  /// In zh, this message translates to:
-  /// **'Provider 配置'**
+  /// In en, this message translates to:
+  /// **'Provider Configuration'**
   String get modelProviderConfigTitle;
 
   /// No description provided for @modelProviderConfigDesc.
   ///
-  /// In zh, this message translates to:
-  /// **'新增、切换并维护模型服务提供商的名称、地址与密钥。'**
+  /// In en, this message translates to:
+  /// **'Add, switch, and maintain model service provider names, addresses, and keys.'**
   String get modelProviderConfigDesc;
 
   /// No description provided for @modelProviderName.
   ///
-  /// In zh, this message translates to:
-  /// **'Provider 名称'**
+  /// In en, this message translates to:
+  /// **'Provider Name'**
   String get modelProviderName;
 
   /// No description provided for @modelProviderNameHint.
   ///
-  /// In zh, this message translates to:
-  /// **'例如：DeepSeek'**
+  /// In en, this message translates to:
+  /// **'e.g., DeepSeek'**
   String get modelProviderNameHint;
 
   /// No description provided for @modelProviderBaseUrlHint.
   ///
-  /// In zh, this message translates to:
-  /// **'末尾加 # 可禁用自动补全请求路径'**
+  /// In en, this message translates to:
+  /// **'Append # to disable auto-complete request path'**
   String get modelProviderBaseUrlHint;
 
   /// No description provided for @modelProviderApiKeyHint.
   ///
-  /// In zh, this message translates to:
-  /// **'未填写 API Key 时，会以无鉴权方式请求 Provider。'**
+  /// In en, this message translates to:
+  /// **'Requests will be made without authentication when API Key is not filled in.'**
   String get modelProviderApiKeyHint;
 
   /// No description provided for @modelListTitle.
   ///
-  /// In zh, this message translates to:
-  /// **'模型列表'**
+  /// In en, this message translates to:
+  /// **'Model List'**
   String get modelListTitle;
 
   /// No description provided for @modelListDesc.
   ///
-  /// In zh, this message translates to:
-  /// **'支持手动补充模型，也可从当前 Provider 拉取远端模型清单。'**
+  /// In en, this message translates to:
+  /// **'Supports manually adding models or fetching the remote model list from the current Provider.'**
   String get modelListDesc;
 
   /// No description provided for @modelListCount.
   ///
-  /// In zh, this message translates to:
-  /// **'共 {count} 个模型'**
+  /// In en, this message translates to:
+  /// **'{count} models in total'**
   String modelListCount(Object count);
 
   /// No description provided for @modelAddPrompt.
   ///
-  /// In zh, this message translates to:
-  /// **'请添加模型！'**
+  /// In en, this message translates to:
+  /// **'Please add a model!'**
   String get modelAddPrompt;
 
   /// No description provided for @modelBuiltinProvider.
   ///
-  /// In zh, this message translates to:
-  /// **'内置 Provider'**
+  /// In en, this message translates to:
+  /// **'Built-in Provider'**
   String get modelBuiltinProvider;
 
   /// No description provided for @modelIdEmpty.
   ///
-  /// In zh, this message translates to:
-  /// **'模型 ID 不能为空且不能以 scene. 开头'**
+  /// In en, this message translates to:
+  /// **'Model ID cannot be empty and cannot start with 'scene.''**
   String get modelIdEmpty;
 
   /// No description provided for @modelAlreadyExists.
   ///
-  /// In zh, this message translates to:
-  /// **'模型已存在'**
+  /// In en, this message translates to:
+  /// **'Model already exists'**
   String get modelAlreadyExists;
 
   /// No description provided for @modelAdded.
   ///
-  /// In zh, this message translates to:
-  /// **'已添加模型'**
+  /// In en, this message translates to:
+  /// **'Model added'**
   String get modelAdded;
 
   /// No description provided for @modelDeleted.
   ///
-  /// In zh, this message translates to:
-  /// **'已删除模型'**
+  /// In en, this message translates to:
+  /// **'Model deleted'**
   String get modelDeleted;
 
   /// No description provided for @modelDeleteFailed.
   ///
-  /// In zh, this message translates to:
-  /// **'删除模型失败'**
+  /// In en, this message translates to:
+  /// **'Failed to delete model'**
   String get modelDeleteFailed;
 
   /// No description provided for @modelIdHint.
   ///
-  /// In zh, this message translates to:
-  /// **'请输入模型 ID'**
+  /// In en, this message translates to:
+  /// **'Enter model ID'**
   String get modelIdHint;
 
   /// No description provided for @modelAddProviderTitle.
   ///
-  /// In zh, this message translates to:
-  /// **'新增 Provider'**
+  /// In en, this message translates to:
+  /// **'Add Provider'**
   String get modelAddProviderTitle;
 
   /// No description provided for @modelAddButton.
   ///
-  /// In zh, this message translates to:
-  /// **'新增'**
+  /// In en, this message translates to:
+  /// **'Add'**
   String get modelAddButton;
 
   /// No description provided for @modelProviderAdded.
   ///
-  /// In zh, this message translates to:
-  /// **'已新增 Provider'**
+  /// In en, this message translates to:
+  /// **'Provider added'**
   String get modelProviderAdded;
 
   /// No description provided for @modelProviderAddFailed.
   ///
-  /// In zh, this message translates to:
-  /// **'新增 Provider 失败：{error}'**
+  /// In en, this message translates to:
+  /// **'Failed to add Provider: {error}'**
   String modelProviderAddFailed(Object error);
 
   /// No description provided for @modelDeleteProviderTitle.
   ///
-  /// In zh, this message translates to:
-  /// **'删除 Provider'**
+  /// In en, this message translates to:
+  /// **'Delete Provider'**
   String get modelDeleteProviderTitle;
 
   /// No description provided for @modelDeleteProviderMsg.
   ///
-  /// In zh, this message translates to:
-  /// **'确定删除\"{name}\"吗？场景绑定会保留，但需要重新选择可用 Provider。'**
+  /// In en, this message translates to:
+  /// **'Delete "{name}"? Scene bindings will be preserved, but you need to reselect an available Provider.'**
   String modelDeleteProviderMsg(Object name);
 
   /// No description provided for @modelProviderDeleted.
   ///
-  /// In zh, this message translates to:
-  /// **'已删除 Provider'**
+  /// In en, this message translates to:
+  /// **'Provider deleted'**
   String get modelProviderDeleted;
 
   /// No description provided for @modelProviderDeleteFailed.
   ///
-  /// In zh, this message translates to:
-  /// **'删除 Provider 失败：{error}'**
+  /// In en, this message translates to:
+  /// **'Failed to delete Provider: {error}'**
   String modelProviderDeleteFailed(Object error);
 
   /// No description provided for @modelProviderLoadFailed.
   ///
-  /// In zh, this message translates to:
-  /// **'加载模型提供商配置失败'**
+  /// In en, this message translates to:
+  /// **'Failed to load model provider settings'**
   String get modelProviderLoadFailed;
 
   /// No description provided for @modelProviderSwitchFailed.
   ///
-  /// In zh, this message translates to:
-  /// **'切换 Provider 失败：{error}'**
+  /// In en, this message translates to:
+  /// **'Failed to switch providers: {error}'**
   String modelProviderSwitchFailed(Object error);
 
   /// No description provided for @modelProviderBaseUrlRequired.
   ///
-  /// In zh, this message translates to:
-  /// **'请先填写 Base URL'**
+  /// In en, this message translates to:
+  /// **'Enter a Base URL first'**
   String get modelProviderBaseUrlRequired;
 
   /// No description provided for @modelProviderInvalidBaseUrl.
   ///
-  /// In zh, this message translates to:
-  /// **'请输入有效的 http(s) Base URL'**
+  /// In en, this message translates to:
+  /// **'Enter a valid http(s) Base URL'**
   String get modelProviderInvalidBaseUrl;
 
   /// No description provided for @modelProviderFetchedModels.
   ///
-  /// In zh, this message translates to:
-  /// **'已获取 {count} 个模型'**
+  /// In en, this message translates to:
+  /// **'Fetched {count} models'**
   String modelProviderFetchedModels(Object count);
 
   /// No description provided for @modelProviderFetchFailed.
   ///
-  /// In zh, this message translates to:
-  /// **'拉取模型列表失败：{error}'**
+  /// In en, this message translates to:
+  /// **'Failed to fetch the model list: {error}'**
   String modelProviderFetchFailed(Object error);
 
   /// No description provided for @sceneModelMapping.
   ///
-  /// In zh, this message translates to:
-  /// **'场景映射'**
+  /// In en, this message translates to:
+  /// **'Scene Mapping'**
   String get sceneModelMapping;
 
   /// No description provided for @sceneModelMappingDesc.
   ///
-  /// In zh, this message translates to:
-  /// **'按场景绑定 Provider 与模型，未绑定的场景会继续使用默认模型。'**
+  /// In en, this message translates to:
+  /// **'Bind Providers and models by scene. Unbound scenes will continue using the default model.'**
   String get sceneModelMappingDesc;
 
   /// No description provided for @sceneModelRefreshList.
   ///
-  /// In zh, this message translates to:
-  /// **'刷新模型列表'**
+  /// In en, this message translates to:
+  /// **'Refresh model list'**
   String get sceneModelRefreshList;
 
   /// No description provided for @sceneModelSearchHint.
   ///
-  /// In zh, this message translates to:
-  /// **'点击右侧按钮后，可按 Provider 搜索、折叠并选择模型；顶部搜索框固定不随列表滚动。'**
+  /// In en, this message translates to:
+  /// **'Click the button on the right to search, collapse, and select models by Provider; the top search bar stays fixed.'**
   String get sceneModelSearchHint;
 
   /// No description provided for @sceneModelNoScenes.
   ///
-  /// In zh, this message translates to:
-  /// **'暂无可配置场景'**
+  /// In en, this message translates to:
+  /// **'No configurable scenes'**
   String get sceneModelNoScenes;
 
   /// No description provided for @sceneModelLoadFailed.
   ///
-  /// In zh, this message translates to:
-  /// **'加载场景模型配置失败'**
+  /// In en, this message translates to:
+  /// **'Failed to load scene model settings'**
   String get sceneModelLoadFailed;
 
   /// No description provided for @sceneModelPartialUpdateFailed.
   ///
-  /// In zh, this message translates to:
-  /// **'部分模型已更新，但这些 Provider 刷新失败：{profiles}'**
+  /// In en, this message translates to:
+  /// **'Updated some models, but these providers failed: {profiles}'**
   String sceneModelPartialUpdateFailed(Object profiles);
 
   /// No description provided for @sceneModelUpdatedModels.
   ///
-  /// In zh, this message translates to:
-  /// **'已更新 {count} 个模型'**
+  /// In en, this message translates to:
+  /// **'Updated {count} models'**
   String sceneModelUpdatedModels(Object count);
 
   /// No description provided for @sceneModelRefreshFailed.
   ///
-  /// In zh, this message translates to:
-  /// **'刷新模型列表失败：{error}'**
+  /// In en, this message translates to:
+  /// **'Failed to refresh the model list: {error}'**
   String sceneModelRefreshFailed(Object error);
 
   /// No description provided for @sceneModelInvalidModelId.
   ///
-  /// In zh, this message translates to:
-  /// **'模型 ID 不能以 scene. 开头'**
+  /// In en, this message translates to:
+  /// **'Model ID can't start with scene.'**
   String get sceneModelInvalidModelId;
 
   /// No description provided for @sceneModelBoundToast.
   ///
-  /// In zh, this message translates to:
-  /// **'已将 {scene} 绑定到 {model}'**
+  /// In en, this message translates to:
+  /// **'{scene} is now using {model}'**
   String sceneModelBoundToast(Object scene, Object model);
 
   /// No description provided for @sceneModelSaveFailed.
   ///
-  /// In zh, this message translates to:
-  /// **'保存 {scene} 配置失败：{error}'**
+  /// In en, this message translates to:
+  /// **'Failed to save {scene}: {error}'**
   String sceneModelSaveFailed(Object scene, Object error);
 
   /// No description provided for @sceneModelBindingCleared.
   ///
-  /// In zh, this message translates to:
-  /// **'已清除 {scene} 的绑定'**
+  /// In en, this message translates to:
+  /// **'Cleared the binding for {scene}'**
   String sceneModelBindingCleared(Object scene);
 
   /// No description provided for @sceneModelDefaultRestored.
   ///
-  /// In zh, this message translates to:
-  /// **'{scene} 已恢复为默认模型'**
+  /// In en, this message translates to:
+  /// **'{scene} is back to the default model'**
   String sceneModelDefaultRestored(Object scene);
 
   /// No description provided for @sceneModelClearFailed.
   ///
-  /// In zh, this message translates to:
-  /// **'清除 {scene} 配置失败：{error}'**
+  /// In en, this message translates to:
+  /// **'Failed to clear {scene}: {error}'**
   String sceneModelClearFailed(Object scene, Object error);
 
   /// No description provided for @modelsNoAvailableModels.
   ///
-  /// In zh, this message translates to:
-  /// **'暂无可用模型'**
+  /// In en, this message translates to:
+  /// **'No models available'**
   String get modelsNoAvailableModels;
 
   /// No description provided for @alarmSaved.
   ///
-  /// In zh, this message translates to:
-  /// **'闹钟设置已保存'**
+  /// In en, this message translates to:
+  /// **'Alarm settings saved'**
   String get alarmSaved;
 
   /// No description provided for @alarmRingtoneSource.
   ///
-  /// In zh, this message translates to:
-  /// **'铃声来源'**
+  /// In en, this message translates to:
+  /// **'Ringtone Source'**
   String get alarmRingtoneSource;
 
   /// No description provided for @alarmSystemDefault.
   ///
-  /// In zh, this message translates to:
-  /// **'系统默认铃声'**
+  /// In en, this message translates to:
+  /// **'System Default'**
   String get alarmSystemDefault;
 
   /// No description provided for @alarmSystemDefaultDesc.
   ///
-  /// In zh, this message translates to:
-  /// **'无需额外配置，兼容性最好'**
+  /// In en, this message translates to:
+  /// **'No extra configuration needed, best compatibility'**
   String get alarmSystemDefaultDesc;
 
   /// No description provided for @alarmLocalMp3.
   ///
-  /// In zh, this message translates to:
-  /// **'本地 mp3'**
+  /// In en, this message translates to:
+  /// **'Local MP3'**
   String get alarmLocalMp3;
 
   /// No description provided for @alarmLocalMp3Desc.
   ///
-  /// In zh, this message translates to:
-  /// **'选择手机内 mp3 作为闹钟铃声'**
+  /// In en, this message translates to:
+  /// **'Select an MP3 file on your phone as the alarm ringtone'**
   String get alarmLocalMp3Desc;
 
   /// No description provided for @alarmMp3Url.
   ///
-  /// In zh, this message translates to:
-  /// **'mp3 直链'**
+  /// In en, this message translates to:
+  /// **'MP3 URL'**
   String get alarmMp3Url;
 
   /// No description provided for @alarmMp3UrlDesc.
   ///
-  /// In zh, this message translates to:
-  /// **'使用 http(s) 直链播放在线 mp3'**
+  /// In en, this message translates to:
+  /// **'Use an HTTP(S) URL to play an online MP3'**
   String get alarmMp3UrlDesc;
 
   /// No description provided for @alarmAudioPermissionDenied.
   ///
-  /// In zh, this message translates to:
-  /// **'读取音频权限未授予'**
+  /// In en, this message translates to:
+  /// **'Audio read permission not granted'**
   String get alarmAudioPermissionDenied;
 
   /// No description provided for @alarmInvalidFilePath.
   ///
-  /// In zh, this message translates to:
-  /// **'文件路径无效，请重新选择'**
+  /// In en, this message translates to:
+  /// **'Invalid file path, please select again'**
   String get alarmInvalidFilePath;
 
   /// No description provided for @alarmSelectLocalFirst.
   ///
-  /// In zh, this message translates to:
-  /// **'请先选择本地 mp3 文件'**
+  /// In en, this message translates to:
+  /// **'Please select a local MP3 file first'**
   String get alarmSelectLocalFirst;
 
   /// No description provided for @alarmEnterHttpsUrl.
   ///
-  /// In zh, this message translates to:
-  /// **'请输入 http(s) 开头的 mp3 直链'**
+  /// In en, this message translates to:
+  /// **'Please enter an HTTP(S) MP3 URL'**
   String get alarmEnterHttpsUrl;
 
   /// No description provided for @alarmLocalFile.
   ///
-  /// In zh, this message translates to:
-  /// **'本地文件'**
+  /// In en, this message translates to:
+  /// **'Local File'**
   String get alarmLocalFile;
 
   /// No description provided for @alarmSelectMp3.
   ///
-  /// In zh, this message translates to:
-  /// **'选择 mp3 文件'**
+  /// In en, this message translates to:
+  /// **'Select MP3 File'**
   String get alarmSelectMp3;
 
   /// No description provided for @authorizePageTitle.
   ///
-  /// In zh, this message translates to:
-  /// **'应用权限授权'**
+  /// In en, this message translates to:
+  /// **'App Permission Authorization'**
   String get authorizePageTitle;
 
   /// No description provided for @authorizeReceiveNotifications.
   ///
-  /// In zh, this message translates to:
-  /// **'接收消息通知'**
+  /// In en, this message translates to:
+  /// **'Receive message notifications'**
   String get authorizeReceiveNotifications;
 
   /// No description provided for @authorizeNotificationsDesc.
   ///
-  /// In zh, this message translates to:
-  /// **'打开后可以及时了解任务进展'**
+  /// In en, this message translates to:
+  /// **'Enable this to get task progress updates in time'**
   String get authorizeNotificationsDesc;
 
   /// No description provided for @storageUsageTitle.
   ///
-  /// In zh, this message translates to:
-  /// **'存储占用'**
+  /// In en, this message translates to:
+  /// **'Storage Usage'**
   String get storageUsageTitle;
 
   /// No description provided for @storageUsageSubtitle.
   ///
-  /// In zh, this message translates to:
-  /// **'查看空间占用明细，支持分项清理'**
+  /// In en, this message translates to:
+  /// **'View storage usage details and clean up by category'**
   String get storageUsageSubtitle;
 
   /// No description provided for @storageAnalyzeFailed.
   ///
-  /// In zh, this message translates to:
-  /// **'存储分析失败，请重试'**
+  /// In en, this message translates to:
+  /// **'Storage analysis failed, please try again'**
   String get storageAnalyzeFailed;
 
   /// No description provided for @storageCategoryCleaned.
   ///
-  /// In zh, this message translates to:
-  /// **'已清理{name}，释放 {size}'**
+  /// In en, this message translates to:
+  /// **'Cleaned {name}, freed {size}'**
   String storageCategoryCleaned(Object name, Object size);
 
   /// No description provided for @storageCleanFailed.
   ///
-  /// In zh, this message translates to:
-  /// **'清理失败，请稍后重试'**
+  /// In en, this message translates to:
+  /// **'Cleanup failed, please try again later'**
   String get storageCleanFailed;
 
   /// No description provided for @storageCleanCategory.
   ///
-  /// In zh, this message translates to:
-  /// **'清理{name}'**
+  /// In en, this message translates to:
+  /// **'Clean {name}'**
   String storageCleanCategory(Object name);
 
   /// No description provided for @storageCleanConfirmMsg.
   ///
-  /// In zh, this message translates to:
-  /// **'确认清理该分类数据吗？'**
+  /// In en, this message translates to:
+  /// **'Confirm cleanup of this category?'**
   String get storageCleanConfirmMsg;
 
   /// No description provided for @storageCleanScope.
   ///
-  /// In zh, this message translates to:
-  /// **'清理范围'**
+  /// In en, this message translates to:
+  /// **'Cleanup Scope'**
   String get storageCleanScope;
 
   /// No description provided for @storageCleanAll.
   ///
-  /// In zh, this message translates to:
-  /// **'全部'**
+  /// In en, this message translates to:
+  /// **'All'**
   String get storageCleanAll;
 
   /// No description provided for @storageClean7Days.
   ///
-  /// In zh, this message translates to:
-  /// **'7天前'**
+  /// In en, this message translates to:
+  /// **'7 days ago'**
   String get storageClean7Days;
 
   /// No description provided for @storageClean30Days.
   ///
-  /// In zh, this message translates to:
-  /// **'30天前'**
+  /// In en, this message translates to:
+  /// **'30 days ago'**
   String get storageClean30Days;
 
   /// No description provided for @storageStrategyName.
   ///
-  /// In zh, this message translates to:
-  /// **'执行策略：{name}'**
+  /// In en, this message translates to:
+  /// **'Strategy: {name}'**
   String storageStrategyName(Object name);
 
   /// No description provided for @storageStrategyDone.
   ///
-  /// In zh, this message translates to:
-  /// **'策略执行完成，释放 {size}'**
+  /// In en, this message translates to:
+  /// **'Strategy completed, freed {size}'**
   String storageStrategyDone(Object size);
 
   /// No description provided for @storageStrategyPartialDone.
   ///
-  /// In zh, this message translates to:
-  /// **'策略完成，释放 {size}，{count} 项未完全成功'**
+  /// In en, this message translates to:
+  /// **'Strategy completed, freed {size}, {count} items not fully successful'**
   String storageStrategyPartialDone(Object count, Object size);
 
   /// No description provided for @storageStrategyFailed.
   ///
-  /// In zh, this message translates to:
-  /// **'策略执行失败，请稍后重试'**
+  /// In en, this message translates to:
+  /// **'Strategy failed, please try again later'**
   String get storageStrategyFailed;
 
   /// No description provided for @storageLoadFailed.
   ///
-  /// In zh, this message translates to:
-  /// **'加载失败'**
+  /// In en, this message translates to:
+  /// **'Failed to load'**
   String get storageLoadFailed;
 
   /// No description provided for @storageReanalyze.
   ///
-  /// In zh, this message translates to:
-  /// **'重新分析'**
+  /// In en, this message translates to:
+  /// **'Reanalyze'**
   String get storageReanalyze;
 
   /// No description provided for @storageTotalUsage.
   ///
-  /// In zh, this message translates to:
-  /// **'总占用'**
+  /// In en, this message translates to:
+  /// **'Total Usage'**
   String get storageTotalUsage;
 
   /// No description provided for @storageAppSize.
   ///
-  /// In zh, this message translates to:
-  /// **'应用大小'**
+  /// In en, this message translates to:
+  /// **'App Size'**
   String get storageAppSize;
 
   /// No description provided for @storageUserData.
   ///
-  /// In zh, this message translates to:
-  /// **'用户数据'**
+  /// In en, this message translates to:
+  /// **'User Data'**
   String get storageUserData;
 
   /// No description provided for @storageCleanable.
   ///
-  /// In zh, this message translates to:
-  /// **'可清理'**
+  /// In en, this message translates to:
+  /// **'Cleanable'**
   String get storageCleanable;
 
   /// No description provided for @storageStatsSource.
   ///
-  /// In zh, this message translates to:
-  /// **'统计口径：{source}'**
+  /// In en, this message translates to:
+  /// **'Statistics source: {source}'**
   String storageStatsSource(Object source);
 
   /// No description provided for @storagePackageName.
   ///
-  /// In zh, this message translates to:
-  /// **'当前包名：{name}'**
+  /// In en, this message translates to:
+  /// **'Current package: {name}'**
   String storagePackageName(Object name);
 
   /// No description provided for @storageTrendFirst.
   ///
-  /// In zh, this message translates to:
-  /// **'这是首次分析，后续将展示占用变化趋势'**
+  /// In en, this message translates to:
+  /// **'This is the first analysis. Usage trends will be shown in future analyses.'**
   String get storageTrendFirst;
 
   /// No description provided for @storageSmartCleanup.
   ///
-  /// In zh, this message translates to:
-  /// **'智能清理策略'**
+  /// In en, this message translates to:
+  /// **'Smart Cleanup'**
   String get storageSmartCleanup;
 
   /// No description provided for @storageExecute.
   ///
-  /// In zh, this message translates to:
-  /// **'执行'**
+  /// In en, this message translates to:
+  /// **'Execute'**
   String get storageExecute;
 
   /// No description provided for @storageUsageAnalysis.
   ///
-  /// In zh, this message translates to:
-  /// **'占用分析'**
+  /// In en, this message translates to:
+  /// **'Usage Analysis'**
   String get storageUsageAnalysis;
 
   /// No description provided for @storageClean.
   ///
-  /// In zh, this message translates to:
-  /// **'清理'**
+  /// In en, this message translates to:
+  /// **'Clean'**
   String get storageClean;
 
   /// No description provided for @storageRiskLow.
   ///
-  /// In zh, this message translates to:
-  /// **'低风险'**
+  /// In en, this message translates to:
+  /// **'Low Risk'**
   String get storageRiskLow;
 
   /// No description provided for @storageRiskCaution.
   ///
-  /// In zh, this message translates to:
-  /// **'谨慎'**
+  /// In en, this message translates to:
+  /// **'Caution'**
   String get storageRiskCaution;
 
   /// No description provided for @storageRiskHigh.
   ///
-  /// In zh, this message translates to:
-  /// **'高风险'**
+  /// In en, this message translates to:
+  /// **'High Risk'**
   String get storageRiskHigh;
 
   /// No description provided for @storageReadOnly.
   ///
-  /// In zh, this message translates to:
-  /// **'只读'**
+  /// In en, this message translates to:
+  /// **'Read Only'**
   String get storageReadOnly;
 
   /// No description provided for @storageSystemStats.
   ///
-  /// In zh, this message translates to:
-  /// **'系统统计（与系统设置更接近）'**
+  /// In en, this message translates to:
+  /// **'System statistics (closer to system settings)'**
   String get storageSystemStats;
 
   /// No description provided for @storageDirectoryScan.
   ///
-  /// In zh, this message translates to:
-  /// **'目录扫描估算'**
+  /// In en, this message translates to:
+  /// **'Directory scan estimate'**
   String get storageDirectoryScan;
 
   /// No description provided for @storageAdditionalInfo.
   ///
-  /// In zh, this message translates to:
-  /// **'附加信息'**
+  /// In en, this message translates to:
+  /// **'Additional Info'**
   String get storageAdditionalInfo;
 
   /// No description provided for @storageCatAppBinary.
   ///
-  /// In zh, this message translates to:
-  /// **'应用安装包'**
+  /// In en, this message translates to:
+  /// **'App Binary'**
   String get storageCatAppBinary;
 
   /// No description provided for @storageCatAppBinaryDesc.
   ///
-  /// In zh, this message translates to:
-  /// **'应用安装文件占用（APK/AAB split）'**
+  /// In en, this message translates to:
+  /// **'Installed app files (APK/AAB split)'**
   String get storageCatAppBinaryDesc;
 
   /// No description provided for @storageCatCache.
   ///
-  /// In zh, this message translates to:
-  /// **'缓存'**
+  /// In en, this message translates to:
+  /// **'Cache'**
   String get storageCatCache;
 
   /// No description provided for @storageCatCacheDesc.
   ///
-  /// In zh, this message translates to:
-  /// **'临时文件与图片缓存，可安全清理'**
+  /// In en, this message translates to:
+  /// **'Temporary files and image cache, safe to clean'**
   String get storageCatCacheDesc;
 
   /// No description provided for @storageCatCacheHint.
   ///
-  /// In zh, this message translates to:
-  /// **'清理后会在使用中自动重新生成'**
+  /// In en, this message translates to:
+  /// **'Will regenerate automatically during use after cleanup'**
   String get storageCatCacheHint;
 
   /// No description provided for @storageCatConversation.
   ///
-  /// In zh, this message translates to:
-  /// **'会话历史'**
+  /// In en, this message translates to:
+  /// **'Conversation History'**
   String get storageCatConversation;
 
   /// No description provided for @storageCatConversationDesc.
   ///
-  /// In zh, this message translates to:
-  /// **'对话与工具执行历史（估算）'**
+  /// In en, this message translates to:
+  /// **'Chat and tool execution history (estimated)'**
   String get storageCatConversationDesc;
 
   /// No description provided for @storageCatConversationHint.
   ///
-  /// In zh, this message translates to:
-  /// **'会删除历史消息记录，且不可恢复'**
+  /// In en, this message translates to:
+  /// **'Will delete historical message records and cannot be recovered'**
   String get storageCatConversationHint;
 
   /// No description provided for @storageCatDatabaseOther.
   ///
-  /// In zh, this message translates to:
-  /// **'数据库其他占用'**
+  /// In en, this message translates to:
+  /// **'Other Database'**
   String get storageCatDatabaseOther;
 
   /// No description provided for @storageCatDatabaseOtherDesc.
   ///
-  /// In zh, this message translates to:
-  /// **'索引与系统表等数据库占用'**
+  /// In en, this message translates to:
+  /// **'Indexes and system tables'**
   String get storageCatDatabaseOtherDesc;
 
   /// No description provided for @storageCatWorkspaceBrowser.
   ///
-  /// In zh, this message translates to:
-  /// **'Workspace 浏览器产物'**
+  /// In en, this message translates to:
+  /// **'Workspace Browser Artifacts'**
   String get storageCatWorkspaceBrowser;
 
   /// No description provided for @storageCatWorkspaceBrowserDesc.
   ///
-  /// In zh, this message translates to:
-  /// **'浏览器截图、下载文件和中间产物'**
+  /// In en, this message translates to:
+  /// **'Browser screenshots, downloads, and intermediate files'**
   String get storageCatWorkspaceBrowserDesc;
 
   /// No description provided for @storageCatWorkspaceBrowserHint.
   ///
-  /// In zh, this message translates to:
-  /// **'会删除浏览器工具相关的中间文件'**
+  /// In en, this message translates to:
+  /// **'Will delete browser tool intermediate files'**
   String get storageCatWorkspaceBrowserHint;
 
   /// No description provided for @storageCatWorkspaceOffloads.
   ///
-  /// In zh, this message translates to:
+  /// In en, this message translates to:
   /// **'Workspace Offloads'**
   String get storageCatWorkspaceOffloads;
 
   /// No description provided for @storageCatWorkspaceOffloadsDesc.
   ///
-  /// In zh, this message translates to:
-  /// **'工具离线输出与临时文件'**
+  /// In en, this message translates to:
+  /// **'Tool offline outputs and temporary files'**
   String get storageCatWorkspaceOffloadsDesc;
 
   /// No description provided for @storageCatWorkspaceOffloadsHint.
   ///
-  /// In zh, this message translates to:
-  /// **'仅删除离线产物，不影响核心功能'**
+  /// In en, this message translates to:
+  /// **'Only deletes offline artifacts, does not affect core functionality'**
   String get storageCatWorkspaceOffloadsHint;
 
   /// No description provided for @storageCatWorkspaceAttachments.
   ///
-  /// In zh, this message translates to:
-  /// **'Workspace 附件'**
+  /// In en, this message translates to:
+  /// **'Workspace Attachments'**
   String get storageCatWorkspaceAttachments;
 
   /// No description provided for @storageCatWorkspaceAttachmentsDesc.
   ///
-  /// In zh, this message translates to:
-  /// **'历史任务使用的附件文件'**
+  /// In en, this message translates to:
+  /// **'Attachment files used by historical tasks'**
   String get storageCatWorkspaceAttachmentsDesc;
 
   /// No description provided for @storageCatWorkspaceAttachmentsHint.
   ///
-  /// In zh, this message translates to:
-  /// **'可能影响历史任务对附件的回看'**
+  /// In en, this message translates to:
+  /// **'May affect viewing attachments in historical tasks'**
   String get storageCatWorkspaceAttachmentsHint;
 
   /// No description provided for @storageCatWorkspaceShared.
   ///
-  /// In zh, this message translates to:
-  /// **'Workspace 共享区'**
+  /// In en, this message translates to:
+  /// **'Workspace Shared'**
   String get storageCatWorkspaceShared;
 
   /// No description provided for @storageCatWorkspaceSharedDesc.
   ///
-  /// In zh, this message translates to:
-  /// **'跨任务共享的工作区文件'**
+  /// In en, this message translates to:
+  /// **'Shared workspace files across tasks'**
   String get storageCatWorkspaceSharedDesc;
 
   /// No description provided for @storageCatWorkspaceSharedHint.
   ///
-  /// In zh, this message translates to:
-  /// **'可能影响后续任务复用共享文件'**
+  /// In en, this message translates to:
+  /// **'May affect subsequent tasks reusing shared files'**
   String get storageCatWorkspaceSharedHint;
 
   /// No description provided for @storageCatWorkspaceMemory.
   ///
-  /// In zh, this message translates to:
-  /// **'Workspace 记忆数据'**
+  /// In en, this message translates to:
+  /// **'Workspace Memory Data'**
   String get storageCatWorkspaceMemory;
 
   /// No description provided for @storageCatWorkspaceMemoryDesc.
   ///
-  /// In zh, this message translates to:
-  /// **'长期/短期记忆与索引数据'**
+  /// In en, this message translates to:
+  /// **'Long/short-term memory and index data'**
   String get storageCatWorkspaceMemoryDesc;
 
   /// No description provided for @storageCatWorkspaceUserFiles.
   ///
-  /// In zh, this message translates to:
-  /// **'Workspace 用户文件'**
+  /// In en, this message translates to:
+  /// **'Workspace User Files'**
   String get storageCatWorkspaceUserFiles;
 
   /// No description provided for @storageCatWorkspaceUserFilesDesc.
   ///
-  /// In zh, this message translates to:
-  /// **'用户主动保存到 workspace 的文件'**
+  /// In en, this message translates to:
+  /// **'Files manually saved to workspace by user'**
   String get storageCatWorkspaceUserFilesDesc;
 
   /// No description provided for @storageCatTerminalLocal.
   ///
-  /// In zh, this message translates to:
-  /// **'终端运行时（local）'**
+  /// In en, this message translates to:
+  /// **'Terminal Runtime (local)'**
   String get storageCatTerminalLocal;
 
   /// No description provided for @storageCatTerminalLocalDesc.
   ///
-  /// In zh, this message translates to:
-  /// **'Alpine/Ubuntu 终端 local 运行目录'**
+  /// In en, this message translates to:
+  /// **'Alpine/Ubuntu terminal local runtime directory'**
   String get storageCatTerminalLocalDesc;
 
   /// No description provided for @storageCatTerminalLocalHint.
   ///
-  /// In zh, this message translates to:
-  /// **'会删除终端 local 目录，需重新初始化'**
+  /// In en, this message translates to:
+  /// **'Will delete terminal local directory, needs re-initialization'**
   String get storageCatTerminalLocalHint;
 
   /// No description provided for @storageCatTerminalBootstrap.
   ///
-  /// In zh, this message translates to:
-  /// **'终端运行时（引导文件）'**
+  /// In en, this message translates to:
+  /// **'Terminal Runtime (bootstrap)'**
   String get storageCatTerminalBootstrap;
 
   /// No description provided for @storageCatTerminalBootstrapDesc.
   ///
-  /// In zh, this message translates to:
-  /// **'proot/lib/rootfs 引导文件'**
+  /// In en, this message translates to:
+  /// **'proot/lib/rootfs bootstrap files'**
   String get storageCatTerminalBootstrapDesc;
 
   /// No description provided for @storageCatTerminalBootstrapHint.
   ///
-  /// In zh, this message translates to:
-  /// **'会删除终端引导文件，需重新初始化'**
+  /// In en, this message translates to:
+  /// **'Will delete terminal bootstrap files, needs re-initialization'**
   String get storageCatTerminalBootstrapHint;
 
   /// No description provided for @storageCatSharedDrafts.
   ///
-  /// In zh, this message translates to:
-  /// **'共享草稿'**
+  /// In en, this message translates to:
+  /// **'Shared Drafts'**
   String get storageCatSharedDrafts;
 
   /// No description provided for @storageCatSharedDraftsDesc.
   ///
-  /// In zh, this message translates to:
-  /// **'外部分享导入的草稿缓存'**
+  /// In en, this message translates to:
+  /// **'Draft cache from external sharing imports'**
   String get storageCatSharedDraftsDesc;
 
   /// No description provided for @storageCatSharedDraftsHint.
   ///
-  /// In zh, this message translates to:
-  /// **'会删除未发送的草稿附件'**
+  /// In en, this message translates to:
+  /// **'Will delete unsent draft attachments'**
   String get storageCatSharedDraftsHint;
 
   /// No description provided for @storageCatMcpInbox.
   ///
-  /// In zh, this message translates to:
-  /// **'MCP 收件箱'**
+  /// In en, this message translates to:
+  /// **'MCP Inbox'**
   String get storageCatMcpInbox;
 
   /// No description provided for @storageCatMcpInboxDesc.
   ///
-  /// In zh, this message translates to:
-  /// **'MCP 文件传输接收目录'**
+  /// In en, this message translates to:
+  /// **'MCP file transfer receive directory'**
   String get storageCatMcpInboxDesc;
 
   /// No description provided for @storageCatMcpInboxHint.
   ///
-  /// In zh, this message translates to:
-  /// **'会删除 MCP 收件箱中的文件'**
+  /// In en, this message translates to:
+  /// **'Will delete files in MCP inbox'**
   String get storageCatMcpInboxHint;
 
   /// No description provided for @storageCatLegacyWorkspace.
   ///
-  /// In zh, this message translates to:
-  /// **'旧版遗留数据'**
+  /// In en, this message translates to:
+  /// **'Legacy Data'**
   String get storageCatLegacyWorkspace;
 
   /// No description provided for @storageCatLegacyWorkspaceDesc.
   ///
-  /// In zh, this message translates to:
-  /// **'升级后可能残留的旧 workspace 目录'**
+  /// In en, this message translates to:
+  /// **'Old workspace directories possibly left after upgrade'**
   String get storageCatLegacyWorkspaceDesc;
 
   /// No description provided for @storageCatLegacyWorkspaceHint.
   ///
-  /// In zh, this message translates to:
-  /// **'建议确认无用后再清理'**
+  /// In en, this message translates to:
+  /// **'Confirm it is no longer needed before cleanup'**
   String get storageCatLegacyWorkspaceHint;
 
   /// No description provided for @storageCatOtherUserData.
   ///
-  /// In zh, this message translates to:
-  /// **'其他数据'**
+  /// In en, this message translates to:
+  /// **'Other Data'**
   String get storageCatOtherUserData;
 
   /// No description provided for @storageCatOtherUserDataDesc.
   ///
-  /// In zh, this message translates to:
-  /// **'未命中分类规则的数据'**
+  /// In en, this message translates to:
+  /// **'Data not matched to any category rule'**
   String get storageCatOtherUserDataDesc;
 
   /// No description provided for @storageStrategySafeQuick.
   ///
-  /// In zh, this message translates to:
-  /// **'安全快速清理'**
+  /// In en, this message translates to:
+  /// **'Safe Quick Cleanup'**
   String get storageStrategySafeQuick;
 
   /// No description provided for @storageStrategySafeQuickDesc.
   ///
-  /// In zh, this message translates to:
-  /// **'优先清理低风险缓存与临时产物'**
+  /// In en, this message translates to:
+  /// **'Prioritize cleaning low-risk cache and temporary artifacts'**
   String get storageStrategySafeQuickDesc;
 
   /// No description provided for @storageStrategyBalanceDeep.
   ///
-  /// In zh, this message translates to:
-  /// **'平衡深度清理'**
+  /// In en, this message translates to:
+  /// **'Balanced Deep Cleanup'**
   String get storageStrategyBalanceDeep;
 
   /// No description provided for @storageStrategyBalanceDeepDesc.
   ///
-  /// In zh, this message translates to:
-  /// **'释放更多空间，保留核心用户数据与文件'**
+  /// In en, this message translates to:
+  /// **'Free more space while keeping core user data and files'**
   String get storageStrategyBalanceDeepDesc;
 
   /// No description provided for @storageStrategyFree1gb.
   ///
-  /// In zh, this message translates to:
-  /// **'目标释放 1GB'**
+  /// In en, this message translates to:
+  /// **'Target Free 1GB'**
   String get storageStrategyFree1gb;
 
   /// No description provided for @storageStrategyFree1gbDesc.
   ///
-  /// In zh, this message translates to:
-  /// **'按高收益顺序清理，尽量达到 1GB 释放目标'**
+  /// In en, this message translates to:
+  /// **'Clean in high-value order, aiming for 1GB release target'**
   String get storageStrategyFree1gbDesc;
 
   /// No description provided for @storageHintConversation.
   ///
-  /// In zh, this message translates to:
-  /// **'如历史未释放，请重新进入页面执行「重新分析」'**
+  /// In en, this message translates to:
+  /// **'If history is not released, re-enter the page and run "Reanalyze"'**
   String get storageHintConversation;
 
   /// No description provided for @storageHintTerminal.
   ///
-  /// In zh, this message translates to:
-  /// **'终端运行时被清理后，可在终端环境页重新初始化'**
+  /// In en, this message translates to:
+  /// **'After terminal runtime is cleaned, you can re-initialize it from the Terminal Environment page'**
   String get storageHintTerminal;
 
   /// No description provided for @storageHintGeneral.
   ///
-  /// In zh, this message translates to:
-  /// **'若清理失败，可稍后重试或重启应用后再次清理'**
+  /// In en, this message translates to:
+  /// **'If cleanup fails, try again later or restart the app'**
   String get storageHintGeneral;
 
   /// No description provided for @storageHintNotCleanable.
   ///
-  /// In zh, this message translates to:
-  /// **'该分类当前不可清理'**
+  /// In en, this message translates to:
+  /// **'This category is currently not cleanable'**
   String get storageHintNotCleanable;
 
   /// No description provided for @storageHintSkipped.
   ///
-  /// In zh, this message translates to:
-  /// **'该分类已跳过（可选项）'**
+  /// In en, this message translates to:
+  /// **'This category was skipped (optional)'**
   String get storageHintSkipped;
 
   /// No description provided for @storageCleanPartialFailed.
   ///
-  /// In zh, this message translates to:
-  /// **'部分清理失败：{hint}'**
+  /// In en, this message translates to:
+  /// **'Some cleanup failed: {hint}'**
   String storageCleanPartialFailed(Object hint);
 
   /// No description provided for @storageCleanPartialFailedGeneric.
   ///
-  /// In zh, this message translates to:
-  /// **'部分文件清理失败，请稍后重试'**
+  /// In en, this message translates to:
+  /// **'Some files failed to clean up, please try again later'**
   String get storageCleanPartialFailedGeneric;
 
   /// No description provided for @storageTrendVsLast.
   ///
-  /// In zh, this message translates to:
-  /// **'对比上次分析：总计 {total}，可清理 {cleanable}'**
+  /// In en, this message translates to:
+  /// **'Vs last analysis: total {total}, cleanable {cleanable}'**
   String storageTrendVsLast(Object cleanable, Object total);
 
   /// No description provided for @storageLastAnalyzed.
   ///
-  /// In zh, this message translates to:
-  /// **'上次分析时间：{time}'**
+  /// In en, this message translates to:
+  /// **'Last analyzed: {time}'**
   String storageLastAnalyzed(Object time);
 
   /// No description provided for @aboutDescription.
   ///
-  /// In zh, this message translates to:
-  /// **'小万，是一款以智能对话为核心的手机AI助\n手，通过语义理解与持续学习能力，协助用户\n完成信息处理、决策辅助和日常管理。'**
+  /// In en, this message translates to:
+  /// **'ClawBot is an AI assistant app centered on intelligent conversation, using semantic understanding and continuous learning to help with information processing, decision support, and daily management.'**
   String get aboutDescription;
 
   /// No description provided for @aboutBetaProgramTitle.
   ///
-  /// In zh, this message translates to:
-  /// **'加入 beta 测试'**
+  /// In en, this message translates to:
+  /// **'Join beta testing'**
   String get aboutBetaProgramTitle;
 
   /// No description provided for @aboutBetaProgramDescription.
   ///
-  /// In zh, this message translates to:
-  /// **'接收更快的四段版更新。'**
+  /// In en, this message translates to:
+  /// **'Get faster four-part beta updates.'**
   String get aboutBetaProgramDescription;
 
   /// No description provided for @aboutBetaProgramToggleFailed.
   ///
-  /// In zh, this message translates to:
-  /// **'beta 测试设置更新失败'**
+  /// In en, this message translates to:
+  /// **'Failed to update beta testing preference'**
   String get aboutBetaProgramToggleFailed;
 
   /// No description provided for @aboutPreferencesSectionTitle.
   ///
-  /// In zh, this message translates to:
-  /// **'更新与测试'**
+  /// In en, this message translates to:
+  /// **'Update & Testing'**
   String get aboutPreferencesSectionTitle;
 
   /// No description provided for @aboutApkSourceTitle.
   ///
-  /// In zh, this message translates to:
-  /// **'安装包下载源'**
+  /// In en, this message translates to:
+  /// **'APK Download Source'**
   String get aboutApkSourceTitle;
 
   /// No description provided for @aboutApkSourceDescription.
   ///
-  /// In zh, this message translates to:
-  /// **'选择安装更新时使用的下载源。'**
+  /// In en, this message translates to:
+  /// **'Choose the source used for update installs.'**
   String get aboutApkSourceDescription;
 
   /// No description provided for @aboutApkSourceDisclaimer.
   ///
-  /// In zh, this message translates to:
-  /// **'使用本软件即表示您同意我们的隐私政策，并同意我们通过开源的网站后端收集匿名使用信息，以持续改进软件。因使用本软件产生的任何损失或后果由您自行承担。'**
+  /// In en, this message translates to:
+  /// **'By using this app, you agree to our Privacy Policy and consent to the collection of anonymous usage information through the open-source website backend to help improve the software. You are solely responsible for any loss or consequence arising from your use of the app.'**
   String get aboutApkSourceDisclaimer;
 
   /// No description provided for @aboutApkSourceOptionCnb.
   ///
-  /// In zh, this message translates to:
-  /// **'小万官网'**
+  /// In en, this message translates to:
+  /// **'ClawBot website'**
   String get aboutApkSourceOptionCnb;
 
   /// No description provided for @aboutApkSourceOptionCnbDescription.
   ///
-  /// In zh, this message translates to:
-  /// **'通过小万官网分发'**
+  /// In en, this message translates to:
+  /// **'Served by the ClawBot website'**
   String get aboutApkSourceOptionCnbDescription;
 
   /// No description provided for @aboutApkSourceOptionGithub.
   ///
-  /// In zh, this message translates to:
+  /// In en, this message translates to:
   /// **'GitHub'**
   String get aboutApkSourceOptionGithub;
 
   /// No description provided for @aboutApkSourceOptionGithubDescription.
   ///
-  /// In zh, this message translates to:
-  /// **'官方 Release'**
+  /// In en, this message translates to:
+  /// **'Official release source'**
   String get aboutApkSourceOptionGithubDescription;
 
   /// No description provided for @aboutApkSourceSwitchFailed.
   ///
-  /// In zh, this message translates to:
-  /// **'安装包下载源切换失败'**
+  /// In en, this message translates to:
+  /// **'Failed to switch APK download source'**
   String get aboutApkSourceSwitchFailed;
 
   /// No description provided for @aboutUpdateHintDefault.
   ///
-  /// In zh, this message translates to:
-  /// **'检查更新获取最新版本'**
+  /// In en, this message translates to:
+  /// **'Check for updates to get the latest version'**
   String get aboutUpdateHintDefault;
 
   /// No description provided for @workspaceMemoryLoadFailed.
   ///
-  /// In zh, this message translates to:
-  /// **'加载 workspace 记忆配置失败'**
+  /// In en, this message translates to:
+  /// **'Failed to load workspace memory config'**
   String get workspaceMemoryLoadFailed;
 
   /// No description provided for @agentSoulSaved.
   ///
-  /// In zh, this message translates to:
-  /// **'Agent 灵魂设置已保存'**
+  /// In en, this message translates to:
+  /// **'Agent soul setting saved'**
   String get agentSoulSaved;
 
   /// No description provided for @agentSoulSaveFailed.
   ///
-  /// In zh, this message translates to:
-  /// **'Agent 灵魂设置保存失败'**
+  /// In en, this message translates to:
+  /// **'Failed to save Agent soul setting'**
   String get agentSoulSaveFailed;
 
   /// No description provided for @chatPromptSaved.
   ///
-  /// In zh, this message translates to:
-  /// **'纯聊天系统提示词已保存'**
+  /// In en, this message translates to:
+  /// **'Chat-only system prompt saved'**
   String get chatPromptSaved;
 
   /// No description provided for @chatPromptSaveFailed.
   ///
-  /// In zh, this message translates to:
-  /// **'纯聊天系统提示词保存失败'**
+  /// In en, this message translates to:
+  /// **'Failed to save chat-only system prompt'**
   String get chatPromptSaveFailed;
 
   /// No description provided for @workspaceMemorySaved.
   ///
-  /// In zh, this message translates to:
-  /// **'MEMORY.md 已保存'**
+  /// In en, this message translates to:
+  /// **'MEMORY.md saved'**
   String get workspaceMemorySaved;
 
   /// No description provided for @workspaceMemorySaveFailed.
   ///
-  /// In zh, this message translates to:
-  /// **'MEMORY.md 保存失败'**
+  /// In en, this message translates to:
+  /// **'Failed to save MEMORY.md'**
   String get workspaceMemorySaveFailed;
 
   /// No description provided for @workspaceEmbeddingToggleFailed.
   ///
-  /// In zh, this message translates to:
-  /// **'记忆嵌入开关更新失败'**
+  /// In en, this message translates to:
+  /// **'Failed to update memory embedding toggle'**
   String get workspaceEmbeddingToggleFailed;
 
   /// No description provided for @workspaceRollupToggleFailed.
   ///
-  /// In zh, this message translates to:
-  /// **'夜间整理开关更新失败'**
+  /// In en, this message translates to:
+  /// **'Failed to update nightly rollup toggle'**
   String get workspaceRollupToggleFailed;
 
   /// No description provided for @workspaceRollupDone.
   ///
-  /// In zh, this message translates to:
-  /// **'整理完成'**
+  /// In en, this message translates to:
+  /// **'Rollup completed'**
   String get workspaceRollupDone;
 
   /// No description provided for @workspaceRollupFailed.
   ///
-  /// In zh, this message translates to:
-  /// **'立即整理失败'**
+  /// In en, this message translates to:
+  /// **'Rollup failed'**
   String get workspaceRollupFailed;
 
   /// No description provided for @workspaceNone.
   ///
-  /// In zh, this message translates to:
-  /// **'暂无'**
+  /// In en, this message translates to:
+  /// **'None'**
   String get workspaceNone;
 
   /// No description provided for @workspaceMemoryTitle.
   ///
-  /// In zh, this message translates to:
-  /// **'Workspace 记忆'**
+  /// In en, this message translates to:
+  /// **'Workspace Memory'**
   String get workspaceMemoryTitle;
 
   /// No description provided for @workspaceMemoryCapability.
   ///
-  /// In zh, this message translates to:
-  /// **'记忆能力'**
+  /// In en, this message translates to:
+  /// **'Memory Capability'**
   String get workspaceMemoryCapability;
 
   /// No description provided for @workspaceEmbeddingReady.
   ///
-  /// In zh, this message translates to:
-  /// **'已配置，可使用向量检索'**
+  /// In en, this message translates to:
+  /// **'Configured, vector retrieval available'**
   String get workspaceEmbeddingReady;
 
   /// No description provided for @workspaceEmbeddingNotReady.
   ///
-  /// In zh, this message translates to:
-  /// **'未配置，将自动降级为词法检索'**
+  /// In en, this message translates to:
+  /// **'Not configured, will fall back to lexical retrieval'**
   String get workspaceEmbeddingNotReady;
 
   /// No description provided for @workspaceGoToConfig.
   ///
-  /// In zh, this message translates to:
-  /// **'去场景模型配置记忆嵌入模型'**
+  /// In en, this message translates to:
+  /// **'Go to scene model config to set up embedding model'**
   String get workspaceGoToConfig;
 
   /// No description provided for @workspaceNightlyRollup.
   ///
-  /// In zh, this message translates to:
-  /// **'夜间记忆整理（22:00）'**
+  /// In en, this message translates to:
+  /// **'Nightly Memory Rollup (22:00)'**
   String get workspaceNightlyRollup;
 
   /// No description provided for @workspaceLastRun.
   ///
-  /// In zh, this message translates to:
-  /// **'最近运行：{time}'**
+  /// In en, this message translates to:
+  /// **'Last run: {time}'**
   String workspaceLastRun(Object time);
 
   /// No description provided for @workspaceNextRun.
   ///
-  /// In zh, this message translates to:
-  /// **'下次运行：{time}'**
+  /// In en, this message translates to:
+  /// **'Next run: {time}'**
   String workspaceNextRun(Object time);
 
   /// No description provided for @workspaceRollupNow.
   ///
-  /// In zh, this message translates to:
-  /// **'立即整理一次'**
+  /// In en, this message translates to:
+  /// **'Rollup now'**
   String get workspaceRollupNow;
 
   /// No description provided for @workspaceSettingsAndMemory.
   ///
-  /// In zh, this message translates to:
-  /// **'Agent 设置与记忆'**
+  /// In en, this message translates to:
+  /// **'Agent Settings and Memory'**
   String get workspaceSettingsAndMemory;
 
   /// No description provided for @agentSoulSetting.
   ///
-  /// In zh, this message translates to:
-  /// **'Agent 灵魂'**
+  /// In en, this message translates to:
+  /// **'Agent Soul'**
   String get agentSoulSetting;
 
   /// No description provided for @chatPromptSetting.
   ///
-  /// In zh, this message translates to:
-  /// **'纯聊天系统提示词'**
+  /// In en, this message translates to:
+  /// **'Chat-only system prompt'**
   String get chatPromptSetting;
 
   /// No description provided for @workspaceMemoryMd.
   ///
-  /// In zh, this message translates to:
-  /// **'MEMORY.md（长期记忆）'**
+  /// In en, this message translates to:
+  /// **'MEMORY.md (Long-term Memory)'**
   String get workspaceMemoryMd;
 
   /// No description provided for @alpineNodeJs.
   ///
-  /// In zh, this message translates to:
-  /// **'Node.js 运行时'**
+  /// In en, this message translates to:
+  /// **'Node.js Runtime'**
   String get alpineNodeJs;
 
   /// No description provided for @alpineNpm.
   ///
-  /// In zh, this message translates to:
-  /// **'Node.js 包管理器'**
+  /// In en, this message translates to:
+  /// **'Node.js Package Manager'**
   String get alpineNpm;
 
   /// No description provided for @alpineGit.
   ///
-  /// In zh, this message translates to:
-  /// **'Git 版本控制'**
+  /// In en, this message translates to:
+  /// **'Git Version Control'**
   String get alpineGit;
 
   /// No description provided for @alpinePython.
   ///
-  /// In zh, this message translates to:
-  /// **'Python 解释器'**
+  /// In en, this message translates to:
+  /// **'Python Interpreter'**
   String get alpinePython;
 
   /// No description provided for @alpinePip.
   ///
-  /// In zh, this message translates to:
-  /// **'Python 项目与包工具'**
+  /// In en, this message translates to:
+  /// **'Python Projects & Packages'**
   String get alpinePip;
 
   /// No description provided for @alpinePipInstall.
   ///
-  /// In zh, this message translates to:
-  /// **'Python 包安装器'**
+  /// In en, this message translates to:
+  /// **'Python Package Installer'**
   String get alpinePipInstall;
 
   /// No description provided for @alpineCodex.
   ///
-  /// In zh, this message translates to:
-  /// **'OpenAI Codex CLI（供 ACP Agent 使用）'**
+  /// In en, this message translates to:
+  /// **'OpenAI Codex CLI for ACP Agents'**
   String get alpineCodex;
 
   /// No description provided for @alpineClaudeCode.
   ///
-  /// In zh, this message translates to:
-  /// **'Anthropic Claude Code CLI（供 ACP Agent 使用）'**
+  /// In en, this message translates to:
+  /// **'Anthropic Claude Code CLI for ACP Agents'**
   String get alpineClaudeCode;
 
   /// No description provided for @alpineOpenCode.
   ///
-  /// In zh, this message translates to:
-  /// **'OpenCode CLI（内置 ACP 支持）'**
+  /// In en, this message translates to:
+  /// **'OpenCode CLI with built-in ACP support'**
   String get alpineOpenCode;
 
   /// No description provided for @alpineKimiCode.
   ///
-  /// In zh, this message translates to:
-  /// **'Kimi Code 官方 CLI 与本地 Web 界面'**
+  /// In en, this message translates to:
+  /// **'Kimi Code official CLI and local Web UI'**
   String get alpineKimiCode;
 
   /// No description provided for @alpinePi.
   ///
-  /// In zh, this message translates to:
-  /// **'Pi Agent 与 MCP 工具支持'**
+  /// In en, this message translates to:
+  /// **'Pi Agent with MCP tool support'**
   String get alpinePi;
 
   /// No description provided for @alpineSshClient.
   ///
-  /// In zh, this message translates to:
-  /// **'SSH 客户端'**
+  /// In en, this message translates to:
+  /// **'SSH Client'**
   String get alpineSshClient;
 
   /// No description provided for @alpineSshpass.
   ///
-  /// In zh, this message translates to:
-  /// **'SSH 密码辅助工具'**
+  /// In en, this message translates to:
+  /// **'SSH Password Helper'**
   String get alpineSshpass;
 
   /// No description provided for @alpineOpenSshServer.
   ///
-  /// In zh, this message translates to:
-  /// **'OpenSSH 服务器'**
+  /// In en, this message translates to:
+  /// **'OpenSSH Server'**
   String get alpineOpenSshServer;
 
   /// No description provided for @alpineDetectFailed.
   ///
-  /// In zh, this message translates to:
-  /// **'检测终端环境失败'**
+  /// In en, this message translates to:
+  /// **'Failed to detect terminal environment'**
   String get alpineDetectFailed;
 
   /// No description provided for @alpineBootTasksLoadFailed.
   ///
-  /// In zh, this message translates to:
-  /// **'读取自启动任务失败'**
+  /// In en, this message translates to:
+  /// **'Failed to load boot tasks'**
   String get alpineBootTasksLoadFailed;
 
   /// No description provided for @alpineConfigOpenFailed.
   ///
-  /// In zh, this message translates to:
-  /// **'打开终端环境配置失败'**
+  /// In en, this message translates to:
+  /// **'Failed to open terminal environment config'**
   String get alpineConfigOpenFailed;
 
   /// No description provided for @alpineBootTaskAdded.
   ///
-  /// In zh, this message translates to:
-  /// **'已新增自启动任务'**
+  /// In en, this message translates to:
+  /// **'Boot task added'**
   String get alpineBootTaskAdded;
 
   /// No description provided for @alpineBootTaskUpdated.
   ///
-  /// In zh, this message translates to:
-  /// **'已更新自启动任务'**
+  /// In en, this message translates to:
+  /// **'Boot task updated'**
   String get alpineBootTaskUpdated;
 
   /// No description provided for @alpineBootTaskSaveFailed.
   ///
-  /// In zh, this message translates to:
-  /// **'保存自启动任务失败'**
+  /// In en, this message translates to:
+  /// **'Failed to save boot task'**
   String get alpineBootTaskSaveFailed;
 
   /// No description provided for @alpineBootEnabled.
   ///
-  /// In zh, this message translates to:
-  /// **'已开启应用启动时自启动'**
+  /// In en, this message translates to:
+  /// **'Enabled auto-start on app launch'**
   String get alpineBootEnabled;
 
   /// No description provided for @alpineBootDisabled.
   ///
-  /// In zh, this message translates to:
-  /// **'已关闭自动启动'**
+  /// In en, this message translates to:
+  /// **'Disabled auto-start'**
   String get alpineBootDisabled;
 
   /// No description provided for @alpineBootTaskUpdateFailed.
   ///
-  /// In zh, this message translates to:
-  /// **'更新任务失败'**
+  /// In en, this message translates to:
+  /// **'Failed to update task'**
   String get alpineBootTaskUpdateFailed;
 
   /// No description provided for @alpineDeleteBootTask.
   ///
-  /// In zh, this message translates to:
-  /// **'删除自启动任务'**
+  /// In en, this message translates to:
+  /// **'Delete Boot Task'**
   String get alpineDeleteBootTask;
 
   /// No description provided for @alpineDeleteBootTaskMsg.
   ///
-  /// In zh, this message translates to:
-  /// **'确认删除\"{name}\"吗？'**
+  /// In en, this message translates to:
+  /// **'Delete "{name}"?'**
   String alpineDeleteBootTaskMsg(Object name);
 
   /// No description provided for @alpineBootTaskDeleted.
   ///
-  /// In zh, this message translates to:
-  /// **'已删除自启动任务'**
+  /// In en, this message translates to:
+  /// **'Boot task deleted'**
   String get alpineBootTaskDeleted;
 
   /// No description provided for @alpineBootTaskDeleteFailed.
   ///
-  /// In zh, this message translates to:
-  /// **'删除任务失败'**
+  /// In en, this message translates to:
+  /// **'Failed to delete task'**
   String get alpineBootTaskDeleteFailed;
 
   /// No description provided for @alpineCommandSent.
   ///
-  /// In zh, this message translates to:
-  /// **'启动命令已发送'**
+  /// In en, this message translates to:
+  /// **'Start command sent'**
   String get alpineCommandSent;
 
   /// No description provided for @alpineStartFailed.
   ///
-  /// In zh, this message translates to:
-  /// **'启动任务失败'**
+  /// In en, this message translates to:
+  /// **'Failed to start task'**
   String get alpineStartFailed;
 
   /// No description provided for @alpineDetecting.
   ///
-  /// In zh, this message translates to:
-  /// **'正在检测环境'**
+  /// In en, this message translates to:
+  /// **'Detecting environment'**
   String get alpineDetecting;
 
   /// No description provided for @alpineStartConfig.
   ///
-  /// In zh, this message translates to:
-  /// **'开始配置（{count} 项）'**
+  /// In en, this message translates to:
+  /// **'Start configuration ({count} items)'**
   String alpineStartConfig(Object count);
 
   /// No description provided for @alpineAllReady.
   ///
-  /// In zh, this message translates to:
-  /// **'全部已就绪'**
+  /// In en, this message translates to:
+  /// **'All ready'**
   String get alpineAllReady;
 
   /// No description provided for @alpineDetectingDesc.
   ///
-  /// In zh, this message translates to:
-  /// **'正在后台检测当前终端系统内常见开发环境的版本信息。'**
+  /// In en, this message translates to:
+  /// **'Detecting version info of common development tools in the selected terminal system.'**
   String get alpineDetectingDesc;
 
   /// No description provided for @alpineReadyCount.
   ///
-  /// In zh, this message translates to:
-  /// **'当前终端系统已就绪 {ready}/{total} 项，可直接勾选缺失项并进入 ReTerminal 自动配置。'**
+  /// In en, this message translates to:
+  /// **'{ready}/{total} items ready in the selected terminal system. Check missing items and auto-configure in ReTerminal.'**
   String alpineReadyCount(Object ready, Object total);
 
   /// No description provided for @alpineBootTasks.
   ///
-  /// In zh, this message translates to:
-  /// **'自启动任务'**
+  /// In en, this message translates to:
+  /// **'Boot Tasks'**
   String get alpineBootTasks;
 
   /// No description provided for @alpineBootTasksDesc.
   ///
-  /// In zh, this message translates to:
-  /// **'打开 Omnibot 时会在后台检查已启用的任务，并在对应 ReTerminal 会话内启动命令，适合常驻服务。'**
+  /// In en, this message translates to:
+  /// **'When ClawBot opens, enabled tasks are checked in the background and commands are started in the corresponding ReTerminal session. Suitable for persistent services.'**
   String get alpineBootTasksDesc;
 
   /// No description provided for @alpineAddTask.
   ///
-  /// In zh, this message translates to:
-  /// **'新增任务'**
+  /// In en, this message translates to:
+  /// **'Add Task'**
   String get alpineAddTask;
 
   /// No description provided for @alpineOpenTerminal.
   ///
-  /// In zh, this message translates to:
-  /// **'打开终端'**
+  /// In en, this message translates to:
+  /// **'Open Terminal'**
   String get alpineOpenTerminal;
 
   /// No description provided for @alpineNoTasksDesc.
   ///
-  /// In zh, this message translates to:
-  /// **'暂无任务。你可以添加例如 `python app.py`、`node server.js`、`./start.sh` 之类的常驻命令。'**
+  /// In en, this message translates to:
+  /// **'No tasks. You can add persistent commands like `python app.py`, `node server.js`, or `./start.sh`.'**
   String get alpineNoTasksDesc;
 
   /// No description provided for @alpineBootOnAppOpen.
   ///
-  /// In zh, this message translates to:
-  /// **'开机打开 app 后启动'**
+  /// In en, this message translates to:
+  /// **'Start after app opens on boot'**
   String get alpineBootOnAppOpen;
 
   /// No description provided for @alpineNotEnabled.
   ///
-  /// In zh, this message translates to:
-  /// **'未启用'**
+  /// In en, this message translates to:
+  /// **'Not enabled'**
   String get alpineNotEnabled;
 
   /// No description provided for @alpineRunning.
   ///
-  /// In zh, this message translates to:
-  /// **'已在运行'**
+  /// In en, this message translates to:
+  /// **'Running'**
   String get alpineRunning;
 
   /// No description provided for @alpineStartNow.
   ///
-  /// In zh, this message translates to:
-  /// **'立即启动'**
+  /// In en, this message translates to:
+  /// **'Start Now'**
   String get alpineStartNow;
 
   /// No description provided for @alpineEdit.
   ///
-  /// In zh, this message translates to:
-  /// **'编辑'**
+  /// In en, this message translates to:
+  /// **'Edit'**
   String get alpineEdit;
 
   /// No description provided for @alpineVersionDetected.
   ///
-  /// In zh, this message translates to:
-  /// **'已检测到可用版本'**
+  /// In en, this message translates to:
+  /// **'Version detected'**
   String get alpineVersionDetected;
 
   /// No description provided for @alpineVersionNotFound.
   ///
-  /// In zh, this message translates to:
-  /// **'未检测到'**
+  /// In en, this message translates to:
+  /// **'Not detected'**
   String get alpineVersionNotFound;
 
   /// No description provided for @alpineTaskNameHint.
   ///
-  /// In zh, this message translates to:
-  /// **'请输入任务名称'**
+  /// In en, this message translates to:
+  /// **'Enter task name'**
   String get alpineTaskNameHint;
 
   /// No description provided for @alpineCommandHint.
   ///
-  /// In zh, this message translates to:
-  /// **'请输入启动命令'**
+  /// In en, this message translates to:
+  /// **'Enter start command'**
   String get alpineCommandHint;
 
   /// No description provided for @alpineEditBootTask.
   ///
-  /// In zh, this message translates to:
-  /// **'编辑自启动任务'**
+  /// In en, this message translates to:
+  /// **'Edit Boot Task'**
   String get alpineEditBootTask;
 
   /// No description provided for @alpineAddBootTask.
   ///
-  /// In zh, this message translates to:
-  /// **'新增自启动任务'**
+  /// In en, this message translates to:
+  /// **'Add Boot Task'**
   String get alpineAddBootTask;
 
   /// No description provided for @alpineTaskName.
   ///
-  /// In zh, this message translates to:
-  /// **'任务名称'**
+  /// In en, this message translates to:
+  /// **'Task Name'**
   String get alpineTaskName;
 
   /// No description provided for @alpineTaskNameExample.
   ///
-  /// In zh, this message translates to:
-  /// **'例如：本地 API 服务'**
+  /// In en, this message translates to:
+  /// **'e.g., Local API service'**
   String get alpineTaskNameExample;
 
   /// No description provided for @alpineStartCommand.
   ///
-  /// In zh, this message translates to:
-  /// **'启动命令'**
+  /// In en, this message translates to:
+  /// **'Start Command'**
   String get alpineStartCommand;
 
   /// No description provided for @alpineCommandExample.
   ///
-  /// In zh, this message translates to:
-  /// **'例如：python app.py 或 pnpm start'**
+  /// In en, this message translates to:
+  /// **'e.g., python app.py or pnpm start'**
   String get alpineCommandExample;
 
   /// No description provided for @alpineWorkDir.
   ///
-  /// In zh, this message translates to:
-  /// **'工作目录'**
+  /// In en, this message translates to:
+  /// **'Working Directory'**
   String get alpineWorkDir;
 
   /// No description provided for @alpineBootAutoStart.
   ///
-  /// In zh, this message translates to:
-  /// **'打开小万时自动启动'**
+  /// In en, this message translates to:
+  /// **'Auto-start when ClawBot opens'**
   String get alpineBootAutoStart;
 
   /// No description provided for @alpineDevEnv.
   ///
-  /// In zh, this message translates to:
-  /// **'开发环境'**
+  /// In en, this message translates to:
+  /// **'Dev Environment'**
   String get alpineDevEnv;
 
   /// No description provided for @alpineAiAgent.
   ///
-  /// In zh, this message translates to:
+  /// In en, this message translates to:
   /// **'AI Agent'**
   String get alpineAiAgent;
 
   /// No description provided for @alpineEnvConfig.
   ///
-  /// In zh, this message translates to:
-  /// **'环境配置'**
+  /// In en, this message translates to:
+  /// **'Environment Config'**
   String get alpineEnvConfig;
 
   /// No description provided for @alpineWorkDirValue.
   ///
-  /// In zh, this message translates to:
-  /// **'工作目录：{dir}'**
+  /// In en, this message translates to:
+  /// **'Working directory: {dir}'**
   String alpineWorkDirValue(Object dir);
 
   /// No description provided for @workspaceEmbeddingRetrieval.
   ///
-  /// In zh, this message translates to:
-  /// **'记忆嵌入检索'**
+  /// In en, this message translates to:
+  /// **'Memory Embedding Retrieval'**
   String get workspaceEmbeddingRetrieval;
 
   /// No description provided for @chatHistoryStartConversation.
   ///
-  /// In zh, this message translates to:
-  /// **'开始对话'**
+  /// In en, this message translates to:
+  /// **'Start a conversation'**
   String get chatHistoryStartConversation;
 
   /// No description provided for @homeDrawerSearching.
   ///
-  /// In zh, this message translates to:
-  /// **'正在搜索对话内容…'**
+  /// In en, this message translates to:
+  /// **'Searching conversations...'**
   String get homeDrawerSearching;
 
   /// No description provided for @homeDrawerNoResults.
   ///
-  /// In zh, this message translates to:
-  /// **'没有找到相关对话'**
+  /// In en, this message translates to:
+  /// **'No matching conversations found'**
   String get homeDrawerNoResults;
 
   /// No description provided for @homeDrawerSearchHint2.
   ///
-  /// In zh, this message translates to:
-  /// **'试试更短的关键词，或换一种说法'**
+  /// In en, this message translates to:
+  /// **'Try shorter keywords or rephrase your search'**
   String get homeDrawerSearchHint2;
 
   /// No description provided for @homeDrawerSearchResults.
   ///
-  /// In zh, this message translates to:
-  /// **'搜索结果'**
+  /// In en, this message translates to:
+  /// **'Search results'**
   String get homeDrawerSearchResults;
 
   /// No description provided for @homeDrawerResultCount.
   ///
-  /// In zh, this message translates to:
-  /// **'条'**
+  /// In en, this message translates to:
+  /// **'results'**
   String get homeDrawerResultCount;
 
   /// No description provided for @homeDrawerScheduled.
   ///
-  /// In zh, this message translates to:
-  /// **'定时'**
+  /// In en, this message translates to:
+  /// **'Scheduled'**
   String get homeDrawerScheduled;
 
   /// No description provided for @homeDrawerScheduledTasks.
   ///
-  /// In zh, this message translates to:
-  /// **'定时任务'**
+  /// In en, this message translates to:
+  /// **'Scheduled tasks'**
   String get homeDrawerScheduledTasks;
 
   /// No description provided for @homeDrawerPinnedConversations.
   ///
-  /// In zh, this message translates to:
-  /// **'置顶会话'**
+  /// In en, this message translates to:
+  /// **'Pinned conversations'**
   String get homeDrawerPinnedConversations;
 
   /// No description provided for @homeDrawerAgentSection.
   ///
-  /// In zh, this message translates to:
+  /// In en, this message translates to:
   /// **'Agent'**
   String get homeDrawerAgentSection;
 
-  /// No description provided for @homeDrawerOmniAiSection.
+  /// No description provided for @homeDrawerClawBotAiSection.
   ///
-  /// In zh, this message translates to:
-  /// **'小万'**
-  String get homeDrawerOmniAiSection;
+  /// In en, this message translates to:
+  /// **'ClawBotAi'**
+  String get homeDrawerClawBotAiSection;
 
   /// No description provided for @homeDrawerChatOnlySection.
   ///
-  /// In zh, this message translates to:
-  /// **'纯聊天'**
+  /// In en, this message translates to:
+  /// **'Pure chat'**
   String get homeDrawerChatOnlySection;
 
   /// No description provided for @homeDrawerAgentNoProject.
   ///
-  /// In zh, this message translates to:
-  /// **'其他'**
+  /// In en, this message translates to:
+  /// **'Other'**
   String get homeDrawerAgentNoProject;
 
   /// No description provided for @homeDrawerGreeting.
   ///
-  /// In zh, this message translates to:
-  /// **'你好！'**
+  /// In en, this message translates to:
+  /// **'Hello!'**
   String get homeDrawerGreeting;
 
   /// No description provided for @homeDrawerWelcome.
   ///
-  /// In zh, this message translates to:
-  /// **'欢迎使用小万'**
+  /// In en, this message translates to:
+  /// **'Welcome to ClawBot'**
   String get homeDrawerWelcome;
 
   /// No description provided for @homeDrawerDawnGreeting.
   ///
-  /// In zh, this message translates to:
-  /// **'凌晨啦'**
+  /// In en, this message translates to:
+  /// **'Late night'**
   String get homeDrawerDawnGreeting;
 
   /// No description provided for @homeDrawerDawnSub.
   ///
-  /// In zh, this message translates to:
-  /// **'还没休息吗？'**
+  /// In en, this message translates to:
+  /// **'Still awake?'**
   String get homeDrawerDawnSub;
 
   /// No description provided for @homeDrawerDawnGreeting2.
   ///
-  /// In zh, this message translates to:
-  /// **'天还没亮'**
+  /// In en, this message translates to:
+  /// **'Before dawn'**
   String get homeDrawerDawnGreeting2;
 
   /// No description provided for @homeDrawerDawnSub2.
   ///
-  /// In zh, this message translates to:
-  /// **'早起的你辛苦啦～'**
+  /// In en, this message translates to:
+  /// **'Early bird, take care!'**
   String get homeDrawerDawnSub2;
 
   /// No description provided for @homeDrawerDawnGreeting3.
   ///
-  /// In zh, this message translates to:
-  /// **'深夜的时光很静'**
+  /// In en, this message translates to:
+  /// **'Quiet midnight'**
   String get homeDrawerDawnGreeting3;
 
   /// No description provided for @homeDrawerDawnSub3.
   ///
-  /// In zh, this message translates to:
-  /// **'但也要记得给身体留些休息呀～'**
+  /// In en, this message translates to:
+  /// **'Remember to get some rest.'**
   String get homeDrawerDawnSub3;
 
   /// No description provided for @homeDrawerMorningGreeting.
   ///
-  /// In zh, this message translates to:
-  /// **'早安！'**
+  /// In en, this message translates to:
+  /// **'Good morning!'**
   String get homeDrawerMorningGreeting;
 
   /// No description provided for @homeDrawerMorningSub.
   ///
-  /// In zh, this message translates to:
-  /// **'开启元气一天'**
+  /// In en, this message translates to:
+  /// **'Start your day with energy'**
   String get homeDrawerMorningSub;
 
   /// No description provided for @homeDrawerMorningGreeting2.
   ///
-  /// In zh, this message translates to:
-  /// **'早呀！'**
+  /// In en, this message translates to:
+  /// **'Morning!'**
   String get homeDrawerMorningGreeting2;
 
   /// No description provided for @homeDrawerMorningSub2.
   ///
-  /// In zh, this message translates to:
-  /// **'新的一天开始啦'**
+  /// In en, this message translates to:
+  /// **'A new day has begun'**
   String get homeDrawerMorningSub2;
 
   /// No description provided for @homeDrawerForenoonGreeting.
   ///
-  /// In zh, this message translates to:
-  /// **'上午好！'**
+  /// In en, this message translates to:
+  /// **'Good forenoon!'**
   String get homeDrawerForenoonGreeting;
 
   /// No description provided for @homeDrawerForenoonSub.
   ///
-  /// In zh, this message translates to:
-  /// **'再忙也别忘了活动下肩膀'**
+  /// In en, this message translates to:
+  /// **'Take a quick shoulder stretch'**
   String get homeDrawerForenoonSub;
 
   /// No description provided for @homeDrawerForenoonGreeting2.
   ///
-  /// In zh, this message translates to:
-  /// **'上午的效率超棒！'**
+  /// In en, this message translates to:
+  /// **'Great momentum!'**
   String get homeDrawerForenoonGreeting2;
 
   /// No description provided for @homeDrawerForenoonSub2.
   ///
-  /// In zh, this message translates to:
-  /// **'继续加油'**
+  /// In en, this message translates to:
+  /// **'Keep it going'**
   String get homeDrawerForenoonSub2;
 
   /// No description provided for @homeDrawerLunchGreeting.
   ///
-  /// In zh, this message translates to:
-  /// **'午饭时间到！'**
+  /// In en, this message translates to:
+  /// **'Lunch time!'**
   String get homeDrawerLunchGreeting;
 
   /// No description provided for @homeDrawerLunchSub.
   ///
-  /// In zh, this message translates to:
-  /// **'好好吃饭，别凑合'**
+  /// In en, this message translates to:
+  /// **'Have a proper meal'**
   String get homeDrawerLunchSub;
 
   /// No description provided for @homeDrawerLunchGreeting2.
   ///
-  /// In zh, this message translates to:
-  /// **'午安～'**
+  /// In en, this message translates to:
+  /// **'Good noon~'**
   String get homeDrawerLunchGreeting2;
 
   /// No description provided for @homeDrawerLunchSub2.
   ///
-  /// In zh, this message translates to:
-  /// **'吃完记得歇会儿'**
+  /// In en, this message translates to:
+  /// **'Take a short break after lunch'**
   String get homeDrawerLunchSub2;
 
   /// No description provided for @homeDrawerLunchGreeting3.
   ///
-  /// In zh, this message translates to:
-  /// **'午餐不知道吃什么？'**
+  /// In en, this message translates to:
+  /// **'Not sure what to eat?'**
   String get homeDrawerLunchGreeting3;
 
   /// No description provided for @homeDrawerLunchSub3.
   ///
-  /// In zh, this message translates to:
-  /// **'让小万帮你推荐吧！'**
+  /// In en, this message translates to:
+  /// **'Let ClawBot recommend for you'**
   String get homeDrawerLunchSub3;
 
   /// No description provided for @homeDrawerAfternoonGreeting.
   ///
-  /// In zh, this message translates to:
-  /// **'喝杯茶提提神'**
+  /// In en, this message translates to:
+  /// **'Time for a tea break'**
   String get homeDrawerAfternoonGreeting;
 
   /// No description provided for @homeDrawerAfternoonSub.
   ///
-  /// In zh, this message translates to:
-  /// **'剩下的任务也能轻松搞定～'**
+  /// In en, this message translates to:
+  /// **'You've got this!'**
   String get homeDrawerAfternoonSub;
 
   /// No description provided for @homeDrawerAfternoonGreeting2.
   ///
-  /// In zh, this message translates to:
-  /// **'工作间隙看看窗外'**
+  /// In en, this message translates to:
+  /// **'Look away for a bit'**
   String get homeDrawerAfternoonGreeting2;
 
   /// No description provided for @homeDrawerAfternoonSub2.
   ///
-  /// In zh, this message translates to:
-  /// **'让眼睛歇一歇～'**
+  /// In en, this message translates to:
+  /// **'Refresh your eyes for a moment'**
   String get homeDrawerAfternoonSub2;
 
   /// No description provided for @homeDrawerEveningGreeting.
   ///
-  /// In zh, this message translates to:
-  /// **'回家路上慢点'**
+  /// In en, this message translates to:
+  /// **'Take it easy on the way home'**
   String get homeDrawerEveningGreeting;
 
   /// No description provided for @homeDrawerEveningSub.
   ///
-  /// In zh, this message translates to:
-  /// **'今晚好好放松～'**
+  /// In en, this message translates to:
+  /// **'Relax tonight'**
   String get homeDrawerEveningSub;
 
   /// No description provided for @homeDrawerEveningGreeting2.
   ///
-  /// In zh, this message translates to:
-  /// **'傍晚了'**
+  /// In en, this message translates to:
+  /// **'Evening breeze'**
   String get homeDrawerEveningGreeting2;
 
   /// No description provided for @homeDrawerEveningSub2.
   ///
-  /// In zh, this message translates to:
-  /// **'吹来的晚风很舒服呀！～'**
+  /// In en, this message translates to:
+  /// **'Feels nice, doesn't it?'**
   String get homeDrawerEveningSub2;
 
   /// No description provided for @homeDrawerEveningGreeting3.
   ///
-  /// In zh, this message translates to:
-  /// **'忙了一天'**
+  /// In en, this message translates to:
+  /// **'Long day today'**
   String get homeDrawerEveningGreeting3;
 
   /// No description provided for @homeDrawerEveningSub3.
   ///
-  /// In zh, this message translates to:
-  /// **'吃顿好的犒劳自己～'**
+  /// In en, this message translates to:
+  /// **'Treat yourself to a good meal'**
   String get homeDrawerEveningSub3;
 
   /// No description provided for @homeDrawerNightGreeting.
   ///
-  /// In zh, this message translates to:
-  /// **'晚上好！'**
+  /// In en, this message translates to:
+  /// **'Good evening!'**
   String get homeDrawerNightGreeting;
 
   /// No description provided for @homeDrawerNightSub.
   ///
-  /// In zh, this message translates to:
-  /// **'享受属于自己的时光吧～'**
+  /// In en, this message translates to:
+  /// **'Enjoy your own time'**
   String get homeDrawerNightSub;
 
   /// No description provided for @homeDrawerNightGreeting2.
   ///
-  /// In zh, this message translates to:
-  /// **'夜色渐浓'**
+  /// In en, this message translates to:
+  /// **'Night is settling in'**
   String get homeDrawerNightGreeting2;
 
   /// No description provided for @homeDrawerNightSub2.
   ///
-  /// In zh, this message translates to:
-  /// **'准备下早点休息啦～'**
+  /// In en, this message translates to:
+  /// **'Get ready to rest earlier'**
   String get homeDrawerNightSub2;
 
   /// No description provided for @homeDrawerNightGreeting3.
   ///
-  /// In zh, this message translates to:
-  /// **'该休息了'**
+  /// In en, this message translates to:
+  /// **'Time to rest'**
   String get homeDrawerNightGreeting3;
 
   /// No description provided for @homeDrawerNightSub3.
   ///
-  /// In zh, this message translates to:
-  /// **'让小万帮你定个闹钟吧！'**
+  /// In en, this message translates to:
+  /// **'Let ClawBot set an alarm for you'**
   String get homeDrawerNightSub3;
 
   /// No description provided for @homeDrawerLateNightGreeting.
   ///
-  /// In zh, this message translates to:
-  /// **'放下手机早点睡'**
+  /// In en, this message translates to:
+  /// **'Put the phone down and sleep earlier'**
   String get homeDrawerLateNightGreeting;
 
   /// No description provided for @homeDrawerLateNightSub.
   ///
-  /// In zh, this message translates to:
-  /// **'明天才能元气满满～'**
+  /// In en, this message translates to:
+  /// **'Recharge for tomorrow'**
   String get homeDrawerLateNightSub;
 
   /// No description provided for @homeDrawerLateNightGreeting2.
   ///
-  /// In zh, this message translates to:
-  /// **'深夜了'**
+  /// In en, this message translates to:
+  /// **'It is late'**
   String get homeDrawerLateNightGreeting2;
 
   /// No description provided for @homeDrawerLateNightSub2.
   ///
-  /// In zh, this message translates to:
-  /// **'好好和今天说晚安～'**
+  /// In en, this message translates to:
+  /// **'Say good night to today'**
   String get homeDrawerLateNightSub2;
 
   /// No description provided for @dialogCancel.
   ///
-  /// In zh, this message translates to:
-  /// **'取消'**
+  /// In en, this message translates to:
+  /// **'Cancel'**
   String get dialogCancel;
 
   /// No description provided for @dialogConfirm.
   ///
-  /// In zh, this message translates to:
-  /// **'确认'**
+  /// In en, this message translates to:
+  /// **'Confirm'**
   String get dialogConfirm;
 
   /// No description provided for @dialogOk.
   ///
-  /// In zh, this message translates to:
-  /// **'确定'**
+  /// In en, this message translates to:
+  /// **'OK'**
   String get dialogOk;
 
   /// No description provided for @dialogLoading.
   ///
-  /// In zh, this message translates to:
-  /// **'加载中'**
+  /// In en, this message translates to:
+  /// **'Loading'**
   String get dialogLoading;
 
   /// No description provided for @dialogPleaseWait.
   ///
-  /// In zh, this message translates to:
-  /// **'请稍候...'**
+  /// In en, this message translates to:
+  /// **'Please wait...'**
   String get dialogPleaseWait;
 
   /// No description provided for @webviewDownloading.
   ///
-  /// In zh, this message translates to:
-  /// **'正在下载中，请稍候...'**
+  /// In en, this message translates to:
+  /// **'Downloading, please wait...'**
   String get webviewDownloading;
 
   /// No description provided for @webviewDownloadStarted.
   ///
-  /// In zh, this message translates to:
-  /// **'开始下载...'**
+  /// In en, this message translates to:
+  /// **'Download started...'**
   String get webviewDownloadStarted;
 
   /// No description provided for @webviewImageSaved.
   ///
-  /// In zh, this message translates to:
-  /// **'图片已保存到相册'**
+  /// In en, this message translates to:
+  /// **'Image saved to gallery'**
   String get webviewImageSaved;
 
   /// No description provided for @webviewFileSavedDownloads.
   ///
-  /// In zh, this message translates to:
-  /// **'文件已保存到下载目录'**
+  /// In en, this message translates to:
+  /// **'File saved to Downloads'**
   String get webviewFileSavedDownloads;
 
   /// No description provided for @webviewFileSaved.
   ///
-  /// In zh, this message translates to:
-  /// **'文件已下载：{fileName}'**
+  /// In en, this message translates to:
+  /// **'File downloaded: {fileName}'**
   String webviewFileSaved(Object fileName);
 
   /// No description provided for @webviewDownloadFailed.
   ///
-  /// In zh, this message translates to:
-  /// **'下载失败'**
+  /// In en, this message translates to:
+  /// **'Download failed'**
   String get webviewDownloadFailed;
 
   /// No description provided for @webviewBrowse.
   ///
-  /// In zh, this message translates to:
-  /// **'网页浏览'**
+  /// In en, this message translates to:
+  /// **'Web Browser'**
   String get webviewBrowse;
 
   /// No description provided for @webviewRefresh.
   ///
-  /// In zh, this message translates to:
-  /// **'刷新'**
+  /// In en, this message translates to:
+  /// **'Refresh'**
   String get webviewRefresh;
 
   /// No description provided for @webviewLoadFailed.
   ///
-  /// In zh, this message translates to:
-  /// **'页面加载失败'**
+  /// In en, this message translates to:
+  /// **'Page load failed'**
   String get webviewLoadFailed;
 
   /// No description provided for @webviewUnknownError.
   ///
-  /// In zh, this message translates to:
-  /// **'未知错误'**
+  /// In en, this message translates to:
+  /// **'Unknown error'**
   String get webviewUnknownError;
 
   /// No description provided for @webviewReload.
   ///
-  /// In zh, this message translates to:
-  /// **'重新加载'**
+  /// In en, this message translates to:
+  /// **'Reload'**
   String get webviewReload;
 
   /// No description provided for @openclawBaseUrlEmpty.
   ///
-  /// In zh, this message translates to:
-  /// **'OpenClaw Base URL 为空，请先配置'**
+  /// In en, this message translates to:
+  /// **'OpenClaw Base URL is empty, please configure first'**
   String get openclawBaseUrlEmpty;
 
   /// No description provided for @openclawConnected.
   ///
-  /// In zh, this message translates to:
-  /// **'OpenClaw 连接成功，Gateway 协议正常'**
+  /// In en, this message translates to:
+  /// **'OpenClaw connected successfully, Gateway protocol OK'**
   String get openclawConnected;
 
   /// No description provided for @openclawConnectedNoChallenge.
   ///
-  /// In zh, this message translates to:
-  /// **'OpenClaw 已连接但未收到 challenge，请检查 Gateway 版本'**
+  /// In en, this message translates to:
+  /// **'OpenClaw connected but no challenge received, check Gateway version'**
   String get openclawConnectedNoChallenge;
 
   /// No description provided for @openclawTimeout.
   ///
-  /// In zh, this message translates to:
-  /// **'OpenClaw 连接超时，请检查服务地址和网络'**
+  /// In en, this message translates to:
+  /// **'OpenClaw connection timeout, check service address and network'**
   String get openclawTimeout;
 
   /// No description provided for @openclawFailed.
   ///
-  /// In zh, this message translates to:
-  /// **'OpenClaw 连接失败：{error}'**
+  /// In en, this message translates to:
+  /// **'OpenClaw connection failed: {error}'**
   String openclawFailed(Object error);
 
   /// No description provided for @chatHistoryExpandAll.
   ///
-  /// In zh, this message translates to:
-  /// **'展开全部日期'**
+  /// In en, this message translates to:
+  /// **'Expand all dates'**
   String get chatHistoryExpandAll;
 
   /// No description provided for @chatHistoryCollapseAll.
   ///
-  /// In zh, this message translates to:
-  /// **'折叠全部日期'**
+  /// In en, this message translates to:
+  /// **'Collapse all dates'**
   String get chatHistoryCollapseAll;
 
   /// No description provided for @chatHistoryMessageCount.
   ///
-  /// In zh, this message translates to:
-  /// **'{count} 条消息'**
+  /// In en, this message translates to:
+  /// **'{count} messages'**
   String chatHistoryMessageCount(Object count);
 
   /// No description provided for @chatHistoryUntitled.
   ///
-  /// In zh, this message translates to:
-  /// **'未命名对话'**
+  /// In en, this message translates to:
+  /// **'Untitled conversation'**
   String get chatHistoryUntitled;
 
   /// No description provided for @authContinueTaskRequires.
   ///
-  /// In zh, this message translates to:
-  /// **'继续任务仅要求：{permissions}'**
+  /// In en, this message translates to:
+  /// **'Continue task only requires: {permissions}'**
   String authContinueTaskRequires(Object permissions);
 
   /// No description provided for @authSetPermissions.
   ///
-  /// In zh, this message translates to:
-  /// **'设置权限'**
+  /// In en, this message translates to:
+  /// **'Set Permissions'**
   String get authSetPermissions;
 
   /// No description provided for @authPermissionsSafe.
   ///
-  /// In zh, this message translates to:
-  /// **'请放心，这些权限你随时可以收回'**
+  /// In en, this message translates to:
+  /// **'Don't worry, you can revoke these permissions anytime'**
   String get authPermissionsSafe;
 
   /// No description provided for @authCheckingPermissions.
   ///
-  /// In zh, this message translates to:
-  /// **'权限检查中...'**
+  /// In en, this message translates to:
+  /// **'Checking permissions...'**
   String get authCheckingPermissions;
 
   /// No description provided for @authContinueTask.
   ///
-  /// In zh, this message translates to:
-  /// **'继续任务'**
+  /// In en, this message translates to:
+  /// **'Continue Task'**
   String get authContinueTask;
 
   /// No description provided for @permissionAccessibility.
   ///
-  /// In zh, this message translates to:
-  /// **'无障碍权限'**
+  /// In en, this message translates to:
+  /// **'Accessibility permission'**
   String get permissionAccessibility;
 
   /// No description provided for @permissionAccessibilityAndroidGui.
   ///
-  /// In zh, this message translates to:
-  /// **'Android GUI 无障碍权限'**
+  /// In en, this message translates to:
+  /// **'Android GUI Accessibility permission'**
   String get permissionAccessibilityAndroidGui;
 }
 
@@ -3708,7 +3700,7 @@ class _AppLocalizationsDelegate
 
   @override
   bool isSupported(Locale locale) =>
-      <String>['ar', 'en', 'pt', 'zh'].contains(locale.languageCode);
+      <String>['ar', 'en', 'pt'].contains(locale.languageCode);
 
   @override
   bool shouldReload(_AppLocalizationsDelegate old) => false;
@@ -3723,8 +3715,6 @@ AppLocalizations lookupAppLocalizations(Locale locale) {
       return AppLocalizationsEn();
     case 'pt':
       return AppLocalizationsPt();
-    case 'zh':
-      return AppLocalizationsZh();
   }
 
   throw FlutterError(

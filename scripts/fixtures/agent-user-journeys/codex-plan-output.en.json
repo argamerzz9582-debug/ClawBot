@@ -11,7 +11,7 @@
     {"action":"send","marker":"OOB_CODEX_PLAN_PERSIST"},
     {"action":"expect","text":"Implement this plan?","timeoutMs":60000},
     {"action":"expect","text":"OOB_CODEX_PLAN_PERSIST_DONE"},
-    {"action":"tap","label":"拒绝"},
+    {"action":"tap","label":"Deny"},
     {"action":"expect","text":"Processed","timeoutMs":30000},
     {"action":"tap","label":"Processed"},
     {"action":"reply","text":"OOB_CODEX_PLAN_PERSIST_DONE"},

@@ -5,7 +5,7 @@ import 'package:flutter/widgets.dart';
 import 'package:ui/features/memory/pages/memory_center/widgets/tag_section.dart';
 
 enum MemoryCardType {
-  favorite, // 收藏卡片
+  favorite, // Collected cards
 }
 
 class MemoryCardModel {
@@ -18,9 +18,9 @@ class MemoryCardModel {
   final List<AppTag> tags;
   final bool isFavorite;
   final String? appName;
-  final String? packageName; // 来源应用包名
-  final ImageProvider? appIcon; // 来源应用图标
-  final String? appSvgPath; // 来源应用 SVG 图标
+  final String? packageName; // Source application package name
+  final ImageProvider? appIcon; // Source application icon
+  final String? appSvgPath; // Source App SVG Icon
 
   MemoryCardModel({
     required this.id,
@@ -73,7 +73,7 @@ class MemoryCardModel {
   Uint8List getBytesFromBase64(String? base64String) {
     if (base64String == null) return Uint8List(0);
     try {
-      // 移除base64中的换行符
+      // Remove newline characters in base64
       base64String = base64String.replaceAll('\n', '');
       base64String = base64String.replaceAll('\r', '');
       return base64Decode(base64String);

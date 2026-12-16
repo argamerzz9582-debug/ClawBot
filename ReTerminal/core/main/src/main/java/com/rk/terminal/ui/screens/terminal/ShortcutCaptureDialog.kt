@@ -35,7 +35,7 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.platform.LocalWindowInfo
 import com.rk.resources.strings
 import com.rk.settings.Settings
-import com.rk.terminal.ui.components.OmniModalSheet
+import com.rk.terminal.ui.components.ClawBotModalSheet
 
 /**
  * Dialog that captures a keyboard shortcut combination from the user.
@@ -53,7 +53,7 @@ fun ShortcutCaptureDialog(
     var modifierHint by remember { mutableStateOf("") }
     var conflictMessage by remember { mutableStateOf<String?>(null) }
 
-    OmniModalSheet(onDismissRequest = onDismiss) {
+    ClawBotModalSheet(onDismissRequest = onDismiss) {
         Box(
             modifier = Modifier
                 .fillMaxWidth()

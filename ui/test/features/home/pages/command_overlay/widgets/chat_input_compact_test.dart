@@ -6,7 +6,7 @@ import 'package:ui/features/home/pages/chat/widgets/acp_config_button.dart';
 import 'package:ui/features/home/pages/command_overlay/widgets/chat_input_area.dart';
 import 'package:ui/theme/app_theme.dart';
 import 'package:ui/widgets/flclash/liquid_glass.dart';
-import 'package:ui/widgets/omni_menu.dart';
+import 'package:ui/widgets/clawbot_menu.dart';
 
 void main() {
   final shell = find.byKey(const ValueKey('chat-minimal-composer'));
@@ -632,7 +632,7 @@ void main() {
         expect(composer.bottom, viewport.height - keyboard - 16);
 
         void expectAlignedMenu() {
-          final panel = tester.getRect(find.byType(OmniMenuSurface));
+          final panel = tester.getRect(find.byType(ClawBotMenuSurface));
           expect(panel.left, closeTo(composer.left, 0.01));
           expect(panel.bottom, closeTo(composer.bottom, 0.01));
           expect(tester.getRect(shell), composer);
@@ -661,7 +661,7 @@ void main() {
         );
         await tester.pumpAndSettle();
         expect(selectedMode, AgentPermissionMode.readOnly);
-        expect(find.byType(OmniMenuSurface), findsNothing);
+        expect(find.byType(ClawBotMenuSurface), findsNothing);
         expect(tester.getRect(shell), composer);
         expect(fixture.focus.hasFocus, keyboardOpen);
         expect(fixture.controller.value, draft);

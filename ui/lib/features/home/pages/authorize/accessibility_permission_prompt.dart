@@ -1,14 +1,14 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
-import 'package:ui/widgets/omni_glass.dart';
+import 'package:ui/widgets/clawbot_glass.dart';
 import 'package:flutter/services.dart';
 import 'package:ui/services/special_permission.dart';
 
 Future<bool> showAccessibilityPermissionPrompt(BuildContext context) async {
   if (await _isAccessibilityReady()) return true;
   if (!context.mounted) return false;
-  return await showOmniGlassCardSheet<bool>(
+  return await showClawBotGlassCardSheet<bool>(
         context: context,
         barrierDismissible: false,
         builder: (_) => const _AccessibilityPermissionDialog(),
@@ -85,11 +85,7 @@ class _AccessibilityPermissionDialogState
       }
       if (!mounted) return;
       setState(() {
-        _error = _text(
-          context,
-          '尚未开启无障碍，请打开系统开关后返回。',
-          'Accessibility is still disabled. Turn on the switch and return.',
-        );
+        _error = 'Accessibility is still disabled. Turn on the switch and return.';
       });
     } finally {
       if (mounted) setState(() => _checking = false);
@@ -98,31 +94,23 @@ class _AccessibilityPermissionDialogState
 
   @override
   Widget build(BuildContext context) {
-    return OmniGlassAlertDialog(
-      title: Text(_text(context, '开启无障碍权限', 'Enable accessibility permission')),
+    return ClawBotGlassAlertDialog(
+      title: Text('Enable accessibility permission'),
       content: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            _text(
-              context,
-              '小万需要读取页面并执行点击、滑动和输入。',
-              'Omnibot needs to observe the screen and perform taps, swipes, and text input.',
-            ),
+            'ClawBot needs to observe the screen and perform taps, swipes, and text input.',
           ),
           const SizedBox(height: 14),
           Text(
-            _text(context, '开启位置', 'Where to enable it'),
+            'Where to enable it',
             style: const TextStyle(fontWeight: FontWeight.w600),
           ),
           const SizedBox(height: 6),
           Text(
-            _text(
-              context,
-              '系统设置 → 无障碍 → 已下载的应用（或已安装的服务）→ 小万 → 开启',
-              'System Settings → Accessibility → Downloaded apps (or Installed services) → Omnibot → On',
-            ),
+            'System Settings → Accessibility → Downloaded apps (or Installed services) → ClawBot → On',
           ),
           if (_checking) ...[
             const SizedBox(height: 16),
@@ -140,12 +128,12 @@ class _AccessibilityPermissionDialogState
       actions: [
         TextButton(
           onPressed: _checking ? null : () => Navigator.of(context).pop(false),
-          child: Text(_text(context, '取消', 'Cancel')),
+          child: Text('Cancel'),
         ),
         FilledButton(
           onPressed: _checking ? null : _openSettings,
           child: Text(
-            _text(context, '打开系统无障碍设置', 'Open Accessibility settings'),
+            'Open Accessibility settings',
           ),
         ),
       ],
@@ -164,5 +152,3 @@ Future<bool> _isAccessibilityReady() async {
   }
 }
 
-String _text(BuildContext context, String zh, String en) =>
-    Localizations.localeOf(context).languageCode == 'en' ? en : zh;

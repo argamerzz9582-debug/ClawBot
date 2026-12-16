@@ -15,10 +15,10 @@ class _HomeConversationFilter {
     id: 'chat',
     mode: ConversationMode.chatOnly,
   );
-  static const xiaowan = _HomeConversationFilter(
-    id: 'xiaowan-acp',
-    agentId: 'xiaowan-acp',
-    name: '小万',
+  static const clawbot = _HomeConversationFilter(
+    id: 'clawbot-acp',
+    agentId: 'clawbot-acp',
+    name: 'ClawBot',
   );
 
   final String id;
@@ -44,19 +44,19 @@ extension _HomeDrawerHome on HomeDrawerState {
         _homeAgentCatalog = catalog;
         final filters = _homeFilters;
         // Preserve the explicit filter owner across catalog refreshes. A stale
-        // selection returns to Xiaowan, never whichever Agent probes first.
+        // selection returns to ClawBot, never whichever Agent probes first.
         _homeFilter =
             filters
                 .where((filter) => filter.id == _homeFilter.id)
                 .firstOrNull ??
             filters.firstWhere(
-              (filter) => filter.id == _HomeConversationFilter.xiaowan.id,
+              (filter) => filter.id == _HomeConversationFilter.clawbot.id,
               orElse: () => _HomeConversationFilter.chat,
             );
       });
     } catch (error) {
       // Retain the last catalog during a transient native refresh failure.
-      // Xiaowan remains available through the same built-in fallback as chat.
+      // ClawBot remains available through the same built-in fallback as chat.
       debugPrint('Load home Agent catalog failed: $error');
     }
   }
@@ -67,15 +67,15 @@ extension _HomeDrawerHome on HomeDrawerState {
         .where(
           (profile) =>
               profile.enabled &&
-              (profile.id == _HomeConversationFilter.xiaowan.id ||
+              (profile.id == _HomeConversationFilter.clawbot.id ||
                   (profile.installed == true &&
                       profile.status.trim().toLowerCase() != 'missing')),
         )
         .toList(growable: false);
     return [
       _HomeConversationFilter.all,
-      if (!profiles.any((profile) => profile.id == 'xiaowan-acp'))
-        _HomeConversationFilter.xiaowan,
+      if (!profiles.any((profile) => profile.id == 'clawbot-acp'))
+        _HomeConversationFilter.clawbot,
       // Filtering availability preserves the shared native catalog order.
       for (final profile in available)
         _HomeConversationFilter(
@@ -97,15 +97,15 @@ extension _HomeDrawerHome on HomeDrawerState {
         conversation.mode == ConversationMode.openclaw) {
       return false;
     }
-    // Old Xiaowan and scheduled child conversations predate agentId.
+    // Old ClawBot and scheduled child conversations predate agentId.
     final savedAgentId = conversation.agentId?.trim() ?? '';
-    final agentId = savedAgentId.isEmpty ? 'xiaowan-acp' : savedAgentId;
+    final agentId = savedAgentId.isEmpty ? 'clawbot-acp' : savedAgentId;
     return AgentBrandIcon.normalizeAgentId(agentId) ==
         AgentBrandIcon.normalizeAgentId(_homeFilter.agentId ?? '');
   }
 
   Widget _buildHomePage() {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     // Assign before lazy rows build, across date/pinned/scheduled boundaries.
     // Busy rows still occupy space and must participate in neighbor avoidance.
     _homeAvatarColorIndices = HomeConversationAvatarColors.assign(
@@ -192,7 +192,7 @@ extension _HomeDrawerHome on HomeDrawerState {
                 child: SizedBox(
                   width: 52,
                   height: 52,
-                  child: OmniGlassFloatingActionButton(
+                  child: ClawBotGlassFloatingActionButton(
                     builder: (context, glass) => FloatingActionButton(
                       key: const ValueKey('home-new-conversation'),
                       heroTag: 'home-new-conversation',
@@ -229,10 +229,9 @@ extension _HomeDrawerHome on HomeDrawerState {
 
   bool _homeUpdateBelongsInMenu(double toolbarWidth) {
     final textScaler = MediaQuery.textScalerOf(context);
-    final english = Localizations.localeOf(context).languageCode != 'zh';
     final switchLabel = TextPainter(
       text: TextSpan(
-        text: english ? 'Switch' : '切换',
+        text: 'Switch',
         style: Theme.of(context).textTheme.labelLarge
             ?.copyWith(fontSize: 11, fontWeight: FontWeight.w600),
       ),
@@ -264,14 +263,11 @@ extension _HomeDrawerHome on HomeDrawerState {
           return const SizedBox.shrink();
         }
         final updateStatus = status!;
-        final english = Localizations.localeOf(context).languageCode != 'zh';
         return Padding(
           padding: const EdgeInsets.only(right: 4),
           child: IconButton(
             key: const ValueKey('home-app-update-button'),
-            tooltip: english
-                ? 'New version ${updateStatus.latestVersionLabel} available'
-                : '发现新版本 ${updateStatus.latestVersionLabel}',
+            tooltip: 'New version ${updateStatus.latestVersionLabel} available',
             onPressed: () => showAppUpdateDialog(context, updateStatus),
             padding: const EdgeInsets.all(15),
             constraints: const BoxConstraints.tightFor(width: 48, height: 48),
@@ -297,11 +293,10 @@ extension _HomeDrawerHome on HomeDrawerState {
   }
 
   String _homeFilterLabel(_HomeConversationFilter filter) {
-    final english = Localizations.localeOf(context).languageCode != 'zh';
     return switch (filter.id) {
-      'all' => english ? 'All' : '全部',
-      'chat' => english ? 'Chat' : '纯聊天',
-      'xiaowan-acp' => english ? 'Xiaowan' : '小万',
+      'all' => 'All',
+      'chat' => 'Chat',
+      'clawbot-acp' => 'ClawBot',
       _ => filter.name ?? filter.id,
     };
   }
@@ -317,15 +312,14 @@ extension _HomeDrawerHome on HomeDrawerState {
                     ? LucideIcons.layers
                     : LucideIcons.messageCircle,
                 size: size,
-                color: context.omniPalette.textPrimary,
+                color: context.clawbotPalette.textPrimary,
               ),
       ),
     );
   }
 
   Widget _buildHomeAgentSwitcher({bool compact = false}) {
-    final palette = context.omniPalette;
-    final english = Localizations.localeOf(context).languageCode != 'zh';
+    final palette = context.clawbotPalette;
     final menuWidth = (MediaQuery.sizeOf(context).width - 32).clamp(0.0, 340.0);
     return Align(
       alignment: AlignmentDirectional.centerStart,
@@ -335,7 +329,7 @@ extension _HomeDrawerHome on HomeDrawerState {
           borderRadius: BorderRadius.all(Radius.circular(999)),
         ),
         placement: FlClashPopupPlacement.overAnchorStart,
-        onOpened: performOmniSelectionHaptic,
+        onOpened: performClawBotSelectionHaptic,
         onSelected: (id) {
           // Catalog changes do not invalidate the established filter owner.
           if (!mounted || _isBatchConversationActionRunning) return;
@@ -344,63 +338,91 @@ extension _HomeDrawerHome on HomeDrawerState {
               .firstOrNull;
           if (filter != null) _selectHomeFilter(filter);
         },
-        targetBuilder: (buttonContext, open) => FlClashToolbarCapsule(
-          key: const ValueKey('home-agent-switcher'),
-          tooltip: english ? 'Switch Agent' : '切换 Agent',
-          onPressed: _isBatchConversationActionRunning ? null : open,
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              ExcludeSemantics(child: _buildHomeFilterIcon(_homeFilter, 24)),
-              const SizedBox(width: 8),
-              Flexible(
-                child: Text(
-                  _homeFilterLabel(_homeFilter),
-                  key: const ValueKey('home-agent-name'),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    fontSize: compact ? 15 : 16,
-                    fontWeight: FontWeight.w600,
-                    color: palette.textPrimary,
-                    height: 1.2,
-                  ),
-                ),
-              ),
-              if (!compact || !widget.conversationSidebar) ...[
-                const SizedBox(width: 8),
-                DecoratedBox(
-                  decoration: BoxDecoration(
-                    color: palette.brandSurface,
-                    borderRadius: BorderRadius.circular(999),
-                  ),
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 4,
-                      vertical: 2,
-                    ),
+        targetBuilder: (_, open) => LayoutBuilder(
+          builder: (targetContext, targetConstraints) {
+            final nameSize = compact ? 15.0 : 16.0;
+            final badgeSize = compact ? 10.0 : 11.0;
+            final badgeStyle = TextStyle(
+              fontSize: badgeSize,
+              fontWeight: FontWeight.w600,
+              color: palette.brandPrimary,
+              height: 1.2,
+            );
+            var showBadge = !compact || !widget.conversationSidebar;
+            if (showBadge && targetConstraints.hasBoundedWidth) {
+              final textScaler = MediaQuery.textScalerOf(targetContext);
+              final badgePainter = TextPainter(
+                text: TextSpan(text: 'Switch', style: badgeStyle),
+                maxLines: 1,
+                textDirection: Directionality.of(targetContext),
+                textScaler: textScaler,
+              )..layout();
+              // Capsule padding + icon + gaps + badge padding, while still
+              // reserving two name glyphs and an ellipsis for the workspace.
+              final requiredWidth =
+                  24 +
+                  24 +
+                  16 +
+                  8 +
+                  badgePainter.width +
+                  textScaler.scale(nameSize) * 3;
+              badgePainter.dispose();
+              showBadge = requiredWidth <= targetConstraints.maxWidth;
+            }
+            return FlClashToolbarCapsule(
+              key: const ValueKey('home-agent-switcher'),
+              tooltip: 'Switch Agent',
+              onPressed: _isBatchConversationActionRunning ? null : open,
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  ExcludeSemantics(child: _buildHomeFilterIcon(_homeFilter, 24)),
+                  const SizedBox(width: 8),
+                  Flexible(
                     child: Text(
-                      english ? 'Switch' : '切换',
-                      key: const ValueKey('home-agent-switch-action'),
+                      _homeFilterLabel(_homeFilter),
+                      key: const ValueKey('home-agent-name'),
                       maxLines: 1,
-                      softWrap: false,
+                      overflow: TextOverflow.ellipsis,
                       style: TextStyle(
-                        fontSize: compact ? 10 : 11,
+                        fontSize: nameSize,
                         fontWeight: FontWeight.w600,
-                        color: palette.brandPrimary,
+                        color: palette.textPrimary,
                         height: 1.2,
                       ),
                     ),
                   ),
-                ),
-              ],
-            ],
-          ),
+                  if (showBadge) ...[
+                    const SizedBox(width: 8),
+                    DecoratedBox(
+                      decoration: BoxDecoration(
+                        color: palette.brandSurface,
+                        borderRadius: BorderRadius.circular(999),
+                      ),
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 4,
+                          vertical: 2,
+                        ),
+                        child: Text(
+                          'Switch',
+                          key: const ValueKey('home-agent-switch-action'),
+                          maxLines: 1,
+                          softWrap: false,
+                          style: badgeStyle,
+                        ),
+                      ),
+                    ),
+                  ],
+                ],
+              ),
+            );
+          },
         ),
         popupBuilder: (popupContext) => SizedBox(
           width: menuWidth,
           child: SingleChildScrollView(
-            padding: OmniMenuStyle.panelPadding,
+            padding: ClawBotMenuStyle.panelPadding,
             child: Column(
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -415,10 +437,10 @@ extension _HomeDrawerHome on HomeDrawerState {
                         ExcludeSemantics(
                           child: _buildHomeFilterIcon(
                             filter,
-                            OmniMenuStyle.iconSize,
+                            ClawBotMenuStyle.iconSize,
                           ),
                         ),
-                        const SizedBox(width: OmniMenuStyle.iconGap),
+                        const SizedBox(width: ClawBotMenuStyle.iconGap),
                         Expanded(
                           child: Text(
                             _homeFilterLabel(filter),
@@ -446,7 +468,7 @@ extension _HomeDrawerHome on HomeDrawerState {
 
   void _selectHomeFilter(_HomeConversationFilter filter) {
     if (_homeFilter.id == filter.id) return;
-    performOmniSelectionHaptic();
+    performClawBotSelectionHaptic();
     setState(() => _homeFilter = filter);
   }
 
@@ -459,9 +481,7 @@ extension _HomeDrawerHome on HomeDrawerState {
         onTap: () => _navigateTo('/home/archived_conversations'),
       ),
       _DrawerShortcutAction(
-        label: _isPetOverlayShowing
-            ? LegacyTextLocalizer.localize('收起宠物')
-            : LegacyTextLocalizer.localize('唤起宠物'),
+        label: _isPetOverlayShowing ? 'Hide Pet' : 'Show Pet',
         icon: LucideIcons.pawPrint,
         onTap: () => unawaited(_handlePetOverlayTap()),
       ),
@@ -531,7 +551,6 @@ extension _HomeDrawerHome on HomeDrawerState {
           final updateStatus = AppUpdateService.statusNotifier.value;
           final showUpdate =
               updateInMenu && AppUpdateService.shouldShowBanner(updateStatus);
-          final english = Localizations.localeOf(context).languageCode != 'zh';
           return SizedBox(
             width: 260,
             child: SingleChildScrollView(
@@ -556,12 +575,12 @@ extension _HomeDrawerHome on HomeDrawerState {
                               BlendMode.srcIn,
                             ),
                           ),
-                          const SizedBox(width: OmniMenuStyle.iconGap),
+                          const SizedBox(width: ClawBotMenuStyle.iconGap),
                           Expanded(
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                Text(english ? 'Update available' : '发现新版本'),
+                                Text('Update available'),
                                 Text(
                                   updateStatus!.latestVersionLabel,
                                   style: const TextStyle(
@@ -583,7 +602,7 @@ extension _HomeDrawerHome on HomeDrawerState {
                       child: Row(
                         children: [
                           _shortcutIcon(actions[i], size: 20),
-                          const SizedBox(width: OmniMenuStyle.iconGap),
+                          const SizedBox(width: ClawBotMenuStyle.iconGap),
                           Expanded(child: Text(actions[i].label)),
                         ],
                       ),
@@ -599,7 +618,7 @@ extension _HomeDrawerHome on HomeDrawerState {
 
   Future<void> _showHomeWebActions(
     BuildContext sourceContext, {
-    required List<OmniPluginActionItem> actions,
+    required List<ClawBotPluginActionItem> actions,
   }) async {
     // This submenu uses the selected popup snapshot, independent of when the
     // underlying page is allowed to publish its refreshed cache.
@@ -614,7 +633,7 @@ extension _HomeDrawerHome on HomeDrawerState {
       sourceContext: sourceContext,
       anchor: anchor,
       child: Builder(
-        builder: (popupContext) => OmniMenuSurface(
+        builder: (popupContext) => ClawBotMenuSurface(
           width: 340,
           child: SingleChildScrollView(
             child: Column(
@@ -628,9 +647,7 @@ extension _HomeDrawerHome on HomeDrawerState {
                     statusOverride:
                         statuses['${action.pluginId}/${action.id}'] ??
                         AgentWebStatus.unknown,
-                    surface: popupContext.omniPalette.surfacePrimary,
-                    english:
-                        Localizations.localeOf(context).languageCode != 'zh',
+                    surface: popupContext.clawbotPalette.surfacePrimary,
                   ),
               ],
             ),

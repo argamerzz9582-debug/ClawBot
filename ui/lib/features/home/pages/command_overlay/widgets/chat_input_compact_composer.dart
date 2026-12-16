@@ -171,7 +171,6 @@ extension _ChatInputCompactComposer on _ChatInputAreaComposerMixin {
   }
 
   Widget _buildActivePromptActions() {
-    final english = Localizations.localeOf(context).languageCode == 'en';
     final hasText = widget.controller.text.trim().isNotEmpty;
     final enabled = !widget.isSubmittingActiveInput;
     return Align(
@@ -186,7 +185,7 @@ extension _ChatInputCompactComposer on _ChatInputAreaComposerMixin {
                 ? widget.onQueueMessage
                 : null,
             icon: const Icon(LucideIcons.listPlus, size: 15),
-            label: Text(english ? 'Queue next' : '排队发送'),
+            label: Text('Queue next'),
           ),
           if (widget.onSteerMessage != null)
             TextButton.icon(
@@ -195,7 +194,7 @@ extension _ChatInputCompactComposer on _ChatInputAreaComposerMixin {
                   ? widget.onSteerMessage
                   : null,
               icon: const Icon(LucideIcons.cornerDownRight, size: 15),
-              label: Text(english ? 'Add to current task' : '补充当前任务'),
+              label: Text('Add to current task'),
             ),
         ],
       ),

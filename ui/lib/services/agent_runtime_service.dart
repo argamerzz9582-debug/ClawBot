@@ -108,170 +108,94 @@ bool isAgentCancellationSuccessful(Map<String, dynamic> response) {
 /// errors carry a stable `failureKind` in PlatformException.details; use that
 /// instead of exposing adapter stack traces or waiting for a raw error string
 /// to render in the chat.
-const _agentUserErrors = <String, ({String zh, String en})>{
-  'agentIdentityRequired': (
-    zh: '此对话没有可用的助手归属。历史记录仍可查看，请新建对话。',
-    en: 'This conversation has no assistant owner. You can view its history or start a new conversation.',
-  ),
-  'agentOwnerConflict': (
-    zh: '助手与此对话的归属不一致，请返回原对话或新建对话。',
-    en: 'The assistant does not match this conversation. Return to the original conversation or start a new one.',
-  ),
-  'harnessUpgradeRequired': (
-    zh: '当前助手运行环境需要升级，请在助手设置中升级或重新安装。',
-    en: 'This assistant runtime needs an upgrade. Update or reinstall it in Agent settings.',
-  ),
-  'agentRetired': (
-    zh: '此助手已停止支持。历史记录仍可查看，请新建其他助手的对话。',
-    en: 'This assistant is no longer supported. You can view its history or start a new conversation with another assistant.',
-  ),
-  'modelRequired': (
-    zh: '请先在模型设置中选择一个可用模型，再启动助手。',
-    en: 'Choose an available model in model settings, then start the assistant.',
-  ),
-  'credentials': (
-    zh: '模型连接验证失败，请在模型设置中检查接口地址和密钥。',
-    en: 'Could not verify the model connection. Check its address and key in model settings.',
-  ),
-  'modelUnavailable': (
-    zh: '当前模型不可用，请在模型设置中重新选择。',
-    en: 'This model is unavailable. Choose another in model settings.',
-  ),
-  'certificate': (
-    zh: '连接验证失败，请检查网络是否需要登录，并确认设备时间正确。',
-    en: 'Could not verify the secure connection. Check whether your network requires sign-in and whether the device time is correct.',
-  ),
-  'interrupted': (
-    zh: '回复连接已中断，请检查网络后重试。未完成的工具调用不会执行。',
-    en: 'The reply was interrupted. Check your connection and try again. Incomplete tool calls will not run.',
-  ),
-  'timeout': (
-    zh: '等待回复超时，请检查网络后重试；若仍失败，请更换模型。',
-    en: 'The reply timed out. Check your connection and try again, or choose another model.',
-  ),
-  'incompleteTool': (
-    zh: '模型返回了不完整的工具调用，请重试；若仍失败，请更换模型。',
-    en: 'The model returned an incomplete tool call. Try again, or choose another model.',
-  ),
-  'installBusy': (
-    zh: '已有助手正在安装，请等待完成后再试。',
-    en: 'Another assistant is being installed. Try again when it finishes.',
-  ),
-  'packageBusy': (
-    zh: '助手正在安装或卸载，请等待完成后再试。',
-    en: 'An assistant is being installed or uninstalled. Try again when it finishes.',
-  ),
-  'uninstallFailed': (
-    zh: '卸载未完成，请重试。',
-    en: 'Uninstall did not finish. Try again.',
-  ),
-  'uninstallExternalInstallation': (
-    zh: '检测到其他安装或无法安全移除的文件，请在终端中检查该助手的安装位置。',
-    en: 'Another installation or files that could not be safely removed remain. Check the assistant\'s installation in the terminal.',
-  ),
-  'uninstallInvalidRequest': (
-    zh: '卸载请求无效，请刷新助手列表后重试。',
-    en: 'The uninstall request is invalid. Refresh the assistant list and try again.',
-  ),
-  'uninstallDistributionChanged': (
-    zh: '终端环境已切换，请刷新助手列表后重试。',
-    en: 'The terminal environment changed. Refresh the assistant list and try again.',
-  ),
-  'uninstallTerminalUnavailable': (
-    zh: '终端环境不可用，请恢复终端环境后重试卸载。',
-    en: 'The terminal environment is unavailable. Restore it before trying to uninstall again.',
-  ),
-  'incompatible': (
-    zh: '当前模型连接不适用于这个助手，请更换模型连接或助手。',
-    en: 'This model connection is incompatible with the assistant. Choose another connection or assistant.',
-  ),
-  'unsupportedTools': (
-    zh: '当前模型连接不支持这个助手的工具，请更换模型连接或助手。',
-    en: 'This model connection does not support the assistant’s tools. Choose another connection or assistant.',
-  ),
-  'notInstalled': (
-    zh: '助手尚未安装完成，请在助手设置中重新安装。',
-    en: 'The assistant is not fully installed. Reinstall it in assistant settings.',
-  ),
-  'quota': (
-    zh: '模型服务商额度不足，请检查账户余额或配额后再试。',
-    en: 'The model provider quota is exhausted. Check your balance or quota before retrying.',
-  ),
-  'requestLimited': (
-    zh: '模型服务商限制了本次请求，请检查额度和请求频率后再试。',
-    en: 'The model provider limited this request. Check your quota and request rate before retrying.',
-  ),
-  'rateLimit': (
-    zh: '模型服务商限制了请求频率，请稍后再试。',
-    en: 'The model provider is rate limiting requests. Try again later.',
-  ),
-  'serviceUnavailable': (
-    zh: '模型服务商暂时不可用，请稍后再试或更换模型连接。',
-    en: 'The model provider is temporarily unavailable. Try later or choose another connection.',
-  ),
-  'requestRejected': (
-    zh: '模型服务商拒绝了本次请求，请检查模型及请求配置。',
-    en: 'The model provider rejected this request. Check the model and request configuration.',
-  ),
-  'naConnectionFailed': (
-    zh: '无法连接 Na 服务，请检查网络后重试。',
-    en: 'Could not connect to Na. Check your connection and try again.',
-  ),
-  'naRequestTimeout': (
-    zh: '连接 Na 服务超时，请稍后重试。',
-    en: 'The connection to Na timed out. Try again shortly.',
-  ),
-  'naCertificate': (
-    zh: 'Na 安全连接验证失败，请检查网络和设备时间。',
-    en: 'Could not verify the secure connection to Na. Check your network and device time.',
-  ),
-  'naAuthentication': (
-    zh: 'Na 连接验证已失效，请重新登录或检查连接设置。',
-    en: 'The Na connection is no longer authenticated. Sign in again or check the connection settings.',
-  ),
-  'naPermission': (
-    zh: '当前账号没有此 Na 操作的权限，请检查账号授权。',
-    en: 'Your account does not have permission for this Na action. Check its authorization.',
-  ),
-  'naConnectionChanged': (
-    zh: 'Na 连接已变化，请重新打开此对话。',
-    en: 'The Na connection changed. Reopen this conversation.',
-  ),
-  'naOwnerConflict': (
-    zh: '此 Na 对话属于其他账号或连接，请切回原账号或新建对话。',
-    en: 'This Na conversation belongs to another account or connection. Switch back or start a new conversation.',
-  ),
-  'naServiceUnavailable': (
-    zh: 'Na 服务暂时不可用，请稍后重试。',
-    en: 'Na is temporarily unavailable. Try again later.',
-  ),
-  'naRateLimited': (
-    zh: 'Na 请求过于频繁，请稍后重试。',
-    en: 'Na is rate limiting requests. Try again later.',
-  ),
-  'naRequestRejected': (
-    zh: 'Na 未接受此请求，请重新打开对话后重试。',
-    en: 'Na did not accept this request. Reopen the conversation and try again.',
-  ),
-  'naResponseInvalid': (
-    zh: 'Na 返回了无法识别的响应，请稍后重试。',
-    en: 'Na returned an invalid response. Try again later.',
-  ),
-  'naAdmissionUnconfirmed': (
-    zh: '尚未确认 Na 是否已受理，请重新打开对话查看状态。',
-    en: 'It is not yet confirmed whether Na accepted this request. Reopen the conversation to check its status.',
-  ),
-  'unknown': (
-    zh: '助手暂时无法完成操作，请重试。',
-    en: 'The assistant could not complete this action. Please try again.',
-  ),
+const _agentUserErrors = <String, String>{
+  'agentIdentityRequired': 'This conversation has no assistant owner. You can view its history or start a new conversation.',
+  'agentOwnerConflict': 'The assistant does not match this conversation. Return to the original conversation or start a new one.',
+  'harnessUpgradeRequired': 'This assistant runtime needs an upgrade. Update or reinstall it in Agent settings.',
+  'agentRetired': 'This assistant is no longer supported. You can view its history or start a new conversation with another assistant.',
+  'modelRequired': 'Choose an available model in model settings, then start the assistant.',
+  'credentials': 'Could not verify the model connection. Check its address and key in model settings.',
+  'modelUnavailable': 'This model is unavailable. Choose another in model settings.',
+  'certificate': 'Could not verify the secure connection. Check whether your network requires sign-in and whether the device time is correct.',
+  'interrupted': 'The reply was interrupted. Check your connection and try again. Incomplete tool calls will not run.',
+  'timeout': 'The reply timed out. Check your connection and try again, or choose another model.',
+  'incompleteTool': 'The model returned an incomplete tool call. Try again, or choose another model.',
+  'installBusy': 'Another assistant is being installed. Try again when it finishes.',
+  'packageBusy': 'An assistant is being installed or uninstalled. Try again when it finishes.',
+  'uninstallFailed': 'Uninstall did not finish. Try again.',
+  'uninstallExternalInstallation': 'Another installation or files that could not be safely removed remain. Check the assistant\'s installation in the terminal.',
+  'uninstallInvalidRequest': 'The uninstall request is invalid. Refresh the assistant list and try again.',
+  'uninstallDistributionChanged': 'The terminal environment changed. Refresh the assistant list and try again.',
+  'uninstallTerminalUnavailable': 'The terminal environment is unavailable. Restore it before trying to uninstall again.',
+  'incompatible': 'This model connection is incompatible with the assistant. Choose another connection or assistant.',
+  'unsupportedTools': 'This model connection does not support the assistant’s tools. Choose another connection or assistant.',
+  'notInstalled': 'The assistant is not fully installed. Reinstall it in assistant settings.',
+  'quota': 'The model provider quota is exhausted. Check your balance or quota before retrying.',
+  'requestLimited': 'The model provider limited this request. Check your quota and request rate before retrying.',
+  'rateLimit': 'The model provider is rate limiting requests. Try again later.',
+  'serviceUnavailable': 'The model provider is temporarily unavailable. Try later or choose another connection.',
+  'requestRejected': 'The model provider rejected this request. Check the model and request configuration.',
+  'naConnectionFailed': 'Could not connect to Na. Check your connection and try again.',
+  'naRequestTimeout': 'The connection to Na timed out. Try again shortly.',
+  'naCertificate': 'Could not verify the secure connection to Na. Check your network and device time.',
+  'naAuthentication': 'The Na connection is no longer authenticated. Sign in again or check the connection settings.',
+  'naPermission': 'Your account does not have permission for this Na action. Check its authorization.',
+  'naConnectionChanged': 'The Na connection changed. Reopen this conversation.',
+  'naOwnerConflict': 'This Na conversation belongs to another account or connection. Switch back or start a new conversation.',
+  'naServiceUnavailable': 'Na is temporarily unavailable. Try again later.',
+  'naRateLimited': 'Na is rate limiting requests. Try again later.',
+  'naRequestRejected': 'Na did not accept this request. Reopen the conversation and try again.',
+  'naResponseInvalid': 'Na returned an invalid response. Try again later.',
+  'naAdmissionUnconfirmed': 'It is not yet confirmed whether Na accepted this request. Reopen the conversation to check its status.',
+  'unknown': 'The assistant could not complete this action. Please try again.',
 };
+const _legacyAgentUserErrors = <String, String>{
+  '\u{6b64}\u{5bf9}\u{8bdd}\u{6ca1}\u{6709}\u{53ef}\u{7528}\u{7684}\u{52a9}\u{624b}\u{5f52}\u{5c5e}\u{3002}\u{5386}\u{53f2}\u{8bb0}\u{5f55}\u{4ecd}\u{53ef}\u{67e5}\u{770b}\u{ff0c}\u{8bf7}\u{65b0}\u{5efa}\u{5bf9}\u{8bdd}\u{3002}': 'This conversation has no assistant owner. You can view its history or start a new conversation.',
+  '\u{52a9}\u{624b}\u{4e0e}\u{6b64}\u{5bf9}\u{8bdd}\u{7684}\u{5f52}\u{5c5e}\u{4e0d}\u{4e00}\u{81f4}\u{ff0c}\u{8bf7}\u{8fd4}\u{56de}\u{539f}\u{5bf9}\u{8bdd}\u{6216}\u{65b0}\u{5efa}\u{5bf9}\u{8bdd}\u{3002}': 'The assistant does not match this conversation. Return to the original conversation or start a new one.',
+  '\u{5f53}\u{524d}\u{52a9}\u{624b}\u{8fd0}\u{884c}\u{73af}\u{5883}\u{9700}\u{8981}\u{5347}\u{7ea7}\u{ff0c}\u{8bf7}\u{5728}\u{52a9}\u{624b}\u{8bbe}\u{7f6e}\u{4e2d}\u{5347}\u{7ea7}\u{6216}\u{91cd}\u{65b0}\u{5b89}\u{88c5}\u{3002}': 'This assistant runtime needs an upgrade. Update or reinstall it in Agent settings.',
+  '\u{6b64}\u{52a9}\u{624b}\u{5df2}\u{505c}\u{6b62}\u{652f}\u{6301}\u{3002}\u{5386}\u{53f2}\u{8bb0}\u{5f55}\u{4ecd}\u{53ef}\u{67e5}\u{770b}\u{ff0c}\u{8bf7}\u{65b0}\u{5efa}\u{5176}\u{4ed6}\u{52a9}\u{624b}\u{7684}\u{5bf9}\u{8bdd}\u{3002}': 'This assistant is no longer supported. You can view its history or start a new conversation with another assistant.',
+  '\u{8bf7}\u{5148}\u{5728}\u{6a21}\u{578b}\u{8bbe}\u{7f6e}\u{4e2d}\u{9009}\u{62e9}\u{4e00}\u{4e2a}\u{53ef}\u{7528}\u{6a21}\u{578b}\u{ff0c}\u{518d}\u{542f}\u{52a8}\u{52a9}\u{624b}\u{3002}': 'Choose an available model in model settings, then start the assistant.',
+  '\u{6a21}\u{578b}\u{8fde}\u{63a5}\u{9a8c}\u{8bc1}\u{5931}\u{8d25}\u{ff0c}\u{8bf7}\u{5728}\u{6a21}\u{578b}\u{8bbe}\u{7f6e}\u{4e2d}\u{68c0}\u{67e5}\u{63a5}\u{53e3}\u{5730}\u{5740}\u{548c}\u{5bc6}\u{94a5}\u{3002}': 'Could not verify the model connection. Check its address and key in model settings.',
+  '\u{5f53}\u{524d}\u{6a21}\u{578b}\u{4e0d}\u{53ef}\u{7528}\u{ff0c}\u{8bf7}\u{5728}\u{6a21}\u{578b}\u{8bbe}\u{7f6e}\u{4e2d}\u{91cd}\u{65b0}\u{9009}\u{62e9}\u{3002}': 'This model is unavailable. Choose another in model settings.',
+  '\u{8fde}\u{63a5}\u{9a8c}\u{8bc1}\u{5931}\u{8d25}\u{ff0c}\u{8bf7}\u{68c0}\u{67e5}\u{7f51}\u{7edc}\u{662f}\u{5426}\u{9700}\u{8981}\u{767b}\u{5f55}\u{ff0c}\u{5e76}\u{786e}\u{8ba4}\u{8bbe}\u{5907}\u{65f6}\u{95f4}\u{6b63}\u{786e}\u{3002}': 'Could not verify the secure connection. Check whether your network requires sign-in and whether the device time is correct.',
+  '\u{56de}\u{590d}\u{8fde}\u{63a5}\u{5df2}\u{4e2d}\u{65ad}\u{ff0c}\u{8bf7}\u{68c0}\u{67e5}\u{7f51}\u{7edc}\u{540e}\u{91cd}\u{8bd5}\u{3002}\u{672a}\u{5b8c}\u{6210}\u{7684}\u{5de5}\u{5177}\u{8c03}\u{7528}\u{4e0d}\u{4f1a}\u{6267}\u{884c}\u{3002}': 'The reply was interrupted. Check your connection and try again. Incomplete tool calls will not run.',
+  '\u{7b49}\u{5f85}\u{56de}\u{590d}\u{8d85}\u{65f6}\u{ff0c}\u{8bf7}\u{68c0}\u{67e5}\u{7f51}\u{7edc}\u{540e}\u{91cd}\u{8bd5}\u{ff1b}\u{82e5}\u{4ecd}\u{5931}\u{8d25}\u{ff0c}\u{8bf7}\u{66f4}\u{6362}\u{6a21}\u{578b}\u{3002}': 'The reply timed out. Check your connection and try again, or choose another model.',
+  '\u{6a21}\u{578b}\u{8fd4}\u{56de}\u{4e86}\u{4e0d}\u{5b8c}\u{6574}\u{7684}\u{5de5}\u{5177}\u{8c03}\u{7528}\u{ff0c}\u{8bf7}\u{91cd}\u{8bd5}\u{ff1b}\u{82e5}\u{4ecd}\u{5931}\u{8d25}\u{ff0c}\u{8bf7}\u{66f4}\u{6362}\u{6a21}\u{578b}\u{3002}': 'The model returned an incomplete tool call. Try again, or choose another model.',
+  '\u{5df2}\u{6709}\u{52a9}\u{624b}\u{6b63}\u{5728}\u{5b89}\u{88c5}\u{ff0c}\u{8bf7}\u{7b49}\u{5f85}\u{5b8c}\u{6210}\u{540e}\u{518d}\u{8bd5}\u{3002}': 'Another assistant is being installed. Try again when it finishes.',
+  '\u{52a9}\u{624b}\u{6b63}\u{5728}\u{5b89}\u{88c5}\u{6216}\u{5378}\u{8f7d}\u{ff0c}\u{8bf7}\u{7b49}\u{5f85}\u{5b8c}\u{6210}\u{540e}\u{518d}\u{8bd5}\u{3002}': 'An assistant is being installed or uninstalled. Try again when it finishes.',
+  '\u{5378}\u{8f7d}\u{672a}\u{5b8c}\u{6210}\u{ff0c}\u{8bf7}\u{91cd}\u{8bd5}\u{3002}': 'Uninstall did not finish. Try again.',
+  '\u{68c0}\u{6d4b}\u{5230}\u{5176}\u{4ed6}\u{5b89}\u{88c5}\u{6216}\u{65e0}\u{6cd5}\u{5b89}\u{5168}\u{79fb}\u{9664}\u{7684}\u{6587}\u{4ef6}\u{ff0c}\u{8bf7}\u{5728}\u{7ec8}\u{7aef}\u{4e2d}\u{68c0}\u{67e5}\u{8be5}\u{52a9}\u{624b}\u{7684}\u{5b89}\u{88c5}\u{4f4d}\u{7f6e}\u{3002}': 'Another installation or files that could not be safely removed remain. Check the assistant\'s installation in the terminal.',
+  '\u{5378}\u{8f7d}\u{8bf7}\u{6c42}\u{65e0}\u{6548}\u{ff0c}\u{8bf7}\u{5237}\u{65b0}\u{52a9}\u{624b}\u{5217}\u{8868}\u{540e}\u{91cd}\u{8bd5}\u{3002}': 'The uninstall request is invalid. Refresh the assistant list and try again.',
+  '\u{7ec8}\u{7aef}\u{73af}\u{5883}\u{5df2}\u{5207}\u{6362}\u{ff0c}\u{8bf7}\u{5237}\u{65b0}\u{52a9}\u{624b}\u{5217}\u{8868}\u{540e}\u{91cd}\u{8bd5}\u{3002}': 'The terminal environment changed. Refresh the assistant list and try again.',
+  '\u{7ec8}\u{7aef}\u{73af}\u{5883}\u{4e0d}\u{53ef}\u{7528}\u{ff0c}\u{8bf7}\u{6062}\u{590d}\u{7ec8}\u{7aef}\u{73af}\u{5883}\u{540e}\u{91cd}\u{8bd5}\u{5378}\u{8f7d}\u{3002}': 'The terminal environment is unavailable. Restore it before trying to uninstall again.',
+  '\u{5f53}\u{524d}\u{6a21}\u{578b}\u{8fde}\u{63a5}\u{4e0d}\u{9002}\u{7528}\u{4e8e}\u{8fd9}\u{4e2a}\u{52a9}\u{624b}\u{ff0c}\u{8bf7}\u{66f4}\u{6362}\u{6a21}\u{578b}\u{8fde}\u{63a5}\u{6216}\u{52a9}\u{624b}\u{3002}': 'This model connection is incompatible with the assistant. Choose another connection or assistant.',
+  '\u{5f53}\u{524d}\u{6a21}\u{578b}\u{8fde}\u{63a5}\u{4e0d}\u{652f}\u{6301}\u{8fd9}\u{4e2a}\u{52a9}\u{624b}\u{7684}\u{5de5}\u{5177}\u{ff0c}\u{8bf7}\u{66f4}\u{6362}\u{6a21}\u{578b}\u{8fde}\u{63a5}\u{6216}\u{52a9}\u{624b}\u{3002}': 'This model connection does not support the assistant’s tools. Choose another connection or assistant.',
+  '\u{52a9}\u{624b}\u{5c1a}\u{672a}\u{5b89}\u{88c5}\u{5b8c}\u{6210}\u{ff0c}\u{8bf7}\u{5728}\u{52a9}\u{624b}\u{8bbe}\u{7f6e}\u{4e2d}\u{91cd}\u{65b0}\u{5b89}\u{88c5}\u{3002}': 'The assistant is not fully installed. Reinstall it in assistant settings.',
+  '\u{6a21}\u{578b}\u{670d}\u{52a1}\u{5546}\u{989d}\u{5ea6}\u{4e0d}\u{8db3}\u{ff0c}\u{8bf7}\u{68c0}\u{67e5}\u{8d26}\u{6237}\u{4f59}\u{989d}\u{6216}\u{914d}\u{989d}\u{540e}\u{518d}\u{8bd5}\u{3002}': 'The model provider quota is exhausted. Check your balance or quota before retrying.',
+  '\u{6a21}\u{578b}\u{670d}\u{52a1}\u{5546}\u{9650}\u{5236}\u{4e86}\u{672c}\u{6b21}\u{8bf7}\u{6c42}\u{ff0c}\u{8bf7}\u{68c0}\u{67e5}\u{989d}\u{5ea6}\u{548c}\u{8bf7}\u{6c42}\u{9891}\u{7387}\u{540e}\u{518d}\u{8bd5}\u{3002}': 'The model provider limited this request. Check your quota and request rate before retrying.',
+  '\u{6a21}\u{578b}\u{670d}\u{52a1}\u{5546}\u{9650}\u{5236}\u{4e86}\u{8bf7}\u{6c42}\u{9891}\u{7387}\u{ff0c}\u{8bf7}\u{7a0d}\u{540e}\u{518d}\u{8bd5}\u{3002}': 'The model provider is rate limiting requests. Try again later.',
+  '\u{6a21}\u{578b}\u{670d}\u{52a1}\u{5546}\u{6682}\u{65f6}\u{4e0d}\u{53ef}\u{7528}\u{ff0c}\u{8bf7}\u{7a0d}\u{540e}\u{518d}\u{8bd5}\u{6216}\u{66f4}\u{6362}\u{6a21}\u{578b}\u{8fde}\u{63a5}\u{3002}': 'The model provider is temporarily unavailable. Try later or choose another connection.',
+  '\u{6a21}\u{578b}\u{670d}\u{52a1}\u{5546}\u{62d2}\u{7edd}\u{4e86}\u{672c}\u{6b21}\u{8bf7}\u{6c42}\u{ff0c}\u{8bf7}\u{68c0}\u{67e5}\u{6a21}\u{578b}\u{53ca}\u{8bf7}\u{6c42}\u{914d}\u{7f6e}\u{3002}': 'The model provider rejected this request. Check the model and request configuration.',
+  '\u{65e0}\u{6cd5}\u{8fde}\u{63a5} Na \u{670d}\u{52a1}\u{ff0c}\u{8bf7}\u{68c0}\u{67e5}\u{7f51}\u{7edc}\u{540e}\u{91cd}\u{8bd5}\u{3002}': 'Could not connect to Na. Check your connection and try again.',
+  '\u{8fde}\u{63a5} Na \u{670d}\u{52a1}\u{8d85}\u{65f6}\u{ff0c}\u{8bf7}\u{7a0d}\u{540e}\u{91cd}\u{8bd5}\u{3002}': 'The connection to Na timed out. Try again shortly.',
+  'Na \u{5b89}\u{5168}\u{8fde}\u{63a5}\u{9a8c}\u{8bc1}\u{5931}\u{8d25}\u{ff0c}\u{8bf7}\u{68c0}\u{67e5}\u{7f51}\u{7edc}\u{548c}\u{8bbe}\u{5907}\u{65f6}\u{95f4}\u{3002}': 'Could not verify the secure connection to Na. Check your network and device time.',
+  'Na \u{8fde}\u{63a5}\u{9a8c}\u{8bc1}\u{5df2}\u{5931}\u{6548}\u{ff0c}\u{8bf7}\u{91cd}\u{65b0}\u{767b}\u{5f55}\u{6216}\u{68c0}\u{67e5}\u{8fde}\u{63a5}\u{8bbe}\u{7f6e}\u{3002}': 'The Na connection is no longer authenticated. Sign in again or check the connection settings.',
+  '\u{5f53}\u{524d}\u{8d26}\u{53f7}\u{6ca1}\u{6709}\u{6b64} Na \u{64cd}\u{4f5c}\u{7684}\u{6743}\u{9650}\u{ff0c}\u{8bf7}\u{68c0}\u{67e5}\u{8d26}\u{53f7}\u{6388}\u{6743}\u{3002}': 'Your account does not have permission for this Na action. Check its authorization.',
+  'Na \u{8fde}\u{63a5}\u{5df2}\u{53d8}\u{5316}\u{ff0c}\u{8bf7}\u{91cd}\u{65b0}\u{6253}\u{5f00}\u{6b64}\u{5bf9}\u{8bdd}\u{3002}': 'The Na connection changed. Reopen this conversation.',
+  '\u{6b64} Na \u{5bf9}\u{8bdd}\u{5c5e}\u{4e8e}\u{5176}\u{4ed6}\u{8d26}\u{53f7}\u{6216}\u{8fde}\u{63a5}\u{ff0c}\u{8bf7}\u{5207}\u{56de}\u{539f}\u{8d26}\u{53f7}\u{6216}\u{65b0}\u{5efa}\u{5bf9}\u{8bdd}\u{3002}': 'This Na conversation belongs to another account or connection. Switch back or start a new conversation.',
+  'Na \u{670d}\u{52a1}\u{6682}\u{65f6}\u{4e0d}\u{53ef}\u{7528}\u{ff0c}\u{8bf7}\u{7a0d}\u{540e}\u{91cd}\u{8bd5}\u{3002}': 'Na is temporarily unavailable. Try again later.',
+  'Na \u{8bf7}\u{6c42}\u{8fc7}\u{4e8e}\u{9891}\u{7e41}\u{ff0c}\u{8bf7}\u{7a0d}\u{540e}\u{91cd}\u{8bd5}\u{3002}': 'Na is rate limiting requests. Try again later.',
+  'Na \u{672a}\u{63a5}\u{53d7}\u{6b64}\u{8bf7}\u{6c42}\u{ff0c}\u{8bf7}\u{91cd}\u{65b0}\u{6253}\u{5f00}\u{5bf9}\u{8bdd}\u{540e}\u{91cd}\u{8bd5}\u{3002}': 'Na did not accept this request. Reopen the conversation and try again.',
+  'Na \u{8fd4}\u{56de}\u{4e86}\u{65e0}\u{6cd5}\u{8bc6}\u{522b}\u{7684}\u{54cd}\u{5e94}\u{ff0c}\u{8bf7}\u{7a0d}\u{540e}\u{91cd}\u{8bd5}\u{3002}': 'Na returned an invalid response. Try again later.',
+  '\u{5c1a}\u{672a}\u{786e}\u{8ba4} Na \u{662f}\u{5426}\u{5df2}\u{53d7}\u{7406}\u{ff0c}\u{8bf7}\u{91cd}\u{65b0}\u{6253}\u{5f00}\u{5bf9}\u{8bdd}\u{67e5}\u{770b}\u{72b6}\u{6001}\u{3002}': 'It is not yet confirmed whether Na accepted this request. Reopen the conversation to check its status.',
+  '\u{52a9}\u{624b}\u{6682}\u{65f6}\u{65e0}\u{6cd5}\u{5b8c}\u{6210}\u{64cd}\u{4f5c}\u{ff0c}\u{8bf7}\u{91cd}\u{8bd5}\u{3002}': 'The assistant could not complete this action. Please try again.',
+};
+
 
 /// Presents actionable errors without exposing transport payloads or credentials.
 /// The owning runtime still determines failure/retry; this only formats it.
 String formatAgentRuntimeErrorForUser(
   Object? error, {
-  bool english = false,
   String? fallback,
 }) {
   String? failureKind;
@@ -282,10 +206,7 @@ String formatAgentRuntimeErrorForUser(
     failureKind = (error.details as Map)['failureKind']?.toString().trim();
   }
   final raw = rawMessage?.toLowerCase() ?? '';
-  String text(String key) {
-    final message = _agentUserErrors[key]!;
-    return english ? message.en : message.zh;
-  }
+  String text(String key) => _agentUserErrors[key]!;
 
   if (failureKind == 'agent_identity_required' ||
       raw.contains('agent_identity_required:'))
@@ -339,11 +260,9 @@ String formatAgentRuntimeErrorForUser(
 
   // Errors may already have been formatted before durable projection.
   // Preserve only these exact app-owned messages, never arbitrary payloads.
-  for (final message in _agentUserErrors.values) {
-    if (rawMessage == message.zh || rawMessage == message.en) {
-      return english ? message.en : message.zh;
-    }
-  }
+  final legacyMessage = _legacyAgentUserErrors[rawMessage];
+  if (legacyMessage != null) return legacyMessage;
+  if (_agentUserErrors.containsValue(rawMessage)) return rawMessage!;
   // ACP error messages can arrive without PlatformException.details. Match
   // our transport's HTTP envelope, not arbitrary numbers in tool output.
   final httpMatch = RegExp(
@@ -363,8 +282,8 @@ String formatAgentRuntimeErrorForUser(
         raw.contains('quota_exceeded') ||
         raw.contains('quota exhausted') ||
         raw.contains('quota_exhausted') ||
-        raw.contains('额度不足') ||
-        raw.contains('余额不足'))
+        raw.contains('\u{989d}\u{5ea6}\u{4e0d}\u{8db3}') ||
+        raw.contains('\u{4f59}\u{989d}\u{4e0d}\u{8db3}'))
       return text('quota');
     if (raw.contains('rate_limit_exceeded') ||
         raw.contains('rate_limit_error')) {
@@ -864,10 +783,10 @@ class AcpAgentCatalog {
 }
 
 String _agentCatalogIdentity(AcpAgentProfile agent) {
-  if (agent.id == 'xiaowan-acp' ||
+  if (agent.id == 'clawbot-acp' ||
       agent.id.toLowerCase() == 'legacy-xiaowan-bot' ||
       agent.id.toLowerCase() == 'legacy-xiaowan-command') {
-    return 'xiaowan-acp';
+    return 'clawbot-acp';
   }
   return 'id:${agent.id}';
 }
@@ -1121,10 +1040,10 @@ class NaPersonalResponse {
   factory NaPersonalResponse.fromMap(Map<String, dynamic> value) {
     final owner = value['owner'];
     if (owner is! String || owner.isEmpty) {
-      throw StateError('Na 返回了无效的连接归属。');
+      throw StateError('Na returns an invalid connection attribution.');
     }
     final raw = value['data'];
-    if (raw is! Map) throw StateError('Na 返回了无效的资源。');
+    if (raw is! Map) throw StateError('Na returned an invalid resource.');
     return NaPersonalResponse(
       owner: owner,
       data: Map<String, dynamic>.from(raw),
@@ -1136,10 +1055,10 @@ class AgentRuntimeService {
   AgentRuntimeService._();
 
   static const MethodChannel _methodChannel = MethodChannel(
-    'cn.com.omnimind.bot/AgentRuntime',
+    'com.clawbot.ai/AgentRuntime',
   );
   static const EventChannel _eventChannel = EventChannel(
-    'cn.com.omnimind.bot/AgentRuntimeEvents',
+    'com.clawbot.ai/AgentRuntimeEvents',
   );
 
   static final StreamController<Map<String, dynamic>> _eventController =
@@ -1214,7 +1133,7 @@ class AgentRuntimeService {
     });
     final response = NaPersonalResponse.fromMap(result);
     if (owner != null && response.owner != owner) {
-      throw StateError('Na 连接已更改，请重新载入连接。');
+      throw StateError('The Na connection has been changed, please reload the connection.');
     }
     return response;
   }
@@ -1251,7 +1170,7 @@ class AgentRuntimeService {
       }),
     );
     if (owner != null && response.owner != owner) {
-      throw StateError('Na 连接已更改，请重新载入通知设置。');
+      throw StateError('The Na connection has been changed, reload the notification settings.');
     }
     return response;
   }
@@ -1682,7 +1601,7 @@ class AgentRuntimeService {
     });
   }
 
-  /// Deletes the ACP-side session while retaining OmniBot's local
+  /// Deletes the ACP-side session while retaining ClawBot's local
   /// conversation and messages. The shared runtime returns historyPreserved.
   static Future<Map<String, dynamic>> deleteSession({
     String? sessionId,

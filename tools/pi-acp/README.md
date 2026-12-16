@@ -1,4 +1,4 @@
-# Pi ACP for OmniBot
+# Pi ACP for ClawBot
 
 This adapter exposes Pi's official **1.4.0 SDK** through ACP v1 over stdio. It
 runs in the existing Android terminal environment (Node **22.19+**, bash and
@@ -35,9 +35,9 @@ and preserves previous installations and session data.
 
 The app's **Agent → Pi → Prepare** action and terminal environment's **Pi**
 package both use that catalog installer. Normal Agent switching does not
-install packages. `omnibot-pi-acp --health` terminates after checking the SDK
+install packages. `clawbot-pi-acp --health` terminates after checking the SDK
 import, version and Node runtime; it does not require model credentials.
-`omnibot-pi-acp --version` reads only the installed Pi SDK package metadata and
+`clawbot-pi-acp --version` reads only the installed Pi SDK package metadata and
 prints its version, without loading the SDK or requiring Provider configuration.
 The adapter's own version remains available in ACP `initialize` and `--health`.
 Existing installations receive this change through Pi's explicit Prepare/reinstall
@@ -45,7 +45,7 @@ action after updating the app; checking for updates does not replace the launche
 
 ## Ownership
 
-- OmniBot owns Conversation history, logical turn identity, Provider selection
+- ClawBot owns Conversation history, logical turn identity, Provider selection
   and the shared ACP reducer. This package does not create another host event
   protocol or retry a prompt.
 - One ACP session owns one Pi `AgentSession`, model registry snapshot, and MCP extension. Pi owns the
@@ -59,7 +59,7 @@ action after updating the app; checking for updates does not replace the launche
   low-level `agent_end` is not ACP completion. Errors belong to the request;
   cancellation calls Pi `abort()`, unblocks pending permissions and settles the
   same request. Agent-level and provider-level transport retries are disabled.
-- Every tool passes through ACP `session/request_permission`. OmniBot's existing
+- Every tool passes through ACP `session/request_permission`. ClawBot's existing
   selected permission policy decides whether to prompt or allow automatically.
 - Closing aborts active work, emits Pi's `session_shutdown` extension hook,
   closes MCP connections and disposes the session. It retains the session file.
@@ -67,23 +67,23 @@ action after updating the app; checking for updates does not replace the launche
 ## Configuration
 
 The Kotlin `PiConfigAdapter` writes the official `models.json` format under
-`/root/.pi/omnibot-acp`, with host identity and model defaults in
-`_meta.omnibot`. Each ACP session registers its own `omnibot` Provider through
+`/root/.pi/clawbot-acp`, with host identity and model defaults in
+`_meta.clawbot`. Each ACP session registers its own `clawbot` Provider through
 the official `ModelRuntime` API. Credentials and route identity are fixed at
 process launch; mutable model capabilities are scoped to each session.
 
 | Environment value | Purpose |
 | --- | --- |
 | `PI_CODING_AGENT_DIR` | Managed Pi state and session directory |
-| `OMNIBOT_PI_MODELS_PATH` | Host-generated `models.json` |
-| `OMNIBOT_PI_MODEL` | Explicit initial model from the shared Provider |
-| `OMNIBOT_PI_API_KEY` | Process credential or host-managed Responses relay grant |
-| `OMNIBOT_PI_HEADERS` | JSON object of resolved Provider headers |
-| `OMNIBOT_PI_PROVIDER_ID` | Expected Provider profile ID, checked against the file before startup |
-| `OMNIBOT_PI_PROVIDER_REVISION` | Expected Provider configuration revision |
-| `OMNIBOT_PI_PROVIDER_API` | Expected Pi API, such as `openai-completions` |
-| `OMNIBOT_PI_PROVIDER_BASE_URL` | Expected normalized Provider endpoint |
-| `OMNIBOT_PI_SKILL_PATHS` | Additional skill directories, separated by `:` |
+| `CLAWBOT_PI_MODELS_PATH` | Host-generated `models.json` |
+| `CLAWBOT_PI_MODEL` | Explicit initial model from the shared Provider |
+| `CLAWBOT_PI_API_KEY` | Process credential or host-managed Responses relay grant |
+| `CLAWBOT_PI_HEADERS` | JSON object of resolved Provider headers |
+| `CLAWBOT_PI_PROVIDER_ID` | Expected Provider profile ID, checked against the file before startup |
+| `CLAWBOT_PI_PROVIDER_REVISION` | Expected Provider configuration revision |
+| `CLAWBOT_PI_PROVIDER_API` | Expected Pi API, such as `openai-completions` |
+| `CLAWBOT_PI_PROVIDER_BASE_URL` | Expected normalized Provider endpoint |
+| `CLAWBOT_PI_SKILL_PATHS` | Additional skill directories, separated by `:` |
 
 Credentials and header values are kept in memory, outside model/session
 configuration files. OpenAI Chat Completions, Responses and Anthropic Messages
@@ -118,7 +118,7 @@ session, with direct tool exposure. HTTP headers and stdio environment values
 remain literal values, not Pi configuration interpolation or shell commands.
 Server names are normalized deterministically to Pi's namespace requirements.
 This does not write global `mcp.json`. The adapter advertises Streamable HTTP,
-not legacy SSE. OmniBot's MCP server retains ownership of phone permissions and
+not legacy SSE. ClawBot's MCP server retains ownership of phone permissions and
 plugin/tool capabilities.
 
 ## Supported surface and verification

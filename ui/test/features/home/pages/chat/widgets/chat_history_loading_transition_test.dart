@@ -25,14 +25,14 @@ void main() {
 
     expect(childBuilds, 0);
     expect(find.text('new conversation greeting'), findsNothing);
-    expect(find.text('OmniBot'), findsOneWidget);
+    expect(find.text('ClawBot'), findsOneWidget);
     expect(find.byType(ShaderMask), findsOneWidget);
-    final text = tester.widget<Text>(find.text('OmniBot'));
+    final text = tester.widget<Text>(find.text('ClawBot'));
     expect(text.style?.fontSize, 28);
     expect(text.style?.color, Colors.grey);
-    final labelHeight = tester.getSize(find.text('OmniBot')).height;
+    final labelHeight = tester.getSize(find.text('ClawBot')).height;
     expect(
-      tester.getCenter(find.text('OmniBot')).dy,
+      tester.getCenter(find.text('ClawBot')).dy,
       closeTo((600 - 120 - labelHeight) * 0.41 + labelHeight / 2, 0.1),
     );
     await tester.pumpWidget(const SizedBox());
@@ -62,14 +62,14 @@ void main() {
     loading.value = false;
     await tester.pump();
     expect(_contentOpacity(tester), 0);
-    expect(find.text('OmniBot'), findsOneWidget);
+    expect(find.text('ClawBot'), findsOneWidget);
     final originalState = tester.state(find.byType(_StateProbe));
 
     await tester.pump(const Duration(milliseconds: 120));
     expect(_contentOpacity(tester), greaterThan(0));
     expect(_contentOpacity(tester), lessThan(1));
     await tester.pumpAndSettle();
-    expect(find.text('OmniBot'), findsNothing);
+    expect(find.text('ClawBot'), findsNothing);
     expect(_contentOpacity(tester), 1);
 
     label.value = 'history update';
@@ -77,7 +77,7 @@ void main() {
     expect(tester.state(find.byType(_StateProbe)), same(originalState));
     expect(find.text('history update'), findsOneWidget);
     expect(_contentOpacity(tester), 1);
-    expect(find.text('OmniBot'), findsNothing);
+    expect(find.text('ClawBot'), findsNothing);
   });
 
   testWidgets('a new load immediately removes history during its fade', (
@@ -104,7 +104,7 @@ void main() {
     loading.value = true;
     await tester.pump();
     expect(find.text('history'), findsNothing);
-    expect(find.text('OmniBot'), findsOneWidget);
+    expect(find.text('ClawBot'), findsOneWidget);
     await tester.pump(const Duration(milliseconds: 300));
     expect(find.text('history'), findsNothing);
 
@@ -112,7 +112,7 @@ void main() {
     await tester.pump();
     await tester.pumpAndSettle();
     expect(find.text('history'), findsOneWidget);
-    expect(find.text('OmniBot'), findsNothing);
+    expect(find.text('ClawBot'), findsNothing);
     expect(tester.takeException(), isNull);
   });
 
@@ -134,14 +134,14 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    expect(find.text('OmniBot'), findsOneWidget);
+    expect(find.text('ClawBot'), findsOneWidget);
     expect(find.byType(ShaderMask), findsNothing);
     expect(tester.binding.hasScheduledFrame, isFalse);
 
     loading.value = false;
     await tester.pump();
     expect(find.text('history'), findsOneWidget);
-    expect(find.text('OmniBot'), findsNothing);
+    expect(find.text('ClawBot'), findsNothing);
     expect(_contentOpacity(tester), 1);
     await tester.pump();
     expect(tester.binding.hasScheduledFrame, isFalse);
@@ -180,7 +180,7 @@ void main() {
     loading.value = false;
     await tester.pump();
     expect(_contentOpacity(tester), 0);
-    expect(find.text('OmniBot'), findsOneWidget);
+    expect(find.text('ClawBot'), findsOneWidget);
 
     await tester.pump(const Duration(milliseconds: 100));
     expect(_contentOpacity(tester), 0);
@@ -191,7 +191,7 @@ void main() {
     expect(_contentOpacity(tester), greaterThan(0));
     expect(_contentOpacity(tester), lessThan(1));
     await tester.pumpAndSettle();
-    expect(find.text('OmniBot'), findsNothing);
+    expect(find.text('ClawBot'), findsNothing);
     expect(_contentOpacity(tester), 1);
   });
 
@@ -207,7 +207,7 @@ void main() {
         ),
       );
       expect(find.text('new chat'), findsOneWidget);
-      expect(find.text('OmniBot'), findsNothing);
+      expect(find.text('ClawBot'), findsNothing);
       expect(_contentOpacity(tester), 1);
       await tester.pumpAndSettle();
       expect(tester.binding.hasScheduledFrame, isFalse);

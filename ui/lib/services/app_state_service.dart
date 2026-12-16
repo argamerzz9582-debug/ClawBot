@@ -2,10 +2,10 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:ui/theme/app_theme_mode.dart';
 
-/// 应用状态服务 - 处理与Android应用状态相关的通信
+/// Application Status Services - Handling communications related to the status of Android applications
 class AppStateService {
   static const MethodChannel _channel = MethodChannel(
-    'cn.com.omnimind.bot/app_state',
+    'com.clawbot.ai/app_state',
   );
 
   static Future<Map<dynamic, dynamic>?> getPendingShareDraft() async {

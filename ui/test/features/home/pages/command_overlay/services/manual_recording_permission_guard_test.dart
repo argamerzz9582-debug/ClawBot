@@ -7,7 +7,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:ui/features/home/pages/authorize/widgets/permission_prompt_sheet.dart';
 import 'package:ui/features/home/pages/command_overlay/services/manual_recording_permission_guard.dart';
 import 'package:ui/services/special_permission.dart';
-import 'package:ui/widgets/omni_glass.dart';
+import 'package:ui/widgets/clawbot_glass.dart';
 
 class _SvgTestAssetBundle extends CachingAssetBundle {
   static final Uint8List _svgBytes = Uint8List.fromList(
@@ -81,8 +81,8 @@ void main() {
 
     await tester.pumpWidget(
       MaterialApp(
-        locale: const Locale('zh'),
-        supportedLocales: const <Locale>[Locale('zh')],
+        locale: const Locale('en'),
+        supportedLocales: const <Locale>[Locale('en')],
         localizationsDelegates: const <LocalizationsDelegate<dynamic>>[
           GlobalMaterialLocalizations.delegate,
           GlobalWidgetsLocalizations.delegate,
@@ -115,17 +115,17 @@ void main() {
       const ValueKey('manual-recording-permission-continue-button'),
     );
     expect(find.byType(PermissionPromptSheet), findsOneWidget);
-    expect(find.byType(OmniGlassPanel), findsOneWidget);
-    expect(find.text('请检查下列权限'), findsOneWidget);
-    expect(find.text('无障碍权限'), findsOneWidget);
-    expect(find.text('悬浮窗权限'), findsOneWidget);
+    expect(find.byType(ClawBotGlassPanel), findsOneWidget);
+    expect(find.text('Please check the permissions below'), findsOneWidget);
+    expect(find.text('Accessibility Permission'), findsOneWidget);
+    expect(find.text('Overlay Permission'), findsOneWidget);
     expect(tester.widget<GestureDetector>(continueButton).onTap, isNull);
 
-    await tester.tap(find.text('无障碍权限'));
+    await tester.tap(find.text('Accessibility Permission'));
     await tester.pumpAndSettle();
     expect(tester.widget<GestureDetector>(continueButton).onTap, isNull);
 
-    await tester.tap(find.text('悬浮窗权限'));
+    await tester.tap(find.text('Overlay Permission'));
     await tester.pumpAndSettle();
     expect(tester.widget<GestureDetector>(continueButton).onTap, isNotNull);
 

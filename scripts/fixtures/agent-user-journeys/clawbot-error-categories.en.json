@@ -1,0 +1,90 @@
+{
+  "name": "Provider error categories persist with exact task identity",
+  "steps": [
+    {
+      "action": "send",
+      "marker": "OOB_FAILURE_AUTH"
+    },
+    {
+      "action": "expect",
+      "text": "Failed"
+    },
+    {
+      "action": "expect",
+      "text": "Send"
+    },
+    {
+      "action": "turn-outcome",
+      "marker": "OOB_FAILURE_AUTH",
+      "expected": "error",
+      "summary": "Provider authentication failed. Check the selected Provider's key and authentication headers."
+    },
+    {
+      "action": "send",
+      "marker": "OOB_FAILURE_QUOTA"
+    },
+    {
+      "action": "expect",
+      "text": "Failed"
+    },
+    {
+      "action": "expect",
+      "text": "Send"
+    },
+    {
+      "action": "turn-outcome",
+      "marker": "OOB_FAILURE_QUOTA",
+      "expected": "error",
+      "summary": "The model provider quota is exhausted. Check your balance or quota before retrying."
+    },
+    {
+      "action": "send",
+      "marker": "OOB_FAILURE_RATE"
+    },
+    {
+      "action": "expect",
+      "text": "Failed"
+    },
+    {
+      "action": "expect",
+      "text": "Send"
+    },
+    {
+      "action": "turn-outcome",
+      "marker": "OOB_FAILURE_RATE",
+      "expected": "error",
+      "summary": "The model provider is rate limiting requests. Try again later."
+    },
+    {
+      "action": "send",
+      "marker": "OOB_FAILURE_SERVER"
+    },
+    {
+      "action": "expect",
+      "text": "Failed"
+    },
+    {
+      "action": "expect",
+      "text": "Send"
+    },
+    {
+      "action": "turn-outcome",
+      "marker": "OOB_FAILURE_SERVER",
+      "expected": "error",
+      "summary": "The model provider is temporarily unavailable. Try later or choose another connection."
+    },
+    {
+      "action": "restart"
+    },
+    {
+      "action": "expect",
+      "text": "Send"
+    },
+    {
+      "action": "turn-outcome",
+      "marker": "OOB_FAILURE_SERVER",
+      "expected": "error",
+      "summary": "The model provider is temporarily unavailable. Try later or choose another connection."
+    }
+  ]
+}

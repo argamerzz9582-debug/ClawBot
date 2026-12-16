@@ -6,13 +6,13 @@ import 'package:ui/l10n/legacy_text_localizer.dart';
 import 'package:ui/services/storage_service.dart';
 import 'package:ui/theme/app_theme.dart';
 import 'package:ui/widgets/flclash/liquid_glass.dart';
-import 'package:ui/widgets/omni_glass.dart';
+import 'package:ui/widgets/clawbot_glass.dart';
 
 void main() {
   setUp(() async {
     SharedPreferences.setMockInitialValues({});
     await StorageService.init();
-    LegacyTextLocalizer.setResolvedLocale(const Locale('zh'));
+    LegacyTextLocalizer.setResolvedLocale(const Locale('en'));
   });
   tearDown(LegacyTextLocalizer.clearResolvedLocale);
 
@@ -23,7 +23,7 @@ void main() {
         (tester) async {
           _viewport(tester);
           await _open(tester, brightness: brightness, glass: glass);
-          final pane = find.byType(OmniGlassSheet);
+          final pane = find.byType(ClawBotGlassSheet);
           final scroll = find.byType(SingleChildScrollView);
           expect(tester.getRect(pane).bottom, 844);
           expect(tester.getRect(scroll).bottom, 820);
@@ -77,7 +77,7 @@ void main() {
     );
     await tester.enterText(find.byType(TextField), '256000');
     expect(saved, isEmpty);
-    final pane = tester.getRect(find.byType(OmniGlassSheet));
+    final pane = tester.getRect(find.byType(ClawBotGlassSheet));
     await tester.tapAt(Offset(16, pane.top - 16));
     await tester.pumpAndSettle();
     expect(saved, [256000]);
@@ -98,7 +98,7 @@ void main() {
         return true;
       },
     );
-    final pane = find.byType(OmniGlassSheet);
+    final pane = find.byType(ClawBotGlassSheet);
     final scroll = find.byType(SingleChildScrollView);
     expect(tester.getRect(pane).bottom, 568);
     expect(tester.getRect(scroll).bottom, 544);
@@ -108,7 +108,7 @@ void main() {
     await tester.pump(const Duration(milliseconds: 321));
     await tester.pumpAndSettle();
     expect(saved, [64000]);
-    expect(find.text('已自动保存'), findsOneWidget);
+    expect(find.text('Auto-saved'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 }
@@ -149,7 +149,7 @@ Future<void> _open(
       home: Builder(
         builder: (context) => Scaffold(
           body: TextButton(
-            onPressed: () => showOmniGlassBottomSheet<void>(
+            onPressed: () => showClawBotGlassBottomSheet<void>(
               context: context,
               isScrollControlled: true,
               backgroundColor: Colors.transparent,

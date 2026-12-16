@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:ui/widgets/omni_adaptive_layout.dart';
+import 'package:ui/widgets/clawbot_adaptive_layout.dart';
 import 'package:ui/features/my/pages/account/account_page.dart';
 import 'package:ui/theme/theme_context.dart';
 import 'package:ui/widgets/common_app_bar.dart';
@@ -11,21 +11,18 @@ import 'package:ui/widgets/common_app_bar.dart';
 class AccountAuthPage extends StatelessWidget {
   const AccountAuthPage({super.key});
 
-  String _text(BuildContext context, String zh, String en) {
-    return Localizations.localeOf(context).languageCode == 'zh' ? zh : en;
-  }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       key: const ValueKey('standalone-account-auth-page'),
-      backgroundColor: context.omniPalette.pageBackground,
+      backgroundColor: context.clawbotPalette.pageBackground,
       appBar: CommonAppBar(
-        title: _text(context, '登录与注册', 'Sign in or register'),
+        title: 'Sign in or register',
         primary: true,
         onBackPressed: () => Navigator.of(context).maybePop(),
       ),
-      body: OmniContentWidth(
+      body: ClawBotContentWidth(
         child: AccountPage.authOnly(
           onAuthenticated: () => Navigator.of(context).pop(true),
         ),

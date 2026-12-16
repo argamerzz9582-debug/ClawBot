@@ -6,7 +6,7 @@ import 'dart:math' as math;
 import 'package:ui/widgets/flclash/popup.dart';
 import 'package:ui/widgets/flclash/liquid_glass.dart';
 import 'package:flutter/material.dart';
-import 'package:ui/widgets/omni_menu.dart';
+import 'package:ui/widgets/clawbot_menu.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:ui/features/home/pages/command_overlay/state/chat_composer_state_machine.dart';
@@ -17,7 +17,7 @@ import 'package:ui/theme/theme_context.dart';
 import 'package:ui/widgets/provider_vendor_icon.dart';
 import 'package:ui/widgets/glass_popup.dart';
 import 'package:ui/widgets/image_preview_overlay.dart';
-import 'package:ui/widgets/omni_glass.dart';
+import 'package:ui/widgets/clawbot_glass.dart';
 import 'package:ui/widgets/text_input_context_menu.dart';
 
 import 'chat_composer_surface.dart';
@@ -155,7 +155,7 @@ class ChatInputArea extends StatefulWidget {
   final VoidCallback? onLongPressOpenClaw;
   final FutureOr<void> Function()? onTerminalTap;
 
-  /// 是否使用毛玻璃效果（command_overlay 使用毛玻璃，chatbotsheet 使用白色+阴影）
+  /// Whether to use the hair glass effect (command_overlay using hair glass, chatbotsheet using white + shadow)
   final bool useFrostedGlass;
   final bool useLargeComposerStyle;
   final bool minimalComposer;
@@ -289,7 +289,7 @@ abstract class _ChatInputAreaStateBase extends State<ChatInputArea>
   late Widget _addSvg;
   late Widget _commandSvg;
 
-  // 按钮动画相关
+  // Button animation related
   final Duration _buttonAnimationDuration = const Duration(milliseconds: 200);
   final Curve _buttonAnimationCurve = Curves.easeInOut;
 
@@ -326,7 +326,7 @@ abstract class _ChatInputAreaStateBase extends State<ChatInputArea>
     super.didChangeDependencies();
     _syncComposerFlowAnimation();
     _syncKeyboardPhaseFromView();
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     _terminalSvg = SvgPicture.asset(
       _kInputTerminalIconAsset,
       colorFilter: ColorFilter.mode(palette.accentPrimary, BlendMode.srcIn),
@@ -450,7 +450,7 @@ abstract class _ChatInputAreaStateBase extends State<ChatInputArea>
         return;
       }
       final messenger = ScaffoldMessenger.maybeOf(context);
-      messenger?.showSnackBar(SnackBar(content: Text('打开终端失败: $error')));
+      messenger?.showSnackBar(SnackBar(content: Text('Open terminal failure: $error')));
     }
   }
 

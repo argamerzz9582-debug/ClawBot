@@ -17,7 +17,7 @@ class AppIconController extends StateNotifier<AppIconVariant> {
   }
 
   static final currentNotifier = ValueNotifier(AppIconVariant.sparkle);
-  static const _channel = MethodChannel('cn.com.omnimind.bot/app_state');
+  static const _channel = MethodChannel('com.clawbot.ai/app_state');
   static Future<bool>? _pendingSelection;
 
   static void syncFromStorage() {

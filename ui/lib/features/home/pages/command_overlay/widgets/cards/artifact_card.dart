@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:ui/features/home/pages/omnibot_workspace/omnibot_artifact_preview_page.dart';
-import 'package:ui/services/omnibot_resource_service.dart';
+import 'package:ui/features/home/pages/clawbot_workspace/clawbot_artifact_preview_page.dart';
+import 'package:ui/services/clawbot_resource_service.dart';
 import 'package:ui/theme/theme_context.dart';
 
 class ArtifactCard extends StatelessWidget {
@@ -10,7 +10,7 @@ class ArtifactCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     final isDark = context.isDarkTheme;
     final title = (artifact['title'] ?? artifact['fileName'] ?? 'artifact')
         .toString();
@@ -60,12 +60,12 @@ class ArtifactCard extends StatelessWidget {
             children: [
               TextButton(
                 onPressed: () => _openPreview(context),
-                child: const Text('预览'),
+                child: const Text('Preview'),
               ),
               if (path.isNotEmpty)
                 TextButton(
                   onPressed: () {
-                    OmnibotResourceService.saveToLocal(
+                    ClawBotResourceService.saveToLocal(
                       sourcePath: path,
                       fileName:
                           (artifact['fileName'] ??
@@ -75,7 +75,7 @@ class ArtifactCard extends StatelessWidget {
                       mimeType: mimeType,
                     );
                   },
-                  child: const Text('保存'),
+                  child: const Text('Save'),
                 ),
             ],
           ),
@@ -94,7 +94,7 @@ class ArtifactCard extends StatelessWidget {
     final previewKind = artifact['previewKind']?.toString();
 
     if (path.isNotEmpty) {
-      final metadata = OmnibotResourceService.describePath(
+      final metadata = ClawBotResourceService.describePath(
         path,
         uri: uri,
         title: title,
@@ -102,19 +102,19 @@ class ArtifactCard extends StatelessWidget {
         mimeType: mimeType,
         shellPath: shellPath.isEmpty ? null : shellPath,
       );
-      await showOmnibotArtifactPreviewSheet(context, metadata);
+      await showClawBotArtifactPreviewSheet(context, metadata);
       return;
     }
     if (uri == null || uri.isEmpty) {
       return;
     }
-    await OmnibotResourceService.ensureWorkspacePathsLoaded();
+    await ClawBotResourceService.ensureWorkspacePathsLoaded();
     if (!context.mounted) return;
-    final metadata = OmnibotResourceService.resolveUri(uri);
+    final metadata = ClawBotResourceService.resolveUri(uri);
     if (metadata != null) {
-      await showOmnibotArtifactPreviewSheet(context, metadata);
+      await showClawBotArtifactPreviewSheet(context, metadata);
       return;
     }
-    await OmnibotResourceService.openUri(uri);
+    await ClawBotResourceService.openUri(uri);
   }
 }

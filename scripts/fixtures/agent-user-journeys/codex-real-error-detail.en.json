@@ -43,7 +43,7 @@
     {
       "action": "send",
       "marker": "OOB_LIVE_CODEX_AFTER_DETAIL",
-      "scenario": "xiaowan-switch-reply.json",
+      "scenario": "clawbot-switch-reply.json",
       "timeoutMs": 180000
     },
     {

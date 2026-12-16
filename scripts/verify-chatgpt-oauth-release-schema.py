@@ -14,7 +14,7 @@ import tempfile
 import zipfile
 
 
-RECORD_CLASS = "cn.com.omnimind.baselib.llm.chatgpt.ChatGptRegistration"
+RECORD_CLASS = "com.clawbot.ai.baselib.llm.chatgpt.ChatGptRegistration"
 ANNOTATION_CLASS = "com.google.gson.annotations.SerializedName"
 FIELDS = {
     "clientId", "subject", "email", "accessToken", "refreshToken", "idToken",
@@ -34,7 +34,7 @@ def dex_files(apk, dex_directory):
     if dex_directory is not None:
         yield [p for p in sorted(dex_directory.iterdir()) if re.fullmatch(r"classes\d*\.dex", p.name)]
         return
-    with tempfile.TemporaryDirectory(prefix="omnibot-oauth-schema-") as directory, zipfile.ZipFile(apk) as archive:
+    with tempfile.TemporaryDirectory(prefix="clawbot-oauth-schema-") as directory, zipfile.ZipFile(apk) as archive:
         files = []
         for name in archive.namelist():
             if re.fullmatch(r"classes\d*\.dex", name):

@@ -20,7 +20,7 @@ assert.equal(cases.length, 3, 'Run AgentWebRuntimeTest to generate all three Pro
 for (const filename of cases.sort()) {
   const fixture = JSON.parse(await readFile(join(fixtureDirectory, filename), 'utf8'));
   assert.equal(fixture.environment.OPENAI_API_KEY, 'fixture-key', 'Use test fixtures only');
-  const root = await mkdtemp(join(tmpdir(), 'omnibot-opencode-web-'));
+  const root = await mkdtemp(join(tmpdir(), 'clawbot-opencode-web-'));
   const workspace = join(root, 'workspace');
   await mkdir(workspace);
   const expectedPath = fixture.protocol === 'anthropic' ? '/v1/messages'

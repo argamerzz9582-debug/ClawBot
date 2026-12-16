@@ -6,11 +6,11 @@ import 'package:ui/widgets/conversation_model_selector.dart';
 void main() {
   const officialProfile = ModelProviderProfileSummary(
     id: 'official',
-    name: 'OmniBot 官方 AI',
+    name: 'ClawBot 官方 AI',
     baseUrl: '',
     apiKey: '',
     customHeaders: <String, String>{},
-    sourceType: 'omnibot_official',
+    sourceType: 'clawbot_official',
     readOnly: true,
     ready: true,
     statusText: '',
@@ -137,7 +137,7 @@ void main() {
     );
     await tester.pumpAndSettle();
     expect(
-      tester.getTopLeft(find.text('OmniBot 官方 AI')).dy,
+      tester.getTopLeft(find.text('ClawBot 官方 AI')).dy,
       lessThan(tester.getTopLeft(find.text('Other connection')).dy),
     );
     expect(find.text('Selected model').hitTestable(), findsOneWidget);

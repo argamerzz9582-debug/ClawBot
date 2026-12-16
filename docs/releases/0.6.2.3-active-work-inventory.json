@@ -5,26 +5,26 @@
   "installed_baseline": "0.6.2.2 / 14 + preview-only patch e0bf4201f",
   "worktrees": [
     {
-      "path": "/Users/wuzewen/Projects/Omni/OpenOmniBot",
+      "path": "/Users/wuzewen/Projects/ClawBot/ClawBot",
       "head": "45d606b0752dc02e2377dcd1478136f3dd726a13",
       "branch": "refs/heads/main",
       "available": true,
       "changes": [
         {
           "state": " M",
-          "path": "app/src/main/java/cn/com/omnimind/bot/agent/conversation/AgentConversationContextCompactor.kt"
+          "path": "app/src/main/java/com/clawbot/ai/agent/conversation/AgentConversationContextCompactor.kt"
         },
         {
           "state": " M",
-          "path": "app/src/main/java/cn/com/omnimind/bot/agent/runtime/AgentOrchestrator.kt"
+          "path": "app/src/main/java/com/clawbot/ai/agent/runtime/AgentOrchestrator.kt"
         },
         {
           "state": " M",
-          "path": "app/src/test/java/cn/com/omnimind/bot/agent/AgentOrchestratorTest.kt"
+          "path": "app/src/test/java/com/clawbot/ai/agent/AgentOrchestratorTest.kt"
         },
         {
           "state": " M",
-          "path": "ui/lib/widgets/omnibot_markdown_body.dart"
+          "path": "ui/lib/widgets/clawbot_markdown_body.dart"
         },
         {
           "state": " M",
@@ -40,11 +40,11 @@
         },
         {
           "state": "??",
-          "path": "app/src/main/java/cn/com/omnimind/bot/agent/conversation/PiContextTokenEstimate.kt"
+          "path": "app/src/main/java/com/clawbot/ai/agent/conversation/PiContextTokenEstimate.kt"
         },
         {
           "state": "??",
-          "path": "app/src/test/java/cn/com/omnimind/bot/agent/PiContextTokenEstimateTest.kt"
+          "path": "app/src/test/java/com/clawbot/ai/agent/PiContextTokenEstimateTest.kt"
         },
         {
           "state": "??",
@@ -76,7 +76,7 @@
         },
         {
           "state": "??",
-          "path": "ui/test/widgets/omnibot_markdown_resource_layout_test.dart"
+          "path": "ui/test/widgets/clawbot_markdown_resource_layout_test.dart"
         }
       ],
       "generated_change_count": 0,
@@ -113,14 +113,14 @@
       "available": false
     },
     {
-      "path": "/Users/wuzewen/Projects/Omni/.codex-worktrees/oob-plugin-platform-main",
+      "path": "/Users/wuzewen/Projects/ClawBot/.codex-worktrees/oob-plugin-platform-main",
       "head": "64d502f61f4b4eb890a0b077e5e8cf0e73422981",
       "branch": "refs/heads/codex/plugin-market-pages",
       "available": true,
       "changes": [
         {
           "state": " M",
-          "path": "androidgui/src/main/java/cn/com/omnimind/androidgui/AndroidGuiEnvironment.kt"
+          "path": "androidgui/src/main/java/com/clawbot/ai/androidgui/AndroidGuiEnvironment.kt"
         },
         {
           "state": " M",
@@ -128,183 +128,183 @@
         },
         {
           "state": " M",
-          "path": "app/src/main/java/cn/com/omnimind/bot/App.kt"
+          "path": "app/src/main/java/com/clawbot/ai/App.kt"
         },
         {
           "state": " M",
-          "path": "app/src/main/java/cn/com/omnimind/bot/agent/runtime/OmniAgentExecutor.kt"
+          "path": "app/src/main/java/com/clawbot/ai/agent/runtime/ClawBotAgentExecutor.kt"
         },
         {
           "state": " M",
-          "path": "app/src/main/java/cn/com/omnimind/bot/agent/tool/AgentToolDefinitions.kt"
+          "path": "app/src/main/java/com/clawbot/ai/agent/tool/AgentToolDefinitions.kt"
         },
         {
           "state": " M",
-          "path": "app/src/main/java/cn/com/omnimind/bot/agent/tool/AgentToolRegistry.kt"
+          "path": "app/src/main/java/com/clawbot/ai/agent/tool/AgentToolRegistry.kt"
         },
         {
           "state": " M",
-          "path": "app/src/main/java/cn/com/omnimind/bot/agent/tool/AgentToolRouter.kt"
+          "path": "app/src/main/java/com/clawbot/ai/agent/tool/AgentToolRouter.kt"
         },
         {
           "state": " D",
-          "path": "app/src/main/java/cn/com/omnimind/bot/omniflow/OmniFlowAppPlatform.kt"
+          "path": "app/src/main/java/com/clawbot/ai/flow/ClawBotFlowAppPlatform.kt"
         },
         {
           "state": " D",
-          "path": "app/src/main/java/cn/com/omnimind/bot/plugin/OmniPluginContracts.kt"
+          "path": "app/src/main/java/com/clawbot/ai/plugin/ClawBotPluginContracts.kt"
         },
         {
           "state": " D",
-          "path": "app/src/main/java/cn/com/omnimind/bot/plugin/OmniPluginHost.kt"
+          "path": "app/src/main/java/com/clawbot/ai/plugin/ClawBotPluginHost.kt"
         },
         {
           "state": " D",
-          "path": "app/src/main/java/cn/com/omnimind/bot/plugin/OmniPluginPlatform.kt"
+          "path": "app/src/main/java/com/clawbot/ai/plugin/ClawBotPluginPlatform.kt"
         },
         {
           "state": " D",
-          "path": "app/src/main/java/cn/com/omnimind/bot/plugin/OmniPluginProviderRegistry.kt"
+          "path": "app/src/main/java/com/clawbot/ai/plugin/ClawBotPluginProviderRegistry.kt"
         },
         {
           "state": " D",
-          "path": "app/src/main/java/cn/com/omnimind/bot/plugin/OmniPluginSession.kt"
+          "path": "app/src/main/java/com/clawbot/ai/plugin/ClawBotPluginSession.kt"
         },
         {
           "state": " D",
-          "path": "app/src/main/java/cn/com/omnimind/bot/plugin/PluginDiscoveryToolHandler.kt"
+          "path": "app/src/main/java/com/clawbot/ai/plugin/PluginDiscoveryToolHandler.kt"
         },
         {
           "state": " D",
-          "path": "app/src/main/java/cn/com/omnimind/bot/plugin/SharedPreferencesOmniPluginStateStore.kt"
+          "path": "app/src/main/java/com/clawbot/ai/plugin/SharedPreferencesClawBotPluginStateStore.kt"
         },
         {
           "state": " D",
-          "path": "app/src/main/java/cn/com/omnimind/bot/plugin/official/OfficialOmniPluginProviders.kt"
+          "path": "app/src/main/java/com/clawbot/ai/plugin/official/OfficialClawBotPluginProviders.kt"
         },
         {
           "state": " D",
-          "path": "app/src/main/java/cn/com/omnimind/bot/plugin/official/OfficialPluginCatalog.kt"
+          "path": "app/src/main/java/com/clawbot/ai/plugin/official/OfficialPluginCatalog.kt"
         },
         {
           "state": " D",
-          "path": "app/src/main/java/cn/com/omnimind/bot/plugin/official/OfficialPluginPackageInstaller.kt"
+          "path": "app/src/main/java/com/clawbot/ai/plugin/official/OfficialPluginPackageInstaller.kt"
         },
         {
           "state": " D",
-          "path": "app/src/main/java/cn/com/omnimind/bot/plugin/official/OmniVlmLiteProvider.kt"
+          "path": "app/src/main/java/com/clawbot/ai/plugin/official/ClawBotVlmLiteProvider.kt"
         },
         {
           "state": " D",
-          "path": "app/src/main/java/cn/com/omnimind/bot/plugin/official/OmniVlmToolHandler.kt"
+          "path": "app/src/main/java/com/clawbot/ai/plugin/official/ClawBotVlmToolHandler.kt"
         },
         {
           "state": " D",
-          "path": "app/src/main/java/cn/com/omnimind/bot/runlog/MapExtensions.kt"
+          "path": "app/src/main/java/com/clawbot/ai/runlog/MapExtensions.kt"
         },
         {
           "state": " M",
-          "path": "app/src/main/java/cn/com/omnimind/bot/ui/channel/ChannelManager.kt"
+          "path": "app/src/main/java/com/clawbot/ai/ui/channel/ChannelManager.kt"
         },
         {
           "state": " D",
-          "path": "app/src/main/java/cn/com/omnimind/bot/ui/channel/PluginPlatformChannel.kt"
+          "path": "app/src/main/java/com/clawbot/ai/ui/channel/PluginPlatformChannel.kt"
         },
         {
           "state": " D",
-          "path": "app/src/test/java/cn/com/omnimind/bot/plugin/OmniPluginPlatformTest.kt"
+          "path": "app/src/test/java/com/clawbot/ai/plugin/ClawBotPluginPlatformTest.kt"
         },
         {
           "state": " D",
-          "path": "app/src/test/java/cn/com/omnimind/bot/plugin/PluginDiscoveryPayloadsTest.kt"
+          "path": "app/src/test/java/com/clawbot/ai/plugin/PluginDiscoveryPayloadsTest.kt"
         },
         {
           "state": " D",
-          "path": "app/src/test/java/cn/com/omnimind/bot/plugin/official/OfficialPluginPackageInstallerTest.kt"
+          "path": "app/src/test/java/com/clawbot/ai/plugin/official/OfficialPluginPackageInstallerTest.kt"
         },
         {
           "state": " M",
-          "path": "baselib/src/main/java/cn/com/omnimind/baselib/llm/OpenAIChatCompletionModels.kt"
+          "path": "baselib/src/main/java/com/clawbot/ai/baselib/llm/OpenAIChatCompletionModels.kt"
         },
         {
           "state": " D",
-          "path": "omniflow-android/.gitignore"
+          "path": "clawbot-flow-android/.gitignore"
         },
         {
           "state": " D",
-          "path": "omniflow-android/README.md"
+          "path": "clawbot-flow-android/README.md"
         },
         {
           "state": " D",
-          "path": "omniflow-android/build.gradle.kts"
+          "path": "clawbot-flow-android/build.gradle.kts"
         },
         {
           "state": " D",
-          "path": "omniflow-android/consumer-rules.pro"
+          "path": "clawbot-flow-android/consumer-rules.pro"
         },
         {
           "state": " D",
-          "path": "omniflow-android/proguard-rules.pro"
+          "path": "clawbot-flow-android/proguard-rules.pro"
         },
         {
           "state": " D",
-          "path": "omniflow-android/src/main/java/cn/com/omnimind/bot/omniflow/ExecutionRegistry.kt"
+          "path": "clawbot-flow-android/src/main/java/com/clawbot/ai/flow/ExecutionRegistry.kt"
         },
         {
           "state": " D",
-          "path": "omniflow-android/src/main/java/cn/com/omnimind/bot/omniflow/OmniFlow.kt"
+          "path": "clawbot-flow-android/src/main/java/com/clawbot/ai/flow/ClawBotFlow.kt"
         },
         {
           "state": " D",
-          "path": "omniflow-android/src/main/java/cn/com/omnimind/bot/omniflow/OmniFlowModelHost.kt"
+          "path": "clawbot-flow-android/src/main/java/com/clawbot/ai/flow/ClawBotFlowModelHost.kt"
         },
         {
           "state": " D",
-          "path": "omniflow-android/src/main/java/cn/com/omnimind/bot/omniflow/OmniFlowPlatform.kt"
+          "path": "clawbot-flow-android/src/main/java/com/clawbot/ai/flow/ClawBotFlowPlatform.kt"
         },
         {
           "state": " D",
-          "path": "omniflow-android/src/main/java/cn/com/omnimind/bot/omniflow/OmniFlowPythonClient.kt"
+          "path": "clawbot-flow-android/src/main/java/com/clawbot/ai/flow/ClawBotFlowPythonClient.kt"
         },
         {
           "state": " D",
-          "path": "omniflow-android/src/main/java/cn/com/omnimind/bot/omniflow/OmniFlowPythonRuntime.kt"
+          "path": "clawbot-flow-android/src/main/java/com/clawbot/ai/flow/ClawBotFlowPythonRuntime.kt"
         },
         {
           "state": " D",
-          "path": "omniflow-android/src/main/java/cn/com/omnimind/bot/omniflow/OmniFlowRuntimeBundle.kt"
+          "path": "clawbot-flow-android/src/main/java/com/clawbot/ai/flow/ClawBotFlowRuntimeBundle.kt"
         },
         {
           "state": " D",
-          "path": "omniflow-android/src/main/java/cn/com/omnimind/bot/omniflow/OmniFlowRuntimeProvider.kt"
+          "path": "clawbot-flow-android/src/main/java/com/clawbot/ai/flow/ClawBotFlowRuntimeProvider.kt"
         },
         {
           "state": " D",
-          "path": "omniflow-android/src/main/java/cn/com/omnimind/bot/omniflow/OmniFlowValues.kt"
+          "path": "clawbot-flow-android/src/main/java/com/clawbot/ai/flow/ClawBotFlowValues.kt"
         },
         {
           "state": " D",
-          "path": "omniflow-android/src/main/java/cn/com/omnimind/bot/omniflow/OmniVlmPlugin.kt"
+          "path": "clawbot-flow-android/src/main/java/com/clawbot/ai/flow/ClawBotVlmPlugin.kt"
         },
         {
           "state": " D",
-          "path": "omniflow-android/src/main/java/cn/com/omnimind/bot/omniflow/ui/ExecutionControls.kt"
+          "path": "clawbot-flow-android/src/main/java/com/clawbot/ai/flow/ui/ExecutionControls.kt"
         },
         {
           "state": " D",
-          "path": "omniflow-android/src/main/java/cn/com/omnimind/bot/omniflow/ui/ExecutionOverlay.kt"
+          "path": "clawbot-flow-android/src/main/java/com/clawbot/ai/flow/ui/ExecutionOverlay.kt"
         },
         {
           "state": " D",
-          "path": "omniflow-android/src/main/java/cn/com/omnimind/bot/omniflow/ui/ExecutionStatus.kt"
+          "path": "clawbot-flow-android/src/main/java/com/clawbot/ai/flow/ui/ExecutionStatus.kt"
         },
         {
           "state": " D",
-          "path": "omniflow-android/src/test/java/cn/com/omnimind/bot/omniflow/OmniFlowRuntimeProviderTest.kt"
+          "path": "clawbot-flow-android/src/test/java/com/clawbot/ai/flow/ClawBotFlowRuntimeProviderTest.kt"
         },
         {
           "state": " D",
-          "path": "omniflow-android/src/test/java/cn/com/omnimind/bot/omniflow/OmniVlmPluginTest.kt"
+          "path": "clawbot-flow-android/src/test/java/com/clawbot/ai/flow/ClawBotVlmPluginTest.kt"
         },
         {
           "state": " D",
@@ -312,51 +312,51 @@
         },
         {
           "state": " D",
-          "path": "plugins/omni-vlm-lite/.gitignore"
+          "path": "plugins/clawbot-flow/.gitignore"
         },
         {
           "state": " D",
-          "path": "plugins/omni-vlm-lite/README.md"
+          "path": "plugins/clawbot-flow/README.md"
         },
         {
           "state": " D",
-          "path": "plugins/omni-vlm-lite/embedded/omniflow/runtime.properties"
+          "path": "plugins/clawbot-flow/embedded/clawbot_flow/runtime.properties"
         },
         {
           "state": " D",
-          "path": "plugins/omni-vlm-lite/plugin.json"
+          "path": "plugins/clawbot-flow/plugin.json"
         },
         {
           "state": " D",
-          "path": "plugins/omni-vlm-lite/schemas/oob/README.md"
+          "path": "plugins/clawbot-flow/schemas/oob/README.md"
         },
         {
           "state": " D",
-          "path": "plugins/omni-vlm-lite/schemas/oob/omniflow_android_bridge.v2.json"
+          "path": "plugins/clawbot-flow/schemas/oob/clawbot_flow_android_bridge.v2.json"
         },
         {
           "state": " D",
-          "path": "plugins/omni-vlm-lite/schemas/oob/omniflow_canonical_run_log.v1.json"
+          "path": "plugins/clawbot-flow/schemas/oob/clawbot_flow_canonical_run_log.v1.json"
         },
         {
           "state": " D",
-          "path": "plugins/omni-vlm-lite/schemas/oob/omniflow_checker_rule.v1.json"
+          "path": "plugins/clawbot-flow/schemas/oob/clawbot_flow_checker_rule.v1.json"
         },
         {
           "state": " D",
-          "path": "plugins/omni-vlm-lite/schemas/oob/omniflow_function.v2.json"
+          "path": "plugins/clawbot-flow/schemas/oob/clawbot_flow_function.v2.json"
         },
         {
           "state": " D",
-          "path": "plugins/omni-vlm-lite/schemas/oob/oob_canonical_actions.v1.json"
+          "path": "plugins/clawbot-flow/schemas/oob/oob_canonical_actions.v1.json"
         },
         {
           "state": " D",
-          "path": "plugins/omni-vlm-lite/scripts/build-runtime.py"
+          "path": "plugins/clawbot-flow/scripts/build-runtime.py"
         },
         {
           "state": " D",
-          "path": "plugins/omni-vlm-lite/scripts/package-plugin.py"
+          "path": "plugins/clawbot-flow/scripts/package-plugin.py"
         },
         {
           "state": " M",
@@ -404,11 +404,11 @@
         },
         {
           "state": " D",
-          "path": "ui/lib/models/omni_plugin_item.dart"
+          "path": "ui/lib/models/clawbot_plugin_item.dart"
         },
         {
           "state": " D",
-          "path": "ui/lib/services/omni_plugin_service.dart"
+          "path": "ui/lib/services/clawbot_plugin_service.dart"
         },
         {
           "state": " D",
@@ -420,14 +420,14 @@
         },
         {
           "state": "??",
-          "path": "plugins/omni-vlm-lite/dist/omni-vlm-lite-1.0.0.zip"
+          "path": "plugins/clawbot-flow/dist/clawbot-flow-1.0.0.zip"
         }
       ],
       "generated_change_count": 593,
       "note": "Changes include source, tests, documents and evidence; counts are not bug counts."
     },
     {
-      "path": "/Users/wuzewen/Projects/Omni/.codex-worktrees/oob-project-main-port",
+      "path": "/Users/wuzewen/Projects/ClawBot/.codex-worktrees/oob-project-main-port",
       "head": "a97d887a29d4f1c1f803ffe7986549a618fb3aa8",
       "branch": "refs/heads/codex/oob-project-main-port",
       "available": true,
@@ -446,34 +446,34 @@
         },
         {
           "state": " M",
-          "path": "app/src/main/java/cn/com/omnimind/bot/agent/tool/AgentToolDefinitions.kt"
+          "path": "app/src/main/java/com/clawbot/ai/agent/tool/AgentToolDefinitions.kt"
         },
         {
           "state": " M",
-          "path": "app/src/main/java/cn/com/omnimind/bot/agent/tool/AgentToolRegistry.kt"
+          "path": "app/src/main/java/com/clawbot/ai/agent/tool/AgentToolRegistry.kt"
         },
         {
           "state": " M",
-          "path": "app/src/main/java/cn/com/omnimind/bot/agent/tool/handlers/WorkbenchToolHandler.kt"
+          "path": "app/src/main/java/com/clawbot/ai/agent/tool/handlers/WorkbenchToolHandler.kt"
         },
         {
           "state": " M",
-          "path": "app/src/main/java/cn/com/omnimind/bot/manager/AssistsCoreManager.kt"
+          "path": "app/src/main/java/com/clawbot/ai/manager/AssistsCoreManager.kt"
         },
         {
           "state": " M",
-          "path": "app/src/main/java/cn/com/omnimind/bot/workbench/WorkbenchRuntime.kt"
+          "path": "app/src/main/java/com/clawbot/ai/workbench/WorkbenchRuntime.kt"
         },
         {
           "state": " M",
-          "path": "app/src/test/java/cn/com/omnimind/bot/workbench/WorkbenchProjectStoreTest.kt"
+          "path": "app/src/test/java/com/clawbot/ai/workbench/WorkbenchProjectStoreTest.kt"
         }
       ],
       "generated_change_count": 0,
       "note": "Changes include source, tests, documents and evidence; counts are not bug counts."
     },
     {
-      "path": "/Users/wuzewen/Projects/Omni/.codex-worktrees/project-market-local-platform",
+      "path": "/Users/wuzewen/Projects/ClawBot/.codex-worktrees/project-market-local-platform",
       "head": "057e3f331dc67521d0f3dafb176441039341af6c",
       "branch": "refs/heads/codex/project-market-local-platform",
       "available": true,
@@ -482,7 +482,7 @@
       "note": "Changes include source, tests, documents and evidence; counts are not bug counts."
     },
     {
-      "path": "/Users/wuzewen/Projects/Omni/OpenOmniBot-integration",
+      "path": "/Users/wuzewen/Projects/ClawBot/ClawBot-integration",
       "head": "f409364ee18eac66bf88134c71189ae6e5904507",
       "branch": "refs/heads/codex/integrate-local-fixes",
       "available": true,
@@ -501,135 +501,135 @@
         },
         {
           "state": " M",
-          "path": "app/src/main/java/cn/com/omnimind/bot/agent/AgentFileReadSupport.kt"
+          "path": "app/src/main/java/com/clawbot/ai/agent/AgentFileReadSupport.kt"
         },
         {
           "state": " M",
-          "path": "app/src/main/java/cn/com/omnimind/bot/agent/AgentRuntimeErrorSupport.kt"
+          "path": "app/src/main/java/com/clawbot/ai/agent/AgentRuntimeErrorSupport.kt"
         },
         {
           "state": " M",
-          "path": "app/src/main/java/cn/com/omnimind/bot/agent/XiaowanAcpConnection.kt"
+          "path": "app/src/main/java/com/clawbot/ai/agent/ClawBotAcpConnection.kt"
         },
         {
           "state": " M",
-          "path": "app/src/main/java/cn/com/omnimind/bot/agent/conversation/AgentConversationContextCompactor.kt"
+          "path": "app/src/main/java/com/clawbot/ai/agent/conversation/AgentConversationContextCompactor.kt"
         },
         {
           "state": " M",
-          "path": "app/src/main/java/cn/com/omnimind/bot/agent/conversation/AgentConversationHistoryRepository.kt"
+          "path": "app/src/main/java/com/clawbot/ai/agent/conversation/AgentConversationHistoryRepository.kt"
         },
         {
           "state": " M",
-          "path": "app/src/main/java/cn/com/omnimind/bot/agent/conversation/AgentConversationHistorySupport.kt"
+          "path": "app/src/main/java/com/clawbot/ai/agent/conversation/AgentConversationHistorySupport.kt"
         },
         {
           "state": " M",
-          "path": "app/src/main/java/cn/com/omnimind/bot/agent/llm/AgentLlmStreamAccumulator.kt"
+          "path": "app/src/main/java/com/clawbot/ai/agent/llm/AgentLlmStreamAccumulator.kt"
         },
         {
           "state": " M",
-          "path": "app/src/main/java/cn/com/omnimind/bot/agent/runtime/AgentRuntimeManager.kt"
+          "path": "app/src/main/java/com/clawbot/ai/agent/runtime/AgentRuntimeManager.kt"
         },
         {
           "state": " M",
-          "path": "app/src/main/java/cn/com/omnimind/bot/agent/runtime/AgentSessionBindingRepository.kt"
+          "path": "app/src/main/java/com/clawbot/ai/agent/runtime/AgentSessionBindingRepository.kt"
         },
         {
           "state": " M",
-          "path": "app/src/main/java/cn/com/omnimind/bot/agent/runtime/LocalAcpRuntime.kt"
+          "path": "app/src/main/java/com/clawbot/ai/agent/runtime/LocalAcpRuntime.kt"
         },
         {
           "state": " A",
-          "path": "app/src/main/java/cn/com/omnimind/bot/agent/runtime/McpRequestTimeout.kt"
+          "path": "app/src/main/java/com/clawbot/ai/agent/runtime/McpRequestTimeout.kt"
         },
         {
           "state": " M",
-          "path": "app/src/main/java/cn/com/omnimind/bot/agent/runtime/XiaowanMcpSession.kt"
+          "path": "app/src/main/java/com/clawbot/ai/agent/runtime/ClawBotMcpSession.kt"
         },
         {
           "state": " M",
-          "path": "app/src/main/java/cn/com/omnimind/bot/agent/tool/AgentToolDefinitions.kt"
+          "path": "app/src/main/java/com/clawbot/ai/agent/tool/AgentToolDefinitions.kt"
         },
         {
           "state": " M",
-          "path": "app/src/main/java/cn/com/omnimind/bot/agent/tool/handlers/FileToolHandler.kt"
+          "path": "app/src/main/java/com/clawbot/ai/agent/tool/handlers/FileToolHandler.kt"
         },
         {
           "state": " M",
-          "path": "app/src/main/java/cn/com/omnimind/bot/agent/tool/handlers/PrivilegedToolHandler.kt"
+          "path": "app/src/main/java/com/clawbot/ai/agent/tool/handlers/PrivilegedToolHandler.kt"
         },
         {
           "state": " M",
-          "path": "app/src/main/java/cn/com/omnimind/bot/agent/tool/handlers/TerminalToolHandler.kt"
+          "path": "app/src/main/java/com/clawbot/ai/agent/tool/handlers/TerminalToolHandler.kt"
         },
         {
           "state": " M",
-          "path": "app/src/main/java/cn/com/omnimind/bot/mcp/RemoteMcpClient.kt"
+          "path": "app/src/main/java/com/clawbot/ai/mcp/RemoteMcpClient.kt"
         },
         {
           "state": " M",
-          "path": "app/src/main/java/cn/com/omnimind/bot/terminal/EmbeddedTerminalRuntime.kt"
+          "path": "app/src/main/java/com/clawbot/ai/terminal/EmbeddedTerminalRuntime.kt"
         },
         {
           "state": " M",
-          "path": "app/src/test/java/cn/com/omnimind/bot/agent/AgentConversationContextCompactorTest.kt"
+          "path": "app/src/test/java/com/clawbot/ai/agent/AgentConversationContextCompactorTest.kt"
         },
         {
           "state": " M",
-          "path": "app/src/test/java/cn/com/omnimind/bot/agent/AgentConversationHistoryRepositoryTest.kt"
+          "path": "app/src/test/java/com/clawbot/ai/agent/AgentConversationHistoryRepositoryTest.kt"
         },
         {
           "state": " M",
-          "path": "app/src/test/java/cn/com/omnimind/bot/agent/AgentConversationHistorySupportTest.kt"
+          "path": "app/src/test/java/com/clawbot/ai/agent/AgentConversationHistorySupportTest.kt"
         },
         {
           "state": " M",
-          "path": "app/src/test/java/cn/com/omnimind/bot/agent/AgentFileReadSupportTest.kt"
+          "path": "app/src/test/java/com/clawbot/ai/agent/AgentFileReadSupportTest.kt"
         },
         {
           "state": " M",
-          "path": "app/src/test/java/cn/com/omnimind/bot/agent/AgentLlmStreamAccumulatorTest.kt"
+          "path": "app/src/test/java/com/clawbot/ai/agent/AgentLlmStreamAccumulatorTest.kt"
         },
         {
           "state": " M",
-          "path": "app/src/test/java/cn/com/omnimind/bot/agent/AgentOrchestratorTest.kt"
+          "path": "app/src/test/java/com/clawbot/ai/agent/AgentOrchestratorTest.kt"
         },
         {
           "state": " M",
-          "path": "app/src/test/java/cn/com/omnimind/bot/agent/AgentRuntimeErrorSupportTest.kt"
+          "path": "app/src/test/java/com/clawbot/ai/agent/AgentRuntimeErrorSupportTest.kt"
         },
         {
           "state": " M",
-          "path": "app/src/test/java/cn/com/omnimind/bot/agent/AgentToolDefinitionsUnboundedParametersTest.kt"
+          "path": "app/src/test/java/com/clawbot/ai/agent/AgentToolDefinitionsUnboundedParametersTest.kt"
         },
         {
           "state": " M",
-          "path": "app/src/test/java/cn/com/omnimind/bot/agent/HttpAgentLlmClientTest.kt"
+          "path": "app/src/test/java/com/clawbot/ai/agent/HttpAgentLlmClientTest.kt"
         },
         {
           "state": " M",
-          "path": "app/src/test/java/cn/com/omnimind/bot/agent/XiaowanAcpPresentationBridgeTest.kt"
+          "path": "app/src/test/java/com/clawbot/ai/agent/ClawBotAcpPresentationBridgeTest.kt"
         },
         {
           "state": " M",
-          "path": "app/src/test/java/cn/com/omnimind/bot/agent/runtime/AgentRuntimeProtocolPayloadTest.kt"
+          "path": "app/src/test/java/com/clawbot/ai/agent/runtime/AgentRuntimeProtocolPayloadTest.kt"
         },
         {
           "state": " A",
-          "path": "app/src/test/java/cn/com/omnimind/bot/agent/runtime/McpRequestTimeoutTest.kt"
+          "path": "app/src/test/java/com/clawbot/ai/agent/runtime/McpRequestTimeoutTest.kt"
         },
         {
           "state": " M",
-          "path": "app/src/test/java/cn/com/omnimind/bot/mcp/RemoteMcpClientInteropTest.kt"
+          "path": "app/src/test/java/com/clawbot/ai/mcp/RemoteMcpClientInteropTest.kt"
         },
         {
           "state": " M",
-          "path": "baselib/src/main/java/cn/com/omnimind/baselib/shizuku/ShizukuCapabilityManager.kt"
+          "path": "baselib/src/main/java/com/clawbot/ai/baselib/shizuku/ShizukuCapabilityManager.kt"
         },
         {
           "state": " M",
-          "path": "baselib/src/test/java/cn/com/omnimind/baselib/account/AccountApiClientTest.kt"
+          "path": "baselib/src/test/java/com/clawbot/ai/baselib/account/AccountApiClientTest.kt"
         },
         {
           "state": " M",
@@ -661,15 +661,15 @@
         },
         {
           "state": " M",
-          "path": "scripts/assert-xiaowan-live-task.py"
+          "path": "scripts/assert-clawbot-live-task.py"
         },
         {
           "state": " M",
-          "path": "scripts/fixtures/agent-user-journeys/xiaowan-local-api-long-task.en.json"
+          "path": "scripts/fixtures/agent-user-journeys/clawbot-local-api-long-task.en.json"
         },
         {
           "state": " M",
-          "path": "scripts/fixtures/xiaowan-failure-scenarios.mjs"
+          "path": "scripts/fixtures/clawbot-failure-scenarios.mjs"
         },
         {
           "state": " M",
@@ -829,55 +829,55 @@
         },
         {
           "state": "??",
-          "path": "app/src/main/java/cn/com/omnimind/bot/agent/XiaowanPromptWorker.kt"
+          "path": "app/src/main/java/com/clawbot/ai/agent/ClawBotPromptWorker.kt"
         },
         {
           "state": "??",
-          "path": "app/src/main/java/cn/com/omnimind/bot/agent/conversation/AgentToolOutputMetadata.kt"
+          "path": "app/src/main/java/com/clawbot/ai/agent/conversation/AgentToolOutputMetadata.kt"
         },
         {
           "state": "??",
-          "path": "app/src/main/java/cn/com/omnimind/bot/agent/tool/handlers/FileContentSearch.kt"
+          "path": "app/src/main/java/com/clawbot/ai/agent/tool/handlers/FileContentSearch.kt"
         },
         {
           "state": "??",
-          "path": "app/src/main/java/cn/com/omnimind/bot/agent/tool/handlers/FileSearchTraversal.kt"
+          "path": "app/src/main/java/com/clawbot/ai/agent/tool/handlers/FileSearchTraversal.kt"
         },
         {
           "state": "??",
-          "path": "app/src/test/java/cn/com/omnimind/bot/agent/AgentToolOutputMetadataTest.kt"
+          "path": "app/src/test/java/com/clawbot/ai/agent/AgentToolOutputMetadataTest.kt"
         },
         {
           "state": "??",
-          "path": "app/src/test/java/cn/com/omnimind/bot/agent/XiaowanPromptWorkerTest.kt"
+          "path": "app/src/test/java/com/clawbot/ai/agent/ClawBotPromptWorkerTest.kt"
         },
         {
           "state": "??",
-          "path": "app/src/test/java/cn/com/omnimind/bot/agent/tool/handlers/FileContentSearchTest.kt"
+          "path": "app/src/test/java/com/clawbot/ai/agent/tool/handlers/FileContentSearchTest.kt"
         },
         {
           "state": "??",
-          "path": "app/src/test/java/cn/com/omnimind/bot/agent/tool/handlers/FileListTraversalTest.kt"
+          "path": "app/src/test/java/com/clawbot/ai/agent/tool/handlers/FileListTraversalTest.kt"
         },
         {
           "state": "??",
-          "path": "app/src/test/java/cn/com/omnimind/bot/agent/tool/handlers/FileSearchTraversalTest.kt"
+          "path": "app/src/test/java/com/clawbot/ai/agent/tool/handlers/FileSearchTraversalTest.kt"
         },
         {
           "state": "??",
-          "path": "app/src/test/java/cn/com/omnimind/bot/mcp/RemoteMcpSseCancellationTest.kt"
+          "path": "app/src/test/java/com/clawbot/ai/mcp/RemoteMcpSseCancellationTest.kt"
         },
         {
           "state": "??",
-          "path": "app/src/test/java/cn/com/omnimind/bot/terminal/PersistentSessionCommandTest.kt"
+          "path": "app/src/test/java/com/clawbot/ai/terminal/PersistentSessionCommandTest.kt"
         },
         {
           "state": "??",
-          "path": "baselib/src/main/java/cn/com/omnimind/baselib/shizuku/ShizukuServiceBinding.kt"
+          "path": "baselib/src/main/java/com/clawbot/ai/baselib/shizuku/ShizukuServiceBinding.kt"
         },
         {
           "state": "??",
-          "path": "baselib/src/test/java/cn/com/omnimind/baselib/shizuku/ShizukuServiceBindingTest.kt"
+          "path": "baselib/src/test/java/com/clawbot/ai/baselib/shizuku/ShizukuServiceBindingTest.kt"
         },
         {
           "state": "??",
@@ -1041,23 +1041,23 @@
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/cancel-request-failure-20260909/TEST-cn.com.omnimind.bot.agent.runtime.AgentRuntimeProtocolPayloadTest.xml"
+          "path": "docs/testing/artifacts/cancel-request-failure-20260909/TEST-com.clawbot.ai.agent.runtime.AgentRuntimeProtocolPayloadTest.xml"
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/cancel-request-failure-20260909/TEST-cn.com.omnimind.bot.agent.runtime.LocalAcpCancellationFailureTest.xml"
+          "path": "docs/testing/artifacts/cancel-request-failure-20260909/TEST-com.clawbot.ai.agent.runtime.LocalAcpCancellationFailureTest.xml"
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/cancel-request-failure-20260909/TEST-cn.com.omnimind.bot.agent.runtime.LocalAcpSessionCloseTest.xml"
+          "path": "docs/testing/artifacts/cancel-request-failure-20260909/TEST-com.clawbot.ai.agent.runtime.LocalAcpSessionCloseTest.xml"
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/cancel-request-failure-20260909/TEST-cn.com.omnimind.bot.agent.runtime.LocalAcpSessionDeleteTest.xml"
+          "path": "docs/testing/artifacts/cancel-request-failure-20260909/TEST-com.clawbot.ai.agent.runtime.LocalAcpSessionDeleteTest.xml"
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/cancel-request-failure-20260909/TEST-cn.com.omnimind.bot.agent.runtime.LocalAcpSessionListStateTest.xml"
+          "path": "docs/testing/artifacts/cancel-request-failure-20260909/TEST-com.clawbot.ai.agent.runtime.LocalAcpSessionListStateTest.xml"
         },
         {
           "state": "??",
@@ -1325,7 +1325,7 @@
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/codex-plan-2026-09-08/TEST-cn.com.omnimind.bot.agent.runtime.AcpSessionUpdateMapperTest.xml"
+          "path": "docs/testing/artifacts/codex-plan-2026-09-08/TEST-com.clawbot.ai.agent.runtime.AcpSessionUpdateMapperTest.xml"
         },
         {
           "state": "??",
@@ -1613,15 +1613,15 @@
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/content-search-20260909/TEST-cn.com.omnimind.bot.agent.tool.handlers.FileContentSearchTest.xml"
+          "path": "docs/testing/artifacts/content-search-20260909/TEST-com.clawbot.ai.agent.tool.handlers.FileContentSearchTest.xml"
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/content-search-20260909/TEST-cn.com.omnimind.bot.agent.tool.handlers.FileListTraversalTest.xml"
+          "path": "docs/testing/artifacts/content-search-20260909/TEST-com.clawbot.ai.agent.tool.handlers.FileListTraversalTest.xml"
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/content-search-20260909/TEST-cn.com.omnimind.bot.agent.tool.handlers.FileSearchTraversalTest.xml"
+          "path": "docs/testing/artifacts/content-search-20260909/TEST-com.clawbot.ai.agent.tool.handlers.FileSearchTraversalTest.xml"
         },
         {
           "state": "??",
@@ -2213,7 +2213,7 @@
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/dsh-sandbox-20260909-current/xiaowan-capabilities-result.json"
+          "path": "docs/testing/artifacts/dsh-sandbox-20260909-current/clawbot-capabilities-result.json"
         },
         {
           "state": "??",
@@ -2685,7 +2685,7 @@
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/http-mcp-cancel-20260909/XiaowanPromptWorkerTest-green.xml"
+          "path": "docs/testing/artifacts/http-mcp-cancel-20260909/ClawBotPromptWorkerTest-green.xml"
         },
         {
           "state": "??",
@@ -3161,303 +3161,303 @@
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/integrated-native-current-20260909/app-TEST-cn.com.omnimind.bot.agent.AcpPromptInputCompatibilityAdapterTest.xml"
+          "path": "docs/testing/artifacts/integrated-native-current-20260909/app-TEST-com.clawbot.ai.agent.AcpPromptInputCompatibilityAdapterTest.xml"
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/integrated-native-current-20260909/app-TEST-cn.com.omnimind.bot.agent.AgentContextBudgetTest.xml"
+          "path": "docs/testing/artifacts/integrated-native-current-20260909/app-TEST-com.clawbot.ai.agent.AgentContextBudgetTest.xml"
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/integrated-native-current-20260909/app-TEST-cn.com.omnimind.bot.agent.AgentContextOverflowTest.xml"
+          "path": "docs/testing/artifacts/integrated-native-current-20260909/app-TEST-com.clawbot.ai.agent.AgentContextOverflowTest.xml"
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/integrated-native-current-20260909/app-TEST-cn.com.omnimind.bot.agent.AgentConversationContextCompactorTest.xml"
+          "path": "docs/testing/artifacts/integrated-native-current-20260909/app-TEST-com.clawbot.ai.agent.AgentConversationContextCompactorTest.xml"
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/integrated-native-current-20260909/app-TEST-cn.com.omnimind.bot.agent.AgentConversationHistoryRepositoryTest.xml"
+          "path": "docs/testing/artifacts/integrated-native-current-20260909/app-TEST-com.clawbot.ai.agent.AgentConversationHistoryRepositoryTest.xml"
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/integrated-native-current-20260909/app-TEST-cn.com.omnimind.bot.agent.AgentConversationHistorySupportTest.xml"
+          "path": "docs/testing/artifacts/integrated-native-current-20260909/app-TEST-com.clawbot.ai.agent.AgentConversationHistorySupportTest.xml"
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/integrated-native-current-20260909/app-TEST-cn.com.omnimind.bot.agent.AgentConversationModePolicyTest.xml"
+          "path": "docs/testing/artifacts/integrated-native-current-20260909/app-TEST-com.clawbot.ai.agent.AgentConversationModePolicyTest.xml"
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/integrated-native-current-20260909/app-TEST-cn.com.omnimind.bot.agent.AgentEventAdapterTest.xml"
+          "path": "docs/testing/artifacts/integrated-native-current-20260909/app-TEST-com.clawbot.ai.agent.AgentEventAdapterTest.xml"
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/integrated-native-current-20260909/app-TEST-cn.com.omnimind.bot.agent.AgentFileReadSupportTest.xml"
+          "path": "docs/testing/artifacts/integrated-native-current-20260909/app-TEST-com.clawbot.ai.agent.AgentFileReadSupportTest.xml"
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/integrated-native-current-20260909/app-TEST-cn.com.omnimind.bot.agent.AgentImageAttachmentSupportTest.xml"
+          "path": "docs/testing/artifacts/integrated-native-current-20260909/app-TEST-com.clawbot.ai.agent.AgentImageAttachmentSupportTest.xml"
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/integrated-native-current-20260909/app-TEST-cn.com.omnimind.bot.agent.AgentLlmStreamAccumulatorTest.xml"
+          "path": "docs/testing/artifacts/integrated-native-current-20260909/app-TEST-com.clawbot.ai.agent.AgentLlmStreamAccumulatorTest.xml"
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/integrated-native-current-20260909/app-TEST-cn.com.omnimind.bot.agent.AgentOrchestratorTest.xml"
+          "path": "docs/testing/artifacts/integrated-native-current-20260909/app-TEST-com.clawbot.ai.agent.AgentOrchestratorTest.xml"
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/integrated-native-current-20260909/app-TEST-cn.com.omnimind.bot.agent.AgentRuntimeContextQueryTest.xml"
+          "path": "docs/testing/artifacts/integrated-native-current-20260909/app-TEST-com.clawbot.ai.agent.AgentRuntimeContextQueryTest.xml"
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/integrated-native-current-20260909/app-TEST-cn.com.omnimind.bot.agent.AgentRuntimeErrorSupportTest.xml"
+          "path": "docs/testing/artifacts/integrated-native-current-20260909/app-TEST-com.clawbot.ai.agent.AgentRuntimeErrorSupportTest.xml"
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/integrated-native-current-20260909/app-TEST-cn.com.omnimind.bot.agent.AgentSystemPromptTest.xml"
+          "path": "docs/testing/artifacts/integrated-native-current-20260909/app-TEST-com.clawbot.ai.agent.AgentSystemPromptTest.xml"
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/integrated-native-current-20260909/app-TEST-cn.com.omnimind.bot.agent.AgentToolDefinitionsSubagentTest.xml"
+          "path": "docs/testing/artifacts/integrated-native-current-20260909/app-TEST-com.clawbot.ai.agent.AgentToolDefinitionsSubagentTest.xml"
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/integrated-native-current-20260909/app-TEST-cn.com.omnimind.bot.agent.AgentToolDefinitionsUnboundedParametersTest.xml"
+          "path": "docs/testing/artifacts/integrated-native-current-20260909/app-TEST-com.clawbot.ai.agent.AgentToolDefinitionsUnboundedParametersTest.xml"
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/integrated-native-current-20260909/app-TEST-cn.com.omnimind.bot.agent.AgentToolDefinitionsVlmTest.xml"
+          "path": "docs/testing/artifacts/integrated-native-current-20260909/app-TEST-com.clawbot.ai.agent.AgentToolDefinitionsVlmTest.xml"
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/integrated-native-current-20260909/app-TEST-cn.com.omnimind.bot.agent.AgentToolOutputMetadataTest.xml"
+          "path": "docs/testing/artifacts/integrated-native-current-20260909/app-TEST-com.clawbot.ai.agent.AgentToolOutputMetadataTest.xml"
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/integrated-native-current-20260909/app-TEST-cn.com.omnimind.bot.agent.AgentWorkspaceAttachmentSupportTest.xml"
+          "path": "docs/testing/artifacts/integrated-native-current-20260909/app-TEST-com.clawbot.ai.agent.AgentWorkspaceAttachmentSupportTest.xml"
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/integrated-native-current-20260909/app-TEST-cn.com.omnimind.bot.agent.BrowserHostStoreTest.xml"
+          "path": "docs/testing/artifacts/integrated-native-current-20260909/app-TEST-com.clawbot.ai.agent.BrowserHostStoreTest.xml"
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/integrated-native-current-20260909/app-TEST-cn.com.omnimind.bot.agent.BrowserObservationScriptsTest.xml"
+          "path": "docs/testing/artifacts/integrated-native-current-20260909/app-TEST-com.clawbot.ai.agent.BrowserObservationScriptsTest.xml"
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/integrated-native-current-20260909/app-TEST-cn.com.omnimind.bot.agent.BrowserToolResultPayloadsTest.xml"
+          "path": "docs/testing/artifacts/integrated-native-current-20260909/app-TEST-com.clawbot.ai.agent.BrowserToolResultPayloadsTest.xml"
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/integrated-native-current-20260909/app-TEST-cn.com.omnimind.bot.agent.BrowserUseRequestTest.xml"
+          "path": "docs/testing/artifacts/integrated-native-current-20260909/app-TEST-com.clawbot.ai.agent.BrowserUseRequestTest.xml"
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/integrated-native-current-20260909/app-TEST-cn.com.omnimind.bot.agent.CalendarListLimitTest.xml"
+          "path": "docs/testing/artifacts/integrated-native-current-20260909/app-TEST-com.clawbot.ai.agent.CalendarListLimitTest.xml"
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/integrated-native-current-20260909/app-TEST-cn.com.omnimind.bot.agent.HttpAgentLlmClientTest.xml"
+          "path": "docs/testing/artifacts/integrated-native-current-20260909/app-TEST-com.clawbot.ai.agent.HttpAgentLlmClientTest.xml"
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/integrated-native-current-20260909/app-TEST-cn.com.omnimind.bot.agent.HttpControllerCustomHeadersTest.xml"
+          "path": "docs/testing/artifacts/integrated-native-current-20260909/app-TEST-com.clawbot.ai.agent.HttpControllerCustomHeadersTest.xml"
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/integrated-native-current-20260909/app-TEST-cn.com.omnimind.bot.agent.LongTermMemoryIndexTest.xml"
+          "path": "docs/testing/artifacts/integrated-native-current-20260909/app-TEST-com.clawbot.ai.agent.LongTermMemoryIndexTest.xml"
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/integrated-native-current-20260909/app-TEST-cn.com.omnimind.bot.agent.ManagedAcpAdapterPreparationTest.xml"
+          "path": "docs/testing/artifacts/integrated-native-current-20260909/app-TEST-com.clawbot.ai.agent.ManagedAcpAdapterPreparationTest.xml"
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/integrated-native-current-20260909/app-TEST-cn.com.omnimind.bot.agent.PlatformEmbeddingGatewayTest.xml"
+          "path": "docs/testing/artifacts/integrated-native-current-20260909/app-TEST-com.clawbot.ai.agent.PlatformEmbeddingGatewayTest.xml"
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/integrated-native-current-20260909/app-TEST-cn.com.omnimind.bot.agent.SkillRuntimeBehaviorTest.xml"
+          "path": "docs/testing/artifacts/integrated-native-current-20260909/app-TEST-com.clawbot.ai.agent.SkillRuntimeBehaviorTest.xml"
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/integrated-native-current-20260909/app-TEST-cn.com.omnimind.bot.agent.SubagentCapabilityInheritanceTest.xml"
+          "path": "docs/testing/artifacts/integrated-native-current-20260909/app-TEST-com.clawbot.ai.agent.SubagentCapabilityInheritanceTest.xml"
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/integrated-native-current-20260909/app-TEST-cn.com.omnimind.bot.agent.SubagentConcurrencyTest.xml"
+          "path": "docs/testing/artifacts/integrated-native-current-20260909/app-TEST-com.clawbot.ai.agent.SubagentConcurrencyTest.xml"
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/integrated-native-current-20260909/app-TEST-cn.com.omnimind.bot.agent.SubagentProfileRegistryTest.xml"
+          "path": "docs/testing/artifacts/integrated-native-current-20260909/app-TEST-com.clawbot.ai.agent.SubagentProfileRegistryTest.xml"
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/integrated-native-current-20260909/app-TEST-cn.com.omnimind.bot.agent.SubagentProgressTextTest.xml"
+          "path": "docs/testing/artifacts/integrated-native-current-20260909/app-TEST-com.clawbot.ai.agent.SubagentProgressTextTest.xml"
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/integrated-native-current-20260909/app-TEST-cn.com.omnimind.bot.agent.WorkspaceMemoryEmbeddingIndexTest.xml"
+          "path": "docs/testing/artifacts/integrated-native-current-20260909/app-TEST-com.clawbot.ai.agent.WorkspaceMemoryEmbeddingIndexTest.xml"
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/integrated-native-current-20260909/app-TEST-cn.com.omnimind.bot.agent.WorkspaceMemoryShortHistoryIndexTest.xml"
+          "path": "docs/testing/artifacts/integrated-native-current-20260909/app-TEST-com.clawbot.ai.agent.WorkspaceMemoryShortHistoryIndexTest.xml"
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/integrated-native-current-20260909/app-TEST-cn.com.omnimind.bot.agent.WorkspaceScheduledTaskContractTest.xml"
+          "path": "docs/testing/artifacts/integrated-native-current-20260909/app-TEST-com.clawbot.ai.agent.WorkspaceScheduledTaskContractTest.xml"
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/integrated-native-current-20260909/app-TEST-cn.com.omnimind.bot.agent.runtime.AcpAgentProfileStoreTest.xml"
+          "path": "docs/testing/artifacts/integrated-native-current-20260909/app-TEST-com.clawbot.ai.agent.runtime.AcpAgentProfileStoreTest.xml"
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/integrated-native-current-20260909/app-TEST-cn.com.omnimind.bot.agent.runtime.AgentAdapterCatalogTest.xml"
+          "path": "docs/testing/artifacts/integrated-native-current-20260909/app-TEST-com.clawbot.ai.agent.runtime.AgentAdapterCatalogTest.xml"
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/integrated-native-current-20260909/app-TEST-cn.com.omnimind.bot.agent.runtime.AgentConfigAdaptersTest.xml"
+          "path": "docs/testing/artifacts/integrated-native-current-20260909/app-TEST-com.clawbot.ai.agent.runtime.AgentConfigAdaptersTest.xml"
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/integrated-native-current-20260909/app-TEST-cn.com.omnimind.bot.agent.runtime.AgentRuntimeManagerConfigTest.xml"
+          "path": "docs/testing/artifacts/integrated-native-current-20260909/app-TEST-com.clawbot.ai.agent.runtime.AgentRuntimeManagerConfigTest.xml"
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/integrated-native-current-20260909/app-TEST-cn.com.omnimind.bot.agent.runtime.AgentRuntimeProtocolPayloadTest.xml"
+          "path": "docs/testing/artifacts/integrated-native-current-20260909/app-TEST-com.clawbot.ai.agent.runtime.AgentRuntimeProtocolPayloadTest.xml"
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/integrated-native-current-20260909/app-TEST-cn.com.omnimind.bot.agent.runtime.AgentSessionBindingMetadataTest.xml"
+          "path": "docs/testing/artifacts/integrated-native-current-20260909/app-TEST-com.clawbot.ai.agent.runtime.AgentSessionBindingMetadataTest.xml"
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/integrated-native-current-20260909/app-TEST-cn.com.omnimind.bot.agent.runtime.LocalAcpCancellationFailureTest.xml"
+          "path": "docs/testing/artifacts/integrated-native-current-20260909/app-TEST-com.clawbot.ai.agent.runtime.LocalAcpCancellationFailureTest.xml"
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/integrated-native-current-20260909/app-TEST-cn.com.omnimind.bot.agent.runtime.LocalAcpRuntimeConfigTest.xml"
+          "path": "docs/testing/artifacts/integrated-native-current-20260909/app-TEST-com.clawbot.ai.agent.runtime.LocalAcpRuntimeConfigTest.xml"
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/integrated-native-current-20260909/app-TEST-cn.com.omnimind.bot.agent.runtime.LocalAcpRuntimeInitializationTest.xml"
+          "path": "docs/testing/artifacts/integrated-native-current-20260909/app-TEST-com.clawbot.ai.agent.runtime.LocalAcpRuntimeInitializationTest.xml"
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/integrated-native-current-20260909/app-TEST-cn.com.omnimind.bot.agent.runtime.LocalAcpRuntimeTest.xml"
+          "path": "docs/testing/artifacts/integrated-native-current-20260909/app-TEST-com.clawbot.ai.agent.runtime.LocalAcpRuntimeTest.xml"
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/integrated-native-current-20260909/app-TEST-cn.com.omnimind.bot.agent.runtime.LocalAcpSessionCloseTest.xml"
+          "path": "docs/testing/artifacts/integrated-native-current-20260909/app-TEST-com.clawbot.ai.agent.runtime.LocalAcpSessionCloseTest.xml"
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/integrated-native-current-20260909/app-TEST-cn.com.omnimind.bot.agent.runtime.LocalAcpSessionDeleteTest.xml"
+          "path": "docs/testing/artifacts/integrated-native-current-20260909/app-TEST-com.clawbot.ai.agent.runtime.LocalAcpSessionDeleteTest.xml"
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/integrated-native-current-20260909/app-TEST-cn.com.omnimind.bot.agent.runtime.LocalAcpSessionListStateTest.xml"
+          "path": "docs/testing/artifacts/integrated-native-current-20260909/app-TEST-com.clawbot.ai.agent.runtime.LocalAcpSessionListStateTest.xml"
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/integrated-native-current-20260909/app-TEST-cn.com.omnimind.bot.agent.runtime.McpProcessCleanupTest.xml"
+          "path": "docs/testing/artifacts/integrated-native-current-20260909/app-TEST-com.clawbot.ai.agent.runtime.McpProcessCleanupTest.xml"
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/integrated-native-current-20260909/app-TEST-cn.com.omnimind.bot.agent.runtime.McpRequestTimeoutTest.xml"
+          "path": "docs/testing/artifacts/integrated-native-current-20260909/app-TEST-com.clawbot.ai.agent.runtime.McpRequestTimeoutTest.xml"
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/integrated-native-current-20260909/app-TEST-cn.com.omnimind.bot.agent.runtime.RemoteCodexBridgeConnectionTest.xml"
+          "path": "docs/testing/artifacts/integrated-native-current-20260909/app-TEST-com.clawbot.ai.agent.runtime.RemoteCodexBridgeConnectionTest.xml"
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/integrated-native-current-20260909/app-TEST-cn.com.omnimind.bot.agent.runtime.XiaowanAcpConnectionTest.xml"
+          "path": "docs/testing/artifacts/integrated-native-current-20260909/app-TEST-com.clawbot.ai.agent.runtime.ClawBotAcpConnectionTest.xml"
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/integrated-native-current-20260909/app-TEST-cn.com.omnimind.bot.agent.runtime.XiaowanAcpPresentationBridgeTest.xml"
+          "path": "docs/testing/artifacts/integrated-native-current-20260909/app-TEST-com.clawbot.ai.agent.runtime.ClawBotAcpPresentationBridgeTest.xml"
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/integrated-native-current-20260909/app-TEST-cn.com.omnimind.bot.agent.runtime.XiaowanPromptWorkerTest.xml"
+          "path": "docs/testing/artifacts/integrated-native-current-20260909/app-TEST-com.clawbot.ai.agent.runtime.ClawBotPromptWorkerTest.xml"
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/integrated-native-current-20260909/app-TEST-cn.com.omnimind.bot.agent.runtime.XiaowanSessionAdmissionTest.xml"
+          "path": "docs/testing/artifacts/integrated-native-current-20260909/app-TEST-com.clawbot.ai.agent.runtime.ClawBotSessionAdmissionTest.xml"
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/integrated-native-current-20260909/app-TEST-cn.com.omnimind.bot.agent.runtime.XiaowanSessionCloseCleanupTest.xml"
+          "path": "docs/testing/artifacts/integrated-native-current-20260909/app-TEST-com.clawbot.ai.agent.runtime.ClawBotSessionCloseCleanupTest.xml"
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/integrated-native-current-20260909/app-TEST-cn.com.omnimind.bot.agent.runtime.XiaowanSessionConfigTest.xml"
+          "path": "docs/testing/artifacts/integrated-native-current-20260909/app-TEST-com.clawbot.ai.agent.runtime.ClawBotSessionConfigTest.xml"
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/integrated-native-current-20260909/app-TEST-cn.com.omnimind.bot.agent.runtime.XiaowanSessionDeleteCleanupTest.xml"
+          "path": "docs/testing/artifacts/integrated-native-current-20260909/app-TEST-com.clawbot.ai.agent.runtime.ClawBotSessionDeleteCleanupTest.xml"
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/integrated-native-current-20260909/app-TEST-cn.com.omnimind.bot.agent.tool.handlers.FileContentSearchTest.xml"
+          "path": "docs/testing/artifacts/integrated-native-current-20260909/app-TEST-com.clawbot.ai.agent.tool.handlers.FileContentSearchTest.xml"
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/integrated-native-current-20260909/app-TEST-cn.com.omnimind.bot.agent.tool.handlers.FileListTraversalTest.xml"
+          "path": "docs/testing/artifacts/integrated-native-current-20260909/app-TEST-com.clawbot.ai.agent.tool.handlers.FileListTraversalTest.xml"
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/integrated-native-current-20260909/app-TEST-cn.com.omnimind.bot.agent.tool.handlers.FileSearchTraversalTest.xml"
+          "path": "docs/testing/artifacts/integrated-native-current-20260909/app-TEST-com.clawbot.ai.agent.tool.handlers.FileSearchTraversalTest.xml"
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/integrated-native-current-20260909/app-TEST-cn.com.omnimind.bot.mcp.McpFileInboxTest.xml"
+          "path": "docs/testing/artifacts/integrated-native-current-20260909/app-TEST-com.clawbot.ai.mcp.McpFileInboxTest.xml"
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/integrated-native-current-20260909/app-TEST-cn.com.omnimind.bot.mcp.RemoteMcpClientInteropTest.xml"
+          "path": "docs/testing/artifacts/integrated-native-current-20260909/app-TEST-com.clawbot.ai.mcp.RemoteMcpClientInteropTest.xml"
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/integrated-native-current-20260909/app-TEST-cn.com.omnimind.bot.mcp.RemoteMcpSseCancellationTest.xml"
+          "path": "docs/testing/artifacts/integrated-native-current-20260909/app-TEST-com.clawbot.ai.mcp.RemoteMcpSseCancellationTest.xml"
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/integrated-native-current-20260909/app-TEST-cn.com.omnimind.bot.plugin.official.agentweb.AgentWebPluginTest.xml"
+          "path": "docs/testing/artifacts/integrated-native-current-20260909/app-TEST-com.clawbot.ai.plugin.official.agentweb.AgentWebPluginTest.xml"
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/integrated-native-current-20260909/app-TEST-cn.com.omnimind.bot.plugin.official.agentweb.AgentWebRuntimeTest.xml"
+          "path": "docs/testing/artifacts/integrated-native-current-20260909/app-TEST-com.clawbot.ai.plugin.official.agentweb.AgentWebRuntimeTest.xml"
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/integrated-native-current-20260909/app-TEST-cn.com.omnimind.bot.plugin.sandbox.XiaowanChatCompletionRequestFactoryTest.xml"
+          "path": "docs/testing/artifacts/integrated-native-current-20260909/app-TEST-com.clawbot.ai.plugin.sandbox.ClawBotChatCompletionRequestFactoryTest.xml"
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/integrated-native-current-20260909/app-TEST-cn.com.omnimind.bot.terminal.EmbeddedTerminalRuntimeTest.xml"
+          "path": "docs/testing/artifacts/integrated-native-current-20260909/app-TEST-com.clawbot.ai.terminal.EmbeddedTerminalRuntimeTest.xml"
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/integrated-native-current-20260909/app-TEST-cn.com.omnimind.bot.terminal.PersistentSessionCommandTest.xml"
+          "path": "docs/testing/artifacts/integrated-native-current-20260909/app-TEST-com.clawbot.ai.terminal.PersistentSessionCommandTest.xml"
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/integrated-native-current-20260909/app-TEST-cn.com.omnimind.bot.webchat.BrowserMirrorServiceTest.xml"
+          "path": "docs/testing/artifacts/integrated-native-current-20260909/app-TEST-com.clawbot.ai.webchat.BrowserMirrorServiceTest.xml"
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/integrated-native-current-20260909/app-TEST-cn.com.omnimind.bot.webchat.RealtimeHubTest.xml"
+          "path": "docs/testing/artifacts/integrated-native-current-20260909/app-TEST-com.clawbot.ai.webchat.RealtimeHubTest.xml"
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/integrated-native-current-20260909/app-TEST-cn.com.omnimind.bot.webchat.WorkspaceFileServiceTest.xml"
+          "path": "docs/testing/artifacts/integrated-native-current-20260909/app-TEST-com.clawbot.ai.webchat.WorkspaceFileServiceTest.xml"
         },
         {
           "state": "??",
@@ -3469,7 +3469,7 @@
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/integrated-native-current-20260909/baselib-TEST-cn.com.omnimind.baselib.shizuku.ShizukuServiceBindingTest.xml"
+          "path": "docs/testing/artifacts/integrated-native-current-20260909/baselib-TEST-com.clawbot.ai.baselib.shizuku.ShizukuServiceBindingTest.xml"
         },
         {
           "state": "??",
@@ -3477,7 +3477,7 @@
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/integrated-regression-20260909/TEST-cn.com.omnimind.bot.agent.AgentOrchestratorTest.xml"
+          "path": "docs/testing/artifacts/integrated-regression-20260909/TEST-com.clawbot.ai.agent.AgentOrchestratorTest.xml"
         },
         {
           "state": "??",
@@ -3525,7 +3525,7 @@
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/legacy-mcp-cancel-20260909/XiaowanPromptWorkerTest-green.xml"
+          "path": "docs/testing/artifacts/legacy-mcp-cancel-20260909/ClawBotPromptWorkerTest-green.xml"
         },
         {
           "state": "??",
@@ -3553,23 +3553,23 @@
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/lifecycle-settings-final-20260909/TEST-cn.com.omnimind.bot.agent.runtime.XiaowanPromptWorkerTest.xml"
+          "path": "docs/testing/artifacts/lifecycle-settings-final-20260909/TEST-com.clawbot.ai.agent.runtime.ClawBotPromptWorkerTest.xml"
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/lifecycle-settings-final-20260909/TEST-cn.com.omnimind.bot.agent.runtime.XiaowanSessionAdmissionTest.xml"
+          "path": "docs/testing/artifacts/lifecycle-settings-final-20260909/TEST-com.clawbot.ai.agent.runtime.ClawBotSessionAdmissionTest.xml"
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/lifecycle-settings-final-20260909/TEST-cn.com.omnimind.bot.agent.runtime.XiaowanSessionCloseCleanupTest.xml"
+          "path": "docs/testing/artifacts/lifecycle-settings-final-20260909/TEST-com.clawbot.ai.agent.runtime.ClawBotSessionCloseCleanupTest.xml"
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/lifecycle-settings-final-20260909/TEST-cn.com.omnimind.bot.agent.runtime.XiaowanSessionConfigTest.xml"
+          "path": "docs/testing/artifacts/lifecycle-settings-final-20260909/TEST-com.clawbot.ai.agent.runtime.ClawBotSessionConfigTest.xml"
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/lifecycle-settings-final-20260909/TEST-cn.com.omnimind.bot.agent.runtime.XiaowanSessionDeleteCleanupTest.xml"
+          "path": "docs/testing/artifacts/lifecycle-settings-final-20260909/TEST-com.clawbot.ai.agent.runtime.ClawBotSessionDeleteCleanupTest.xml"
         },
         {
           "state": "??",
@@ -3585,7 +3585,7 @@
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/mcp-cleanup-20260909/XiaowanPromptWorkerTest-green.xml"
+          "path": "docs/testing/artifacts/mcp-cleanup-20260909/ClawBotPromptWorkerTest-green.xml"
         },
         {
           "state": "??",
@@ -3917,19 +3917,19 @@
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/provider-error-data-20260909/TEST-cn.com.omnimind.bot.agent.AgentRuntimeErrorSupportTest.xml"
+          "path": "docs/testing/artifacts/provider-error-data-20260909/TEST-com.clawbot.ai.agent.AgentRuntimeErrorSupportTest.xml"
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/provider-error-data-20260909/TEST-cn.com.omnimind.bot.agent.HttpAgentLlmClientTest.xml"
+          "path": "docs/testing/artifacts/provider-error-data-20260909/TEST-com.clawbot.ai.agent.HttpAgentLlmClientTest.xml"
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/provider-error-data-20260909/TEST-cn.com.omnimind.bot.agent.runtime.XiaowanAcpPresentationBridgeTest.xml"
+          "path": "docs/testing/artifacts/provider-error-data-20260909/TEST-com.clawbot.ai.agent.runtime.ClawBotAcpPresentationBridgeTest.xml"
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/provider-error-data-20260909/TEST-cn.com.omnimind.bot.agent.runtime.XiaowanPromptWorkerTest.xml"
+          "path": "docs/testing/artifacts/provider-error-data-20260909/TEST-com.clawbot.ai.agent.runtime.ClawBotPromptWorkerTest.xml"
         },
         {
           "state": "??",
@@ -4305,11 +4305,11 @@
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/provider-limit-categories-20260909/TEST-cn.com.omnimind.bot.agent.AgentRuntimeErrorSupportTest.xml"
+          "path": "docs/testing/artifacts/provider-limit-categories-20260909/TEST-com.clawbot.ai.agent.AgentRuntimeErrorSupportTest.xml"
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/provider-limit-categories-20260909/TEST-cn.com.omnimind.bot.agent.runtime.XiaowanPromptWorkerTest.xml"
+          "path": "docs/testing/artifacts/provider-limit-categories-20260909/TEST-com.clawbot.ai.agent.runtime.ClawBotPromptWorkerTest.xml"
         },
         {
           "state": "??",
@@ -4673,19 +4673,19 @@
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/session-close-cleanup-20260909/TEST-cn.com.omnimind.bot.agent.runtime.LocalAcpSessionCloseTest.xml"
+          "path": "docs/testing/artifacts/session-close-cleanup-20260909/TEST-com.clawbot.ai.agent.runtime.LocalAcpSessionCloseTest.xml"
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/session-close-cleanup-20260909/TEST-cn.com.omnimind.bot.agent.runtime.LocalAcpSessionDeleteTest.xml"
+          "path": "docs/testing/artifacts/session-close-cleanup-20260909/TEST-com.clawbot.ai.agent.runtime.LocalAcpSessionDeleteTest.xml"
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/session-close-cleanup-20260909/TEST-cn.com.omnimind.bot.agent.runtime.XiaowanAcpConnectionTest.xml"
+          "path": "docs/testing/artifacts/session-close-cleanup-20260909/TEST-com.clawbot.ai.agent.runtime.ClawBotAcpConnectionTest.xml"
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/session-close-cleanup-20260909/TEST-cn.com.omnimind.bot.agent.runtime.XiaowanSessionCloseCleanupTest.xml"
+          "path": "docs/testing/artifacts/session-close-cleanup-20260909/TEST-com.clawbot.ai.agent.runtime.ClawBotSessionCloseCleanupTest.xml"
         },
         {
           "state": "??",
@@ -4705,31 +4705,31 @@
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/session-close-failure-20260909/TEST-cn.com.omnimind.bot.agent.runtime.LocalAcpSessionCloseTest.xml"
+          "path": "docs/testing/artifacts/session-close-failure-20260909/TEST-com.clawbot.ai.agent.runtime.LocalAcpSessionCloseTest.xml"
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/session-close-failure-20260909/TEST-cn.com.omnimind.bot.agent.runtime.LocalAcpSessionDeleteTest.xml"
+          "path": "docs/testing/artifacts/session-close-failure-20260909/TEST-com.clawbot.ai.agent.runtime.LocalAcpSessionDeleteTest.xml"
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/session-close-failure-20260909/TEST-cn.com.omnimind.bot.agent.runtime.McpProcessCleanupTest.xml"
+          "path": "docs/testing/artifacts/session-close-failure-20260909/TEST-com.clawbot.ai.agent.runtime.McpProcessCleanupTest.xml"
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/session-close-failure-20260909/TEST-cn.com.omnimind.bot.agent.runtime.XiaowanAcpConnectionTest.xml"
+          "path": "docs/testing/artifacts/session-close-failure-20260909/TEST-com.clawbot.ai.agent.runtime.ClawBotAcpConnectionTest.xml"
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/session-close-failure-20260909/TEST-cn.com.omnimind.bot.agent.runtime.XiaowanSessionCloseCleanupTest.xml"
+          "path": "docs/testing/artifacts/session-close-failure-20260909/TEST-com.clawbot.ai.agent.runtime.ClawBotSessionCloseCleanupTest.xml"
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/session-close-failure-20260909/TEST-cn.com.omnimind.bot.mcp.RemoteMcpClientInteropTest.xml"
+          "path": "docs/testing/artifacts/session-close-failure-20260909/TEST-com.clawbot.ai.mcp.RemoteMcpClientInteropTest.xml"
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/session-close-failure-20260909/TEST-cn.com.omnimind.bot.mcp.RemoteMcpSseCancellationTest.xml"
+          "path": "docs/testing/artifacts/session-close-failure-20260909/TEST-com.clawbot.ai.mcp.RemoteMcpSseCancellationTest.xml"
         },
         {
           "state": "??",
@@ -4769,19 +4769,19 @@
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/session-config-admission-20260909/TEST-cn.com.omnimind.bot.agent.runtime.XiaowanAcpConnectionTest.xml"
+          "path": "docs/testing/artifacts/session-config-admission-20260909/TEST-com.clawbot.ai.agent.runtime.ClawBotAcpConnectionTest.xml"
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/session-config-admission-20260909/TEST-cn.com.omnimind.bot.agent.runtime.XiaowanSessionAdmissionTest.xml"
+          "path": "docs/testing/artifacts/session-config-admission-20260909/TEST-com.clawbot.ai.agent.runtime.ClawBotSessionAdmissionTest.xml"
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/session-config-admission-20260909/TEST-cn.com.omnimind.bot.agent.runtime.XiaowanSessionCloseCleanupTest.xml"
+          "path": "docs/testing/artifacts/session-config-admission-20260909/TEST-com.clawbot.ai.agent.runtime.ClawBotSessionCloseCleanupTest.xml"
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/session-config-admission-20260909/TEST-cn.com.omnimind.bot.agent.runtime.XiaowanSessionConfigTest.xml"
+          "path": "docs/testing/artifacts/session-config-admission-20260909/TEST-com.clawbot.ai.agent.runtime.ClawBotSessionConfigTest.xml"
         },
         {
           "state": "??",
@@ -4869,23 +4869,23 @@
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/session-delete-cleanup-20260909/TEST-cn.com.omnimind.bot.agent.runtime.LocalAcpSessionCloseTest.xml"
+          "path": "docs/testing/artifacts/session-delete-cleanup-20260909/TEST-com.clawbot.ai.agent.runtime.LocalAcpSessionCloseTest.xml"
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/session-delete-cleanup-20260909/TEST-cn.com.omnimind.bot.agent.runtime.LocalAcpSessionDeleteTest.xml"
+          "path": "docs/testing/artifacts/session-delete-cleanup-20260909/TEST-com.clawbot.ai.agent.runtime.LocalAcpSessionDeleteTest.xml"
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/session-delete-cleanup-20260909/TEST-cn.com.omnimind.bot.agent.runtime.XiaowanSessionAdmissionTest.xml"
+          "path": "docs/testing/artifacts/session-delete-cleanup-20260909/TEST-com.clawbot.ai.agent.runtime.ClawBotSessionAdmissionTest.xml"
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/session-delete-cleanup-20260909/TEST-cn.com.omnimind.bot.agent.runtime.XiaowanSessionCloseCleanupTest.xml"
+          "path": "docs/testing/artifacts/session-delete-cleanup-20260909/TEST-com.clawbot.ai.agent.runtime.ClawBotSessionCloseCleanupTest.xml"
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/session-delete-cleanup-20260909/TEST-cn.com.omnimind.bot.agent.runtime.XiaowanSessionDeleteCleanupTest.xml"
+          "path": "docs/testing/artifacts/session-delete-cleanup-20260909/TEST-com.clawbot.ai.agent.runtime.ClawBotSessionDeleteCleanupTest.xml"
         },
         {
           "state": "??",
@@ -5433,7 +5433,7 @@
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/sse-mcp-cancel-20260909/XiaowanPromptWorkerTest-green.xml"
+          "path": "docs/testing/artifacts/sse-mcp-cancel-20260909/ClawBotPromptWorkerTest-green.xml"
         },
         {
           "state": "??",
@@ -5621,15 +5621,15 @@
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/terminal-exit-20260909/TEST-cn.com.omnimind.bot.agent.runtime.XiaowanPromptWorkerTest.xml"
+          "path": "docs/testing/artifacts/terminal-exit-20260909/TEST-com.clawbot.ai.agent.runtime.ClawBotPromptWorkerTest.xml"
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/terminal-exit-20260909/TEST-cn.com.omnimind.bot.terminal.EmbeddedTerminalRuntimeTest.xml"
+          "path": "docs/testing/artifacts/terminal-exit-20260909/TEST-com.clawbot.ai.terminal.EmbeddedTerminalRuntimeTest.xml"
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/terminal-exit-20260909/TEST-cn.com.omnimind.bot.terminal.PersistentSessionCommandTest.xml"
+          "path": "docs/testing/artifacts/terminal-exit-20260909/TEST-com.clawbot.ai.terminal.PersistentSessionCommandTest.xml"
         },
         {
           "state": "??",
@@ -5817,19 +5817,19 @@
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/terminal-stop-lifecycle-20260909/TEST-cn.com.omnimind.bot.agent.runtime.LocalAcpSessionCloseTest.xml"
+          "path": "docs/testing/artifacts/terminal-stop-lifecycle-20260909/TEST-com.clawbot.ai.agent.runtime.LocalAcpSessionCloseTest.xml"
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/terminal-stop-lifecycle-20260909/TEST-cn.com.omnimind.bot.agent.runtime.LocalAcpSessionDeleteTest.xml"
+          "path": "docs/testing/artifacts/terminal-stop-lifecycle-20260909/TEST-com.clawbot.ai.agent.runtime.LocalAcpSessionDeleteTest.xml"
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/terminal-stop-lifecycle-20260909/TEST-cn.com.omnimind.bot.agent.runtime.McpProcessCleanupTest.xml"
+          "path": "docs/testing/artifacts/terminal-stop-lifecycle-20260909/TEST-com.clawbot.ai.agent.runtime.McpProcessCleanupTest.xml"
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/terminal-stop-lifecycle-20260909/TEST-cn.com.omnimind.bot.agent.runtime.XiaowanSessionCloseCleanupTest.xml"
+          "path": "docs/testing/artifacts/terminal-stop-lifecycle-20260909/TEST-com.clawbot.ai.agent.runtime.ClawBotSessionCloseCleanupTest.xml"
         },
         {
           "state": "??",
@@ -6141,27 +6141,27 @@
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/worker-registration-20260909/green-TEST-cn.com.omnimind.bot.agent.runtime.XiaowanPromptWorkerTest.xml"
+          "path": "docs/testing/artifacts/worker-registration-20260909/green-TEST-com.clawbot.ai.agent.runtime.ClawBotPromptWorkerTest.xml"
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/worker-registration-20260909/green-TEST-cn.com.omnimind.bot.agent.runtime.XiaowanSessionAdmissionTest.xml"
+          "path": "docs/testing/artifacts/worker-registration-20260909/green-TEST-com.clawbot.ai.agent.runtime.ClawBotSessionAdmissionTest.xml"
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/worker-registration-20260909/green-TEST-cn.com.omnimind.bot.agent.runtime.XiaowanSessionCloseCleanupTest.xml"
+          "path": "docs/testing/artifacts/worker-registration-20260909/green-TEST-com.clawbot.ai.agent.runtime.ClawBotSessionCloseCleanupTest.xml"
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/worker-registration-20260909/green-TEST-cn.com.omnimind.bot.agent.runtime.XiaowanSessionDeleteCleanupTest.xml"
+          "path": "docs/testing/artifacts/worker-registration-20260909/green-TEST-com.clawbot.ai.agent.runtime.ClawBotSessionDeleteCleanupTest.xml"
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/worker-registration-20260909/red-TEST-cn.com.omnimind.bot.agent.runtime.XiaowanPromptWorkerTest.xml"
+          "path": "docs/testing/artifacts/worker-registration-20260909/red-TEST-com.clawbot.ai.agent.runtime.ClawBotPromptWorkerTest.xml"
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/worker-registration-20260909/red-TEST-cn.com.omnimind.bot.agent.runtime.XiaowanSessionAdmissionTest.xml"
+          "path": "docs/testing/artifacts/worker-registration-20260909/red-TEST-com.clawbot.ai.agent.runtime.ClawBotSessionAdmissionTest.xml"
         },
         {
           "state": "??",
@@ -6169,11 +6169,11 @@
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/worker-registration-wait-20260909/TEST-cn.com.omnimind.bot.agent.runtime.XiaowanPromptWorkerTest.xml"
+          "path": "docs/testing/artifacts/worker-registration-wait-20260909/TEST-com.clawbot.ai.agent.runtime.ClawBotPromptWorkerTest.xml"
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/worker-registration-wait-20260909/TEST-cn.com.omnimind.bot.agent.runtime.XiaowanSessionAdmissionTest.xml"
+          "path": "docs/testing/artifacts/worker-registration-wait-20260909/TEST-com.clawbot.ai.agent.runtime.ClawBotSessionAdmissionTest.xml"
         },
         {
           "state": "??",
@@ -6181,235 +6181,235 @@
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/xiaowan-emulator-acceptance-2026-09-07-fixture-failure/1.png"
+          "path": "docs/testing/artifacts/clawbot-emulator-acceptance-2026-09-07-fixture-failure/1.png"
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/xiaowan-emulator-acceptance-2026-09-07-fixture-failure/2.png"
+          "path": "docs/testing/artifacts/clawbot-emulator-acceptance-2026-09-07-fixture-failure/2.png"
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/xiaowan-emulator-acceptance-2026-09-07-fixture-failure/3.png"
+          "path": "docs/testing/artifacts/clawbot-emulator-acceptance-2026-09-07-fixture-failure/3.png"
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/xiaowan-emulator-acceptance-2026-09-07-fixture-failure/4.png"
+          "path": "docs/testing/artifacts/clawbot-emulator-acceptance-2026-09-07-fixture-failure/4.png"
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/xiaowan-emulator-acceptance-2026-09-07-fixture-failure/5.png"
+          "path": "docs/testing/artifacts/clawbot-emulator-acceptance-2026-09-07-fixture-failure/5.png"
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/xiaowan-emulator-acceptance-2026-09-07-fixture-failure/provider.jsonl"
+          "path": "docs/testing/artifacts/clawbot-emulator-acceptance-2026-09-07-fixture-failure/provider.jsonl"
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/xiaowan-emulator-acceptance-2026-09-07/1.png"
+          "path": "docs/testing/artifacts/clawbot-emulator-acceptance-2026-09-07/1.png"
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/xiaowan-emulator-acceptance-2026-09-07/10.png"
+          "path": "docs/testing/artifacts/clawbot-emulator-acceptance-2026-09-07/10.png"
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/xiaowan-emulator-acceptance-2026-09-07/11.png"
+          "path": "docs/testing/artifacts/clawbot-emulator-acceptance-2026-09-07/11.png"
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/xiaowan-emulator-acceptance-2026-09-07/12.png"
+          "path": "docs/testing/artifacts/clawbot-emulator-acceptance-2026-09-07/12.png"
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/xiaowan-emulator-acceptance-2026-09-07/13.png"
+          "path": "docs/testing/artifacts/clawbot-emulator-acceptance-2026-09-07/13.png"
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/xiaowan-emulator-acceptance-2026-09-07/14.png"
+          "path": "docs/testing/artifacts/clawbot-emulator-acceptance-2026-09-07/14.png"
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/xiaowan-emulator-acceptance-2026-09-07/2.png"
+          "path": "docs/testing/artifacts/clawbot-emulator-acceptance-2026-09-07/2.png"
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/xiaowan-emulator-acceptance-2026-09-07/3.png"
+          "path": "docs/testing/artifacts/clawbot-emulator-acceptance-2026-09-07/3.png"
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/xiaowan-emulator-acceptance-2026-09-07/4.png"
+          "path": "docs/testing/artifacts/clawbot-emulator-acceptance-2026-09-07/4.png"
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/xiaowan-emulator-acceptance-2026-09-07/5.png"
+          "path": "docs/testing/artifacts/clawbot-emulator-acceptance-2026-09-07/5.png"
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/xiaowan-emulator-acceptance-2026-09-07/6.png"
+          "path": "docs/testing/artifacts/clawbot-emulator-acceptance-2026-09-07/6.png"
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/xiaowan-emulator-acceptance-2026-09-07/7.png"
+          "path": "docs/testing/artifacts/clawbot-emulator-acceptance-2026-09-07/7.png"
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/xiaowan-emulator-acceptance-2026-09-07/8.png"
+          "path": "docs/testing/artifacts/clawbot-emulator-acceptance-2026-09-07/8.png"
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/xiaowan-emulator-acceptance-2026-09-07/9.png"
+          "path": "docs/testing/artifacts/clawbot-emulator-acceptance-2026-09-07/9.png"
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/xiaowan-emulator-acceptance-2026-09-07/acceptance-summary.json"
+          "path": "docs/testing/artifacts/clawbot-emulator-acceptance-2026-09-07/acceptance-summary.json"
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/xiaowan-emulator-acceptance-2026-09-07/image-preview-complete/1.png"
+          "path": "docs/testing/artifacts/clawbot-emulator-acceptance-2026-09-07/image-preview-complete/1.png"
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/xiaowan-emulator-acceptance-2026-09-07/image-preview-complete/expanded.png"
+          "path": "docs/testing/artifacts/clawbot-emulator-acceptance-2026-09-07/image-preview-complete/expanded.png"
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/xiaowan-emulator-acceptance-2026-09-07/image-preview-complete/fullscreen.png"
+          "path": "docs/testing/artifacts/clawbot-emulator-acceptance-2026-09-07/image-preview-complete/fullscreen.png"
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/xiaowan-emulator-acceptance-2026-09-07/image-preview-complete/journey.json"
+          "path": "docs/testing/artifacts/clawbot-emulator-acceptance-2026-09-07/image-preview-complete/journey.json"
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/xiaowan-emulator-acceptance-2026-09-07/image-preview-complete/result.json"
+          "path": "docs/testing/artifacts/clawbot-emulator-acceptance-2026-09-07/image-preview-complete/result.json"
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/xiaowan-emulator-acceptance-2026-09-07/image-preview/followup.json"
+          "path": "docs/testing/artifacts/clawbot-emulator-acceptance-2026-09-07/image-preview/followup.json"
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/xiaowan-emulator-acceptance-2026-09-07/image-preview/journey.json"
+          "path": "docs/testing/artifacts/clawbot-emulator-acceptance-2026-09-07/image-preview/journey.json"
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/xiaowan-emulator-acceptance-2026-09-07/image-preview/result.json"
+          "path": "docs/testing/artifacts/clawbot-emulator-acceptance-2026-09-07/image-preview/result.json"
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/xiaowan-emulator-acceptance-2026-09-07/lifecycle.log"
+          "path": "docs/testing/artifacts/clawbot-emulator-acceptance-2026-09-07/lifecycle.log"
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/xiaowan-emulator-acceptance-2026-09-07/log-review.json"
+          "path": "docs/testing/artifacts/clawbot-emulator-acceptance-2026-09-07/log-review.json"
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/xiaowan-emulator-acceptance-2026-09-07/provider.jsonl"
+          "path": "docs/testing/artifacts/clawbot-emulator-acceptance-2026-09-07/provider.jsonl"
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/xiaowan-emulator-acceptance-2026-09-07/restart/1.png"
+          "path": "docs/testing/artifacts/clawbot-emulator-acceptance-2026-09-07/restart/1.png"
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/xiaowan-emulator-acceptance-2026-09-07/restart/2.png"
+          "path": "docs/testing/artifacts/clawbot-emulator-acceptance-2026-09-07/restart/2.png"
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/xiaowan-emulator-acceptance-2026-09-07/restart/3.png"
+          "path": "docs/testing/artifacts/clawbot-emulator-acceptance-2026-09-07/restart/3.png"
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/xiaowan-emulator-acceptance-2026-09-07/restart/journey.json"
+          "path": "docs/testing/artifacts/clawbot-emulator-acceptance-2026-09-07/restart/journey.json"
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/xiaowan-emulator-acceptance-2026-09-07/restart/result.json"
+          "path": "docs/testing/artifacts/clawbot-emulator-acceptance-2026-09-07/restart/result.json"
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/xiaowan-emulator-acceptance-2026-09-07/result.json"
+          "path": "docs/testing/artifacts/clawbot-emulator-acceptance-2026-09-07/result.json"
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/xiaowan-emulator-acceptance-2026-09-07/switch-a/1.png"
+          "path": "docs/testing/artifacts/clawbot-emulator-acceptance-2026-09-07/switch-a/1.png"
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/xiaowan-emulator-acceptance-2026-09-07/switch-a/2.png"
+          "path": "docs/testing/artifacts/clawbot-emulator-acceptance-2026-09-07/switch-a/2.png"
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/xiaowan-emulator-acceptance-2026-09-07/switch-a/journey.json"
+          "path": "docs/testing/artifacts/clawbot-emulator-acceptance-2026-09-07/switch-a/journey.json"
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/xiaowan-emulator-acceptance-2026-09-07/switch-a/result.json"
+          "path": "docs/testing/artifacts/clawbot-emulator-acceptance-2026-09-07/switch-a/result.json"
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/xiaowan-emulator-acceptance-2026-09-07/switch-b-complete/1.png"
+          "path": "docs/testing/artifacts/clawbot-emulator-acceptance-2026-09-07/switch-b-complete/1.png"
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/xiaowan-emulator-acceptance-2026-09-07/switch-b-complete/after-a-completed.png"
+          "path": "docs/testing/artifacts/clawbot-emulator-acceptance-2026-09-07/switch-b-complete/after-a-completed.png"
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/xiaowan-emulator-acceptance-2026-09-07/switch-b-complete/isolation.json"
+          "path": "docs/testing/artifacts/clawbot-emulator-acceptance-2026-09-07/switch-b-complete/isolation.json"
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/xiaowan-emulator-acceptance-2026-09-07/switch-b-complete/journey.json"
+          "path": "docs/testing/artifacts/clawbot-emulator-acceptance-2026-09-07/switch-b-complete/journey.json"
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/xiaowan-emulator-acceptance-2026-09-07/switch-b-complete/result.json"
+          "path": "docs/testing/artifacts/clawbot-emulator-acceptance-2026-09-07/switch-b-complete/result.json"
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/xiaowan-emulator-acceptance-2026-09-07/switch-b/1.png"
+          "path": "docs/testing/artifacts/clawbot-emulator-acceptance-2026-09-07/switch-b/1.png"
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/xiaowan-emulator-acceptance-2026-09-07/switch-b/interrupted-run.json"
+          "path": "docs/testing/artifacts/clawbot-emulator-acceptance-2026-09-07/switch-b/interrupted-run.json"
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/xiaowan-emulator-acceptance-2026-09-07/switch-b/journey.json"
+          "path": "docs/testing/artifacts/clawbot-emulator-acceptance-2026-09-07/switch-b/journey.json"
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/xiaowan-emulator-acceptance-2026-09-07/switch-b/unsent-draft.png"
+          "path": "docs/testing/artifacts/clawbot-emulator-acceptance-2026-09-07/switch-b/unsent-draft.png"
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/xiaowan-emulator-acceptance-2026-09-07/switch-return/1.png"
+          "path": "docs/testing/artifacts/clawbot-emulator-acceptance-2026-09-07/switch-return/1.png"
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/xiaowan-emulator-acceptance-2026-09-07/switch-return/journey.json"
+          "path": "docs/testing/artifacts/clawbot-emulator-acceptance-2026-09-07/switch-return/journey.json"
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/xiaowan-emulator-acceptance-2026-09-07/switch-return/result.json"
+          "path": "docs/testing/artifacts/clawbot-emulator-acceptance-2026-09-07/switch-return/result.json"
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/xiaowan-result-2026-09-07/after-restart.png"
+          "path": "docs/testing/artifacts/clawbot-result-2026-09-07/after-restart.png"
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/xiaowan-result-2026-09-07/completed.png"
+          "path": "docs/testing/artifacts/clawbot-result-2026-09-07/completed.png"
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/xiaowan-result-2026-09-07/files-provider.jsonl"
+          "path": "docs/testing/artifacts/clawbot-result-2026-09-07/files-provider.jsonl"
         },
         {
           "state": "??",
-          "path": "docs/testing/artifacts/xiaowan-result-2026-09-07/image-provider.log"
+          "path": "docs/testing/artifacts/clawbot-result-2026-09-07/image-provider.log"
         },
         {
           "state": "??",
@@ -6441,31 +6441,31 @@
         },
         {
           "state": "??",
-          "path": "docs/testing/xiaowan-real-api-compaction.md"
+          "path": "docs/testing/clawbot-real-api-compaction.md"
         },
         {
           "state": "??",
-          "path": "docs/testing/xiaowan-session-close-cleanup.md"
+          "path": "docs/testing/clawbot-session-close-cleanup.md"
         },
         {
           "state": "??",
-          "path": "docs/testing/xiaowan-session-config-admission.md"
+          "path": "docs/testing/clawbot-session-config-admission.md"
         },
         {
           "state": "??",
-          "path": "docs/testing/xiaowan-session-delete-cleanup.md"
+          "path": "docs/testing/clawbot-session-delete-cleanup.md"
         },
         {
           "state": "??",
-          "path": "docs/testing/xiaowan-small-file-pages.md"
+          "path": "docs/testing/clawbot-small-file-pages.md"
         },
         {
           "state": "??",
-          "path": "docs/testing/xiaowan-terminal-stop-lifecycle.md"
+          "path": "docs/testing/clawbot-terminal-stop-lifecycle.md"
         },
         {
           "state": "??",
-          "path": "docs/testing/xiaowan-worker-registration.md"
+          "path": "docs/testing/clawbot-worker-registration.md"
         },
         {
           "state": "??",
@@ -6541,7 +6541,7 @@
         },
         {
           "state": "??",
-          "path": "docs/verification/demo-20260906/xiaowan-continuation.png"
+          "path": "docs/verification/demo-20260906/clawbot-continuation.png"
         },
         {
           "state": "??",
@@ -6673,123 +6673,123 @@
         },
         {
           "state": "??",
-          "path": "scripts/fixtures/agent-user-journeys/xiaowan-close-cleanup-smoke.en.json"
+          "path": "scripts/fixtures/agent-user-journeys/clawbot-close-cleanup-smoke.en.json"
         },
         {
           "state": "??",
-          "path": "scripts/fixtures/agent-user-journeys/xiaowan-command-attachment-retention.en.json"
+          "path": "scripts/fixtures/agent-user-journeys/clawbot-command-attachment-retention.en.json"
         },
         {
           "state": "??",
-          "path": "scripts/fixtures/agent-user-journeys/xiaowan-content-search.en.json"
+          "path": "scripts/fixtures/agent-user-journeys/clawbot-content-search.en.json"
         },
         {
           "state": "??",
-          "path": "scripts/fixtures/agent-user-journeys/xiaowan-file-list-limits.en.json"
+          "path": "scripts/fixtures/agent-user-journeys/clawbot-file-list-limits.en.json"
         },
         {
           "state": "??",
-          "path": "scripts/fixtures/agent-user-journeys/xiaowan-harness-switch-draft.en.json"
+          "path": "scripts/fixtures/agent-user-journeys/clawbot-harness-switch-draft.en.json"
         },
         {
           "state": "??",
-          "path": "scripts/fixtures/agent-user-journeys/xiaowan-inband-provider-error.en.json"
+          "path": "scripts/fixtures/agent-user-journeys/clawbot-inband-provider-error.en.json"
         },
         {
           "state": "??",
-          "path": "scripts/fixtures/agent-user-journeys/xiaowan-init-attachment-cancel.en.json"
+          "path": "scripts/fixtures/agent-user-journeys/clawbot-init-attachment-cancel.en.json"
         },
         {
           "state": "??",
-          "path": "scripts/fixtures/agent-user-journeys/xiaowan-init-double-tap.en.json"
+          "path": "scripts/fixtures/agent-user-journeys/clawbot-init-double-tap.en.json"
         },
         {
           "state": "??",
-          "path": "scripts/fixtures/agent-user-journeys/xiaowan-init.en.json"
+          "path": "scripts/fixtures/agent-user-journeys/clawbot-init.en.json"
         },
         {
           "state": "??",
-          "path": "scripts/fixtures/agent-user-journeys/xiaowan-live-auto-compact-60.en.json"
+          "path": "scripts/fixtures/agent-user-journeys/clawbot-live-auto-compact-60.en.json"
         },
         {
           "state": "??",
-          "path": "scripts/fixtures/agent-user-journeys/xiaowan-live-auto-compact.en.json"
+          "path": "scripts/fixtures/agent-user-journeys/clawbot-live-auto-compact.en.json"
         },
         {
           "state": "??",
-          "path": "scripts/fixtures/agent-user-journeys/xiaowan-live-auto-resume.en.json"
+          "path": "scripts/fixtures/agent-user-journeys/clawbot-live-auto-resume.en.json"
         },
         {
           "state": "??",
-          "path": "scripts/fixtures/agent-user-journeys/xiaowan-live-permission-deny.en.json"
+          "path": "scripts/fixtures/agent-user-journeys/clawbot-live-permission-deny.en.json"
         },
         {
           "state": "??",
-          "path": "scripts/fixtures/agent-user-journeys/xiaowan-live-permission-stop-allow.en.json"
+          "path": "scripts/fixtures/agent-user-journeys/clawbot-live-permission-stop-allow.en.json"
         },
         {
           "state": "??",
-          "path": "scripts/fixtures/agent-user-journeys/xiaowan-live-scheduled-background.en.json"
+          "path": "scripts/fixtures/agent-user-journeys/clawbot-live-scheduled-background.en.json"
         },
         {
           "state": "??",
-          "path": "scripts/fixtures/agent-user-journeys/xiaowan-local-api-recovery.en.json"
+          "path": "scripts/fixtures/agent-user-journeys/clawbot-local-api-recovery.en.json"
         },
         {
           "state": "??",
-          "path": "scripts/fixtures/agent-user-journeys/xiaowan-mcp-denial-recovery.en.json"
+          "path": "scripts/fixtures/agent-user-journeys/clawbot-mcp-denial-recovery.en.json"
         },
         {
           "state": "??",
-          "path": "scripts/fixtures/agent-user-journeys/xiaowan-mcp-stop-denial-recovery.en.json"
+          "path": "scripts/fixtures/agent-user-journeys/clawbot-mcp-stop-denial-recovery.en.json"
         },
         {
           "state": "??",
-          "path": "scripts/fixtures/agent-user-journeys/xiaowan-mcp-stop-recovery.en.json"
+          "path": "scripts/fixtures/agent-user-journeys/clawbot-mcp-stop-recovery.en.json"
         },
         {
           "state": "??",
-          "path": "scripts/fixtures/agent-user-journeys/xiaowan-provider-error-data.en.json"
+          "path": "scripts/fixtures/agent-user-journeys/clawbot-provider-error-data.en.json"
         },
         {
           "state": "??",
-          "path": "scripts/fixtures/agent-user-journeys/xiaowan-provider-limit-categories.en.json"
+          "path": "scripts/fixtures/agent-user-journeys/clawbot-provider-limit-categories.en.json"
         },
         {
           "state": "??",
-          "path": "scripts/fixtures/agent-user-journeys/xiaowan-repeat-cancel-recovery.en.json"
+          "path": "scripts/fixtures/agent-user-journeys/clawbot-repeat-cancel-recovery.en.json"
         },
         {
           "state": "??",
-          "path": "scripts/fixtures/agent-user-journeys/xiaowan-selection-overlay-recovery.en.json"
+          "path": "scripts/fixtures/agent-user-journeys/clawbot-selection-overlay-recovery.en.json"
         },
         {
           "state": "??",
-          "path": "scripts/fixtures/agent-user-journeys/xiaowan-session-config-cancel.en.json"
+          "path": "scripts/fixtures/agent-user-journeys/clawbot-session-config-cancel.en.json"
         },
         {
           "state": "??",
-          "path": "scripts/fixtures/agent-user-journeys/xiaowan-session-exit.en.json"
+          "path": "scripts/fixtures/agent-user-journeys/clawbot-session-exit.en.json"
         },
         {
           "state": "??",
-          "path": "scripts/fixtures/agent-user-journeys/xiaowan-session-list-refresh.en.json"
+          "path": "scripts/fixtures/agent-user-journeys/clawbot-session-list-refresh.en.json"
         },
         {
           "state": "??",
-          "path": "scripts/fixtures/agent-user-journeys/xiaowan-small-page-body-restart.en.json"
+          "path": "scripts/fixtures/agent-user-journeys/clawbot-small-page-body-restart.en.json"
         },
         {
           "state": "??",
-          "path": "scripts/fixtures/agent-user-journeys/xiaowan-small-page-body.en.json"
+          "path": "scripts/fixtures/agent-user-journeys/clawbot-small-page-body.en.json"
         },
         {
           "state": "??",
-          "path": "scripts/fixtures/agent-user-journeys/xiaowan-terminal-child-stop.en.json"
+          "path": "scripts/fixtures/agent-user-journeys/clawbot-terminal-child-stop.en.json"
         },
         {
           "state": "??",
-          "path": "scripts/fixtures/agent-user-journeys/xiaowan-unsupported-lifecycle.en.json"
+          "path": "scripts/fixtures/agent-user-journeys/clawbot-unsupported-lifecycle.en.json"
         },
         {
           "state": "??",
@@ -6817,71 +6817,71 @@
         },
         {
           "state": "??",
-          "path": "scripts/fixtures/user-scenarios/xiaowan-content-search.json"
+          "path": "scripts/fixtures/user-scenarios/clawbot-content-search.json"
         },
         {
           "state": "??",
-          "path": "scripts/fixtures/user-scenarios/xiaowan-file-list-limits.json"
+          "path": "scripts/fixtures/user-scenarios/clawbot-file-list-limits.json"
         },
         {
           "state": "??",
-          "path": "scripts/fixtures/user-scenarios/xiaowan-list-refresh.json"
+          "path": "scripts/fixtures/user-scenarios/clawbot-list-refresh.json"
         },
         {
           "state": "??",
-          "path": "scripts/fixtures/user-scenarios/xiaowan-live-auto-compact-60.json"
+          "path": "scripts/fixtures/user-scenarios/clawbot-live-auto-compact-60.json"
         },
         {
           "state": "??",
-          "path": "scripts/fixtures/user-scenarios/xiaowan-live-auto-compact.json"
+          "path": "scripts/fixtures/user-scenarios/clawbot-live-auto-compact.json"
         },
         {
           "state": "??",
-          "path": "scripts/fixtures/user-scenarios/xiaowan-live-auto-resume.json"
+          "path": "scripts/fixtures/user-scenarios/clawbot-live-auto-resume.json"
         },
         {
           "state": "??",
-          "path": "scripts/fixtures/user-scenarios/xiaowan-live-permission.json"
+          "path": "scripts/fixtures/user-scenarios/clawbot-live-permission.json"
         },
         {
           "state": "??",
-          "path": "scripts/fixtures/user-scenarios/xiaowan-live-scheduled-file.json"
+          "path": "scripts/fixtures/user-scenarios/clawbot-live-scheduled-file.json"
         },
         {
           "state": "??",
-          "path": "scripts/fixtures/user-scenarios/xiaowan-mcp-denied.json"
+          "path": "scripts/fixtures/user-scenarios/clawbot-mcp-denied.json"
         },
         {
           "state": "??",
-          "path": "scripts/fixtures/user-scenarios/xiaowan-mcp-echo.json"
+          "path": "scripts/fixtures/user-scenarios/clawbot-mcp-echo.json"
         },
         {
           "state": "??",
-          "path": "scripts/fixtures/user-scenarios/xiaowan-mcp-wait.json"
+          "path": "scripts/fixtures/user-scenarios/clawbot-mcp-wait.json"
         },
         {
           "state": "??",
-          "path": "scripts/fixtures/user-scenarios/xiaowan-session-exit.json"
+          "path": "scripts/fixtures/user-scenarios/clawbot-session-exit.json"
         },
         {
           "state": "??",
-          "path": "scripts/fixtures/user-scenarios/xiaowan-small-page-body.json"
+          "path": "scripts/fixtures/user-scenarios/clawbot-small-page-body.json"
         },
         {
           "state": "??",
-          "path": "scripts/fixtures/user-scenarios/xiaowan-switch-reply.json"
+          "path": "scripts/fixtures/user-scenarios/clawbot-switch-reply.json"
         },
         {
           "state": "??",
-          "path": "scripts/fixtures/user-scenarios/xiaowan-terminal-child.json"
+          "path": "scripts/fixtures/user-scenarios/clawbot-terminal-child.json"
         },
         {
           "state": "??",
-          "path": "scripts/fixtures/user-scenarios/xiaowan-terminal-recovery.json"
+          "path": "scripts/fixtures/user-scenarios/clawbot-terminal-recovery.json"
         },
         {
           "state": "??",
-          "path": "scripts/fixtures/xiaowan-failure-scenarios.test.mjs"
+          "path": "scripts/fixtures/clawbot-failure-scenarios.test.mjs"
         },
         {
           "state": "??",
@@ -6932,7 +6932,7 @@
       "note": "Changes include source, tests, documents and evidence; counts are not bug counts."
     },
     {
-      "path": "/Users/wuzewen/Projects/Omni/OpenOmniBot-preview-fix",
+      "path": "/Users/wuzewen/Projects/ClawBot/ClawBot-preview-fix",
       "head": "518e8778e57fe52841a0f316a11717f06ff99ead",
       "branch": "refs/heads/codex/fix-resource-preview-0622",
       "available": true,
@@ -6941,7 +6941,7 @@
       "note": "Changes include source, tests, documents and evidence; counts are not bug counts."
     },
     {
-      "path": "/Users/wuzewen/Projects/Omni/OpenOmniBot-release-0.6.2.1",
+      "path": "/Users/wuzewen/Projects/ClawBot/ClawBot-release-0.6.2.1",
       "head": "885f1f17d14d0ea3e6e44b5c24e76a52b21e9e77",
       "branch": "refs/heads/codex/release-0.6.2.1",
       "available": true,
@@ -6950,16 +6950,16 @@
       "note": "Changes include source, tests, documents and evidence; counts are not bug counts."
     },
     {
-      "path": "/Users/wuzewen/Projects/Omni/OpenOmniBot/.codex-worktrees/oob-omniflow-simple-utg-local",
+      "path": "/Users/wuzewen/Projects/ClawBot/ClawBot/.codex-worktrees/oob-clawbot-flow-simple-utg-local",
       "head": "af8ef66d8a0f21a02910dc7538e53033054ba16b",
-      "branch": "refs/heads/codex/oob-omniflow-simple-utg-local",
+      "branch": "refs/heads/codex/oob-clawbot-flow-simple-utg-local",
       "available": true,
       "changes": [],
       "generated_change_count": 4488,
       "note": "Changes include source, tests, documents and evidence; counts are not bug counts."
     },
     {
-      "path": "/Users/wuzewen/Projects/Omni/OpenOmniBot/.codex-worktrees/oob-v05813-x86",
+      "path": "/Users/wuzewen/Projects/ClawBot/ClawBot/.codex-worktrees/oob-v05813-x86",
       "head": "4a35510c830467848a0faafff87ec69dda94fca0",
       "branch": null,
       "available": true,

@@ -3,7 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:ui/features/home/widgets/conversation_context_menu.dart';
 import 'package:ui/widgets/flclash/liquid_glass.dart';
 import 'package:ui/widgets/flclash/popup.dart';
-import 'package:ui/widgets/omni_menu.dart';
+import 'package:ui/widgets/clawbot_menu.dart';
 
 // Shared only by the companion glass tests. It uses the production route and
 // menu rows, and commits a selected action after the route is fully removed.
@@ -99,7 +99,7 @@ class ContextMenuTestHarness {
           },
           actions: [
             for (var index = 0; index < actionLabels.length; index++)
-              OmniMenuItem(
+              ClawBotMenuItem(
                 key: ValueKey('context-action-$index'),
                 label: actionLabels[index],
                 leading: const Icon(Icons.edit_outlined),
@@ -299,7 +299,7 @@ void main() {
       harness.open(actionLabels: [label]);
       await tester.pumpAndSettle();
       expect(tester.getSize(contextMenuPanel).width, width);
-      expect(tester.getSize(find.byType(OmniMenuItem)).height, 44);
+      expect(tester.getSize(find.byType(ClawBotMenuItem)).height, 44);
       harness.dismiss();
       await tester.pumpAndSettle();
     }

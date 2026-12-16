@@ -24,12 +24,12 @@ test("only a positive server id is considered persisted", () => {
 });
 
 
-test("only new product chat targets receive the explicit Xiaowan owner", () => {
-  assert.equal(createConversationDraft("normal").agentId, "xiaowan-acp");
-  assert.equal(createConversationDraft("chat_only").agentId, "xiaowan-acp");
+test("only new product chat targets receive the explicit ClawBot owner", () => {
+  assert.equal(createConversationDraft("normal").agentId, "clawbot-acp");
+  assert.equal(createConversationDraft("chat_only").agentId, "clawbot-acp");
   assert.throws(() => createConversationDraft("codex"), /agent_identity_required/);
   assert.equal(conversationAgentId({ id: 17, mode: "codex" }), undefined);
-  assert.equal(conversationAgentId({ id: 18, mode: "chat_only" }), "xiaowan-acp");
+  assert.equal(conversationAgentId({ id: 18, mode: "chat_only" }), "clawbot-acp");
   assert.equal(conversationAgentId({ id: 19, mode: "codex", agentId: "na-cloud" }), "na-cloud");
 });
 
@@ -41,6 +41,6 @@ test("native Agent payloads preserve their explicit owner and never normalize to
   assert.equal(canRunConversation(native), true);
   assert.equal(conversationAgentId({ id: 28, mode: "agent" }), undefined);
   assert.equal(normalizeConversationMode("unknown"), "codex");
-  assert.equal(canRunConversation({ id: 29, mode: "subagent", agentId: "xiaowan-acp" }), false);
+  assert.equal(canRunConversation({ id: 29, mode: "subagent", agentId: "clawbot-acp" }), false);
   assert.equal(canRunConversation({ id: 30 }), false);
 });

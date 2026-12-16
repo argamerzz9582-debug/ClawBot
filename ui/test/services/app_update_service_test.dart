@@ -7,7 +7,7 @@ import 'package:ui/services/storage_service.dart';
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  const channel = MethodChannel('cn.com.omnimind.bot/app_update');
+  const channel = MethodChannel('com.clawbot.ai/app_update');
 
   tearDown(() async {
     AppUpdateService.betaOptInNotifier.value = false;
@@ -30,7 +30,7 @@ void main() {
               'publishedAt': 2,
               'releaseUrl': 'https://example.com/release',
               'releaseNotes': 'notes',
-              'apkName': 'OpenOmniBot-v0.0.2.apk',
+              'apkName': 'ClawBot-v0.0.2.apk',
               'apkDownloadUrl': 'https://example.com/app.apk',
               'cloudServicePolicyKnown': true,
               'cloudServicePolicyEnabled': true,
@@ -84,7 +84,7 @@ void main() {
               'publishedAt': 4,
               'releaseUrl': 'https://example.com/release',
               'releaseNotes': 'beta notes',
-              'apkName': 'OpenOmniBot-v1.6.1.2.apk',
+              'apkName': 'ClawBot-v1.6.1.2.apk',
               'apkDownloadUrl': 'https://example.com/app.apk',
             };
           }
@@ -115,9 +115,9 @@ void main() {
                 'publishedAt': 6,
                 'releaseUrl': 'https://example.com/release',
                 'releaseNotes': 'stable notes',
-                'apkName': 'OpenOmniBot-v1.6.2.apk',
+                'apkName': 'ClawBot-v1.6.2.apk',
                 'apkDownloadUrl':
-                    'https://github.com/omnimind-ai/OpenOmniBot/releases/download/v1.6.2/OpenOmniBot-v1.6.2.apk',
+                    'https://github.com/argamerzz9582-debug/ClawBot/releases/download/v1.6.2/OpenOmniBot-v1.6.2.apk',
               };
             }
             return null;
@@ -148,7 +148,7 @@ void main() {
       publishedAt: 2,
       releaseUrl: 'https://example.com/release',
       releaseNotes: 'notes',
-      apkName: 'OpenOmniBot-v0.0.3.apk',
+      apkName: 'ClawBot-v0.0.3.apk',
       apkDownloadUrl: 'https://example.com/app.apk',
     );
 
@@ -167,7 +167,7 @@ void main() {
           publishedAt: 2,
           releaseUrl: 'https://example.com/release',
           releaseNotes: 'notes',
-          apkName: 'OpenOmniBot-v0.0.4.apk',
+          apkName: 'ClawBot-v0.0.4.apk',
           apkDownloadUrl: 'https://example.com/app.apk',
         ),
       ),

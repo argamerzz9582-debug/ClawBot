@@ -69,7 +69,7 @@ class TokenUsageSummary {
 
 /// Chart display DTOs only; the host owns history reads and aggregation.
 class UsageStatisticsService {
-  static const _channel = MethodChannel('cn.com.omnimind.bot/AssistCoreEvent');
+  static const _channel = MethodChannel('com.clawbot.ai/AssistCoreEvent');
 
   static Future<ConversationActivitySummary> getConversationActivity({
     required DateTime startDate,

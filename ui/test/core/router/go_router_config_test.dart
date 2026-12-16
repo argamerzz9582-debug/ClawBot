@@ -34,7 +34,7 @@ void main() {
     expect(routeNames, contains('home/chat'));
     expect(routeNames, contains('home/home'));
     expect(routeNames, contains('welcome/choice'));
-    expect(routeNames, contains('task/omniflow'));
+    expect(routeNames, contains('task/clawbot_flow'));
     expect(routeNames, contains('task/run_logs'));
     expect(routeNames, contains('home/first_use_tutorial/setup'));
     expect(routeNames, isNot(contains('home/first_use_tutorial')));

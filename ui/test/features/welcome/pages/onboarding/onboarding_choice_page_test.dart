@@ -17,10 +17,10 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   const terminalChannel = MethodChannel(
-    'cn.com.omnimind.bot/SpecialPermissionEvent',
+    'com.clawbot.ai/SpecialPermissionEvent',
   );
-  const assistsChannel = MethodChannel('cn.com.omnimind.bot/AssistCoreEvent');
-  const accountChannel = MethodChannel('cn.com.omnimind.bot/account');
+  const assistsChannel = MethodChannel('com.clawbot.ai/AssistCoreEvent');
+  const accountChannel = MethodChannel('com.clawbot.ai/account');
   late List<String> terminalCalls;
   late bool accountSignedIn;
   late int loginCalls;
@@ -53,7 +53,7 @@ void main() {
     return MaterialApp(
       theme: AppTheme.lightTheme,
       darkTheme: AppTheme.darkTheme,
-      locale: const Locale('zh'),
+      locale: const Locale('en'),
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
       home: const OnboardingChoicePage(),
@@ -74,7 +74,7 @@ void main() {
 
   Future<void> openPermissionsPage(WidgetTester tester) async {
     await tester.pumpAndSettle();
-    expect(find.text('开启应用权限'), findsOneWidget);
+    expect(find.text('Enable app permissions'), findsOneWidget);
   }
 
   Future<void> openProviderPage(WidgetTester tester) async {
@@ -205,7 +205,7 @@ void main() {
       await tester.pumpWidget(buildTestApp());
       await tester.pumpAndSettle();
 
-      expect(find.text('开启应用权限'), findsOneWidget);
+      expect(find.text('Enable app permissions'), findsOneWidget);
       expect(find.text('选择本地 Linux 系统'), findsNothing);
       expect(find.text('选择开发环境'), findsNothing);
       expect(find.text('配置 Agent 与连接工具'), findsNothing);
@@ -223,7 +223,7 @@ void main() {
 
       await tester.tap(find.byKey(const ValueKey('tutorial-permissions-next')));
       await tester.pumpAndSettle();
-      expect(find.text('登录与注册'), findsOneWidget);
+      expect(find.text('Sign in or register'), findsOneWidget);
       expect(tester.takeException(), isNull);
     },
   );
@@ -256,24 +256,24 @@ void main() {
         const Offset(-300, 0),
       );
       await tester.pumpAndSettle();
-      expect(find.text('登录与注册'), findsOneWidget);
+      expect(find.text('Sign in or register'), findsOneWidget);
       expect(tester.getRect(navigation), initialNavigationRect);
       await tester.tap(back);
       await tester.pumpAndSettle();
-      expect(find.text('开启应用权限'), findsOneWidget);
+      expect(find.text('Enable app permissions'), findsOneWidget);
 
       await tester.tap(find.byKey(const ValueKey('tutorial-page-dot-1')));
       await tester.pumpAndSettle();
-      expect(find.text('登录与注册'), findsOneWidget);
+      expect(find.text('Sign in or register'), findsOneWidget);
       await tester.tap(find.byKey(const ValueKey('tutorial-provider-next')));
       await tester.pumpAndSettle();
-      expect(find.text('选择模型服务商'), findsOneWidget);
+      expect(find.text('Choose a model provider'), findsOneWidget);
       await tester.drag(
         find.byKey(const ValueKey('tutorial-page-swipe-surface')),
         const Offset(300, 0),
       );
       await tester.pumpAndSettle();
-      expect(find.text('登录与注册'), findsOneWidget);
+      expect(find.text('Sign in or register'), findsOneWidget);
       expect(tester.getRect(navigation), initialNavigationRect);
       expect(tester.takeException(), isNull);
     },
@@ -301,7 +301,7 @@ void main() {
       const Offset(-260, 0),
     );
     await tester.pumpAndSettle();
-    expect(find.text('登录与注册'), findsOneWidget);
+    expect(find.text('Sign in or register'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 
@@ -317,7 +317,7 @@ void main() {
       await tester.pump(const Duration(milliseconds: 50));
       await openProviderPage(tester);
 
-      expect(find.text('登录与注册'), findsOneWidget);
+      expect(find.text('Sign in or register'), findsOneWidget);
       expect(
         find.byKey(const ValueKey('tutorial-inline-account-auth')),
         findsOneWidget,
@@ -326,7 +326,7 @@ void main() {
         find.byKey(const ValueKey('standalone-account-auth-page')),
         findsNothing,
       );
-      expect(find.text('账号与 AI 服务'), findsNothing);
+      expect(find.text('Account & AI service'), findsNothing);
       expect(find.byKey(const ValueKey('account-login-email')), findsOneWidget);
       expect(find.byKey(const ValueKey('submit-auth')), findsOneWidget);
       expect(find.byType(ProviderVendorIcon), findsNothing);
@@ -361,13 +361,13 @@ void main() {
       );
       await tester.pumpAndSettle();
       expect(find.byKey(const ValueKey('account-login-email')), findsOneWidget);
-      expect(find.text('登录与注册'), findsOneWidget);
+      expect(find.text('Sign in or register'), findsOneWidget);
       expect(find.text('下一步：了解聊天界面'), findsNothing);
       expect(
         find.byKey(const ValueKey('tutorial-skip-models-visible')),
         findsNothing,
       );
-      expect(find.text('可选：配置自己的模型'), findsOneWidget);
+      expect(find.text('Optional: configure your own model'), findsOneWidget);
       await tester.tap(
         find.byKey(const ValueKey('account-auth-mode-register')),
       );
@@ -376,14 +376,14 @@ void main() {
         find.byKey(const ValueKey('account-register-password')),
         'draft-password',
       );
-      await tester.ensureVisible(find.text('发送'));
-      await tester.tap(find.text('发送'));
+      await tester.ensureVisible(find.text('Send'));
+      await tester.tap(find.text('Send'));
       await tester.pumpAndSettle();
-      expect(find.text('重新发送'), findsOneWidget);
+      expect(find.text('Resend'), findsOneWidget);
 
       await tester.tap(find.byKey(const ValueKey('tutorial-provider-next')));
       await tester.pumpAndSettle();
-      expect(find.text('选择模型服务商'), findsOneWidget);
+      expect(find.text('Choose a model provider'), findsOneWidget);
       expect(find.byKey(const ValueKey('account-login-email')), findsNothing);
       expect(
         find.byKey(const ValueKey('tutorial-provider-api-key')),
@@ -408,7 +408,7 @@ void main() {
         find.byKey(const ValueKey('tutorial-provider-moonshot')),
       );
       await tester.pumpAndSettle();
-      expect(find.text('连接 Kimi'), findsOneWidget);
+      expect(find.text('Connect Kimi'), findsOneWidget);
       expect(
         tester
             .widget<TextField>(
@@ -425,10 +425,10 @@ void main() {
 
       await tester.tap(find.byKey(const ValueKey('tutorial-bottom-back')));
       await tester.pumpAndSettle();
-      expect(find.text('选择模型服务商'), findsOneWidget);
+      expect(find.text('Choose a model provider'), findsOneWidget);
       await tester.tap(find.byKey(const ValueKey('tutorial-bottom-back')));
       await tester.pumpAndSettle();
-      expect(find.text('登录与注册'), findsOneWidget);
+      expect(find.text('Sign in or register'), findsOneWidget);
       expect(
         tester
             .widget<TextFormField>(
@@ -447,10 +447,10 @@ void main() {
             .text,
         'draft-password',
       );
-      expect(find.text('重新发送'), findsOneWidget);
+      expect(find.text('Resend'), findsOneWidget);
       await tester.tap(find.byKey(const ValueKey('tutorial-bottom-back')));
       await tester.pumpAndSettle();
-      expect(find.text('开启应用权限'), findsOneWidget);
+      expect(find.text('Enable app permissions'), findsOneWidget);
       expect(tester.takeException(), isNull);
     },
   );
@@ -476,14 +476,14 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('submit-auth')));
     await tester.pumpAndSettle();
     expect(loginCalls, 1);
-    expect(find.text('当前账号已登录'), findsOneWidget);
+    expect(find.text('You are signed in'), findsOneWidget);
     expect(find.text('learner@example.com'), findsOneWidget);
     expect(
       find.byKey(const ValueKey('tutorial-inline-account-auth')),
       findsOneWidget,
     );
     expect(find.byType(ChatPage), findsNothing);
-    expect(find.text('账号与 AI 服务'), findsNothing);
+    expect(find.text('Account & AI service'), findsNothing);
     expect(tester.takeException(), isNull);
   });
 
@@ -514,16 +514,23 @@ void main() {
       );
       expect(find.byType(ChatPage), findsNothing);
       final submit = find.byKey(const ValueKey('account-register-submit'));
-      await tester.scrollUntilVisible(
-        submit,
-        120,
-        scrollable: find
-            .descendant(
-              of: find.byKey(const PageStorageKey('account-register-page')),
-              matching: find.byType(Scrollable),
-            )
-            .first,
-      );
+      final registerScrollable = find
+          .descendant(
+            of: find.byKey(const PageStorageKey('account-register-page')),
+            matching: find.byType(Scrollable),
+          )
+          .first;
+      // scrollUntilVisible drags from the Scrollable's center, which the
+      // keyboard inset and the fixed auth CTA obscure on a 320dp phone once
+      // localized copy grows taller. Drag from the visible top area instead.
+      for (var i = 0; i < 12 && submit.evaluate().isEmpty; i++) {
+        await tester.dragFrom(
+          tester.getTopLeft(registerScrollable) + const Offset(160, 120),
+          const Offset(0, -140),
+        );
+        await tester.pumpAndSettle();
+      }
+      await tester.ensureVisible(submit);
       await tester.pumpAndSettle();
       expect(submit.hitTestable(), findsOneWidget);
       expect(tester.takeException(), isNull);
@@ -543,11 +550,11 @@ void main() {
 
     await openPermissionsPage(tester);
 
-    expect(find.text('开启应用权限'), findsOneWidget);
-    expect(find.text('0 / 3 项核心授权已就绪'), findsOneWidget);
-    expect(find.text('核心权限'), findsOneWidget);
-    expect(find.text('扩展能力'), findsOneWidget);
-    expect(find.text('通知与提醒'), findsOneWidget);
+    expect(find.text('Enable app permissions'), findsOneWidget);
+    expect(find.text('0 of 3 core permissions ready'), findsOneWidget);
+    expect(find.text('Core permissions'), findsOneWidget);
+    expect(find.text('Advanced access'), findsOneWidget);
+    expect(find.text('Notifications'), findsOneWidget);
     for (final key in <String>[
       'tutorial-permission-battery',
       'tutorial-permission-overlay',
@@ -560,7 +567,7 @@ void main() {
       await showFinder(tester, row);
       expect(row, findsOneWidget);
     }
-    expect(find.text('去开启'), findsNWidgets(4));
+    expect(find.text('Enable'), findsNWidgets(4));
 
     await tester.tap(
       find.byKey(const ValueKey('tutorial-permission-notification')),
@@ -575,7 +582,7 @@ void main() {
     await tester.tap(permissionsNext);
     await tester.pumpAndSettle();
 
-    expect(find.text('登录与注册'), findsOneWidget);
+    expect(find.text('Sign in or register'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 
@@ -632,15 +639,15 @@ void main() {
     await tester.tap(connect);
     await tester.pumpAndSettle();
 
-    expect(find.text('已准备 2 个模型'), findsOneWidget);
-    expect(find.text('确认可用模型'), findsOneWidget);
+    expect(find.text('2 models ready'), findsOneWidget);
+    expect(find.text('Review available models'), findsOneWidget);
 
     final modelsNext = find.byKey(const ValueKey('tutorial-models-next'));
     await showFinder(tester, modelsNext);
     await tester.tap(modelsNext);
     await tester.pumpAndSettle();
 
-    expect(find.text('配置对话与 Agent 模型'), findsOneWidget);
+    expect(find.text('Configure chat and agent models'), findsOneWidget);
     expect(
       find.byKey(const ValueKey('tutorial-scene-scene.dispatch.model')),
       findsOneWidget,
@@ -657,7 +664,7 @@ void main() {
     await tester.tap(primaryScenesNext);
     await tester.pumpAndSettle();
 
-    expect(find.text('配置记忆模型'), findsOneWidget);
+    expect(find.text('Configure memory models'), findsOneWidget);
     expect(
       find.byKey(const ValueKey('tutorial-scene-scene.memory.embedding')),
       findsOneWidget,
@@ -707,7 +714,7 @@ void main() {
       find.byKey(const ValueKey('tutorial-completion-page')),
       findsOneWidget,
     );
-    expect(find.text('教程已完成'), findsOneWidget);
+    expect(find.text('Guide completed'), findsOneWidget);
     expect(
       find.byKey(const ValueKey('tutorial-start-exploring')),
       findsOneWidget,

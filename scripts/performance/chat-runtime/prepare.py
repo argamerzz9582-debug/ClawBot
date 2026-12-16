@@ -11,7 +11,7 @@ import tarfile
 from urllib.parse import urljoin
 
 ROOT = Path(__file__).resolve().parents[3]
-PACKAGE = "cn.com.omnimind.bot.runtimeperf"
+PACKAGE = "com.clawbot.ai.runtimeperf"
 
 
 def extract_git_lib(archive, destination):

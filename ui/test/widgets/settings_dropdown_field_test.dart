@@ -4,7 +4,7 @@ import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:ui/widgets/omni_menu.dart';
+import 'package:ui/widgets/clawbot_menu.dart';
 import 'package:ui/widgets/settings_ui.dart';
 import 'package:ui/widgets/flclash/popup.dart';
 import 'package:ui/theme/theme_context.dart';
@@ -20,12 +20,12 @@ void main() {
         home: Scaffold(
           body: StatefulBuilder(
             builder: (context, setState) => Center(
-              child: OmniSettingsDropdown<String>(
+              child: ClawBotSettingsDropdown<String>(
                 dropdownKey: const ValueKey('return-source'),
                 value: selected,
                 options: const [
-                  OmniSettingsOption(value: 'first', label: 'First'),
-                  OmniSettingsOption(value: 'second', label: 'Second'),
+                  ClawBotSettingsOption(value: 'first', label: 'First'),
+                  ClawBotSettingsOption(value: 'second', label: 'Second'),
                 ],
                 onChanged: (value) => setState(() {
                   selected = value!;
@@ -49,7 +49,7 @@ void main() {
       transition.source!.color,
       tester
           .element(control)
-          .omniPalette
+          .clawbotPalette
           .surfaceSecondary
           .withValues(alpha: .8),
     );
@@ -78,7 +78,7 @@ void main() {
         home: Scaffold(
           body: Padding(
             padding: const EdgeInsets.all(24),
-            child: OmniSettingsDropdown<String>(
+            child: ClawBotSettingsDropdown<String>(
               value: 'first',
               decoration: const InputDecoration(
                 labelText: 'Model',
@@ -90,8 +90,8 @@ void main() {
                 helperText: 'Explanation stays outside the source',
               ),
               options: const [
-                OmniSettingsOption(value: 'first', label: 'First'),
-                OmniSettingsOption(value: 'second', label: 'Second'),
+                ClawBotSettingsOption(value: 'first', label: 'First'),
+                ClawBotSettingsOption(value: 'second', label: 'Second'),
               ],
               onChanged: (_) {},
             ),
@@ -151,11 +151,11 @@ void main() {
       MaterialApp(
         navigatorKey: navigator,
         home: Scaffold(
-          body: OmniSettingsDropdown<String>(
+          body: ClawBotSettingsDropdown<String>(
             value: 'first',
             options: const [
-              OmniSettingsOption(value: 'first', label: 'First'),
-              OmniSettingsOption(value: 'second', label: 'Second'),
+              ClawBotSettingsOption(value: 'first', label: 'First'),
+              ClawBotSettingsOption(value: 'second', label: 'Second'),
             ],
             onBeforeOpen: () => gate.future,
             onChanged: (_) => fail('Covered page changed selection'),
@@ -199,13 +199,13 @@ void main() {
               padding: const EdgeInsets.all(24),
               child: Align(
                 alignment: alignment,
-                child: OmniSettingsDropdown<String>(
+                child: ClawBotSettingsDropdown<String>(
                   dropdownKey: triggerKey,
                   value: 'first',
                   options: const [
-                    OmniSettingsOption(value: 'first', label: 'First choice'),
-                    OmniSettingsOption(value: 'second', label: 'Second choice'),
-                    OmniSettingsOption(value: 'third', label: 'Third choice'),
+                    ClawBotSettingsOption(value: 'first', label: 'First choice'),
+                    ClawBotSettingsOption(value: 'second', label: 'Second choice'),
+                    ClawBotSettingsOption(value: 'third', label: 'Third choice'),
                   ],
                   onChanged: (_) => changeCount += 1,
                 ),
@@ -218,7 +218,7 @@ void main() {
       final trigger = tester.getRect(find.byKey(triggerKey));
       await tester.tap(find.byKey(triggerKey));
       await tester.pumpAndSettle();
-      final panel = tester.getRect(find.byType(OmniMenuSurface));
+      final panel = tester.getRect(find.byType(ClawBotMenuSurface));
       expect(panel.contains(trigger.center), isTrue);
       expect(panel.left, greaterThanOrEqualTo(16));
       expect(panel.right, lessThanOrEqualTo(304));
@@ -228,7 +228,7 @@ void main() {
 
       await tester.tap(find.text('First choice').last);
       await tester.pumpAndSettle();
-      expect(find.byType(OmniMenuSurface), findsNothing);
+      expect(find.byType(ClawBotMenuSurface), findsNothing);
       expect(changeCount, 0);
       expect(tester.takeException(), isNull);
     });
@@ -241,14 +241,14 @@ void main() {
       var refreshCount = 0;
       var loading = false;
       String? selected;
-      List<OmniSettingsOption<String?>> options = const [];
+      List<ClawBotSettingsOption<String?>> options = const [];
       await tester.pumpWidget(
         MaterialApp(
           home: Scaffold(
             body: StatefulBuilder(
               builder: (context, setState) => Align(
                 alignment: Alignment.centerRight,
-                child: OmniSettingsDropdown<String?>(
+                child: ClawBotSettingsDropdown<String?>(
                   value: selected,
                   selectedLabel: 'Current choice',
                   options: options,
@@ -259,7 +259,7 @@ void main() {
                     setState(() {
                       loading = false;
                       options = const [
-                        OmniSettingsOption(
+                        ClawBotSettingsOption(
                           value: 'refreshed',
                           label: 'New choice',
                         ),
@@ -301,11 +301,11 @@ void main() {
     await tester.pumpWidget(
       MaterialApp(
         home: Scaffold(
-          body: OmniSettingsDropdown<String>(
+          body: ClawBotSettingsDropdown<String>(
             value: 'first',
             options: const [
-              OmniSettingsOption(value: 'first', label: 'First'),
-              OmniSettingsOption(value: 'second', label: 'Second'),
+              ClawBotSettingsOption(value: 'first', label: 'First'),
+              ClawBotSettingsOption(value: 'second', label: 'Second'),
             ],
             onBeforeOpen: () => gate.future,
             onChanged: (_) => fail('Disposed selector changed value'),
@@ -336,13 +336,13 @@ void main() {
           home: Scaffold(
             body: Align(
               alignment: Alignment.bottomLeft,
-              child: OmniSettingsDropdown<String?>(
+              child: ClawBotSettingsDropdown<String?>(
                 value: null,
                 selectedLabel: 'Choose',
                 searchHint: 'Find a model',
                 options: [
                   for (var index = 1; index <= 12; index += 1)
-                    OmniSettingsOption(
+                    ClawBotSettingsOption(
                       value: 'engine-$index',
                       label: 'Friendly ${index.toString().padLeft(2, '0')}',
                       subtitle: index.isEven ? 'Provider A' : 'Provider B',
@@ -360,14 +360,14 @@ void main() {
       await tester.tap(find.byType(TextField));
       tester.view.viewInsets = const FakeViewPadding(bottom: 220);
       await tester.pumpAndSettle();
-      final panel = tester.getRect(find.byType(OmniMenuSurface));
+      final panel = tester.getRect(find.byType(ClawBotMenuSurface));
       expect(panel.left, greaterThanOrEqualTo(16));
       expect(panel.right, lessThanOrEqualTo(304));
       expect(panel.bottom, lessThanOrEqualTo(348));
 
       await tester.enterText(find.byType(TextField), 'Friendly 02');
       await tester.pump();
-      expect(find.widgetWithText(OmniMenuItem, 'Friendly 02'), findsOneWidget);
+      expect(find.widgetWithText(ClawBotMenuItem, 'Friendly 02'), findsOneWidget);
       expect(find.text('Friendly 01'), findsNothing);
       await tester.enterText(find.byType(TextField), 'Provider B');
       await tester.pump();
@@ -395,7 +395,7 @@ void main() {
           body: StatefulBuilder(
             builder: (context, setState) => Padding(
               padding: const EdgeInsets.all(24),
-              child: OmniSettingsDropdown<String?>(
+              child: ClawBotSettingsDropdown<String?>(
                 value: selected,
                 decoration: const InputDecoration(
                   labelText: 'Model',
@@ -403,8 +403,8 @@ void main() {
                   helperText: 'Used for this scene',
                 ),
                 options: const [
-                  OmniSettingsOption(value: 'first', label: 'First model'),
-                  OmniSettingsOption(value: 'second', label: 'Second model'),
+                  ClawBotSettingsOption(value: 'first', label: 'First model'),
+                  ClawBotSettingsOption(value: 'second', label: 'Second model'),
                 ],
                 onChanged: (value) => setState(() => selected = value),
               ),
@@ -447,14 +447,14 @@ void main() {
               update = setState;
               return Padding(
                 padding: const EdgeInsets.all(24),
-                child: OmniSettingsDropdown<String?>(
+                child: ClawBotSettingsDropdown<String?>(
                   value: null,
                   decoration: const InputDecoration(
                     labelText: 'Model',
                     hintText: 'Choose a model',
                   ),
                   options: const [
-                    OmniSettingsOption(value: 'first', label: 'First model'),
+                    ClawBotSettingsOption(value: 'first', label: 'First model'),
                   ],
                   onChanged: enabled ? (_) => changeCount += 1 : null,
                 ),

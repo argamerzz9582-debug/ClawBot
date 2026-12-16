@@ -3,7 +3,7 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:ui/features/task/run_log/run_log_metrics.dart';
 import 'package:ui/theme/theme_context.dart';
-import 'package:ui/widgets/omni_glass.dart';
+import 'package:ui/widgets/clawbot_glass.dart';
 
 class RunLogOverviewPanel extends StatelessWidget {
   const RunLogOverviewPanel({
@@ -19,7 +19,7 @@ class RunLogOverviewPanel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     final status = _RunLogStatus.fromPayload(context, payload);
     final goal = _string(payload['goal']);
     final usage = metrics.tokenUsage;
@@ -87,53 +87,53 @@ class RunLogOverviewPanel extends StatelessWidget {
             runSpacing: 7,
             children: [
               _MetricPill(
-                label: _text(context, '步骤', 'Steps'),
+                label: 'Steps',
                 value: '$stepCount',
               ),
               if (metrics.startedAt != null)
                 _MetricPill(
-                  label: _text(context, '开始', 'Started'),
+                  label: 'Started',
                   value: formatRunLogTimestamp(metrics.startedAt!),
                 ),
               if (metrics.durationMs != null)
                 _MetricPill(
-                  label: _text(context, '耗时', 'Duration'),
+                  label: 'Duration',
                   value: formatRunLogDuration(metrics.durationMs!),
                 ),
               if (metrics.model != null)
                 _MetricPill(
-                  label: _text(context, '模型', 'Model'),
+                  label: 'Model',
                   value: metrics.model!,
                 ),
               if (metrics.callCount != null)
                 _MetricPill(
-                  label: _text(context, '调用', 'Calls'),
+                  label: 'Calls',
                   value: '${metrics.callCount}',
                 ),
               if (usage.totalTokens != null)
                 _MetricPill(
-                  label: _text(context, '模型用量', 'Tokens'),
+                  label: 'Tokens',
                   value: formatRunLogTokens(usage.totalTokens!),
                   emphasis: true,
                 )
               else
                 _MetricPill(
-                  label: _text(context, '模型用量', 'Tokens'),
-                  value: _text(context, '未提供', 'Unavailable'),
+                  label: 'Tokens',
+                  value: 'Unavailable',
                 ),
               if (usage.promptTokens != null)
                 _MetricPill(
-                  label: _text(context, '输入', 'Prompt'),
+                  label: 'Prompt',
                   value: formatRunLogTokens(usage.promptTokens!),
                 ),
               if (usage.completionTokens != null)
                 _MetricPill(
-                  label: _text(context, '输出', 'Completion'),
+                  label: 'Completion',
                   value: formatRunLogTokens(usage.completionTokens!),
                 ),
               if (usage.cachedTokens != null)
                 _MetricPill(
-                  label: _text(context, '缓存', 'Cached'),
+                  label: 'Cached',
                   value: formatRunLogTokens(usage.cachedTokens!),
                 ),
             ],
@@ -162,7 +162,7 @@ class RunLogTimelineStepCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     final action = _map(step['action']);
     final result = _map(step['result']);
     final metadata = _map(step['metadata']);
@@ -236,11 +236,7 @@ class RunLogTimelineStepCard extends StatelessWidget {
                         Row(
                           children: [
                             Text(
-                              _text(
-                                context,
-                                '第 $stepNumber 步',
-                                'Step $stepNumber',
-                              ),
+                              'Step $stepNumber',
                               style: TextStyle(
                                 color: palette.textSecondary,
                                 fontSize: 11,
@@ -259,11 +255,7 @@ class RunLogTimelineStepCard extends StatelessWidget {
                             if (tokenUsage?.totalTokens != null) ...[
                               const SizedBox(width: 7),
                               _TinyMetric(
-                                value: _text(
-                                  context,
-                                  '用量 ${formatRunLogTokens(tokenUsage!.totalTokens!)}',
-                                  '${formatRunLogTokens(tokenUsage!.totalTokens!)} tokens',
-                                ),
+                                value: '${formatRunLogTokens(tokenUsage!.totalTokens!)} tokens',
                               ),
                             ],
                             const SizedBox(width: 7),
@@ -348,13 +340,13 @@ class RunLogStepDetailSheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     final action = _map(step['action']);
     final args = _map(action['args']);
     final tool = _string(action['tool']).isEmpty
         ? _string(action['type'])
         : _string(action['tool']);
-    // Official OmniFlow RunLog steps carry state ids in observation.auxiliaries;
+    // Official ClawBotFlow RunLog steps carry state ids in observation.auxiliaries;
     // keep accepting the old explicit fields for legacy stored payloads.
     final beforeStateId = _firstText([
       step['before_state_id'],
@@ -378,7 +370,7 @@ class RunLogStepDetailSheet extends StatelessWidget {
         initialChildSize: 0.68,
         minChildSize: 0.38,
         maxChildSize: 0.94,
-        builder: (context, controller) => OmniGlassSheet(
+        builder: (context, controller) => ClawBotGlassSheet(
           backgroundColor: palette.pageBackground,
           borderRadius: const BorderRadius.vertical(top: Radius.circular(22)),
           child: SafeArea(
@@ -405,11 +397,7 @@ class RunLogStepDetailSheet extends StatelessWidget {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              _text(
-                                context,
-                                '第 ${fallbackIndex + 1} 步',
-                                'Step ${fallbackIndex + 1}',
-                              ),
+                              'Step ${fallbackIndex + 1}',
                               style: TextStyle(
                                 color: palette.textSecondary,
                                 fontSize: 11,
@@ -431,7 +419,7 @@ class RunLogStepDetailSheet extends StatelessWidget {
                         ),
                       ),
                       IconButton(
-                        tooltip: _text(context, '关闭', 'Close'),
+                        tooltip: 'Close',
                         onPressed: () => Navigator.of(context).pop(),
                         icon: const Icon(Icons.close_rounded),
                       ),
@@ -447,7 +435,7 @@ class RunLogStepDetailSheet extends StatelessWidget {
                       if (beforeStateId.isNotEmpty ||
                           afterStateId.isNotEmpty) ...[
                         Text(
-                          _text(context, '动作证据', 'Action evidence'),
+                          'Action evidence',
                           style: TextStyle(
                             color: palette.textSecondary,
                             fontSize: 12,
@@ -468,7 +456,7 @@ class RunLogStepDetailSheet extends StatelessWidget {
                               ),
                               icon: const Icon(Icons.image_outlined, size: 17),
                               label: Text(
-                                _text(context, '动作截图', 'Action screenshot'),
+                                'Action screenshot',
                               ),
                             ),
                           ],
@@ -477,7 +465,7 @@ class RunLogStepDetailSheet extends StatelessWidget {
                       ],
                       if (summary.isNotEmpty) ...[
                         Text(
-                          _text(context, '决策', 'Decision'),
+                          'Decision',
                           style: TextStyle(
                             color: palette.textSecondary,
                             fontSize: 12,
@@ -524,11 +512,7 @@ class RunLogStepDetailSheet extends StatelessWidget {
                               12,
                             ),
                             title: Text(
-                              _text(
-                                context,
-                                '模型思考（可选）',
-                                'Raw reasoning (optional)',
-                              ),
+                              'Raw reasoning (optional)',
                               style: TextStyle(
                                 color: palette.textSecondary,
                                 fontSize: 12,
@@ -554,7 +538,7 @@ class RunLogStepDetailSheet extends StatelessWidget {
                       ],
                       if (usage?.hasUsage == true) ...[
                         Text(
-                          _text(context, '模型用量', 'Model usage'),
+                          'Model usage',
                           style: TextStyle(
                             color: palette.textSecondary,
                             fontSize: 12,
@@ -568,18 +552,18 @@ class RunLogStepDetailSheet extends StatelessWidget {
                           children: [
                             if (usage?.totalTokens != null)
                               _MetricPill(
-                                label: _text(context, '总计', 'Total'),
+                                label: 'Total',
                                 value: formatRunLogTokens(usage!.totalTokens!),
                                 emphasis: true,
                               ),
                             if (usage?.promptTokens != null)
                               _MetricPill(
-                                label: _text(context, '输入', 'Prompt'),
+                                label: 'Prompt',
                                 value: formatRunLogTokens(usage!.promptTokens!),
                               ),
                             if (usage?.completionTokens != null)
                               _MetricPill(
-                                label: _text(context, '输出', 'Completion'),
+                                label: 'Completion',
                                 value: formatRunLogTokens(
                                   usage!.completionTokens!,
                                 ),
@@ -589,7 +573,7 @@ class RunLogStepDetailSheet extends StatelessWidget {
                         const SizedBox(height: 16),
                       ],
                       Text(
-                        _text(context, '动作详情', 'Action details'),
+                        'Action details',
                         style: TextStyle(
                           color: palette.textSecondary,
                           fontSize: 12,
@@ -640,7 +624,7 @@ class _MetricPill extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     return Container(
       constraints: BoxConstraints(
         maxWidth: MediaQuery.sizeOf(context).width - 64,
@@ -683,7 +667,7 @@ class _SourceBadge extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
       decoration: BoxDecoration(
@@ -710,7 +694,7 @@ class _TinyMetric extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Text(
     value,
-    style: TextStyle(color: context.omniPalette.textSecondary, fontSize: 11),
+    style: TextStyle(color: context.clawbotPalette.textSecondary, fontSize: 11),
   );
 }
 
@@ -732,7 +716,7 @@ class _RunLogStatus {
     final status = _string(payload['status']).toLowerCase();
     if (status == 'running' || status == 'pending') {
       return _RunLogStatus(
-        title: _text(context, '执行中', 'Execution in progress'),
+        title: 'Execution in progress',
         icon: Icons.timelapse_rounded,
         color: _runningColor(context),
       );
@@ -743,14 +727,14 @@ class _RunLogStatus {
         status == 'cancelled') {
       return _RunLogStatus(
         title: status == 'cancelled'
-            ? _text(context, '执行已取消', 'Execution cancelled')
-            : _text(context, '执行失败', 'Execution failed'),
+            ? 'Execution cancelled'
+            : 'Execution failed',
         icon: Icons.error_outline_rounded,
         color: _errorColor(context),
       );
     }
     return _RunLogStatus(
-      title: _text(context, '执行已完成', 'Execution completed'),
+      title: 'Execution completed',
       icon: Icons.check_circle_outline_rounded,
       color: _successColor(context),
     );
@@ -763,14 +747,14 @@ String _actionTitle(
   Map<String, dynamic> args,
 ) {
   final action = switch (tool) {
-    'open_app' => _text(context, '打开应用', 'Open app'),
-    'click' => _text(context, '点击', 'Tap'),
-    'long_press' => _text(context, '长按', 'Long press'),
-    'input_text' || 'type' => _text(context, '输入文本', 'Enter text'),
-    'swipe' => _text(context, '滑动', 'Swipe'),
-    'press_key' => _text(context, '系统按键', 'Press key'),
-    'wait' => _text(context, '等待', 'Wait'),
-    _ => tool.isEmpty ? _text(context, '操作', 'Action') : tool,
+    'open_app' => 'Open app',
+    'click' => 'Tap',
+    'long_press' => 'Long press',
+    'input_text' || 'type' => 'Enter text',
+    'swipe' => 'Swipe',
+    'press_key' => 'Press key',
+    'wait' => 'Wait',
+    _ => tool.isEmpty ? 'Action' : tool,
   };
   final target = switch (tool) {
     'open_app' => _string(args['package_name']),
@@ -786,9 +770,9 @@ String _actionTitle(
 
 String _sourceLabel(BuildContext context, Map<String, dynamic> metadata) {
   return switch (_string(metadata['source']).toLowerCase()) {
-    'vlm' => _text(context, '自动执行', 'Automatic'),
-    'human_trajectory' || 'manual_recording' => _text(context, '人类', 'Human'),
-    'omniflow_replay' || 'function' => _text(context, '复用指令', 'Function'),
+    'vlm' => 'Automatic',
+    'human_trajectory' || 'manual_recording' => 'Human',
+    'clawbot_flow_replay' || 'function' => 'Function',
     _ => '',
   };
 }
@@ -836,5 +820,3 @@ String _firstText(Iterable<dynamic> values) {
   return '';
 }
 
-String _text(BuildContext context, String zh, String en) =>
-    Localizations.localeOf(context).languageCode == 'en' ? en : zh;

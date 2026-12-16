@@ -14,7 +14,7 @@ function fixture(run) {
   const add = name => { mkdirSync(join(source, name), {recursive:true}); writeFileSync(join(source, name, 'SKILL.md'), '# fixture'); };
   const install = sourceArg => spawnSync('/bin/sh', [script, sourceArg], {encoding:'utf8', env:{...process.env,
     PATH:bin + ':' + process.env.PATH, TEST_CLONE_URL:join(dir, 'url'), TEST_SKILL_SOURCE:source,
-    OMNIBOT_SKILLS_ROOT:target, TMPDIR:dir}});
+    CLAWBOT_SKILLS_ROOT:target, TMPDIR:dir}});
   try { run({dir, source, target, add, install}); } finally { rmSync(dir, {recursive:true, force:true}); }
 }
 

@@ -1,19 +1,19 @@
-# 生命周期修改后的 Flutter / WebChat 回归
+# Life cycle modification Flutter / WebChat regression
 
-2026-09-09，在 integration 工作树复用维护中的执行入口：
+2026-09-09, the execution entrance in the integration tree reuse maintenance:
 
 ```sh
 FLUTTER_BIN=/tmp/oob-flutter-3.47.2/bin/flutter bash scripts/test-agent-runtime.sh --skip-gradle --offline
 ```
 
-整次脚本退出码 0：
+The entire script exit code 0:
 
-- Flutter：**720 项通过**，覆盖维护名单中的 Agent reducer、会话协调与切换、取消/关闭、配置、弹层返回、历史展示及工具卡片等。
-- WebChat：**12 项通过**，随后 typecheck 和 production build 通过。
-- 该入口重复执行 Node 88 项、Python 53 项，均通过；这些是上一轮已有用例的重跑，不应相加声称新增不同测试。
+- Flutter:**720 to pass**.Covers Agent reducer, session coordination and switching, cancellation/off, configuration, bullet return, history display, tool cards, and more.
+- WebChat:**12 to pass**.Then typecheck and production build.
+- The entry is repeated with Node 88 and Python 53, all of which pass. These are the last round of reruns for existing use cases and should not add to the claim that different tests are added.
 
-本轮未执行 Gradle、真实 Provider 或其他 Harness CLI；未使用浏览器验收。原生 708 项和真实 GLM-5.1 结果属于 [前一轮独立执行](integrated-native-current-20260909.md)，不能拼接成一次全量运行。
+This round does not execute Gradle, Real Provider, or other Harness CLI; no browser acceptance was used. Native 708 items and the real GLM-5.1 result belongs to [Previous round of independent implementation](integrated-native-current-20260909.md) and cannot be spliced into a full-time operation.
 
-证据 `artifacts/integrated-ui-current-20260909/` 保留汇总日志、命令、原日志哈希和范围说明。精确执行名单由 `scripts/test-agent-runtime.sh` 维护。没有新增框架或产品修改。
+Evidence `artifacts/integrated-ui-current-20260909/` Retains summary logs, commands, original log hashes, and range descriptions. The exact execution list is maintained by `scripts/test-agent-runtime.sh`. No new frameworks or product modifications have been added.
 
-自动化 UI 测试与 WebChat 构建不代表真机操作验收；其他 Harness 的手机操作、DSH 隔离及精确并发时序仍有未完成项。**待真机验证，整体目标未完成。**
+Automation UI test and WebChat construction does not represent the acceptance of true machine operation; other Harness cell phone operations, DSH isolation, and precise concomittance timing remain unfinished. **To be verified by the real machine, the overall goal is not completed.**

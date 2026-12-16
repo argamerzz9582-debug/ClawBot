@@ -37,7 +37,7 @@ mixin _ChatPageModelContextMixin on _ChatPageStateBase {
       });
       await _syncInvalidNormalConversationOverrideIfNeeded();
     } catch (e) {
-      debugPrint('加载聊天模型上下文失败: $e');
+      debugPrint('Loading the chat model context failure: $e');
     }
   }
 
@@ -278,7 +278,7 @@ mixin _ChatPageModelContextMixin on _ChatPageStateBase {
 
     final switchedLabel = displayAsMentionChip ? '@$modelId' : modelId;
     showToast(
-      LegacyTextLocalizer.localize('已切换到 $switchedLabel'),
+      LegacyTextLocalizer.localize('Switched to $switchedLabel'),
       type: ToastType.success,
     );
   }
@@ -310,7 +310,7 @@ mixin _ChatPageModelContextMixin on _ChatPageStateBase {
     }
     showToast(
       LegacyTextLocalizer.localize(
-        normalizedEffort == 'none' ? '已关闭思考' : '已设置思考强度为 $normalizedEffort',
+        normalizedEffort == 'none' ? 'Thinking disabled' : 'Reasoning effort set to $normalizedEffort',
       ),
       type: ToastType.success,
     );
@@ -342,7 +342,7 @@ mixin _ChatPageModelContextMixin on _ChatPageStateBase {
       );
     });
     showToast(
-      LegacyTextLocalizer.localize('已恢复场景默认模型'),
+      LegacyTextLocalizer.localize('Restored scene default model'),
       type: ToastType.success,
     );
   }
@@ -443,7 +443,7 @@ mixin _ChatPageModelContextMixin on _ChatPageStateBase {
   ) async {
     if (_conversationModelSelectorHandle != null ||
         !_conversationModelSelectorOpeningGuard.tryBegin()) {
-      // 已经打开或正在等待目录刷新，不重开。
+      // Already open or waiting for the directory to refresh, not reopen.
       return;
     }
     final targetGeneration = _conversationTargetRequestId;
@@ -460,18 +460,18 @@ mixin _ChatPageModelContextMixin on _ChatPageStateBase {
       if (!mounted || !anchorContext.mounted) {
         return;
       }
-      // 关键：不能调 `_inputFocusNode.unfocus()`，也不能用 `showGlassPopup`
-      // (push Navigator route)。两条路径都会让 TextField 失焦 → 软键盘塌陷 →
-      // 输入栏下沉 → popup 锚点错位(锚点是 popup 弹出瞬间按按钮在屏幕上的位置算的，
-      // 键盘塌陷后按钮位置已经变了)。
+      // The key: can't adjust `_inputFocusNode.unfocus()` Nor can it be used. `showGlassPopup`
+      // (push Navigator route).Both paths will make TextField out of focus → Soft keyboard collapse
+      // The input bar sinks → popup anchor misalignment (the anchor is popup pop-up moment press the button on the screen position,
+      // The button position has changed after the keyboard collapses).
       //
-      // Flutter 框架细节(重要)：`Route.requestFocus = false` **不能** 阻止 push
-      // 时的焦点迁移——`ModalRoute.didPush` 里检查的是 `navigator.widget.requestFocus`
-      // (Navigator 的 requestFocus),不是 Route 的。详见 routes.dart:1668。要彻底
-      // 跳过这条焦点迁移路径，唯一干净的办法是不走 Navigator 路由——直接挂到 Overlay。
-      // 这里走 [showOverlayGlassPopup],它把 OverlayEntry + Material + tap-outside +
-      // BackButtonListener + DismissOverlayOnKeyboardHide + playReverse 清理时序
-      // 都封装好了。
+      // Flutter framework detail (important): `Route.requestFocus = false` **Can't** block push
+      // The focus of the migration - `ModalRoute.didPush` is checked in `navigator.widget.requestFocus`
+      // (Navigator's requestFocus) is not Route's. See also routes.dart:1668. To be thorough.
+      // Skip this focus migration path, the only clean way is not to go the Navigator route - hang directly to Overlay.
+      // Go here. [showOverlayGlassPopup], It takes OverlayEntry + Material + tap-outside +
+      // BackButtonListener + DismissOverlayOnKeyboardHide + playReverse Cleanup time
+      // Everything is packed.
       final anchorBox = findActiveRenderObject(anchorContext) as RenderBox?;
       final anchorRect = glassPopupAnchorFromContext(anchorContext);
       if (anchorBox == null || !anchorBox.hasSize || anchorRect == null) {
@@ -499,7 +499,7 @@ mixin _ChatPageModelContextMixin on _ChatPageStateBase {
           maxHeight: popupMaxHeight,
           loadLiveProviders: true,
           currentSelection: currentSelection,
-          footer: OmniMenuItem(
+          footer: ClawBotMenuItem(
             onTap: () async {
               await handle.dismiss();
               if (!mounted) return;
@@ -509,11 +509,11 @@ mixin _ChatPageModelContextMixin on _ChatPageStateBase {
               if (mounted) await _loadNormalChatModelContext();
             },
             leading: const Icon(Icons.settings_outlined),
-            label: LegacyTextLocalizer.localize('配置模型连接'),
+            label: LegacyTextLocalizer.localize('Configure model connection'),
           ),
-          // 软键盘"确定"提交搜索时:先打开 popup 的"一次性键盘隐藏豁免",再 unfocus
-          // —— 这样 IME 塌陷不会被 DismissOverlayOnKeyboardHide 当作"用户想关 popup"
-          // 误关掉,搜索结果列表得以保留。
+          // Soft keyboard "Determining" when submitting a search: first open the popup's "one-time keyboard hidden exemption", and then unfocus
+          // In this way, the IME collapse will not be used as "users want to shut down popup" by DismissOverlayOnKeyboardHide.
+          // Turn off the search results list by mistake and keep it.
           onSearchSubmitted: () {
             handle.keepOpenOnNextKeyboardHide();
             FocusManager.instance.primaryFocus?.unfocus();
@@ -569,7 +569,7 @@ mixin _ChatPageModelContextMixin on _ChatPageStateBase {
     if (_activeMode == ChatPageMode.agent && _isAiResponding) {
       if (mounted) {
         showToast(
-          LegacyTextLocalizer.localize('请等待当前 Agent 任务完成后再切换模型。'),
+          LegacyTextLocalizer.localize('Wait for the current Agent task to complete before switching the model.'),
           type: ToastType.error,
         );
       }
@@ -617,7 +617,7 @@ mixin _ChatPageModelContextMixin on _ChatPageStateBase {
         return;
       }
       showToast(
-        LegacyTextLocalizer.localize('Agent 模型已切换到 $modelId'),
+        LegacyTextLocalizer.localize('The Agent model has been switched to $modelId'),
         type: ToastType.success,
       );
     } catch (e) {
@@ -625,7 +625,7 @@ mixin _ChatPageModelContextMixin on _ChatPageStateBase {
         return;
       }
       showToast(
-        LegacyTextLocalizer.localize('更新 Agent 模型失败：$e'),
+        LegacyTextLocalizer.localize('Update Agent Model Failure: $e'),
         type: ToastType.error,
       );
     }
@@ -727,7 +727,7 @@ class _ChatModelMentionPanelState extends State<_ChatModelMentionPanel> {
   ) {
     final isCurrentProvider =
         widget.currentSelection?.providerProfileId == profile.id;
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     return Padding(
       padding: const EdgeInsets.fromLTRB(10, 2, 10, 2),
       child: Container(
@@ -781,7 +781,7 @@ class _ChatModelMentionPanelState extends State<_ChatModelMentionPanel> {
     final selected =
         widget.currentSelection?.providerProfileId == profile.id &&
         widget.currentSelection?.modelId == item.id;
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     return Padding(
       padding: const EdgeInsets.fromLTRB(10, 2, 10, 2),
       child: buildConversationModelIdTooltip(
@@ -867,11 +867,11 @@ class _ChatModelMentionPanelState extends State<_ChatModelMentionPanel> {
                   Padding(
                     padding: EdgeInsets.fromLTRB(12, 4, 12, 8),
                     child: Text(
-                      LegacyTextLocalizer.localize('没有匹配的模型'),
+                      LegacyTextLocalizer.localize('No matching models'),
                       style: TextStyle(
                         fontSize: 12,
                         color: context.isDarkTheme
-                            ? context.omniPalette.textTertiary
+                            ? context.clawbotPalette.textTertiary
                             : const Color(0xFF94A3B8),
                         fontWeight: FontWeight.w500,
                       ),
@@ -898,8 +898,8 @@ class _ChatModelMentionPanelState extends State<_ChatModelMentionPanel> {
   }
 }
 
-// DismissOverlayOnKeyboardHide 已提取到 lib/widgets/glass_popup.dart,
-// 给 chat_input_area.dart 里的 context-usage tooltip 一起复用。
-// PR #410 引入的 shouldDismissOnKeyboardHide 一次性豁免 + bottomInset<=0 复位
-// 修复也都搬到了那里;调用方通过 [OverlayGlassPopupHandle.keepOpenOnNextKeyboardHide]
-// 触发豁免(本文件 _openConversationModelSelector 的 onSearchSubmitted 即用法)。
+// DismissOverlayOnKeyboardHide has been extracted to lib/widgets/glass_popup.dart,
+// Reuse the context-usage tooltip in chat_input_area.dart.
+// PR #410 introduced shouldDismissOnKeyboardHide One-time exemption + bottomInset<=0 reset
+// Repairs have also moved there; the caller passes [OverlayGlassPopupHandle.keepOpenOnNextKeyboardHide]
+// Trigger exemption (onSearchSubmitted for this file _openConversationModelSelector).

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/widget_previews.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
-import 'package:ui/widgets/omni_navigation_rail.dart';
+import 'package:ui/widgets/clawbot_navigation_rail.dart';
 
 import 'navigation_dock.dart';
 import 'liquid_glass.dart';
@@ -81,10 +81,10 @@ class _DockPreview extends StatefulWidget {
 class _DockPreviewState extends State<_DockPreview> {
   int _selectedIndex = 0;
   static const _destinations = [
-    FlClashNavigationDestination(icon: LucideIcons.house, label: '首页'),
+    FlClashNavigationDestination(icon: LucideIcons.house, label: 'The first page'),
     FlClashNavigationDestination(icon: LucideIcons.bot, label: 'Agents'),
-    FlClashNavigationDestination(icon: LucideIcons.route, label: '轨迹'),
-    FlClashNavigationDestination(icon: LucideIcons.settings, label: '设置'),
+    FlClashNavigationDestination(icon: LucideIcons.route, label: 'Trajectory'),
+    FlClashNavigationDestination(icon: LucideIcons.settings, label: 'Settings'),
   ];
 
   void _select(int value) => setState(() => _selectedIndex = value);
@@ -97,15 +97,15 @@ class _DockPreviewState extends State<_DockPreview> {
       quality: widget.quality,
       builder: (context) => Stack(
         children: [
-          Center(child: Text(['首页', 'Agents', '轨迹', '设置'][_selectedIndex])),
+          Center(child: Text(['The first page', 'Agents', 'Trajectory', 'Settings'][_selectedIndex])),
           Align(
             alignment: widget.rail
                 ? Alignment.centerLeft
                 : Alignment.bottomCenter,
             child: widget.rail
                 ? SizedBox(
-                    width: OmniNavigationRail.width,
-                    child: OmniNavigationRail(
+                    width: ClawBotNavigationRail.width,
+                    child: ClawBotNavigationRail(
                       destinations: _destinations,
                       selectedIndex: _selectedIndex,
                       onDestinationSelected: _select,

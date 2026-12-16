@@ -74,13 +74,13 @@ export function createPiAgent(config: LaunchConfig) {
     }
   }
 
-  const app = agent({ name: "omnibot-pi-acp" })
+  const app = agent({ name: "clawbot-pi-acp" })
     .onRequest(methods.agent.initialize, ({ params }) => {
       if (params.protocolVersion !== PROTOCOL_VERSION) throw RequestError.unsupportedProtocolVersion(params.protocolVersion, [PROTOCOL_VERSION]);
       initialized = true;
       return {
         protocolVersion: PROTOCOL_VERSION,
-        agentInfo: { name: "omnibot-pi-acp", title: "Pi", version: VERSION },
+        agentInfo: { name: "clawbot-pi-acp", title: "Pi", version: VERSION },
         authMethods: [],
         agentCapabilities: {
           loadSession: true,

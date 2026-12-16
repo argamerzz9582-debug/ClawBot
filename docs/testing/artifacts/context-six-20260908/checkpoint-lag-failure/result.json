@@ -1,5 +1,5 @@
 {
-  "name": "Xiaowan same-task automatic summary and durable restart",
+  "name": "ClawBot same-task automatic summary and durable restart",
   "serial": "emulator-5560",
   "runId": "1788869782689",
   "kind": "emulator-user-interface",
@@ -31,8 +31,8 @@
       "errorType": "Error",
       "status": 1,
       "signal": null,
-      "detail": "Traceback (most recent call last):\n  File \"/Users/wuzewen/Projects/Omni/OpenOmniBot-integration/scripts/assert-agent-context-checkpoint.py\", line 13, in <module>\n    assert row and row[1] and row[2] and row[3], 'No durable nonempty checkpoint for this test conversation'\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: No durable nonempty checkpoint for this test conversation\n",
-      "assertionSite": "at file:///Users/wuzewen/Projects/Omni/OpenOmniBot-integration/scripts/verify-agent-user-journey.mjs:106:37"
+      "detail": "Traceback (most recent call last):\n  File \"/Users/wuzewen/Projects/ClawBot/ClawBot-integration/scripts/assert-agent-context-checkpoint.py\", line 13, in <module>\n    assert row and row[1] and row[2] and row[3], 'No durable nonempty checkpoint for this test conversation'\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: No durable nonempty checkpoint for this test conversation\n",
+      "assertionSite": "at file:///Users/wuzewen/Projects/ClawBot/ClawBot-integration/scripts/verify-agent-user-journey.mjs:106:37"
     }
   ]
 }

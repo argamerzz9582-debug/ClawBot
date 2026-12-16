@@ -1,9 +1,9 @@
 // Local deterministic provider; see docs/testing/file-read-memory-2026-09-07.md.
 // OOB_FILE_TEST_DIR=/tmp/oob-file-repro node scripts/fixtures/file-read-provider.mjs
 import http from 'node:http';
-import {respondXiaowanSchedule} from './xiaowan-schedule-scenarios.mjs';
-import {respondXiaowanSession} from './xiaowan-session-scenarios.mjs';
-import {respondXiaowanFailure} from './xiaowan-failure-scenarios.mjs';
+import {respondClawBotSchedule} from './clawbot-schedule-scenarios.mjs';
+import {respondClawBotSession} from './clawbot-session-scenarios.mjs';
+import {respondClawBotFailure} from './clawbot-failure-scenarios.mjs';
 import {createHash} from 'node:crypto';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -27,7 +27,7 @@ function restoredToolOutput(text) {
   const serial = process.env.OOB_FILE_TEST_SERIAL;
   assert(serial, 'OOB_FILE_TEST_SERIAL is required to verify offloaded results on the actual device');
   if (!offloadCache.has(path)) offloadCache.set(path, execFileSync(process.env.ADB || 'adb',
-    ['-s', serial, 'exec-out', 'run-as', 'cn.com.omnimind.bot', 'cat', path.slice(1)],
+    ['-s', serial, 'exec-out', 'run-as', 'com.clawbot.ai', 'cat', path.slice(1)],
     {encoding: 'utf8', maxBuffer: 32 * 1024 * 1024, timeout: 15000}));
   return offloadCache.get(path);
 }
@@ -53,9 +53,9 @@ http.createServer(async (request, response) => {
     for await (const chunk of request) chunks.push(chunk);
     const raw = Buffer.concat(chunks);
     const body = JSON.parse(raw);
-    if (respondXiaowanFailure(request, response, body)) return;
-    if (respondXiaowanSession(response, body)) return;
-    if (respondXiaowanSchedule(response, body)) return;
+    if (respondClawBotFailure(request, response, body)) return;
+    if (respondClawBotSession(response, body)) return;
+    if (respondClawBotSchedule(response, body)) return;
     const messages = body.messages;
     const textContent = message => typeof message?.content === 'string' ? message.content
       : (message?.content || []).filter(part => part.type === 'text').map(part => part.text).join('\n');

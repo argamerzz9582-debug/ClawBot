@@ -14,7 +14,7 @@ import 'package:ui/l10n/legacy_text_localizer.dart';
 import 'package:ui/services/assists_core_service.dart';
 import 'package:ui/services/storage_service.dart';
 import 'package:ui/theme/app_theme.dart';
-import 'package:ui/theme/omni_theme_palette.dart';
+import 'package:ui/theme/clawbot_theme_palette.dart';
 import 'package:ui/widgets/flclash/liquid_glass.dart';
 
 void main() {
@@ -48,7 +48,7 @@ void main() {
   });
 
   setUp(() {
-    LegacyTextLocalizer.setResolvedLocale(const Locale('zh'));
+    LegacyTextLocalizer.setResolvedLocale(const Locale('en'));
     clipboard.clear();
     messenger.setMockMethodCallHandler(AssistsMessageService.assistCore, (
       call,
@@ -97,7 +97,7 @@ void main() {
           final title = tester.widget<Text>(
             find.descendant(of: sheet, matching: find.text('检查运行环境')),
           );
-          final palette = theme.extension<OmniThemePalette>()!;
+          final palette = theme.extension<ClawBotThemePalette>()!;
           expect(
             _contrast(title.style!.color!, palette.surfacePrimary),
             greaterThanOrEqualTo(4.5),
@@ -115,10 +115,10 @@ void main() {
           expect(text.first.data, contains('python3 --version'));
           expect(text.last.data, contains('Python 3.13.0'));
           expect(text.last.data, isNot(contains('\u001b')));
-          expect(find.text('运行中'), findsOneWidget);
-          _expectStatusContrast(tester, '运行中');
-          expect(find.byTooltip('复制详情').hitTestable(), findsOneWidget);
-          expect(find.byTooltip('关闭'), findsNothing);
+          expect(find.text('Running'), findsOneWidget);
+          _expectStatusContrast(tester, 'Running');
+          expect(find.byTooltip('Copy details').hitTestable(), findsOneWidget);
+          expect(find.byTooltip('Dismiss'), findsNothing);
           expect(tester.takeException(), isNull);
 
           await _exportPreview(
@@ -134,8 +134,8 @@ void main() {
             tester.getRect(find.byType(AgentToolDetailBody)).bottom,
             lessThanOrEqualTo(544),
           );
-          expect(find.byTooltip('关闭'), findsNothing);
-          expect(find.byTooltip('复制详情').hitTestable(), findsOneWidget);
+          expect(find.byTooltip('Dismiss'), findsNothing);
+          expect(find.byTooltip('Copy details').hitTestable(), findsOneWidget);
           expect(tester.takeException(), isNull);
           await _tapOutsideSheet(tester);
           await tester.pumpAndSettle();
@@ -160,7 +160,7 @@ void main() {
               'toolName': 'read_config',
               'status': 'success',
               'argsJson': jsonEncode({'path': '/workspace/config.json'}),
-              'rawResultJson': jsonEncode({'project': 'OmnibotApp'}),
+              'rawResultJson': jsonEncode({'project': 'ClawBotApp'}),
             },
           ),
         ),
@@ -169,12 +169,12 @@ void main() {
     await tester.tap(find.text('读取项目配置'));
     await tester.pumpAndSettle();
     expect(find.byKey(kAgentToolDetailSheetKey), findsOneWidget);
-    expect(find.text('输入'), findsOneWidget);
+    expect(find.text('Input'), findsOneWidget);
     final blocks = tester.widgetList<SelectableText>(
       find.byType(SelectableText),
     );
     expect(blocks.first.data, contains('/workspace/config.json'));
-    expect(blocks.last.data, contains('OmnibotApp'));
+    expect(blocks.last.data, contains('ClawBotApp'));
     for (final block in blocks) {
       expect(
         _contrast(block.style!.color!, _surfaceBehind(tester, block)),
@@ -205,9 +205,9 @@ void main() {
     );
     await tester.tap(find.text('Open'));
     await tester.pumpAndSettle();
-    expect(find.text('打开工作区').hitTestable(), findsOneWidget);
-    expect(find.byTooltip('复制详情').hitTestable(), findsOneWidget);
-    expect(find.byTooltip('关闭'), findsNothing);
+    expect(find.text('Open workspace').hitTestable(), findsOneWidget);
+    expect(find.byTooltip('Copy details').hitTestable(), findsOneWidget);
+    expect(find.byTooltip('Dismiss'), findsNothing);
     final scrollable = find
         .descendant(
           of: find.byType(SingleChildScrollView).first,
@@ -222,10 +222,10 @@ void main() {
     );
     await tester.pumpAndSettle();
     expect(scroll.pixels, greaterThan(0));
-    expect(find.text('打开工作区').hitTestable(), findsOneWidget);
-    expect(find.byTooltip('复制详情').hitTestable(), findsOneWidget);
-    expect(find.byTooltip('关闭'), findsNothing);
-    await tester.tap(find.byTooltip('复制详情'));
+    expect(find.text('Open workspace').hitTestable(), findsOneWidget);
+    expect(find.byTooltip('Copy details').hitTestable(), findsOneWidget);
+    expect(find.byTooltip('Dismiss'), findsNothing);
+    await tester.tap(find.byTooltip('Copy details'));
     await tester.pump();
     expect(clipboard.single, contains(command));
     expect(clipboard.single, contains(output));
@@ -253,8 +253,8 @@ void main() {
     );
     await tester.tap(find.text('Open'));
     await tester.pumpAndSettle();
-    expect(find.byTooltip('复制详情').hitTestable(), findsOneWidget);
-    expect(find.byTooltip('关闭'), findsNothing);
+    expect(find.byTooltip('Copy details').hitTestable(), findsOneWidget);
+    expect(find.byTooltip('Dismiss'), findsNothing);
     expect(tester.takeException(), isNull);
     await _exportPreview(tester, boundaryKey, 'terminal-small-large-text');
   });
@@ -285,7 +285,7 @@ diff --git a/lib/main.dart b/lib/main.dart
     await tester.tap(find.text('Open'));
     await tester.pumpAndSettle();
     expect(find.byType(AgentDiffViewer), findsOneWidget);
-    await tester.tap(find.byTooltip('复制详情'));
+    await tester.tap(find.byTooltip('Copy details'));
     await tester.pump();
     expect(clipboard.single, contains('git diff'));
     expect(clipboard.single, contains(diff.trimRight()));
@@ -307,7 +307,7 @@ diff --git a/lib/main.dart b/lib/main.dart
       );
       await tester.pumpAndSettle();
       expect(tester.getSize(sheet).height, greaterThan(initial.height + 40));
-      expect(find.byTooltip('关闭'), findsNothing);
+      expect(find.byTooltip('Dismiss'), findsNothing);
       await _tapOutsideSheet(tester);
       await tester.pumpAndSettle();
       expect(sheet, findsNothing);
@@ -320,10 +320,10 @@ diff --git a/lib/main.dart b/lib/main.dart
   ) async {
     _viewport(tester);
     const labels = {
-      'success': '成功',
-      'error': '失败',
-      'timeout': '超时',
-      'interrupted': '中断',
+      'success': 'Success',
+      'error': 'Failed',
+      'timeout': 'Timeout',
+      'interrupted': 'Interrupted',
     };
     for (final theme in [AppTheme.lightTheme, AppTheme.darkTheme]) {
       for (final status in labels.entries) {

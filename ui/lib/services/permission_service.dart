@@ -2,13 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:ui/features/home/pages/authorize/accessibility_permission_prompt.dart';
 import 'package:ui/features/home/pages/authorize/authorize_page_args.dart';
 import 'package:ui/features/home/pages/authorize/widgets/permission_section.dart';
-import 'package:ui/l10n/legacy_text_localizer.dart';
 import 'package:ui/services/device_service.dart';
 import 'package:ui/services/permission_registry.dart';
 import 'package:ui/services/special_permission.dart';
 
-/// 权限管理服务
-/// 提供统一的权限检查、状态管理和转换方法
+/// Rights Management Services
+//Provides a unified permission checking, state management, and conversion method
 class PermissionService {
   PermissionService._();
 
@@ -19,54 +18,38 @@ class PermissionService {
         iconPath: 'assets/welcome/permission_overlay.svg',
         iconWidth: 32,
         iconHeight: 32,
-        name: LegacyTextLocalizer.isEnglish
-            ? 'Accessibility Permission'
-            : '无障碍权限',
-        description: LegacyTextLocalizer.isEnglish
-            ? 'Observe the screen and perform taps, swipes, and text input'
-            : '读取页面并执行点击、滑动和输入等 GUI 操作',
+        name: 'Accessibility Permission',
+        description: 'Observe the screen and perform taps, swipes, and text input',
       ),
       kWorkspaceStoragePermissionId => _PermissionDisplaySpec(
         id: kWorkspaceStoragePermissionId,
         iconPath: 'assets/welcome/permission_installed_apps.svg',
         iconWidth: 32,
         iconHeight: 32,
-        name: LegacyTextLocalizer.isEnglish
-            ? 'Built-in workspace'
-            : '内置 workspace',
-        description: LegacyTextLocalizer.isEnglish
-            ? 'Omnibot maintains `/workspace` internally; public storage permission is usually unnecessary'
-            : 'Omnibot 会在应用内部维护 `/workspace`，通常无需再单独授予公共存储权限',
+        name: 'Built-in workspace',
+        description: 'ClawBot maintains `/workspace` internally; public storage permission is usually unnecessary',
       ),
       kPublicStoragePermissionId => _PermissionDisplaySpec(
         id: kPublicStoragePermissionId,
         iconPath: 'assets/welcome/permission_installed_apps.svg',
         iconWidth: 32,
         iconHeight: 32,
-        name: LegacyTextLocalizer.isEnglish
-            ? 'Public Storage Access'
-            : '公共文件访问',
-        description: LegacyTextLocalizer.isEnglish
-            ? 'Allow agent to read/write files in public storage'
-            : '允许 agent 读取和操作安卓公共存储中的文件与文件夹',
+        name: 'Public Storage Access',
+        description: 'Allow agent to read/write files in public storage',
       ),
       kShizukuPermissionId => _PermissionDisplaySpec(
         id: kShizukuPermissionId,
         iconPath: 'assets/welcome/permission_installed_apps.svg',
         iconWidth: 32,
         iconHeight: 32,
-        name: LegacyTextLocalizer.isEnglish
-            ? 'Shizuku Permission'
-            : 'Shizuku 权限',
-        description: LegacyTextLocalizer.isEnglish
-            ? 'Optional advanced system actions for the agent'
-            : '可选的高级系统能力，用于扩展 agent 的系统级操作边界',
+        name: 'Shizuku Permission',
+        description: 'Optional advanced system actions for the agent',
       ),
       _ => null,
     };
   }
 
-  /// 根据品牌加载权限规格列表
+  /// List of brand loading permissions by brand
   static List<PermissionSpec> loadSpecs({
     required String brand,
     bool includeOptionalAdvanced = false,
@@ -77,10 +60,10 @@ class PermissionService {
     );
   }
 
-  /// 将权限规格转换为 PermissionData（供 UI 组件使用）
+  //Convert permission specifications to PermissionData (for use by UI components)
   ///
-  /// [specs] 权限规格列表
-  /// [context] BuildContext，用于显示自定义授权弹窗
+  /// [specs] List of permission specifications
+  /// [context] BuildContext, used to display custom authorization pop-ups
   static List<PermissionData> specsToPermissionData(
     List<PermissionSpec> specs, {
     required BuildContext context,
@@ -94,21 +77,21 @@ class PermissionService {
         name: spec.name,
         description: spec.description,
         onAuthorize: () async {
-          // 优先使用 spec 中定义的自定义授权方法
+          // Prioritize the custom authorization method defined in spec
           if (spec.customAuthMethod != null) {
             await spec.customAuthMethod!(context);
           } else {
-            // 使用默认的原生方法
+            // Using the default native method
             await spePermission.invokeMethod(spec.openMethod);
           }
         },
         checkAuthorization: () async {
-          // 优先使用 spec 中定义的自定义检查方法
+          // Prioritize custom check methods defined in spec
           if (spec.customCheckMethod != null) {
             return await spec.customCheckMethod!();
           }
 
-          // 使用默认的原生方法检查
+          // Check with the default native method
           try {
             if (spec.checkMethod.isEmpty) {
               return false;
@@ -116,7 +99,7 @@ class PermissionService {
             final result = await spePermission.invokeMethod(spec.checkMethod);
             return result ?? false;
           } catch (e) {
-            print('检查权限 ${spec.id} 失败: $e');
+            print('Check permissions ${spec.id} Failure: $e');
             return false;
           }
         },
@@ -126,10 +109,10 @@ class PermissionService {
     }).toList();
   }
 
-  /// 检查指定权限列表中缺失的权限
+  /// Check for missing permissions in the list of specified permissions
   ///
-  /// [specs] 权限规格列表
-  /// 返回未授权的权限规格列表
+  /// [specs] List of permission specifications
+  /// Returns a list of unauthorized permission specifications
   static Future<List<PermissionSpec>> getMissing(
     List<PermissionSpec> specs,
   ) async {
@@ -137,10 +120,10 @@ class PermissionService {
 
     for (final spec in specs) {
       try {
-        // 优先使用自定义检查方法
+        // Prioritize the use of custom inspection methods
         if (spec.customCheckMethod != null) {
           final granted = await spec.customCheckMethod!();
-          print('权限 ${spec.id} 授权状态(自定义检查): $granted');
+          print('Permission ${spec.id} Authorization status (custom check): $granted');
           if (!granted) {
             missing.add(spec);
           }
@@ -148,12 +131,12 @@ class PermissionService {
         }
 
         final granted = await spePermission.invokeMethod(spec.checkMethod);
-        print('权限 ${spec.id} 授权状态: $granted');
+        print('Permission ${spec.id} Authorization status: $granted');
         if (granted != true) {
           missing.add(spec);
         }
       } catch (e) {
-        print('检查权限 ${spec.id} 失败: $e');
+        print('Check permissions ${spec.id} Failure: $e');
         missing.add(spec);
       }
     }
@@ -161,16 +144,16 @@ class PermissionService {
     return missing;
   }
 
-  /// 检查是否所有权限都已授权
+  /// Check if all permissions are authorized
   static Future<bool> allGranted(List<PermissionSpec> specs) async {
     final missing = await getMissing(specs);
     return missing.isEmpty;
   }
 
-  /// 检查指定的权限规格列表
+  /// Check the list of specified permission specifications
   ///
-  /// 为每个 PermissionData 检查授权状态并更新其 notifier
-  /// [permissions] 需要检查的权限数据列表
+  //Check the authorization status for each PermissionData and update its notifier
+  /// [permissions] list of permission data to be checked
   static Future<void> checkPermissions(List<PermissionData> permissions) async {
     for (var item in permissions) {
       bool granted = await item.checkAuthorization();
@@ -178,10 +161,10 @@ class PermissionService {
     }
   }
 
-  /// 检查所有权限是否已授权
+  //Check if all permissions are authorized
   ///
-  /// [permissions] 权限数据列表
-  /// 返回是否全部授权
+  /// [permissions] Permissions data list
+  /// Return whether all authorizations are
   static bool checkAllAuthorized(List<PermissionData> permissions) {
     return permissions.every((item) => item.notifier.value);
   }
@@ -206,11 +189,11 @@ class PermissionService {
     return matchedPermissions.every((item) => item.notifier.value);
   }
 
-  /// 检查指定层级的缺失权限
+  //Check for missing permissions at the specified level
   ///
-  /// [brand] 设备品牌
-  /// [level] 权限层级
-  /// 返回该层级下未授权的权限规格列表
+  /// [brand] Equipment Brand
+  /// [level] permission level
+  /// Returns a list of unauthorized permissions specifications under this level
   static Future<List<PermissionSpec>> getMissingByLevel({
     required String brand,
     required PermissionLevel level,
@@ -224,11 +207,11 @@ class PermissionService {
     return getMissing(specs);
   }
 
-  /// 检查指定层级权限是否全部授权
+  /// Check whether the specified level permissions are all authorized
   ///
-  /// [brand] 设备品牌
-  /// [level] 权限层级
-  /// 返回是否全部授权
+  /// [brand] Equipment Brand
+  /// [level] permission level
+  /// Return whether all authorizations are
   static Future<bool> allGrantedByLevel({
     required String brand,
     required PermissionLevel level,
@@ -314,12 +297,8 @@ class PermissionService {
               iconPath: 'assets/welcome/permission_overlay.svg',
               iconWidth: 32,
               iconHeight: 32,
-              name: LegacyTextLocalizer.isEnglish
-                  ? 'Overlay Permission'
-                  : '悬浮窗权限',
-              description: LegacyTextLocalizer.isEnglish
-                  ? 'Desktop overlay for quick access'
-                  : '桌面悬浮显示，快速唤起小万',
+              name: 'Overlay Permission',
+              description: 'Desktop overlay for quick access',
               onAuthorize: () async {},
               checkAuthorization: () async => false,
             ),
@@ -328,12 +307,8 @@ class PermissionService {
               iconPath: 'assets/welcome/permission_installed_apps.svg',
               iconWidth: 32,
               iconHeight: 32,
-              name: LegacyTextLocalizer.isEnglish
-                  ? 'Installed Apps Access'
-                  : '应用列表读取',
-              description: LegacyTextLocalizer.isEnglish
-                  ? 'Identify installed apps for app context'
-                  : '识别已安装应用并提供应用上下文',
+              name: 'Installed Apps Access',
+              description: 'Identify installed apps for app context',
               onAuthorize: () async {},
               checkAuthorization: () async => false,
             ),
@@ -342,12 +317,8 @@ class PermissionService {
               iconPath: 'assets/welcome/permission_installed_apps.svg',
               iconWidth: 32,
               iconHeight: 32,
-              name: LegacyTextLocalizer.isEnglish
-                  ? 'Shizuku Permission'
-                  : 'Shizuku 权限',
-              description: LegacyTextLocalizer.isEnglish
-                  ? 'Optional advanced system actions for the agent'
-                  : '可选的高级系统能力，用于扩展 agent 的系统级操作边界',
+              name: 'Shizuku Permission',
+              description: 'Optional advanced system actions for the agent',
               onAuthorize: () async {},
               checkAuthorization: () async => false,
             ),
@@ -394,10 +365,10 @@ class _PermissionDisplaySpec {
   });
 }
 
-/// 快速检查缺失权限数量的辅助函数
+/// Quickly check the number of missing permissions to assist functions
 ///
-/// [brand] 设备品牌，如 'huawei', 'xiaomi', 'oppo', 'vivo' 等
-/// 如果 brand 为 null 或空字符串，则自动检测设备品牌
+/// [brand] Device brands such as 'huawei', 'xiaomi', 'oppo', 'vivo', etc.
+/// If the brand is null or empty string, the device brand is automatically detected
 Future<int> checkMissingPermissions(String? brand) async {
   if (brand == null || brand.isEmpty) {
     final deviceInfo = await DeviceService.getDeviceInfo();

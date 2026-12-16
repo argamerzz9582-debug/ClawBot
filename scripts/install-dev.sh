@@ -12,7 +12,7 @@ cd "$ROOT_DIR"
 
 APK="$ROOT_DIR/app/build/outputs/apk/developStandard/debug/app-develop-standard-debug.apk"
 FLUTTER_TARGET="${OOB_FLUTTER_TARGET:-lib/main_standard.dart}"
-PACKAGE_NAME="${OOB_PACKAGE_NAME:-cn.com.omnimind.bot}"
+PACKAGE_NAME="${OOB_PACKAGE_NAME:-com.clawbot.ai}"
 SKIP_BUILD=0
 SKIP_FLUTTER_WEB="${OOB_SKIP_FLUTTER_WEB:-0}"
 INCLUDE_FLUTTER_WEB="${OOB_INCLUDE_FLUTTER_WEB:-0}"
@@ -38,7 +38,7 @@ Usage:
 
 Options:
   --skip-build          Skip Gradle build; install the last built APK directly.
-  --local-sources       Package ../OmniFlow-exp and ../OmniTransfer directly.
+  --local-sources       Package ../ClawBotFlow-exp and ../OmniTransfer directly.
   --allow-dirty-runtime Allow dirty local runtime sources for this build.
   --include-flutter-web Include the Flutter Web bundle in this debug APK. Slower.
   --skip-flutter-web    Force-skip the Flutter Web bundle during Gradle build.
@@ -48,7 +48,7 @@ Options:
   --device <serial>     Target a specific device (passed to adb -s).
   --apk <path>          Install this APK instead of the default debug APK.
   --flutter-target <p>  Flutter entrypoint for Gradle -Ptarget. Default: lib/main_standard.dart.
-  --package <name>      Package to launch after install. Default: cn.com.omnimind.bot.
+  --package <name>      Package to launch after install. Default: com.clawbot.ai.
   --configure-provider  Require model-provider configuration after install.
   --no-configure-provider
                         Do not configure the model provider after install.
@@ -70,7 +70,7 @@ Options:
 Defaults:
   When --device is omitted, this script prefers the first connected USB device
   over emulators. This is the canonical path for "install to device".
-  Builds use the pinned embedded OmniFlow and OmniTransfer runtime. Set
+  Builds use the pinned embedded ClawBotFlow and OmniTransfer runtime. Set
   --local-sources to package the canonical sibling worktrees directly without
   copying or symlinks. Dirty overrides also require --allow-dirty-runtime.
   The debug APK validates and seeds LLMTHU GLM-5.1 on launch.
@@ -223,7 +223,7 @@ validate_provider_pair() {
   local models_url response_file http_status
 
   models_url="$(provider_models_url "$base_url")"
-  response_file="$(mktemp "${TMPDIR:-/tmp}/openomnibot-models.XXXXXX")"
+  response_file="$(mktemp "${TMPDIR:-/tmp}/clawbot-models.XXXXXX")"
   if ! http_status="$(curl \
     --silent \
     --show-error \
@@ -272,10 +272,10 @@ start_adb_provider_proxy() {
   local upstream="$MODEL_PROVIDER_BASE_URL"
   local port="$ADB_PROVIDER_PROXY_PORT"
   local proxy_script="$ROOT_DIR/scripts/debug-provider-proxy.py"
-  local state_root="${TMPDIR:-/tmp}/openomnibot-provider-proxy"
+  local state_root="${TMPDIR:-/tmp}/clawbot-provider-proxy"
   local log_file="$state_root-$DEVICE_SERIAL-$port.log"
   local pid_file="$state_root-$DEVICE_SERIAL-$port.pid"
-  local service_label="com.omnimind.openomnibot-provider-proxy-$port"
+  local service_label="com.clawbot.clawbot-provider-proxy-$port"
   local python_bin=""
   local using_launchd=0
 
@@ -359,7 +359,7 @@ apk = Path(sys.argv[1])
 catalog_entry = "assets/catalog.v1.json"
 plugin_specs = (
     {
-        "id": "com.omnimind.omni-vlm-lite",
+        "id": "com.clawbot.ai.flow",
         "required_skill_files": (
             "scripts/runtime/runtime.properties",
         ),
@@ -367,7 +367,7 @@ plugin_specs = (
         "requires_schema": True,
     },
     {
-        "id": "com.omnimind.vibe-project-builder",
+        "id": "com.clawbot.ai.vibe-project-builder",
         "required_skill_files": ("SKILL.md", "bundle.json"),
         "expected_tools": {"project_contract", "project_check", "project_publish"},
         "must_be_visible": True,
@@ -444,7 +444,9 @@ with ZipFile(apk) as archive:
                 )
             archive_payload = archive.read(archive_entry)
             expected_archive_sha = str(
-                runtime_skill.get("componentArchiveSha256") or ""
+                runtime_skill.get("packagedArchiveSha256")
+                or runtime_skill.get("componentArchiveSha256")
+                or ""
             ).lower()
             actual_archive_sha = sha256(archive_payload)
             if expected_archive_sha != actual_archive_sha:
@@ -511,7 +513,7 @@ with ZipFile(apk) as archive:
                         f"APK_RUNTIME_BUNDLE_CONTRACT=FAIL\n- {plugin_id} schema checksum mismatch "
                         f"{file_name}: expected={expected_checksum} actual={actual_checksum}"
                     )
-            bridge_file = "omniflow_android_bridge.v2.json"
+            bridge_file = "clawbot_flow_android_bridge.v2.json"
             bridge_checksum = runtime_properties.get("bridge.contract.sha256", "").lower()
             if bridge_checksum != actual_checksums.get(bridge_file):
                 raise SystemExit(
@@ -549,7 +551,7 @@ while [[ $# -gt 0 ]]; do
   case "$1" in
     --skip-build) SKIP_BUILD=1 ;;
     --local-sources)
-      export OOB_OMNIFLOW_SOURCE_DIR="$ROOT_DIR/../OmniFlow-exp"
+      export OOB_CLAWBOT_FLOW_SOURCE_DIR="$ROOT_DIR/../ClawBotFlow-exp"
       export OOB_OMNITRANSFER_SOURCE_DIR="$ROOT_DIR/../OmniTransfer"
       OOB_REFRESH_PREBUILT_RUNTIME=1
       ;;
@@ -615,8 +617,8 @@ while [[ $# -gt 0 ]]; do
 done
 
 if [[ "${OOB_REFRESH_PREBUILT_RUNTIME:-0}" -eq 1 ]]; then
-  python3 "$ROOT_DIR/scripts/build-prebuilt-omniflow-runtime.py" \
-    --omniflow-root "$OOB_OMNIFLOW_SOURCE_DIR" \
+  python3 "$ROOT_DIR/scripts/build-prebuilt-clawbot-flow-runtime.py" \
+    --clawbot-flow-root "$OOB_CLAWBOT_FLOW_SOURCE_DIR" \
     --omnitransfer-root "$OOB_OMNITRANSFER_SOURCE_DIR"
 fi
 
@@ -675,10 +677,10 @@ if [[ "$SKIP_BUILD" -eq 0 ]]; then
   echo "  -> bundling LLMTHU default (key hidden)"
   echo "     base_url=$LLMTHU_API_BASE"
   echo "     model=$LLMTHU_MODEL"
-  if [[ -n "${OOB_OMNIFLOW_SOURCE_DIR:-}" ]]; then
-    echo "  -> using explicit OmniFlow source: $OOB_OMNIFLOW_SOURCE_DIR"
+  if [[ -n "${OOB_CLAWBOT_FLOW_SOURCE_DIR:-}" ]]; then
+    echo "  -> using explicit ClawBotFlow source: $OOB_CLAWBOT_FLOW_SOURCE_DIR"
   else
-    echo "  -> using pinned embedded OmniFlow source"
+    echo "  -> using pinned embedded ClawBotFlow source"
   fi
   if [[ -n "${OOB_OMNITRANSFER_SOURCE_DIR:-}" ]]; then
     echo "  -> using explicit OmniTransfer source: $OOB_OMNITRANSFER_SOURCE_DIR"
@@ -826,8 +828,8 @@ configure_model_provider() {
   set +e
   local config_output config_status
   config_output="$("${ADB[@]}" shell am broadcast \
-    -a cn.com.omnimind.bot.debug.CONFIGURE_MODEL_PROVIDER \
-    -n "$PACKAGE_NAME/cn.com.omnimind.bot.debug.DebugModelProviderConfigReceiver" \
+    -a com.clawbot.ai.debug.CONFIGURE_MODEL_PROVIDER \
+    -n "$PACKAGE_NAME/com.clawbot.ai.debug.DebugModelProviderConfigReceiver" \
     --es baseUrl "$(adb_shell_arg "$base_url")" \
     --es apiKey "$(adb_shell_arg "$api_key")" \
     --es modelId "$(adb_shell_arg "$model_id")" \

@@ -10,9 +10,9 @@ import 'package:file_picker/file_picker.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:ui/utils/picked_attachment_metadata.dart';
 import 'package:flutter/material.dart';
-import 'package:ui/widgets/omni_menu.dart';
-import 'package:ui/widgets/omni_adaptive_layout.dart';
-import 'package:ui/widgets/omni_header_body.dart';
+import 'package:ui/widgets/clawbot_menu.dart';
+import 'package:ui/widgets/clawbot_adaptive_layout.dart';
+import 'package:ui/widgets/clawbot_header_body.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/foundation.dart';
@@ -31,10 +31,10 @@ import '../command_overlay/widgets/chat_input_area.dart';
 import '../command_overlay/services/manual_recording_flow_controller.dart';
 import '../command_overlay/services/manual_recording_result_card.dart';
 
-import 'package:ui/features/task/run_log/omniflow_tool_client.dart';
+import 'package:ui/features/task/run_log/clawbot_flow_tool_client.dart';
 
 import '../common/openclaw_connection_checker.dart';
-import '../omnibot_workspace/widgets/omnibot_workspace_browser.dart';
+import '../clawbot_workspace/widgets/clawbot_workspace_browser.dart';
 import 'services/chat_conversation_lifecycle_guard.dart';
 import 'services/chat_conversation_runtime_coordinator.dart';
 import 'state/chat_page_mode_state.dart';
@@ -46,8 +46,8 @@ import 'package:ui/services/app_background_service.dart';
 import 'package:ui/services/agent_browser_session_service.dart';
 import 'package:ui/services/chat_terminal_environment_service.dart';
 import 'package:ui/services/agent_runtime_service.dart';
-import 'package:ui/services/omnilink_plugin_service.dart';
-import 'package:ui/services/omnilink_event_formatter.dart';
+import 'package:ui/services/clawbot_link_plugin_service.dart';
+import 'package:ui/services/clawbot_link_event_formatter.dart';
 import 'package:ui/services/agent_diff_parser.dart';
 import 'package:ui/services/agent_tool_call_parser.dart';
 import 'package:ui/services/agent_message_kinds.dart';
@@ -57,7 +57,7 @@ import 'package:ui/services/conversation_service.dart';
 import 'package:ui/services/home_greeting_settings_service.dart';
 import 'package:ui/services/link_preview_service.dart';
 import 'package:ui/services/model_provider_config_service.dart';
-import 'package:ui/services/omnibot_resource_service.dart';
+import 'package:ui/services/clawbot_resource_service.dart';
 import 'package:ui/services/scene_model_config_service.dart';
 import 'package:ui/services/voice_playback_coordinator.dart';
 import 'package:ui/services/shared_open_draft_service.dart';
@@ -78,11 +78,11 @@ import 'package:ui/features/home/pages/chat/utils/keyboard_inset_motion_tracker.
 import 'package:ui/features/home/pages/agent/codex_remote_directory_picker.dart';
 import 'package:ui/features/home/pages/agent/codex_remote_workspace_browser.dart';
 
-// 导入 Mixins
+// Importing Mixins
 import 'mixins/chat_dispatch_support.dart';
 import 'mixins/conversation_manager.dart';
 
-// 导入 Widgets
+// Importing Widgets
 import 'chat_page_models.dart';
 import 'widgets/chat_widgets.dart';
 import 'widgets/chat_speech_input_button.dart';
@@ -101,7 +101,7 @@ import 'package:ui/widgets/app_update_dialog.dart';
 import 'package:ui/widgets/app_background_widgets.dart';
 import 'package:ui/widgets/conversation_model_selector.dart';
 import 'package:ui/widgets/glass_popup.dart';
-import 'package:ui/widgets/omni_glass.dart';
+import 'package:ui/widgets/clawbot_glass.dart';
 
 part 'chat_page_browser.dart';
 part 'chat_page_lifecycle.dart';
@@ -126,7 +126,7 @@ enum ChatPageMode { normal, openclaw, agent }
 enum _SlashCommandPanelRoute { root, effort, agentModel }
 
 const String _kRemoteCodexModeAgentId = 'codex-remote';
-const String _kXiaowanAcpAgentId = 'xiaowan-acp';
+const String _kClawBotAcpAgentId = 'clawbot-acp';
 const double _kHdPadShellHorizontalPadding = 4;
 
 class ChatPage extends StatefulWidget {
@@ -179,11 +179,11 @@ abstract class _ChatPageStateBase extends State<ChatPage>
   final GlobalKey _firstUseTourModeAnchorKey = GlobalKey();
   final GlobalKey _firstUseTourModelAnchorKey = GlobalKey();
 
-  /// 模型选择器走 OverlayEntry，不走 Navigator.push。
-  /// 理由：[Navigator.push] → [ModalRoute.didPush] 会调 `setFirstFocus`
-  /// (条件是 **Navigator** 的 `requestFocus`,Route 的 `requestFocus` 不起作用)，
-  /// 把焦点从输入框抢走 → 软键盘塌陷 → 输入栏下沉 → popup 锚点错位。
-  /// 用 Overlay 直接挂面板可以彻底跳过这条路径。
+  /// Model selector goes overlayEntry and does not go Navigator.push.
+  /// Reason: [Navigator.push] → [ModalRoute.didPush] will adjust `setFirstFocus`
+  /// (provided that **Navigator**'s `requestFocus`, Route's `requestFocus` does not work,
+  /// Take the focus from the input box → Soft keyboard collapse → Input field sink → popup anchor misalignment.
+  /// With Overlay directly hanging the panel, you can skip this path completely.
   OverlayGlassPopupHandle<ConversationModelSelection>?
   _conversationModelSelectorHandle;
   final ConversationModelSelectorOpeningGuard
@@ -221,20 +221,20 @@ abstract class _ChatPageStateBase extends State<ChatPage>
       HarnessSwitchSendBarrier();
   final Set<String> _consumedInitialMessageRequests = <String>{};
 
-  // OpenClaw 配置与开关
+  // OpenClaw Configuration and switch
   bool _openClawEnabled = false;
   String _openClawBaseUrl = '';
   String _openClawToken = '';
   String _openClawUserId = '';
   ChatSurfaceMode _activeSurfaceMode = ChatSurfaceMode.normal;
-  // The default Xiaowan surface is the built-in ACP Agent. `normal` remains
+  // The default ClawBot surface is the built-in ACP Agent. `normal` remains
   // a compatibility page state for old routes, not a second runtime mode.
   ChatPageMode _activeConversationMode = ChatPageMode.agent;
   bool _showSlashCommandPanel = false;
   bool _showModelMentionPanel = false;
   bool _openClawPanelExpanded = false;
 
-  /// 消息锚点面板是否展开。展开时临时关闭抽屉边缘侧滑，避免误触发 home_drawer。
+  //Whether the message anchor panel is expanded. The edge of the drawer is temporarily closed when it is expanded, so as to avoid accidentally triggering home_drawer.
   bool _messageAnchorExpanded = false;
   _ActiveModelMentionToken? _activeModelMentionToken;
   List<ModelProviderProfileSummary> _modelProviderProfiles = const [];
@@ -266,7 +266,7 @@ abstract class _ChatPageStateBase extends State<ChatPage>
   ChatPageModeState _modeState(ChatPageMode mode) => _modeStates[mode.index];
   bool _isAwaitingAuthorizeResult = false;
   bool _suppressNextOutsideTapKeyboardHide = false;
-  static const String _openClawWaitingHint = '等待龙虾烹饪';
+  static const String _openClawWaitingHint = 'Waiting for OpenClaw processing';
   static const String _openClawWaitingStatusKey = 'openclaw_waiting';
   static const String _openClawSessionKeyPrefix = 'openclaw';
   static const String _hdPadLeftPaneWidthStorageKey =
@@ -274,7 +274,7 @@ abstract class _ChatPageStateBase extends State<ChatPage>
   static const String _hdPadRightPaneWidthStorageKey =
       'chat_hd_pad_right_pane_width';
   bool _workspaceBrowserCanGoUp = false;
-  Future<OmnibotWorkspacePaths>? _workspacePathsLoadFuture;
+  Future<ClawBotWorkspacePaths>? _workspacePathsLoadFuture;
   AppUpdateStatus? _appUpdateStatus;
   ModalRoute<dynamic>? _subscribedRoute;
   StreamSubscription<Map<String, dynamic>>?
@@ -284,7 +284,7 @@ abstract class _ChatPageStateBase extends State<ChatPage>
   StreamSubscription<Map<String, dynamic>>?
   _browserSessionSnapshotChangedSubscription;
   ChatAgentEventProjection? _lastAgentEventProjection;
-  StreamSubscription<Map<String, dynamic>>? _omniLinkEventSubscription;
+  StreamSubscription<Map<String, dynamic>>? _clawbotLinkEventSubscription;
   final Set<String> _pendingManualAgentRetryTaskIds = <String>{};
   bool _pendingAgentInputResponseInFlight = false;
   Future<void>? _remoteCodexSessionSyncFuture;
@@ -340,8 +340,8 @@ abstract class _ChatPageStateBase extends State<ChatPage>
   double? _hdPadLastLayoutWidth;
   double? _hdPadPaneDragStartWidth;
   double _hdPadPaneDragDelta = 0;
-  final GlobalKey<OmnibotWorkspaceBrowserState> _hdPadWorkspaceBrowserKey =
-      GlobalKey<OmnibotWorkspaceBrowserState>();
+  final GlobalKey<ClawBotWorkspaceBrowserState> _hdPadWorkspaceBrowserKey =
+      GlobalKey<ClawBotWorkspaceBrowserState>();
   final GlobalKey<CodexRemoteWorkspaceBrowserState>
   _hdPadRemoteWorkspaceBrowserKey =
       GlobalKey<CodexRemoteWorkspaceBrowserState>();
@@ -441,7 +441,6 @@ abstract class _ChatPageStateBase extends State<ChatPage>
 
   String get _retiredAgentMessage => formatAgentRuntimeErrorForUser(
     'agent_retired:',
-    english: Localizations.localeOf(context).languageCode == 'en',
   );
 
   // Only the visible Conversation target and its persisted binding own identity.
@@ -449,7 +448,7 @@ abstract class _ChatPageStateBase extends State<ChatPage>
     final target = _resolvedThreadTarget ?? widget.threadTarget;
     final mode = target?.mode ?? _currentConversation?.mode;
     if (mode == ConversationMode.normal || mode == ConversationMode.chatOnly) {
-      return _kXiaowanAcpAgentId;
+      return _kClawBotAcpAgentId;
     }
     if (target?.isRemoteCodexSessionTarget == true ||
         target?.agentRuntime == 'remote') {
@@ -470,7 +469,6 @@ abstract class _ChatPageStateBase extends State<ChatPage>
         (_activeAcpAgentId?.trim().isEmpty ?? true)) {
       return formatAgentRuntimeErrorForUser(
         'agent_identity_required:',
-        english: Localizations.localeOf(context).languageCode == 'en',
       );
     }
     return null;
@@ -497,16 +495,16 @@ abstract class _ChatPageStateBase extends State<ChatPage>
 
   List<ChatAcpAgentModeOption> get _chatAcpAgentModeOptions {
     final profiles = _agentCatalog?.agents ?? const <AcpAgentProfile>[];
-    final hasXiaowan = profiles.any((profile) => profile.id == 'xiaowan-acp');
+    final hasClawBot = profiles.any((profile) => profile.id == 'clawbot-acp');
     final options = <ChatAcpAgentModeOption>[
-      // Xiaowan is an in-process built-in ACP Agent. Keep its public entry
+      // ClawBot is an in-process built-in ACP Agent. Keep its public entry
       // available even while the asynchronous native catalog is refreshing;
-      // otherwise the UI falls back to the legacy OmniAi row and that row
+      // otherwise the UI falls back to the legacy ClawBotAi row and that row
       // cannot carry the ACP profile action.
-      if (!hasXiaowan)
+      if (!hasClawBot)
         const ChatAcpAgentModeOption(
-          id: 'xiaowan-acp',
-          name: '小万',
+          id: 'clawbot-acp',
+          name: 'ClawBot',
           enabled: true,
           installed: true,
           status: 'online',
@@ -554,7 +552,7 @@ abstract class _ChatPageStateBase extends State<ChatPage>
         return targetMode!;
       }
     }
-    // Xiaowan used to be exposed as `normal`. Keep the page state compatible,
+    // ClawBot used to be exposed as `normal`. Keep the page state compatible,
     // but route its durable conversation and ACP history through Agent.
     return ConversationMode.agent;
   }
@@ -1302,7 +1300,7 @@ abstract class _ChatPageStateBase extends State<ChatPage>
     );
   }
 
-  // ===================== Mixin 接口实现 =====================
+  // ===================== Mixin interface implementation =====================
 
   // Chat dispatch state
   @override
@@ -1793,7 +1791,7 @@ abstract class _ChatPageStateBase extends State<ChatPage>
     return result;
   }
 
-  // ===================== Part 方法声明 =====================
+  // ===================== Part Method declaration =====================
 
   bool _threadTargetChanged(
     ConversationThreadTarget? oldTarget,

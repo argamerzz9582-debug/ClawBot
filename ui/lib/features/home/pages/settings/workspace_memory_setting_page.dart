@@ -1,4 +1,4 @@
-import 'package:ui/widgets/omni_adaptive_layout.dart';
+import 'package:ui/widgets/clawbot_adaptive_layout.dart';
 import 'package:ui/widgets/flclash/page_activity.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -185,11 +185,11 @@ class _WorkspaceMemorySettingPageState extends State<WorkspaceMemorySettingPage>
       final message = e.message?.trim();
       final errorText = (message == null || message.isEmpty)
           ? context.l10n.workspaceRollupFailed
-          : '${context.l10n.workspaceRollupFailed}：$message';
+          : '${context.l10n.workspaceRollupFailed}: $message';
       showToast(errorText, type: ToastType.error);
     } catch (e) {
       showToast(
-        '${context.l10n.workspaceRollupFailed}：$e',
+        '${context.l10n.workspaceRollupFailed}: $e',
         type: ToastType.error,
       );
     }
@@ -204,14 +204,14 @@ class _WorkspaceMemorySettingPageState extends State<WorkspaceMemorySettingPage>
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     return Scaffold(
       backgroundColor: palette.pageBackground,
       appBar: CommonAppBar(
         title: context.l10n.workspaceMemoryTitle,
         primary: true,
       ),
-      body: OmniContentWidth(
+      body: ClawBotContentWidth(
         child: _loading
             ? const Center(child: CircularProgressIndicator())
             : ListView(
@@ -223,7 +223,7 @@ class _WorkspaceMemorySettingPageState extends State<WorkspaceMemorySettingPage>
                   SettingsSectionTitle(
                     label: context.l10n.workspaceMemoryCapability,
                   ),
-                  OmniSettingsGroup(
+                  ClawBotSettingsGroup(
                     dividerIndent: 16,
                     children: [
                       _buildSwitchCard(
@@ -313,7 +313,7 @@ class _WorkspaceMemorySettingPageState extends State<WorkspaceMemorySettingPage>
     required ValueChanged<bool> onChanged,
     Widget? footer,
   }) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
       child: Column(
@@ -337,7 +337,7 @@ class _WorkspaceMemorySettingPageState extends State<WorkspaceMemorySettingPage>
                   ),
                 ),
               ),
-              OmniSettingsSwitch(value: value, onToggle: onChanged),
+              ClawBotSettingsSwitch(value: value, onToggle: onChanged),
             ],
           ),
           const SizedBox(height: 6),
@@ -369,8 +369,8 @@ class _WorkspaceMemorySettingPageState extends State<WorkspaceMemorySettingPage>
     required bool saving,
     required Future<void> Function() onSave,
   }) {
-    final palette = context.omniPalette;
-    return OmniSettingsCard(
+    final palette = context.clawbotPalette;
+    return ClawBotSettingsCard(
       padding: const EdgeInsets.all(16),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -393,7 +393,7 @@ class _WorkspaceMemorySettingPageState extends State<WorkspaceMemorySettingPage>
               height: 1.5,
               color: palette.textPrimary,
             ),
-            decoration: omniSettingsInputDecoration(context),
+            decoration: clawbotSettingsInputDecoration(context),
           ),
           const SizedBox(height: 12),
           Align(
@@ -419,7 +419,7 @@ class _WorkspaceMemorySettingPageState extends State<WorkspaceMemorySettingPage>
                         color: Theme.of(context).colorScheme.onPrimary,
                       ),
                     )
-                  : Text(context.trLegacy('保存')),
+                  : Text(context.trLegacy('Save')),
             ),
           ),
         ],

@@ -6,7 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:ui/features/home/pages/chat/widgets/chat_widgets.dart';
 import 'package:ui/features/home/pages/chat/widgets/new_conversation_mode_selector.dart';
 import 'package:ui/theme/app_theme.dart';
-import 'package:ui/widgets/omni_menu.dart';
+import 'package:ui/widgets/clawbot_menu.dart';
 
 const _agents = [
   ChatAcpAgentModeOption(id: 'codex-acp', name: 'Codex'),
@@ -97,7 +97,7 @@ void main() {
     expect(find.text('Missing'), findsNothing);
     expect(
       tester
-          .widget<OmniMenuItem>(
+          .widget<ClawBotMenuItem>(
             find.byKey(
               const ValueKey('new-conversation-mode-option-codex-acp'),
             ),

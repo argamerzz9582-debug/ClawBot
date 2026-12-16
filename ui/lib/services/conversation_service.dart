@@ -11,7 +11,7 @@ import 'package:ui/features/home/pages/chat/services/chat_conversation_runtime_c
 class ConversationService {
   static const Duration recentConversationWindow = Duration(days: 7);
   static const MethodChannel _assistCore = MethodChannel(
-    'cn.com.omnimind.bot/AssistCoreEvent',
+    'com.clawbot.ai/AssistCoreEvent',
   );
   static final StreamController<bool> _sidebarPolicyChangedController =
       StreamController<bool>.broadcast();
@@ -76,10 +76,10 @@ class ConversationService {
           )
           .toList();
     } on PlatformException catch (e) {
-      debugPrint('[ConversationService] 获取对话列表失败: ${e.message}');
+      debugPrint('[ConversationService] Failed to load conversation list: ${e.message}');
       return [];
     } catch (e) {
-      debugPrint('[ConversationService] 获取对话列表异常: $e');
+      debugPrint('[ConversationService] Conversation list error: $e');
       return [];
     }
   }
@@ -138,7 +138,7 @@ class ConversationService {
           )
           .toList();
     } catch (error) {
-      debugPrint('获取会话页失败: $error');
+      debugPrint('Fet session page failure: $error');
       return [];
     }
   }
@@ -174,11 +174,11 @@ class ConversationService {
       if (result is String) return int.tryParse(result);
       return null;
     } on PlatformException catch (e) {
-      debugPrint('创建对话失败: ${e.message}');
+      debugPrint('Creating a Conversation Failure: ${e.message}');
       if (rethrowOnError) rethrow;
       return null;
     } catch (e) {
-      debugPrint('创建对话失败: $e');
+      debugPrint('Creating a Conversation Failure: $e');
       if (rethrowOnError) rethrow;
       return null;
     }
@@ -198,10 +198,10 @@ class ConversationService {
       );
       return result == 'SUCCESS';
     } on PlatformException catch (e) {
-      debugPrint('更新对话失败: ${e.message}');
+      debugPrint('Update the conversation failed: ${e.message}');
       return false;
     } catch (e) {
-      debugPrint('更新对话失败: $e');
+      debugPrint('Update the conversation failed: $e');
       return false;
     }
   }
@@ -220,10 +220,10 @@ class ConversationService {
       );
       return result == 'SUCCESS';
     } on PlatformException catch (e) {
-      debugPrint('更新对话压缩阈值失败: ${e.message}');
+      debugPrint('Update dialog compression threshold failure: ${e.message}');
       return false;
     } catch (e) {
-      debugPrint('更新对话压缩阈值失败: $e');
+      debugPrint('Update dialog compression threshold failure: $e');
       return false;
     }
   }
@@ -243,7 +243,7 @@ class ConversationService {
           }) ??
           false;
     } on PlatformException catch (error) {
-      debugPrint('会话操作失败: ${error.message}');
+      debugPrint('Session operation failure: ${error.message}');
       return false;
     }
   }
@@ -286,10 +286,10 @@ class ConversationService {
       );
       return result == 'SUCCESS';
     } on PlatformException catch (e) {
-      debugPrint('完成对话失败: ${e.message}');
+      debugPrint('Failure to complete the dialogue: ${e.message}');
       return false;
     } catch (e) {
-      debugPrint('完成对话失败: $e');
+      debugPrint('Failure to complete the dialogue: $e');
       return false;
     }
   }
@@ -305,10 +305,10 @@ class ConversationService {
       );
       return result == 'SUCCESS';
     } on PlatformException catch (e) {
-      debugPrint('设置当前对话ID失败: ${e.message}');
+      debugPrint('Set the current conversation IDFailure: ${e.message}');
       return false;
     } catch (e) {
-      debugPrint('设置当前对话ID失败: $e');
+      debugPrint('Set the current conversation IDFailure: $e');
       return false;
     }
   }

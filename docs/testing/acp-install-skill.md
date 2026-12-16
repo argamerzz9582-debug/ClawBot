@@ -1,11 +1,11 @@
-# ACP 安装技能验证（2026-09-10）
+# ACP Installation skill verification (2026-09-10)
 
-需求：由小万读取技能，在当前设备安装 ACP 助手，保留用户可编辑命令并根据真实错误排错。
+Requirements: The ability to read by ClawBot, the current device installs the ACP assistant, keeping the user editable command and error-free according to the real error.
 
-通过现有 builtin_skills manifest 注册 install-acp-agent，沿用 skills_list / skills_read 和 terminal_execute。技能未新增自动注册接口；现有工具不能注册时明确通过 Agent mode 的自定义入口保存。技能不会把网络阻塞标为已解决。
+Through the existing builtin_skills manifest registration install-acp-agent, used skills_list / skills_read and terminal_execute.Skills do not add an automatic registration interface; existing tools cannot be registered explicitly saved through the Custom Entry of Agent mode. The skill does not mark the network blocking as solved.
 
-执行 `node --test scripts/acp-install-skill.test.mjs`：1 项通过。实际运行诊断脚本，验证缺失 Node/npm、包管理器存在但不得调用安装、重复执行成功。
+Execute `node --test scripts/acp-install-skill.test.mjs`:1 to pass. The actual operation of the diagnostic script, the verification of the missing Node/npm, the package manager exists but does not call the installation, repeat the successful execution.
 
-debug APK 构建成功，emulator-5554（Android 13 arm64）覆盖安装 Success，0.6.2.3，lastUpdateTime 2026-09-10 17:10:06。启动 MainActivity 成功，现有技能加载流程自动生成 workspace/.omnibot/skills/install-acp-agent/SKILL.md 及 scripts。
+debug APK was successfully built, emulator-5554 (Android 13 arm64) overwrites the installation Success, 0.6.2.3, lastUpdateTime 2026-09-10 17:10:06. Launching MainActivity successfully, the existing skill loading process automatically generates workspace/.clawbot/skills/install-acp-agent/SKILL.md and scripts.
 
-未执行：小万真实模型主动选择技能、完成 ACP 安装和对话、目标助手重启验证。没有连接物理设备，待真机验证。技能落盘不是完整安装能力验收。
+Unexecuted: ClawBot's real-world model active selection skills, completion of ACP installation and dialogue, and restart validation of the target assistant. No physical equipment is connected and is subject to real machine verification. The skill drop is not a complete installation capacity acceptance.

@@ -10,9 +10,9 @@ import 'package:ui/services/model_vendor_catalog.dart';
 import 'package:ui/theme/app_colors.dart';
 import 'package:ui/theme/theme_context.dart';
 import 'package:ui/utils/ui.dart';
-import 'package:ui/widgets/omni_circle_button.dart';
-import 'package:ui/widgets/omni_glass.dart';
-import 'package:ui/widgets/omni_menu.dart';
+import 'package:ui/widgets/clawbot_circle_button.dart';
+import 'package:ui/widgets/clawbot_glass.dart';
+import 'package:ui/widgets/clawbot_menu.dart';
 import 'package:ui/widgets/provider_vendor_icon.dart';
 import 'package:ui/widgets/settings_ui.dart';
 
@@ -84,9 +84,6 @@ class _ProviderModelsTabState extends State<ProviderModelsTab> {
   Set<String> _selectedModelIds = <String>{};
   bool _errorTechDetailExpanded = false;
 
-  bool get _isEnglish => Localizations.localeOf(context).languageCode != 'zh';
-
-  String _text(String zh, String en) => _isEnglish ? en : zh;
 
   @override
   void didUpdateWidget(covariant ProviderModelsTab oldWidget) {
@@ -173,7 +170,7 @@ class _ProviderModelsTabState extends State<ProviderModelsTab> {
     final hasModels = widget.allModelItems.isNotEmpty;
     final hasMultipleGroups = widget.filteredModelGroups.length > 1;
 
-    final action = await showOmniMenu<String>(
+    final action = await showClawBotMenu<String>(
       context: context,
       sourceContext: anchorContext,
       anchor: anchorRect,
@@ -183,13 +180,13 @@ class _ProviderModelsTabState extends State<ProviderModelsTab> {
           value: 'batch',
           enabled: hasModels,
           icon: LucideIcons.checkCheck,
-          label: _text('批量管理', 'Batch Manage'),
+          label: 'Batch Manage',
         ),
         buildProviderActionMenuItem(
           value: 'show_all',
           enabled: hasModels && widget.hiddenChatModelIds.isNotEmpty,
           icon: LucideIcons.circleCheck,
-          label: _text('全部启用', 'Enable All'),
+          label: 'Enable All',
         ),
         buildProviderActionMenuItem(
           value: 'hide_all',
@@ -197,7 +194,7 @@ class _ProviderModelsTabState extends State<ProviderModelsTab> {
               hasModels &&
               widget.allModelItems.any((m) => _isModelVisibleInChat(m.id)),
           icon: LucideIcons.ban,
-          label: _text('全部关闭', 'Disable All'),
+          label: 'Disable All',
         ),
         if (hasMultipleGroups)
           buildProviderActionMenuItem(
@@ -206,8 +203,8 @@ class _ProviderModelsTabState extends State<ProviderModelsTab> {
                 ? LucideIcons.listChevronsUpDown
                 : LucideIcons.listCollapse,
             label: _areAllGroupsCollapsed
-                ? _text('展开全部分组', 'Expand All Groups')
-                : _text('折叠全部分组', 'Collapse All Groups'),
+                ? 'Expand All Groups'
+                : 'Collapse All Groups',
           ),
       ],
     );
@@ -232,34 +229,25 @@ class _ProviderModelsTabState extends State<ProviderModelsTab> {
 
   Future<void> _confirmAndDeleteManualModels(List<String> manualIds) async {
     if (manualIds.isEmpty) return;
-    final confirmed = await showOmniGlassCardSheet<bool>(
+    final confirmed = await showClawBotGlassCardSheet<bool>(
       context: context,
       useRootNavigator: false,
       builder: (sheetContext) {
-        return OmniGlassAlertDialog(
+        return ClawBotGlassAlertDialog(
           title: Text(
             manualIds.length == 1
-                ? _text('删除手动模型', 'Delete Manual Model')
-                : _text(
-                    '删除 ${manualIds.length} 个手动模型',
-                    'Delete ${manualIds.length} Manual Models',
-                  ),
+                ? 'Delete Manual Model'
+                : 'Delete ${manualIds.length} Manual Models',
           ),
           content: Text(
             manualIds.length == 1
-                ? _text(
-                    '确定要删除手动添加的模型“${manualIds.first}”吗？如果只是暂时不用，可改为关闭该模型。',
-                    'Delete manually added model "${manualIds.first}"? If you only want to disable it across scenes and chat, turn off its switch instead.',
-                  )
-                : _text(
-                    '确定要删除选中的 ${manualIds.length} 个手动模型吗？远端获取的模型不会被删除。',
-                    'Delete ${manualIds.length} selected manual models? Fetched remote models will not be deleted.',
-                  ),
+                ? 'Delete manually added model "${manualIds.first}"? If you only want to disable it across scenes and chat, turn off its switch instead.'
+                : 'Delete ${manualIds.length} selected manual models? Fetched remote models will not be deleted.',
           ),
           actions: [
             TextButton(
               onPressed: () => Navigator.of(sheetContext).pop(false),
-              child: Text(context.trLegacy('取消')),
+              child: Text(context.trLegacy('Cancel')),
             ),
             TextButton(
               onPressed: () => Navigator.of(sheetContext).pop(true),
@@ -279,7 +267,7 @@ class _ProviderModelsTabState extends State<ProviderModelsTab> {
   }
 
   Future<void> _openModelDetailSheet(ProviderModelItem item) async {
-    await showOmniGlassCardSheet<void>(
+    await showClawBotGlassCardSheet<void>(
       context: context,
       useRootNavigator: false,
       builder: (sheetContext) {
@@ -304,31 +292,25 @@ class _ProviderModelsTabState extends State<ProviderModelsTab> {
   }
 
   Widget _buildTopToolbar(BuildContext context) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     final totalCount = widget.allModelItems.length;
     final visibleInChatCount = widget.allModelItems
         .where((item) => _isModelVisibleInChat(item.id))
         .length;
     final hasQuery = widget.searchController.text.trim().isNotEmpty;
     final summaryText = hasQuery
-        ? _text(
-            '匹配 ${widget.filteredModelItems.length} / $totalCount 个模型',
-            'Matching ${widget.filteredModelItems.length} of $totalCount models',
-          )
+        ? 'Matching ${widget.filteredModelItems.length} of $totalCount models'
         : totalCount == 0
-        ? _text('暂未获取模型', 'No models yet')
-        : _text(
-            '共 $totalCount 个模型 · 已启用 $visibleInChatCount 个',
-            '$totalCount models · $visibleInChatCount enabled',
-          );
+        ? 'No models yet'
+        : '$totalCount models · $visibleInChatCount enabled';
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        OmniSettingsSearchField(
+        ClawBotSettingsSearchField(
           key: const Key('provider-model-search-field'),
           controller: widget.searchController,
-          hintText: _text('搜索模型名称或 ID', 'Search model name or ID'),
+          hintText: 'Search model name or ID',
         ),
         const SizedBox(height: 10),
         if (_selectionMode)
@@ -357,8 +339,8 @@ class _ProviderModelsTabState extends State<ProviderModelsTab> {
                     buttonKey: const Key('provider-fetch-models-button'),
                     icon: LucideIcons.arrowBigDown,
                     label: widget.isFetchingModels
-                        ? _text('获取中…', 'Fetching…')
-                        : _text('获取模型', 'Fetch Models'),
+                        ? 'Fetching…'
+                        : 'Fetch Models',
                     primary: true,
                     loading: widget.isFetchingModels,
                     onPressed: widget.canFetchModels && !widget.isFetchingModels
@@ -368,7 +350,7 @@ class _ProviderModelsTabState extends State<ProviderModelsTab> {
                   _LabeledActionChipButton(
                     buttonKey: const Key('provider-add-manual-model-button'),
                     icon: LucideIcons.plus,
-                    label: _text('手动添加', 'Add Manually'),
+                    label: 'Add Manually',
                     onPressed: widget.readOnly
                         ? null
                         : widget.onAddManualModel,
@@ -376,8 +358,8 @@ class _ProviderModelsTabState extends State<ProviderModelsTab> {
                   if (widget.filteredModelGroups.length > 1)
                     Tooltip(
                       message: _areAllGroupsCollapsed
-                          ? _text('展开全部分组', 'Expand all groups')
-                          : _text('折叠全部分组', 'Collapse all groups'),
+                          ? 'Expand all groups'
+                          : 'Collapse all groups',
                       child: InkWell(
                         key: const ValueKey(
                           'provider-model-group-toggle-button',
@@ -405,11 +387,11 @@ class _ProviderModelsTabState extends State<ProviderModelsTab> {
                         ),
                       ),
                     ),
-                  OmniCircleButton.popup(
+                  ClawBotCircleButton.popup(
                     key: const Key('provider-models-more-button'),
                     icon: LucideIcons.ellipsis,
                     size: 34,
-                    tooltip: _text('更多模型操作', 'More model actions'),
+                    tooltip: 'More model actions',
                     onOpen: (anchorContext) =>
                         unawaited(_openMoreActionsMenu(anchorContext)),
                   ),
@@ -422,7 +404,7 @@ class _ProviderModelsTabState extends State<ProviderModelsTab> {
   }
 
   Widget _buildSelectionHeader(BuildContext context) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     final visibleIds = widget.filteredModelItems.map((m) => m.id).toSet();
     final allSelected =
         visibleIds.isNotEmpty && _selectedModelIds.containsAll(visibleIds);
@@ -437,10 +419,7 @@ class _ProviderModelsTabState extends State<ProviderModelsTab> {
         children: [
           Expanded(
             child: Text(
-              _text(
-                '已选择 ${_selectedModelIds.length} 个模型',
-                '${_selectedModelIds.length} models selected',
-              ),
+              '${_selectedModelIds.length} models selected',
               style: TextStyle(
                 fontSize: 13,
                 fontWeight: FontWeight.w600,
@@ -452,13 +431,13 @@ class _ProviderModelsTabState extends State<ProviderModelsTab> {
             onPressed: visibleIds.isEmpty ? null : _toggleSelectAllVisible,
             child: Text(
               allSelected
-                  ? _text('取消全选', 'Deselect All')
-                  : _text('全选', 'Select All'),
+                  ? 'Deselect All'
+                  : 'Select All',
             ),
           ),
           TextButton(
             onPressed: _exitSelectionMode,
-            child: Text(_text('完成', 'Done')),
+            child: Text('Done'),
           ),
         ],
       ),
@@ -469,7 +448,7 @@ class _ProviderModelsTabState extends State<ProviderModelsTab> {
     BuildContext context,
     ProviderErrorDiagnosis diagnosis,
   ) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     return Container(
       key: const Key('provider-model-fetch-error-banner'),
       margin: const EdgeInsets.only(top: 10),
@@ -550,8 +529,8 @@ class _ProviderModelsTabState extends State<ProviderModelsTab> {
                 children: [
                   Text(
                     _errorTechDetailExpanded
-                        ? _text('收起技术详情', 'Hide Details')
-                        : _text('查看技术详情', 'Technical Details'),
+                        ? 'Hide Details'
+                        : 'Technical Details',
                     style: TextStyle(
                       fontSize: 11.5,
                       fontWeight: FontWeight.w500,
@@ -603,7 +582,7 @@ class _ProviderModelsTabState extends State<ProviderModelsTab> {
                     ? null
                     : widget.onFetchModels,
                 icon: const Icon(LucideIcons.refreshCw, size: 14),
-                label: Text(_text('重试', 'Retry')),
+                label: Text('Retry'),
                 style: FilledButton.styleFrom(
                   visualDensity: VisualDensity.compact,
                 ),
@@ -611,7 +590,7 @@ class _ProviderModelsTabState extends State<ProviderModelsTab> {
               OutlinedButton.icon(
                 onPressed: widget.onSwitchToConnectionTab,
                 icon: const Icon(LucideIcons.slidersHorizontal, size: 14),
-                label: Text(_text('检查连接设置', 'Check Connection')),
+                label: Text('Check Connection'),
                 style: OutlinedButton.styleFrom(
                   visualDensity: VisualDensity.compact,
                 ),
@@ -624,12 +603,12 @@ class _ProviderModelsTabState extends State<ProviderModelsTab> {
   }
 
   Widget _buildEmptyModelsState(BuildContext context) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     final hasQuery = widget.searchController.text.trim().isNotEmpty;
     final missingConfig = widget.missingConfigItem;
 
     if (hasQuery) {
-      return OmniSettingsCard(
+      return ClawBotSettingsCard(
         padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 32),
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -637,7 +616,7 @@ class _ProviderModelsTabState extends State<ProviderModelsTab> {
             Icon(LucideIcons.searchX, size: 36, color: palette.textTertiary),
             const SizedBox(height: 10),
             Text(
-              _text('未找到匹配的模型', 'No matching models found'),
+              'No matching models found',
               style: TextStyle(
                 color: palette.textPrimary,
                 fontSize: 14.5,
@@ -646,10 +625,7 @@ class _ProviderModelsTabState extends State<ProviderModelsTab> {
             ),
             const SizedBox(height: 4),
             Text(
-              _text(
-                '可尝试更换关键词，或点击上方“手动添加”补充模型 ID。',
-                'Try another keyword, or tap "Add Manually" above to add a model ID.',
-              ),
+              'Try another keyword, or tap "Add Manually" above to add a model ID.',
               textAlign: TextAlign.center,
               style: TextStyle(color: palette.textSecondary, fontSize: 12.5),
             ),
@@ -659,7 +635,7 @@ class _ProviderModelsTabState extends State<ProviderModelsTab> {
     }
 
     if (missingConfig != null && missingConfig.isNotEmpty) {
-      return OmniSettingsCard(
+      return ClawBotSettingsCard(
         padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 28),
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -671,10 +647,7 @@ class _ProviderModelsTabState extends State<ProviderModelsTab> {
             ),
             const SizedBox(height: 10),
             Text(
-              _text(
-                '连接配置尚未完成（$missingConfig）',
-                'Connection incomplete ($missingConfig)',
-              ),
+              'Connection incomplete ($missingConfig)',
               textAlign: TextAlign.center,
               style: TextStyle(
                 color: palette.textPrimary,
@@ -684,10 +657,7 @@ class _ProviderModelsTabState extends State<ProviderModelsTab> {
             ),
             const SizedBox(height: 6),
             Text(
-              _text(
-                '完成连接信息后即可从服务商获取模型列表，也可直接手动添加已知模型 ID。',
-                'Complete the connection settings to fetch models from the provider, or add known model IDs manually.',
-              ),
+              'Complete the connection settings to fetch models from the provider, or add known model IDs manually.',
               textAlign: TextAlign.center,
               style: TextStyle(
                 color: palette.textSecondary,
@@ -708,13 +678,13 @@ class _ProviderModelsTabState extends State<ProviderModelsTab> {
                     foregroundColor: Colors.white,
                   ),
                   icon: const Icon(LucideIcons.slidersHorizontal, size: 15),
-                  label: Text(_text('前往填写连接信息', 'Configure Connection')),
+                  label: Text('Configure Connection'),
                 ),
                 if (!widget.readOnly)
                   OutlinedButton.icon(
                     onPressed: widget.onAddManualModel,
                     icon: const Icon(LucideIcons.plus, size: 15),
-                    label: Text(_text('手动添加模型', 'Add Manually')),
+                    label: Text('Add Manually'),
                   ),
               ],
             ),
@@ -723,7 +693,7 @@ class _ProviderModelsTabState extends State<ProviderModelsTab> {
       );
     }
 
-    return OmniSettingsCard(
+    return ClawBotSettingsCard(
       padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 28),
       child: Column(
         mainAxisSize: MainAxisSize.min,
@@ -742,10 +712,7 @@ class _ProviderModelsTabState extends State<ProviderModelsTab> {
           ),
           const SizedBox(height: 6),
           Text(
-            _text(
-              '从服务商拉取远端模型目录，或手动添加指定的模型 ID；已启用的模型可在对话与各场景模型配置中选择使用。',
-              'Fetch the model catalog from the provider or add model IDs manually. Enabled models are available in chat and scene model settings.',
-            ),
+            'Fetch the model catalog from the provider or add model IDs manually. Enabled models are available in chat and scene model settings.',
             textAlign: TextAlign.center,
             style: TextStyle(
               color: palette.textSecondary,
@@ -768,13 +735,13 @@ class _ProviderModelsTabState extends State<ProviderModelsTab> {
                   foregroundColor: Colors.white,
                 ),
                 icon: const Icon(LucideIcons.arrowBigDown, size: 16),
-                label: Text(_text('获取模型', 'Fetch Models')),
+                label: Text('Fetch Models'),
               ),
               if (!widget.readOnly)
                 OutlinedButton.icon(
                   onPressed: widget.onAddManualModel,
                   icon: const Icon(LucideIcons.plus, size: 16),
-                  label: Text(_text('手动添加', 'Add Manually')),
+                  label: Text('Add Manually'),
                 ),
             ],
           ),
@@ -789,7 +756,7 @@ class _ProviderModelsTabState extends State<ProviderModelsTab> {
     required String tooltip,
     String? label,
   }) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     return Tooltip(
       message: tooltip,
       child: Container(
@@ -835,7 +802,7 @@ class _ProviderModelsTabState extends State<ProviderModelsTab> {
     Color? backgroundColor,
     Color? borderColor,
   }) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     return Container(
       key: chipKey,
       height: 20,
@@ -922,7 +889,7 @@ class _ProviderModelsTabState extends State<ProviderModelsTab> {
       widgets.add(
         _buildTextTagChip(
           chipKey: Key('provider-model-manual-tag-${model.id}'),
-          text: _text('手动', 'Manual'),
+          text: 'Manual',
         ),
       );
     }
@@ -931,7 +898,7 @@ class _ProviderModelsTabState extends State<ProviderModelsTab> {
       widgets.add(
         _buildTextTagChip(
           chipKey: Key('provider-model-test-passed-${model.id}'),
-          text: _text('测试通过', 'Verified'),
+          text: 'Verified',
           textColor: const Color(0xFF2EAF67),
           backgroundColor: const Color(0xFF2EAF67).withValues(alpha: 0.12),
           borderColor: const Color(0xFF2EAF67).withValues(alpha: 0.35),
@@ -941,7 +908,7 @@ class _ProviderModelsTabState extends State<ProviderModelsTab> {
       widgets.add(
         _buildTextTagChip(
           chipKey: Key('provider-model-test-failed-${model.id}'),
-          text: _text('测试失败', 'Test Failed'),
+          text: 'Test Failed',
           textColor: AppColors.alertRed,
           backgroundColor: AppColors.alertRed.withValues(alpha: 0.12),
           borderColor: AppColors.alertRed.withValues(alpha: 0.35),
@@ -952,7 +919,7 @@ class _ProviderModelsTabState extends State<ProviderModelsTab> {
   }
 
   Widget _buildModelRow(ProviderModelItem item) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     final visibleInChat = _isModelVisibleInChat(item.id);
     final selected = _selectedModelIds.contains(item.id);
     final chips = _buildModelMetadataChips(item);
@@ -1061,11 +1028,11 @@ class _ProviderModelsTabState extends State<ProviderModelsTab> {
                     children: [
                       Tooltip(
                         message: visibleInChat
-                            ? _text('已启用（点击关闭）', 'Enabled (tap to disable)')
-                            : _text('已关闭（点击启用）', 'Disabled (tap to enable)'),
+                            ? 'Enabled (tap to disable)'
+                            : 'Disabled (tap to enable)',
                         child: Semantics(
-                          label: _text('启用模型 ${item.id}', 'Enable ${item.id}'),
-                          child: OmniSettingsSwitch(
+                          label: 'Enable ${item.id}',
+                          child: ClawBotSettingsSwitch(
                             key: Key(
                               'provider-chat-model-visibility-toggle-${item.id}',
                             ),
@@ -1092,8 +1059,8 @@ class _ProviderModelsTabState extends State<ProviderModelsTab> {
   }
 
   Widget _buildSingleGroupModelsCard(List<ProviderModelItem> items) {
-    final palette = context.omniPalette;
-    return OmniSettingsCard(
+    final palette = context.clawbotPalette;
+    return ClawBotSettingsCard(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
       child: Column(
         mainAxisSize: MainAxisSize.min,
@@ -1119,12 +1086,9 @@ class _ProviderModelsTabState extends State<ProviderModelsTab> {
     required bool expanded,
     required VoidCallback onTap,
   }) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     final vendor = ModelVendorCatalog.byKey(groupName);
-    final languageCode = Localizations.localeOf(context).languageCode;
-    final displayLabel =
-        vendor?.labelForLanguage(languageCode) ??
-        (languageCode != 'zh' ? 'Other' : '其他');
+    final displayLabel = vendor?.label ?? 'Other';
     final labelStyle = TextStyle(
       color: palette.textTertiary,
       fontSize: 11,
@@ -1253,7 +1217,7 @@ class _ProviderModelsTabState extends State<ProviderModelsTab> {
   Widget _buildMultiGroupCard(
     MapEntry<String, List<ProviderModelItem>> group,
   ) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     final expanded = _isGroupExpanded(group.key);
     final itemsColumn = Column(
       children: [
@@ -1270,7 +1234,7 @@ class _ProviderModelsTabState extends State<ProviderModelsTab> {
       ],
     );
 
-    return OmniSettingsCard(
+    return ClawBotSettingsCard(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
       child: Column(
         mainAxisSize: MainAxisSize.min,
@@ -1310,7 +1274,7 @@ class _ProviderModelsTabState extends State<ProviderModelsTab> {
   }
 
   Widget _buildBatchBottomBar(BuildContext context) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     final selectedManualIds = widget.allModelItems
         .where(
           (item) =>
@@ -1352,7 +1316,7 @@ class _ProviderModelsTabState extends State<ProviderModelsTab> {
                   )
                 : null,
             icon: const Icon(LucideIcons.circleCheck, size: 15),
-            label: Text(_text('启用', 'Enable')),
+            label: Text('Enable'),
           ),
           TextButton.icon(
             key: const Key('provider-batch-hide-chat-button'),
@@ -1362,7 +1326,7 @@ class _ProviderModelsTabState extends State<ProviderModelsTab> {
                   )
                 : null,
             icon: const Icon(LucideIcons.ban, size: 15),
-            label: Text(_text('关闭', 'Disable')),
+            label: Text('Disable'),
           ),
           if (selectedManualIds.isNotEmpty)
             TextButton.icon(
@@ -1374,10 +1338,7 @@ class _ProviderModelsTabState extends State<ProviderModelsTab> {
               ),
               icon: const Icon(LucideIcons.trash2, size: 15),
               label: Text(
-                _text(
-                  '删除手动模型 (${selectedManualIds.length})',
-                  'Delete Manual (${selectedManualIds.length})',
-                ),
+                'Delete Manual (${selectedManualIds.length})',
               ),
             ),
         ],
@@ -1454,7 +1415,7 @@ class _LabeledActionChipButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     final enabled = onPressed != null;
     final bgColor = primary
         ? palette.accentPrimary.withValues(
@@ -1543,8 +1504,6 @@ class _ModelDetailSheetState extends State<_ModelDetailSheet> {
   late ModelTestState _testState = widget.initialTestState;
   bool _techDetailExpanded = false;
 
-  bool get _isEnglish => Localizations.localeOf(context).languageCode != 'zh';
-  String _text(String zh, String en) => _isEnglish ? en : zh;
 
   Future<void> _handleToggleChat(bool next) async {
     setState(() => _visibleInChat = next);
@@ -1567,7 +1526,7 @@ class _ModelDetailSheetState extends State<_ModelDetailSheet> {
   }
 
   Widget _buildDetailRow(BuildContext context, String label, String value) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 6),
       child: Row(
@@ -1600,46 +1559,37 @@ class _ModelDetailSheetState extends State<_ModelDetailSheet> {
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     final model = widget.item.model;
     final isManual = widget.item.source == ProviderModelSource.manual;
     final contextText = model.contextLimit != null && model.contextLimit! > 0
         ? '${model.contextLimit} tokens (${formatCompactTokenLimit(model.contextLimit)})'
-        : _text('未声明', 'Not declared');
+        : 'Not declared';
     final ioLimits = <String>[
       if (model.inputLimit != null && model.inputLimit! > 0)
-        _text(
-          '输入 ${formatCompactTokenLimit(model.inputLimit)}',
-          'In ${formatCompactTokenLimit(model.inputLimit)}',
-        ),
+        'In ${formatCompactTokenLimit(model.inputLimit)}',
       if (model.outputLimit != null && model.outputLimit! > 0)
-        _text(
-          '输出 ${formatCompactTokenLimit(model.outputLimit)}',
-          'Out ${formatCompactTokenLimit(model.outputLimit)}',
-        ),
+        'Out ${formatCompactTokenLimit(model.outputLimit)}',
     ].join(' · ');
     final inputModalitiesText = model.inputModalities.isEmpty
-        ? _text('文本（默认）', 'Text (default)')
+        ? 'Text (default)'
         : model.inputModalities.join(', ');
     final outputModalitiesText = model.outputModalities.isEmpty
-        ? _text('文本（默认）', 'Text (default)')
+        ? 'Text (default)'
         : model.outputModalities.join(', ');
     final reasoningText = model.reasoning == true
         ? (model.supportedReasoningLevels.isNotEmpty
-              ? _text(
-                  '支持（档位：${model.supportedReasoningLevels.join(', ')}）',
-                  'Supported (${model.supportedReasoningLevels.join(', ')})',
-                )
-              : _text('支持', 'Supported'))
-        : _text('未声明 / 默认关闭', 'Not declared');
+              ? 'Supported (${model.supportedReasoningLevels.join(', ')})'
+              : 'Supported')
+        : 'Not declared';
     final capabilitiesList = <String>[
-      if (model.toolCall == true) _text('工具调用', 'Tool Call'),
+      if (model.toolCall == true) 'Tool Call',
       if (model.structuredOutput == true)
-        _text('结构化输出', 'Structured Output'),
-      if (model.attachment == true) _text('文件附件', 'Attachments'),
+        'Structured Output',
+      if (model.attachment == true) 'Attachments',
     ];
 
-    return OmniGlassAlertDialog(
+    return ClawBotGlassAlertDialog(
       title: Row(
         children: [
           Expanded(
@@ -1666,11 +1616,11 @@ class _ModelDetailSheetState extends State<_ModelDetailSheet> {
             ),
           ),
           IconButton(
-            tooltip: _text('复制模型 ID', 'Copy Model ID'),
+            tooltip: 'Copy Model ID',
             onPressed: () {
               Clipboard.setData(ClipboardData(text: model.id));
               showToast(
-                _text('已复制模型 ID', 'Copied model ID'),
+                'Copied model ID',
                 type: ToastType.success,
               );
             },
@@ -1701,7 +1651,7 @@ class _ModelDetailSheetState extends State<_ModelDetailSheet> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          _text('启用模型', 'Enable Model'),
+                          'Enable Model',
                           style: TextStyle(
                             fontSize: 14,
                             fontWeight: FontWeight.w600,
@@ -1710,10 +1660,7 @@ class _ModelDetailSheetState extends State<_ModelDetailSheet> {
                         ),
                         const SizedBox(height: 2),
                         Text(
-                          _text(
-                            '开启后，该模型可在对话与各场景模型配置中选择使用',
-                            'When enabled, this model can be selected in chat and scene model settings',
-                          ),
+                          'When enabled, this model can be selected in chat and scene model settings',
                           style: TextStyle(
                             fontSize: 11.5,
                             color: palette.textSecondary,
@@ -1723,7 +1670,7 @@ class _ModelDetailSheetState extends State<_ModelDetailSheet> {
                     ),
                   ),
                   const SizedBox(width: 8),
-                  OmniSettingsSwitch(
+                  ClawBotSettingsSwitch(
                     key: Key('model-detail-chat-switch-${model.id}'),
                     value: _visibleInChat,
                     onToggle: _handleToggleChat,
@@ -1733,7 +1680,7 @@ class _ModelDetailSheetState extends State<_ModelDetailSheet> {
             ),
             const SizedBox(height: 14),
             Text(
-              _text('模型参数与能力', 'Parameters & Capabilities'),
+              'Parameters & Capabilities',
               style: TextStyle(
                 fontSize: 13,
                 fontWeight: FontWeight.w600,
@@ -1743,48 +1690,48 @@ class _ModelDetailSheetState extends State<_ModelDetailSheet> {
             const SizedBox(height: 6),
             _buildDetailRow(
               context,
-              _text('来源', 'Source'),
+              'Source',
               isManual
-                  ? _text('手动添加', 'Manually added')
-                  : _text('服务商远端目录', 'Provider remote catalog'),
+                  ? 'Manually added'
+                  : 'Provider remote catalog',
             ),
             _buildDetailRow(
               context,
-              _text('上下文长度', 'Context Window'),
+              'Context Window',
               contextText,
             ),
             if (ioLimits.isNotEmpty)
               _buildDetailRow(
                 context,
-                _text('输入/输出上限', 'Input/Output'),
+                'Input/Output',
                 ioLimits,
               ),
             _buildDetailRow(
               context,
-              _text('输入模态', 'Input Modalities'),
+              'Input Modalities',
               inputModalitiesText,
             ),
             _buildDetailRow(
               context,
-              _text('输出模态', 'Output Modalities'),
+              'Output Modalities',
               outputModalitiesText,
             ),
             _buildDetailRow(
               context,
-              _text('深度思考', 'Reasoning'),
+              'Reasoning',
               reasoningText,
             ),
             if (capabilitiesList.isNotEmpty)
               _buildDetailRow(
                 context,
-                _text('特性支持', 'Features'),
+                'Features',
                 capabilitiesList.join(' · '),
               ),
             const SizedBox(height: 14),
             Divider(height: 1, thickness: 0.6, color: palette.borderSubtle),
             const SizedBox(height: 12),
             Text(
-              _text('可用性测试', 'Availability Test'),
+              'Availability Test',
               style: TextStyle(
                 fontSize: 13,
                 fontWeight: FontWeight.w600,
@@ -1793,10 +1740,7 @@ class _ModelDetailSheetState extends State<_ModelDetailSheet> {
             ),
             const SizedBox(height: 4),
             Text(
-              _text(
-                '获取列表成功不代表每个模型都具备调用权限；可发送测试请求验证该模型是否可正常响应。',
-                'Fetching the model list does not guarantee every model is callable. Run a test request to verify.',
-              ),
+              'Fetching the model list does not guarantee every model is callable. Run a test request to verify.',
               style: TextStyle(
                 fontSize: 11.5,
                 color: palette.textSecondary,
@@ -1820,15 +1764,15 @@ class _ModelDetailSheetState extends State<_ModelDetailSheet> {
                       : const Icon(LucideIcons.play, size: 14),
                   label: Text(
                     _testState.status == ModelTestStatus.testing
-                        ? _text('测试中…', 'Testing…')
-                        : _text('测试模型', 'Test Model'),
+                        ? 'Testing…'
+                        : 'Test Model',
                   ),
                 ),
                 const SizedBox(width: 10),
                 if (_testState.status == ModelTestStatus.passed)
                   Expanded(
                     child: Text(
-                      _testState.message ?? _text('测试通过', 'Test passed'),
+                      _testState.message ?? 'Test passed',
                       style: const TextStyle(
                         fontSize: 12.5,
                         fontWeight: FontWeight.w600,
@@ -1856,8 +1800,8 @@ class _ModelDetailSheetState extends State<_ModelDetailSheet> {
                   children: [
                     Text(
                       _testState.diagnosis != null
-                          ? '${_testState.diagnosis!.categoryLabel}：${_testState.message ?? _testState.diagnosis!.summary}'
-                          : (_testState.message ?? _text('测试失败', 'Test failed')),
+                          ? '${_testState.diagnosis!.categoryLabel}: ${_testState.message ?? _testState.diagnosis!.summary}'
+                          : (_testState.message ?? 'Test failed'),
                       style: const TextStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.w600,
@@ -1882,8 +1826,8 @@ class _ModelDetailSheetState extends State<_ModelDetailSheet> {
                         ),
                         child: Text(
                           _techDetailExpanded
-                              ? _text('收起技术详情', 'Hide Details')
-                              : _text('展开技术详情', 'Technical Details'),
+                              ? 'Hide Details'
+                              : 'Technical Details',
                           style: TextStyle(
                             fontSize: 11,
                             color: palette.textTertiary,
@@ -1909,10 +1853,7 @@ class _ModelDetailSheetState extends State<_ModelDetailSheet> {
             if (!isManual) ...[
               const SizedBox(height: 12),
               Text(
-                _text(
-                  '提示：远端获取的模型来自服务商目录；若暂不使用，关闭上方“启用模型”即可，关闭后在对话和场景配置中均不会出现。',
-                  'Tip: Fetched models come from the provider catalog. Turn off "Enable Model" above to disable a model across chat and scene settings without deleting your configuration.',
-                ),
+                'Tip: Fetched models come from the provider catalog. Turn off "Enable Model" above to disable a model across chat and scene settings without deleting your configuration.',
                 style: TextStyle(
                   fontSize: 11.5,
                   color: palette.textTertiary,
@@ -1930,11 +1871,11 @@ class _ModelDetailSheetState extends State<_ModelDetailSheet> {
             onPressed: widget.onDeleteManualModel,
             style: TextButton.styleFrom(foregroundColor: AppColors.alertRed),
             icon: const Icon(LucideIcons.trash2, size: 15),
-            label: Text(_text('删除手动模型', 'Delete Manual Model')),
+            label: Text('Delete Manual Model'),
           ),
         TextButton(
           onPressed: () => Navigator.of(context).pop(),
-          child: Text(_text('关闭', 'Close')),
+          child: Text('Close'),
         ),
       ],
     );

@@ -51,20 +51,20 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   final messenger =
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
-  const assistChannel = MethodChannel('cn.com.omnimind.bot/AssistCoreEvent');
-  const agentChannel = MethodChannel('cn.com.omnimind.bot/AgentRuntime');
+  const assistChannel = MethodChannel('com.clawbot.ai/AssistCoreEvent');
+  const agentChannel = MethodChannel('com.clawbot.ai/AgentRuntime');
   const otherChannels = [
-    'cn.com.omnimind.bot/AgentRuntimeEvents',
-    'cn.com.omnimind.bot/AgentBrowserSession',
-    'cn.com.omnimind.bot/OmniLinkEvents',
-    'cn.com.omnimind.bot/SpecialPermissionEvent',
-    'cn.com.omnimind.bot/SpecialPermissionEvents',
-    'cn.com.omnimind.bot/VoicePlayback',
-    'cn.com.omnimind.bot/VoicePlaybackEvents',
-    'cn.com.omnimind.bot/overlay',
-    'cn.com.omnimind.bot/app_update',
-    'cn.com.omnimind.bot/app_state',
-    'cn.com.omnimind.bot/PluginPlatform',
+    'com.clawbot.ai/AgentRuntimeEvents',
+    'com.clawbot.ai/AgentBrowserSession',
+    'com.clawbot.ai/ClawBotLinkEvents',
+    'com.clawbot.ai/SpecialPermissionEvent',
+    'com.clawbot.ai/SpecialPermissionEvents',
+    'com.clawbot.ai/VoicePlayback',
+    'com.clawbot.ai/VoicePlaybackEvents',
+    'com.clawbot.ai/overlay',
+    'com.clawbot.ai/app_update',
+    'com.clawbot.ai/app_state',
+    'com.clawbot.ai/PluginPlatform',
   ];
   final coordinator = ChatConversationRuntimeCoordinator.instance;
   late List<MethodCall> assistCalls;
@@ -96,7 +96,7 @@ void main() {
   var failAgentStatus = false;
   var failDefaultConnect = false;
   var failSessionLoad = false;
-  var reportedStatusAgentId = 'xiaowan-acp';
+  var reportedStatusAgentId = 'clawbot-acp';
   var reportGlobalRemote = false;
   var nextSessionNumber = 0;
   var reasoningOptions = <String>[];
@@ -142,8 +142,8 @@ void main() {
 
   const defaultAgents = [
     {
-      'id': 'xiaowan-acp',
-      'name': '小万',
+      'id': 'clawbot-acp',
+      'name': 'ClawBot',
       'enabled': true,
       'installed': true,
       'status': 'online',
@@ -174,7 +174,7 @@ void main() {
     };
     SharedPreferences.setMockInitialValues({});
     await StorageService.init();
-    LegacyTextLocalizer.setResolvedLocale(const Locale('zh'));
+    LegacyTextLocalizer.setResolvedLocale(const Locale('en'));
     coordinator.resetForTest();
     originalPicker = FilePickerPlatform.instance;
     picker = _DraftFilePicker();
@@ -202,7 +202,7 @@ void main() {
     failAgentStatus = false;
     failDefaultConnect = false;
     failSessionLoad = false;
-    reportedStatusAgentId = 'xiaowan-acp';
+    reportedStatusAgentId = 'clawbot-acp';
     reportGlobalRemote = false;
     nextSessionNumber = 0;
     reasoningOptions = [];
@@ -220,7 +220,7 @@ void main() {
       });
     }
     messenger.setMockMethodCallHandler(
-      const MethodChannel('cn.com.omnimind.bot/SpecialPermissionEvent'),
+      const MethodChannel('com.clawbot.ai/SpecialPermissionEvent'),
       (call) async => call.method == 'getEmbeddedTerminalInitSnapshot'
           ? environmentSnapshot
           : null,
@@ -321,7 +321,7 @@ void main() {
             'activeAgentId': useRemoteRuntime || reportGlobalRemote
                 ? 'codex-acp'
                 : reportedStatusAgentId,
-            'activeAgentName': '小万',
+            'activeAgentName': 'ClawBot',
           };
         case 'connect':
           if (failDefaultConnect) {
@@ -467,7 +467,7 @@ void main() {
         child: MaterialApp(
           navigatorKey: navigatorKey,
           theme: AppTheme.lightTheme,
-          locale: const Locale('zh'),
+          locale: const Locale('en'),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           home: ChatPage(threadTarget: target, showFirstUseTour: tour),
@@ -493,7 +493,7 @@ void main() {
     'id': id,
     'title': '历史对话 $id',
     'mode': mode.storageValue,
-    'agentId': mode == ConversationMode.agent ? 'xiaowan-acp' : null,
+    'agentId': mode == ConversationMode.agent ? 'clawbot-acp' : null,
     'status': 1,
     'messageCount': messageCount,
     'createdAt': 1000,
@@ -511,7 +511,7 @@ void main() {
   ];
 
   void expectHistoryLoading() {
-    expect(find.text('OmniBot'), findsOneWidget);
+    expect(find.text('ClawBot'), findsOneWidget);
     expect(find.byType(ChatEmptyGreeting), findsNothing);
     expect(find.byType(ChatMessageList), findsNothing);
   }
@@ -607,7 +607,7 @@ void main() {
   }.entries) {
     for (final existing in [false, true]) {
       testWidgets(
-        'Xiaowan sends with ${installation.key} installation (existing=$existing)',
+        'ClawBot sends with ${installation.key} installation (existing=$existing)',
         (tester) async {
           allowConversationCreation = true;
           environmentSnapshot = installation.value;
@@ -627,7 +627,7 @@ void main() {
                     mode: ConversationMode.agent,
                   )
                 : const ConversationThreadTarget.newConversation(
-                    agentId: 'xiaowan-acp',
+                    agentId: 'clawbot-acp',
                   ),
           );
           expect(find.byType(ChatMessageList), findsOneWidget);
@@ -694,7 +694,7 @@ void main() {
   }
 
   testWidgets(
-    'an initial Xiaowan task submits once while system installation runs',
+    'an initial ClawBot task submits once while system installation runs',
     (tester) async {
       allowConversationCreation = true;
       environmentSnapshot = {'running': true, 'completed': false};
@@ -702,7 +702,7 @@ void main() {
       await pumpChat(
         tester,
         const ConversationThreadTarget.newConversation(
-          agentId: 'xiaowan-acp',
+          agentId: 'clawbot-acp',
           initialMessage: '安装期间收到的任务',
           requestKey: 'task-during-installation',
         ),
@@ -761,18 +761,18 @@ void main() {
   }
 
   testWidgets(
-    'fresh chat startup remains Xiaowan with no preferences and an unprepared environment',
+    'fresh chat startup remains ClawBot with no preferences and an unprepared environment',
     (tester) async {
       environmentSnapshot = {'running': true, 'completed': false};
       await EmbeddedTerminalPreparationService.instance.refresh();
       reportedStatusAgentId = 'na-cloud';
-      agents.firstWhere((agent) => agent['id'] == 'xiaowan-acp').addAll({
+      agents.firstWhere((agent) => agent['id'] == 'clawbot-acp').addAll({
         'installed': null,
         'status': 'unchecked',
       });
       await pumpChat(tester, null, settle: false);
       await pumpHistoryFrames(tester);
-      expect(selector(tester).selectedId, 'xiaowan-acp');
+      expect(selector(tester).selectedId, 'clawbot-acp');
       expect(find.byType(ChatEmptyGreeting), findsOneWidget);
       expectNoSessionAdmission();
       await disposeChat(tester);
@@ -807,7 +807,7 @@ void main() {
     await EmbeddedTerminalPreparationService.instance.refresh();
     await pumpChat(
       tester,
-      const ConversationThreadTarget.newConversation(agentId: 'xiaowan-acp'),
+      const ConversationThreadTarget.newConversation(agentId: 'clawbot-acp'),
       settle: false,
     );
     await pumpHistoryFrames(tester);
@@ -877,7 +877,7 @@ void main() {
         const ConversationThreadTarget.newConversation(
           mode: ConversationMode.agent,
           requestKey: 'pad-resize-draft',
-          agentId: 'xiaowan-acp',
+          agentId: 'clawbot-acp',
         ),
         size: const Size(768, 1024),
       );
@@ -1171,7 +1171,7 @@ void main() {
         await tester.ensureVisible(header);
         await tester.tap(header);
         await tester.pumpAndSettle();
-        expect(find.text('执行命令'), findsOneWidget);
+        expect(find.text('Run command'), findsOneWidget);
         expect(tester.takeException(), isNull);
         await tester.binding.handlePopRoute();
         await tester.pumpAndSettle();
@@ -1226,7 +1226,7 @@ void main() {
         const ConversationThreadTarget.newConversation(
           mode: ConversationMode.agent,
           requestKey: 'pad-search-keyboard',
-          agentId: 'xiaowan-acp',
+          agentId: 'clawbot-acp',
         ),
         size: const Size(1069, 668),
       );
@@ -1327,7 +1327,7 @@ void main() {
             : const ConversationThreadTarget.newConversation(
                 mode: ConversationMode.agent,
                 requestKey: 'keyboard-layout-regression',
-                agentId: 'xiaowan-acp',
+                agentId: 'clawbot-acp',
               ),
       );
       // New drafts autofocus after bootstrap. Close that initial focus so the
@@ -1413,11 +1413,11 @@ void main() {
     Future<void> progress(int index, {String status = 'in_progress'}) async {
       await tester.runAsync(() async {
         await messenger.handlePlatformMessage(
-          'cn.com.omnimind.bot/AgentRuntimeEvents',
+          'com.clawbot.ai/AgentRuntimeEvents',
           const StandardMethodCodec().encodeSuccessEnvelope({
             'method': 'session/update',
             'conversationId': conversationId,
-            'agentId': 'xiaowan-acp',
+            'agentId': 'clawbot-acp',
             'turnId': turnId,
             'params': {
               'sessionId': sessionId,
@@ -1500,12 +1500,12 @@ void main() {
     Future<void> requestInput(String requestId) async {
       await tester.runAsync(() async {
         await messenger.handlePlatformMessage(
-          'cn.com.omnimind.bot/AgentRuntimeEvents',
+          'com.clawbot.ai/AgentRuntimeEvents',
           const StandardMethodCodec().encodeSuccessEnvelope({
             'method': 'elicitation/create',
             'id': requestId,
             'conversationId': conversationId,
-            'agentId': 'xiaowan-acp',
+            'agentId': 'clawbot-acp',
             'turnId': turnId,
             'params': {
               'sessionId': sessionId,
@@ -1554,7 +1554,7 @@ void main() {
       const ConversationThreadTarget.newConversation(
         mode: ConversationMode.agent,
         requestKey: 'after-subagent-progress',
-        agentId: 'xiaowan-acp',
+        agentId: 'clawbot-acp',
       ),
     );
     composer(tester).controller.text = '保留新会话草稿';
@@ -1593,7 +1593,7 @@ void main() {
 
   for (final mode in [ConversationMode.chatOnly, ConversationMode.agent]) {
     testWidgets(
-      '${mode.storageValue} history shows OmniBot from its first frame through metadata and message reads',
+      '${mode.storageValue} history shows ClawBot from its first frame through metadata and message reads',
       (tester) async {
         const conversationId = 801;
         historyMetadataGate = Completer<void>();
@@ -1636,7 +1636,7 @@ void main() {
         historyPageGates[conversationId]!.complete();
         await tester.pumpAndSettle();
         expect(find.text('已加载历史消息 $conversationId'), findsOneWidget);
-        expect(find.text('OmniBot'), findsNothing);
+        expect(find.text('ClawBot'), findsNothing);
         expect(find.byType(ChatEmptyGreeting), findsNothing);
         expect(tester.takeException(), isNull);
         await disposeChat(tester);
@@ -1672,7 +1672,7 @@ void main() {
           // a turn or installing any message, and starts history hydration.
           await tester.runAsync(() async {
             await messenger.handlePlatformMessage(
-              'cn.com.omnimind.bot/AgentRuntimeEvents',
+              'com.clawbot.ai/AgentRuntimeEvents',
               const StandardMethodCodec().encodeSuccessEnvelope({
                 'method': 'session/update',
                 'threadId': 'remote-history-session',
@@ -1717,7 +1717,7 @@ void main() {
         remoteHistoryReadGate!.complete();
         await tester.pumpAndSettle();
         expect(find.text('远程会话恢复的历史消息'), findsOneWidget);
-        expect(find.text('OmniBot'), findsNothing);
+        expect(find.text('ClawBot'), findsNothing);
         expect(find.byType(ChatEmptyGreeting), findsNothing);
         expect(
           agentCalls.where((call) => call.method == 'session/load'),
@@ -1789,7 +1789,7 @@ void main() {
     historySessionGate!.complete();
     await tester.pumpAndSettle();
     expect(find.text('云端恢复的历史消息'), findsOneWidget);
-    expect(find.text('OmniBot'), findsNothing);
+    expect(find.text('ClawBot'), findsNothing);
     expect(find.byType(ChatEmptyGreeting), findsNothing);
     await disposeChat(tester);
   });
@@ -1824,7 +1824,7 @@ void main() {
   }) async {
     await tester.runAsync(() async {
       await messenger.handlePlatformMessage(
-        'cn.com.omnimind.bot/AssistCoreEvent',
+        'com.clawbot.ai/AssistCoreEvent',
         const StandardMethodCodec().encodeMethodCall(
           MethodCall('onConversationListChanged', {
             'reason': 'na_cloud_history_changed',
@@ -2291,7 +2291,7 @@ void main() {
         expectHistoryLoading();
         historyPageGates[conversationId]!.complete();
         await tester.pumpAndSettle();
-        expect(find.text('OmniBot'), findsNothing);
+        expect(find.text('ClawBot'), findsNothing);
         expect(find.byType(ChatEmptyGreeting), findsNothing);
         expect(find.byType(ChatMessageList), findsOneWidget);
         await disposeChat(tester);
@@ -2304,10 +2304,10 @@ void main() {
   ) async {
     await pumpChat(
       tester,
-      const ConversationThreadTarget.newConversation(agentId: 'xiaowan-acp'),
+      const ConversationThreadTarget.newConversation(agentId: 'clawbot-acp'),
     );
     expect(find.byType(ChatEmptyGreeting), findsOneWidget);
-    expect(find.text('OmniBot'), findsNothing);
+    expect(find.text('ClawBot'), findsOneWidget);
     expect(find.byType(ChatInputArea), findsOneWidget);
     expectNoSessionAdmission();
     await disposeChat(tester);
@@ -2349,7 +2349,7 @@ void main() {
     },
   );
 
-  for (final agentId in ['xiaowan-acp', 'codex-acp']) {
+  for (final agentId in ['clawbot-acp', 'codex-acp']) {
     testWidgets('new $agentId draft selects its target and focuses once', (
       tester,
     ) async {
@@ -2382,7 +2382,7 @@ void main() {
       });
       await pumpChat(
         tester,
-        const ConversationThreadTarget.newConversation(agentId: 'xiaowan-acp'),
+        const ConversationThreadTarget.newConversation(agentId: 'clawbot-acp'),
       );
       final na = selector(tester).agentModes
           .firstWhere((agent) => agent.id == 'na-cloud');
@@ -2436,7 +2436,7 @@ void main() {
         (call) => call.method == 'session/load',
       );
       expect((load.arguments as Map)['conversationId'], 77);
-      expect((load.arguments as Map)['agentId'], 'xiaowan-acp');
+      expect((load.arguments as Map)['agentId'], 'clawbot-acp');
       expect(agentCalls.where((call) => call.method == 'session/new'), isEmpty);
       await disposeChat(tester);
       expect(
@@ -2451,26 +2451,26 @@ void main() {
   );
 
   testWidgets(
-    'Xiaowan config stays an unpersisted draft and first send reuses its session',
+    'ClawBot config stays an unpersisted draft and first send reuses its session',
     (tester) async {
       // Permit writes so the test catches an eager empty conversation rather
       // than depending on a rejected create call to keep history empty.
       allowConversationCreation = true;
       await pumpChat(
         tester,
-        const ConversationThreadTarget.newConversation(agentId: 'xiaowan-acp'),
+        const ConversationThreadTarget.newConversation(agentId: 'clawbot-acp'),
       );
       await tester.tap(find.byKey(const ValueKey('chat-acp-config-button')));
       await tester.pumpAndSettle();
 
       expect(find.byType(AcpConfigPanel), findsOneWidget);
-      expect(selector(tester).selectedId, 'xiaowan-acp');
+      expect(selector(tester).selectedId, 'clawbot-acp');
       expect(selector(tester).enabled, isTrue);
       expectNoPersistedDraft();
       final createdSession = agentCalls.singleWhere(
         (call) => call.method == 'session/new',
       );
-      expect((createdSession.arguments as Map)['agentId'], 'xiaowan-acp');
+      expect((createdSession.arguments as Map)['agentId'], 'clawbot-acp');
       expect(
         (createdSession.arguments as Map).containsKey('conversationId'),
         isFalse,
@@ -2530,12 +2530,12 @@ void main() {
   );
 
   testWidgets(
-    'command and Plan configuration do not persist an empty Xiaowan draft',
+    'command and Plan configuration do not persist an empty ClawBot draft',
     (tester) async {
       allowConversationCreation = true;
       await pumpChat(
         tester,
-        const ConversationThreadTarget.newConversation(agentId: 'xiaowan-acp'),
+        const ConversationThreadTarget.newConversation(agentId: 'clawbot-acp'),
       );
       composer(tester).onTriggerSlashCommand!();
       await tester.pumpAndSettle();
@@ -2566,7 +2566,7 @@ void main() {
     },
   );
 
-  for (final owner in ['xiaowan-acp', 'codex-remote']) {
+  for (final owner in ['clawbot-acp', 'codex-remote']) {
     for (final leave in ['dispose', 'switch-agent', 'switch-mode']) {
       testWidgets(
         'unused config session closes with its creation owner: $owner/$leave',
@@ -2591,7 +2591,7 @@ void main() {
           if (leave == 'switch-agent') {
             await chooseMode(
               tester,
-              owner == 'xiaowan-acp' ? 'codex-acp' : 'xiaowan-acp',
+              owner == 'clawbot-acp' ? 'codex-acp' : 'clawbot-acp',
             );
           } else if (leave == 'switch-mode') {
             await chooseMode(tester, kNewConversationPureChatModeId);
@@ -2622,7 +2622,7 @@ void main() {
       allowConversationCreation = true;
       await pumpChat(
         tester,
-        const ConversationThreadTarget.newConversation(agentId: 'xiaowan-acp'),
+        const ConversationThreadTarget.newConversation(agentId: 'clawbot-acp'),
       );
       final oldSessionGate = sessionNewGate = Completer<void>();
       await tester.tap(find.byKey(const ValueKey('chat-acp-config-button')));
@@ -2676,7 +2676,7 @@ void main() {
       allowConversationCreation = true;
       await pumpChat(
         tester,
-        const ConversationThreadTarget.newConversation(agentId: 'xiaowan-acp'),
+        const ConversationThreadTarget.newConversation(agentId: 'clawbot-acp'),
       );
       await attachFile(tester, 'submitted.pdf');
       final submittedAttachmentId = composer(tester).attachments.single.id;
@@ -2703,7 +2703,7 @@ void main() {
         hasLength(1),
       );
       expectNoPersistedDraft();
-      expect(selector(tester).selectedId, 'xiaowan-acp');
+      expect(selector(tester).selectedId, 'clawbot-acp');
 
       sessionNewGate!.complete();
       expect((await repeatedLoad)['sessionId'], 'new-draft-session');
@@ -2769,7 +2769,7 @@ void main() {
   for (final globalRemote in [false, true]) {
     for (final configureFirst in [false, true]) {
       testWidgets(
-        'Xiaowan owns first send with unavailable default Agent: remote=$globalRemote configured=$configureFirst',
+        'ClawBot owns first send with unavailable default Agent: remote=$globalRemote configured=$configureFirst',
         (tester) async {
           allowConversationCreation = true;
           reportedStatusAgentId = 'opencode-acp';
@@ -2778,7 +2778,7 @@ void main() {
           await pumpChat(
             tester,
             const ConversationThreadTarget.newConversation(
-              agentId: 'xiaowan-acp',
+              agentId: 'clawbot-acp',
             ),
           );
           if (configureFirst) {
@@ -2798,12 +2798,12 @@ void main() {
             (call) => call.method == 'session/new',
           );
           expect(sessions, hasLength(1));
-          expect((sessions.single.arguments as Map)['agentId'], 'xiaowan-acp');
+          expect((sessions.single.arguments as Map)['agentId'], 'clawbot-acp');
           final prompts = agentCalls.where(
             (call) => call.method == 'session/prompt',
           );
           expect(prompts, hasLength(1));
-          expect((prompts.single.arguments as Map)['agentId'], 'xiaowan-acp');
+          expect((prompts.single.arguments as Map)['agentId'], 'clawbot-acp');
           expect((prompts.single.arguments as Map)['conversationId'], 901);
           expect(
             (prompts.single.arguments as Map)['sessionId'],
@@ -2813,9 +2813,9 @@ void main() {
           for (final load in agentCalls.where(
             (call) => call.method == 'session/load',
           )) {
-            expect((load.arguments as Map)['agentId'], 'xiaowan-acp');
+            expect((load.arguments as Map)['agentId'], 'clawbot-acp');
           }
-          expect(conversations.single['agentId'], 'xiaowan-acp');
+          expect(conversations.single['agentId'], 'clawbot-acp');
           await disposeChat(tester);
         },
       );
@@ -2828,7 +2828,7 @@ void main() {
       allowConversationCreation = true;
       await pumpChat(
         tester,
-        const ConversationThreadTarget.newConversation(agentId: 'xiaowan-acp'),
+        const ConversationThreadTarget.newConversation(agentId: 'clawbot-acp'),
       );
       await tester.tap(find.byKey(const ValueKey('chat-acp-config-button')));
       await tester.pumpAndSettle();
@@ -2850,9 +2850,9 @@ void main() {
       final loads = agentCalls.where((call) => call.method == 'session/load');
       expect(loads, hasLength(1));
       expect((loads.single.arguments as Map)['sessionId'], 'new-draft-session');
-      expect((loads.single.arguments as Map)['agentId'], 'xiaowan-acp');
+      expect((loads.single.arguments as Map)['agentId'], 'clawbot-acp');
       expect(conversations, hasLength(1));
-      expect(conversations.single['agentId'], 'xiaowan-acp');
+      expect(conversations.single['agentId'], 'clawbot-acp');
       await disposeChat(tester);
     },
   );
@@ -2863,7 +2863,7 @@ void main() {
       allowConversationCreation = true;
       await pumpChat(
         tester,
-        const ConversationThreadTarget.newConversation(agentId: 'xiaowan-acp'),
+        const ConversationThreadTarget.newConversation(agentId: 'clawbot-acp'),
       );
       await tester.tap(find.byKey(const ValueKey('chat-acp-config-button')));
       await tester.pumpAndSettle();
@@ -2920,7 +2920,7 @@ void main() {
       allowConversationCreation = true;
       await pumpChat(
         tester,
-        const ConversationThreadTarget.newConversation(agentId: 'xiaowan-acp'),
+        const ConversationThreadTarget.newConversation(agentId: 'clawbot-acp'),
       );
       await tester.tap(find.byKey(const ValueKey('chat-acp-config-button')));
       await tester.pumpAndSettle();
@@ -2973,7 +2973,7 @@ void main() {
     (tester) async {
       await pumpChat(
         tester,
-        const ConversationThreadTarget.newConversation(agentId: 'xiaowan-acp'),
+        const ConversationThreadTarget.newConversation(agentId: 'clawbot-acp'),
       );
       composer(tester).controller.text = '切换前的草稿';
       await attachFile(tester, 'old.pdf');
@@ -3033,8 +3033,8 @@ void main() {
       ConversationMode.chatOnly.storageValue,
     );
 
-    await chooseMode(tester, 'xiaowan-acp');
-    expect(selector(tester).selectedId, 'xiaowan-acp');
+    await chooseMode(tester, 'clawbot-acp');
+    expect(selector(tester).selectedId, 'clawbot-acp');
     expect(composer(tester).controller.value, draft);
     expect(composer(tester).attachments.single.id, attachmentId);
     expect(
@@ -3053,7 +3053,7 @@ void main() {
   ) async {
     await pumpChat(
       tester,
-      const ConversationThreadTarget.newConversation(agentId: 'xiaowan-acp'),
+      const ConversationThreadTarget.newConversation(agentId: 'clawbot-acp'),
       tour: true,
     );
     expect(find.byType(NewConversationModeSelector), findsNothing);
@@ -3078,7 +3078,7 @@ void main() {
     );
     await tester.tapAt(const Offset(8, 400));
     await tester.pumpAndSettle();
-    expect(find.text('对话标题与模式'), findsOneWidget);
+    expect(find.text('Conversation title and mode'), findsOneWidget);
     expect(
       spotlight(1).contains(
         tester.getCenter(find.byKey(const ValueKey('chat-app-bar-title'))),
@@ -3087,7 +3087,7 @@ void main() {
     );
     await tester.tapAt(const Offset(8, 400));
     await tester.pumpAndSettle();
-    expect(find.text('对话选项'), findsOneWidget);
+    expect(find.text('Conversation options'), findsOneWidget);
     expect(
       spotlight(2),
       tester
@@ -3105,7 +3105,7 @@ void main() {
     );
     await tester.tapAt(const Offset(8, 400));
     await tester.pumpAndSettle();
-    expect(find.text('输入、附件与发送'), findsOneWidget);
+    expect(find.text('Messages, attachments, and send'), findsOneWidget);
     expect(
       spotlight(4).contains(
         tester.getCenter(find.byKey(const ValueKey('chat-minimal-composer'))),
@@ -3114,10 +3114,10 @@ void main() {
     );
     await tester.binding.handlePopRoute();
     await tester.pumpAndSettle();
-    expect(find.text('模型与参数'), findsOneWidget);
+    expect(find.text('Model and settings'), findsOneWidget);
     await tester.binding.handlePopRoute();
     await tester.pumpAndSettle();
-    expect(find.text('对话选项'), findsOneWidget);
+    expect(find.text('Conversation options'), findsOneWidget);
     expect(composer(tester).focusNode.hasFocus, isFalse);
     expectNoSessionAdmission();
     await disposeChat(tester);
@@ -3130,7 +3130,7 @@ void main() {
       final navigator = GlobalKey<NavigatorState>();
       await pumpChat(
         tester,
-        const ConversationThreadTarget.newConversation(agentId: 'xiaowan-acp'),
+        const ConversationThreadTarget.newConversation(agentId: 'clawbot-acp'),
         navigatorKey: navigator,
       );
       final inputFocus = composer(tester).focusNode;
@@ -3159,7 +3159,7 @@ void main() {
     initializeGate = Completer<void>();
     await pumpChat(
       tester,
-      const ConversationThreadTarget.newConversation(agentId: 'xiaowan-acp'),
+      const ConversationThreadTarget.newConversation(agentId: 'clawbot-acp'),
     );
     await disposeChat(tester);
     initializeGate!.complete();
@@ -3175,7 +3175,7 @@ void main() {
     allowConversationCreation = true;
     await pumpChat(
       tester,
-      const ConversationThreadTarget.newConversation(agentId: 'xiaowan-acp'),
+      const ConversationThreadTarget.newConversation(agentId: 'clawbot-acp'),
     );
     composer(tester).controller.text = '切换后发送给 Codex';
     initializeGate = Completer<void>();

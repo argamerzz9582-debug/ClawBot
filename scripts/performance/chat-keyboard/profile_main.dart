@@ -21,8 +21,8 @@ import 'package:ui/services/conversation_history_service.dart';
 import 'package:ui/services/conversation_service.dart';
 import 'package:ui/services/storage_service.dart';
 
-const _package = 'cn.com.omnimind.bot.keyboardperf';
-const _extension = 'ext.omnibot.keyboardPerf';
+const _package = 'com.clawbot.ai.keyboardperf';
+const _extension = 'ext.clawbot.keyboardPerf';
 
 void _checkProcess() {
   if (!Platform.isAndroid ||
@@ -183,10 +183,8 @@ class _KeyboardProbe with WidgetsBindingObserver {
             createAt: DateTime.utc(2026, 1, 1).add(Duration(seconds: index)),
             content: {
               'text': assistant
-                  ? '## 合成回复 $index\n\n这是仅用于键盘性能测量的合成内容。'
-                        '包含 **加粗**、列表和代码，所有数据都在独立应用中生成。\n\n'
-                        '- 固定条目一\n- 固定条目二\n\n```dart\nfinal value = $index;\n```\n'
-                  : '合成问题 $index：请解释列表渲染和输入法动画的关系。',
+                  ? '## Synthesis reply $index\n\n This is a synthetic content for keyboard performance measurement only. \'\n Contains **bold**, lists, and code, all data is generated in stand-alone applications. \n\n\'\n \' - Fixed article 1\n- Fixed entry 2\n\n```dart\nfinal value = $index; \n```\n'
+                  : 'Synthesis problem $index: Explain the relationship between list rendering and input method animation.',
             },
           );
         });
@@ -210,7 +208,7 @@ class _KeyboardProbe with WidgetsBindingObserver {
     } else {
       target = const ConversationThreadTarget.newConversation(
         mode: ConversationMode.agent,
-        agentId: 'xiaowan-acp',
+        agentId: 'clawbot-acp',
       );
     }
     GoRouterManager.go(GoRouterManager.chatRoute, extra: target);

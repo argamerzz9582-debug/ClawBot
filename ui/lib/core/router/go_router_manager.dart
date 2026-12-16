@@ -32,7 +32,7 @@ class RouteOptions {
   }
 }
 
-/// GoRouter路由管理器
+//The GoRouter Router Manager
 class GoRouterManager {
   static const String homeRoute = '/home/home';
   static const String chatRoute = '/home/chat';
@@ -43,7 +43,7 @@ class GoRouterManager {
   static String? _initialRoute;
   static bool _isSubEngine = false;
 
-  /// 全局 RouteObserver，用于监听页面生命周期
+  /// Global RouteObserver for listening on the page life cycle
   static final RouteObserver<ModalRoute<void>> routeObserver =
       RouteObserver<ModalRoute<void>>();
 
@@ -71,7 +71,7 @@ class GoRouterManager {
         '_routeOptions': options.toMap(),
       };
     }
-    // extra 不是 Map，直接返回原值，不做包装
+    // extra is not a map, return the original value directly, do not pack
     return extra;
   }
 
@@ -105,7 +105,7 @@ class GoRouterManager {
         },
       );
     } else {
-      return OmniPage(key: key, name: name, child: child);
+      return ClawBotPage(key: key, name: name, child: child);
     }
   }
 
@@ -120,7 +120,7 @@ class GoRouterManager {
       pageBuilder: (context, state) {
         final parsed = _parseExtra(state.extra);
         final source = parsed.data is Map
-            ? (parsed.data as Map)[omniContainerExtraKey]
+            ? (parsed.data as Map)[clawbotContainerExtraKey]
             : null;
 
         Widget child;
@@ -128,11 +128,11 @@ class GoRouterManager {
           child = route.builder!(context, state);
         } else if (route.pageBuilder != null) {
           final page = route.pageBuilder!(context, state);
-          if (source is! OmniContainerSource) return page;
+          if (source is! ClawBotContainerSource) return page;
           // Preserve each destination's existing route builder. The source
           // supplies presentation geometry, never a second navigation stack.
           final content = switch (page) {
-            OmniPage page => page.child,
+            ClawBotPage page => page.child,
             CustomTransitionPage page => page.child,
             MaterialPage page => page.child,
             CupertinoPage page => page.child,
@@ -144,7 +144,7 @@ class GoRouterManager {
           child = const SizedBox.shrink();
         }
 
-        if (source is OmniContainerSource && !parsed.options.noAnim) {
+        if (source is ClawBotContainerSource && !parsed.options.noAnim) {
           return source.createPage(
             key: state.pageKey,
             name: route.name,
@@ -191,7 +191,7 @@ class GoRouterManager {
               key: state.pageKey,
               child: child,
               options: parsed.options,
-              name: '/', // 添加根路径名称
+              name: '/', // Add root path name
             );
           },
         ),
@@ -200,7 +200,7 @@ class GoRouterManager {
     );
   }
 
-  /// 将 queryParams 转换为 query string 并拼接到路由上
+  //Convert queryParams to query string and splice it on the route
   static String _buildRouteWithQueryParams(
     String route,
     Map<String, dynamic>? queryParams,
@@ -212,7 +212,7 @@ class GoRouterManager {
     final uri = Uri.parse(route);
     final Map<String, String> queryStringMap = {};
 
-    // 遍历 queryParams，将复杂对象转换为 JSON 字符串
+    // traversal queryParams, converting complex objects to JSON strings
     queryParams.forEach((key, value) {
       if (value is Map || value is List) {
         queryStringMap[key] = jsonEncode(value);
@@ -221,7 +221,7 @@ class GoRouterManager {
       }
     });
 
-    // 构建新的 URI，保留原有的 query parameters（如果有）
+    // Build a new URI and keep the original query parameters (if any)
     final newUri = uri.replace(
       queryParameters: {...uri.queryParameters, ...queryStringMap},
     );
@@ -238,7 +238,7 @@ class GoRouterManager {
     print(
       '[GoRouterManager] go: $route, extra: $extra, queryParams: $queryParams, options: $options',
     );
-    print('[GoRouterManager] go 调用堆栈: ${StackTrace.current}');
+    print('[GoRouterManager] go call stack: ${StackTrace.current}');
     final context = _rootNavigatorKey.currentContext;
     if (context != null) {
       final finalRoute = resolveHomeRoute(
@@ -259,7 +259,7 @@ class GoRouterManager {
     print(
       '[GoRouterManager] clearAndNavigateTo: $route, extra: $extra, queryParams: $queryParams, options: $options',
     );
-    print('[GoRouterManager] clearAndNavigateTo 调用堆栈: ${StackTrace.current}');
+    print('[GoRouterManager] clearAndNavigateTo call stack: ${StackTrace.current}');
     final context = _rootNavigatorKey.currentContext;
     if (context != null) {
       final finalRoute = resolveHomeRoute(
@@ -296,7 +296,7 @@ class GoRouterManager {
     }
   }
 
-  /// push 并等待返回结果，支持 .then() 回调
+  /// push and wait for the return result, support.then() callback
   static Future<T?> pushForResult<T>(
     String route, {
     Object? extra,
@@ -334,7 +334,7 @@ class GoRouterManager {
     }
   }
 
-  /// 替换当前路由（先 pop 再 push），避免路由栈堆积
+  /// Replace the current route (pop and push first) to avoid the accumulation of the routing stack
   static void pushReplacement(
     String route, {
     Object? extra,
@@ -396,8 +396,8 @@ class GoRouterManager {
     return router.replace<T>(route, extra: extra);
   }
 
-  /// 重置回到首页并跳转到指定路由
-  /// 如果目标路由就是首页，则只执行 clearAndNavigateTo，不再 push
+  /// Reset back to the home page and jump to the specified route
+  /// If the target route is the home page, only clearAndNavigateTo is executed, no longer push
   static void resetToHomeAndPush(
     String route, {
     Object? extra,
@@ -425,12 +425,12 @@ class GoRouterManager {
       return;
     }
 
-    // 1. 先回到首页
+    // 1. Go back to the front page.
     clearAndNavigateTo(homeRoute);
 
-    // 2. 在下一帧推入新页面
+    // 2. pushes into new page in the next frame
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      // 重新获取 context，因为页面可能已经变动
+      // Re-get the context because the page may have changed
       final currentContext = _rootNavigatorKey.currentContext;
       if (currentContext != null) {
         final wrappedExtra = _wrapExtra(extra, options ?? const RouteOptions());

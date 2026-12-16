@@ -15,10 +15,10 @@ assert(/^emulator-\d+$/.test(serial || ''), 'Explicit emulator serial required')
 const adb = process.env.ADB || 'adb';
 const run = args => execFileSync(adb, ['-s', serial, ...args],
   {encoding:'utf8', timeout:15000, stdio:['ignore','pipe','pipe']}).trim();
-const apk = run(['shell','pm','path','cn.com.omnimind.bot']);
+const apk = run(['shell','pm','path','com.clawbot.ai']);
 assert(/^package:\/[^\n]+\/base\.apk$/.test(apk));
 const nativeDir = apk.slice(8, -9) + '/lib/arm64';
-const prefix = '/data/user/0/cn.com.omnimind.bot';
+const prefix = '/data/user/0/com.clawbot.ai';
 const quote = s => `'${s.replaceAll("'", "'\\''")}'`;
 const probe = healthCommand
   ? `if ( ${healthCommand} ); then echo OOB_HEALTH:passed; else echo OOB_HEALTH:failed; fi`
@@ -28,17 +28,17 @@ const probe = healthCommand
   'else echo "OOB_TOOL:$tool:missing"; fi; done';
 const shell = `set -eu
 cd ${prefix}
-test -f local/ubuntu/.omnibot-rootfs-ready
+test -f local/ubuntu/.clawbot-rootfs-ready
 probe_dir=$(mktemp -d cache/oob-tool-inventory.XXXXXX)
 export PREFIX=${prefix} HOME=/root LINKER=/system/bin/linker64
 export LD_LIBRARY_PATH=$PREFIX/local/lib PROOT_LOADER=${nativeDir}/libproot-loader.so
 export PROOT_TMP_DIR=$PREFIX/$probe_dir TMPDIR=$PREFIX/tmp
-export OMNIBOT_TERMINAL_DISTRIBUTION=ubuntu OMNIBOT_HEADLESS=1
+export CLAWBOT_TERMINAL_DISTRIBUTION=ubuntu CLAWBOT_HEADLESS=1
 exec /system/bin/sh "$PREFIX/local/bin/init-host" /bin/sh -lc ${quote(probe)}
 `;
 try {
   const output = execFileSync(adb, ['-s', serial, 'shell', 'run-as',
-    'cn.com.omnimind.bot', 'sh'], {input:shell, encoding:'utf8', timeout:60000,
+    'com.clawbot.ai', 'sh'], {input:shell, encoding:'utf8', timeout:60000,
     stdio:['pipe','pipe','pipe']});
   if (agentId) {
     const health = output.match(/^OOB_HEALTH:(passed|failed)$/m)?.[1];

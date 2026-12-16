@@ -3,7 +3,7 @@ plugins {
 }
 
 android {
-    namespace = "cn.com.omnimind.androidgui"
+    namespace = "com.clawbot.ai.androidgui"
     compileSdk = 37
 
     defaultConfig {

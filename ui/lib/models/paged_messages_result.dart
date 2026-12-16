@@ -1,6 +1,6 @@
 import 'message.dart';
 
-/// 分页消息结果模型
+/// Page message result model
 class PagedMessagesResult {
   final List<Message> messages;
   final bool hasNextPage;
@@ -10,7 +10,7 @@ class PagedMessagesResult {
     required this.hasNextPage,
   });
 
-  /// 从Map创建PagedMessagesResult实例
+  //Creating a PagedMessagesResult instance from Map
   factory PagedMessagesResult.fromMap(Map<dynamic, dynamic> map) {
     final List<dynamic> messagesList = map['messageList'] as List<dynamic>;
     final List<Message> messages = messagesList
@@ -23,7 +23,7 @@ class PagedMessagesResult {
     );
   }
 
-  /// 将PagedMessagesResult转换为Map
+  //Convert PagedMessagesResult to Map
   Map<String, dynamic> toMap() {
     return {
       'messages': messages.map((message) => message.toMap()).toList(),

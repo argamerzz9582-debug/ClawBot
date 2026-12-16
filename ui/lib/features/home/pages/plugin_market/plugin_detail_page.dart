@@ -1,12 +1,12 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
-import 'package:ui/widgets/omni_adaptive_layout.dart';
-import 'package:ui/widgets/omni_glass.dart';
+import 'package:ui/widgets/clawbot_adaptive_layout.dart';
+import 'package:ui/widgets/clawbot_glass.dart';
 import 'package:go_router/go_router.dart';
 import 'package:ui/l10n/l10n.dart';
-import 'package:ui/models/omni_plugin_item.dart';
-import 'package:ui/services/omni_plugin_service.dart';
+import 'package:ui/models/clawbot_plugin_item.dart';
+import 'package:ui/services/clawbot_plugin_service.dart';
 import 'package:ui/theme/app_colors.dart';
 import 'package:ui/theme/theme_context.dart';
 import 'package:ui/utils/ui.dart';
@@ -21,15 +21,15 @@ class PluginDetailPage extends StatefulWidget {
   });
 
   final String pluginId;
-  final OmniPluginItem? initialPlugin;
+  final ClawBotPluginItem? initialPlugin;
 
   @override
   State<PluginDetailPage> createState() => _PluginDetailPageState();
 }
 
 class _PluginDetailPageState extends State<PluginDetailPage> {
-  OmniPluginItem? _plugin;
-  OmniVlmReadiness _vlmReadiness = const OmniVlmReadiness();
+  ClawBotPluginItem? _plugin;
+  ClawBotVlmReadiness _vlmReadiness = const ClawBotVlmReadiness();
   bool _loading = true;
   bool _busy = false;
   bool _changed = false;
@@ -47,7 +47,7 @@ class _PluginDetailPageState extends State<PluginDetailPage> {
 
   Future<void> _loadVlmReadiness() async {
     try {
-      final readiness = await OmniPluginService.getVlmReadiness();
+      final readiness = await ClawBotPluginService.getVlmReadiness();
       if (mounted) setState(() => _vlmReadiness = readiness);
     } catch (_) {}
   }
@@ -55,7 +55,7 @@ class _PluginDetailPageState extends State<PluginDetailPage> {
   Future<void> _loadPlugin({bool showLoading = true}) async {
     if (showLoading && mounted) setState(() => _loading = true);
     try {
-      final plugin = await OmniPluginService.getPlugin(widget.pluginId);
+      final plugin = await ClawBotPluginService.getPlugin(widget.pluginId);
       if (!mounted) return;
       setState(() {
         _plugin = plugin;
@@ -75,7 +75,7 @@ class _PluginDetailPageState extends State<PluginDetailPage> {
     final plugin = _plugin;
     if (plugin == null) return;
     await _runStateAction(
-      () => OmniPluginService.install(plugin.id),
+      () => ClawBotPluginService.install(plugin.id),
       successMessage: context.l10n.pluginInstalledMsg(plugin.name),
       failureMessage: context.l10n.pluginInstallFailed,
     );
@@ -85,7 +85,7 @@ class _PluginDetailPageState extends State<PluginDetailPage> {
     final plugin = _plugin;
     if (plugin == null) return;
     await _runStateAction(
-      () => OmniPluginService.setEnabled(plugin.id, enabled),
+      () => ClawBotPluginService.setEnabled(plugin.id, enabled),
       successMessage: enabled
           ? context.l10n.pluginEnabledMsg(plugin.name)
           : context.l10n.pluginDisabledMsg(plugin.name),
@@ -97,7 +97,7 @@ class _PluginDetailPageState extends State<PluginDetailPage> {
     final plugin = _plugin;
     if (plugin == null) return;
     await _runStateAction(
-      () => OmniPluginService.update(plugin.id),
+      () => ClawBotPluginService.update(plugin.id),
       successMessage: context.l10n.pluginUpdatedMsg(plugin.name),
       failureMessage: context.l10n.pluginUpdateFailed,
     );
@@ -114,7 +114,7 @@ class _PluginDetailPageState extends State<PluginDetailPage> {
   }
 
   Future<void> _runStateAction(
-    Future<OmniPluginItem> Function() action, {
+    Future<ClawBotPluginItem> Function() action, {
     required String successMessage,
     required String failureMessage,
   }) async {
@@ -138,9 +138,9 @@ class _PluginDetailPageState extends State<PluginDetailPage> {
   Future<void> _uninstall() async {
     final plugin = _plugin;
     if (plugin == null || _busy) return;
-    final confirmed = await showOmniGlassCardSheet<bool>(
+    final confirmed = await showClawBotGlassCardSheet<bool>(
       context: context,
-      builder: (dialogContext) => OmniGlassAlertDialog(
+      builder: (dialogContext) => ClawBotGlassAlertDialog(
         title: Text(context.l10n.pluginUninstallTitle),
         content: Text(context.l10n.pluginUninstallConfirmMsg(plugin.name)),
         actions: [
@@ -160,8 +160,8 @@ class _PluginDetailPageState extends State<PluginDetailPage> {
 
     setState(() => _busy = true);
     try {
-      await OmniPluginService.uninstall(plugin.id);
-      final updated = await OmniPluginService.getPlugin(plugin.id);
+      await ClawBotPluginService.uninstall(plugin.id);
+      final updated = await ClawBotPluginService.getPlugin(plugin.id);
       if (!mounted) return;
       setState(() {
         _plugin = updated;
@@ -182,7 +182,7 @@ class _PluginDetailPageState extends State<PluginDetailPage> {
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     return Scaffold(
       backgroundColor: palette.pageBackground,
       appBar: CommonAppBar(
@@ -190,7 +190,7 @@ class _PluginDetailPageState extends State<PluginDetailPage> {
         primary: true,
         onBackPressed: () => context.pop(_changed),
       ),
-      body: OmniContentWidth(
+      body: ClawBotContentWidth(
         child: _loading
             ? const Center(child: CircularProgressIndicator())
             : _plugin == null
@@ -204,7 +204,7 @@ class _PluginDetailPageState extends State<PluginDetailPage> {
   }
 
   Widget _buildUnavailable() {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     return Center(
       child: Column(
         mainAxisSize: MainAxisSize.min,
@@ -229,14 +229,14 @@ class _PluginDetailPageState extends State<PluginDetailPage> {
     );
   }
 
-  Widget _buildDetails(OmniPluginItem plugin) {
-    final palette = context.omniPalette;
+  Widget _buildDetails(ClawBotPluginItem plugin) {
+    final palette = context.clawbotPalette;
     final capabilities = plugin.capabilities;
     final usageItems = _usageItems(plugin);
     return ListView(
       padding: const EdgeInsets.fromLTRB(16, 16, 16, 28),
       children: [
-        OmniSettingsCard(
+        ClawBotSettingsCard(
           padding: const EdgeInsets.all(18),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -308,12 +308,12 @@ class _PluginDetailPageState extends State<PluginDetailPage> {
           ),
         ),
         const SizedBox(height: 16),
-        OmniSettingsCard(
+        ClawBotSettingsCard(
           padding: const EdgeInsets.all(18),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              _buildReadmeHeading(_text('核心功能', 'Core capabilities')),
+              _buildReadmeHeading('Core capabilities'),
               const SizedBox(height: 10),
               if (capabilities.isEmpty)
                 Text(
@@ -330,12 +330,12 @@ class _PluginDetailPageState extends State<PluginDetailPage> {
         ),
         if (usageItems.isNotEmpty) ...[
           const SizedBox(height: 16),
-          OmniSettingsCard(
+          ClawBotSettingsCard(
             padding: const EdgeInsets.all(18),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                _buildReadmeHeading(_text('工作方式', 'How it works')),
+                _buildReadmeHeading('How it works'),
                 const SizedBox(height: 10),
                 ...usageItems.map(
                   (item) => _buildUsageRow(
@@ -346,7 +346,7 @@ class _PluginDetailPageState extends State<PluginDetailPage> {
                 ),
                 if (plugin.installed && plugin.enabled) ...[
                   const SizedBox(height: 20),
-                  _buildReadmeHeading(_text('开始使用', 'Get started')),
+                  _buildReadmeHeading('Get started'),
                   const SizedBox(height: 12),
                   _buildReadyGuide(plugin),
                 ],
@@ -355,7 +355,7 @@ class _PluginDetailPageState extends State<PluginDetailPage> {
           ),
         ],
         const SizedBox(height: 16),
-        OmniSettingsCard(
+        ClawBotSettingsCard(
           padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 6),
           child: Theme(
             data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
@@ -414,7 +414,7 @@ class _PluginDetailPageState extends State<PluginDetailPage> {
   }
 
   Widget _buildReadmeHeading(String label) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     return Text(
       label,
       style: TextStyle(
@@ -427,7 +427,7 @@ class _PluginDetailPageState extends State<PluginDetailPage> {
   }
 
   Widget _buildCapabilityRow(String label) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 8),
       child: Row(
@@ -459,7 +459,7 @@ class _PluginDetailPageState extends State<PluginDetailPage> {
   }
 
   Widget _buildInfoRow(String label, String value) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 10),
       child: Row(
@@ -484,7 +484,7 @@ class _PluginDetailPageState extends State<PluginDetailPage> {
   }
 
   Widget _buildUsageRow(IconData icon, String title, String description) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 10),
       child: Row(
@@ -524,14 +524,14 @@ class _PluginDetailPageState extends State<PluginDetailPage> {
     );
   }
 
-  Widget _buildReadyGuide(OmniPluginItem plugin) {
-    final palette = context.omniPalette;
+  Widget _buildReadyGuide(ClawBotPluginItem plugin) {
+    final palette = context.clawbotPalette;
     final ready = _map(plugin.presentation['ready']);
     if (ready.isEmpty) return const SizedBox.shrink();
     final usesVlmReadiness = _usesVlmReadiness(plugin);
     final providerReady = !usesVlmReadiness || _vlmReadiness.providerConfigured;
     final providerLabel = _vlmReadiness.providerName.trim().isEmpty
-        ? _text('在线 VLM Provider', 'Online VLM provider')
+        ? 'Online VLM provider'
         : _vlmReadiness.providerName.trim();
     final modelSuffix = _vlmReadiness.model.trim().isEmpty
         ? ''
@@ -540,18 +540,9 @@ class _PluginDetailPageState extends State<PluginDetailPage> {
         ? _localized(ready['message'])
         : providerReady
         ? _vlmReadiness.debugBuild
-              ? _text(
-                  'Debug APK 已预置 $providerLabel$modelSuffix，无需再配置模型。',
-                  'The debug APK includes $providerLabel$modelSuffix; no model setup is required.',
-                )
-              : _text(
-                  '$providerLabel$modelSuffix 已就绪。',
-                  '$providerLabel$modelSuffix is ready.',
-                )
-        : _text(
-            '插件能力已安装；在线执行前请先在模型场景中配置 GUI Agent Provider。',
-            'Plugin capabilities are installed. Configure a GUI Agent provider before online execution.',
-          );
+              ? 'The debug APK includes $providerLabel$modelSuffix; no model setup is required.'
+              : '$providerLabel$modelSuffix is ready.'
+        : 'Plugin capabilities are installed. Configure a GUI Agent provider before online execution.';
 
     return Container(
       key: ValueKey(
@@ -649,7 +640,7 @@ class _PluginDetailPageState extends State<PluginDetailPage> {
   }
 
   Widget _buildGuideStep(String index, String text) {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     return Padding(
       padding: const EdgeInsets.only(top: 6),
       child: Row(
@@ -681,8 +672,8 @@ class _PluginDetailPageState extends State<PluginDetailPage> {
     );
   }
 
-  Widget _buildBottomActions(OmniPluginItem plugin) {
-    final palette = context.omniPalette;
+  Widget _buildBottomActions(ClawBotPluginItem plugin) {
+    final palette = context.clawbotPalette;
     final installedAction = _map(plugin.presentation['installedAction']);
     return Material(
       color: palette.surfacePrimary,
@@ -721,7 +712,7 @@ class _PluginDetailPageState extends State<PluginDetailPage> {
                               ],
                             ),
                           ),
-                          OmniSettingsSwitch(
+                          ClawBotSettingsSwitch(
                             value: plugin.enabled,
                             enabled: !_busy && plugin.compatible,
                             onToggle: _toggle,
@@ -784,7 +775,7 @@ class _PluginDetailPageState extends State<PluginDetailPage> {
     );
   }
 
-  String _statusLabel(OmniPluginItem plugin) {
+  String _statusLabel(ClawBotPluginItem plugin) {
     if (!plugin.compatible) return context.l10n.pluginIncompatible;
     if (!plugin.installed) return context.l10n.pluginStatusNotInstalled;
     if (plugin.enabled) return context.l10n.pluginStatusEnabled;
@@ -808,12 +799,12 @@ class _PluginDetailPageState extends State<PluginDetailPage> {
     return '${(bytes / 1024).toStringAsFixed(0)} KB';
   }
 
-  String _capabilityLabel(OmniPluginItem plugin, String capability) {
+  String _capabilityLabel(ClawBotPluginItem plugin, String capability) {
     final labels = _map(plugin.presentation['capabilityLabels']);
     return _localized(labels[capability], fallback: capability);
   }
 
-  String _pluginDescription(OmniPluginItem plugin) {
+  String _pluginDescription(ClawBotPluginItem plugin) {
     final presented = _localized(plugin.presentation['description']);
     if (presented.isNotEmpty) return presented;
     return plugin.description.trim().isEmpty
@@ -821,10 +812,10 @@ class _PluginDetailPageState extends State<PluginDetailPage> {
         : plugin.description;
   }
 
-  bool _usesVlmReadiness(OmniPluginItem? plugin) =>
+  bool _usesVlmReadiness(ClawBotPluginItem? plugin) =>
       plugin?.presentation['readiness'] == 'vlm_provider';
 
-  List<Map<String, dynamic>> _usageItems(OmniPluginItem plugin) =>
+  List<Map<String, dynamic>> _usageItems(ClawBotPluginItem plugin) =>
       _mapList(plugin.presentation['usage']);
 
   Map<String, dynamic> _map(Object? value) => value is Map
@@ -843,8 +834,7 @@ class _PluginDetailPageState extends State<PluginDetailPage> {
   String _localized(Object? value, {String fallback = ''}) {
     if (value is String) return value.trim().isEmpty ? fallback : value.trim();
     final localized = _map(value);
-    final languageCode = Localizations.localeOf(context).languageCode;
-    final text = (localized[languageCode] ?? localized['en'] ?? localized['zh'])
+    final text = (localized['en'] ?? localized['zh'])
         ?.toString()
         .trim();
     return text?.isNotEmpty == true ? text! : fallback;
@@ -861,7 +851,4 @@ class _PluginDetailPageState extends State<PluginDetailPage> {
       _ => Icons.extension_rounded,
     };
   }
-
-  String _text(String zh, String en) =>
-      Localizations.localeOf(context).languageCode == 'en' ? en : zh;
 }

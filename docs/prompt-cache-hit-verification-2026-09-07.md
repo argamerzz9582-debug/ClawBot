@@ -1,36 +1,36 @@
-# 缓存命中调查记录（已撤回的试验）
+# Cache hit survey records (retracted trials)
 
-> 当前状态：下文是历史试验记录，不代表最终实现。后续无键请求也命中缓存，约 99% 命中且关闭推理仍出现约 16 秒等待，不能认定缺少缓存键是整体延迟的根因。已删除本次新增的 VerifiedPromptCacheSupport 注册表、配置失效钩子及 DebugProviderLatencyProbe，保留原有请求兼容性过滤。下文所述调试操作和能力存储测试不在最终普通构建中。最终修复范围和延迟证据见 [启动延迟调查](chat-start-latency-2026-09-07.md)。
+> Current status: The following is a historical test record, which does not mean final implementation. Subsequent keyless requests also hit the cache, about 99% hit and the shutdown inference still appeared about 16 seconds of waiting, can not be determined that the lack of cache key is the root cause of the overall delay. The new VerifiedPromptCacheSupport registry, configuration invalid hook, and DebugProviderLatencyProbe have been removed to preserve the original request compatibility filter. The debugging operations and capacity storage tests described below are not in the final normal build. The final repair scope and delay evidence are shown in [Launch of a delayed investigation](chat-start-latency-2026-09-07.md).
 
-## 实测证据
+## Tested evidence
 
-手机 b49f281b 当前配置的 OpenAI compatible Provider（GLM-5.1）最近两次真实请求间隔约 35 秒，系统消息、工具定义与已有消息前缀保持一致，但发送体没有 `prompt_cache_key`，服务端返回 `cached_tokens=0`。更早一次请求命中 8192，不能将这三次跨越 44 分钟的请求当成连续缓存实验。
+Mobile phone b49f281b The currently configured OpenAI compatible Provider (GLM-)5.1The last two real requests were approximately 35 seconds apart, and the system message and tool definitions were aligned with the existing message prefix, but the sender did not `prompt_cache_key` Return of the service. `cached_tokens=0`.An earlier request hit 8192 and these three requests spanning 44 minutes could not be used as continuous caching experiments.
 
-同一手机、同一接口、同一模型与固定无隐私的约 13k token 前缀，顺序执行无键、有键、无键、有键；有键的两次使用同一个随机实验键。四次均 HTTP 200：
+The same phone, the same interface, the same model and the fixed privacy of about 13k token prefix, sequential execution without key, key, no key, key; two times with a key, the same randomized experimental key is used. Four times are HTTP 200:
 
-|请求|发送完成 ms|响应头 ms|prompt tokens|cached tokens|
+|Request|Send to complete ms|Response head ms|prompt tokens|cached tokens|
 |---|---:|---:|---:|---:|
-|无键 1|201|8419|12959|0|
-|有键 1|51|1864|12959|12928|
-|无键 2|49|3357|12952|0|
-|有键 2|50|10943|12959|12928|
+|No key 1|201|8419|12959|0|
+|Key 1|51|1864|12959|12928|
+|No key 2|49|3357|12952|0|
+|Key 2|50|10943|12959|12928|
 
-有键两次命中约 99.8%，无键两次均未命中。当前接口接受并有效使用该字段。高命中仍出现 10.9 秒等待，说明修复缓存回归不能消除上游全部首包延迟。
+There are two keys that hit about 99.8%, and no keys are hit twice. The current interface accepts and effectively uses the field. There is still a 10.9 second wait in the high hit, indicating that repairing cache regression cannot eliminate all upstream first packet delays.
 
-最终安装包第二轮四次均成功：无键 0/12952（11.37 秒），有键 12928/12959（3.31 秒），无键 12928/12959（6.14 秒），有键 12928/12952（4.99 秒）。无键也可命中，服务端存在自动缓存，不能把所有未命中或启动延迟都归因于缺少缓存键。该轮返回 `cacheKeySupportVerified=true`，当前手机已保存能力记录。
+The final installation package was successful four times: no key 0/12952 (11.37 seconds), key 12928/12959 (3.31 seconds), no key 12928/12959 (6.14 seconds), there is a key 12928/12952 (4.99 seconds). The server has an automatic cache that cannot attribute all unscrupled or start-up delays to the lack of cache keys. The round returns `cacheKeySupportVerified=true`, which currently holds a record of the ability of the phone.
 
-## 缺陷与修复范围
+## Scope of Defects and Repairs
 
-9 月 6 日为解决另一接口拒绝未知字段的 HTTP 400，兼容性策略将所有第三方 Chat Completions 的顶层 `prompt_cache_key` 都删除了。这个默认保护有必要，但缺少已验证支持接口的能力覆盖，误伤了当前服务商。
+On September 6, to resolve HTTP400 for another interface rejecting unknown fields, the compatibility policy removed the top layer `prompt_cache_key` of all third-party Chat Completions. This default protection is necessary, but the lack of capability coverage of the verified support interface accidentally hurts the current service provider.
 
-沿用 `ProviderRequestCapabilities` 与原有请求构造入口：官方 OpenAI 保持支持；第三方只有对应 endpoint + model 的显式成功验证记录才保留字段。未经验证接口仍过滤字段，不增加请求失败后重发。验证元数据持久化，不在每次发送前探测网络；修改路由、协议、认证或删除配置时清理该 endpoint 的旧验证记录。
+Follow `ProviderRequestCapabilities` and the original request construction portal: the official OpenAI to maintain support; third parties only keep the field only for the explicit successful verification record of the endpoint + model. The unverified interface still filters the field and does not increase the retransmission after the request fails. Verify metadata persistence and do not detect the network before each sending; clean up the endpoint's old verification record when you modify the route, protocol, authentication, or remove configuration.
 
-`DebugProviderLatencyProbe` 的显式 `cache_compare` 使用合成前缀验证。只有两次有键请求均成功且返回实际命中、期间 Provider 配置未改变，才记录能力。普通请求沿用 `PromptCacheKeyStore` 的安装范围 + conversationId 稳定键，不使用实验随机键，不改变 ACP session/turn/item 生命周期与历史。
+The explicit `cache_compare` of `DebugProviderLatencyProbe` is verified using the synthetic prefix. Only two key requests are successful and return the actual hit, during which the Provider configuration has not changed, the ability to record. The ordinary request follows the installation range of `PromptCacheKeyStore` + conversationId stable key, does not use the experimental random key, does not change the life cycle and history of ACP session/turn/item.
 
-## 验证
+## Verification
 
-新增能力存储测试覆盖默认拒绝、持久化重读、模型与 endpoint 隔离、配置失效；请求构造与 ACP/SSE 生命周期回归测试和 debug APK 构建结果另见本次验证日志。
+New capacity storage tests override default rejection, persistent re-reading, model and endpoint isolation, configuration failure; request constructs and ACP/SSE lifecycle regression tests and debug APK build results are also found in this validation log.
 
-`/tmp/oob-cache-fix-validation.log`：137 项测试通过，构建成功。补齐导入/替换失效后，`/tmp/oob-cache-fix-final.log`：能力存储 3、缓存键 2、Provider 配置 10 项通过，最终 APK 构建成功并安装到 b49f281b。随后用户报告每条消息仍慢，生命周期排查继续；缓存修复不是整体延迟问题已解决的证据。
+`/tmp/oob-cache-fix-validation.log`: 137 tests passed, the build was successful. After completing the import/replacement failure, `/tmp/oob-cache-fix-final.log`: Capability Storage 3, cache key 2, Provider configuration 10 items passed, and finally APK was successfully built and installed to b49f281b. Then the user reports that each message is still slow, and the life cycle investigation continues; cache fixation is not evidence that the overall delay problem has been resolved.
 
-参考：[ACP prompt turn](https://agentclientprotocol.com/protocol/v1/prompt-turn)、[GLM context caching](https://docs.z.ai/guides/capabilities/cache)。上表为实际配置网关的测量，不能将 GLM 原厂缓存说明替代网关能力实测。
+References: [ACP prompt turn](https://agentclientprotocol.com/protocol/v1/prompt-turn), [GLM context caching](https://docs.z.ai/guides/capabilities/cache). The above table is a measurement of the actual configuration gateway, and the original GLM cache cannot be described as an alternative to the gateway capability measurement.

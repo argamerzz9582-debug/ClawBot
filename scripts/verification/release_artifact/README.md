@@ -7,8 +7,8 @@ dependency on `:app`, and building the harness does not rebuild the target.
 
 The initial target for the 2026-10-29 audit is `developStandardRelease`, with
 Flutter release AOT, R8/resource shrinking, compressed DEX, and local debug
-signing. Its package is `cn.com.omnimind.bot`; it is not debuggable. The archived
-APK is `/tmp/omnibot-apk-size-20261029/release-compressed.apk`, SHA-256:
+signing. Its package is `com.clawbot.ai`; it is not debuggable. The archived
+APK is `/tmp/clawbot-apk-size-20261029/release-compressed.apk`, SHA-256:
 
 ```text
 e48f8130e054cae47a1f4317c55f73d3bdceb59d34520d9c4a31592e1adf21fe
@@ -26,7 +26,7 @@ hash; the build script's `--target-apk` checks the certificate, not APK identity
 
 ## Isolation and coverage
 
-The manifest selects `cn.com.omnimind.bot:release_audit`. Android starts the
+The manifest selects `com.clawbot.ai:release_audit`. Android starts the
 first named instrumentation process and selects providers by process name;
 the target manifest need not declare a component in that process. The runner
 substitutes plain `android.app.Application` and verifies its identity, the
@@ -57,9 +57,9 @@ From the repository root, copy the installed base APK for identity/signature
 checks, then build only the harness:
 
 ```bash
-AUDIT_OUT=/tmp/omnibot-release-audit-20261029/harness
+AUDIT_OUT=/tmp/clawbot-release-audit-20261029/harness
 mkdir -p "$AUDIT_OUT"
-AUDIT_BASE_APK="$(adb shell pm path cn.com.omnimind.bot | tr -d '\r' | sed -n 's/^package://p' | head -n 1)"
+AUDIT_BASE_APK="$(adb shell pm path com.clawbot.ai | tr -d '\r' | sed -n 's/^package://p' | head -n 1)"
 adb pull "$AUDIT_BASE_APK" "$AUDIT_OUT/installed-base.apk"
 shasum -a 256 "$AUDIT_OUT/installed-base.apk"
 
@@ -78,7 +78,7 @@ does not install or run anything.
 ```bash
 adb install -t -r "$AUDIT_OUT/release-artifact-audit.apk"
 adb shell am instrument -w -r \
-  cn.com.omnimind.releaseaudit/cn.com.omnimind.releaseaudit.ReleaseArtifactInstrumentation
+  com.clawbot.ai.releaseaudit/com.clawbot.ai.releaseaudit.ReleaseArtifactInstrumentation
 ```
 
 On hosts with several devices, add the intended `-s SERIAL` to each `adb`
@@ -87,7 +87,7 @@ command. Read the returned `audit_json`, its target hash, every case, and
 remove the test package when finished:
 
 ```bash
-adb uninstall cn.com.omnimind.releaseaudit
+adb uninstall com.clawbot.ai.releaseaudit
 ```
 
 ## Room reflection boundary

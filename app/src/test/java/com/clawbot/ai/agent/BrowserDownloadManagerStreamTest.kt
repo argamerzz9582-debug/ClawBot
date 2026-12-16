@@ -39,7 +39,8 @@ class BrowserDownloadManagerStreamTest {
     @Test
     fun streamedSaveWritesFileAndRecord() {
         val ws = "ws-${System.nanoTime()}-ok"
-        val record = manager(ws).saveInlineDownloadStreamed(
+        val target = manager(ws)
+        val record = target.saveInlineDownloadStreamed(
             sourceUrl = "https://example.com/file",
             fileName = "hello.txt",
             mimeType = "text/plain",
@@ -50,7 +51,7 @@ class BrowserDownloadManagerStreamTest {
         val file = File(record.destinationPath)
         assertTrue(file.exists())
         assertEquals("hello", file.readText())
-        assertEquals(listOf(record.id), manager(ws).snapshot().map { it.id })
+        assertEquals(listOf(record.id), target.snapshot().map { it.id })
     }
 
     @Test

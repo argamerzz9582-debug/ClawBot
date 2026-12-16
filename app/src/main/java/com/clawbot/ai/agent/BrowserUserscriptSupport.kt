@@ -1,6 +1,5 @@
 package com.clawbot.ai.agent
 
-import org.json.JSONObject
 import java.util.Locale
 
 data class BrowserUserscriptMetadata(
@@ -135,16 +134,40 @@ object BrowserUserscriptSupport {
         return matchesUrl(script, url)
     }
 
+    /**
+     * Pure-Kotlin JS string literal. Avoids org.json so the wrapper builder
+     * works under plain JVM unit tests (android.jar stubs return null).
+     */
+    internal fun jsStringLiteral(value: String): String = buildString {
+        append('"')
+        for (ch in value) {
+            when (ch) {
+                '\\' -> append("\\\\")
+                '"' -> append("\\\"")
+                '\n' -> append("\\n")
+                '\r' -> append("\\r")
+                '\t' -> append("\\t")
+                '<' -> append("\\u003c")
+                else -> if (ch.code < 0x20) {
+                    append("\\u%04x".format(ch.code))
+                } else {
+                    append(ch)
+                }
+            }
+        }
+        append('"')
+    }
+
     fun buildWrapperScript(
         script: BrowserUserscriptRecord,
         sessionToken: String
     ): String {
         val scriptIdLiteral = script.id.toString()
         val sourceLiteral = script.source
-        val sessionTokenLiteral = JSONObject.quote(sessionToken)
+        val sessionTokenLiteral = jsStringLiteral(sessionToken)
         return """
             (function() {
-                const source = ${JSONObject.quote(sourceLiteral)};
+                const source = ${jsStringLiteral(sourceLiteral)};
                 const scriptId = $scriptIdLiteral;
                 const sessionToken = $sessionTokenLiteral;
                 if (!window.__clawbotUserscriptRuntime) {

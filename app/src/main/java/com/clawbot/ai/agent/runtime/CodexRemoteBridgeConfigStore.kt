@@ -26,7 +26,7 @@ internal data class CodexRemoteBridgeConfig(
  */
 internal class CodexRemoteBridgeConfigStore(
     context: Context,
-    private val secrets: SecretStore = KeystoreSecretStore()
+    private val secrets: SecretStore = secretStoreOverride ?: KeystoreSecretStore()
 ) {
     private val prefs = context.applicationContext.getSharedPreferences(
         PREFS_NAME,
@@ -72,7 +72,15 @@ internal class CodexRemoteBridgeConfigStore(
         return ""
     }
 
-    private companion object {
+    companion object {
+        /**
+         * Test seam: JVM unit tests cannot prepare the Android Keystore, so
+         * they swap every instance (including ones built internally by
+         * AgentRuntimeManager) for an in-memory store. Production leaves
+         * this null and always resolves [KeystoreSecretStore].
+         */
+        internal var secretStoreOverride: SecretStore? = null
+
         private const val PREFS_NAME = "codex_remote_bridge_config"
         private const val KEY_ENABLED = "enabled"
         private const val KEY_BRIDGE_URL = "bridge_url"

@@ -217,6 +217,9 @@ jobs:
             :androidgui:testDebugUnitTest \
             :uikit:testDebugUnitTest \
             :clawbot-flow-android:testDebugUnitTest \
+            :core:main:testDebugUnitTest \
+            :core:resources:testDebugUnitTest \
+            :core:terminal-emulator:testDebugUnitTest \
             -Ptarget=lib/main_standard.dart \
             > "$RUNNER_TEMP/gradle.log" 2>&1
           status=$?
@@ -235,23 +238,6 @@ jobs:
               --workspace "$GITHUB_WORKSPACE" \
               --test-results "$GITHUB_WORKSPACE/app/build/test-results/testDevelopStandardDebugUnitTest" \
               --md-out "$RUNNER_TEMP/ci-gradle.md"
-          fi
-          exit "$status"
-
-      - name: ReTerminal module unit tests
-        if: ${{ always() && !cancelled() && steps.gradle.outcome != 'skipped' }}
-        run: |
-          set +e
-          ReTerminal/gradlew -p ReTerminal --no-daemon --continue \
-            :core:main:testDebugUnitTest \
-            :core:resources:testDebugUnitTest \
-            :core:terminal-emulator:testDebugUnitTest \
-            > "$RUNNER_TEMP/reterminal.log" 2>&1
-          status=$?
-          set -e
-          cat "$RUNNER_TEMP/reterminal.log"
-          if [[ "$status" -ne 0 ]]; then
-            echo "::error::ReTerminal step failed: $(tail -c 2500 "$RUNNER_TEMP/reterminal.log" | tr '\n' '~')"
           fi
           exit "$status"
 

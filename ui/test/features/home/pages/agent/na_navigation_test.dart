@@ -154,6 +154,8 @@ void main() {
       (tester) async {
         development = available;
         await pump(tester);
+        await tester.tap(find.textContaining('All '));
+        await tester.pumpAndSettle();
         final configure = find.byKey(const Key('agent-navigation-na-cloud'));
         expect(configure, findsOneWidget);
         await tester.ensureVisible(configure);

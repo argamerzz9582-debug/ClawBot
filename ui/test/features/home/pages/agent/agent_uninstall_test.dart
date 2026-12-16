@@ -122,6 +122,8 @@ void main() {
       size(tester, height: 3000);
       await tester.pumpWidget(page());
       await tester.pumpAndSettle();
+      await tester.tap(find.textContaining('All '));
+      await tester.pumpAndSettle();
       for (final id in [...supported, 'disabled', 'version-only']) {
         expect(find.byKey(Key('agent-uninstall-$id')), findsOneWidget);
       }
@@ -176,6 +178,8 @@ void main() {
       await tester.tap(
         find.byKey(const Key('agent-uninstall-result-close-pi-acp')),
       );
+      await tester.pumpAndSettle();
+      await tester.tap(find.textContaining('All '));
       await tester.pumpAndSettle();
       expect(find.text('Not installed'), findsOneWidget);
       expect(find.text('Install'), findsOneWidget);
@@ -253,6 +257,8 @@ void main() {
         'ok': true,
         'agent': agent('pi-acp', installed: false),
       });
+      await tester.pumpAndSettle();
+      await tester.tap(find.textContaining('All '));
       await tester.pumpAndSettle();
       expect(find.text('Not installed'), findsOneWidget);
       expect(find.byKey(const Key('agent-check-pi-acp')), findsOneWidget);

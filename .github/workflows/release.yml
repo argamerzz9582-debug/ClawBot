@@ -348,9 +348,11 @@ jobs:
             "${aapt2}" dump badging "${apk}" > "${badging_file}"
             badging="$(sed -n '1p' "${badging_file}")"
             echo "Badging: ${badging}"
-            application_id="$(printf '%s' "${badging}" | sed -n "s/.*name='\([^']*\)'.*/\1/p")"
-            version_code="$(printf '%s' "${badging}" | sed -n "s/.*versionCode='\([^']*\)'.*/\1/p")"
-            version_name="$(printf '%s' "${badging}" | sed -n "s/.*versionName='\([^']*\)'.*/\1/p")"
+            # Parse exact key='value' tokens: a greedy `name=` sed matches the trailing
+            # compileSdkVersionCodename / platformBuildVersion* fields instead of the app.
+            application_id="$(python3 scripts/release_apk_badging.py "${badging_file}" name)"
+            version_code="$(python3 scripts/release_apk_badging.py "${badging_file}" versionCode)"
+            version_name="$(python3 scripts/release_apk_badging.py "${badging_file}" versionName)"
             if [[ "${application_id}" != "${EXPECTED_APPLICATION_ID}" ]]; then
               echo "Unexpected applicationId '${application_id}' (expected ${EXPECTED_APPLICATION_ID})." >&2
               exit 1

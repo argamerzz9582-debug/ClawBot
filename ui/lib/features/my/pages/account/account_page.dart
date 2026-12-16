@@ -1237,59 +1237,75 @@ class _AccountPageState extends State<AccountPage> {
     return SafeArea(
       top: false,
       bottom: false,
-      child: Column(
-        mainAxisSize: widget.fitAuthContent
-            ? MainAxisSize.min
-            : MainAxisSize.max,
-        children: [
-          Padding(
-            padding: widget.fitAuthContent
-                ? const EdgeInsets.fromLTRB(20, 12, 20, 0)
-                : const EdgeInsets.fromLTRB(18, 10, 18, 0),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                if (widget.showAuthHeading)
-                  AnimatedSwitcher(
-                    duration: const Duration(milliseconds: 180),
-                    child: SettingsSectionTitle(
-                      key: ValueKey(_registerMode),
-                      label: _registerMode
-                          ? 'Create your account'
-                          : 'Sign in to ClawBot',
-                      subtitle: 'Your account syncs sessions and platform quota; official AI becomes an optional provider after sign-in.',
-                      bottomPadding: 16,
-                    ),
-                  ),
-                _authModeSelector(),
-              ],
-            ),
-          ),
-          SizedBox(
-            key: const Key('account-auth-content-gap'),
-            height: widget.fitAuthContent ? 16 : 12,
-          ),
-          Flexible(
-            fit: widget.fitAuthContent ? FlexFit.loose : FlexFit.tight,
-            child: Listener(
-              onPointerDown: _onAuthPointerDown,
-              onPointerMove: _onAuthPointerMove,
-              onPointerUp: _onAuthPointerUp,
-              onPointerCancel: _onAuthPointerCancel,
-              child: widget.fitAuthContent
-                  ? _buildAuthPage(register: _registerMode)
-                  : PageView(
-                      key: const Key('account-auth-page-view'),
-                      controller: _authPageController,
-                      onPageChanged: _onAuthPageChanged,
-                      children: [
-                        _buildAuthPage(register: false),
-                        _buildAuthPage(register: true),
-                      ],
-                    ),
-            ),
-          ),
-        ],
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          final form = Column(
+            mainAxisSize: widget.fitAuthContent
+                ? MainAxisSize.min
+                : MainAxisSize.max,
+            children: [
+              Padding(
+                padding: widget.fitAuthContent
+                    ? const EdgeInsets.fromLTRB(20, 12, 20, 0)
+                    : const EdgeInsets.fromLTRB(18, 10, 18, 0),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    if (widget.showAuthHeading)
+                      AnimatedSwitcher(
+                        duration: const Duration(milliseconds: 180),
+                        child: SettingsSectionTitle(
+                          key: ValueKey(_registerMode),
+                          label: _registerMode
+                              ? 'Create your account'
+                              : 'Sign in to ClawBot',
+                          subtitle: 'Your account syncs sessions and platform quota; official AI becomes an optional provider after sign-in.',
+                          bottomPadding: 16,
+                        ),
+                      ),
+                    _authModeSelector(),
+                  ],
+                ),
+              ),
+              SizedBox(
+                key: const Key('account-auth-content-gap'),
+                height: widget.fitAuthContent ? 16 : 12,
+              ),
+              Flexible(
+                fit: widget.fitAuthContent ? FlexFit.loose : FlexFit.tight,
+                child: Listener(
+                  onPointerDown: _onAuthPointerDown,
+                  onPointerMove: _onAuthPointerMove,
+                  onPointerUp: _onAuthPointerUp,
+                  onPointerCancel: _onAuthPointerCancel,
+                  child: widget.fitAuthContent
+                      ? _buildAuthPage(register: _registerMode)
+                      : PageView(
+                          key: const Key('account-auth-page-view'),
+                          controller: _authPageController,
+                          onPageChanged: _onAuthPageChanged,
+                          children: [
+                            _buildAuthPage(register: false),
+                            _buildAuthPage(register: true),
+                          ],
+                        ),
+                ),
+              ),
+            ],
+          );
+          if (!widget.fitAuthContent &&
+              constraints.hasBoundedHeight &&
+              constraints.maxHeight < 120) {
+            // A keyboard opening in an embedded tutorial pane can briefly
+            // leave less height than the fixed mode selector. Keep the whole
+            // auth surface scrollable instead of overflowing that short frame.
+            return SingleChildScrollView(
+              key: const Key('account-auth-compact-scroll'),
+              child: SizedBox(height: 240, child: form),
+            );
+          }
+          return form;
+        },
       ),
     );
   }

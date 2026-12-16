@@ -62,6 +62,15 @@ void main() {
     await tester.pumpAndSettle();
   }
 
+  void expectNoTestException(WidgetTester tester) {
+    final exception = tester.takeException();
+    expect(
+      exception,
+      isNull,
+      reason: exception is FlutterError ? exception.toStringDeep() : null,
+    );
+  }
+
   Future<void> tap(WidgetTester tester, Finder target) async {
     await tester.ensureVisible(target);
     await tester.tap(target);
@@ -133,7 +142,7 @@ void main() {
             .text,
         isEmpty,
       );
-      expect(tester.takeException(), isNull);
+      expectNoTestException(tester);
     },
   );
 
@@ -199,7 +208,7 @@ void main() {
       });
       gate.complete({'trigger': row()});
       await tester.pumpAndSettle();
-      expect(tester.takeException(), isNull);
+      expectNoTestException(tester);
     },
   );
 
@@ -239,7 +248,7 @@ void main() {
       await tester.tap(find.widgetWithText(FilledButton, 'Confirm'));
       await tester.pumpAndSettle();
       expect(writes, isEmpty);
-      expect(tester.takeException(), isNull);
+      expectNoTestException(tester);
     },
   );
 
@@ -277,7 +286,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('Late Gmail'), findsNothing);
       expect(find.text('Current Slack'), findsOneWidget);
-      expect(tester.takeException(), isNull);
+      expectNoTestException(tester);
     },
   );
 
@@ -309,7 +318,7 @@ void main() {
       );
       await tap(tester, find.widgetWithText(FilledButton, 'Configure event reception'));
       expect(find.textContaining('public HTTPS URL'), findsOneWidget);
-      expect(tester.takeException(), isNull);
+      expectNoTestException(tester);
     },
   );
 }

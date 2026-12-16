@@ -500,7 +500,7 @@ void main() {
     expect(find.text('1.23k tokens'), findsOneWidget);
     expect(find.text('qwen-vl-max'), findsOneWidget);
     expect(find.text('2 VLM calls'), findsOneWidget);
-    expect(find.text('Success'), findsOneWidget);
+    expect(find.text('Succeeded'), findsOneWidget);
     expect(find.byKey(const ValueKey('run-log-open-run-1')), findsOneWidget);
     // This fixture already links run-1 to function.demo; open it without
     // registering the same run a second time.

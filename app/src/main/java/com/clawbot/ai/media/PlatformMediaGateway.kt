@@ -76,7 +76,7 @@ internal class PlatformMediaGatewayExecutor(
             return PlatformGatewayException(
                 statusCode = 401,
                 errorCode = "invalid_access_token",
-                message = "The login status has expired, please log in again",
+                message = "登录状态已失效，请重新登录",
                 cause = error,
             )
         }
@@ -84,14 +84,14 @@ internal class PlatformMediaGatewayExecutor(
             return PlatformGatewayException(
                 statusCode = null,
                 errorCode = "account_credential_storage_unavailable",
-                message = "The login certificate cannot be read for a while, please restart the application and try again.",
+                message = "登录凭证暂时无法读取，请重启应用后重试",
                 cause = error,
             )
         }
         return PlatformGatewayException(
             statusCode = null,
             errorCode = "account_refresh_failed",
-            message = "The login status cannot be verified for a while, please check the network and try again",
+            message = "登录状态暂时无法验证，请检查网络后重试",
             cause = error,
         )
     }
@@ -118,7 +118,7 @@ internal class PlatformMediaGatewayExecutor(
             throw PlatformGatewayException(
                 statusCode = 401,
                 errorCode = "invalid_access_token",
-                message = "The login status has expired, please log in again",
+                message = "登录状态已失效，请重新登录",
             )
         }
         return PlatformGatewayCredentials(gateway, token)
@@ -206,17 +206,17 @@ internal object PlatformMediaProtocol {
     private fun userMessage(statusCode: Int, code: String?): String {
         stableUserMessageForErrorCode(code)?.let { return it }
         return when (code?.lowercase()) {
-            "invalid_access_token" -> "The login status has expired, please log in again"
-            "account_credential_storage_unavailable" -> "The login certificate cannot be read for a while, please restart the application and try again."
-            "account_refresh_failed" -> "The login status cannot be verified for a while, please check the network and try again"
-            "access_denied" -> "The current official model or interface is not available"
+            "invalid_access_token" -> "登录状态已失效，请重新登录"
+            "account_credential_storage_unavailable" -> "登录凭证暂时无法读取，请重启应用后重试"
+            "account_refresh_failed" -> "登录状态暂时无法验证，请检查网络后重试"
+            "access_denied" -> "当前官方模型或接口不可用"
             else -> when (statusCode) {
-                401 -> "The login status has expired, please log in again"
-                403 -> "The current official model or interface is not available"
-                413 -> "The media file is too large, please reduce the retry"
-                429 -> "Request too often, please try again later"
-                in 400..499 -> "The official AI request parameter is invalid"
-                else -> "Official AI services are temporarily unavailable, please try again later"
+                401 -> "登录状态已失效，请重新登录"
+                403 -> "当前官方模型或接口不可用"
+                413 -> "媒体文件过大，请缩小后重试"
+                429 -> "请求过于频繁，请稍后重试"
+                in 400..499 -> "官方 AI 请求参数无效"
+                else -> "官方 AI 服务暂时不可用，请稍后重试"
             }
         }
     }
@@ -225,13 +225,13 @@ internal object PlatformMediaProtocol {
         when (code?.trim()?.lowercase()) {
             "insufficient_energy", "insufficient_quota", "insufficient_platform_quota",
             "quota_exceeded", "quota_exhausted" ->
-                "Platform quota is insufficient, please recharge or switch BYOK"
+                "平台额度不足，请充值或切换 BYOK"
             "quota_service_unavailable", "platform_quota_service_unavailable" ->
-                "The platform credit service is temporarily unavailable, please try again later"
+                "平台额度服务暂时不可用，请稍后重试"
             "platform_pricing_unavailable", "platform_model_pricing_unavailable" ->
-                "Platform billing configuration is temporarily unavailable, please try again later"
+                "平台计费配置暂时不可用，请稍后重试"
             "platform_model_service_unavailable" ->
-                "The official model service is temporarily unavailable, please try again later."
+                "官方模型服务暂时不可用，请稍后重试"
             else -> null
         }
 

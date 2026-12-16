@@ -22,7 +22,7 @@ object ClawBotLinkAgentTools {
         definition(
             name = DEVICES,
             displayName = "View Collaboration Devices",
-            description = "Lists the devices in the current ClawBotLink connection, the status of the connection, the online accessibility, and readiness. readiness.device can be used to query the power, charging, network, interaction and locking status; returns only a summary of safe equipment.",
+            description = "Lists the devices in the current ClawBotLink connection, the status of the connection, the online accessibility, and readiness. readiness.device can query battery, charging, network, interaction, and lock status; it returns only a safe device summary.",
         ),
         definition(
             name = CONTROL,

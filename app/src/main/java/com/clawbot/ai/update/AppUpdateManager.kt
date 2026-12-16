@@ -919,7 +919,8 @@ object AppUpdateManager {
     internal fun resolveApkDownloadUrl(
         downloadSource: ApkDownloadSource,
         version: String,
-        asset: ReleaseAsset
+        asset: ReleaseAsset,
+        workerBaseUrl: String? = normalizedWorkerBaseUrl(),
     ): String {
         if (asset.name.isBlank()) {
             return asset.downloadUrl
@@ -931,9 +932,12 @@ object AppUpdateManager {
         val releaseTag = "v${encodePathSegment(normalizedVersion)}"
         val fileName = encodePathSegment(asset.name)
         val prefix = when (downloadSource) {
-            ApkDownloadSource.WORKER -> normalizedWorkerBaseUrl()?.let {
-                "$it/$WORKER_DOWNLOADS_PATH"
-            } ?: return asset.downloadUrl
+            ApkDownloadSource.WORKER -> workerBaseUrl
+                ?.trim()
+                ?.trimEnd('/')
+                ?.takeIf { it.isNotEmpty() }
+                ?.let { "$it/$WORKER_DOWNLOADS_PATH" }
+                ?: return asset.downloadUrl
             ApkDownloadSource.GITHUB -> GITHUB_RELEASE_DOWNLOAD_PREFIX
         }
         return "$prefix/$releaseTag/$fileName"

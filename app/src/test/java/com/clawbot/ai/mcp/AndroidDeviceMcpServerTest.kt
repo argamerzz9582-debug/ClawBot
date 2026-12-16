@@ -84,8 +84,8 @@ class AndroidDeviceMcpServerTest {
             message = error.message.orEmpty()
         }
 
-        assertTrue(message.contains("插件市场"))
-        assertTrue(message.contains("安装并启用"))
+        assertTrue(message.contains("Plugin Market"))
+        assertTrue(message.contains("Install and enable"))
     }
 
     @Test
@@ -105,8 +105,8 @@ class AndroidDeviceMcpServerTest {
             message = error.message.orEmpty()
         }
 
-        assertTrue(message.contains("启用插件"))
-        assertTrue(message.contains("无障碍服务"))
+        assertTrue(message.contains("Enable the plugin"))
+        assertTrue(message.contains("accessibility service"))
     }
 
     @Test

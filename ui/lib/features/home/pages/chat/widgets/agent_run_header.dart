@@ -154,10 +154,7 @@ class _AgentRunHeaderState extends State<AgentRunHeader> {
           agentId: widget.agentId,
         ),
         const SizedBox(width: 8),
-        ConstrainedBox(
-          constraints: BoxConstraints(
-            maxWidth: MediaQuery.sizeOf(context).width * 0.6,
-          ),
+        Flexible(
           child: AnimatedSwitcher(
             duration: const Duration(milliseconds: 180),
             switchInCurve: Curves.easeOutCubic,

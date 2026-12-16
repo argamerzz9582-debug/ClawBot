@@ -1527,7 +1527,7 @@ class AgentOrchestratorTest {
         assertEquals("tool", rejectedResult.role)
         assertEquals("call-truncated", rejectedResult.toolCallId)
         assertTrue(rejectedResult.contentText().isNotBlank())
-        assertFalse(rejectedResult.contentText().contains("参数可能被截断"))
+        assertFalse(rejectedResult.contentText().contains("arguments may be incomplete"))
     }
 
     @Test
@@ -1575,7 +1575,7 @@ class AgentOrchestratorTest {
         val executedResult = llmClient.requests[1].messages.last()
         assertEquals("tool", executedResult.role)
         assertEquals("call-valid-length", executedResult.toolCallId)
-        assertTrue(executedResult.contentText().contains("参数可能被截断"))
+        assertTrue(executedResult.contentText().contains("arguments may be incomplete"))
     }
 
     @Test
@@ -1892,7 +1892,7 @@ class AgentOrchestratorTest {
         assertEquals(2, llmClient.requests.size)
         assertTrue(toolExecutor.executeCalls.isEmpty())
         assertEquals(listOf("call-read", "call-search"), toolMessages.map { it.toolCallId })
-        assertTrue(toolMessages.last().content.toString().contains("本轮未执行该工具"))
+        assertTrue(toolMessages.last().content.toString().contains("This tool was not executed in this turn"))
         assertEquals(listOf("file_read"), callback.toolCallStarts)
         assertEquals(listOf("file_read"), callback.toolCallCompletions)
     }
@@ -1981,7 +1981,7 @@ class AgentOrchestratorTest {
         assertEquals(2, llmClient.requests.size)
         assertTrue(toolExecutor.executeCalls.isEmpty())
         assertEquals(listOf("call-read", "call-search"), toolMessages.map { it.toolCallId })
-        assertTrue(toolMessages.last().content.toString().contains("本轮未执行该工具"))
+        assertTrue(toolMessages.last().content.toString().contains("This tool was not executed in this turn"))
         assertEquals(listOf("file_read"), callback.toolCallStarts)
         assertEquals(listOf("file_read"), callback.toolCallCompletions)
     }

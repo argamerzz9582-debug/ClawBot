@@ -338,58 +338,86 @@ extension _HomeDrawerHome on HomeDrawerState {
               .firstOrNull;
           if (filter != null) _selectHomeFilter(filter);
         },
-        targetBuilder: (buttonContext, open) => FlClashToolbarCapsule(
-          key: const ValueKey('home-agent-switcher'),
-          tooltip: 'Switch Agent',
-          onPressed: _isBatchConversationActionRunning ? null : open,
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              ExcludeSemantics(child: _buildHomeFilterIcon(_homeFilter, 24)),
-              const SizedBox(width: 8),
-              Flexible(
-                child: Text(
-                  _homeFilterLabel(_homeFilter),
-                  key: const ValueKey('home-agent-name'),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    fontSize: compact ? 15 : 16,
-                    fontWeight: FontWeight.w600,
-                    color: palette.textPrimary,
-                    height: 1.2,
-                  ),
-                ),
-              ),
-              if (!compact || !widget.conversationSidebar) ...[
-                const SizedBox(width: 8),
-                DecoratedBox(
-                  decoration: BoxDecoration(
-                    color: palette.brandSurface,
-                    borderRadius: BorderRadius.circular(999),
-                  ),
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 4,
-                      vertical: 2,
-                    ),
+        targetBuilder: (_, open) => LayoutBuilder(
+          builder: (targetContext, targetConstraints) {
+            final nameSize = compact ? 15.0 : 16.0;
+            final badgeSize = compact ? 10.0 : 11.0;
+            final badgeStyle = TextStyle(
+              fontSize: badgeSize,
+              fontWeight: FontWeight.w600,
+              color: palette.brandPrimary,
+              height: 1.2,
+            );
+            var showBadge = !compact || !widget.conversationSidebar;
+            if (showBadge && targetConstraints.hasBoundedWidth) {
+              final textScaler = MediaQuery.textScalerOf(targetContext);
+              final badgePainter = TextPainter(
+                text: TextSpan(text: 'Switch', style: badgeStyle),
+                maxLines: 1,
+                textDirection: Directionality.of(targetContext),
+                textScaler: textScaler,
+              )..layout();
+              // Capsule padding + icon + gaps + badge padding, while still
+              // reserving two name glyphs and an ellipsis for the workspace.
+              final requiredWidth =
+                  24 +
+                  24 +
+                  16 +
+                  8 +
+                  badgePainter.width +
+                  textScaler.scale(nameSize) * 3;
+              badgePainter.dispose();
+              showBadge = requiredWidth <= targetConstraints.maxWidth;
+            }
+            return FlClashToolbarCapsule(
+              key: const ValueKey('home-agent-switcher'),
+              tooltip: 'Switch Agent',
+              onPressed: _isBatchConversationActionRunning ? null : open,
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  ExcludeSemantics(child: _buildHomeFilterIcon(_homeFilter, 24)),
+                  const SizedBox(width: 8),
+                  Flexible(
                     child: Text(
-                      'Switch',
-                      key: const ValueKey('home-agent-switch-action'),
+                      _homeFilterLabel(_homeFilter),
+                      key: const ValueKey('home-agent-name'),
                       maxLines: 1,
-                      softWrap: false,
+                      overflow: TextOverflow.ellipsis,
                       style: TextStyle(
-                        fontSize: compact ? 10 : 11,
+                        fontSize: nameSize,
                         fontWeight: FontWeight.w600,
-                        color: palette.brandPrimary,
+                        color: palette.textPrimary,
                         height: 1.2,
                       ),
                     ),
                   ),
-                ),
-              ],
-            ],
-          ),
+                  if (showBadge) ...[
+                    const SizedBox(width: 8),
+                    DecoratedBox(
+                      decoration: BoxDecoration(
+                        color: palette.brandSurface,
+                        borderRadius: BorderRadius.circular(999),
+                      ),
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 4,
+                          vertical: 2,
+                        ),
+                        child: Text(
+                          'Switch',
+                          key: const ValueKey('home-agent-switch-action'),
+                          maxLines: 1,
+                          softWrap: false,
+                          style: badgeStyle,
+                        ),
+                      ),
+                    ),
+                  ],
+                ],
+              ),
+            );
+          },
         ),
         popupBuilder: (popupContext) => SizedBox(
           width: menuWidth,

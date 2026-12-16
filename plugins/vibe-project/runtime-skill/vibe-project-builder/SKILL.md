@@ -1,6 +1,6 @@
 ---
 name: vibe-project-builder
-description: Build a standalone phone-first HTML App with an SVG icon, ClawBot skill, Agent-callable tools, reusable connectors, real data paths, and optional SQLite, then validate, publish, and add it to the Android home screen as an independent plugin. Use when the user asks to build a tool, create an app, develop a plugin, or set up an assistant, and for existing projects the user wants ClawBot to operate directly.
+description: Build a standalone phone-first HTML App with an SVG icon, ClawBot skill, Agent-callable tools, reusable connectors, real data paths, and optional SQLite, then validate, publish, and add it to the Android home screen as an independent plugin. Use when the user asks "做*工具", "创建*应用", "创建*app", "做*app", "开发*插件", "搭建*助手", "build * tool", or "create * app", and for existing projects the user wants ClawBot to operate directly.
 tool-routing: workspace-direct
 completion-start-tools: file_write, file_edit, terminal_execute
 completion-tools: project_check, project_publish

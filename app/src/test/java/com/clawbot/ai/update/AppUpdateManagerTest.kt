@@ -129,15 +129,29 @@ class AppUpdateManagerTest {
     fun resolveApkDownloadUrlBuildsUrlForSelectedSource() {
         val asset = ReleaseAsset(
             name = "ClawBot-v0.3.7.5.apk",
-            downloadUrl = "https://example.com/OpenOmniBot-v0.3.7.5.apk"
+            downloadUrl = "https://example.com/ClawBot-v0.3.7.5.apk"
         )
 
         assertEquals(
-            "https://omnibot.omnimind.com.cn/downloads/v0.3.7.5/OpenOmniBot-v0.3.7.5.apk",
-            AppUpdateManager.resolveApkDownloadUrl(ApkDownloadSource.WORKER, "0.3.7.5", asset)
+            asset.downloadUrl,
+            AppUpdateManager.resolveApkDownloadUrl(
+                ApkDownloadSource.WORKER,
+                "0.3.7.5",
+                asset,
+                workerBaseUrl = null,
+            )
         )
         assertEquals(
-            "https://github.com/argamerzz9582-debug/ClawBot/releases/download/v0.3.7.5/OpenOmniBot-v0.3.7.5.apk",
+            "https://updates.example.workers.dev/downloads/v0.3.7.5/ClawBot-v0.3.7.5.apk",
+            AppUpdateManager.resolveApkDownloadUrl(
+                ApkDownloadSource.WORKER,
+                "0.3.7.5",
+                asset,
+                workerBaseUrl = "https://updates.example.workers.dev/",
+            )
+        )
+        assertEquals(
+            "https://github.com/argamerzz9582-debug/ClawBot/releases/download/v0.3.7.5/ClawBot-v0.3.7.5.apk",
             AppUpdateManager.resolveApkDownloadUrl(ApkDownloadSource.GITHUB, "0.3.7.5", asset)
         )
     }

@@ -521,7 +521,7 @@ class HttpAgentLlmClientTest {
             val turn = client.streamTurn(request = simpleRequest())
 
             assertEquals(2, attempts)
-            assertEquals("Done", turn.message.contentText())
+            assertEquals("完成", turn.message.contentText())
         } finally {
             scope.cancel()
         }

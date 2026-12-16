@@ -272,43 +272,61 @@ extension _HomeDrawerSelection on HomeDrawerState {
         color: _homeSearchVisible ? palette.textPrimary : palette.textSecondary,
       ),
     );
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(22, 12, 14, 8),
-      child: Row(
-        children: [
-          Expanded(
-            child: _homeSearchVisible
-                ? count
-                : Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      _buildHomeAgentSwitcher(compact: true),
-                      Padding(
-                        padding: const EdgeInsets.only(left: 4),
-                        child: count,
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final compact = constraints.maxWidth < 280;
+        return Padding(
+          padding: compact
+              ? const EdgeInsets.fromLTRB(8, 8, 6, 6)
+              : const EdgeInsets.fromLTRB(22, 12, 14, 8),
+          child: Row(
+            children: [
+              Expanded(
+                child: _homeSearchVisible
+                    ? count
+                    : Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          _buildHomeAgentSwitcher(compact: true),
+                          Padding(
+                            padding: const EdgeInsets.only(left: 4),
+                            child: count,
+                          ),
+                        ],
                       ),
-                    ],
-                  ),
+              ),
+              if (!_homeSearchVisible)
+                IconButton(
+                  key: const ValueKey('home-selection-search'),
+                  onPressed: _isBatchConversationActionRunning
+                      ? null
+                      : _openHomeSearch,
+                  tooltip: 'Search conversations',
+                  padding: compact ? EdgeInsets.zero : null,
+                  constraints: compact
+                      ? const BoxConstraints.tightFor(width: 40, height: 40)
+                      : null,
+                  icon: const Icon(LucideIcons.search, size: 20),
+                ),
+              TextButton(
+                key: const ValueKey('home-selection-cancel'),
+                onPressed: _isBatchConversationActionRunning
+                    ? null
+                    : _exitConversationSelection,
+                style: compact
+                    ? TextButton.styleFrom(
+                        minimumSize: const Size(0, 40),
+                        padding: const EdgeInsets.symmetric(horizontal: 6),
+                        tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                      )
+                    : null,
+                child: Text(MaterialLocalizations.of(context).cancelButtonLabel),
+              ),
+            ],
           ),
-          if (!_homeSearchVisible)
-            IconButton(
-              key: const ValueKey('home-selection-search'),
-              onPressed: _isBatchConversationActionRunning
-                  ? null
-                  : _openHomeSearch,
-              tooltip: 'Search conversations',
-              icon: const Icon(LucideIcons.search, size: 20),
-            ),
-          TextButton(
-            key: const ValueKey('home-selection-cancel'),
-            onPressed: _isBatchConversationActionRunning
-                ? null
-                : _exitConversationSelection,
-            child: Text(MaterialLocalizations.of(context).cancelButtonLabel),
-          ),
-        ],
-      ),
+        );
+      },
     );
   }
 
@@ -345,45 +363,83 @@ extension _HomeDrawerSelection on HomeDrawerState {
                 key: ValueKey('home-selection-progress'),
                 minHeight: 2,
               ),
-            Row(
-              children: [
-                Expanded(
-                  flex: 2,
-                  child: TextButton(
-                    key: const ValueKey('home-selection-all'),
-                    onPressed:
-                        _isBatchConversationActionRunning || visibleKeys.isEmpty
-                        ? null
-                        : _selectAllVisibleConversations,
-                    child: Text(
-                      allVisibleSelected
-                          ? 'Deselect visible'
-                          : 'Select visible',
+            LayoutBuilder(
+              builder: (context, constraints) {
+                final unit = constraints.hasBoundedWidth
+                    ? constraints.maxWidth / 4
+                    : double.infinity;
+                final actionStyle = TextButton.styleFrom(
+                  minimumSize: const Size(0, 44),
+                  padding: const EdgeInsets.symmetric(horizontal: 8),
+                  tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                );
+                Widget actionLabel(String label, double buttonWidth) {
+                  final text = Text(
+                    label,
+                    maxLines: 1,
+                    softWrap: false,
+                    overflow: TextOverflow.ellipsis,
+                    textAlign: TextAlign.center,
+                  );
+                  if (!buttonWidth.isFinite) return text;
+                  final labelWidth = buttonWidth - 16;
+                  return SizedBox(
+                    width: labelWidth > 0 ? labelWidth : 0,
+                    child: text,
+                  );
+                }
+
+                return Row(
+                  children: [
+                    Expanded(
+                      flex: 2,
+                      child: TextButton(
+                        key: const ValueKey('home-selection-all'),
+                        onPressed:
+                            _isBatchConversationActionRunning ||
+                                visibleKeys.isEmpty
+                            ? null
+                            : _selectAllVisibleConversations,
+                        style: actionStyle,
+                        child: actionLabel(
+                          allVisibleSelected
+                              ? 'Deselect visible'
+                              : 'Select visible',
+                          unit * 2,
+                        ),
+                      ),
                     ),
-                  ),
-                ),
-                Expanded(
-                  child: TextButton(
-                    key: const ValueKey('home-selection-archive'),
-                    onPressed: enabled
-                        ? () => _runSelectedConversationAction(delete: false)
-                        : null,
-                    child: Text('Archive'),
-                  ),
-                ),
-                Expanded(
-                  child: TextButton(
-                    key: const ValueKey('home-selection-delete'),
-                    onPressed: enabled
-                        ? () => _runSelectedConversationAction(delete: true)
-                        : null,
-                    style: TextButton.styleFrom(
-                      foregroundColor: Theme.of(context).colorScheme.error,
+                    Expanded(
+                      child: TextButton(
+                        key: const ValueKey('home-selection-archive'),
+                        onPressed: enabled
+                            ? () =>
+                                  _runSelectedConversationAction(delete: false)
+                            : null,
+                        style: actionStyle,
+                        child: actionLabel('Archive', unit),
+                      ),
                     ),
-                    child: Text('Delete'),
-                  ),
-                ),
-              ],
+                    Expanded(
+                      child: TextButton(
+                        key: const ValueKey('home-selection-delete'),
+                        onPressed: enabled
+                            ? () =>
+                                  _runSelectedConversationAction(delete: true)
+                            : null,
+                        style: actionStyle.merge(
+                          TextButton.styleFrom(
+                            foregroundColor: Theme.of(
+                              context,
+                            ).colorScheme.error,
+                          ),
+                        ),
+                        child: actionLabel('Delete', unit),
+                      ),
+                    ),
+                  ],
+                );
+              },
             ),
           ],
         ),

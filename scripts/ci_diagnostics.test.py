@@ -276,5 +276,107 @@ class CiDiagnosticsOverflowSitesTest(unittest.TestCase):
         self.assertIn("51 pixels", sites[0])
 
 
+class CiDiagnosticsJunitTest(unittest.TestCase):
+    def test_gradle_junit_xml_surfaces_assertion_and_source_line(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            workspace = Path(tmp) / "ws"
+            source = (
+                workspace
+                / "app/src/test/java/com/clawbot/ai/media/PlatformMediaGatewayTest.kt"
+            )
+            source.parent.mkdir(parents=True)
+            source.write_text(
+                "package com.clawbot.ai.media\n\n"
+                "class PlatformMediaGatewayTest {\n"
+                "  @Test\n"
+                "  fun `maps stable messages`() {\n"
+                "    assertEquals(\"old\", \"new\")\n"
+                "  }\n"
+                "}\n",
+                encoding="utf-8",
+            )
+            results = workspace / "app/build/test-results/testDevelopStandardDebugUnitTest"
+            results.mkdir(parents=True)
+            (results / "TEST-com.clawbot.ai.media.PlatformMediaGatewayTest.xml").write_text(
+                """<?xml version="1.0" encoding="UTF-8"?>
+<testsuite tests="1" failures="1">
+  <testcase classname="com.clawbot.ai.media.PlatformMediaGatewayTest" name="maps stable messages">
+    <failure message="expected:&lt;old&gt; but was:&lt;new&gt;" type="org.junit.ComparisonFailure">org.junit.ComparisonFailure: expected:&lt;old&gt; but was:&lt;new&gt;
+    at org.junit.Assert.assertEquals(Assert.java:117)
+    at com.clawbot.ai.media.PlatformMediaGatewayTest.maps stable messages(PlatformMediaGatewayTest.kt:6)
+</failure>
+  </testcase>
+</testsuite>
+""",
+                encoding="utf-8",
+            )
+            log = Path(tmp) / "gradle.log"
+            log.write_text(
+                "com.clawbot.ai.media.PlatformMediaGatewayTest > maps stable messages FAILED\n"
+                "> Task :app:testDevelopStandardDebugUnitTest FAILED\n",
+                encoding="utf-8",
+            )
+            md = Path(tmp) / "gradle.md"
+            proc = subprocess.run(
+                [
+                    sys.executable,
+                    str(Path(diag.__file__)),
+                    "gradle",
+                    "--log",
+                    str(log),
+                    "--workspace",
+                    str(workspace),
+                    "--test-results",
+                    str(results),
+                    "--md-out",
+                    str(md),
+                ],
+                capture_output=True,
+                text=True,
+                check=True,
+            )
+            report = md.read_text(encoding="utf-8")
+            self.assertIn("Android unit test failures (1)", report)
+            self.assertIn("expected:<old> but was:<new>", report)
+            self.assertIn("PlatformMediaGatewayTest.kt:5", report)
+            findings = report.split("### Android unit test failures", 1)[0]
+            self.assertEqual(findings.count("maps stable messages FAILED"), 1)
+            self.assertIn("PlatformMediaGatewayTest.kt,line=5", proc.stdout)
+
+    def test_renderflex_locations_include_jsonl_output_and_non_json(self):
+        output = (
+            "A RenderFlex overflowed by 72 pixels on the right.\n"
+            "The relevant error-causing widget was:\n"
+            "  Row:file:///w/ClawBot/ui/lib/features/chat/run_header.dart:148:17\n"
+        )
+        non_json = (
+            "A RenderFlex overflowed by 55 pixels on the bottom.\n"
+            "  Column:file:///w/ClawBot/ui/lib/features/my/account.dart:1240:14\n"
+        )
+        result = {
+            "passed": 0,
+            "skipped": 0,
+            "total_done": 1,
+            "failed": [
+                {
+                    "name": "layout",
+                    "path": "ui/test/layout_test.dart",
+                    "line": 10,
+                    "error": "Test failed",
+                    "stack": "",
+                    "output": output,
+                }
+            ],
+            "non_json": [non_json],
+            "stderr": "",
+        }
+        _, blocks = diag.flutter_report_parts(result)
+        report = "".join(blocks)
+        self.assertIn("run_header.dart:148:17", report)
+        self.assertIn("72 pixels", report)
+        self.assertIn("account.dart:1240:14", report)
+        self.assertIn("55 pixels", report)
+
+
 if __name__ == "__main__":
     unittest.main()

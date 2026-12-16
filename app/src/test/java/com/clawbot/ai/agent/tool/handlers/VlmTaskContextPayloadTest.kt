@@ -31,7 +31,7 @@ class VlmTaskContextPayloadTest {
         assertEquals(7, payload["action_count"])
         assertEquals("state-final", payload["final_state_id"])
         assertEquals(true, payload["registration_available"])
-        assertTrue(payload["registration_hint"].toString().contains("可注册为复用指令"))
+        assertTrue(payload["registration_hint"].toString().contains("can be registered as a reusable Function"))
         assertTrue(payload["next_agent_instruction"].toString().contains("run_log_id"))
         assertTrue(payload["next_agent_instruction"].toString().contains("Do not claim"))
     }
@@ -52,7 +52,7 @@ class VlmTaskContextPayloadTest {
             ),
         )
 
-        assertTrue(payload["registration_hint"].toString().contains("已自动注册"))
+        assertTrue(payload["registration_hint"].toString().contains("automatically registered as a reusable Function"))
         assertTrue(payload["next_agent_instruction"].toString().contains("registered_function_id"))
     }
 }

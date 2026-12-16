@@ -27,7 +27,7 @@ internal object AgentAttachmentPromptSupport {
         if (names.isEmpty()) {
             return normalizedText
         }
-        val attachmentHint = "Added attachment: ${names.joinToString(", ")}"
+        val attachmentHint = "已附加附件：${names.joinToString("、")}"
         return if (normalizedText.trim().isEmpty()) {
             attachmentHint
         } else {
@@ -60,7 +60,7 @@ internal object AgentAttachmentPromptSupport {
         if (lines.isEmpty()) {
             return ""
         }
-        return "Added to workspace, it can be read via the following path: \n${lines.joinToString("\n")}"
+        return "已添加到 workspace，可通过以下路径读取：\n${lines.joinToString("\n")}"
     }
 
     private fun resolveAttachmentPromptPath(attachment: Map<String, Any?>): String {

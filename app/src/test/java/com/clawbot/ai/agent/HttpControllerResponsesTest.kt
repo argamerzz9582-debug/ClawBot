@@ -774,7 +774,7 @@ class HttpControllerResponsesTest {
         chunks.forEach(accumulator::consume)
         val turn = accumulator.buildTurn()
         assertEquals("先检查工具", turn.reasoning)
-        assertEquals("Done", turn.message.contentText())
+        assertEquals("完成", turn.message.contentText())
     }
 
     @Test

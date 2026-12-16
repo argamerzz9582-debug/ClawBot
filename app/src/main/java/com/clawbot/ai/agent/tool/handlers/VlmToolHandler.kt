@@ -356,9 +356,9 @@ internal fun buildVlmTaskContextPayload(
         put(
             "registration_hint",
             if (autoRegistered) {
-                "This task has been automatically registered as a multiplex instruction and can be executed directly in the reuse instruction."
+                "This task was automatically registered as a reusable Function and can be run directly using registered_function_id."
             } else {
-                "This successful operation has been saved as RunLog and can be registered as a multiplexing instruction for fast execution next time."
+                "This successful run was saved as a RunLog and can be registered as a reusable Function for faster execution next time."
             },
         )
     }

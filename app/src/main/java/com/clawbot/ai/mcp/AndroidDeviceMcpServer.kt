@@ -332,9 +332,9 @@ internal object AndroidDeviceMcpServer {
         if (isEnabled()) return
         val status = inspect()
         val guidance = if (status?.installed == true) {
-            "Mobile phone operation is not enabled. Open the Plugin Market → ClawBotFlow → Enable the plugin to make sure that the accessibility service is turned on and retry after configuring the Agent Provider/model in the model scenario."
+            "Phone control is not enabled. Open Plugin Market → ClawBotFlow → Enable the plugin, ensure the accessibility service is on, configure the Agent provider/model, then retry."
         } else {
-            "Mobile phone operation is not enabled. Open the Plugin Market → ClawBotFlow → Install and enable the plug-in to make sure the accessibility service is turned on and retry after configuring the Agent Provider/model in the model scenario."
+            "Phone control is not enabled. Open Plugin Market → ClawBotFlow → Install and enable the plugin, ensure the accessibility service is on, configure the Agent provider/model, then retry."
         }
         throw IllegalStateException(guidance)
     }

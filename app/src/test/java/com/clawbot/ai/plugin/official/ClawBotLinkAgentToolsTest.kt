@@ -13,7 +13,7 @@ class ClawBotLinkAgentToolsTest {
         assertEquals(3, definitions.size)
         assertTrue(
             definitions.first { it.name == ClawBotLinkAgentTools.DEVICES }
-                .description.contains("电量"),
+                .description.contains("battery"),
         )
         val controlTool = definitions.first {
             it.name == ClawBotLinkAgentTools.CONTROL

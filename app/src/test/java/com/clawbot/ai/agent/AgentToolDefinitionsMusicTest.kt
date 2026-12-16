@@ -44,7 +44,7 @@ class AgentToolDefinitionsMusicTest {
 
     @Test
     fun `browser get cookies keywords schema declares a concrete type`() {
-        val browserTool = AgentToolDefinitions.staticTools(PromptLocale.ZH_CN)
+        val browserTool = AgentToolDefinitions.staticTools(PromptLocale.EN_US)
             .first { ((it["function"] as JsonObject)["name"]?.jsonPrimitive?.contentOrNull) == "browser_use" }
         val function = browserTool["function"] as JsonObject
         val parameters = function["parameters"] as JsonObject
@@ -54,13 +54,13 @@ class AgentToolDefinitionsMusicTest {
         assertEquals("string", keywords["type"]?.jsonPrimitive?.contentOrNull)
         assertTrue(
             keywords["description"]?.jsonPrimitive?.contentOrNull
-                ?.contains("get_cookies 的 cookie 名过滤关键词") == true
+                ?.contains("Keyword filter for cookie names in get_cookies") == true
         )
     }
 
     @Test
     fun `schedule subagent tool description requires execution prompt instead of scheduling wording`() {
-        val scheduleTool = AgentToolDefinitions.staticTools(PromptLocale.ZH_CN)
+        val scheduleTool = AgentToolDefinitions.staticTools(PromptLocale.EN_US)
             .first { ((it["function"] as JsonObject)["name"]?.jsonPrimitive?.contentOrNull) == "schedule_task_create" }
         val function = scheduleTool["function"] as JsonObject
         val parameters = function["parameters"] as JsonObject
@@ -73,7 +73,7 @@ class AgentToolDefinitionsMusicTest {
         )
         assertTrue(
             subagentPrompt["description"]?.jsonPrimitive?.contentOrNull
-                ?.contains("真正要完成的动作") == true
+                ?.contains("real action that should be carried out") == true
         )
     }
 

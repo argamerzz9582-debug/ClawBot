@@ -196,6 +196,7 @@ jobs:
             python3 scripts/ci_diagnostics.py gradle \
               --log "$RUNNER_TEMP/gradle.log" \
               --workspace "$GITHUB_WORKSPACE" \
+              --test-results "$GITHUB_WORKSPACE/app/build/test-results/testDevelopStandardDebugUnitTest" \
               --md-out "$RUNNER_TEMP/ci-gradle.md"
           fi
           exit "$status"

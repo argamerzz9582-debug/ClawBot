@@ -20,14 +20,14 @@ class EnvironmentInstallExecutionTest {
     @Test fun interactiveInstallStopsAtFailureInsideMultilineCommand() {
         val (_, output) = execute(interactive(listOf("false\nprintf 'BAD_SIDE_EFFECT\\n'")))
         assertFalse(output, output.contains("BAD_SIDE_EFFECT"))
-        assertFalse(output, output.contains("选中的环境已准备完成"))
-        assertTrue(output, output.contains("环境配置失败"))
+        assertFalse(output, output.contains("The selected environment is ready"))
+        assertTrue(output, output.contains("Environment setup failed"))
     }
 
     @Test fun interactiveInstallStopsAtFailureInsideRepositorySubshell() {
         val (_, output) = execute(interactive(listOf("( set -e; false; printf 'BAD_REPOSITORY\\n' )")))
         assertFalse(output, output.contains("BAD_REPOSITORY"))
-        assertTrue(output, output.contains("环境配置失败"))
+        assertTrue(output, output.contains("Environment setup failed"))
     }
 
     @Test fun bothDistributionsReuseCatalogOpenCodeInstaller() {

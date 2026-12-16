@@ -23,6 +23,7 @@ import os
 import re
 import sys
 import time
+import xml.etree.ElementTree as ET
 import urllib.error
 import urllib.request
 from pathlib import Path
@@ -109,17 +110,28 @@ def repo_source_frames(*texts: str, limit: int = 2) -> list[str]:
 def renderflex_creator(out: str) -> list[str]:
     """Extract the offending widget + product file:line from a RenderFlex dump.
 
-    Tests that swallow layout errors via tester.takeException() only assert on
-    the one-line FlutterError summary, but the full rendering-library dump is
-    still forwarded through debugPrint/print events and names the exact Row.
+    Uncaught rendering errors are forwarded through JSONL print events and
+    stderr with the full creator tree. Tests that consume the error through
+    ``tester.takeException()`` must include ``FlutterError.toStringDeep()`` in
+    their assertion reason if they want the same diagnostics.
     """
     if "RenderFlex overflowed" not in out and "relevant error-causing widget" not in out:
         return []
     lines = out.splitlines()
     kept: list[str] = []
     for i, ln in enumerate(lines):
+        stripped = ln.strip()
         if "RenderFlex overflowed" in ln:
-            kept.append(ln.strip()[:200])
+            kept.append(stripped[:200])
+        geometry_count = sum(
+            "BoxConstraints" in item or item.startswith("size: Size(") for item in kept
+        )
+        if (
+            ("constraints: BoxConstraints" in stripped or stripped.startswith("size: Size("))
+            and geometry_count < 2
+            and stripped not in kept
+        ):
+            kept.append(stripped[:200])
         if "relevant error-causing widget" in ln:
             for follow in lines[i : i + 4]:
                 s = follow.strip()
@@ -132,12 +144,7 @@ def renderflex_creator(out: str) -> list[str]:
 
 
 def renderflex_locations(*texts: str) -> list[str]:
-    """Deduplicated offending-widget locations for every RenderFlex overflow.
-
-    tester.takeException() suppresses the per-test error event, but Flutter
-    still writes the full rendering dump (with the creator's file:line) to
-    stderr, which the workflow captures via --stderr.
-    """
+    """Deduplicate product creator frames across stderr, errors, and JSONL output."""
     locations: list[str] = []
     for text in texts:
         if not text or ("RenderFlex overflowed" not in text and "relevant error-causing widget" not in text):
@@ -285,7 +292,10 @@ def parse_flutter_machine(jsonl: Path, workspace: Path) -> dict:
             name = f"{name} (setUpAll/tearDownAll)"
         err_list = errors.get(tid) or [("", "")]
         error, stack = err_list[0]
-        output = "\n".join(prints.get(tid, [])[:80])
+        messages = prints.get(tid, [])
+        if len(messages) > 120:
+            messages = messages[:80] + messages[-40:]
+        output = "\n".join(messages)
         rows.append(
             {
                 "id": tid,
@@ -371,7 +381,10 @@ def flutter_report_parts(result: dict) -> tuple[str, list[str]]:
                     entry += f"\n  <details><summary>Test output</summary>\n\n  ```text\n{out}\n  ```\n\n  </details>\n"
                 blocks.append(entry)
     overflow_sites = renderflex_locations(
-        result.get("stderr", ""), *(r.get("error", "") for r in rows)
+        result.get("stderr", ""),
+        *(r.get("error", "") for r in rows),
+        *(r.get("output", "") for r in rows),
+        *result.get("non_json", []),
     )
     if overflow_sites:
         section = ["\n### RenderFlex overflow locations\n\n```text\n"]
@@ -431,14 +444,129 @@ KOTLIN_ERROR = re.compile(r"^e:\s+(?:file://)?(.+?):(\d+):(?:(\d+):)?\s*(.*)$")
 DART_ERROR = re.compile(r"^(\S+\.dart):(\d+):(?:(\d+):)?\s*(?:Error|error):?\s*(.*)$")
 JAVA_ERROR = re.compile(r"^(\S+\.java):(\d+):\s*error:\s*(.*)$")
 LINT_ERROR = re.compile(r"^(\S+):(\d+):\s*Error:\s*(.*)$")
+GRADLE_TEST_FAILURE = re.compile(r"^[\w.$]+Test > .+ FAILED(?:\s*\(\d+\))?$")
+ANSI_ESCAPE = re.compile(r"\x1b\[[0-?]*[ -/]*[@-~]")
 
 
-def write_gradle_report(log: Path, workspace: Path, md_out: Path, annotate: bool = True) -> None:
+def _junit_source(class_name: str, method: str, workspace: Path) -> tuple[str, int]:
+    """Map a JUnit class/method back to its Kotlin or Java test declaration."""
+    top_level = class_name.split("$", 1)[0]
+    relative = Path(*top_level.split("."))
+    simple_name = relative.name
+    candidates: list[Path] = []
+    for source_set in ("test", "testDebug", "testDevelop", "androidTest"):
+        for extension in (".kt", ".java"):
+            candidates.append(
+                workspace / "app" / "src" / source_set / "java"
+                / relative.with_suffix(extension)
+            )
+    path = next((candidate for candidate in candidates if candidate.is_file()), None)
+    if path is None:
+        test_root = workspace / "app" / "src"
+        if test_root.is_dir():
+            for extension in (".kt", ".java"):
+                path = next(
+                    (
+                        candidate
+                        for candidate in test_root.rglob(simple_name + extension)
+                        if candidate.as_posix().endswith(relative.with_suffix(extension).as_posix())
+                    ),
+                    None,
+                )
+                if path is not None:
+                    break
+    if path is None:
+        return "", 0
+    method_name = re.split(r"[\[(]", method, maxsplit=1)[0].strip()
+    declaration = re.compile(r"\bfun\s+`?" + re.escape(method_name) + r"`?\s*\(")
+    line_no = 0
+    for number, line in enumerate(path.read_text(encoding="utf-8", errors="replace").splitlines(), 1):
+        if declaration.search(line):
+            line_no = number
+            break
+    return rel_path(str(path), workspace), line_no
+
+
+def _junit_excerpt(message: str, detail: str) -> str:
+    detail = ANSI_ESCAPE.sub("", detail).strip()
+    message = ANSI_ESCAPE.sub("", message).strip()
+    if message and not detail:
+        detail = message
+    elif message and message.splitlines()[0] not in detail[:600]:
+        detail = message + "\n" + detail
+    lines = [line.rstrip() for line in detail.splitlines() if line.strip()]
+    kept = lines[:18]
+    for line in lines[18:]:
+        stripped = line.strip()
+        if ("Test.kt:" in stripped or "Test.java:" in stripped) and stripped not in kept:
+            kept.append(stripped)
+    excerpt = "\n".join(kept[:24])
+    if len(excerpt) > 1800:
+        # ComparisonFailure puts expected at the front and actual at the end of
+        # one potentially long line; preserve both halves.
+        excerpt = excerpt[:900] + "\n…\n" + excerpt[-850:]
+    return excerpt
+
+
+def parse_junit_failures(test_results: list[Path], workspace: Path) -> list[dict]:
+    xml_files: list[Path] = []
+    for entry in test_results:
+        if entry.is_dir():
+            xml_files.extend(entry.glob("TEST-*.xml"))
+        elif entry.is_file():
+            xml_files.append(entry)
+    failures: list[dict] = []
+    seen: set[tuple[str, str]] = set()
+    for xml_path in sorted(set(xml_files)):
+        try:
+            root = ET.parse(xml_path).getroot()
+        except (ET.ParseError, OSError):
+            continue
+        for case in root.iter("testcase"):
+            problem = case.find("failure")
+            if problem is None:
+                problem = case.find("error")
+            if problem is None:
+                continue
+            class_name = case.attrib.get("classname", xml_path.stem)
+            method = case.attrib.get("name", "(unknown test)")
+            key = (class_name, method)
+            if key in seen:
+                continue
+            seen.add(key)
+            path, line_no = _junit_source(class_name, method, workspace)
+            failures.append(
+                {
+                    "class": class_name,
+                    "method": method,
+                    "path": path,
+                    "line": line_no,
+                    "excerpt": _junit_excerpt(
+                        problem.attrib.get("message", ""), problem.text or ""
+                    ),
+                }
+            )
+    return failures
+
+
+def write_gradle_report(
+    log: Path,
+    workspace: Path,
+    md_out: Path,
+    annotate: bool = True,
+    test_results: list[Path] | None = None,
+) -> None:
     lines = log.read_text(encoding="utf-8", errors="replace").splitlines()
+    if test_results is None:
+        default_results = workspace / "app/build/test-results/testDevelopStandardDebugUnitTest"
+        test_results = [default_results] if default_results.is_dir() else []
+    unit_failures = parse_junit_failures(test_results, workspace)
     findings: list[tuple[str, int, str]] = []
     seen: set[tuple[str, int, str]] = set()
     for raw in lines:
         line = raw.strip()
+        if unit_failures and GRADLE_TEST_FAILURE.match(line):
+            continue
         match = KOTLIN_ERROR.match(line) or DART_ERROR.match(line)
         if match:
             path = rel_path(match.group(1), workspace)
@@ -455,6 +583,16 @@ def write_gradle_report(log: Path, workspace: Path, md_out: Path, annotate: bool
         if item not in seen:
             seen.add(item)
             findings.append(item)
+    for failure in unit_failures:
+        first_line = failure["excerpt"].splitlines()[0] if failure["excerpt"] else "assertion failed"
+        item = (
+            failure["path"],
+            failure["line"],
+            f"{failure['class']} > {failure['method']} FAILED — {first_line}",
+        )
+        if item not in seen:
+            seen.add(item)
+            findings.append(item)
 
     if annotate:
         for path, line_no, message in findings[:MAX_ANNOTATIONS]:
@@ -467,6 +605,18 @@ def write_gradle_report(log: Path, workspace: Path, md_out: Path, annotate: bool
             loc = f"{path}:{line_no}: " if path else ""
             parts.append(f"{loc}{message}\n")
         parts.append("```\n")
+    if unit_failures:
+        parts.append(f"\n### Android unit test failures ({len(unit_failures)})\n")
+        for failure in unit_failures:
+            loc = (
+                f" (`{failure['path']}:{failure['line']}`)"
+                if failure["path"]
+                else ""
+            )
+            parts.append(
+                f"\n- **{failure['class']} › {failure['method']}**{loc}\n\n"
+                f"  ```text\n{failure['excerpt']}\n  ```\n"
+            )
     # Always include the "What went wrong" section and tail for task failures
     # that do not emit per-file diagnostics (e.g. missing SDK/signing).
     what_idx = next((i for i, ln in enumerate(lines) if "* What went wrong:" in ln), None)
@@ -657,6 +807,12 @@ def main(argv: list[str] | None = None) -> int:
     gr.add_argument("--log", type=Path, required=True)
     gr.add_argument("--workspace", type=Path, required=True)
     gr.add_argument("--md-out", type=Path, required=True)
+    gr.add_argument(
+        "--test-results",
+        type=Path,
+        action="append",
+        help="Gradle JUnit XML directory or file (repeatable)",
+    )
     gr.add_argument("--no-annotate", action="store_true")
 
     ls = sub.add_parser("log-snippet")
@@ -695,7 +851,13 @@ def main(argv: list[str] | None = None) -> int:
             write_log_snippet(args.stderr, "Flutter test (stderr)", r".+", args.md_out)
         return 0
     if args.command == "gradle":
-        write_gradle_report(args.log, args.workspace, args.md_out, annotate=not args.no_annotate)
+        write_gradle_report(
+            args.log,
+            args.workspace,
+            args.md_out,
+            annotate=not args.no_annotate,
+            test_results=args.test_results,
+        )
         return 0
     if args.command == "log-snippet":
         write_log_snippet(args.log, args.title, args.pattern, args.md_out)

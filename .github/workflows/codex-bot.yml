@@ -76,7 +76,7 @@ jobs:
     steps:
       - name: Decide whether Codex should run
         id: decide
-        uses: actions/github-script@v7
+        uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b # v7
         with:
           github-token: ${{ github.token }}
           script: |
@@ -226,8 +226,10 @@ jobs:
                 eventShouldRun = payload.label?.name === 'codex-run' && actorCanWrite;
                 task = 'Maintainer approved Codex processing via the codex-run label. Triage this issue, decide whether code changes are needed, and either implement a focused fix or write a concise maintainer-facing comment.';
               } else if (payload.action === 'opened' || payload.action === 'reopened') {
-                eventShouldRun = actorCanWrite || !approvedByLabel;
-                forceReadOnly = !actorCanWrite && !approvedByLabel;
+                // External authors never auto-trigger Codex: a maintainer must
+                // apply the codex-run label (or open the issue themselves).
+                eventShouldRun = actorCanWrite || approvedByLabel;
+                forceReadOnly = !actorCanWrite;
                 task = actorCanWrite
                   ? 'Triage this newly opened issue. Decide whether code changes are needed; if yes, implement a focused fix. If the report is missing key details or does not require code changes, produce a concise comment instead.'
                   : 'Read-only triage for an issue opened by an external user. Analyze the report and repository context, then leave a concise comment with likely cause, missing details, or suggested maintainer next steps. Do not edit files.';
@@ -350,6 +352,9 @@ jobs:
             if (forceWrite) {
               sandbox = 'workspace-write';
             }
+            if (!actorCanWrite) {
+              sandbox = 'read-only';
+            }
 
             const writeAllowed = actorCanWrite && sandbox === 'workspace-write';
             const publishMode = writeAllowed
@@ -401,7 +406,7 @@ jobs:
       has_patch: ${{ steps.prepare.outputs.has_patch }}
     steps:
       - name: Checkout trusted Codex config
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           fetch-depth: 1
           ref: ${{ github.workflow_sha || github.sha }}
@@ -421,7 +426,7 @@ jobs:
           chmod -R go-w "$RUNNER_TEMP/codex-config"
 
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           fetch-depth: 0
           ref: ${{ needs.guard.outputs.checkout_ref }}
@@ -456,7 +461,7 @@ jobs:
           CODEX_HEAD_REPO: ${{ needs.guard.outputs.head_repo }}
           CODEX_BRANCH_NAME: ${{ needs.guard.outputs.branch_name }}
           CODEX_ACTOR_PERMISSION: ${{ needs.guard.outputs.actor_permission }}
-          CODEX_CLI_SANDBOX: ${{ vars.CODEX_CLI_SANDBOX || 'danger-full-access' }}
+          CODEX_CLI_SANDBOX: ${{ needs.guard.outputs.sandbox }}
           CODEX_CONFIG_DIR: ${{ runner.temp }}/codex-config
         run: node "$RUNNER_TEMP/codex-config/scripts/build-prompt.js"
 
@@ -488,6 +493,20 @@ jobs:
           git config core.fileMode false
           chmod -R a+rwX "$GITHUB_WORKSPACE"
 
+      - name: Prepare Codex API credential file
+        shell: bash
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: |
+          set -euo pipefail
+          if [[ -z "${OPENAI_API_KEY:-}" ]]; then
+            echo "OPENAI_API_KEY secret is not configured." >&2
+            exit 1
+          fi
+          umask 077
+          printf '%s' "$OPENAI_API_KEY" > "$RUNNER_TEMP/codex-openai.key"
+          chmod 600 "$RUNNER_TEMP/codex-openai.key"
+
       - name: Run Codex
         id: run_codex
         shell: bash
@@ -496,8 +515,7 @@ jobs:
           CODEX_MODEL: ${{ vars.CODEX_MODEL }}
           CODEX_REASONING_EFFORT: ${{ vars.CODEX_REASONING_EFFORT }}
           CODEX_SANDBOX: ${{ needs.guard.outputs.sandbox }}
-          CODEX_CLI_SANDBOX: ${{ vars.CODEX_CLI_SANDBOX || 'danger-full-access' }}
-          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          CODEX_CLI_SANDBOX: ${{ needs.guard.outputs.sandbox }}
         run: |
           set -euo pipefail
 
@@ -508,6 +526,14 @@ jobs:
           "$CODEX_BIN" --version
           echo "Logical Codex mode: $CODEX_SANDBOX"
           echo "Codex CLI sandbox: $CODEX_CLI_SANDBOX"
+          if [[ "$CODEX_CLI_SANDBOX" == "danger-full-access" ]]; then
+            echo "Refusing to run Codex with the danger-full-access sandbox." >&2
+            exit 1
+          fi
+          if [[ "$CODEX_SANDBOX" == "read-only" && "$CODEX_CLI_SANDBOX" != "read-only" ]]; then
+            echo "Read-only triage must run with --sandbox read-only (got: $CODEX_CLI_SANDBOX)." >&2
+            exit 1
+          fi
 
           args=(
             exec
@@ -527,10 +553,22 @@ jobs:
 
           args+=(-)
 
+          codex_key="$(cat "$RUNNER_TEMP/codex-openai.key")"
           set +e
-          "$CODEX_BIN" "${args[@]}" < "$GITHUB_WORKSPACE/.codex/prompt.md"
+          # Minimal child environment: no GITHUB_*, runner, or workflow secrets
+          # are visible to Codex or to any process it spawns.
+          env -i \
+            HOME="${HOME}" \
+            PATH="${PATH}" \
+            USER="${USER:-}" \
+            LOGNAME="${LOGNAME:-}" \
+            TMPDIR="${TMPDIR:-/tmp}" \
+            TERM="${TERM:-dumb}" \
+            OPENAI_API_KEY="${codex_key}" \
+            "$CODEX_BIN" "${args[@]}" < "$GITHUB_WORKSPACE/.codex/prompt.md"
           codex_status=$?
           set -e
+          rm -f "$RUNNER_TEMP/codex-openai.key"
 
           echo "$codex_status" > "$GITHUB_WORKSPACE/.codex/codex-exit-code"
           if (( codex_status != 0 )); then
@@ -551,7 +589,7 @@ jobs:
 
       - name: Upload Codex artifacts
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: codex-result-${{ github.run_id }}-${{ github.run_attempt }}
           path: .codex/out
@@ -574,14 +612,14 @@ jobs:
     steps:
       - name: Checkout publish target
         if: needs.codex.outputs.result_status == 'code_change' && needs.codex.outputs.has_patch == 'true' && needs.guard.outputs.write_allowed == 'true'
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           fetch-depth: 0
           ref: ${{ needs.guard.outputs.publish_ref }}
           submodules: false
 
       - name: Download Codex artifacts
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
           name: codex-result-${{ github.run_id }}-${{ github.run_attempt }}
           path: codex-artifact
@@ -679,7 +717,7 @@ jobs:
           } >> "$GITHUB_OUTPUT"
 
       - name: Comment and open PR
-        uses: actions/github-script@v7
+        uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b # v7
         env:
           TARGET_KIND: ${{ needs.guard.outputs.target_kind }}
           TARGET_NUMBER: ${{ needs.guard.outputs.target_number }}

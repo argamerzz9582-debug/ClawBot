@@ -12,6 +12,7 @@ DEFAULT_WORKER_URL="https://omnibot.omnimind.com.cn"
 INSTALL_APK=0
 SKIP_FLUTTER=0
 SKIP_BUILD=0
+SKIP_TESTS=0
 NON_INTERACTIVE=0
 EDITION="standard"
 REF_NAME=""
@@ -37,6 +38,7 @@ Options:
   --bundle            Unsupported; APK only for now.
   --skip-flutter      Skip `flutter pub get` in ui/.
   --skip-build        Reuse existing staged APK files and only package/publish.
+  --skip-tests        Skip the release unit-test gate (CI runs it separately).
   --tag TAG           Release tag/ref used in output file names.
                       Defaults to the exact git tag, or v<app versionName>.
   --ref-name NAME     Alias for --tag.
@@ -555,6 +557,9 @@ while [[ $# -gt 0 ]]; do
     --skip-build)
       SKIP_BUILD=1
       ;;
+    --skip-tests)
+      SKIP_TESTS=1
+      ;;
     --tag|--ref-name)
       if [[ $# -lt 2 ]]; then
         echo "$1 requires a value" >&2
@@ -793,6 +798,15 @@ mkdir -p "$ARTIFACT_DIR"
 if [[ "$SKIP_FLUTTER" -eq 0 ]]; then
   echo "Installing Flutter dependencies..."
   (cd "$FLUTTER_DIR" && flutter pub get --enforce-lockfile)
+fi
+
+if [[ "$SKIP_TESTS" -eq 0 && "$SKIP_BUILD" -eq 0 ]]; then
+  echo "Running release unit-test gate (:app release-variant tests)..."
+  ./gradlew \
+    --no-daemon \
+    --build-cache \
+    --max-workers="$max_workers" \
+    :app:testProductionStandardReleaseUnitTest
 fi
 
 for edition in "${EDITIONS[@]}"; do

@@ -153,8 +153,8 @@ CLAWBOT_RELEASE_KEY_PWD=***
 - **Target SDK**: 34 (Android 14)
 - **Compile SDK**: 36
 - **NDK**: ARMv7 and ARM64 architectures
-- **JDK**: 11+
-- **Flutter**: 3.9.2+
+- **JDK**: 21
+- **Flutter**: 3.50.1
 - **Kotlin**: Latest (via Gradle plugin)
 
 ### Module Dependencies

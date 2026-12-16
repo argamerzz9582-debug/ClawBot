@@ -43,12 +43,12 @@ internal fun blocksPaymentConfirmation(state: State, action: Action): Boolean {
 }
 
 private val PAYMENT_CONFIRMATION_MARKERS = setOf(
-    "Confirmation of payment",
-    "Pay immediately.",
-    "Go to pay.",
-    "Payment password",
-    "Payment password",
-    "cashier",
+    "确认支付",
+    "立即支付",
+    "去支付",
+    "支付密码",
+    "付款密码",
+    "收银台",
     "pay now",
     "confirm payment",
     "payment password",

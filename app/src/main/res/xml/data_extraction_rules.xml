@@ -13,6 +13,12 @@
         <exclude domain="sharedpref" path="clawbot_account_tokens.xml" />
         <exclude domain="sharedpref" path="clawbot_model_provider_secrets.xml" />
         <exclude domain="sharedpref" path="clawbot_chatgpt_oauth_secrets.xml" />
+        <!-- Canonical Keystore-backed credential store (EncryptedSharedPreferences); never leaves the device. -->
+        <exclude domain="sharedpref" path="clawbot_app_credentials.xml" />
+        <!-- PC Bridge configuration carries device-bound endpoint and token state. -->
+        <exclude domain="sharedpref" path="codex_remote_bridge_config.xml" />
+        <!-- MMKV holds MCP/remote-MCP secrets and must never be backed up. -->
+        <exclude domain="file" path="mmkv" />
         <!-- TODO: Use <include> and <exclude> to control what is backed up.
         <include .../>
         <exclude .../>
@@ -27,5 +33,11 @@
         <exclude domain="sharedpref" path="clawbot_account_tokens.xml" />
         <exclude domain="sharedpref" path="clawbot_model_provider_secrets.xml" />
         <exclude domain="sharedpref" path="clawbot_chatgpt_oauth_secrets.xml" />
+        <!-- Canonical Keystore-backed credential store (EncryptedSharedPreferences); never leaves the device. -->
+        <exclude domain="sharedpref" path="clawbot_app_credentials.xml" />
+        <!-- PC Bridge configuration carries device-bound endpoint and token state. -->
+        <exclude domain="sharedpref" path="codex_remote_bridge_config.xml" />
+        <!-- MMKV holds MCP/remote-MCP secrets and must never be backed up. -->
+        <exclude domain="file" path="mmkv" />
     </device-transfer>
 </data-extraction-rules>

@@ -825,10 +825,20 @@ configure_model_provider() {
   local result_file="files/debug-model-provider-config-result.json"
   "${ADB[@]}" shell run-as "$PACKAGE_NAME" rm -f "$result_file" 2>/dev/null || true
 
+  # Exported debug receivers require the per-install token (DebugCommandGuard);
+  # create the file on first use, exactly as the receiver would.
+  local debug_token
+  debug_token="$("${ADB[@]}" shell run-as "$PACKAGE_NAME" sh -c \
+    'if [ ! -s files/debug_command_token ]; then head -c 32 /dev/urandom | od -An -tx1 | tr -d " \\n" > files/debug_command_token; fi; cat files/debug_command_token' \
+    | tr -d '\r\n')"
+  if [ -z "$debug_token" ]; then
+    echo "warning: could not read or create the debug command token; debug broadcasts will be rejected" >&2
+  fi
   set +e
   local config_output config_status
   config_output="$("${ADB[@]}" shell am broadcast \
     -a com.clawbot.ai.debug.CONFIGURE_MODEL_PROVIDER \
+    --es com.clawbot.ai.DEBUG_TOKEN "$(adb_shell_arg "$debug_token")" \
     -n "$PACKAGE_NAME/com.clawbot.ai.debug.DebugModelProviderConfigReceiver" \
     --es baseUrl "$(adb_shell_arg "$base_url")" \
     --es apiKey "$(adb_shell_arg "$api_key")" \

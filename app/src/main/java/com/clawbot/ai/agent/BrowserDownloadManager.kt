@@ -1,6 +1,7 @@
 package com.clawbot.ai.agent
 
 import android.content.Context
+import com.clawbot.ai.baselib.util.ClawBotLog
 import okhttp3.OkHttpClient
 import okhttp3.Request
 import java.io.File
@@ -22,7 +23,8 @@ class BrowserDownloadManager(
     context: Context,
     workspaceId: String,
     private val store: BrowserHostStore,
-    private val onChanged: () -> Unit
+    private val onChanged: () -> Unit,
+    private val quotaBytes: Long = DOWNLOADS_QUOTA_BYTES
 ) {
     private val appContext = context.applicationContext
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
@@ -89,15 +91,49 @@ class BrowserDownloadManager(
         return record
     }
 
-    fun saveInlineDownload(
+    /**
+     * Streams an inline (data: URL) payload straight to disk. The write is
+     * bounded by [maxBytes] and by the per-workspace [quotaBytes]; either
+     * limit aborts the write, removes the partial file, and returns null so
+     * callers fail closed instead of keeping an oversized artifact.
+     */
+    fun saveInlineDownloadStreamed(
         sourceUrl: String,
         fileName: String,
         mimeType: String?,
-        bytes: ByteArray
-    ): BrowserDownloadTaskRecord {
+        maxBytes: Long,
+        openPayload: () -> java.io.InputStream
+    ): BrowserDownloadTaskRecord? {
+        require(maxBytes > 0) { "maxBytes must be positive" }
+        val remainingQuota = quotaBytes - downloadsDirSize()
+        val effectiveCap = minOf(maxBytes, remainingQuota)
+        if (effectiveCap <= 0) {
+            ClawBotLog.w(TAG, "Inline download rejected: workspace quota exhausted")
+            return null
+        }
         val now = System.currentTimeMillis()
         val targetFile = buildDownloadFile(fileName)
-        targetFile.writeBytes(bytes)
+        var written = 0L
+        try {
+            openPayload().use { input ->
+                java.io.FileOutputStream(targetFile).use { output ->
+                    val buffer = ByteArray(8192)
+                    while (true) {
+                        val read = input.read(buffer)
+                        if (read < 0) break
+                        written += read
+                        if (written > effectiveCap) {
+                            error("Inline download exceeded the allowed size ($effectiveCap bytes)")
+                        }
+                        output.write(buffer, 0, read)
+                    }
+                }
+            }
+        } catch (error: Throwable) {
+            targetFile.delete()
+            ClawBotLog.w(TAG, "Inline download discarded: ${error.message}")
+            return null
+        }
         val record = BrowserDownloadTaskRecord(
             id = UUID.randomUUID().toString(),
             url = sourceUrl,
@@ -107,13 +143,21 @@ class BrowserDownloadManager(
             status = STATUS_COMPLETED,
             createdAt = now,
             updatedAt = now,
-            downloadedBytes = bytes.size.toLong(),
-            totalBytes = bytes.size.toLong(),
+            downloadedBytes = written,
+            totalBytes = written,
             supportsResume = false
         )
         store.upsertDownload(record)
         onChanged()
         return record
+    }
+
+    private fun downloadsDirSize(): Long {
+        return runCatching {
+            downloadsDir.walkTopDown()
+                .filter { it.isFile }
+                .sumOf { it.length() }
+        }.getOrDefault(Long.MAX_VALUE)
     }
 
     fun pause(taskId: String): Boolean {
@@ -320,5 +364,48 @@ class BrowserDownloadManager(
         const val STATUS_COMPLETED = "completed"
         const val STATUS_FAILED = "failed"
         const val STATUS_CANCELED = "canceled"
+    }
+}
+
+
+private const val TAG = "BrowserDownloadManager"
+
+/** Per-workspace cap for browser downloads (inline + HTTP). */
+const val DOWNLOADS_QUOTA_BYTES = 512L * 1024 * 1024
+
+/** Largest decoded inline payload accepted from a data: URL. */
+const val INLINE_DATA_URL_MAX_BYTES = 8L * 1024 * 1024
+
+/**
+ * Pure validation helpers for the data-URL download bridge: every check is
+ * unit-testable without a WebView or filesystem.
+ */
+object InlineDataUrlGuard {
+    /** Window after a real touch during which bridge saves are accepted. */
+    const val GESTURE_WINDOW_MS = 30_000L
+
+    fun gestureFresh(lastTouchAt: Long, now: Long, windowMs: Long = GESTURE_WINDOW_MS): Boolean {
+        if (lastTouchAt <= 0L) return false
+        val age = now - lastTouchAt
+        return age in 0..windowMs
+    }
+
+    /** Base64 expands 3 bytes per 4 chars; URL-encoded never shrinks past 1:1. */
+    fun encodedLengthWithinCap(isBase64: Boolean, encodedLength: Int, maxBytes: Long): Boolean {
+        if (encodedLength < 0) return false
+        return if (isBase64) {
+            encodedLength.toLong() <= maxBytes * 4 / 3 + 4
+        } else {
+            encodedLength.toLong() <= maxBytes
+        }
+    }
+
+    fun base64AlphabetValid(encoded: String): Boolean {
+        if (encoded.isEmpty()) return false
+        return encoded.all { ch ->
+            ch in 'A'..'Z' || ch in 'a'..'z' || ch in '0'..'9' ||
+                ch == '+' || ch == '/' || ch == '=' ||
+                ch == '\n' || ch == '\r' || ch == ' ' || ch == '\t'
+        }
     }
 }

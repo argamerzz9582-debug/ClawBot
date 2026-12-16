@@ -1,5 +1,6 @@
 package com.clawbot.ai.agent.tool.handlers
 
+import com.clawbot.ai.util.SafeFileMover
 import com.clawbot.ai.agent.*
 import com.clawbot.ai.agent.AgentCallback
 import com.clawbot.ai.agent.AgentExecutionEnvironment
@@ -612,15 +613,8 @@ class FileToolHandler(
                 workspace,
                 allowPublicStorage = true
             )
-            require(source.exists()) { "The source file does not exist: ${source.absolutePath}" }
             val overwrite = args["overwrite"]?.jsonPrimitive?.contentOrNull?.toBooleanStrictOrNull() ?: false
-            require(overwrite || !target.exists()) { "The target already exists: ${target.absolutePath}" }
-            target.parentFile?.mkdirs()
-            if (overwrite && target.exists()) {
-                target.deleteRecursively()
-            }
-            source.copyRecursively(target, overwrite = overwrite)
-            source.deleteRecursively()
+            SafeFileMover.move(source, target, overwrite)
             val artifact = target.takeIf { it.isFile }?.let { workspaceManager.buildArtifactForFile(it, toolName) }
             val payload = linkedMapOf<String, Any?>(
                 "sourcePath" to (workspaceManager.shellPathForAndroid(source) ?: source.absolutePath),

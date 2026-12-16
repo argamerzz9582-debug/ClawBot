@@ -26,6 +26,27 @@ import java.io.File
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34], application = Application::class, manifest = Config.NONE)
 class AgentRuntimeAdmissionTest {
+
+    private class MemorySecretStore : com.clawbot.ai.util.SecretStore {
+        val values = mutableMapOf<String, String>()
+        override fun putSecret(name: String, value: String) {
+            values[name] = value
+        }
+        override fun getSecret(name: String): String? = values[name]
+        override fun removeSecret(name: String) {
+            values.remove(name)
+        }
+    }
+
+    @org.junit.Before
+    fun installInMemorySecrets() {
+        CodexRemoteBridgeConfigStore.secretStoreOverride = MemorySecretStore()
+    }
+
+    @org.junit.After
+    fun clearInMemorySecrets() {
+        CodexRemoteBridgeConfigStore.secretStoreOverride = null
+    }
     private val managers = mutableListOf<AgentRuntimeManager>()
 
     private fun fixture(): Pair<Context, AgentRuntimeManager> {

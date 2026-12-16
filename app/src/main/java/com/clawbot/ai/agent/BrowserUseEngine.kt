@@ -380,7 +380,11 @@ class BrowserUseEngine(
         var riskChallengeKind: String? = null,
         var recommendedNextAction: String? = null,
         var pendingFileChooserCallback: ValueCallback<Array<Uri>>? = null,
-        val pageMenuCommands: LinkedHashMap<String, BrowserUserscriptMenuCommand> = linkedMapOf()
+        val pageMenuCommands: LinkedHashMap<String, BrowserUserscriptMenuCommand> = linkedMapOf(),
+        /** token -> scriptId bindings issued at injection time; cleared per page load. */
+        val userscriptSessions: MutableMap<String, Long> = mutableMapOf(),
+        /** Last real touch on this WebView; gates data-URL download saves. */
+        var lastUserTouchAt: Long = 0L
     )
 
     private data class PendingExternalOpen(
@@ -1271,25 +1275,26 @@ class BrowserUseEngine(
         val tab = activeTabId?.let { tabs[it] } ?: tabs.values.lastOrNull() ?: return null
         activeTabId = tab.tabId
         val (vpWidth, vpHeight) = viewportDimensionsForProfile(tab.userAgentProfile)
-        return withContext(Dispatchers.Main.immediate) {
+        val bitmap = withContext(Dispatchers.Main.immediate) {
             val (captureWidth, captureHeight) = layoutWebView(tab.webView, vpWidth, vpHeight)
             if (tab.webView.windowToken == null) {
                 tab.webView.setLayerType(View.LAYER_TYPE_SOFTWARE, null)
             }
-            val bitmap = Bitmap.createBitmap(
+            val drawn = Bitmap.createBitmap(
                 captureWidth,
                 captureHeight,
                 Bitmap.Config.ARGB_8888
             )
-            val canvas = Canvas(bitmap)
+            val canvas = Canvas(drawn)
             canvas.drawColor(Color.WHITE)
             tab.webView.draw(canvas)
-            val bytes = ByteArrayOutputStream().use { stream ->
+            drawn
+        }
+        return withContext(Dispatchers.IO) {
+            ByteArrayOutputStream().use { stream ->
                 bitmap.compress(Bitmap.CompressFormat.PNG, 100, stream)
                 stream.toByteArray()
-            }
-            bitmap.recycle()
-            bytes
+            }.also { bitmap.recycle() }
         }
     }
 
@@ -1301,33 +1306,45 @@ class BrowserUseEngine(
             ?: return unavailableSnapshot(workspaceId = workspaceId)
         activeTabId = tab.tabId
         val (vpWidth, vpHeight) = viewportDimensionsForProfile(tab.userAgentProfile)
-        return withContext(Dispatchers.Main.immediate) {
-            val (captureWidth, captureHeight) = layoutWebView(tab.webView, vpWidth, vpHeight)
+        var captureWidth = 0
+        var captureHeight = 0
+        var currentUrl = ""
+        var title = ""
+        var isLoading = false
+        val bitmap = withContext(Dispatchers.Main.immediate) {
+            val layoutSize = layoutWebView(tab.webView, vpWidth, vpHeight)
+            captureWidth = layoutSize.first
+            captureHeight = layoutSize.second
             if (tab.webView.windowToken == null) {
                 tab.webView.setLayerType(View.LAYER_TYPE_SOFTWARE, null)
             }
-            val bitmap = Bitmap.createBitmap(
+            val drawn = Bitmap.createBitmap(
                 captureWidth,
                 captureHeight,
                 Bitmap.Config.ARGB_8888
             )
-            val canvas = Canvas(bitmap)
+            val canvas = Canvas(drawn)
             canvas.drawColor(Color.WHITE)
             tab.webView.draw(canvas)
-            val imageDataUrl = bitmapToDataUrl(bitmap, maxWidth, quality)
-            bitmap.recycle()
-            linkedMapOf(
-                "available" to true,
-                "workspaceId" to workspaceId,
-                "activeTabId" to tab.tabId,
-                "currentUrl" to (tab.currentUrl ?: ""),
-                "title" to (tab.title ?: ""),
-                "isLoading" to tab.isLoading,
-                "imageDataUrl" to imageDataUrl,
-                "imageWidth" to captureWidth,
-                "imageHeight" to captureHeight
-            )
+            currentUrl = tab.currentUrl ?: ""
+            title = tab.title ?: ""
+            isLoading = tab.isLoading
+            drawn
         }
+        val imageDataUrl = withContext(Dispatchers.IO) {
+            bitmapToDataUrl(bitmap, maxWidth, quality).also { bitmap.recycle() }
+        }
+        return linkedMapOf(
+            "available" to true,
+            "workspaceId" to workspaceId,
+            "activeTabId" to tab.tabId,
+            "currentUrl" to currentUrl,
+            "title" to title,
+            "isLoading" to isLoading,
+            "imageDataUrl" to imageDataUrl,
+            "imageWidth" to captureWidth,
+            "imageHeight" to captureHeight
+        )
     }
 
     fun attachActiveTabTo(
@@ -1469,21 +1486,24 @@ class BrowserUseEngine(
         var imageDataUrl: String? = null
         var captureWidth = vpWidth
         var captureHeight = vpHeight
-        withContext(Dispatchers.Main.immediate) {
+        val bitmap = withContext(Dispatchers.Main.immediate) {
             val layoutSize = layoutWebView(tab.webView, vpWidth, vpHeight)
             captureWidth = layoutSize.first
             captureHeight = layoutSize.second
             if (tab.webView.windowToken == null) {
                 tab.webView.setLayerType(View.LAYER_TYPE_SOFTWARE, null)
             }
-            val bitmap = Bitmap.createBitmap(
+            val drawn = Bitmap.createBitmap(
                 captureWidth,
                 captureHeight,
                 Bitmap.Config.ARGB_8888
             )
-            val canvas = Canvas(bitmap)
+            val canvas = Canvas(drawn)
             canvas.drawColor(Color.WHITE)
             tab.webView.draw(canvas)
+            drawn
+        }
+        withContext(Dispatchers.IO) {
             FileOutputStream(screenshotFile).use { stream ->
                 bitmap.compress(Bitmap.CompressFormat.JPEG, SCREENSHOT_JPEG_QUALITY, stream)
             }
@@ -2271,6 +2291,15 @@ class BrowserUseEngine(
         CookieManager.getInstance().setAcceptThirdPartyCookies(webView, true)
         webView.addJavascriptInterface(BrowserUserscriptBridge(tab), "ClawBotBrowserUserscriptBridge")
         webView.addJavascriptInterface(BrowserDownloadBridge(tab), "ClawBotBrowserDownloadBridge")
+        // Record real touches so the download bridge can require a user
+        // gesture. Returning false keeps the WebView's own handling intact.
+        webView.setOnTouchListener { _, event ->
+            when (event.actionMasked) {
+                android.view.MotionEvent.ACTION_DOWN,
+                android.view.MotionEvent.ACTION_UP -> tab.lastUserTouchAt = System.currentTimeMillis()
+            }
+            false
+        }
         webView.webChromeClient = BrowserTabChromeClient(tab)
         webView.webViewClient = BrowserTabClient(tab)
         webView.setDownloadListener(createDownloadListener(tab))
@@ -3034,6 +3063,9 @@ class BrowserUseEngine(
 
     private suspend fun injectUserscriptsIfNeeded(tab: BrowserTab) {
         val currentUrl = tab.currentUrl?.trim().orEmpty()
+        // Every (re)load starts a fresh session set: tokens from the previous
+        // page must not authorize bridge calls afterwards.
+        tab.userscriptSessions.clear()
         if (!(currentUrl.startsWith("http://") || currentUrl.startsWith("https://"))) {
             withContext(Dispatchers.Main.immediate) {
                 tab.pageMenuCommands.clear()
@@ -3051,7 +3083,12 @@ class BrowserUseEngine(
         }
         matchedScripts.forEach { script ->
             runCatching {
-                evaluateJavascriptRaw(tab, BrowserUserscriptSupport.buildWrapperScript(script))
+                val sessionToken = java.util.UUID.randomUUID().toString()
+                tab.userscriptSessions[sessionToken] = script.id
+                evaluateJavascriptRaw(
+                    tab,
+                    BrowserUserscriptSupport.buildWrapperScript(script, sessionToken)
+                )
             }
         }
         publishSnapshotUpdate()
@@ -3706,37 +3743,61 @@ class BrowserUseEngine(
     private inner class BrowserUserscriptBridge(
         private val tab: BrowserTab
     ) {
+        /**
+         * Returns the script id only when the page presents a session token
+         * that was bound natively at injection time, the script is enabled,
+         * and the current tab URL matches the script rules. Fail-closed.
+         */
+        private fun authorize(scriptId: String, sessionToken: String): Long? {
+            val requestedScriptId = scriptId.toLongOrNull() ?: return null
+            val boundScriptId = synchronized(tab.userscriptSessions) {
+                tab.userscriptSessions[sessionToken]
+            }
+            val script = hostStore.listUserscripts().firstOrNull { it.id == requestedScriptId }
+            val authorized = BrowserUserscriptSupport.authorizeStorageAccess(
+                requestedScriptId = requestedScriptId,
+                boundScriptId = boundScriptId,
+                sessionToken = sessionToken,
+                pageUrl = tab.currentUrl.orEmpty(),
+                script = script
+            )
+            return if (authorized) requestedScriptId else null
+        }
+
         @JavascriptInterface
         fun getValue(
             scriptId: String,
+            sessionToken: String,
             key: String
         ): String? {
-            val resolvedScriptId = scriptId.toLongOrNull() ?: return null
+            val resolvedScriptId = authorize(scriptId, sessionToken) ?: return null
             return hostStore.getUserscriptValueMap(resolvedScriptId)[key]
         }
 
         @JavascriptInterface
         fun setValue(
             scriptId: String,
+            sessionToken: String,
             key: String,
             value: String?
         ) {
-            val resolvedScriptId = scriptId.toLongOrNull() ?: return
+            val resolvedScriptId = authorize(scriptId, sessionToken) ?: return
             hostStore.putUserscriptValue(resolvedScriptId, key, value)
         }
 
         @JavascriptInterface
         fun deleteValue(
             scriptId: String,
+            sessionToken: String,
             key: String
         ) {
-            val resolvedScriptId = scriptId.toLongOrNull() ?: return
+            val resolvedScriptId = authorize(scriptId, sessionToken) ?: return
             hostStore.putUserscriptValue(resolvedScriptId, key, null)
         }
 
         @JavascriptInterface
-        fun listValues(scriptId: String): String {
-            val resolvedScriptId = scriptId.toLongOrNull() ?: return "[]"
+        fun listValues(scriptId: String, sessionToken: String): String {
+            val resolvedScriptId = authorize(scriptId, sessionToken) ?: return "[]"
             return org.json.JSONArray(
                 hostStore.getUserscriptValueMap(resolvedScriptId).keys.toList()
             ).toString()
@@ -3745,9 +3806,10 @@ class BrowserUseEngine(
         @JavascriptInterface
         fun registerMenuCommand(
             scriptId: String,
+            sessionToken: String,
             title: String
         ): String {
-            val resolvedScriptId = scriptId.toLongOrNull() ?: return ""
+            val resolvedScriptId = authorize(scriptId, sessionToken) ?: return ""
             val commandId = UUID.randomUUID().toString()
             synchronized(tab.pageMenuCommands) {
                 tab.pageMenuCommands[commandId] = BrowserUserscriptMenuCommand(
@@ -3779,6 +3841,12 @@ class BrowserUseEngine(
             dataUrl: String?,
             sourceUrl: String?
         ) {
+            // User-gesture requirement: only saves shortly after a real touch
+            // on this WebView are accepted (ambient page JS never qualifies).
+            if (!InlineDataUrlGuard.gestureFresh(tab.lastUserTouchAt, System.currentTimeMillis())) {
+                android.util.Log.w("BrowserDownloadBridge", "Rejected data-URL save without a recent user gesture")
+                return
+            }
             val payload = dataUrl?.trim().orEmpty()
             if (!payload.startsWith("data:")) {
                 return
@@ -3789,19 +3857,45 @@ class BrowserUseEngine(
             }
             val metadata = payload.substring(5, commaIndex)
             val encodedBody = payload.substring(commaIndex + 1)
+            val isBase64 = metadata.contains(";base64")
+            // Size cap BEFORE decoding: bound the transient payload memory.
+            if (!InlineDataUrlGuard.encodedLengthWithinCap(
+                    isBase64,
+                    encodedBody.length,
+                    INLINE_DATA_URL_MAX_BYTES
+                )
+            ) {
+                android.util.Log.w("BrowserDownloadBridge", "Rejected oversized data-URL payload")
+                return
+            }
+            if (isBase64 && !InlineDataUrlGuard.base64AlphabetValid(encodedBody)) {
+                android.util.Log.w("BrowserDownloadBridge", "Rejected data-URL payload with invalid base64 alphabet")
+                return
+            }
             val resolvedMimeType = mimeType?.takeIf { it.isNotBlank() }
                 ?: metadata.substringBefore(';').takeIf { it.isNotBlank() }
-            val bytes = if (metadata.contains(";base64")) {
-                android.util.Base64.decode(encodedBody, android.util.Base64.DEFAULT)
-            } else {
-                URLDecoder.decode(encodedBody, "UTF-8").toByteArray()
-            }
-            downloadManager.saveInlineDownload(
+            val record = downloadManager.saveInlineDownloadStreamed(
                 sourceUrl = sourceUrl?.takeIf { it.isNotBlank() } ?: tab.currentUrl.orEmpty(),
                 fileName = sanitizeFileName(fileName ?: "download"),
                 mimeType = resolvedMimeType,
-                bytes = bytes
+                maxBytes = INLINE_DATA_URL_MAX_BYTES,
+                openPayload = {
+                    if (isBase64) {
+                        android.util.Base64InputStream(
+                            java.io.ByteArrayInputStream(encodedBody.toByteArray(Charsets.UTF_8)),
+                            android.util.Base64.DEFAULT
+                        )
+                    } else {
+                        java.io.ByteArrayInputStream(
+                            URLDecoder.decode(encodedBody, "UTF-8").toByteArray(Charsets.UTF_8)
+                        )
+                    }
+                }
             )
+            if (record == null) {
+                android.util.Log.w("BrowserDownloadBridge", "data-URL save rejected (size or workspace quota)")
+                return
+            }
             publishSnapshotUpdate()
         }
 

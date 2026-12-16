@@ -14,8 +14,8 @@ Your On-Device AI Assistant
 </h3>
 
 <div align="center">
-  <img alt="GitHub Repo stars" src="https://img.shields.io/github/stars/omnimind-ai/OmniBot">
-  <a href="https://github.com/argamerzz9582-debug/ClawBot/releases/latest"><img alt="GitHub Release" src="https://badgen.net/github/release/omnimind-ai/OmniBot/stable"></a>
+  <img alt="GitHub Repo stars" src="https://img.shields.io/github/stars/argamerzz9582-debug/ClawBot">
+  <a href="https://github.com/argamerzz9582-debug/ClawBot/releases/latest"><img alt="GitHub Release" src="https://badgen.net/github/release/argamerzz9582-debug/ClawBot/stable"></a>
   <br>
   <a href="https://trendshift.io/repositories/26966?utm_source=repository-badge&amp;utm_medium=badge&amp;utm_campaign=badge-repository-26966" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/repositories/26966" alt="clawbot-ai%2FClawBot | Trendshift" width="250" height="55"/></a>
 </div>

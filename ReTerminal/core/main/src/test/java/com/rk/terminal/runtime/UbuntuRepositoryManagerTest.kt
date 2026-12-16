@@ -67,7 +67,7 @@ class UbuntuRepositoryManagerTest {
         val result = fixture.configure(UbuntuPackageMirror.OFFICIAL, nativeArchitecture = "probe-error")
 
         assertEquals(1, result.exitCode)
-        assertTrue(result.output.contains("无法读取 Ubuntu 系统架构"))
+        assertTrue(result.output.contains("Unable to read the Ubuntu system architecture"))
         assertFalse(fixture.sources.exists())
     }
 

@@ -1,5 +1,6 @@
 package com.clawbot.ai.webchat
 
+import com.clawbot.ai.util.SafeFileMover
 import android.content.Context
 import com.clawbot.ai.agent.AgentWorkspaceDescriptor
 import com.clawbot.ai.agent.AgentWorkspaceManager
@@ -132,14 +133,7 @@ class WorkspaceFileService(
             inputPath = targetPath,
             workspace = workspace
         )
-        require(source.exists()) { "The source file does not exist: ${source.absolutePath}" }
-        require(overwrite || !target.exists()) { "The target already exists: ${target.absolutePath}" }
-        target.parentFile?.mkdirs()
-        if (overwrite && target.exists()) {
-            target.deleteRecursively()
-        }
-        source.copyRecursively(target, overwrite = overwrite)
-        source.deleteRecursively()
+        SafeFileMover.move(source, target, overwrite)
         publishWorkspaceChanged("move", target, workspace)
         return linkedMapOf(
             "source" to filePayload(source, workspace),

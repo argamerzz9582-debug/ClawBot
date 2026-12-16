@@ -21,7 +21,8 @@ class ManualRecordingJournalTest {
         journal.append(action("input_text", "输入关键词"))
 
         assertEquals(
-            "用户在接管期间手动完成了 2 步操作：点击搜索；输入关键词。请基于当前屏幕继续执行原任务。",
+            "The user manually completed the 2 step operation during the takeover: 点击搜索；输入关键词. " +
+                "Please continue the original task based on the current screen.",
             journal.summary(),
         )
     }

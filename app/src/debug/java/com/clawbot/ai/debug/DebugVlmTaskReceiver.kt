@@ -19,6 +19,10 @@ import kotlinx.coroutines.launch
 
 class DebugVlmTaskReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent?) {
+        if (!DebugCommandGuard.isAuthorized(context, intent)) {
+            android.util.Log.w("DebugCommandGuard", "Rejected unauthorized debug broadcast to ${javaClass.simpleName}")
+            return
+        }
         val appContext = context.applicationContext
         Log.i(TAG, "vlm_task_received")
         scope.launch {

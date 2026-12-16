@@ -85,7 +85,7 @@ class RuntimeLogJournalTest {
 
         val notice = journal.listRecent().single()
         assertEquals("WARN", notice.level)
-        assertTrue(notice.message.contains("原始数据仍保留"))
+        assertTrue(notice.message.contains("The raw data remains"))
         assertTrue(storage.readKeys.isEmpty())
 
         journal.append(RuntimeLogEntry(id = "new", message = "new log"))
@@ -130,7 +130,7 @@ class RuntimeLogJournalTest {
     fun `malformed legacy data is retained and reported without preventing new logs`() {
         val storage = FakeStorage().apply { values[RuntimeLogJournal.LEGACY_KEY] = "[bad-json" }
         val journal = RuntimeLogJournal(storage)
-        assertTrue(journal.listRecent().single().message.contains("格式异常"))
+        assertTrue(journal.listRecent().single().message.contains("Format abnormal"))
         journal.append(RuntimeLogEntry(id = "new"))
         assertEquals("[bad-json", storage.values[RuntimeLogJournal.LEGACY_KEY])
         assertEquals("new", journal.listRecent().first().id)
@@ -142,7 +142,7 @@ class RuntimeLogJournalTest {
         for (malformed in listOf(valid + "trailing", valid.dropLast(1) + ",invalid]")) {
             val storage = FakeStorage().apply { values[RuntimeLogJournal.LEGACY_KEY] = malformed }
             val journal = RuntimeLogJournal(storage)
-            assertTrue(journal.listRecent().single().message.contains("格式异常"))
+            assertTrue(journal.listRecent().single().message.contains("Format abnormal"))
             journal.append(RuntimeLogEntry(id = "new"))
             assertEquals(malformed, storage.values[RuntimeLogJournal.LEGACY_KEY])
             assertEquals("new", journal.listRecent().first().id)
@@ -156,7 +156,7 @@ class RuntimeLogJournalTest {
             sizes[RuntimeLogJournal.KEY] = RuntimeLogLimits.MAX_BYTES + 1
         }
         val journal = RuntimeLogJournal(storage)
-        assertTrue(journal.listRecent().single().message.contains("体积过大"))
+        assertTrue(journal.listRecent().single().message.contains("Too large"))
         try {
             journal.append(RuntimeLogEntry(id = "new"))
             fail("unsafe current data must remain intact")

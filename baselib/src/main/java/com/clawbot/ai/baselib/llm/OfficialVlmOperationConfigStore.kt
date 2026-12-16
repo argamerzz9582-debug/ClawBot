@@ -57,7 +57,7 @@ object OfficialVlmOperationConfigStore {
     // are stored separately and keep their chosen endpoints.
     internal fun migrateFirstPartyServiceUrl(value: String): String {
         val uri = runCatching { URI(value) }.getOrNull() ?: return value
-        if (uri.scheme != "https" || uri.host != "clawbot.1775885.xyz" ||
+        if (uri.scheme != "https" || uri.host != "omni.1775885.xyz" ||
             uri.port != -1 || uri.userInfo != null) return value
         return "https://omnibot.omnimind.com.cn" +
             uri.rawPath.orEmpty() +

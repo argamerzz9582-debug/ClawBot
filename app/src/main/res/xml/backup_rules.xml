@@ -16,6 +16,12 @@
     <!-- User-supplied provider credentials are device-bound and must not be backed up. -->
     <exclude domain="sharedpref" path="clawbot_model_provider_secrets.xml" />
     <exclude domain="sharedpref" path="clawbot_chatgpt_oauth_secrets.xml" />
+    <!-- Canonical Keystore-backed credential store (EncryptedSharedPreferences); never leaves the device. -->
+    <exclude domain="sharedpref" path="clawbot_app_credentials.xml" />
+    <!-- PC Bridge configuration carries device-bound endpoint and token state. -->
+    <exclude domain="sharedpref" path="codex_remote_bridge_config.xml" />
+    <!-- MMKV holds MCP/remote-MCP secrets and must never be backed up. -->
+    <exclude domain="file" path="mmkv" />
     <!--
    <include domain="sharedpref" path="."/>
    <exclude domain="sharedpref" path="device.xml"/>

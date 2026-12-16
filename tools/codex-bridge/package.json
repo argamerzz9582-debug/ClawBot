@@ -32,6 +32,7 @@
   "scripts": {
     "start": "node server.mjs",
     "check": "node --check server.mjs",
+    "test": "node --test server.test.mjs",
     "pack:dry": "npm pack --dry-run"
   },
   "dependencies": {

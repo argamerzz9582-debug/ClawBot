@@ -45,6 +45,9 @@ data class AppUpdateState(
     val releaseNotes: String,
     val apkName: String,
     val apkDownloadUrl: String,
+    val apkSha256: String? = null,
+    val apkSha256AssetName: String? = null,
+    val apkSizeBytes: Long? = null,
     val cloudServicePolicyKnown: Boolean = false,
     val cloudServicePolicyEnabled: Boolean = false,
     val cloudServiceAccessAllowed: Boolean = false,
@@ -62,6 +65,9 @@ data class AppUpdateState(
         "releaseNotes" to releaseNotes,
         "apkName" to apkName,
         "apkDownloadUrl" to apkDownloadUrl,
+        "apkSha256" to (apkSha256 ?: ""),
+        "apkSha256AssetName" to (apkSha256AssetName ?: ""),
+        "apkSizeBytes" to (apkSizeBytes ?: 0L),
         "cloudServicePolicyKnown" to cloudServicePolicyKnown,
         "cloudServicePolicyEnabled" to cloudServicePolicyEnabled,
         "cloudServiceAccessAllowed" to cloudServiceAccessAllowed,
@@ -74,7 +80,13 @@ data class AppUpdateState(
 @VisibleForTesting
 internal data class ReleaseAsset(
     val name: String,
-    val downloadUrl: String
+    val downloadUrl: String,
+    /** Direct sha256 hex when the payload carries it. */
+    val sha256: String? = null,
+    /** Name of the sibling `.sha256` asset published next to the APK. */
+    val sha256AssetName: String? = null,
+    /** Asset size in bytes from the release API, when provided. */
+    val sizeBytes: Long? = null,
 )
 
 @VisibleForTesting
@@ -127,6 +139,9 @@ object AppUpdateManager {
     private const val KEY_RELEASE_NOTES = "release_notes"
     private const val KEY_APK_NAME = "apk_name"
     private const val KEY_APK_DOWNLOAD_URL = "apk_download_url"
+    private const val KEY_APK_SHA256 = "apk_sha256"
+    private const val KEY_APK_SHA256_ASSET_NAME = "apk_sha256_asset_name"
+    private const val KEY_APK_SIZE_BYTES = "apk_size_bytes"
     private const val KEY_APK_DOWNLOAD_SOURCE = "apk_download_source"
     private const val KEY_INSTALL_ID = "install_id"
     private const val KEY_CLOUD_SERVICE_POLICY_KNOWN = "cloud_service_policy_known"
@@ -281,11 +296,27 @@ object AppUpdateManager {
         val safeFileName = installState.apkName.ifBlank {
             "ClawBot-v${installState.latestVersion}.apk"
         }
+        // Resolve the sibling .sha256 asset URL (same CDN/worker path rules
+        // as the APK itself) when no direct digest was retained.
+        val sha256Url = if (installState.apkSha256.isNullOrBlank() &&
+            !installState.apkSha256AssetName.isNullOrBlank()
+        ) {
+            resolveApkDownloadUrl(
+                downloadSource = getApkDownloadSource(context),
+                version = installState.latestVersion,
+                asset = ReleaseAsset(name = installState.apkSha256AssetName, downloadUrl = "")
+            ).takeIf { it.isNotBlank() }
+        } else {
+            null
+        }
         return ExternalApkInstaller.downloadAndInstall(
             context = context,
             downloadUrl = installState.apkDownloadUrl,
             apkFileName = safeFileName,
-            displayName = "ClawBot"
+            displayName = "ClawBot",
+            expectedSha256 = installState.apkSha256,
+            expectedSha256Url = sha256Url,
+            expectedSizeBytes = installState.apkSizeBytes,
         )
     }
 
@@ -427,6 +458,9 @@ object AppUpdateManager {
             releaseNotes = prefs.getString(KEY_RELEASE_NOTES, "").orEmpty(),
             apkName = prefs.getString(KEY_APK_NAME, "").orEmpty(),
             apkDownloadUrl = prefs.getString(KEY_APK_DOWNLOAD_URL, "").orEmpty(),
+            apkSha256 = prefs.getString(KEY_APK_SHA256, null)?.takeIf { it.isNotBlank() },
+            apkSha256AssetName = prefs.getString(KEY_APK_SHA256_ASSET_NAME, null)?.takeIf { it.isNotBlank() },
+            apkSizeBytes = prefs.getLong(KEY_APK_SIZE_BYTES, 0L).takeIf { it > 0L },
             cloudServicePolicyKnown = cloudServiceAccess.policyKnown,
             cloudServicePolicyEnabled = policyEnabled,
             cloudServiceAccessAllowed = cloudServiceAccess.allowed,
@@ -458,6 +492,9 @@ object AppUpdateManager {
             .putString(KEY_RELEASE_NOTES, state.releaseNotes)
             .putString(KEY_APK_NAME, state.apkName)
             .putString(KEY_APK_DOWNLOAD_URL, state.apkDownloadUrl)
+            .putString(KEY_APK_SHA256, state.apkSha256.orEmpty())
+            .putString(KEY_APK_SHA256_ASSET_NAME, state.apkSha256AssetName.orEmpty())
+            .putLong(KEY_APK_SIZE_BYTES, state.apkSizeBytes ?: 0L)
             .putBoolean(KEY_CLOUD_SERVICE_POLICY_KNOWN, state.cloudServicePolicyKnown)
             .putBoolean(KEY_CLOUD_SERVICE_POLICY_ENABLED, state.cloudServicePolicyEnabled)
             .putString(KEY_CLOUD_SERVICE_MINIMUM_VERSION, state.cloudServiceMinimumVersion)
@@ -681,7 +718,10 @@ object AppUpdateManager {
             releaseUrl = firstString(release, "releaseUrl", "htmlUrl", "html_url", "url"),
             releaseNotes = firstString(release, "releaseNotes", "notes", "body"),
             apkName = preferredAsset?.name.orEmpty(),
-            apkDownloadUrl = downloadUrl
+            apkDownloadUrl = downloadUrl,
+            apkSha256 = preferredAsset?.sha256?.takeIf { it.isNotBlank() },
+            apkSha256AssetName = preferredAsset?.sha256AssetName?.takeIf { it.isNotBlank() },
+            apkSizeBytes = preferredAsset?.sizeBytes,
         ), cloudServicePolicy)
     }
 
@@ -828,11 +868,12 @@ object AppUpdateManager {
         downloadSource: ApkDownloadSource
     ): List<ReleaseAsset> {
         if (array == null) return emptyList()
-        val assets = mutableListOf<ReleaseAsset>()
+        data class RawAsset(val name: String, val downloadUrl: String, val sizeBytes: Long?)
+        val rawAssets = mutableListOf<RawAsset>()
         for (index in 0 until array.length()) {
             val raw = array.optJSONObject(index) ?: continue
             val name = firstString(raw, "name", "fileName", "filename")
-            if (!name.lowercase(Locale.ROOT).endsWith(".apk")) continue
+            if (name.isBlank()) continue
             val downloadUrl = when (downloadSource) {
                 ApkDownloadSource.WORKER -> firstString(
                     raw,
@@ -858,7 +899,20 @@ object AppUpdateManager {
                     "cnb_download_url"
                 )
             }
-            assets += ReleaseAsset(name = name, downloadUrl = downloadUrl)
+            val sizeBytes = raw.optLong("size", 0L).takeIf { it > 0L }
+            rawAssets += RawAsset(name, downloadUrl, sizeBytes)
+        }
+        val assets = mutableListOf<ReleaseAsset>()
+        for (entry in rawAssets) {
+            if (!entry.name.lowercase(Locale.ROOT).endsWith(".apk")) continue
+            val sha256AssetName = "${entry.name}.sha256"
+            val hasSha256Sibling = rawAssets.any { it.name == sha256AssetName }
+            assets += ReleaseAsset(
+                name = entry.name,
+                downloadUrl = entry.downloadUrl,
+                sha256AssetName = sha256AssetName.takeIf { hasSha256Sibling },
+                sizeBytes = entry.sizeBytes,
+            )
         }
         return assets
     }
@@ -893,7 +947,13 @@ object AppUpdateManager {
                 "cnb_download_url"
             )
         }
-        return ReleaseAsset(name = name, downloadUrl = downloadUrl)
+        return ReleaseAsset(
+            name = name,
+            downloadUrl = downloadUrl,
+            sha256 = firstString(payload, "apkSha256", "apk_sha256", "sha256")
+                ?.takeIf { it.isNotBlank() },
+            sizeBytes = payload.optLong("size", 0L).takeIf { it > 0L },
+        )
     }
 
     private fun applyPreferredDownloadSource(
@@ -1032,6 +1092,9 @@ object AppUpdateManager {
         releaseNotes = "",
         apkName = "",
         apkDownloadUrl = "",
+        apkSha256 = null,
+        apkSha256AssetName = null,
+        apkSizeBytes = null,
     )
 
     private fun parseNumericVersionParts(raw: String): List<Int>? {

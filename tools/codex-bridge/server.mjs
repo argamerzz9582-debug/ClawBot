@@ -30,8 +30,11 @@ Usage:
 Options:
   --cwd <path>            Codex working directory. Defaults to current directory.
   --token <value|auto>    Bearer token. Use "auto" to generate one for this run.
-  --no-token              Disable token auth.
-  --host <host>           Listen host. Defaults to 0.0.0.0.
+  --no-token              Disable token auth. Non-loopback hosts additionally
+                          require --allow-unauthenticated-lan.
+  --allow-unauthenticated-lan
+                          Start without a token on any interface (unsafe).
+  --host <host>           Listen host. Defaults to 127.0.0.1.
   --port <port>           Listen port. Defaults to 17321.
   --public-host <host>    Host/IP printed in the QR code.
   --acp-bin <path>        ACP agent executable. Defaults to codex-acp.
@@ -45,7 +48,9 @@ Options:
 Environment variables with the same meaning are also supported:
   CLAWBOT_BRIDGE_CWD, CLAWBOT_BRIDGE_TOKEN, CLAWBOT_BRIDGE_HOST,
   CLAWBOT_BRIDGE_PORT, CLAWBOT_BRIDGE_PUBLIC_HOST, CODEX_ACP_BIN, CODEX_HOME,
-  CLAWBOT_BRIDGE_INTERACTIVE, CLAWBOT_BRIDGE_CONFIG`);
+  CLAWBOT_BRIDGE_INTERACTIVE, CLAWBOT_BRIDGE_CONFIG,
+  CLAWBOT_BRIDGE_ALLOWED_ORIGINS, CLAWBOT_BRIDGE_MAX_JSON_BYTES,
+  CLAWBOT_BRIDGE_HELLO_TIMEOUT_MS`);
 }
 
 function readOptionValue(args, index, option) {
@@ -71,6 +76,10 @@ function parseCliArgs(args) {
     }
     if (arg === '--no-token') {
       options.token = '';
+      continue;
+    }
+    if (arg === '--allow-unauthenticated-lan') {
+      options.allowUnauthenticatedLan = true;
       continue;
     }
     if (arg === '--interactive') {
@@ -588,42 +597,37 @@ async function promptNetworkConfig(options) {
     return {};
   }
   const addresses = listAdvertisableIpv4Addresses();
-  const choices = addresses.map((entry) => ({
-    label: `${entry.address} (${entry.name})`,
-    detail: 'listen on this LAN address and advertise it',
-    host: entry.address,
-    publicHost: entry.address,
-  }));
-  if (addresses.length > 0) {
-    choices.push({
-      label: '0.0.0.0 (all interfaces)',
-      detail: `listen everywhere, advertise ${addresses[0].address}`,
-      host: '0.0.0.0',
-      publicHost: addresses[0].address,
-    });
-  } else {
-    choices.push({
-      label: '0.0.0.0 (all interfaces)',
-      detail: 'listen everywhere',
-      host: '0.0.0.0',
-      publicHost: '',
-    });
-  }
-  choices.push({
-    label: '127.0.0.1 (localhost only)',
-    detail: 'for adb reverse, SSH tunnel, or local testing',
-    host: '127.0.0.1',
-    publicHost: '127.0.0.1',
-  });
-  choices.push({
-    label: 'Custom host/IP',
-    detail: 'type a listen address manually',
-    custom: true,
-    input: {
-      defaultValue: '0.0.0.0',
-      placeholder: '0.0.0.0',
+  const choices = [
+    {
+      label: '127.0.0.1 (localhost only)',
+      detail: 'default: for adb reverse, SSH tunnel, or local testing',
+      host: '127.0.0.1',
+      publicHost: '127.0.0.1',
     },
-  });
+    ...addresses.map((entry) => ({
+      label: `${entry.address} (${entry.name})`,
+      detail: 'listen on this LAN address and advertise it',
+      host: entry.address,
+      publicHost: entry.address,
+    })),
+    {
+      label: '0.0.0.0 (all interfaces)',
+      detail: addresses.length > 0
+        ? `listen everywhere, advertise ${addresses[0].address}`
+        : 'listen everywhere',
+      host: '0.0.0.0',
+      publicHost: addresses.length > 0 ? addresses[0].address : '',
+    },
+    {
+      label: 'Custom host/IP',
+      detail: 'type a listen address manually',
+      custom: true,
+      input: {
+        defaultValue: '127.0.0.1',
+        placeholder: '127.0.0.1',
+      },
+    },
+  ];
   for (;;) {
     const selected = await promptChoice(
       'Select the address Codex Bridge should listen on',
@@ -633,7 +637,7 @@ async function promptNetworkConfig(options) {
     if (!selected.custom) {
       return { host: selected.host, publicHost: selected.publicHost };
     }
-    const host = selected.inputValue || '0.0.0.0';
+    const host = selected.inputValue || '127.0.0.1';
     const publicHost = await promptText(
       'Phone-reachable host/IP shown in QR code',
       isWildcardHost(host) ? addresses[0]?.address || 'localhost' : host,
@@ -706,8 +710,9 @@ async function promptTokenConfig(options, allowBack = false) {
     }
     tokenChoices.push({
       label: 'No token',
-      detail: 'only use on trusted networks',
+      detail: 'explicitly disable auth (trusted networks only)',
       token: '',
+      allowUnauthenticated: true,
     });
     const selected = await promptChoice(
       'Select token authentication',
@@ -724,7 +729,11 @@ async function promptTokenConfig(options, allowBack = false) {
       continue;
     }
     if (!selected.manual) {
-      return { token: selected.token, clearRememberedToken };
+      return {
+        token: selected.token,
+        allowUnauthenticated: selected.allowUnauthenticated === true,
+        clearRememberedToken,
+      };
     }
     const token = selected.inputValue || '';
     if (token) {
@@ -800,11 +809,11 @@ if (interactiveOptions.rememberToken && hasText(interactiveOptions.token)) {
   cliOptions.rememberedToken = interactiveOptions.token;
   console.log(color.green(`Manual bridge token saved: ${bridgeConfigPath}`));
 }
-const port = Number.parseInt(
+let port = Number.parseInt(
   cliOptions.port || process.env.CLAWBOT_BRIDGE_PORT || '17321',
   10
 );
-if (!Number.isFinite(port) || port <= 0 || port > 65535) {
+if (!Number.isFinite(port) || port < 0 || port > 65535) {
   console.error(color.error(`Invalid bridge port: ${cliOptions.port || process.env.CLAWBOT_BRIDGE_PORT}`));
   process.exit(1);
 }
@@ -812,18 +821,47 @@ const host =
   interactiveOptions.host ||
   cliOptions.host ||
   process.env.CLAWBOT_BRIDGE_HOST ||
-  '0.0.0.0';
+  '127.0.0.1';
 const publicHost =
   interactiveOptions.publicHost ||
   cliOptions.publicHost ||
   process.env.CLAWBOT_BRIDGE_PUBLIC_HOST ||
   '';
-const token = resolveToken(
+let token = resolveToken(
   Object.prototype.hasOwnProperty.call(interactiveOptions, 'token')
     ? interactiveOptions.token
     : cliOptions.token,
   cliOptions.rememberedToken
 );
+const allowUnauthenticated =
+  cliOptions.allowUnauthenticatedLan === true ||
+  interactiveOptions.allowUnauthenticated === true;
+if (!hasText(token)) {
+  if (allowUnauthenticated) {
+    console.log(
+      color.warn(
+        'Token authentication DISABLED (--allow-unauthenticated-lan). Anyone who can reach this bridge can read and write files and drive Codex.'
+      )
+    );
+  } else if (isLoopbackHost(host)) {
+    token = crypto.randomBytes(32).toString('base64url');
+    console.log(
+      color.warn(
+        `No token configured; generated a random bridge token for this run: ${token}`
+      )
+    );
+  } else {
+    console.error(
+      color.error('Refusing to start without a token on a non-loopback interface.')
+    );
+    console.error(
+      color.error(
+        'Pass --allow-unauthenticated-lan to run without authentication, or configure --token / CLAWBOT_BRIDGE_TOKEN.'
+      )
+    );
+    process.exit(1);
+  }
+}
 const codexBin = cliOptions.codexBin || process.env.CODEX_ACP_BIN || 'codex-acp';
 const bridgeCwd = path.resolve(
   expandHomePath(
@@ -840,6 +878,10 @@ const maxReadBytes = Number.parseInt(
 );
 const maxUploadBytes = Number.parseInt(
   process.env.CLAWBOT_BRIDGE_MAX_UPLOAD_BYTES || `${24 * 1024 * 1024}`,
+  10
+);
+const maxJsonBodyBytes = Number.parseInt(
+  process.env.CLAWBOT_BRIDGE_MAX_JSON_BYTES || `${maxUploadBytes * 2}`,
   10
 );
 const jsonContentType = 'application/json; charset=utf-8';
@@ -920,12 +962,27 @@ async function resolveCodexCommand() {
   return expanded;
 }
 
+function safeTokenEqual(candidate, expected) {
+  const candidateDigest = crypto
+    .createHash('sha256')
+    .update(String(candidate))
+    .digest();
+  const expectedDigest = crypto
+    .createHash('sha256')
+    .update(String(expected))
+    .digest();
+  return crypto.timingSafeEqual(candidateDigest, expectedDigest);
+}
+
 function isAuthorized(req, payloadToken = '') {
   if (!token) return true;
   const header = req.headers.authorization || '';
   const bearer = header.startsWith('Bearer ') ? header.slice('Bearer '.length) : '';
   const custom = req.headers['x-clawbot-bridge-token'] || '';
-  return token === bearer || token === custom || token === payloadToken;
+  if (safeTokenEqual(bearer, token)) return true;
+  if (safeTokenEqual(custom, token)) return true;
+  if (payloadToken && safeTokenEqual(payloadToken, token)) return true;
+  return false;
 }
 
 function sendJson(res, status, body) {
@@ -939,7 +996,14 @@ function sendJson(res, status, body) {
 
 async function readJsonBody(req) {
   const chunks = [];
+  let receivedBytes = 0;
   for await (const chunk of req) {
+    receivedBytes += chunk.length;
+    if (receivedBytes > maxJsonBodyBytes) {
+      const error = new Error('request body too large');
+      error.status = 413;
+      throw error;
+    }
     chunks.push(Buffer.from(chunk));
   }
   const raw = Buffer.concat(chunks).toString('utf8').trim();
@@ -1483,9 +1547,46 @@ const server = http.createServer(async (req, res) => {
 
 const wss = new WebSocketServer({ noServer: true });
 
+function isAllowedUpgradeOrigin(req) {
+  const origin = req.headers.origin;
+  if (!origin) return true; // Native mobile clients do not send Origin.
+  let parsed;
+  try {
+    parsed = new URL(String(origin));
+  } catch {
+    return false;
+  }
+  const extraOrigins = String(process.env.CLAWBOT_BRIDGE_ALLOWED_ORIGINS || '')
+    .split(',')
+    .map((entry) => entry.trim())
+    .filter(Boolean);
+  if (extraOrigins.includes(parsed.origin)) return true;
+  const requestHost = String(req.headers.host || '');
+  let requestHostname = '';
+  try {
+    requestHostname = new URL(`http://${requestHost}`).hostname;
+  } catch {
+    return false;
+  }
+  if (parsed.hostname === requestHostname) return true;
+  const loopbackNames = new Set(['localhost', '127.0.0.1', '::1', '[::1]']);
+  if (
+    loopbackNames.has(parsed.hostname) &&
+    (loopbackNames.has(requestHostname) || isLoopbackHost(host))
+  ) {
+    return true;
+  }
+  return false;
+}
+
 server.on('upgrade', (req, socket, head) => {
   const url = new URL(req.url || '/', `http://${req.headers.host || 'localhost'}`);
   if (url.pathname !== '/codex') {
+    socket.destroy();
+    return;
+  }
+  if (!isAllowedUpgradeOrigin(req)) {
+    socket.write('HTTP/1.1 403 Forbidden\r\nConnection: close\r\n\r\n');
     socket.destroy();
     return;
   }
@@ -1499,6 +1600,19 @@ wss.on('connection', async (ws, req) => {
   let initialized = false;
   let connectionCounted = true;
   activeConnections += 1;
+  const helloTimeoutMs = Number.parseInt(
+    process.env.CLAWBOT_BRIDGE_HELLO_TIMEOUT_MS || '10000',
+    10
+  );
+  const helloTimer = setTimeout(() => {
+    if (!initialized) {
+      try {
+        ws.close(4008, 'hello timeout');
+      } catch {
+        // The socket may already be gone.
+      }
+    }
+  }, helloTimeoutMs);
 
   function send(type, extra = {}) {
     if (ws.readyState === 1) {
@@ -1589,6 +1703,7 @@ wss.on('connection', async (ws, req) => {
         return;
       }
       initialized = true;
+      clearTimeout(helloTimer);
       const cwd = String(message.cwd || bridgeCwd).trim() || bridgeCwd;
       const resolvedCodexBin = await resolveCodexCommand();
       await startStdioTransport(cwd, resolvedCodexBin);
@@ -1617,6 +1732,7 @@ wss.on('connection', async (ws, req) => {
   });
 
   function closeConnection() {
+    clearTimeout(helloTimer);
     if (connectionCounted) {
       connectionCounted = false;
       activeConnections = Math.max(0, activeConnections - 1);
@@ -1630,6 +1746,12 @@ wss.on('connection', async (ws, req) => {
 
 server.listen(port, host);
 await once(server, 'listening');
+if (port === 0) {
+  const boundAddress = server.address();
+  if (boundAddress && typeof boundAddress === 'object') {
+    port = boundAddress.port;
+  }
+}
 const advertised = advertisedHosts();
 const primaryBridgeUrl = bridgeWebSocketUrl(advertised[0].address);
 const payload = quickConnectPayload(primaryBridgeUrl);

@@ -21,7 +21,7 @@ class AboutPage extends StatefulWidget {
 
 class _AboutPageState extends State<AboutPage> {
   static const String _userGuideUrl =
-      'https://omnimind-ai.github.io/OmniBot-Docs/en/';
+      'https://github.com/argamerzz9582-debug/ClawBot#quick-start';
 
   String _version = '';
   AppUpdateStatus? _updateStatus = AppUpdateService.statusNotifier.value;

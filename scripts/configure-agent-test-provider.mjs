@@ -15,6 +15,17 @@ const profileId = 'oob-emulator-regression';
 const quote = s => `'${s.replaceAll("'", "'\\''")}'`;
 const extras = {operation: 'configure', profileId, name: 'Emulator regression',
   baseUrl, apiKey, modelId: model};
+
+// Exported debug receivers require the per-install token (DebugCommandGuard);
+// create the file on first use, exactly as the receiver would.
+const debugToken = execFileSync(adb, ['-s', serial, 'shell', 'run-as', 'com.clawbot.ai', 'sh', '-c',
+  'if [ ! -s files/debug_command_token ]; then head -c 32 /dev/urandom | od -An -tx1 | tr -d " \\n" > files/debug_command_token; fi; cat files/debug_command_token'],
+  {encoding: 'utf8', timeout: 15000}).replace(/[\r\n]/g, '');
+if (!debugToken) {
+  throw new Error('could not read or create the debug command token via adb run-as');
+}
+extras['com.clawbot.ai.DEBUG_TOKEN'] = debugToken;
+
 const command = 'am broadcast -n com.clawbot.ai/.debug.DebugModelProviderConfigReceiver ' +
   '-a com.clawbot.ai.debug.CONFIGURE_MODEL_PROVIDER ' +
   Object.entries(extras).map(([key,value]) => `--es ${key} ${quote(value)}`).join(' ');

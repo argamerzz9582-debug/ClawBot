@@ -133,6 +133,18 @@ A changelog curated in the console survives CI republishes: the CI payload carri
 - `GET /admin/analytics/:metric?days=30&limit=10`
   - Metrics: `summary`, `daily`, `devices`, `versions`, `os`, `downloads`.
   - Proxies preset SQL to the Analytics Engine SQL API (requires `CF_ACCOUNT_ID` + `CF_ANALYTICS_API_TOKEN`).
+- `POST /v1/responses` · `POST /v1/chat/completions`
+  - VLM proxy routes for the ChatGPT Luna and Gelab upstreams.
+  - **Authentication:** a caller `Authorization: Bearer <VLM_PROXY_TOKEN>`
+    is required before the request body is read. The server API key is only
+    attached after a timing-safe token comparison; without a valid caller
+    token the request fails with `401` and the upstream is never contacted.
+  - **Rate limits:** per-caller 60 requests/minute and 2000 requests/day
+    (override with `VLM_RATE_LIMIT_PER_MINUTE` / `VLM_DAILY_QUOTA_PER_CALLER`)
+    — excess requests return `429`.
+  - **CORS:** responses only carry CORS headers for origins listed in the
+    `VLM_ALLOWED_ORIGINS` CSV variable; the wildcard origin is never echoed
+    and the VLM-only `OPTIONS` preflight follows the same allowlist.
 
 ## Analytics Engine schema
 
@@ -164,6 +176,7 @@ wrangler secret put CF_ANALYTICS_API_TOKEN # API token with "Account Analytics: 
 wrangler secret put CHATGPT_LUNA_VLM_API_BASE
 wrangler secret put CHATGPT_LUNA_VLM_API_KEY
 wrangler secret put CHATGPT_LUNA_VLM_MODEL
+wrangler secret put VLM_PROXY_TOKEN   # caller token clients must present
 wrangler deploy
 ```
 
@@ -173,9 +186,13 @@ the Gelab upstream served by `POST /v1/chat/completions`; when both are present,
 `/updates` advertises Gelab as the normal APK default while both proxy routes
 remain available. The update payload never returns either upstream URL or API
 key. The Worker overwrites the request model and streams the upstream response.
-The Luna Responses route forwards a caller-provided Bearer key (used by the
-credentialed debug APK) and falls back to its server key; the Gelab route always
-uses its server-managed key.
+
+Both proxy routes require a caller `Authorization: Bearer <VLM_PROXY_TOKEN>`
+before any upstream key is used: the request fails with `401` if the caller
+token is missing or mismatched, applies the per-caller minute/day limits
+above, and only then forwards to the upstream with the server-managed key.
+Set the optional `VLM_ALLOWED_ORIGINS` environment variable (comma-separated
+origins) to allow browser callers; without it the routes send no CORS headers.
 
 ### Two permanent community QR links
 

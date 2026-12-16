@@ -97,6 +97,9 @@ class App : BaseApplication() {
         com.rk.libcommons.application = this
         Res.application = this
 
+        measureStartupStep("File inbox index") {
+            com.clawbot.ai.mcp.McpFileInbox.initialize(this)
+        }
         measureStartupStep("Credentials and providers") {
             MMKV.initialize(this)
             CredentialEndpointSecurity.configureDebugLoopback(BuildConfig.DEBUG)

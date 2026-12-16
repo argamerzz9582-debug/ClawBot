@@ -72,7 +72,7 @@ class BrowserHostStoreTest {
     }
 }
 
-private class FakeBrowserHostKeyValueStore : BrowserHostKeyValueStore {
+internal class FakeBrowserHostKeyValueStore : BrowserHostKeyValueStore {
     private val strings = linkedMapOf<String, String>()
     private val booleans = linkedMapOf<String, Boolean>()
     private val longs = linkedMapOf<String, Long>()

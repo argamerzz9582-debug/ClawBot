@@ -28,6 +28,9 @@ const ADMIN_ANALYTICS_ROUTE_PREFIX = "/admin/analytics/";
 const VLM_RESPONSES_PATH = "/v1/responses";
 const VLM_CHAT_COMPLETIONS_PATH = "/v1/chat/completions";
 const MAX_VLM_REQUEST_BYTES = 8 * 1024 * 1024;
+const VLM_DEFAULT_RATE_LIMIT_PER_MINUTE = 60;
+const VLM_DEFAULT_DAILY_QUOTA_PER_CALLER = 2000;
+const VLM_RATE_WINDOW_MS = 60 * 1000;
 const MAX_COMMUNITY_QR_BYTES = 5 * 1024 * 1024;
 const ANALYTICS_RETENTION_DAYS = 90;
 const JSON_HEADERS = {
@@ -42,14 +45,23 @@ const worker = {
     const pathname = normalizePath(url.pathname);
 
     if (request.method === "OPTIONS") {
-      return new Response(null, {
-        status: 204,
-        headers: {
-          ...JSON_HEADERS,
-          "access-control-allow-methods": "GET,HEAD,POST,PUT,PATCH,DELETE,OPTIONS",
-          "access-control-allow-headers": "authorization,content-type,if-none-match,x-content-sha256,x-content-size,x-update-token",
-        },
-      });
+      const isVlmPath = pathname === VLM_RESPONSES_PATH ||
+        pathname === VLM_CHAT_COMPLETIONS_PATH;
+      const headers = {
+        ...JSON_HEADERS,
+        "access-control-allow-methods": "GET,HEAD,POST,PUT,PATCH,DELETE,OPTIONS",
+        "access-control-allow-headers": "authorization,content-type,if-none-match,x-content-sha256,x-content-size,x-update-token",
+      };
+      if (isVlmPath) {
+        // VLM preflight never advertises a wildcard origin: only origins
+        // explicitly allowlisted in VLM_ALLOWED_ORIGINS are echoed.
+        delete headers["access-control-allow-origin"];
+        const allowedOrigin = vlmCorsOrigin(request, env);
+        if (allowedOrigin) {
+          headers["access-control-allow-origin"] = allowedOrigin;
+        }
+      }
+      return new Response(null, { status: 204, headers });
     }
 
     try {
@@ -558,6 +570,18 @@ async function handleOfficialVlmProxy(request, pathname, env) {
     throw httpError(404, "Official VLM route is not enabled");
   }
 
+  // Caller authentication happens before any body work. The server-managed
+  // upstream key is only released to callers presenting VLM_PROXY_TOKEN;
+  // every other caller must bring its own upstream key (passthrough), and
+  // requests with no credential at all are rejected.
+  const clientKey = bearerToken(request.headers.get("authorization"));
+  const proxyToken = stringValue(env.VLM_PROXY_TOKEN);
+  const usesServerKey = Boolean(proxyToken) && timingSafeEquals(clientKey, proxyToken);
+  if (!usesServerKey && !clientKey) {
+    throw httpError(401, "VLM caller credential required");
+  }
+  enforceVlmRateLimit(vlmCallerId(request, clientKey), env);
+
   const contentType = stringValue(request.headers.get("content-type")).toLowerCase();
   if (!contentType.startsWith("application/json")) {
     throw httpError(415, "Content-Type must be application/json");
@@ -583,11 +607,8 @@ async function handleOfficialVlmProxy(request, pathname, env) {
   payload.model = config.model;
 
   const upstreamUrl = buildOpenAiUpstreamUrl(config.apiBase, config.wireApi);
-  const clientApiKey = requestedWireApi === "responses"
-    ? bearerToken(request.headers.get("authorization"))
-    : "";
   const upstreamHeaders = new Headers({
-    "authorization": `Bearer ${clientApiKey || config.apiKey}`,
+    "authorization": `Bearer ${usesServerKey ? config.apiKey : clientKey}`,
     "content-type": "application/json",
     "accept": payload.stream === true ? "text/event-stream" : "application/json",
   });
@@ -603,9 +624,12 @@ async function handleOfficialVlmProxy(request, pathname, env) {
   }
 
   const responseHeaders = new Headers({
-    "access-control-allow-origin": "*",
     "cache-control": "no-store",
   });
+  const allowedOrigin = vlmCorsOrigin(request, env);
+  if (allowedOrigin) {
+    responseHeaders.set("access-control-allow-origin", allowedOrigin);
+  }
   for (const name of ["content-type", "retry-after", "x-request-id"]) {
     const value = upstreamResponse.headers.get(name);
     if (value) responseHeaders.set(name, value);
@@ -621,6 +645,80 @@ function bearerToken(value) {
   const normalized = stringValue(value);
   const match = /^Bearer\s+(.+)$/i.exec(normalized);
   return match ? match[1].trim() : "";
+}
+
+function vlmCorsOrigin(request, env) {
+  const origin = stringValue(request.headers.get("origin"));
+  if (!origin) return null;
+  const allowed = stringValue(env.VLM_ALLOWED_ORIGINS)
+    .split(",")
+    .map((entry) => entry.trim())
+    .filter(Boolean);
+  return allowed.includes(origin) ? origin : null;
+}
+
+function vlmCallerId(request, clientKey) {
+  if (clientKey) return `tok:${clientKey}`;
+  const ip = stringValue(request.headers.get("cf-connecting-ip")) || "unknown";
+  return `ip:${ip}`;
+}
+
+function parsePositiveIntEnv(raw, fallback) {
+  const parsed = Number.parseInt(stringValue(raw), 10);
+  return Number.isFinite(parsed) && parsed > 0 ? parsed : fallback;
+}
+
+function vlmRateState() {
+  if (!globalThis.__clawbotVlmRateState) {
+    globalThis.__clawbotVlmRateState = { windows: new Map(), days: new Map() };
+  }
+  return globalThis.__clawbotVlmRateState;
+}
+
+/**
+ * Best-effort per-caller rate and daily quota limits. State is isolate-local
+ * (documented limitation: a fresh isolate starts with fresh counters); the
+ * limits still bound abuse within an isolate's lifetime.
+ */
+function enforceVlmRateLimit(callerId, env) {
+  const perMinute = parsePositiveIntEnv(
+    env.VLM_RATE_LIMIT_PER_MINUTE,
+    VLM_DEFAULT_RATE_LIMIT_PER_MINUTE
+  );
+  const perDay = parsePositiveIntEnv(
+    env.VLM_DAILY_QUOTA_PER_CALLER,
+    VLM_DEFAULT_DAILY_QUOTA_PER_CALLER
+  );
+  const state = vlmRateState();
+  const now = Date.now();
+
+  const minuteSlot = Math.floor(now / VLM_RATE_WINDOW_MS);
+  const windowKey = `${minuteSlot}:${callerId}`;
+  const windowCount = (state.windows.get(windowKey) || 0) + 1;
+  state.windows.set(windowKey, windowCount);
+  if (state.windows.size > 10_000) {
+    for (const key of state.windows.keys()) {
+      if (Number.parseInt(key.split(":")[0], 10) < minuteSlot - 2) {
+        state.windows.delete(key);
+      }
+    }
+  }
+  if (windowCount > perMinute) {
+    throw httpError(429, "VLM rate limit exceeded");
+  }
+
+  const dayKey = `${new Date(now).toISOString().slice(0, 10)}:${callerId}`;
+  const dayCount = (state.days.get(dayKey) || 0) + 1;
+  state.days.set(dayKey, dayCount);
+  if (state.days.size > 10_000) {
+    const today = dayKey.split(":")[0];
+    for (const key of state.days.keys()) {
+      if (key.split(":")[0] < today) state.days.delete(key);
+    }
+  }
+  if (dayCount > perDay) {
+    throw httpError(429, "VLM daily quota exceeded");
+  }
 }
 
 function buildCloudServicePolicy(currentVersion, config) {

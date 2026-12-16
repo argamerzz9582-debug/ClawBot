@@ -31,7 +31,7 @@ import io.ktor.server.engine.EmbeddedServer
 import io.ktor.server.engine.embeddedServer
 import io.ktor.server.plugins.calllogging.CallLogging
 import io.ktor.server.plugins.contentnegotiation.ContentNegotiation
-import io.ktor.server.request.host
+import io.ktor.server.plugins.origin
 import io.ktor.server.request.path
 import io.ktor.server.response.header
 import io.ktor.server.response.respond
@@ -70,7 +70,9 @@ object McpServerManager {
     private const val TAG = "[McpServerManager]"
     private const val PREF_ENABLE = "mcp_server_enabled"
     private const val PREF_HOST = "mcp_server_host"
-    private const val PREF_TOKEN_VAULT = "mcp_server_token_v2" // The Encrypted Token
+    private const val PREF_TOKEN_VAULT = "mcp_server_token_v2" // Legacy vault (migration source)
+    private const val SECRET_MCP_ADMIN_TOKEN = "mcp_admin_token"
+    private const val LEGACY_PLAIN_TOKEN_KEY = "mcp_server_token"
     private const val PREF_PORT = "mcp_server_port"
     private const val DEFAULT_PORT = 8899
     private const val LOOPBACK_HOST = "127.0.0.1"
@@ -82,6 +84,7 @@ object McpServerManager {
     internal val serverScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
 
     private val mmkv by lazy { com.tencent.mmkv.MMKV.defaultMMKV() }
+    private val appSecretStore by lazy { com.clawbot.ai.util.KeystoreSecretStore() }
     private val serverLock = Any()
     private val webChatSessionLock = Any()
     private val webChatSessions: MutableMap<String, Long> = mutableMapOf()
@@ -135,7 +138,11 @@ object McpServerManager {
 
     fun refreshToken(context: Context): McpServerState {
         val newToken = generateToken()
-        TokenVault.encryptAndStore(mmkv, PREF_TOKEN_VAULT, newToken)
+        // Fail closed: a Keystore failure aborts the rotation instead of
+        // writing the new token anywhere weaker.
+        appSecretStore.putSecret(SECRET_MCP_ADMIN_TOKEN, newToken)
+        mmkv.remove(PREF_TOKEN_VAULT)
+        mmkv.remove(LEGACY_PLAIN_TOKEN_KEY)
         cachedToken = newToken
         if (isRunning || mmkv.decodeBool(PREF_ENABLE, false)) {
             return restart(context)
@@ -594,13 +601,11 @@ object McpServerManager {
     }
 
     private fun isLanRequest(call: io.ktor.server.application.ApplicationCall): Boolean {
-        val remoteHost = call.request.headers["X-Forwarded-For"]
-            ?.split(",")
-            ?.firstOrNull()
-            ?.trim()
-            ?: call.request.headers["X-Real-IP"]
-            ?: call.request.host()
-        return McpNetworkUtils.isLanAddress(remoteHost)
+        // Socket peer address only. X-Forwarded-For / X-Real-IP / Host are
+        // client-controlled, and this embedded server has no trusted-proxy
+        // configuration, so forwarded headers must never decide LAN status.
+        val peerHost = call.request.origin.remoteHost
+        return McpNetworkUtils.isLanAddress(peerHost)
     }
 
     // ==================== Token management ====================
@@ -611,26 +616,25 @@ object McpServerManager {
      */
     private fun ensureToken(): String {
         cachedToken?.let { return it }
-        // Try to decrypt from encrypted storage
-        val decrypted = TokenVault.decryptFrom(mmkv, PREF_TOKEN_VAULT)
-        if (decrypted != null) {
-            cachedToken = decrypted
-            return decrypted
-        }
-        // Compatible with older versions: Try to read plaintext tokens and migrate to encrypted storage
-        val legacyPlain = mmkv.decodeString("mcp_server_token")
-        if (!legacyPlain.isNullOrBlank()) {
-            TokenVault.encryptAndStore(mmkv, PREF_TOKEN_VAULT, legacyPlain)
-            mmkv.remove("mcp_server_token")
-            cachedToken = legacyPlain
-            ClawBotLog.i(TAG, "Migrated legacy plain token to encrypted vault")
-            return legacyPlain
-        }
-        // Completely new generation
-        val newToken = generateToken()
-        TokenVault.encryptAndStore(mmkv, PREF_TOKEN_VAULT, newToken)
-        cachedToken = newToken
-        return newToken
+        val token = McpAdminTokenMigration.resolve(
+            cached = null,
+            vaultSecret = runCatching {
+                appSecretStore.getSecret(SECRET_MCP_ADMIN_TOKEN)
+            }.getOrNull(),
+            // Legacy reads may surface values the old weakly-keyed vault stored
+            // (including its historical plaintext downgrade); they are sealed
+            // into AppSecretStore immediately and the legacy keys are dropped.
+            legacyVault = TokenVault.decryptFrom(mmkv, PREF_TOKEN_VAULT),
+            legacyPlain = mmkv.decodeString(LEGACY_PLAIN_TOKEN_KEY),
+            generate = { generateToken() },
+            storeSecret = { value -> appSecretStore.putSecret(SECRET_MCP_ADMIN_TOKEN, value) },
+            clearLegacy = {
+                mmkv.remove(PREF_TOKEN_VAULT)
+                mmkv.remove(LEGACY_PLAIN_TOKEN_KEY)
+            }
+        )
+        cachedToken = token
+        return token
     }
 
     private fun generateToken(): String {
@@ -690,30 +694,14 @@ private object TokenVault {
         return key
     }
 
-    /**
-     * Encrypt the plaintext token and deposit it in MMKV after Base64 encoding.
-     */
-    fun encryptAndStore(mmkv: com.tencent.mmkv.MMKV, key: String, plainText: String) {
-        try {
-            val context = com.clawbot.ai.App.instance
-            val secretKey = deriveKey(context)
-            val iv = ByteArray(GCM_IV_SIZE).also { SecureRandom().nextBytes(it) }
-            val cipher = Cipher.getInstance(TRANSFORMATION)
-            cipher.init(Cipher.ENCRYPT_MODE, secretKey, GCMParameterSpec(128, iv))
-            val encrypted = cipher.doFinal(plainText.toByteArray(Charsets.UTF_8))
-            // IV + ciphertext
-            val combined = iv + encrypted
-            val encoded = Base64.encodeToString(combined, Base64.NO_WRAP or Base64.URL_SAFE)
-            mmkv.encode(key, encoded)
-        } catch (e: Exception) {
-            ClawBotLog.e("TokenVault", "encryptAndStore failed: ${e.message}")
-            // Downgrade: Clear text is still stored when the encryption fails (available)
-            mmkv.encode(key, plainText)
-        }
-    }
+    // NOTE: encryptAndStore was removed: it downgraded to plaintext when
+    // encryption failed. New writes go through AppSecretStore (fail closed).
+
 
     /**
-     * Read and decrypt the token from MMKV. Returning null means that there is no non-existence or decryption failure.
+     * Legacy migration read: decrypt the old vault value, tolerating the
+     * historical plaintext downgrade so it can be re-sealed into
+     * AppSecretStore. Never used for new writes.
      */
     fun decryptFrom(mmkv: com.tencent.mmkv.MMKV, key: String): String? {
         val stored = mmkv.decodeString(key) ?: return null
@@ -736,5 +724,36 @@ private object TokenVault {
             }
             return null
         }
+    }
+}
+
+
+/**
+ * Resolves the MCP admin token, migrating legacy (weakly-encrypted or
+ * plaintext) values into the fail-closed AppSecretStore. Never persists a
+ * plaintext fallback: [storeSecret] failures propagate to the caller.
+ */
+internal object McpAdminTokenMigration {
+    fun resolve(
+        cached: String?,
+        vaultSecret: String?,
+        legacyVault: String?,
+        legacyPlain: String?,
+        generate: () -> String,
+        storeSecret: (String) -> Unit,
+        clearLegacy: () -> Unit
+    ): String {
+        cached?.takeIf { it.isNotBlank() }?.let { return it }
+        vaultSecret?.takeIf { it.isNotBlank() }?.let { return it }
+        val migrated = legacyVault?.takeIf { it.isNotBlank() }
+            ?: legacyPlain?.takeIf { it.isNotBlank() }
+        if (migrated != null) {
+            storeSecret(migrated)
+            clearLegacy()
+            return migrated
+        }
+        val fresh = generate()
+        storeSecret(fresh)
+        return fresh
     }
 }

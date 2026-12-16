@@ -397,9 +397,54 @@ android {
     lint {
         // Using the lint.xml configuration of the project root directory
         lintConfig = file("../lint.xml")
-        // Think of errors as warnings to continue building
-        abortOnError = false
+        // Lint errors must fail the build (audit: no suppressed error gate).
+        abortOnError = true
     }
+}
+
+// Release artifacts must never bake API keys/secrets into BuildConfig.
+// Any secret-like String field (API_KEY/SECRET/TOKEN/PASSWORD/CREDENTIAL)
+// with a non-placeholder value fails assemble/bundle for release variants.
+androidComponents.onVariants { variant ->
+    if (variant.buildType != "release") return@onVariants
+    val variantName = variant.name
+    val capitalized = variantName.replaceFirstChar { it.uppercase() }
+    val generatedBuildConfig = layout.buildDirectory
+        .file("generated/source/buildConfig/$variantName/com/clawbot/ai/BuildConfig.java")
+    val checkTask = tasks.register("check${capitalized}BuildConfigSecrets") {
+        group = "verification"
+        description = "Fails when $variantName BuildConfig carries secret-like values"
+        dependsOn("generate${capitalized}BuildConfig")
+        inputs.file(generatedBuildConfig)
+        doLast {
+            val file = generatedBuildConfig.get().asFile
+            if (!file.exists()) {
+                throw GradleException("Generated BuildConfig missing for $variantName: $file")
+            }
+            val secretName = Regex("(?i)(API_?KEY|SECRET|TOKEN|PASSWORD|CREDENTIAL)")
+            val allowedValue = Regex("(?i)(|change_?me|placeholder|your[._-].*|null|none|example.*|redacted)")
+            val fieldRegex = Regex("""public\s+static\s+final\s+String\s+(\w+)\s*=\s*"([^"]*)"\s*;""")
+            val offenders = fieldRegex.findAll(file.readText())
+                .filter { match ->
+                    val name = match.groupValues[1]
+                    val value = match.groupValues[2].trim()
+                    secretName.containsMatchIn(name) && !allowedValue.matches(value)
+                }
+                .map { match -> match.groupValues[1] to match.groupValues[2] }
+                .toList()
+            if (offenders.isNotEmpty()) {
+                val detail = offenders.joinToString(", ") { (name, value) ->
+                    "$name (${value.length} chars, prefix '${value.take(4)}')"
+                }
+                throw GradleException(
+                    "Release BuildConfig bakes secret-like values: $detail. " +
+                        "API keys must be provided at runtime, never compiled into release artifacts."
+                )
+            }
+        }
+    }
+    tasks.matching { it.name == "assemble$capitalized" || it.name == "bundle$capitalized" }
+        .configureEach { dependsOn(checkTask) }
 }
 
 tasks.named("preBuild").configure {

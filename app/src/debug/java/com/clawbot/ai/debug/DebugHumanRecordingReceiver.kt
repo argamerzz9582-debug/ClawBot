@@ -22,6 +22,10 @@ import kotlinx.coroutines.withContext
 
 class DebugHumanRecordingReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent?) {
+        if (!DebugCommandGuard.isAuthorized(context, intent)) {
+            android.util.Log.w("DebugCommandGuard", "Rejected unauthorized debug broadcast to ${javaClass.simpleName}")
+            return
+        }
         val pendingResult = goAsync()
         val appContext = context.applicationContext
         scope.launch {

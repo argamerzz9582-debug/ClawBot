@@ -263,8 +263,8 @@ test("WebChat realtime updates are ordered without a dropping host buffer", asyn
     "app/src/main/java/com/clawbot/ai/webchat/RealtimeHub.kt",
   );
 
-  assert.match(hub, /Channel<RealtimeEvent>\(Channel\.UNLIMITED\)/);
-  assert.match(hub, /for \(event in pendingEvents\) \{\s*events\.emit\(event\)/);
+  assert.match(hub, /Channel<PendingEvent>\(Channel\.UNLIMITED\)/);
+  assert.match(hub, /for \(pending in pendingEvents\) \{\s*if \(visible\(pending\.isVisible\)\) events\.emit\(pending\.event\)/);
   assert.doesNotMatch(hub, /extraBufferCapacity\s*=\s*256|BufferOverflow\.DROP_OLDEST|events\.tryEmit/);
 });
 
@@ -294,15 +294,17 @@ test("context compaction is an explicit slash command, not an automatic syntheti
 });
 
 test("manual context thresholds remain user-configurable instead of capped by chat UI", async () => {
-  const [chatPageUi, overlays] = await Promise.all([
+  const [chatPageUi, overlays, thresholdSheet] = await Promise.all([
     source("ui/lib/features/home/pages/chat/chat_page_ui.dart"),
     source("ui/lib/features/home/pages/chat/widgets/chat_page_overlays.dart"),
+    source("ui/lib/features/home/pages/chat/widgets/context_threshold_sheet.dart"),
   ]);
 
   assert.doesNotMatch(chatPageUi, /_k(?:Min|Max)ContextTokenThreshold/);
   assert.doesNotMatch(overlays, /_k(?:Min|Max)ContextTokenThreshold/);
-  assert.match(overlays, /if \(parsed <= 0\)/);
-  assert.match(overlays, /widget\.initialThreshold,\s*_draftThreshold\.round\(\)/);
+  assert.doesNotMatch(thresholdSheet, /_k(?:Min|Max)ContextTokenThreshold/);
+  assert.match(thresholdSheet, /if \(parsed <= 0\)/);
+  assert.match(thresholdSheet, /widget\.initialThreshold,\s*_draftThreshold\.round\(\)/);
 });
 
 test("no chat path can reintroduce automatic context compaction or a second turn loop", async () => {
@@ -359,7 +361,8 @@ test("the local Agent loop does not add an unreachable tool batch scheduler", as
     "app/src/main/java/com/clawbot/ai/agent/AgentOrchestrator.kt",
   );
 
-  assert.match(orchestrator, /for \(call in validatedCalls\) \{/);
+  assert.match(orchestrator, /val batches = AgentToolExecutionPolicy\.batches\(validatedCalls\)/);
+  assert.match(orchestrator, /batchLoop@ for \(batch in batches\) \{/);
   assert.match(orchestrator, /round=\$round model_tool_calls=\$\{validatedCalls\.size}/);
   assert.doesNotMatch(orchestrator, /ToolBatch|batch\.parallel|awaitAll\(\)/);
 });
@@ -384,7 +387,7 @@ test("every persisted history page restores terminal tool and thinking presentat
     repository.indexOf("suspend fun clearConversationMessages("),
   );
 
-  assert.match(pagedHistory, /val normalized = normalizeEntriesForDisplay\(entries\)/);
+  assert.match(pagedHistory, /val normalized = normalizeEntriesForDisplay\(page\.entries\)/);
   assert.doesNotMatch(pagedHistory, /if \(offset == 0\)/);
 });
 
@@ -410,17 +413,25 @@ test("managed Harness installation is explicit and never runs from chat launch",
     runtimeManager.indexOf("private suspend fun prepareLocalAcpLaunch"),
     runtimeManager.indexOf("private suspend fun prepareSharedProviderBinding"),
   );
-  const agentDispatch = runtimeManager.slice(
-    runtimeManager.indexOf('if (method.startsWith("agent/"))'),
-    runtimeManager.indexOf('if (\n            method == "model/list"'),
+  const agentDispatchStart = runtimeManager.indexOf(
+    'if (id == NA_AGENT_ID) return naRuntime.handle(method, args)',
   );
+  const agentDispatchEnd = runtimeManager.indexOf(
+    'return withAgentPackageVersions(localRuntimeFor(id).handleMethod(method, args), distributionId)',
+  );
+  assert.ok(
+    agentDispatchStart >= 0 && agentDispatchEnd > agentDispatchStart,
+    "agent/prepare dispatch markers must resolve to a real slice",
+  );
+  const agentDispatch = runtimeManager.slice(agentDispatchStart, agentDispatchEnd);
   const chatEntry = chatPage.slice(
     chatPage.indexOf("Future<void> _handleAgentTap()"),
     chatPage.indexOf("Future<void> _leaveAgentMode()"),
   );
 
   assert.doesNotMatch(launchEnvironment, /ensureManagedAcpAdapter\(/);
-  assert.match(agentDispatch, /if \(method == "agent\/prepare"\) \{\s*ensureManagedAcpAdapter\(targetProfile, force = canonicalArgs\["force"\] == true\)/);
+  assert.match(agentDispatch, /if \(method == "agent\/prepare"\) \{\s*require\(args\.stringValue\("distributionId"\)/);
+  assert.match(agentDispatch, /ensureManagedAcpAdapter\(profile, force = args\["force"\] == true, distribution = distribution\)/);
   assert.doesNotMatch(chatEntry, /prepareAgent\(/);
 });
 
@@ -480,7 +491,7 @@ test("every local Harness attributes a session-scoped update through its active 
     runtimeManager.indexOf("// Standard ACP session/update notifications are session-scoped"),
   );
 
-  assert.match(eventProjection, /val implicitTurnId = if \(sourceAgentId != null\) \{\s*localEventRuntime\.activeTurnIdForSession\(threadId\)/);
+  assert.match(eventProjection, /val implicitTurnId = if \(sourceAgentId != null\) \{\s*localEventRuntime\?\.activeTurnIdForSession\(threadId\)/);
   assert.doesNotMatch(eventProjection, /supportsImplicitTurnAttribution|activeAgentId\(\)/);
   assert.doesNotMatch(adapters, /supportsImplicitTurnAttribution/);
 });
@@ -491,9 +502,9 @@ test("model discovery leaves catalog size to the active harness", async () => {
     source("app/src/main/java/com/clawbot/ai/agent/runtime/AgentRuntimeManager.kt"),
   ]);
 
-  assert.match(runtimeService, /static Future<Map<String, dynamic>> listModels\(\) \{\s*return _invokeMap\('model\/list'\);\s*\}/);
+  assert.match(runtimeService, /static Future<Map<String, dynamic>> listModels\(\{required String agentId\}\) \{\s*return _invokeMap\('model\/list', \{'agentId': _requiredAgentId\(agentId\)\}\);\s*\}/);
   assert.doesNotMatch(runtimeService, /_invokeMap\('model\/list', \{'limit': \d+\}\)/);
-  assert.match(runtimeManager, /"model\/list" -> requestWrappedList\(\s*"model\/list",\s*canonicalArgs,\s*"models"/);
+  assert.match(runtimeManager, /"model\/list" -> requestWrappedList\(\s*"model\/list",\s*ownedArgs,\s*"models"/);
   assert.doesNotMatch(runtimeManager, /args\.ifEmpty \{ mapOf\("limit" to \d+\) \}/);
 });
 
@@ -503,7 +514,7 @@ test("session discovery follows official cursors without a client-side page ceil
     source("ui/lib/features/home/pages/agent/agent_sessions_page.dart"),
   ]);
 
-  assert.match(runtimeService, /static Future<Map<String, dynamic>> listSessions\(\{\s*int\? limit,/);
+  assert.match(runtimeService, /static Future<Map<String, dynamic>> listSessions\(\{\s*required String agentId,\s*int\? limit,/);
   assert.match(runtimeService, /if \(limit != null\) 'limit': limit,/);
   assert.match(sessionsPage, /final seenCursors = <String>\{\};\s*while \(true\)/);
   assert.match(sessionsPage, /nextCursor == null \|\| !seenCursors\.add\(nextCursor\)/);
@@ -618,7 +629,13 @@ test("the local ACP connection terminates prompts with PromptResponse, not priva
 
 test("explicit managed preparation can retry old failures and must own the install gate", async () => {
   const source = await readFile(new URL("../app/src/main/java/com/clawbot/ai/agent/runtime/AgentRuntimeManager.kt", import.meta.url), "utf8");
-  const prepare = source.slice(source.indexOf("private suspend fun ensureManagedAcpAdapter(profile:"), source.indexOf("private suspend fun ensureManagedAcpAdapterLocked"));
+  const prepareStart = source.indexOf("private suspend fun ensureManagedAcpAdapter(");
+  const prepareEnd = source.indexOf("private suspend fun ensureManagedAcpAdapterLocked");
+  assert.ok(
+    prepareStart >= 0 && prepareEnd > prepareStart,
+    "managed preparation markers must resolve to a real slice",
+  );
+  const prepare = source.slice(prepareStart, prepareEnd);
   const install = source.slice(source.indexOf("private suspend fun ensureManagedAcpAdapterLocked"), source.indexOf("private suspend fun isTerminalCommandAvailable"));
   assert.match(prepare, /managedAcpPreparationGate.run\(profile.id\)/);
   assert.doesNotMatch(prepare, /if \(managedAcpPreparationGate.isBusy\)/);
@@ -632,5 +649,7 @@ test("explicit managed preparation can retry old failures and must own the insta
   assert.match(manager, /if \(!force && !shouldPrepareManagedAcpAdapter\(/);
   const initialization = local.slice(local.indexOf("agentInfo = initialized"), local.indexOf("processExitWatcher?.cancel()", local.indexOf("agentInfo = initialized")));
   assert.match(initialization, /preparationRevision = profileStore.health\(profile.id\).preparationRevision/);
-  assert.doesNotMatch(initialization, /officialRuntime/);
+  // The handshake (officialRuntime) may gate embedded checks, but it must
+  // never supply the installed preparation revision.
+  assert.doesNotMatch(initialization, /preparationRevision\s*=\s*officialRuntime|officialRuntime\?\.preparationRevision/);
 });

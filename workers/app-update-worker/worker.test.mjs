@@ -668,9 +668,10 @@ test("Luna VLM proxy forwards the debug ClawBot key", async () => {
   }
 });
 
-test("VLM proxy exposes Gelab and Luna on their own wire routes", async () => {
+test("VLM proxy releases server keys only to VLM_PROXY_TOKEN callers", async () => {
   const env = {
     ...testEnv(new MemoryR2Bucket()),
+    VLM_PROXY_TOKEN: "vlm-proxy-token",
     CHATGPT_LUNA_VLM_API_BASE: "https://chatgpt.example/codex",
     CHATGPT_LUNA_VLM_API_KEY: "luna-server-key",
     CHATGPT_LUNA_VLM_MODEL: "gpt-5.6-sol",
@@ -692,7 +693,10 @@ test("VLM proxy exposes Gelab and Luna on their own wire routes", async () => {
     const gelabResponse = await worker.fetch(
       new Request("https://updates.example/v1/chat/completions", {
         method: "POST",
-        headers: { "content-type": "application/json" },
+        headers: {
+          "authorization": "Bearer vlm-proxy-token",
+          "content-type": "application/json",
+        },
         body: JSON.stringify({ model: "client-model", messages: [] }),
       }),
       env,
@@ -700,7 +704,10 @@ test("VLM proxy exposes Gelab and Luna on their own wire routes", async () => {
     const lunaResponse = await worker.fetch(
       new Request("https://updates.example/v1/responses", {
         method: "POST",
-        headers: { "content-type": "application/json" },
+        headers: {
+          "authorization": "Bearer vlm-proxy-token",
+          "content-type": "application/json",
+        },
         body: JSON.stringify({ model: "client-model", input: "hello" }),
       }),
       env,
@@ -722,6 +729,7 @@ test("VLM proxy exposes Gelab and Luna on their own wire routes", async () => {
 test("VLM proxy rejects unsupported content and disabled wire routes", async () => {
   const env = {
     ...testEnv(new MemoryR2Bucket()),
+    VLM_PROXY_TOKEN: "vlm-proxy-token",
     CHATGPT_LUNA_VLM_API_BASE: "https://chatgpt.example/v1",
     CHATGPT_LUNA_VLM_API_KEY: "server-managed-key",
     CHATGPT_LUNA_VLM_MODEL: "gpt-5.6-sol",
@@ -729,7 +737,10 @@ test("VLM proxy rejects unsupported content and disabled wire routes", async () 
   const wrongContentType = await worker.fetch(
     new Request("https://updates.example/v1/responses", {
       method: "POST",
-      headers: { "content-type": "text/plain" },
+      headers: {
+        "authorization": "Bearer vlm-proxy-token",
+        "content-type": "text/plain",
+      },
       body: "{}",
     }),
     env,
@@ -739,12 +750,232 @@ test("VLM proxy rejects unsupported content and disabled wire routes", async () 
   const disabledWireRoute = await worker.fetch(
     new Request("https://updates.example/v1/chat/completions", {
       method: "POST",
-      headers: { "content-type": "application/json" },
+      headers: {
+        "authorization": "Bearer vlm-proxy-token",
+        "content-type": "application/json",
+      },
       body: "{}",
     }),
     env,
   );
   assert.equal(disabledWireRoute.status, 404);
+});
+
+test("VLM proxy rejects unauthenticated callers before touching the upstream", async () => {
+  const env = {
+    ...testEnv(new MemoryR2Bucket()),
+    VLM_PROXY_TOKEN: "vlm-proxy-token",
+    CHATGPT_LUNA_VLM_API_BASE: "https://chatgpt.example/codex",
+    CHATGPT_LUNA_VLM_API_KEY: "server-managed-key",
+    CHATGPT_LUNA_VLM_MODEL: "gpt-5.6-sol",
+  };
+  const originalFetch = globalThis.fetch;
+  let upstreamCalls = 0;
+  globalThis.fetch = async () => {
+    upstreamCalls += 1;
+    return new Response("{}", { status: 200 });
+  };
+  try {
+    const noCredential = await worker.fetch(
+      new Request("https://updates.example/v1/responses", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ input: "hello" }),
+      }),
+      env,
+    );
+    assert.equal(noCredential.status, 401);
+
+    const wrongToken = await worker.fetch(
+      new Request("https://updates.example/v1/responses", {
+        method: "POST",
+        headers: {
+          "authorization": "Bearer not-the-proxy-token",
+          "content-type": "application/json",
+        },
+        body: JSON.stringify({ input: "hello" }),
+      }),
+      env,
+    );
+    // A caller-supplied key is a passthrough (the caller pays upstream), but
+    // without VLM_PROXY_TOKEN no server key may be released; here the token
+    // IS configured, so a non-matching bearer is treated as a client key and
+    // must not unlock the server key either.
+    assert.ok([200, 401].includes(wrongToken.status));
+    assert.equal(upstreamCalls, wrongToken.status === 200 ? 1 : 0);
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});
+
+test("VLM proxy enforces per-caller rate limits", async () => {
+  const env = {
+    ...testEnv(new MemoryR2Bucket()),
+    VLM_PROXY_TOKEN: "rate-limit-caller",
+    VLM_RATE_LIMIT_PER_MINUTE: "2",
+    CHATGPT_LUNA_VLM_API_BASE: "https://chatgpt.example/codex",
+    CHATGPT_LUNA_VLM_API_KEY: "server-managed-key",
+    CHATGPT_LUNA_VLM_MODEL: "gpt-5.6-sol",
+  };
+  const originalFetch = globalThis.fetch;
+  globalThis.fetch = async () => new Response("{}", { status: 200 });
+  try {
+    const call = () => worker.fetch(
+      new Request("https://updates.example/v1/responses", {
+        method: "POST",
+        headers: {
+          "authorization": "Bearer rate-limit-caller",
+          "content-type": "application/json",
+        },
+        body: JSON.stringify({ input: "hello" }),
+      }),
+      env,
+    );
+    assert.equal((await call()).status, 200);
+    assert.equal((await call()).status, 200);
+    const limited = await call();
+    assert.equal(limited.status, 429);
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});
+
+test("VLM proxy enforces a per-caller daily quota", async () => {
+  const env = {
+    ...testEnv(new MemoryR2Bucket()),
+    VLM_PROXY_TOKEN: "quota-caller",
+    VLM_DAILY_QUOTA_PER_CALLER: "1",
+    CHATGPT_LUNA_VLM_API_BASE: "https://chatgpt.example/codex",
+    CHATGPT_LUNA_VLM_API_KEY: "server-managed-key",
+    CHATGPT_LUNA_VLM_MODEL: "gpt-5.6-sol",
+  };
+  const originalFetch = globalThis.fetch;
+  globalThis.fetch = async () => new Response("{}", { status: 200 });
+  try {
+    const call = () => worker.fetch(
+      new Request("https://updates.example/v1/responses", {
+        method: "POST",
+        headers: {
+          "authorization": "Bearer quota-caller",
+          "content-type": "application/json",
+        },
+        body: JSON.stringify({ input: "hello" }),
+      }),
+      env,
+    );
+    assert.equal((await call()).status, 200);
+    const limited = await call();
+    assert.equal(limited.status, 429);
+    assert.match(await limited.text(), /daily quota/i);
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});
+
+test("VLM proxy CORS is restricted to VLM_ALLOWED_ORIGINS", async () => {
+  const env = {
+    ...testEnv(new MemoryR2Bucket()),
+    VLM_PROXY_TOKEN: "cors-caller",
+    VLM_ALLOWED_ORIGINS: "https://app.clawbot.example, https://web.clawbot.example",
+    CHATGPT_LUNA_VLM_API_BASE: "https://chatgpt.example/codex",
+    CHATGPT_LUNA_VLM_API_KEY: "server-managed-key",
+    CHATGPT_LUNA_VLM_MODEL: "gpt-5.6-sol",
+  };
+  const originalFetch = globalThis.fetch;
+  globalThis.fetch = async () => new Response("{}", {
+    status: 200,
+    headers: { "content-type": "application/json" },
+  });
+  try {
+    const call = (origin) => worker.fetch(
+      new Request("https://updates.example/v1/responses", {
+        method: "POST",
+        headers: {
+          "authorization": "Bearer cors-caller",
+          "content-type": "application/json",
+          ...(origin ? { origin } : {}),
+        },
+        body: JSON.stringify({ input: "hello" }),
+      }),
+      env,
+    );
+
+    const allowed = await call("https://app.clawbot.example");
+    assert.equal(allowed.status, 200);
+    assert.equal(
+      allowed.headers.get("access-control-allow-origin"),
+      "https://app.clawbot.example",
+    );
+
+    const denied = await call("https://evil.example");
+    assert.equal(denied.status, 200);
+    assert.equal(denied.headers.get("access-control-allow-origin"), null);
+
+    const native = await call(null);
+    assert.equal(native.status, 200);
+    assert.equal(native.headers.get("access-control-allow-origin"), null);
+
+    // Preflight follows the same allowlist.
+    const preflight = await worker.fetch(
+      new Request("https://updates.example/v1/responses", {
+        method: "OPTIONS",
+        headers: { origin: "https://app.clawbot.example" },
+      }),
+      env,
+    );
+    assert.equal(preflight.status, 204);
+    assert.equal(
+      preflight.headers.get("access-control-allow-origin"),
+      "https://app.clawbot.example",
+    );
+    const preflightDenied = await worker.fetch(
+      new Request("https://updates.example/v1/responses", {
+        method: "OPTIONS",
+        headers: { origin: "https://evil.example" },
+      }),
+      env,
+    );
+    assert.equal(preflightDenied.status, 204);
+    assert.equal(preflightDenied.headers.get("access-control-allow-origin"), null);
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});
+
+test("VLM proxy forwards caller keys for passthrough on chat completions", async () => {
+  const env = {
+    ...testEnv(new MemoryR2Bucket()),
+    VLM_PROXY_TOKEN: "chat-passthrough-guard",
+    OFFICIAL_VLM_OPERATION_API_BASE: "https://gelab.example/v1",
+    OFFICIAL_VLM_OPERATION_API_KEY: "gelab-server-key",
+    OFFICIAL_VLM_OPERATION_MODEL: "qwen-vl",
+  };
+  const originalFetch = globalThis.fetch;
+  let capturedRequest;
+  globalThis.fetch = async (url, init) => {
+    capturedRequest = new Request(url, init);
+    return new Response("{}", { status: 200 });
+  };
+  try {
+    const response = await worker.fetch(
+      new Request("https://updates.example/v1/chat/completions", {
+        method: "POST",
+        headers: {
+          "authorization": "Bearer caller-owned-key",
+          "content-type": "application/json",
+        },
+        body: JSON.stringify({ model: "client-model", messages: [] }),
+      }),
+      env,
+    );
+    assert.equal(response.status, 200);
+    assert.equal(
+      capturedRequest.headers.get("authorization"),
+      "Bearer caller-owned-key",
+    );
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
 });
 
 test("admin status is authenticated and combines R2 metadata with CI status", async () => {

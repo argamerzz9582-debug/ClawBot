@@ -7,7 +7,7 @@
       runner:
         cpus: 8
       docker:
-        image: ghcr.io/cirruslabs/flutter:3.38.7
+        image: ghcr.io/cirruslabs/flutter:3.50.1
         volumes:
           - gradle-cache:/root/.gradle:rw
           - pub-cache:/root/.pub-cache:rw
@@ -15,8 +15,8 @@
           - android-sdk-licenses:/opt/android-sdk-linux/licenses:rw
           - android-sdk-cmake:/opt/android-sdk-linux/cmake:rw
       env:
-        JAVA_VERSION: "17"
-        FLUTTER_VERSION: "3.38.7"
+        JAVA_VERSION: "21"
+        FLUTTER_VERSION: "3.50.1"
         NDK_VERSION: "28.2.13676358"
       stages:
         - name: secret-scan

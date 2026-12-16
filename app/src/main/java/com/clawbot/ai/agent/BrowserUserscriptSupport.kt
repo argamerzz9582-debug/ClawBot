@@ -111,15 +111,42 @@ object BrowserUserscriptSupport {
         return script.matches.isEmpty() && script.includes.isEmpty()
     }
 
+    /**
+     * Native authorization for userscript storage/menu bridge calls.
+     * A call is honored only when the session token presented by the page is
+     * bound (natively, at injection time) to the requested script id, the
+     * script still exists and is enabled, and the tab's current page URL
+     * matches the script's @match/@include rules. This keeps the exported
+     * JavascriptInterface from serving arbitrary scriptIds to untrusted pages.
+     */
+    fun authorizeStorageAccess(
+        requestedScriptId: Long?,
+        boundScriptId: Long?,
+        sessionToken: String,
+        pageUrl: String,
+        script: BrowserUserscriptRecord?
+    ): Boolean {
+        if (requestedScriptId == null || boundScriptId == null) return false
+        if (boundScriptId != requestedScriptId) return false
+        if (sessionToken.isBlank()) return false
+        if (script == null || !script.enabled) return false
+        val url = pageUrl.trim()
+        if (!url.startsWith("http://") && !url.startsWith("https://")) return false
+        return matchesUrl(script, url)
+    }
+
     fun buildWrapperScript(
-        script: BrowserUserscriptRecord
+        script: BrowserUserscriptRecord,
+        sessionToken: String
     ): String {
         val scriptIdLiteral = script.id.toString()
         val sourceLiteral = script.source
+        val sessionTokenLiteral = JSONObject.quote(sessionToken)
         return """
             (function() {
                 const source = ${JSONObject.quote(sourceLiteral)};
                 const scriptId = $scriptIdLiteral;
+                const sessionToken = $sessionTokenLiteral;
                 if (!window.__clawbotUserscriptRuntime) {
                     window.__clawbotUserscriptRuntime = {
                         menus: {},
@@ -144,7 +171,7 @@ object BrowserUserscriptSupport {
                     return style;
                 };
                 const GM_getValue = function(key, defaultValue) {
-                    const raw = bridge ? bridge.getValue(String(scriptId), String(key || '')) : null;
+                    const raw = bridge ? bridge.getValue(String(scriptId), String(sessionToken), String(key || '')) : null;
                     if (raw === null || raw === undefined || raw === '') {
                         return defaultValue;
                     }
@@ -156,15 +183,15 @@ object BrowserUserscriptSupport {
                 };
                 const GM_setValue = function(key, value) {
                     if (!bridge) return;
-                    bridge.setValue(String(scriptId), String(key || ''), JSON.stringify(value));
+                    bridge.setValue(String(scriptId), String(sessionToken), String(key || ''), JSON.stringify(value));
                 };
                 const GM_deleteValue = function(key) {
                     if (!bridge) return;
-                    bridge.deleteValue(String(scriptId), String(key || ''));
+                    bridge.deleteValue(String(scriptId), String(sessionToken), String(key || ''));
                 };
                 const GM_listValues = function() {
                     if (!bridge) return [];
-                    const raw = bridge.listValues(String(scriptId));
+                    const raw = bridge.listValues(String(scriptId), String(sessionToken));
                     try {
                         return JSON.parse(String(raw || '[]'));
                     } catch (_) {
@@ -173,7 +200,7 @@ object BrowserUserscriptSupport {
                 };
                 const GM_registerMenuCommand = function(title, callback) {
                     if (!bridge) return '';
-                    const commandId = String(bridge.registerMenuCommand(String(scriptId), String(title || 'Menu')));
+                    const commandId = String(bridge.registerMenuCommand(String(scriptId), String(sessionToken), String(title || 'Menu')));
                     window.__clawbotUserscriptRuntime.menus[commandId] = {
                         title: String(title || 'Menu'),
                         callback: callback

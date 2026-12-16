@@ -9,7 +9,96 @@ object RemoteMcpConfigStore {
     private const val GLOBAL_KEY = "remote_mcp_servers"
     private const val MIGRATION_DONE_KEY = "remote_mcp_servers_flattened_v1"
     private const val LEGACY_KEY_PREFIX = "remote_mcp_servers_"
+    private val authHeaderNames = setOf(
+        "authorization", "proxy-authorization", "cookie", "x-api-key", "x-auth-token"
+    )
     private val gson = Gson()
+
+    /**
+     * Test seam: production resolves the canonical Keystore-backed store
+     * ([com.clawbot.ai.baselib.util.AppSecretStore] via
+     * [com.clawbot.ai.util.KeystoreSecretStore]) lazily on first use.
+     */
+    internal var secretVault: com.clawbot.ai.util.SecretStore? = null
+
+    private val vault: com.clawbot.ai.util.SecretStore
+        get() = secretVault ?: com.clawbot.ai.util.KeystoreSecretStore()
+
+    private fun tokenKey(serverId: String): String = "remote_mcp_bearer:$serverId"
+
+    private fun headerKey(serverId: String, name: String): String =
+        "remote_mcp_header:$serverId:${name.lowercase()}"
+
+    internal fun hasInlineSecret(config: RemoteMcpServerConfig): Boolean {
+        if (config.bearerToken.isNotBlank()) return true
+        return config.headers.any { (name, value) ->
+            name.lowercase() in authHeaderNames && value.isNotBlank()
+        }
+    }
+
+    /**
+     * Move inline bearer tokens and auth-bearing headers into the Keystore
+     * vault; the persisted JSON keeps empty placeholders. A vault failure
+     * propagates so a save is never written with plaintext secrets.
+     */
+    internal fun sealIntoVault(
+        configs: List<RemoteMcpServerConfig>
+    ): List<RemoteMcpServerConfig> {
+        if (configs.none { hasInlineSecret(it) }) return configs
+        return configs.map { config ->
+            val token = config.bearerToken.trim()
+            if (token.isNotEmpty()) {
+                vault.putSecret(tokenKey(config.id), token)
+            }
+            val headers = if (config.headers.isEmpty()) {
+                config.headers
+            } else {
+                config.headers.mapValues { (name, value) ->
+                    if (name.lowercase() in authHeaderNames && value.isNotBlank()) {
+                        vault.putSecret(headerKey(config.id, name), value)
+                        ""
+                    } else {
+                        value
+                    }
+                }
+            }
+            config.copy(
+                bearerToken = if (token.isNotEmpty()) "" else config.bearerToken,
+                headers = headers
+            )
+        }
+    }
+
+    /**
+     * Prefer vault values; inline legacy values pass through until the next
+     * save migrates them. An unreadable vault degrades to the legacy value or
+     * an empty token - never to a value from somewhere weaker.
+     */
+    internal fun openFromVault(
+        configs: List<RemoteMcpServerConfig>
+    ): List<RemoteMcpServerConfig> {
+        if (configs.isEmpty()) return configs
+        return configs.map { config ->
+            val token = runCatching { vault.getSecret(tokenKey(config.id)) }
+                .getOrNull()
+                ?: config.bearerToken
+            val headers = if (config.headers.isEmpty()) {
+                config.headers
+            } else {
+                config.headers.mapValues { (name, value) ->
+                    if (name.lowercase() in authHeaderNames) {
+                        runCatching { vault.getSecret(headerKey(config.id, name)) }
+                            .getOrNull()
+                            ?.takeIf { it.isNotBlank() }
+                            ?: value
+                    } else {
+                        value
+                    }
+                }
+            }
+            config.copy(bearerToken = token, headers = headers)
+        }
+    }
     private val mmkv: MMKV?
         get() = MMKV.defaultMMKV()
     private val persistedListType = object : TypeToken<List<Map<String, Any?>>>() {}.type
@@ -17,7 +106,15 @@ object RemoteMcpConfigStore {
     fun listServers(): List<RemoteMcpServerConfig> {
         ensureMigrated()
         val saved = mmkv?.decodeString(GLOBAL_KEY) ?: return emptyList()
-        return decodeServersJson(saved)
+        val decoded = decodeServersJson(saved)
+        val opened = openFromVault(decoded)
+        if (decoded.any { hasInlineSecret(it) }) {
+            // Legacy inline secrets: seal them into the vault and rewrite the
+            // index without plaintext. Failure keeps the legacy value in
+            // place and is retried on the next listing.
+            runCatching { saveServers(opened) }
+        }
+        return opened
     }
 
     fun getServer(serverId: String): RemoteMcpServerConfig? {
@@ -100,7 +197,7 @@ object RemoteMcpConfigStore {
     }
 
     private fun saveServers(servers: List<RemoteMcpServerConfig>) {
-        mmkv?.encode(GLOBAL_KEY, gson.toJson(servers))
+        mmkv?.encode(GLOBAL_KEY, gson.toJson(sealIntoVault(servers)))
     }
 
     /**

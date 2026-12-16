@@ -53,7 +53,6 @@ class AgentBrandIcon extends StatelessWidget {
     ),
     'opencode-acp': _AgentBrand('assets/agents/opencode.svg'),
     'antigravity-acp': _AgentBrand('assets/provider_icons/google.svg'),
-    'antigravity-acp': _AgentBrand('assets/provider_icons/google.svg'),
     // Historical conversations retain the retired Agent's visual identity.
     'deepseek-harness-acp': _AgentBrand(
       'assets/provider_icons/deepseek.svg',

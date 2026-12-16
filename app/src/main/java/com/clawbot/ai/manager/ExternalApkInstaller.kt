@@ -219,7 +219,7 @@ object ExternalApkInstaller {
     }
 
     /** Downloads the tiny sibling `.sha256` asset and returns its hex digest. */
-    private fun fetchSha256Text(sha256Url: String): String? = try {
+    private suspend fun fetchSha256Text(sha256Url: String): String? = try {
         val request = OkHttpManager.newBuilder()
             .url(sha256Url)
             .get()

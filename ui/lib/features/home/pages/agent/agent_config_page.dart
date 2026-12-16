@@ -760,7 +760,7 @@ class _AgentConfigPageState extends State<AgentConfigPage> {
   }
 
   Widget _buildAntigravityEditor() {
-    final palette = context.omniPalette;
+    final palette = context.clawbotPalette;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [

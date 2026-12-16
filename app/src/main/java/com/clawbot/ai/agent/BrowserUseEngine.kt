@@ -380,9 +380,9 @@ class BrowserUseEngine(
         var riskChallengeKind: String? = null,
         var recommendedNextAction: String? = null,
         var pendingFileChooserCallback: ValueCallback<Array<Uri>>? = null,
-        val pageMenuCommands: LinkedHashMap<String, BrowserUserscriptMenuCommand> = linkedMapOf()
+        val pageMenuCommands: LinkedHashMap<String, BrowserUserscriptMenuCommand> = linkedMapOf(),
         /** token -> scriptId bindings issued at injection time; cleared per page load. */
-        val userscriptSessions: MutableMap<String, Long> = mutableMapOf()
+        val userscriptSessions: MutableMap<String, Long> = mutableMapOf(),
         /** Last real touch on this WebView; gates data-URL download saves. */
         var lastUserTouchAt: Long = 0L
     )

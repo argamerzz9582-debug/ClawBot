@@ -1275,25 +1275,26 @@ class BrowserUseEngine(
         val tab = activeTabId?.let { tabs[it] } ?: tabs.values.lastOrNull() ?: return null
         activeTabId = tab.tabId
         val (vpWidth, vpHeight) = viewportDimensionsForProfile(tab.userAgentProfile)
-        return withContext(Dispatchers.Main.immediate) {
+        val bitmap = withContext(Dispatchers.Main.immediate) {
             val (captureWidth, captureHeight) = layoutWebView(tab.webView, vpWidth, vpHeight)
             if (tab.webView.windowToken == null) {
                 tab.webView.setLayerType(View.LAYER_TYPE_SOFTWARE, null)
             }
-            val bitmap = Bitmap.createBitmap(
+            val drawn = Bitmap.createBitmap(
                 captureWidth,
                 captureHeight,
                 Bitmap.Config.ARGB_8888
             )
-            val canvas = Canvas(bitmap)
+            val canvas = Canvas(drawn)
             canvas.drawColor(Color.WHITE)
             tab.webView.draw(canvas)
-            val bytes = ByteArrayOutputStream().use { stream ->
+            drawn
+        }
+        return withContext(Dispatchers.IO) {
+            ByteArrayOutputStream().use { stream ->
                 bitmap.compress(Bitmap.CompressFormat.PNG, 100, stream)
                 stream.toByteArray()
-            }
-            bitmap.recycle()
-            bytes
+            }.also { bitmap.recycle() }
         }
     }
 
@@ -1305,33 +1306,45 @@ class BrowserUseEngine(
             ?: return unavailableSnapshot(workspaceId = workspaceId)
         activeTabId = tab.tabId
         val (vpWidth, vpHeight) = viewportDimensionsForProfile(tab.userAgentProfile)
-        return withContext(Dispatchers.Main.immediate) {
-            val (captureWidth, captureHeight) = layoutWebView(tab.webView, vpWidth, vpHeight)
+        var captureWidth = 0
+        var captureHeight = 0
+        var currentUrl = ""
+        var title = ""
+        var isLoading = false
+        val bitmap = withContext(Dispatchers.Main.immediate) {
+            val layoutSize = layoutWebView(tab.webView, vpWidth, vpHeight)
+            captureWidth = layoutSize.first
+            captureHeight = layoutSize.second
             if (tab.webView.windowToken == null) {
                 tab.webView.setLayerType(View.LAYER_TYPE_SOFTWARE, null)
             }
-            val bitmap = Bitmap.createBitmap(
+            val drawn = Bitmap.createBitmap(
                 captureWidth,
                 captureHeight,
                 Bitmap.Config.ARGB_8888
             )
-            val canvas = Canvas(bitmap)
+            val canvas = Canvas(drawn)
             canvas.drawColor(Color.WHITE)
             tab.webView.draw(canvas)
-            val imageDataUrl = bitmapToDataUrl(bitmap, maxWidth, quality)
-            bitmap.recycle()
-            linkedMapOf(
-                "available" to true,
-                "workspaceId" to workspaceId,
-                "activeTabId" to tab.tabId,
-                "currentUrl" to (tab.currentUrl ?: ""),
-                "title" to (tab.title ?: ""),
-                "isLoading" to tab.isLoading,
-                "imageDataUrl" to imageDataUrl,
-                "imageWidth" to captureWidth,
-                "imageHeight" to captureHeight
-            )
+            currentUrl = tab.currentUrl ?: ""
+            title = tab.title ?: ""
+            isLoading = tab.isLoading
+            drawn
         }
+        val imageDataUrl = withContext(Dispatchers.IO) {
+            bitmapToDataUrl(bitmap, maxWidth, quality).also { bitmap.recycle() }
+        }
+        return linkedMapOf(
+            "available" to true,
+            "workspaceId" to workspaceId,
+            "activeTabId" to tab.tabId,
+            "currentUrl" to currentUrl,
+            "title" to title,
+            "isLoading" to isLoading,
+            "imageDataUrl" to imageDataUrl,
+            "imageWidth" to captureWidth,
+            "imageHeight" to captureHeight
+        )
     }
 
     fun attachActiveTabTo(
@@ -1473,21 +1486,24 @@ class BrowserUseEngine(
         var imageDataUrl: String? = null
         var captureWidth = vpWidth
         var captureHeight = vpHeight
-        withContext(Dispatchers.Main.immediate) {
+        val bitmap = withContext(Dispatchers.Main.immediate) {
             val layoutSize = layoutWebView(tab.webView, vpWidth, vpHeight)
             captureWidth = layoutSize.first
             captureHeight = layoutSize.second
             if (tab.webView.windowToken == null) {
                 tab.webView.setLayerType(View.LAYER_TYPE_SOFTWARE, null)
             }
-            val bitmap = Bitmap.createBitmap(
+            val drawn = Bitmap.createBitmap(
                 captureWidth,
                 captureHeight,
                 Bitmap.Config.ARGB_8888
             )
-            val canvas = Canvas(bitmap)
+            val canvas = Canvas(drawn)
             canvas.drawColor(Color.WHITE)
             tab.webView.draw(canvas)
+            drawn
+        }
+        withContext(Dispatchers.IO) {
             FileOutputStream(screenshotFile).use { stream ->
                 bitmap.compress(Bitmap.CompressFormat.JPEG, SCREENSHOT_JPEG_QUALITY, stream)
             }

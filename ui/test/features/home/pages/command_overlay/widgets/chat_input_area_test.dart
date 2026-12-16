@@ -1261,7 +1261,7 @@ void main() {
       await tester.longPress(find.byType(TextField));
       await tester.pump(const Duration(milliseconds: 300));
       expect(editable.selectionOverlay?.handlesAreVisible, isTrue);
-      expect(find.textContaining(RegExp(r'^(Copy|复制)$')), findsOneWidget);
+      expect(find.textContaining(RegExp(r'^Copy$')), findsOneWidget);
     }
   });
 

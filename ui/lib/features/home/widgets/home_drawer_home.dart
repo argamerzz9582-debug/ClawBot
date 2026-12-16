@@ -453,9 +453,7 @@ extension _HomeDrawerHome on HomeDrawerState {
         onTap: () => _navigateTo('/home/archived_conversations'),
       ),
       _DrawerShortcutAction(
-        label: _isPetOverlayShowing
-            ? LegacyTextLocalizer.localize('Hide Pet')
-            : LegacyTextLocalizer.localize('Show Pet'),
+        label: _isPetOverlayShowing ? 'Hide Pet' : 'Show Pet',
         icon: LucideIcons.pawPrint,
         onTap: () => unawaited(_handlePetOverlayTap()),
       ),

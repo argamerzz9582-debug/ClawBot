@@ -109,7 +109,7 @@ void main() {
         find.byKey(const Key('account-auth-mode-selector')),
         findsOneWidget,
       );
-      expect(find.text('登录ClawBot账号'), findsNothing);
+      expect(find.text('Sign in to ClawBot'), findsNothing);
       expect(find.text('Your account syncs sessions and platform quota; official AI becomes an optional provider after sign-in.'), findsNothing);
       expect(
         tester

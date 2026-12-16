@@ -47,7 +47,7 @@ void main() {
       find.byKey(const ValueKey('app-background-preview-chat')),
       findsOneWidget,
     );
-    expect(find.textContaining('聊天 ·'), findsOneWidget);
+    expect(find.textContaining('Chat ·'), findsOneWidget);
 
     await tester.pumpWidget(
       const MaterialApp(
@@ -70,7 +70,7 @@ void main() {
       find.byKey(const ValueKey('app-background-preview-workspace')),
       findsOneWidget,
     );
-    expect(find.textContaining('聊天 ·'), findsNothing);
+    expect(find.textContaining('Chat ·'), findsNothing);
   });
 
   testWidgets('preview drag reports normalized focal point updates', (
@@ -215,7 +215,7 @@ void main() {
       titleWidget.style?.fontSize,
       closeTo(11 * resolvedChatTextScale(config), 0.01),
     );
-    expect(find.textContaining('聊天 · 自定义颜色'), findsOneWidget);
+    expect(find.textContaining('Chat · Custom Color'), findsOneWidget);
   });
 
   testWidgets('preview uses dark fallback surface in dark mode', (

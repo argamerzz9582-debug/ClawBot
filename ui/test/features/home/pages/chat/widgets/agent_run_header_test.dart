@@ -30,7 +30,7 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    final control = find.bySemanticsLabel('已处理  12s');
+    final control = find.bySemanticsLabel('Processed  12s');
     expect(control, findsOneWidget);
     expect(
       tester.getSemantics(control).getSemanticsData().label,
@@ -42,8 +42,8 @@ void main() {
   });
 
   for (final outcome in {
-    AgentRunStatus.cancelled: '已取消',
-    AgentRunStatus.failed: '执行失败',
+    AgentRunStatus.cancelled: 'Cancelled',
+    AgentRunStatus.failed: 'Failed',
   }.entries) {
     testWidgets('terminal header preserves ${outcome.key}', (tester) async {
       final end = DateTime.now();
@@ -81,14 +81,14 @@ void main() {
     );
     await tester.pump();
 
-    expect(find.textContaining('正在处理 5s'), findsOneWidget);
+    expect(find.textContaining('Processing 5s'), findsOneWidget);
     expect(find.byKey(const ValueKey('acp-processed-label')), findsNothing);
     // No fold affordance while running — that is what makes the run
     // auto-collapse when it finishes rather than needing an explicit trigger.
     expect(find.byType(Icon), findsNothing);
 
     await tester.pump(const Duration(seconds: 1));
-    expect(find.textContaining('正在处理 6s'), findsOneWidget);
+    expect(find.textContaining('Processing 6s'), findsOneWidget);
   });
 
   testWidgets('running header identifies the active ACP tool', (tester) async {

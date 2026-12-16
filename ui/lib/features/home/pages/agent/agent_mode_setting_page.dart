@@ -570,7 +570,7 @@ class _AgentModeSettingPageState extends State<AgentModeSettingPage>
         agent,
         title,
         upgrade && ok
-            ? 'Installed ${version.installedVersion}. Running assistants will use it on their next launch.'
+            ? 'Installed ${version!.installedVersion}. Running assistants will use it on their next launch.'
             : upgrade && result['ok'] == true && !verifiedUpgrade
             ? 'The target version was not detected. Check your connection and try again.'
             : ok
@@ -1043,11 +1043,11 @@ class _AgentModeSettingPageState extends State<AgentModeSettingPage>
       return '$prefix${version.error == 'local_probe_failed' ? 'Could not read installed version' : 'Update check failed; try again'}';
     }
     if (version.updateAvailable) {
-      return '$prefixUpdate available ${version.targetVersion}';
+      return '${prefix}Update available ${version.targetVersion}';
     }
     if (version.pinned) {
       final upstream = version.latestVersion;
-      return '$prefixVersion managed by the app'
+      return '${prefix}Version managed by the app'
           '${upstream != null && upstream != current ? '\nUpstream version $upstream' : ''}';
     }
     if (current == null) {

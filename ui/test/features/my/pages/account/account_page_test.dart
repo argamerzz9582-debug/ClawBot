@@ -65,7 +65,7 @@ void main() {
     await tester.pumpWidget(_testApp());
     await tester.pumpAndSettle();
 
-    expect(find.text('登录ClawBot账号'), findsOneWidget);
+    expect(find.text('Sign in to ClawBot'), findsOneWidget);
     expect(find.text('Email'), findsOneWidget);
     expect(find.text('Password'), findsOneWidget);
     expect(find.text('Sign in'), findsWidgets);
@@ -76,7 +76,7 @@ void main() {
     await tester.tap(find.text('Register'));
     await tester.pumpAndSettle();
 
-    expect(find.text('创建ClawBot账号'), findsOneWidget);
+    expect(find.text('Create your account'), findsOneWidget);
     expect(
       find.byKey(const Key('auth-confirm-password-field')),
       findsOneWidget,
@@ -154,7 +154,7 @@ void main() {
 
     expect(logoutCalls, 1);
     expect(signedIn, isFalse);
-    expect(find.text('登录ClawBot账号'), findsOneWidget);
+    expect(find.text('Sign in to ClawBot'), findsOneWidget);
     expect(find.byKey(const ValueKey('submit-auth')), findsOneWidget);
     expect(
       find.byKey(const ValueKey('account-error-logout-action')),
@@ -236,7 +236,7 @@ void main() {
     unavailable = false;
     await tester.tap(find.text('Retry'));
     await tester.pumpAndSettle();
-    expect(find.text('登录ClawBot账号'), findsOneWidget);
+    expect(find.text('Sign in to ClawBot'), findsOneWidget);
   });
 
   testWidgets(
@@ -268,7 +268,7 @@ void main() {
         findsOneWidget,
       );
       expect(find.text('请升级到最新版'), findsOneWidget);
-      expect(find.text('当前 v0.5.6.15 · 最低 v0.5.7'), findsOneWidget);
+      expect(find.text('Current v0.5.6.15 · Minimum v0.5.7'), findsOneWidget);
       expect(find.textContaining('BYOK'), findsOneWidget);
       expect(
         find.byKey(const ValueKey('account-required-update-action')),
@@ -468,7 +468,7 @@ void main() {
       'verificationRequestId': 'reset-request-1',
       'verificationCode': '123456',
     });
-    expect(find.text('登录ClawBot账号'), findsOneWidget);
+    expect(find.text('Sign in to ClawBot'), findsOneWidget);
     await tester.pump(const Duration(seconds: 3));
   });
 
@@ -541,8 +541,8 @@ void main() {
       findsNothing,
     );
     expect(find.text('qwen-official'), findsOneWidget);
-    expect(find.text('消耗 17'), findsOneWidget);
-    expect(find.textContaining('输入 12'), findsOneWidget);
+    expect(find.text('Used 17'), findsOneWidget);
+    expect(find.textContaining('Input 12'), findsOneWidget);
     expect(
       tester
           .widget<ProviderVendorIcon>(
@@ -635,7 +635,7 @@ void main() {
       WrapAlignment.start,
     );
     expect(find.text('Current device'), findsOneWidget);
-    expect(find.text('其他登录设备 1'), findsOneWidget);
+    expect(find.text('Other device 1'), findsOneWidget);
     await tester.tap(find.byKey(const ValueKey('revoke-session-other-1')));
     await tester.pumpAndSettle();
     expect(
@@ -672,7 +672,7 @@ void main() {
       calls.where((call) => call.method == 'revokeOtherSessions'),
       hasLength(1),
     );
-    expect(find.text('已退出 1 个其他设备'), findsOneWidget);
+    expect(find.text('Signed out 1 other device(s)'), findsOneWidget);
     expect(find.textContaining('Other device'), findsNothing);
   });
 
@@ -878,7 +878,7 @@ void main() {
     expect(deleteCalls.single.arguments, <String, Object?>{
       'currentPassword': 'current password',
     });
-    expect(find.text('登录ClawBot账号'), findsOneWidget);
+    expect(find.text('Sign in to ClawBot'), findsOneWidget);
     await tester.pump(const Duration(seconds: 3));
   });
 }

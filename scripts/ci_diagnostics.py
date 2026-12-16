@@ -193,17 +193,48 @@ def parse_flutter_machine(jsonl: Path, workspace: Path) -> dict:
     }
 
 
+COMPILE_ERROR = re.compile(r"\S+\.dart:\d+:\d+: (?:Error|Warning): [^\n]+")
+
+
 def flutter_report_parts(result: dict) -> tuple[str, list[str]]:
     rows = result["failed"]
+    load_rows = [r for r in rows if r["name"].startswith("loading ")]
+    test_rows = [r for r in rows if not r["name"].startswith("loading ")]
     summary = (
         f"Flutter test: {result['passed']} passed, {len(rows)} failed"
         + (f", {result['skipped']} skipped" if result["skipped"] else "")
+        + (f" ({len(load_rows)} suite(s) failed to compile/load)" if load_rows else "")
     )
     header = f"## Flutter test\n\n**{summary}.**\n"
     blocks: list[str] = []
-    if not rows:
+    if load_rows:
+        # A single lib compile error fails every importing suite. Deduplicate
+        # the compiler diagnostics and never truncate them per-suite.
+        unique_errors: list[str] = []
+        seen: set[str] = set()
+        for row in load_rows:
+            full = "\n".join([row["error"], row.get("output", "")])
+            matches = COMPILE_ERROR.findall(full)
+            if not matches:
+                first = short_error(row["error"], 500)
+                matches = [first] if first else []
+            for match in matches:
+                if match not in seen:
+                    seen.add(match)
+                    unique_errors.append(match)
+        block = [
+            f"\n### Compilation/load failures — {len(load_rows)} test file(s), "
+            f"{len(unique_errors)} unique diagnostic(s)\n\n```text\n"
+        ]
+        block.extend(err + "\n" for err in unique_errors)
+        block.append("```\n\nAffected test files:\n")
+        for row in load_rows:
+            block.append(f"- `{row['path']}`\n")
+        blocks.append("".join(block))
+    rows = test_rows
+    if not rows and not load_rows:
         blocks.append("\nJSON reporter captured no failing tests; check stderr/raw log.\n")
-    else:
+    elif rows:
         by_file: dict[str, list[dict]] = {}
         for row in rows:
             by_file.setdefault(row["path"] or "(unknown suite)", []).append(row)
@@ -232,18 +263,43 @@ def flutter_report_parts(result: dict) -> tuple[str, list[str]]:
     return header, blocks
 
 
+def flutter_annotations(result: dict) -> list[tuple[str, int, str]]:
+    load_rows = [r for r in result["failed"] if r["name"].startswith("loading ")]
+    items: list[tuple[str, int, str]] = []
+    if load_rows:
+        seen: set[str] = set()
+        for row in load_rows:
+            full = row["error"] + "\n" + row.get("output", "")
+            for match in re.finditer(
+                r"(?:file://)?(\S+\.dart):(\d+):(\d+): (?:Error|Warning): ([^\n]+)", full
+            ):
+                if match.group(0) in seen:
+                    continue
+                seen.add(match.group(0))
+                path = match.group(1)
+                if path.startswith(("lib/", "test/")):
+                    path = "ui/" + path
+                items.append((path, int(match.group(2)), match.group(4)))
+    else:
+        for row in result["failed"]:
+            items.append(
+                (row["path"], row["line"], f"{row['name']} — {short_error(row['error'] or row['result'])}")
+            )
+    return items
+
+
 def write_flutter_report(result: dict, md_out: Path, annotate: bool = True) -> None:
     header, blocks = flutter_report_parts(result)
     print(header.splitlines()[2])
     if annotate:
-        for row in result["failed"][:MAX_ANNOTATIONS]:
-            msg = f"{row['name']} — {short_error(row['error'] or row['result'])}"
-            print(annotation("error", msg, row["path"], row["line"]))
-        if len(result["failed"]) > MAX_ANNOTATIONS:
+        items = flutter_annotations(result)
+        for path, line_no, msg in items[:MAX_ANNOTATIONS]:
+            print(annotation("error", msg, path, line_no))
+        if len(items) > MAX_ANNOTATIONS:
             print(
                 annotation(
                     "notice",
-                    f"{len(result['failed']) - MAX_ANNOTATIONS} additional failing tests are listed in the PR diagnostics comment.",
+                    f"{len(items) - MAX_ANNOTATIONS} additional diagnostics are listed in the PR diagnostics comment.",
                 )
             )
     md_out.write_text(header + "".join(blocks), encoding="utf-8")

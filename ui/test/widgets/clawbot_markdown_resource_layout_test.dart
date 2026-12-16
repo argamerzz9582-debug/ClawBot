@@ -255,7 +255,7 @@ void main() {
           // Wait for the native content response without settling an active spinner.
           for (
             var frame = 0;
-            frame < 40 && find.text('共提取 35 段正文').evaluate().isEmpty;
+            frame < 40 && find.text('Extracted 35 paragraphs in total').evaluate().isEmpty;
             frame++
           ) {
             await tester.runAsync(
@@ -264,7 +264,7 @@ void main() {
             );
             await tester.pump();
           }
-          expect(find.text('共提取 35 段正文'), findsOneWidget);
+          expect(find.text('Extracted 35 paragraphs in total'), findsOneWidget);
           expectNoOverlap();
           await tester.drag(
             find.byType(ClawBotInlineResourceEmbed),

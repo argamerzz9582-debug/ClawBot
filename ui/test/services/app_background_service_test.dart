@@ -139,10 +139,10 @@ void main() {
     );
 
     expect(darkProfile.usesLightText, isTrue);
-    expect(darkProfile.previewToneLabel, '浅色文本');
+    expect(darkProfile.previewToneLabel, 'Light Text');
     expect(lightProfile.usesLightText, isFalse);
-    expect(lightProfile.previewToneLabel, '深色文本');
-    expect(customProfile.previewToneLabel, '自定义颜色');
+    expect(lightProfile.previewToneLabel, 'Dark Text');
+    expect(customProfile.previewToneLabel, 'Custom Color');
     expect(customProfile.primaryTextColor, const Color(0xFF1D3E7B));
   });
 }

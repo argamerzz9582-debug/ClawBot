@@ -116,7 +116,7 @@ void main() {
       await tester.pumpWidget(_app());
       await tester.pump();
       final button = find.byWidgetPredicate(
-        (widget) => widget is ClawBotCircleButton && widget.tooltip == '刷新工具',
+        (widget) => widget is ClawBotCircleButton && widget.tooltip == 'Refresh tools',
       );
       expect(tester.widget<ClawBotCircleButton>(button).onPressed, isNull);
       expect(
@@ -199,15 +199,15 @@ void main() {
       await tester.pumpWidget(_app());
       await tester.pumpAndSettle();
       await tester.scrollUntilVisible(
-        find.text('Offline server · 连接失败'),
+        find.text('Offline server · Connection failed'),
         200,
         scrollable: find.descendant(
           of: find.byType(ListView),
           matching: find.byType(Scrollable),
         ),
       );
-      expect(find.text('Disabled server · 未启用'), findsOneWidget);
-      expect(find.text('远程 MCP · 0'), findsOneWidget);
+      expect(find.text('Disabled server · Disabled'), findsOneWidget);
+      expect(find.text('Remote MCP · 0'), findsOneWidget);
       expect(tester.takeException(), isNull);
     },
   );

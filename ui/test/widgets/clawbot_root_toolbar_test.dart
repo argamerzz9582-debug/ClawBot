@@ -5,7 +5,7 @@ import 'package:ui/theme/app_theme.dart';
 import 'package:ui/widgets/clawbot_root_toolbar.dart';
 
 void main() {
-  for (final title in ['首页', 'Agents', '轨迹', '设置']) {
+  for (final title in ['Home', 'Agents', 'Activity', 'Settings']) {
     testWidgets('$title shares the root title metrics and safe area', (
       tester,
     ) async {
@@ -19,7 +19,7 @@ void main() {
       final focus = FocusNode();
       addTearDown(controller.dispose);
       addTearDown(focus.dispose);
-      final searchable = title == '首页' || title == 'Agents';
+      final searchable = title == 'Home' || title == 'Agents';
       final toolbar = ClawBotRootToolbar(
         title: title,
         search: searchable
@@ -75,7 +75,7 @@ void main() {
         home: Scaffold(
           body: SafeArea(
             child: Column(
-              children: const [ClawBotRootToolbar(title: '首页', primary: false)],
+              children: const [ClawBotRootToolbar(title: 'Home', primary: false)],
             ),
           ),
         ),

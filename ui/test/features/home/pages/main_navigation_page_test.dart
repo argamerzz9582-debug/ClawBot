@@ -341,12 +341,12 @@ void main() {
     'four destinations open lazily and root pages have no back action',
     (tester) async {
       await pumpShell(tester);
-      for (final label in ['首页', 'Agents', '轨迹', '设置']) {
+      for (final label in ['Home', 'Agents', 'Activity', 'Settings']) {
         expect(destination(label), findsOneWidget);
       }
       expect(find.byIcon(LucideIcons.chevronLeft).hitTestable(), findsNothing);
       final homeAgentReads = agentReads();
-      await select(tester, '设置');
+      await select(tester, 'Settings');
       expect(find.byType(SettingsPage).hitTestable(), findsOneWidget);
       expect(
         find.byType(AgentModeSettingPage, skipOffstage: false),
@@ -360,7 +360,7 @@ void main() {
       expect(assistCalls, isNot(contains('getConversationActivitySummary')));
       expect(assistCalls, isNot(contains('getTokenUsageSummary')));
       expect(find.byIcon(LucideIcons.chevronLeft).hitTestable(), findsNothing);
-      await select(tester, '轨迹');
+      await select(tester, 'Activity');
       expect(find.byType(UsageStatisticsPage).hitTestable(), findsOneWidget);
       expect(assistCalls, contains('getConversationActivitySummary'));
       expect(assistCalls, contains('getTokenUsageSummary'));
@@ -385,7 +385,7 @@ void main() {
       final initialAgentReads = agentReads();
 
       // Skipping two destinations still animates only the requested pair.
-      await tester.tap(destination('设置'));
+      await tester.tap(destination('Settings'));
       await tester.pump();
       final settings = find.byType(SettingsPage, skipOffstage: false);
       expect(tester.getTopLeft(home), homeOrigin);
@@ -413,7 +413,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(tester.getTopLeft(settings), homeOrigin);
 
-      await tester.tap(destination('首页'));
+      await tester.tap(destination('Home'));
       await tester.pump();
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 90));
@@ -471,13 +471,13 @@ void main() {
         tester.element(find.byType(MainNavigationPage)),
       )!;
       expect(route.popDisposition, RoutePopDisposition.doNotPop);
-      await select(tester, '设置');
+      await select(tester, 'Settings');
       expect(route.popDisposition, RoutePopDisposition.bubble);
       final home = tester.widget<HomeDrawer>(
         find.byType(HomeDrawer, skipOffstage: false),
       );
       expect(home.active, isFalse);
-      await select(tester, '首页');
+      await select(tester, 'Home');
       expect(find.text('保留搜索'), findsOneWidget);
       expect(route.popDisposition, RoutePopDisposition.doNotPop);
       await tester.binding.handlePopRoute();
@@ -510,7 +510,7 @@ void main() {
         lessThan(tester.getTopLeft(find.byType(FlClashNavigationDock)).dy),
       );
       await select(tester, 'Agents');
-      await select(tester, '设置');
+      await select(tester, 'Settings');
       final restored = tester
           .state<ScrollableState>(
             find

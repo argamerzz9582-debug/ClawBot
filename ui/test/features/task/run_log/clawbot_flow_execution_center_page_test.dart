@@ -424,11 +424,11 @@ void main() {
     expect(prompt, contains('save_function'));
     expect(prompt, contains('enhance=true'));
     expect(prompt, contains('run_id=run-1'));
-    expect(prompt, contains('由 ClawBotFlow 内置的官方增强流程'));
-    expect(prompt, contains('不要调用 list_run_logs/get_run_log/get_function'));
+    expect(prompt, contains('official enhancement flow built into ClawBotFlow'));
+    expect(prompt, contains('do not call list_run_logs/get_run_log/get_function'));
     expect(prompt, isNot(contains('"source_run_id":"run-1"')));
     expect(prompt, contains('function_id: function.demo'));
-    expect(prompt, contains('不要执行 Function'));
+    expect(prompt, contains('do not execute the Function'));
   });
 
   testWidgets('opens the requested Function directly', (tester) async {
@@ -465,7 +465,7 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    expect(find.text('Reuse of instructions'), findsOneWidget);
+    expect(find.text('Functions'), findsOneWidget);
     expect(find.byType(Card), findsNothing);
     expect(find.text('Trajectory'), findsNothing);
     expect(find.text('Run Logs'), findsOneWidget);
@@ -497,9 +497,9 @@ void main() {
     expect(find.byType(Chip), findsNothing);
     expect(find.text('2026-07-31 09:18:00'), findsOneWidget);
     expect(find.text('2.35 s'), findsOneWidget);
-    expect(find.text('模型用量 1.23k'), findsOneWidget);
+    expect(find.text('1.23k tokens'), findsOneWidget);
     expect(find.text('qwen-vl-max'), findsOneWidget);
-    expect(find.text('2 次 VLM 调用'), findsOneWidget);
+    expect(find.text('2 VLM calls'), findsOneWidget);
     expect(find.text('Success'), findsOneWidget);
     expect(find.byKey(const ValueKey('run-log-open-run-1')), findsOneWidget);
     // This fixture already links run-1 to function.demo; open it without
@@ -641,7 +641,7 @@ void main() {
         findsOneWidget,
       );
       expect(find.text('刚注册的指令'), findsWidgets);
-      expect(find.text('Reuse of instructions'), findsWidgets);
+      expect(find.text('Functions'), findsWidgets);
       expect(
         toolCalls.where((call) => call['name'] == 'get_function'),
         isEmpty,
@@ -672,7 +672,7 @@ void main() {
       find.byKey(const ValueKey('function-detail-enhance')),
       findsOneWidget,
     );
-    expect(find.text('增强'), findsOneWidget);
+    expect(find.text('Enhance'), findsOneWidget);
     expect(find.byKey(const ValueKey('function-detail-run')), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
@@ -714,7 +714,7 @@ void main() {
     expect(find.text('Functions'), findsOneWidget);
     expect(find.text('Run Logs'), findsOneWidget);
     expect(find.text('Run'), findsOneWidget);
-    expect(find.text('Reuse of instructions'), findsNothing);
+    expect(find.text('Functions'), findsNothing);
 
     await tester.tap(find.text('Run Logs'));
     await tester.pumpAndSettle();

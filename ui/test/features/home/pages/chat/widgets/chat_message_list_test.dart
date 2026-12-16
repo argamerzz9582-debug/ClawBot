@@ -963,7 +963,7 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      expect(find.textContaining('已处理  4s'), findsOneWidget);
+      expect(find.textContaining('Processed  4s'), findsOneWidget);
       expect(find.textContaining('2m'), findsNothing);
     },
   );
@@ -1391,7 +1391,7 @@ void main() {
         ValueKey('agent-run-summary-$taskId'),
       );
       expect(processingHeader, findsOneWidget);
-      expect(find.textContaining('正在处理 3s'), findsOneWidget);
+      expect(find.textContaining('Processing 3s'), findsOneWidget);
       expect(
         tester.getTopLeft(find.text('请检查项目')).dy,
         lessThan(tester.getTopLeft(processingHeader).dy),
@@ -1412,7 +1412,7 @@ void main() {
       expect(brandIcon.agentId, 'codex-acp');
 
       await tester.pump(const Duration(seconds: 1));
-      expect(find.textContaining('正在处理 4s'), findsOneWidget);
+      expect(find.textContaining('Processing 4s'), findsOneWidget);
     },
   );
 
@@ -1460,7 +1460,7 @@ void main() {
       );
       await tester.pump();
 
-      expect(find.textContaining('正在写入文件：draft.md'), findsOneWidget);
+      expect(find.textContaining('Writing file: draft.md'), findsOneWidget);
       expect(find.text('draft.md'), findsOneWidget);
     },
   );

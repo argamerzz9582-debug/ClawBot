@@ -31,7 +31,7 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      expect(find.text('Thinking complete'), findsOneWidget);
+      expect(find.text('Thought complete'), findsOneWidget);
       expect(find.byType(DeepThinkingCard), findsOneWidget);
     },
   );
@@ -55,7 +55,7 @@ void main() {
     );
 
     expect(find.byType(DeepThinkingCard), findsOneWidget);
-    expect(find.text('Thinking complete'), findsNothing);
+    expect(find.text('Thought complete'), findsNothing);
     expect(find.byIcon(Icons.keyboard_arrow_down_rounded), findsNothing);
   });
 
@@ -77,7 +77,7 @@ void main() {
     );
 
     expect(find.byType(DeepThinkingCard), findsOneWidget);
-    expect(find.textContaining('Elapsed'), findsNothing);
+    expect(find.textContaining('Thought for'), findsNothing);
   });
 
   testWidgets('shows elapsed time only after the terminal thinking update', (
@@ -96,7 +96,7 @@ void main() {
         ),
       ),
     );
-    expect(find.textContaining('Elapsed'), findsNothing);
+    expect(find.textContaining('Thought for'), findsNothing);
 
     await tester.pumpWidget(
       const MaterialApp(
@@ -114,8 +114,8 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    expect(find.textContaining('Elapsed'), findsOneWidget);
-    expect(find.textContaining('12秒'), findsOneWidget);
+    expect(find.textContaining('Thought for'), findsOneWidget);
+    expect(find.textContaining('12s'), findsOneWidget);
   });
 
   testWidgets('thinking expansion stays anchored to the top edge', (
@@ -167,7 +167,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(tester.takeException(), isNull);
-    expect(find.text('Thinking complete'), findsOneWidget);
+    expect(find.text('Thought complete'), findsOneWidget);
     expect(find.byType(DeepThinkingCard), findsOneWidget);
   });
 
@@ -263,7 +263,7 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    expect(find.text('Thinking complete'), findsOneWidget);
+    expect(find.text('Thought complete'), findsOneWidget);
     expect(find.textContaining('流式思考内容'), findsNothing);
   });
 
@@ -285,7 +285,7 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      expect(find.text('Thinking complete'), findsOneWidget);
+      expect(find.text('Thought complete'), findsOneWidget);
       expect(find.text('完成后仍保持展开的思考内容'), findsOneWidget);
     },
   );
@@ -683,7 +683,7 @@ void main() {
 
     expect(find.byType(AgentAvatarButton), findsOneWidget);
     expect(find.text('Task canceled'), findsOneWidget);
-    expect(find.text('Thinking complete'), findsOneWidget);
+    expect(find.text('Thought complete'), findsOneWidget);
   });
 }
 

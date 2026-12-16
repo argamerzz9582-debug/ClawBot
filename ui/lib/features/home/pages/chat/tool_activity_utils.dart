@@ -377,9 +377,7 @@ String resolveAgentToolPreview(Map<String, dynamic> cardData) {
     final deletions = _asNonNegativeInt(cardData['deletions']);
     final changedFiles = _asNonNegativeInt(cardData['changedFiles']);
     if (changedFiles > 0 || additions > 0 || deletions > 0) {
-      final fileLabel = changedFiles <= 1
-          ? LegacyTextLocalizer.localize('1 of documents')
-          : LegacyTextLocalizer.localize('$changedFiles by file');
+      final fileLabel = changedFiles <= 1 ? '1 file' : '$changedFiles files';
       return '$fileLabel · ${formatAgentDiffStat(additions: additions, deletions: deletions)}';
     }
     final filePath = (cardData['filePath'] ?? '').toString().trim();

@@ -413,7 +413,7 @@ void main() {
     );
 
     expect(result.handled, isTrue);
-    expect(result.compatibilityWarning, contains('缺少 turnId'));
+    expect(result.compatibilityWarning, contains('missing turnId'));
     expect(runtime.messages, isEmpty);
     expect(runtime.acpCompatibilityDiagnostics, hasLength(1));
     expect(
@@ -6894,7 +6894,7 @@ diff --git a/lib/main.dart b/lib/main.dart
     final statusCard = runtime.messages.firstWhere(
       (message) => message.cardData?['toolType'] == 'status',
     );
-    expect(statusCard.cardData?['summary'], '助手暂时无法完成操作，请重试。');
+    expect(statusCard.cardData?['summary'], 'The assistant could not complete this action. Please try again.');
     expect(statusCard.cardData?['summary'], isNot(contains('{"error"')));
   });
 

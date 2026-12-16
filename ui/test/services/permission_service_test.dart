@@ -37,7 +37,7 @@ void main() {
     final zhPermission = PermissionService.buildDisplayPermissionsForIds(const [
       kWorkspaceStoragePermissionId,
     ]).single;
-    expect(zhPermission.name, '内置 workspace');
+    expect(zhPermission.name, 'Built-in workspace');
 
     LegacyTextLocalizer.setResolvedLocale(const Locale('en'));
     final enPermission = PermissionService.buildDisplayPermissionsForIds(const [

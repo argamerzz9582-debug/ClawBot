@@ -1441,8 +1441,8 @@ class ClawBotWorkspaceBrowserState extends State<ClawBotWorkspaceBrowser> {
     final isDirectory = sourceType == FileSystemEntityType.directory;
     final nextName = (await AppDialog.input(
       context,
-      title: isDirectory ? 'Rename the folder' : 'Renaming of documents',
-      hintText: 'Please enter a new name.',
+      title: isDirectory ? 'Rename folder' : 'Rename file',
+      hintText: 'Enter a new name',
       initialValue: oldName,
       confirmText: 'Save',
       cancelText: 'Cancel',

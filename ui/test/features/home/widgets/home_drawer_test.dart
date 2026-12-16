@@ -745,7 +745,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(calls, isEmpty);
     expect(find.byType(CustomSlidableAction), findsNothing);
-    expect(find.text('已选择 1 项'), findsOneWidget);
+    expect(find.text('1 selected'), findsOneWidget);
     await tester.binding.handlePopRoute();
     await tester.pumpAndSettle();
 
@@ -936,7 +936,7 @@ void main() {
         );
         await tester.pumpAndSettle();
         expectSource(samePosition: false);
-        expect(find.text('已选择 1 项'), findsOneWidget);
+        expect(find.text('1 selected'), findsOneWidget);
         expect(find.byType(ConversationContextMenu), findsNothing);
         expect(tester.takeException(), isNull);
       },
@@ -1242,7 +1242,7 @@ void main() {
       await tester.enterText(find.byType(TextField), '查找');
       await tester.pumpAndSettle(const Duration(milliseconds: 250));
       await startSelection(tester, '查找甲');
-      expect(find.text('已选择 1 项'), findsOneWidget);
+      expect(find.text('1 selected'), findsOneWidget);
       expect(
         find.byKey(const ValueKey('home-agent-switcher')).hitTestable(),
         findsNothing,
@@ -1250,7 +1250,7 @@ void main() {
       expect(find.byKey(const ValueKey('home-new-conversation')), findsNothing);
       await tester.tap(find.text('查找乙'));
       await tester.pumpAndSettle();
-      expect(find.text('已选择 2 项'), findsOneWidget);
+      expect(find.text('2 selected'), findsOneWidget);
       expect(opened, isNull);
       await tester.binding.handlePopRoute();
       await tester.pumpAndSettle();
@@ -1308,13 +1308,13 @@ void main() {
       await tester.tap(find.byKey(const ValueKey('home-selection-all')));
       await tester.tap(find.byKey(const ValueKey('home-selection-delete')));
       await tester.pumpAndSettle();
-      expect(find.text('将删除 2 个对话，此操作无法撤销。'), findsOneWidget);
+      expect(find.text('2 conversations will be deleted. This cannot be undone.'), findsOneWidget);
       await tester.tap(
         find.byKey(const ValueKey('home-selection-delete-cancel')),
       );
       await tester.pumpAndSettle();
       expect(calls, isEmpty);
-      expect(find.text('已选择 2 项'), findsOneWidget);
+      expect(find.text('2 selected'), findsOneWidget);
       await tester.tap(find.byKey(const ValueKey('home-selection-delete')));
       await tester.pumpAndSettle();
       await tester.tap(
@@ -1360,8 +1360,8 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('home-selection-all')));
     await tester.tap(find.byKey(const ValueKey('home-selection-archive')));
     await tester.pumpAndSettle();
-    expect(find.text('已选择 1 项'), findsOneWidget);
-    expect(find.text('已归档 1 个，1 个失败，请重试'), findsOneWidget);
+    expect(find.text('1 selected'), findsOneWidget);
+    expect(find.text('1 archived, 1 failed. Try again.'), findsOneWidget);
     expect(find.text('成功项'), findsNothing);
     expect(find.text('失败项'), findsOneWidget);
     failSecond = false;
@@ -1385,7 +1385,7 @@ void main() {
       ];
       drawerKey.currentState!.reloadConversations();
       await tester.pumpAndSettle();
-      expect(find.text('已选择 1 项'), findsOneWidget);
+      expect(find.text('1 selected'), findsOneWidget);
       final selectedIcon = tester.widget<Icon>(
         find.byKey(const ValueKey('home-selection-check-agent:1')),
       );
@@ -1396,7 +1396,7 @@ void main() {
       nativeConversations.removeWhere((row) => row['id'] == 1);
       drawerKey.currentState!.reloadConversations();
       await tester.pumpAndSettle();
-      expect(find.text('已选择 0 项'), findsOneWidget);
+      expect(find.text('0 selected'), findsOneWidget);
       expect(
         find.byKey(const ValueKey('home-selection-check-agent:1')),
         findsNothing,
@@ -1421,7 +1421,7 @@ void main() {
       await startSelection(tester, '匹配今天');
       await tester.tap(find.byKey(const ValueKey('home-selection-all')));
       await tester.pumpAndSettle();
-      expect(find.text('已选择 3 项'), findsOneWidget);
+      expect(find.text('3 selected'), findsOneWidget);
       await tester.tap(find.byKey(const ValueKey('home-selection-cancel')));
       await tester.pumpAndSettle();
       await tester.tap(find.byKey(const ValueKey('home-search-button')));
@@ -1475,7 +1475,7 @@ void main() {
       await startSelection(tester, '定时父对话');
       await tester.tap(find.byKey(const ValueKey('home-selection-all')));
       await tester.pumpAndSettle();
-      expect(find.text('已选择 2 项'), findsOneWidget);
+      expect(find.text('2 selected'), findsOneWidget);
       await tester.tap(find.byKey(const ValueKey('home-selection-archive')));
       await tester.pumpAndSettle();
       expect(calls.map((args) => args['conversationId']), [1, 3]);
@@ -1511,14 +1511,14 @@ void main() {
       await startSelection(tester, '选中Agent');
       await selectHomeCategory(tester, 'codex-acp');
       expect(find.text('选中Agent'), findsNothing);
-      expect(find.text('已选择 1 项'), findsOneWidget);
+      expect(find.text('1 selected'), findsOneWidget);
       await tester.tap(find.byKey(const ValueKey('home-selection-all')));
       await tester.pumpAndSettle();
-      expect(find.text('已选择 2 项'), findsOneWidget);
+      expect(find.text('2 selected'), findsOneWidget);
       await selectHomeCategory(tester, 'chat');
       await tester.tap(find.byKey(const ValueKey('home-selection-all')));
       await tester.pumpAndSettle();
-      expect(find.text('已选择 3 项'), findsOneWidget);
+      expect(find.text('3 selected'), findsOneWidget);
       await tester.tap(find.byKey(const ValueKey('home-selection-archive')));
       await tester.pumpAndSettle();
       expect(calls.map((args) => args['conversationId']), [1, 2, 4]);
@@ -1632,8 +1632,8 @@ void main() {
         }
         await tester.pumpAndSettle();
         expect(calls.map((args) => args['conversationId']), [1]);
-        expect(find.textContaining('1 个对话已不可用，未操作'), findsOneWidget);
-        expect(find.text('已选择 0 项'), findsOneWidget);
+        expect(find.textContaining('1 unavailable and skipped'), findsOneWidget);
+        expect(find.text('0 selected'), findsOneWidget);
         expect(
           agentMethods.where((method) => method.startsWith('session/')),
           isEmpty,
@@ -2117,7 +2117,7 @@ void main() {
       await pumpSelectionHome(tester);
       final update = find.byKey(const ValueKey('home-app-update-button'));
       expect(update, findsOneWidget);
-      expect(find.byTooltip('发现新版本 v1.0.1'), findsOneWidget);
+      expect(find.byTooltip('New version available v1.0.1'), findsOneWidget);
       expect(
         tester.getRect(update).right,
         lessThanOrEqualTo(
@@ -2151,7 +2151,7 @@ void main() {
       await tester.tap(find.byKey(const ValueKey('home-close-search')));
       await tester.pumpAndSettle();
       expect(update, findsOneWidget);
-      expect(find.byTooltip('发现新版本 v1.0.2'), findsOneWidget);
+      expect(find.byTooltip('New version available v1.0.2'), findsOneWidget);
       expect(tester.takeException(), isNull);
     },
   );
@@ -2296,7 +2296,7 @@ void main() {
     expect(tester.takeException(), isNull);
     await startSelection(tester, '长名称Agent对话');
     expect(find.byKey(const ValueKey('home-agent-switcher')), findsOneWidget);
-    expect(find.text('已选择 1 项'), findsOneWidget);
+    expect(find.text('1 selected'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 

@@ -425,12 +425,14 @@ class _DeepThinkingCardState extends State<DeepThinkingCard>
 
   String _formatTime(int seconds) {
     if (seconds < 60) {
-      return LegacyTextLocalizer.localize('$seconds seconds');
-    } else {
-      final minutes = seconds ~/ 60;
-      final remainingSeconds = seconds % 60;
-      return LegacyTextLocalizer.localize('$minutes in $remainingSeconds seconds');
+      return LegacyTextLocalizer.localize('${seconds}s');
     }
+    final minutes = seconds ~/ 60;
+    final remainingSeconds = seconds % 60;
+    if (remainingSeconds == 0) {
+      return LegacyTextLocalizer.localize('${minutes}m');
+    }
+    return LegacyTextLocalizer.localize('${minutes}m ${remainingSeconds}s');
   }
 
   /// Construct text display (verbatim through animation)

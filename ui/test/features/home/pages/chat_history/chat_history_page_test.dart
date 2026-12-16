@@ -113,7 +113,7 @@ void main() {
     expect(find.text(yesterdayLabel), findsWidgets);
     expect(find.text('Archived today'), findsOneWidget);
     expect(find.text('Archived yesterday'), findsOneWidget);
-    expect(find.text('3 条消息'), findsNWidgets(2));
+    expect(find.text('3 messages'), findsNWidgets(2));
     expect(find.text('Today summary'), findsNothing);
     expect(find.text('Yesterday summary'), findsNothing);
 

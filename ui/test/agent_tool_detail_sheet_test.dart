@@ -115,8 +115,8 @@ void main() {
           expect(text.first.data, contains('python3 --version'));
           expect(text.last.data, contains('Python 3.13.0'));
           expect(text.last.data, isNot(contains('\u001b')));
-          expect(find.text('运行中'), findsOneWidget);
-          _expectStatusContrast(tester, '运行中');
+          expect(find.text('Running'), findsOneWidget);
+          _expectStatusContrast(tester, 'Running');
           expect(find.byTooltip('Copy details').hitTestable(), findsOneWidget);
           expect(find.byTooltip('Dismiss'), findsNothing);
           expect(tester.takeException(), isNull);
@@ -205,7 +205,7 @@ void main() {
     );
     await tester.tap(find.text('Open'));
     await tester.pumpAndSettle();
-    expect(find.text('Open the workspace.').hitTestable(), findsOneWidget);
+    expect(find.text('Open workspace').hitTestable(), findsOneWidget);
     expect(find.byTooltip('Copy details').hitTestable(), findsOneWidget);
     expect(find.byTooltip('Dismiss'), findsNothing);
     final scrollable = find
@@ -222,7 +222,7 @@ void main() {
     );
     await tester.pumpAndSettle();
     expect(scroll.pixels, greaterThan(0));
-    expect(find.text('Open the workspace.').hitTestable(), findsOneWidget);
+    expect(find.text('Open workspace').hitTestable(), findsOneWidget);
     expect(find.byTooltip('Copy details').hitTestable(), findsOneWidget);
     expect(find.byTooltip('Dismiss'), findsNothing);
     await tester.tap(find.byTooltip('Copy details'));
@@ -320,10 +320,10 @@ diff --git a/lib/main.dart b/lib/main.dart
   ) async {
     _viewport(tester);
     const labels = {
-      'success': '成功',
-      'error': '失败',
-      'timeout': '超时',
-      'interrupted': '中断',
+      'success': 'Success',
+      'error': 'Failed',
+      'timeout': 'Timeout',
+      'interrupted': 'Interrupted',
     };
     for (final theme in [AppTheme.lightTheme, AppTheme.darkTheme]) {
       for (final status in labels.entries) {

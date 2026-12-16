@@ -1367,7 +1367,7 @@ extension _HomeDrawerConversationList on HomeDrawerState {
       conversation.agentId ?? 'clawbot-acp',
     );
     if (agentId == 'clawbot-acp') {
-      return LegacyTextLocalizer.localize('ClawBot');
+      return 'ClawBot';
     }
     return switch (agentId) {
       'kimi-code-acp' => 'Kimi Code',

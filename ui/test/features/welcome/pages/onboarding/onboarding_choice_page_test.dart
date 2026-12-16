@@ -408,7 +408,7 @@ void main() {
         find.byKey(const ValueKey('tutorial-provider-moonshot')),
       );
       await tester.pumpAndSettle();
-      expect(find.text('连接 Kimi'), findsOneWidget);
+      expect(find.text('Connect Kimi'), findsOneWidget);
       expect(
         tester
             .widget<TextField>(
@@ -544,7 +544,7 @@ void main() {
     await openPermissionsPage(tester);
 
     expect(find.text('Enable app permissions'), findsOneWidget);
-    expect(find.text('0 / 3 项核心授权已就绪'), findsOneWidget);
+    expect(find.text('0 of 3 core permissions ready'), findsOneWidget);
     expect(find.text('Core Permissions'), findsOneWidget);
     expect(find.text('Advanced Access'), findsOneWidget);
     expect(find.text('Notifications'), findsOneWidget);
@@ -632,7 +632,7 @@ void main() {
     await tester.tap(connect);
     await tester.pumpAndSettle();
 
-    expect(find.text('已准备 2 个模型'), findsOneWidget);
+    expect(find.text('2 models ready'), findsOneWidget);
     expect(find.text('Review available models'), findsOneWidget);
 
     final modelsNext = find.byKey(const ValueKey('tutorial-models-next'));

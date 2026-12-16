@@ -531,7 +531,7 @@ void main() {
   testWidgets('Localized native terminal error in English environment and can be restored by repairing the environment button', (tester) async {
     readInventory = () async => throw PlatformException(
       code: 'READ_SETUP_INVENTORY_FAILED',
-      message: '环境检测失败，无法确认组件状态：Failed to extract alpine rootfs.',
+      message: 'Environment check failed; unable to confirm component status: Failed to extract alpine rootfs.',
     );
 
     await pumpTestPage(tester, locale: const Locale('en'));
@@ -563,7 +563,7 @@ void main() {
   testWidgets('Full display of Portuguese interface and error prompts in pt-BR environment', (tester) async {
     readInventory = () async => throw PlatformException(
       code: 'READ_SETUP_INVENTORY_FAILED',
-      message: '环境检测失败，无法确认组件状态：Failed to extract alpine rootfs.',
+      message: 'Environment check failed; unable to confirm component status: Failed to extract alpine rootfs.',
     );
 
     await pumpTestPage(tester, locale: const Locale('pt', 'BR'));
@@ -591,7 +591,7 @@ void main() {
       'completed': true,
       'success': false,
       'distribution': 'alpine',
-      'error': '内嵌终端环境已初始化，但基础 Agent CLI 包安装失败：403 Forbidden',
+      'error': 'Embedded terminal initialized, but installing base Agent CLI packages failed: 403 Forbidden',
     };
     readInventory = () async => {'packages': <String, dynamic>{}};
 

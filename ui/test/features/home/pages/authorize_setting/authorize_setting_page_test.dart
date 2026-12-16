@@ -135,7 +135,7 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      expect(find.text('3 / 4 项核心授权已就绪'), findsOneWidget);
+      expect(find.text('3 of 4 core permissions ready'), findsOneWidget);
       expect(find.text('Accessibility Permission'), findsOneWidget);
 
       await tester.tap(find.text('Accessibility Permission'));

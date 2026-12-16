@@ -142,7 +142,7 @@ diff --git a/lib/main.dart b/lib/main.dart
     );
 
     expect(find.text('lib/main.dart'), findsNWidgets(2));
-    expect(find.text('1 个文件 · +1 -1'), findsOneWidget);
+    expect(find.text('1 file · +1 -1'), findsOneWidget);
     expect(
       find.textContaining('-old line', findRichText: true),
       findsOneWidget,

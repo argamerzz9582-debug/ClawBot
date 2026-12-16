@@ -128,7 +128,7 @@ void main() {
           findsOneWidget,
         );
         if (initializationOk) {
-          expect(find.textContaining('已安装 2.0.32'), findsOneWidget);
+          expect(find.textContaining('Installed 2.0.32'), findsOneWidget);
         }
         expect(tester.takeException(), isNull);
       },

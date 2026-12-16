@@ -493,7 +493,7 @@ void main() {
       ),
     );
 
-    expect(find.textContaining('Writing to the document'), findsOneWidget);
+    expect(find.textContaining('Writing file: draft.md'), findsOneWidget);
     expect(find.text('draft.md'), findsOneWidget);
   });
 

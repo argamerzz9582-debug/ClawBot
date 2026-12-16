@@ -59,12 +59,12 @@ extension _HomeDrawerPet on HomeDrawerState {
       }
       _setPetOverlayShowing(true);
     } catch (error) {
-      debugPrint('${isHidingPet ? 'Received' : 'Aroused'} The animals failed: $error');
+      debugPrint('Failed to ${isHidingPet ? 'hide' : 'show'} pet: $error');
       if (mounted) {
         showToast(
-          LegacyTextLocalizer.localize(
-            isHidingPet ? 'Failed to hide pet' : 'Failed to show pet. Please make sure overlay permission is enabled',
-          ),
+          isHidingPet
+              ? 'Failed to hide pet'
+              : 'Failed to show pet. Make sure overlay permission is enabled.',
           type: ToastType.error,
         );
       }

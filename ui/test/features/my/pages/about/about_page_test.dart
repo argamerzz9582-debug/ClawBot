@@ -147,7 +147,7 @@ void main() {
     expect(find.text('Join beta testing'), findsOneWidget);
     expect(find.text('APK Download Source'), findsOneWidget);
     expect(find.textContaining('agree to our Privacy Policy'), findsOneWidget);
-    expect(find.text('ClawBot官网'), findsWidgets);
+    expect(find.text('ClawBot website'), findsWidgets);
     expect(find.textContaining('New version available'), findsOneWidget);
     expect(find.text('View new version'), findsOneWidget);
 
@@ -158,7 +158,7 @@ void main() {
     await tester.tap(downloadSourceDropdown);
     await tester.pumpAndSettle();
 
-    expect(find.text('通过ClawBot官网分发'), findsOneWidget);
+    expect(find.text('Served by the ClawBot website'), findsOneWidget);
     expect(find.text('Official release source'), findsOneWidget);
   });
 

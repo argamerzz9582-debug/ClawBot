@@ -121,15 +121,15 @@ void main() {
 
     expect(find.text('Account & AI service'), findsOneWidget);
 
-    await expectEntryIcon('模型提供商', LucideIcons.box);
-    await expectEntryIcon('场景模型配置', LucideIcons.fileBox);
-    await expectEntryIcon('Workspace 记忆配置', LucideIcons.database);
+    await expectEntryIcon('Model Providers', LucideIcons.box);
+    await expectEntryIcon('Scene Model Config', LucideIcons.fileBox);
+    await expectEntryIcon('Workspace Memory', LucideIcons.database);
     expect(find.text('Agent Mode'), findsNothing);
-    await expectEntryIcon('本机服务', LucideIcons.monitorSmartphone);
-    await expectEntryIcon('MCP 工具', LucideIcons.hammer);
-    await expectEntryIcon('外观设置', LucideIcons.palette);
+    await expectEntryIcon('Local Service', LucideIcons.monitorSmartphone);
+    await expectEntryIcon('MCP Tools', LucideIcons.hammer);
+    await expectEntryIcon('Appearance', LucideIcons.palette);
 
-    for (final title in <String>['模型与记忆', '服务与环境', '体验与外观', '权限与信息']) {
+    for (final title in <String>['Models & Memory', 'Services & Environment', 'Experience & Appearance', 'Permissions & Info']) {
       final titleFinder = find.text(title);
       await tester.scrollUntilVisible(
         titleFinder,
@@ -194,11 +194,11 @@ void main() {
     );
     await tester.pumpAndSettle();
     await tester.scrollUntilVisible(
-      find.text('本机服务'),
+      find.text('Local Service'),
       400,
       scrollable: find.byType(Scrollable).first,
     );
-    await tester.tap(find.text('本机服务'));
+    await tester.tap(find.text('Local Service'));
     await tester.pumpAndSettle();
 
     final sheet = find.byKey(const ValueKey('local-service-sheet'));
@@ -219,7 +219,7 @@ void main() {
     expect(enableCalls.single.arguments, {'enable': true});
 
     // Denial preserves the existing loopback service and its details entry.
-    await tester.tap(find.text('本机服务'));
+    await tester.tap(find.text('Local Service'));
     await tester.pumpAndSettle();
     expect(sheet, findsOneWidget);
     allowLanAccess = true;

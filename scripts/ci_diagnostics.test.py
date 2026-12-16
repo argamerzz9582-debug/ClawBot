@@ -148,6 +148,40 @@ class CiDiagnosticsTest(unittest.TestCase):
             self.assertIn("What went wrong", report)
 
 
+    def test_load_failures_deduplicate_compiler_errors_without_truncation(self):
+        long_prefix = "Compilation failed for testPath=x: " + ("context " * 120)
+        errors = (
+            long_prefix
+            + "lib/a.dart:10:2: Error: First shared error\n"
+            + "lib/b.dart:20:4: Error: Second error beyond the old excerpt limit\n"
+        )
+        events = []
+        for suite_id in range(3):
+            events.append({"type": "suite", "suite": {"id": suite_id, "path": f"/ws/ui/test/s{suite_id}_test.dart"}})
+            events.append({
+                "type": "testStart",
+                "test": {"id": suite_id + 1, "name": f"loading /ws/ui/test/s{suite_id}_test.dart", "suiteID": suite_id},
+            })
+            events.append({"type": "error", "testID": suite_id + 1, "error": f'Failed to load "s{suite_id}":\n' + errors, "stackTrace": ""})
+            events.append({"type": "testDone", "testID": suite_id + 1, "result": "failure", "hidden": False})
+        events.append({"type": "done", "success": False})
+        with tempfile.TemporaryDirectory() as tmp:
+            jsonl = Path(tmp) / "load.jsonl"
+            jsonl.write_text("\n".join(json.dumps(e) for e in events), encoding="utf-8")
+            result = diag.parse_flutter_machine(jsonl, Path("/ws"))
+            self.assertEqual(len(result["failed"]), 3)
+            header, blocks = diag.flutter_report_parts(result)
+            self.assertIn("3 suite(s) failed to compile/load", header)
+            report = header + "".join(blocks)
+            self.assertIn("2 unique diagnostic(s)", report)
+            self.assertEqual(report.count("First shared error"), 1)
+            self.assertIn("Second error beyond the old excerpt limit", report)
+            annotations = diag.flutter_annotations(result)
+            self.assertEqual(
+                [(a[0], a[1]) for a in annotations],
+                [("ui/lib/a.dart", 10), ("ui/lib/b.dart", 20)],
+            )
+
     def test_check_run_summary_targets_matching_job(self):
         calls = []
 

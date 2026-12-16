@@ -305,7 +305,7 @@ void main() {
             )
             .first,
       );
-      expect(find.textContaining('Authorisation has expired'), findsOneWidget);
+      expect(find.textContaining('Authorization expired'), findsOneWidget);
       expect(find.text('github'), findsOneWidget);
       expect(find.text('ca_exact'), findsNothing);
       await tester.ensureVisible(find.text('Disconnect this account'));

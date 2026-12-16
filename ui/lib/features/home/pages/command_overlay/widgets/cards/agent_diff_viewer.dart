@@ -99,7 +99,7 @@ class _DiffOverviewBar extends StatelessWidget {
     final path = summary.primaryPath;
     final title = summary.files.length == 1
         ? (path.isEmpty ? 'Diff' : path)
-        : '${summary.files.length} by file';
+        : '${summary.files.length} files';
     return Container(
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
@@ -152,8 +152,8 @@ class _DiffOverviewBar extends StatelessWidget {
 
 String _buildOverviewText(AgentDiffSummary summary) {
   final fileLabel = summary.files.length == 1
-      ? '1 of documents'
-      : '${summary.files.length} by file';
+      ? '1 file'
+      : '${summary.files.length} files';
   return '$fileLabel · ${formatAgentDiffStat(additions: summary.additions, deletions: summary.deletions)}';
 }
 

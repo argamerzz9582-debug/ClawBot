@@ -70,11 +70,11 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(increase);
       await tester.pumpAndSettle();
-      expect(find.text('35分钟'), findsOneWidget);
+      expect(find.text('35m'), findsOneWidget);
       // Resizing keeps the current editor rather than recreating the schedule.
       tester.view.physicalSize = const Size(800, 600);
       await tester.pumpAndSettle();
-      expect(find.text('35分钟'), findsOneWidget);
+      expect(find.text('35m'), findsOneWidget);
       await tester.tap(confirm);
       await tester.pumpAndSettle();
       expect(result?.id, task.id);
@@ -140,7 +140,7 @@ void main() {
     await tester.tap(find.text('OK'));
     await tester.pumpAndSettle();
     expect(find.byType(ClawBotGlassAlertDialog), findsNothing);
-    expect(find.text('45分钟'), findsOneWidget);
+    expect(find.text('45m'), findsOneWidget);
     tester.view.viewInsets = const FakeViewPadding();
     await tester.pumpAndSettle();
     await tester.tap(find.text('Confirm'));

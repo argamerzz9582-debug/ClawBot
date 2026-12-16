@@ -132,14 +132,14 @@ void main() {
       'Z Agent',
       'A Agent',
     ]);
-    await tester.tap(find.text('可用 6'));
+    await tester.tap(find.text('Available 6'));
     await tester.pumpAndSettle();
     expectOrder(['ClawBot', 'Claude Code', 'Codex', 'Pi', 'Z Agent', 'A Agent']);
     expect(find.text('Na'), findsNothing);
-    await tester.tap(find.text('不可用 3'));
+    await tester.tap(find.text('Unavailable 3'));
     await tester.pumpAndSettle();
     expectOrder(['Na', 'OpenCode', 'Kimi Code']);
-    await tester.tap(find.text('全部 9'));
+    await tester.tap(find.text('All 9'));
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('agent-search-button')));
     await tester.pumpAndSettle();
@@ -290,7 +290,7 @@ void main() {
       tester.getTopLeft(find.text('Codex')).dy,
       lessThan(tester.getTopLeft(find.text('Claude Code')).dy),
     );
-    await tester.tap(find.text('可用 1'));
+    await tester.tap(find.text('Available 1'));
     await tester.pumpAndSettle();
     expect(find.text('Claude Code'), findsNothing);
     expect(find.byKey(const Key('agent-contact-search')), findsNothing);
@@ -701,13 +701,13 @@ void main() {
   });
 
   for (final entry in <String, String>{
-    'Dispatch Model Provider is not configured.': '请先在模型设置中选择一个可用模型，再启动助手。',
+    'Dispatch Model Provider is not configured.': 'Choose an available model in model settings, then start the assistant.',
     'Dispatch Model Provider has no usable credentials.':
-        '模型连接验证失败，请在模型设置中检查接口地址和密钥。',
+        'Could not verify the model connection. Check its address and key in model settings.',
     'Claude Code requires an Anthropic-compatible Provider endpoint.':
-        '当前模型连接不适用于这个助手，请更换模型连接或助手。',
+        'This model connection is incompatible with the assistant. Choose another connection or assistant.',
     'Harness preparation is already running for codex-acp.':
-        '已有助手正在安装，请等待完成后再试。',
+        'Another assistant is being installed. Try again when it finishes.',
   }.entries) {
     testWidgets(
       'assistant error offers an action without internal details: ${entry.key}',
@@ -829,7 +829,7 @@ void main() {
     expect(find.text('Available'), findsWidgets);
     expect(find.text('Not installed'), findsOneWidget);
     expect(find.text('Could not start'), findsOneWidget);
-    expect(find.text('全部 4'), findsOneWidget);
+    expect(find.text('All 4'), findsOneWidget);
     expect(find.text('Built-in Agents'), findsOneWidget);
     expect(find.text('官方 Agent'), findsNothing);
     expect(find.text('Official'), findsNothing);
@@ -1194,7 +1194,7 @@ void main() {
 
     expect(find.text('Agent WebUI'), findsOneWidget);
     expect(find.text('OpenCode Web'), findsOneWidget);
-    expect(find.text('在系统浏览器中打开本机 Web 界面'), findsOneWidget);
+    expect(find.text('Open the local Web UI'), findsOneWidget);
     await tester.tap(
       find.byKey(
         const Key(

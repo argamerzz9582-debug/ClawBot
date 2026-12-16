@@ -1,6 +1,6 @@
 plugins {
-    alias(libs.plugins.android.library)
-    alias(libs.plugins.kotlin.compose)
+    alias(libs.plugins.androidLibrary)
+    alias(libs.plugins.compose.compiler)
 }
 
 android {

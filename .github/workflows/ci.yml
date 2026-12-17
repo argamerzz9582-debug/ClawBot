@@ -211,6 +211,7 @@ jobs:
             -Dorg.gradle.jvmargs="-Xmx4g -Dfile.encoding=UTF-8 --enable-native-access=ALL-UNNAMED" \
             :app:testDevelopStandardDebugUnitTest \
             :app:testProductionStandardDebugUnitTest \
+            :app:checkProductionStandardReleaseBuildConfigSecrets \
             :app:lintDevelopStandardDebug \
             :app:assembleDevelopStandardDebug \
             :baselib:testDebugUnitTest \

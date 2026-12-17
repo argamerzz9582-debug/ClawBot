@@ -288,14 +288,21 @@ jobs:
           gate_status=0
           # Capture the gate log and publish findings as annotations: raw job
           # logs are not downloadable through the API from every environment.
-          ./gradlew --no-daemon :app:testProductionStandardReleaseUnitTest \
+          # AGP does not create a unit-test task for the release buildType in
+          # this project (task 'testProductionStandardReleaseUnitTest' not
+          # found), so gate on BOTH flavor variants' debug unit tests — the
+          # test sources are variant-shared and the develop/production flavor
+          # behavior is selected via BuildConfig.FLAVOR guards in the tests.
+          ./gradlew --no-daemon \
+            :app:testDevelopStandardDebugUnitTest \
+            :app:testProductionStandardDebugUnitTest \
             > "$RUNNER_TEMP/release-gate.log" 2>&1 || gate_status=$?
           cat "$RUNNER_TEMP/release-gate.log"
           if [[ "$gate_status" -ne 0 ]]; then
             python3 scripts/ci_diagnostics.py gradle \
               --log "$RUNNER_TEMP/release-gate.log" \
               --workspace "$GITHUB_WORKSPACE" \
-              --test-results "$GITHUB_WORKSPACE/app/build/test-results/testProductionStandardReleaseUnitTest" \
+              --test-results "$GITHUB_WORKSPACE/app/build/test-results/testDevelopStandardDebugUnitTest" \
               --md-out "$RUNNER_TEMP/release-gate.md" || true
             # Always annotate the tail: configuration errors, missing tasks and
             # dependency-resolution failures match none of the parser patterns.

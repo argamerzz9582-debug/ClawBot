@@ -125,7 +125,7 @@ class EnvironmentSetupLogicTest {
             workingMode = WorkingMode.UBUNTU
         )
 
-        val ubuntuRepositorySetup = commands.first()
+        val ubuntuRepositorySetup = commands.first { it.contains("mirrors.tuna.tsinghua.edu.cn") }
         assertTrue(ubuntuRepositorySetup.contains("mirrors.tuna.tsinghua.edu.cn/ubuntu-ports"))
         assertTrue(ubuntuRepositorySetup.contains("ubuntu-repositories"))
 

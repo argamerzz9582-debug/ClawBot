@@ -164,7 +164,7 @@ class EmbeddedTerminalSetupManager(
             val output = StringBuilder()
             val hiddenResult = withLocalTerminalManager { manager ->
                 manager.executeHiddenCommand(
-                    command = EnvironmentSetupLogic.buildInstallExecutionCommand(commandSequence),
+                    command = EnvironmentSetupLogic.buildAnnotatedInstallExecutionCommand(commandSequence),
                     executorKey = "embedded-terminal-setup",
                     timeoutMs = SETUP_COMMAND_TIMEOUT_MS,
                     onOutputChunk = { chunk ->
@@ -304,7 +304,7 @@ class EmbeddedTerminalSetupManager(
                         withLocalTerminalManager { sessionManager ->
                             sessionManager.sendCommandToSession(
                                 sessionId = session.id,
-                                command = EnvironmentSetupLogic.buildInstallExecutionCommand(commandSequence)
+                                command = EnvironmentSetupLogic.buildAnnotatedInstallExecutionCommand(commandSequence)
                             )
                         }
                     }

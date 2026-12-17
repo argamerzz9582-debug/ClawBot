@@ -60,15 +60,45 @@ object McpNetworkUtils {
     }
 
     /**
-     * Check if it is a local area network address (including RFC1918 and Tailscale CGNAT)
+     * Check if it is a local area network address (including RFC1918, loopback,
+     * IPv6 ULA/link-local, IPv4-mapped IPv6, and Tailscale CGNAT).
+     *
+     * Real device connection points are not always bare dotted quads: the
+     * socket peer can arrive as `[::ffff:192.168.1.5]`, `fd00::1`,
+     * `fe80::abcd%wlan0`, `host/192.168.1.5`, or with a trailing `:port`.
+     * Missing any of those forms made valid local requests fail the LAN gate
+     * with "Access denied" before the token was ever checked.
      */
     fun isLanAddress(host: String?): Boolean {
         if (host.isNullOrBlank()) return false
-        val normalizedHost = host.trim().lowercase()
+        var normalizedHost = host.trim().lowercase()
+
+        // Zone id (fe80::1%wlan0) carries interface scope, not address class.
+        normalizedHost = normalizedHost.substringBefore('%')
+        // Bracketed IPv6 ([::1], [fd00::1]).
+        if (normalizedHost.startsWith("[")) {
+            val end = normalizedHost.indexOf(']')
+            if (end > 0) normalizedHost = normalizedHost.substring(1, end)
+        }
+        // InetAddress.toString() style "hostname/1.2.3.4".
+        if ('/' in normalizedHost) {
+            normalizedHost = normalizedHost.substringAfterLast('/')
+        }
+        // Bare "1.2.3.4:port" (never a valid IPv6 form — IPv6 has many colons).
+        if (normalizedHost.count { it == ':' } == 1 && normalizedHost.contains('.')) {
+            normalizedHost = normalizedHost.substringBefore(':')
+        }
+        if (normalizedHost.isBlank()) return false
 
         if (normalizedHost == "localhost") return true
         if (normalizedHost == "127.0.0.1") return true
-        if (normalizedHost == "::1" || normalizedHost == "[::1]") return true
+        if (normalizedHost == "::1") return true
+
+        // IPv4-mapped IPv6: unwrap and classify the embedded IPv4 address
+        // instead of failing every dual-stack socket peer.
+        ipv4FromMappedIpv6(normalizedHost)?.let { embedded ->
+            return isLanAddress(embedded)
+        }
 
         // RFC1918 Private Network Segment
         if (normalizedHost.startsWith("192.168.")) return true
@@ -90,6 +120,57 @@ object McpNetworkUtils {
             }
         }
 
+        // IPv6 link-local fe80::/10 (Android peers on the local link).
+        // ':' is required so hostnames that merely start with these letters
+        // (e.g. "fcdn.example", "feb.example") can never classify as local.
+        if (':' in normalizedHost && (
+            normalizedHost.startsWith("fe8") || normalizedHost.startsWith("fe9") ||
+                normalizedHost.startsWith("fea") || normalizedHost.startsWith("feb")
+            )
+        ) {
+            return true
+        }
+        // IPv6 unique local addresses fc00::/7 (fd00::/8 and fc00::/8).
+        if (':' in normalizedHost &&
+            (normalizedHost.startsWith("fc") || normalizedHost.startsWith("fd"))
+        ) {
+            return true
+        }
+
         return false
+    }
+
+    /**
+     * Extracts the dotted-quad IPv4 embedded in an IPv4-mapped IPv6 literal
+     * (`::ffff:a.b.c.d` or `0:0:0:0:0:ffff:xxxx:yyyy`), or null when the
+     * value is not an IPv4-mapped form.
+     */
+    private fun ipv4FromMappedIpv6(host: String): String? {
+        val prefix = "::ffff:"
+        if (host.startsWith(prefix)) {
+            val embedded = host.removePrefix(prefix)
+            if (embedded.contains('.') && embedded.count { it == ':' } == 0) {
+                return embedded
+            }
+            // Fall through: ::ffff:xxxx:yyyy (hex groups, no dots).
+            return hexGroupsToDotted(embedded)
+        }
+        val groups = host.split(':')
+        if (groups.size == 8 &&
+            groups[0] == "0" && groups[1] == "0" && groups[2] == "0" &&
+            groups[3] == "0" && groups[4] == "0" && groups[5] == "ffff"
+        ) {
+            return hexGroupsToDotted("${groups[6]}:${groups[7]}")
+        }
+        return null
+    }
+
+    private fun hexGroupsToDotted(value: String): String? {
+        val halves = value.split(':')
+        if (halves.size != 2) return null
+        val high = halves[0].toIntOrNull(16) ?: return null
+        val low = halves[1].toIntOrNull(16) ?: return null
+        if (high !in 0..0xFFFF || low !in 0..0xFFFF) return null
+        return "${high shr 8}.${high and 0xFF}.${low shr 8}.${low and 0xFF}"
     }
 }

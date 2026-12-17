@@ -184,7 +184,7 @@ object McpServerManager {
         call: io.ktor.server.application.ApplicationCall
     ): Boolean {
         if (!isLanRequest(call)) {
-            call.respond(HttpStatusCode.Forbidden, mapOf("error" to "Access denied"))
+            denyNonLocalPeer(call, endpoint = "webchat-auth")
             return false
         }
         val bearerToken = call.request.headers["Authorization"]
@@ -202,7 +202,14 @@ object McpServerManager {
         if (valid) {
             return true
         }
-        call.respond(HttpStatusCode.Unauthorized, mapOf("error" to "Authentication required"))
+        ClawBotLog.w(
+            TAG,
+            "Local server auth rejected: no valid bearer token or session cookie on webchat-auth",
+        )
+        call.respond(
+            HttpStatusCode.Unauthorized,
+            mapOf("error" to "Authentication required", "reason" to "missing_or_invalid_credentials"),
+        )
         return false
     }
 
@@ -213,14 +220,22 @@ object McpServerManager {
         call: io.ktor.server.application.ApplicationCall
     ) {
         if (!isLanRequest(call)) {
-            call.respond(HttpStatusCode.Forbidden, mapOf("error" to "Access denied"))
+            denyNonLocalPeer(call, endpoint = "session-bootstrap")
             return
         }
         val body = runCatching { call.receiveJson() }.getOrDefault(emptyMap())
         val token = body["token"]?.toString()
             ?: call.request.headers["Authorization"]?.removePrefix("Bearer ")?.trim()
         if (token.isNullOrBlank() || !timingSafeEquals(token, ensureToken())) {
-            call.respond(HttpStatusCode.Forbidden, mapOf("error" to "Authentication failed"))
+            ClawBotLog.w(
+                TAG,
+                "Local server auth rejected: token mismatch on session bootstrap " +
+                    "(present=${!token.isNullOrBlank()})",
+            )
+            call.respond(
+                HttpStatusCode.Forbidden,
+                mapOf("error" to "Authentication failed", "reason" to "token_mismatch"),
+            )
             return
         }
         pruneExpiredWebChatSessions()
@@ -268,7 +283,11 @@ object McpServerManager {
         val tokenOk = McpFileInbox.isTokenValid(record, token)
 
         if (!tokenOk && !bearerOk) {
-            call.respond(HttpStatusCode.Forbidden, mapOf("error" to "Access denied"))
+            ClawBotLog.w(TAG, "File download rejected: neither file token nor bearer token is valid")
+            call.respond(
+                HttpStatusCode.Forbidden,
+                mapOf("error" to "Access denied", "reason" to "invalid_file_token"),
+            )
             return
         }
 
@@ -606,6 +625,24 @@ object McpServerManager {
         // configuration, so forwarded headers must never decide LAN status.
         val peerHost = call.request.origin.remoteHost
         return McpNetworkUtils.isLanAddress(peerHost)
+    }
+
+    /**
+     * Rejects a request whose socket peer is not classified as local. The
+     * client receives a machine-readable reason (never any secret), and the
+     * peer string itself is logged so a misclassified address shows up in
+     * logcat instead of a bare "Access denied".
+     */
+    private suspend fun denyNonLocalPeer(
+        call: io.ktor.server.application.ApplicationCall,
+        endpoint: String,
+    ) {
+        val peer = runCatching { call.request.origin.remoteHost }.getOrDefault("unknown")
+        ClawBotLog.w(TAG, "Local server auth rejected: non-local peer '$peer' on $endpoint")
+        call.respond(
+            HttpStatusCode.Forbidden,
+            mapOf("error" to "Access denied", "reason" to "origin_not_local"),
+        )
     }
 
     // ==================== Token management ====================

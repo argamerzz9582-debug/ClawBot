@@ -34,6 +34,32 @@ class McpNetworkUtilsTest {
     }
 
     @Test
+    fun ipv4MappedAndIpv6LocalPeersAreLan() {
+        assertTrue(McpNetworkUtils.isLanAddress("::ffff:192.168.1.5"))
+        assertTrue(McpNetworkUtils.isLanAddress("[::ffff:192.168.1.5]"))
+        assertTrue(McpNetworkUtils.isLanAddress("0:0:0:0:0:ffff:c0a8:0105"))
+        assertTrue(McpNetworkUtils.isLanAddress("fd00::1"))
+        assertTrue(McpNetworkUtils.isLanAddress("fc00::1"))
+        assertTrue(McpNetworkUtils.isLanAddress("fe80::1"))
+        assertTrue(McpNetworkUtils.isLanAddress("fe80::abcd%wlan0"))
+    }
+
+    @Test
+    fun decoratedPeerStringsAreNormalizedBeforeClassification() {
+        assertTrue(McpNetworkUtils.isLanAddress("192.168.1.5:54321"))
+        assertTrue(McpNetworkUtils.isLanAddress("localhost/127.0.0.1"))
+        assertTrue(McpNetworkUtils.isLanAddress(" 192.168.0.10 "))
+        assertFalse(McpNetworkUtils.isLanAddress("[2001:db8::1]"))
+        assertFalse(McpNetworkUtils.isLanAddress("::ffff:8.8.8.8"))
+        assertFalse(McpNetworkUtils.isLanAddress("0:0:0:0:0:ffff:0808:0808"))
+        // Hostnames that merely start with local-looking letters must never
+        // classify as LAN (they have no ':' and are not IPv6 literals).
+        assertFalse(McpNetworkUtils.isLanAddress("fcdn.example"))
+        assertFalse(McpNetworkUtils.isLanAddress("fd.io"))
+        assertFalse(McpNetworkUtils.isLanAddress("feb.example.com"))
+    }
+
+    @Test
     fun headerStyleValuesNeverReachThePeerCheck() {
         // Documentation-level guard: the LAN gate now feeds the socket peer
         // into isLanAddress; forwarded-header payloads like these must be

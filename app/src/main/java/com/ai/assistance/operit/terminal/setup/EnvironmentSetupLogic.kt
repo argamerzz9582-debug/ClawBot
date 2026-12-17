@@ -19,6 +19,24 @@ object EnvironmentSetupLogic {
 
     private const val KIMI_CODE_VERSION_COMMAND = "kimi --version"
 
+    /**
+     * A setup run that is killed mid-install (app closed, terminal session
+     * dropped) leaves dpkg in the "interrupted" state. Every later apt
+     * command then fails immediately with exit code 100 —
+     * "E: dpkg was interrupted, you must manually run 'dpkg --configure -a'" —
+     * which previously surfaced only as a generic "Environment setup failed
+     * with exit code: 100". Recover before touching apt: clear stale
+     * package-manager locks, finish pending dpkg configuration, and let apt
+     * repair half-installed dependencies. Every step is best-effort
+     * (`|| true`) so recovery never masks the diagnostics of the real setup
+     * commands that run after it. Ubuntu-only: Alpine has no dpkg.
+     */
+    internal val UBUNTU_DPKG_RECOVERY_COMMAND =
+        "rm -f /var/lib/dpkg/lock-frontend /var/lib/dpkg/lock " +
+            "/var/lib/apt/lists/lock /var/cache/apt/archives/lock || true; " +
+            "dpkg --configure -a || true; " +
+            "DEBIAN_FRONTEND=noninteractive apt-get -f install -y || true"
+
     val packageDefinitions: List<PackageDefinition> = listOf(
         PackageDefinition("nodejs", "node --version", "dev"),
         PackageDefinition("npm", "npm --version", "dev"),
@@ -133,6 +151,12 @@ object EnvironmentSetupLogic {
             .distinct()
 
         val commands = mutableListOf<String>()
+        if (workingMode == WorkingMode.UBUNTU) {
+            // Must run before the first apt command (repository setup) so an
+            // interrupted dpkg state from a previous attempt cannot abort the
+            // whole run with exit code 100.
+            commands += UBUNTU_DPKG_RECOVERY_COMMAND
+        }
         if (repoSetup.isNotBlank()) {
             commands += repoSetup
         }
@@ -221,18 +245,54 @@ object EnvironmentSetupLogic {
         return "/bin/sh -e -c '" + script.replace("'", "'\"'\"'") + "'"
     }
 
+    /**
+     * Same single-shell contract as [buildInstallExecutionCommand] — exports
+     * persist across steps and errexit still aborts at the first failure —
+     * but prints a per-step banner first so the live terminal/UI log shows
+     * exactly which install step is running (and which one failed) instead of
+     * an undifferentiated stream of apt output.
+     */
+    internal fun buildAnnotatedInstallExecutionCommand(commands: List<String>): String {
+        if (commands.isEmpty()) return buildInstallExecutionCommand(commands)
+        val total = commands.size
+        val annotated = commands.mapIndexed { index, command ->
+            val label = command
+                .trim()
+                .replace("\\", "")
+                .replace("'", "")
+                .replace("\n", " ")
+                .take(60)
+            "printf '\\033[34;1m[*]\\033[0m Step %d/%d: %s\\n' " +
+                "${index + 1} $total '$label'\n" +
+                command
+        }.joinToString("\n")
+        return "/bin/sh -e -c '" + annotated.replace("'", "'\"'\"'") + "'"
+    }
+
     internal fun buildSetupScript(
         commands: List<String>,
         selectedPackageIds: List<String> = emptyList(),
         workingMode: Int = WorkingMode.ALPINE
     ): String {
-        val validationChecks = buildValidationChecks(selectedPackageIds)
+        val validationChecks = buildValidationChecks(selectedPackageIds).let { checks ->
+            if (workingMode != WorkingMode.UBUNTU) {
+                checks
+            } else {
+                // Post-install verification before "ready" is printed: the
+                // package manager must exist and the resolver config must be
+                // present, otherwise apt would break on the next run.
+                checks + listOf(
+                    ValidationCheck("APT package manager", "command -v apt-get >/dev/null 2>&1"),
+                    ValidationCheck("DNS resolver config", "test -e /etc/resolv.conf"),
+                )
+            }
+        }
         val distributionName = if (workingMode == WorkingMode.UBUNTU) "Ubuntu" else "Alpine"
         return buildString {
             appendLine("#!/bin/sh")
             appendLine("""printf '\033[34;1m[*]\033[0m Starting the $distributionName development environment setup\n'""")
             appendLine("run_setup() {")
-            appendLine("  ${buildInstallExecutionCommand(commands)}")
+            appendLine("  ${buildAnnotatedInstallExecutionCommand(commands)}")
             appendLine("}")
             if (validationChecks.isNotEmpty()) {
                 appendLine("run_validate() {")
@@ -257,6 +317,9 @@ object EnvironmentSetupLogic {
             appendLine("  status=\$?")
             appendLine(
                 """  printf '\033[31;1m[!]\033[0m Environment setup failed with exit code: %s\n' "${'$'}status" """,
+            )
+            appendLine(
+                """  if [ "${'$'}status" -eq 100 ]; then printf '\033[33;1m[!]\033[0m apt/dpkg reported an interrupted package state; re-run setup or use Repair in Settings to recover\n'; fi""",
             )
             appendLine("fi")
             appendLine("echo")

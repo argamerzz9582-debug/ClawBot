@@ -148,6 +148,22 @@ class WebChatAuthenticationTest {
     }
 
     @Test
+    fun `rejection responses carry actionable reason codes without leaking secrets`() {
+        bootstrap("""{"token":"wrong"}""").use {
+            assertEquals(HttpStatusCode.Forbidden.value, it.code)
+            val raw = it.body.string()
+            assertTrue(raw, raw.contains("token_mismatch"))
+            assertFalse(raw, raw.contains(TOKEN))
+        }
+        request("/webchat/api/conversations").use {
+            assertEquals(401, it.code)
+            val raw = it.body.string()
+            assertTrue(raw, raw.contains("missing_or_invalid_credentials"))
+            assertFalse(raw, raw.contains(TOKEN))
+        }
+    }
+
+    @Test
     fun `authenticated requests still reject malformed JSON and non JSON content types`() {
         for (body in listOf("{", "null", "[]", "true")) {
             request("/webchat/api/tasks/test/clarify", body = body, bearer = TOKEN).use {

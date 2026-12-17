@@ -91,15 +91,20 @@ jobs:
         run: |
           set -euo pipefail
 
+          # The app versions as X.Y.Z.W (e.g. 0.7.0.7), so plain numeric
+          # 3- and 4-segment tags are STABLE. Only an explicit pre-release
+          # suffix (-beta.N, -rc.N, ...) marks a beta; anything else is a
+          # draft. (The old rule treated 4-segment tags as beta, which made
+          # every ClawBot release prerelease.)
           normalized_ref="${RELEASE_REF_NAME#v}"
-          if [[ "$normalized_ref" =~ ^[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
-            echo "track=beta" >> "$GITHUB_OUTPUT"
-            echo "draft=false" >> "$GITHUB_OUTPUT"
-            echo "prerelease=true" >> "$GITHUB_OUTPUT"
-          elif [[ "$normalized_ref" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+          if [[ "$normalized_ref" =~ ^[0-9]+\.[0-9]+\.[0-9]+(\.[0-9]+)*$ ]]; then
             echo "track=stable" >> "$GITHUB_OUTPUT"
             echo "draft=false" >> "$GITHUB_OUTPUT"
             echo "prerelease=false" >> "$GITHUB_OUTPUT"
+          elif [[ "$normalized_ref" =~ ^[0-9]+\.[0-9]+\.[0-9]+(\.[0-9]+)*-[0-9A-Za-z][0-9A-Za-z.-]*$ ]]; then
+            echo "track=beta" >> "$GITHUB_OUTPUT"
+            echo "draft=false" >> "$GITHUB_OUTPUT"
+            echo "prerelease=true" >> "$GITHUB_OUTPUT"
           else
             echo "track=custom" >> "$GITHUB_OUTPUT"
             echo "draft=true" >> "$GITHUB_OUTPUT"

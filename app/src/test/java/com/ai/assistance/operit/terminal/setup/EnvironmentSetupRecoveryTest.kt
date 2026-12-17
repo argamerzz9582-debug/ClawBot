@@ -91,7 +91,10 @@ class EnvironmentSetupRecoveryTest {
         assertTrue(script, script.contains("interrupted package state"))
         assertTrue(script, script.contains("Checking APT package manager"))
         assertTrue(script, script.contains("Checking DNS resolver config"))
-        assertTrue(script, script.contains("Step 1/1"))
+        // Step banners live in the annotated execution used by the repair
+        // flow; the script path keeps the original single-shell contract.
+        val annotated = EnvironmentSetupLogic.buildAnnotatedInstallExecutionCommand(listOf("true"))
+        assertTrue(annotated, annotated.contains("Step %d/%d"))
     }
 
     @Test

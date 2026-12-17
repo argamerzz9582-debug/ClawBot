@@ -151,12 +151,6 @@ object EnvironmentSetupLogic {
             .distinct()
 
         val commands = mutableListOf<String>()
-        if (workingMode == WorkingMode.UBUNTU) {
-            // Must run before the first apt command (repository setup) so an
-            // interrupted dpkg state from a previous attempt cannot abort the
-            // whole run with exit code 100.
-            commands += UBUNTU_DPKG_RECOVERY_COMMAND
-        }
         if (repoSetup.isNotBlank()) {
             commands += repoSetup
         }
@@ -227,6 +221,13 @@ object EnvironmentSetupLogic {
             commands += "ssh-keygen -A || true"
         }
 
+        if (workingMode == WorkingMode.UBUNTU && commands.isNotEmpty()) {
+            // Must run before the first apt command (repository setup) so an
+            // interrupted dpkg state from a previous attempt cannot abort the
+            // whole run with exit code 100. Only added when there is real
+            // work to do — a retired-harness selection must stay empty.
+            commands.add(0, UBUNTU_DPKG_RECOVERY_COMMAND)
+        }
         return commands
     }
 
@@ -292,7 +293,7 @@ object EnvironmentSetupLogic {
             appendLine("#!/bin/sh")
             appendLine("""printf '\033[34;1m[*]\033[0m Starting the $distributionName development environment setup\n'""")
             appendLine("run_setup() {")
-            appendLine("  ${buildAnnotatedInstallExecutionCommand(commands)}")
+            appendLine("  ${buildInstallExecutionCommand(commands)}")
             appendLine("}")
             if (validationChecks.isNotEmpty()) {
                 appendLine("run_validate() {")
@@ -318,9 +319,11 @@ object EnvironmentSetupLogic {
             appendLine(
                 """  printf '\033[31;1m[!]\033[0m Environment setup failed with exit code: %s\n' "${'$'}status" """,
             )
-            appendLine(
-                """  if [ "${'$'}status" -eq 100 ]; then printf '\033[33;1m[!]\033[0m apt/dpkg reported an interrupted package state; re-run setup or use Repair in Settings to recover\n'; fi""",
-            )
+            if (workingMode == WorkingMode.UBUNTU) {
+                appendLine(
+                    """  if [ "${'$'}status" -eq 100 ]; then printf '\033[33;1m[!]\033[0m apt/dpkg reported an interrupted package state; re-run setup or use Repair in Settings to recover\n'; fi""",
+                )
+            }
             appendLine("fi")
             appendLine("echo")
             appendLine("if [ -x /bin/bash ]; then exec /bin/bash -l; else exec /bin/sh -l; fi")

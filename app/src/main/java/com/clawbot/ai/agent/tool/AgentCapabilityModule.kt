@@ -21,6 +21,8 @@ import com.clawbot.ai.agent.tool.handlers.TerminalToolHandler
 import com.clawbot.ai.agent.tool.handlers.ToolHandler
 import com.clawbot.ai.agent.tool.handlers.VlmToolHandler
 import com.clawbot.ai.agent.tool.handlers.WebToolHandler
+import com.clawbot.ai.baselib.util.ClawBotLog
+import com.clawbot.ai.selfmanage.SelfManageRuntime
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.serialization.json.JsonObject
 
@@ -81,5 +83,14 @@ class BuiltInAgentCapabilityModule(
         MemoryToolHandler(helper),
         MemoryLoadToolHandler(helper),
         SubagentToolHandler(helper, subagentDispatcher),
-    )
+    ).let { base ->
+        // Self-management tools (MCP registry, skills/plugins, settings,
+        // audit/rollback, permission mode, Ubuntu execution): one runtime
+        // provides both handlers and their static definitions.
+        runCatching { SelfManageRuntime.initialize(context) }
+            .onFailure { ClawBotLog.e("[SelfManage]", "runtime init failed: ${it.message}") }
+        base + runCatching { SelfManageRuntime.handlers() }
+            .onFailure { ClawBotLog.e("[SelfManage]", "handler wiring failed: ${it.message}") }
+            .getOrDefault(emptyList())
+    }
 }

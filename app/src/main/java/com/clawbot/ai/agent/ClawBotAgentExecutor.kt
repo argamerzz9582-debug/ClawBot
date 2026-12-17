@@ -1,5 +1,6 @@
 package com.clawbot.ai.agent
 
+import com.clawbot.ai.selfmanage.SelfManageRuntime
 import android.content.Context
 import com.clawbot.ai.assists.controller.http.HttpController
 import com.clawbot.ai.baselib.i18n.AppLocaleManager
@@ -239,7 +240,8 @@ class ClawBotAgentExecutor(
                 pluginToolDefinitions = activePluginSession?.toolDefinitions.orEmpty(),
                 capabilityToolDefinitions = sessionCapabilityModules.flatMap {
                     it.toolDefinitions
-                },
+                } + runCatching { SelfManageRuntime.toolDefinitions() }
+                    .getOrElse { emptyList() },
             )
             val llmClient = HttpAgentLlmClient(
                 scope = scope,

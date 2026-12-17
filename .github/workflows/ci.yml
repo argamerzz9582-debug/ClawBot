@@ -210,6 +210,7 @@ jobs:
           ./gradlew --no-daemon --parallel --build-cache --max-workers=2 --continue \
             -Dorg.gradle.jvmargs="-Xmx4g -Dfile.encoding=UTF-8 --enable-native-access=ALL-UNNAMED" \
             :app:testDevelopStandardDebugUnitTest \
+            :app:testProductionStandardDebugUnitTest \
             :app:lintDevelopStandardDebug \
             :app:assembleDevelopStandardDebug \
             :baselib:testDebugUnitTest \

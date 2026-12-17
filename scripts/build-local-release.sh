@@ -806,7 +806,8 @@ if [[ "$SKIP_TESTS" -eq 0 && "$SKIP_BUILD" -eq 0 ]]; then
     --no-daemon \
     --build-cache \
     --max-workers="$max_workers" \
-    :app:testProductionStandardReleaseUnitTest
+    :app:testDevelopStandardDebugUnitTest \
+    :app:testProductionStandardDebugUnitTest
 fi
 
 for edition in "${EDITIONS[@]}"; do

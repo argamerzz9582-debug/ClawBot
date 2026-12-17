@@ -292,6 +292,9 @@ jobs:
               --workspace "$GITHUB_WORKSPACE" \
               --test-results "$GITHUB_WORKSPACE/app/build/test-results/testProductionStandardReleaseUnitTest" \
               --md-out "$RUNNER_TEMP/release-gate.md" || true
+            # Always annotate the tail: configuration errors, missing tasks and
+            # dependency-resolution failures match none of the parser patterns.
+            echo "::error::Release gate failed: $(tail -c 3000 "$RUNNER_TEMP/release-gate.log" | tr '\n' '~')"
           fi
           if [[ "$gate_status" -eq 0 ]]; then
             node --test scripts/*.test.mjs \

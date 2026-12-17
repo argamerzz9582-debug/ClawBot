@@ -345,6 +345,9 @@ jobs:
               --log "$RUNNER_TEMP/release-build.log" \
               --workspace "$GITHUB_WORKSPACE" \
               --md-out "$RUNNER_TEMP/ci-release-build.md" || true
+            # Always annotate the tail: R8, BuildConfig-secret and
+            # APK-not-found failures match none of the parser patterns.
+            echo "::error::Release build failed: $(tail -c 3000 "$RUNNER_TEMP/release-build.log" | tr '\n' '~')"
           fi
           exit "$status"
 

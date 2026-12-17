@@ -331,14 +331,15 @@ jobs:
             -Dorg.gradle.jvmargs=-Xmx5g -XX:MaxMetaspaceSize=1g -Dfile.encoding=UTF-8 --enable-native-access=ALL-UNNAMED
         run: |
           set -uo pipefail
-
+          # shell: bash runs with -e; capture the build status inline or the
+          # step aborts before ci_diagnostics and the tail annotation run.
+          status=0
           bash scripts/build-local-release.sh \
             --edition standard \
             --tag "${RELEASE_REF_NAME}" \
             --out-dir "${RELEASE_ASSET_DIR}" \
             --skip-tests \
-            --non-interactive > "$RUNNER_TEMP/release-build.log" 2>&1
-          status=$?
+            --non-interactive > "$RUNNER_TEMP/release-build.log" 2>&1 || status=$?
           cat "$RUNNER_TEMP/release-build.log"
           if [[ "$status" -ne 0 ]]; then
             python3 scripts/ci_diagnostics.py gradle \

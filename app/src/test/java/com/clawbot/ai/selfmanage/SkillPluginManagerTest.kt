@@ -54,11 +54,13 @@ class SkillPluginManagerTest {
             source = "installed",
         )
         assertEquals("installed", record.source)
-        // npm + apt + unprefixed->npm = two npm batches + one apt batch.
-        val flat = h.runner.batches.flatten()
-        assertTrue(flat.contains("helper-lib"))
-        assertTrue(flat.contains("jq"))
-        assertTrue(flat.contains("plain-lib"))
+        // One install call per ecosystem, each a space-joined prefixed list:
+        // npm batch carries both npm:helper-lib and unprefixed plain-lib.
+        assertEquals(2, h.runner.batches.size)
+        val flat = h.runner.batches.flatten().joinToString(" ")
+        assertTrue(flat, flat.contains("npm:helper-lib"))
+        assertTrue(flat, flat.contains("npm:plain-lib"))
+        assertTrue(flat, flat.contains("apt:jq"))
         assertNotNull(h.manager.getSkill("good_name"))
     }
 
@@ -97,10 +99,11 @@ class SkillPluginManagerTest {
         )
         assertEquals("installed", record.status)
         assertTrue(record.enabled)
-        val flat = h.runner.batches.flatten()
-        assertTrue(flat.contains("@scope/pkg"))
-        assertTrue(flat.contains("helper-lib"))
-        assertTrue(flat.contains("jq"))
+        assertEquals(3, h.runner.batches.size)
+        val flat = h.runner.batches.flatten().joinToString(" ")
+        assertTrue(flat, flat.contains("npm:@scope/pkg"))
+        assertTrue(flat, flat.contains("pip:helper-lib"))
+        assertTrue(flat, flat.contains("apt:jq"))
         val duplicate = expectInvalid {
             runBlocking { h.manager.installPlugin(PluginManifest(name = "my_plugin")) }
         }

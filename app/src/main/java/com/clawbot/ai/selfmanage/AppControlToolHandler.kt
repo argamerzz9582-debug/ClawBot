@@ -269,7 +269,7 @@ class AppControlToolHandler(
         val entryId = args.str("entry_id")
         require(entryId.isNotBlank()) { "entry_id is required" }
         val entry = auditLog.get(entryId)
-            ?: throw IllegalArgumentException("no audit entry matches '$entry_id'")
+            ?: throw IllegalArgumentException("no audit entry matches '${entryId}'")
         require(entry.executed && !entry.undone) { "entry is not undoable" }
         require(entry.inverseKind.isNotEmpty()) { "entry has no inverse operation" }
 

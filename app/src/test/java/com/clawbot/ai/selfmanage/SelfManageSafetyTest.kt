@@ -1,6 +1,5 @@
 package com.clawbot.ai.selfmanage
 
-import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
@@ -8,72 +7,86 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class SelfManageSafetyTest {
-    private class MemoryModeStore(private var mode: PermissionMode) : PermissionModeStore {
-        override fun get(): PermissionMode = mode
-        override fun set(mode: PermissionMode) {
-            this.mode = mode
-        }
-    }
+    private fun action(
+        kind: String = "ubuntu_exec",
+        level: DangerLevel = DangerLevel.DANGEROUS,
+        inverseKind: String = "",
+        inversePayload: String = "",
+    ) = AuditAction(
+        kind = kind,
+        target = "subject",
+        summary = "test action",
+        level = level,
+        inverseKind = inverseKind,
+        inversePayload = inversePayload,
+    )
 
-    private class MemoryAuditStore : AuditLogStore {
-        var payload: String = "[]"
-        override fun read(): String = payload
-        override fun write(payload: String) {
-            this.payload = payload
-        }
+    @Test
+    fun `gate allows safe reads always`() {
+        val gate = PermissionGate(InMemoryPermissionModeStore(PermissionMode.ASK_BEFORE_DANGEROUS))
+        val decision = gate.decide(action(kind = "mcp_list", level = DangerLevel.SAFE))
+        assertEquals(GateDecision.ALLOW, decision)
     }
 
     @Test
-    fun `gate allows safe actions always`() {
-        val gate = PermissionGate(MemoryModeStore(PermissionMode.ASK_BEFORE_DANGEROUS))
-        assertTrue(gate.decide("mcp_register").allowed)
-        assertTrue(gate.decide("ubuntu_exec").allowed)
-    }
-
-    @Test
-    fun `gate confirms only dangerous actions in ask mode`() {
-        val gate = PermissionGate(MemoryModeStore(PermissionMode.ASK_BEFORE_DANGEROUS))
-        val decision = gate.decide("ubuntu_exec")
-        assertFalse(decision.allowed)
-        assertEquals("confirmation_required", decision.reason)
-        assertNotNull(decision.message)
-        assertTrue(PermissionMode.ASK_BEFORE_DANGEROUS.dangerousActions.contains("ubuntu_exec"))
-        assertFalse(PermissionMode.ASK_BEFORE_DANGEROUS.dangerousActions.contains("audit_list"))
+    fun `gate requires confirmation for dangerous actions in ask mode`() {
+        val gate = PermissionGate(InMemoryPermissionModeStore(PermissionMode.ASK_BEFORE_DANGEROUS))
+        assertEquals(GateDecision.REQUIRE_CONFIRMATION, gate.decide(action(kind = "ubuntu_exec")))
+        assertEquals(GateDecision.REQUIRE_CONFIRMATION, gate.decide(action(kind = "app_update_setting")))
     }
 
     @Test
     fun `gate allows dangerous actions in autonomous mode`() {
-        val gate = PermissionGate(MemoryModeStore(PermissionMode.AUTONOMOUS))
-        val decision = gate.decide("ubuntu_exec")
-        assertTrue(decision.allowed)
-        assertEquals("allowed", decision.reason)
+        val gate = PermissionGate(InMemoryPermissionModeStore(PermissionMode.AUTONOMOUS))
+        assertEquals(GateDecision.ALLOW, gate.decide(action(kind = "ubuntu_exec")))
     }
 
     @Test
-    fun `audit records and undoes inverse payload`() = runBlocking {
-        val store = MemoryAuditStore()
-        val audit = AuditLog(store)
-        val action = audit.record("app_setting_update", mapOf("key" to "terminal_size", "to" to "large", "from" to "medium"))
-        assertNotNull(action)
-        val list = audit.list(limit = 10)
-        assertEquals(action!!.id, list.first().id)
-        assertEquals("app_setting_update", list.first().tool)
-        val undone = audit.undo(action.id)
-        assertEquals("app_setting_update", undone.tool)
-        assertEquals("terminal_size", undone.payload["key"])
-        assertEquals("large", undone.payload["from"])
-        assertEquals("medium", undone.payload["to"])
-        val secondUndo = audit.undo(action.id)
-        assertEquals("not_found", secondUndo.reason)
+    fun `mode store persists the selected mode`() {
+        val store = InMemoryPermissionModeStore()
+        assertEquals(PermissionMode.ASK_BEFORE_DANGEROUS, store.get())
+        store.set(PermissionMode.AUTONOMOUS)
+        assertEquals(PermissionMode.AUTONOMOUS, store.get())
     }
 
     @Test
-    fun `audit caps retained history at 500`() {
-        val store = MemoryAuditStore()
-        val audit = AuditLog(store)
-        repeat(520) { audit.record("ubuntu_exec", mapOf("index" to it.toString())) }
-        assertEquals(500, audit.list(limit = 1000).size)
-        val entries = kotlinx.serialization.json.Json.parseToJsonElement(store.payload)
-        assertEquals(500, (entries as kotlinx.serialization.json.JsonArray).size)
+    fun `audit records entries and marks them undone`() {
+        val audit = AuditLog(InMemoryAuditLogStore())
+        val entry = audit.record(
+            action(
+                kind = "app_setting_update",
+                inverseKind = "setting_restore",
+                inversePayload = "medium",
+            ),
+        )
+        assertEquals("app_setting_update", entry.kind)
+        assertFalse(entry.undone)
+        assertEquals(entry.id, audit.get(entry.id)!!.id)
+        val list = audit.list()
+        assertEquals(entry.id, list.last().id)
+        val undone = audit.markUndone(entry.id)
+        assertNotNull(undone)
+        assertTrue(undone!!.undone)
+        assertTrue(audit.get(entry.id)!!.undone)
+        assertEquals(null, audit.markUndone("missing-id"))
+    }
+
+    @Test
+    fun `audit caps retained history at capacity`() {
+        val store = InMemoryAuditLogStore()
+        val audit = AuditLog(store, capacity = 5)
+        repeat(12) { audit.record(action(kind = "ubuntu_exec", inversePayload = "p$it")) }
+        assertEquals(5, audit.list().size)
+        // Newest entries survive; the oldest were dropped.
+        assertEquals("p11", audit.list().last().inversePayload)
+        assertEquals("p7", audit.list().first().inversePayload)
+    }
+
+    @Test
+    fun `inverse payload is bounded`() {
+        val audit = AuditLog(InMemoryAuditLogStore())
+        val big = "x".repeat(AuditLog.INVERSE_PAYLOAD_MAX + 500)
+        val entry = audit.record(action(inversePayload = big))
+        assertEquals(AuditLog.INVERSE_PAYLOAD_MAX, entry.inversePayload.length)
     }
 }

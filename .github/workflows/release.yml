@@ -278,10 +278,33 @@ jobs:
           GRADLE_OPTS: >-
             -Dorg.gradle.jvmargs=-Xmx5g -XX:MaxMetaspaceSize=1g -Dfile.encoding=UTF-8 --enable-native-access=ALL-UNNAMED
         run: |
-          set -euo pipefail
+          set -uo pipefail
           chmod +x ./gradlew
-          ./gradlew --no-daemon :app:testProductionStandardReleaseUnitTest
-          node --test scripts/*.test.mjs
+          gate_status=0
+          # Capture the gate log and publish findings as annotations: raw job
+          # logs are not downloadable through the API from every environment.
+          ./gradlew --no-daemon :app:testProductionStandardReleaseUnitTest \
+            > "$RUNNER_TEMP/release-gate.log" 2>&1 || gate_status=$?
+          cat "$RUNNER_TEMP/release-gate.log"
+          if [[ "$gate_status" -ne 0 ]]; then
+            python3 scripts/ci_diagnostics.py gradle \
+              --log "$RUNNER_TEMP/release-gate.log" \
+              --workspace "$GITHUB_WORKSPACE" \
+              --test-results "$GITHUB_WORKSPACE/app/build/test-results/testProductionStandardReleaseUnitTest" \
+              --md-out "$RUNNER_TEMP/release-gate.md" || true
+          fi
+          if [[ "$gate_status" -eq 0 ]]; then
+            node --test scripts/*.test.mjs \
+              > "$RUNNER_TEMP/release-gate-node.log" 2>&1 || gate_status=$?
+            cat "$RUNNER_TEMP/release-gate-node.log"
+            if [[ "$gate_status" -ne 0 ]]; then
+              grep -E '^not ok| FAILED' "$RUNNER_TEMP/release-gate-node.log" \
+                | head -40 | while IFS= read -r line; do
+                echo "::error::$line"
+              done
+            fi
+          fi
+          exit "$gate_status"
 
       - name: Build production release APKs
         id: build

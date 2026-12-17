@@ -279,6 +279,11 @@ jobs:
             -Dorg.gradle.jvmargs=-Xmx5g -XX:MaxMetaspaceSize=1g -Dfile.encoding=UTF-8 --enable-native-access=ALL-UNNAMED
         run: |
           set -uo pipefail
+          # settings.gradle.kts applies ui/.android/include_flutter.groovy,
+          # which the Flutter tool generates during pub get (the directory is
+          # gitignored). PR CI runs pub get before Gradle; the release gate
+          # must do the same or settings evaluation fails in 3s.
+          (cd ui && flutter pub get --enforce-lockfile)
           chmod +x ./gradlew
           gate_status=0
           # Capture the gate log and publish findings as annotations: raw job

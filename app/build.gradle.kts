@@ -411,20 +411,25 @@ androidComponents.onVariants { variant ->
     val capitalized = variantName.replaceFirstChar { it.uppercase() }
     val generatedBuildConfig = layout.buildDirectory
         .file("generated/source/buildConfig/$variantName/com/clawbot/ai/BuildConfig.java")
-    val generateTask = tasks.named("generate${capitalized}BuildConfig")
+    // Lazy string dependency: tasks.named() at configuration time fails
+    // inside onVariants because sibling variants' generate tasks are not
+    // registered yet ("generateDevelopStandardReleaseBuildConfig not found").
+    val generateTaskName = "generate${capitalized}BuildConfig"
     val checkTask = tasks.register("check${capitalized}BuildConfigSecrets") {
         group = "verification"
         description = "Fails when $variantName BuildConfig carries secret-like values"
-        dependsOn(generateTask)
+        dependsOn(generateTaskName)
         // Deliberately NO inputs.file: Gradle validates declared input paths
         // at execution time and fails with "Input file does not exist" before
         // doLast runs (release run 50023499366) — AGP's generated-source
         // layout differs from the historical path. Discover the file from the
-        // generate task's outputs instead; with no inputs the check re-runs
-        // on every build, which is what a security gate should do.
+        // generate task's outputs at execution time instead; with no inputs
+        // the check re-runs on every build, which is what a security gate
+        // should do.
         doLast {
+            val generateOutputs = tasks.named(generateTaskName).get().outputs.files.files
             val file = generatedBuildConfig.get().asFile.takeIf { it.exists() }
-                ?: generateTask.get().outputs.files.files
+                ?: generateOutputs
                     .asSequence()
                     .flatMap { root ->
                         if (root.isDirectory) root.walkTopDown() else sequenceOf(root)
@@ -432,7 +437,7 @@ androidComponents.onVariants { variant ->
                     .firstOrNull { it.name == "BuildConfig.java" }
                 ?: throw GradleException(
                     "Generated BuildConfig missing for $variantName " +
-                        "(looked in ${generateTask.get().outputs.files.files})"
+                        "(looked in $generateOutputs)"
                 )
             val secretName = Regex("(?i)(API_?KEY|SECRET|TOKEN|PASSWORD|CREDENTIAL)")
             val allowedValue = Regex("(?i)(|change_?me|placeholder|your[._-].*|null|none|example.*|redacted)")

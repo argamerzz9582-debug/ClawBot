@@ -206,8 +206,8 @@ android {
         minSdk = 29
         targetSdk = 37
         // Keep the Android version code monotonic for installable updates.
-        versionCode = 24
-        versionName = "0.7.0.8"
+        versionCode = 25
+        versionName = "0.7.0.9"
         buildConfigField("String", "IMAGE_BASE_URL", buildConfigString(clawbotImageBaseUrl))
         buildConfigField("String", "CLOUD_URL", buildConfigString(clawbotCloudUrl))
         buildConfigField("String", "IMAGE_MODEL", buildConfigString(clawbotImageModel))

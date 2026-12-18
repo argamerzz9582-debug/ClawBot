@@ -18,7 +18,7 @@ import kotlinx.serialization.json.put
 /**
  * Agent-facing skill/plugin self-management tools backed by
  * [SkillPluginManager]: skill_list, skill_install, skill_create,
- * skill_toggle, skill_remove, plugin_list, plugin_install, plugin_enable,
+ * skill_toggle, skill_remove, managed_plugin_list, plugin_install, plugin_enable,
  * plugin_disable, plugin_update, plugin_remove. Dangerous operations respect
  * [PermissionGate]; executed mutations are audited with undo payloads.
  */
@@ -33,7 +33,7 @@ class SkillPluginToolHandler(
         "skill_create",
         "skill_toggle",
         "skill_remove",
-        "plugin_list",
+        "managed_plugin_list",
         "plugin_install",
         "plugin_enable",
         "plugin_disable",
@@ -185,7 +185,7 @@ class SkillPluginToolHandler(
                     )
                 }
 
-                "plugin_list" -> {
+                "managed_plugin_list" -> {
                     val items = manager.listPlugins().map { record ->
                         buildJsonObject {
                             put("id", record.id)
@@ -455,7 +455,11 @@ object SkillPluginToolDefinitions {
                 properties = buildJsonObject { put("name", stringProp()) },
                 required = listOf("name"),
             ),
-            tool("plugin_list", "List installed plugins with status.", buildJsonObject {}),
+            tool(
+                "managed_plugin_list",
+                "List plugins managed by the self-manage manager (agent-installed) with status.",
+                buildJsonObject {},
+            ),
             tool(
                 name = "plugin_install",
                 description = "Install a plugin (node/python/shell runtime) with dependency resolution.",
